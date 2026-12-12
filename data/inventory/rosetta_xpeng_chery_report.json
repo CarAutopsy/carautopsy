@@ -51,11 +51,11 @@
   },
   "after_r_int_008": {
     "XPeng": {
-      "configurations": 28,
-      "avg_completeness": 91.8,
+      "configurations": 44,
+      "avg_completeness": 74.3,
       "with_power": 25,
-      "with_battery": 25,
-      "with_price": 28
+      "with_battery": 41,
+      "with_price": 42
     },
     "Chery": {
       "configurations": 8,
@@ -72,11 +72,11 @@
       "with_price": 2
     },
     "JAECOO": {
-      "configurations": 6,
-      "avg_completeness": 45.0,
-      "with_power": 3,
-      "with_battery": 3,
-      "with_price": 3
+      "configurations": 8,
+      "avg_completeness": 58.8,
+      "with_power": 5,
+      "with_battery": 5,
+      "with_price": 5
     },
     "EXEED": {
       "configurations": 11,
@@ -644,6 +644,76 @@
       "identifiers_count": 0
     },
     {
+      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "generation": null,
+      "variant": "BEV Comfort-Line",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_continuous_power_kw": 67.0,
+        "electric_peak_power_kw": 155.0,
+        "battery_usable_kwh": 58.9,
+        "battery_gross_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 16.5,
+        "wltp_range_km": 402.0,
+        "at_own_weight_kg": 1785.0,
+        "gross_vehicle_weight_kg": 2185.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 30990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "jaecoo.5.bev-premium-line.fwd.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "generation": null,
+      "variant": "BEV Premium-Line",
+      "powertrain": "BEV",
+      "completeness_score": 100,
+      "specs": {
+        "electric_continuous_power_kw": 67.0,
+        "electric_peak_power_kw": 155.0,
+        "battery_usable_kwh": 58.9,
+        "battery_gross_kwh": 61.0,
+        "wltp_consumption_kwh_100km": 16.5,
+        "wltp_range_km": 402.0,
+        "at_own_weight_kg": 1785.0,
+        "gross_vehicle_weight_kg": 2185.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 32990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
       "config_id": "jaecoo.5.bev.bev",
       "make": "JAECOO",
       "model": "5",
@@ -1141,6 +1211,90 @@
       "identifiers_count": 0
     },
     {
+      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "generation": null,
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 80.8
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 51600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 80.8
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 68.5
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
       "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
@@ -1393,6 +1547,206 @@
         "ROSETTA_R_INT_013",
         "PR323_XPENG_B004"
       ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "generation": null,
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 93.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-long-range.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 93.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 79.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.awd-performance.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "generation": null,
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 93.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-long-range.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 93.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-standard-range.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 79.0
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.awd-performance.bev",
+      "make": "XPeng",
+      "model": "G9 first generation (pre-facelift)",
+      "generation": null,
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "completeness_score": 35,
+      "specs": {
+        "battery_gross_kwh": 98.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+      "make": "XPeng",
+      "model": "G9 first generation (pre-facelift)",
+      "generation": null,
+      "variant": "RWD Long Range (AUTONOMIE ETENDUE)",
+      "powertrain": "BEV",
+      "completeness_score": 35,
+      "specs": {
+        "battery_gross_kwh": 98.0
+      },
+      "market_observations": [],
+      "conflicts": [],
+      "evidence_flags": [],
       "identifiers_count": 0
     },
     {
@@ -1781,6 +2135,146 @@
         "XPENG_L03_B003_MERGED_CELLS_VISUALLY_CONFIRMED",
         "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03-d03v.long-range.rwd.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "generation": null,
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 71.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "generation": null,
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 71.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 41600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance-ultra.awd.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "generation": null,
+      "variant": "Performance Ultra",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 71.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 46600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "generation": null,
+      "variant": "PowerX Long Range (EREV)",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 37.2
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
+      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "generation": null,
+      "variant": "Standard Range",
+      "powertrain": "BEV",
+      "completeness_score": 45,
+      "specs": {
+        "battery_gross_kwh": 58.2
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 35600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
       "identifiers_count": 0
     },
     {

@@ -11,8 +11,8 @@
   "selection_rule": "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) family in the first pass, remaining slots filled with the next unused pairs.",
   "scenarios_count": 20,
   "markets": {
-    "AT": 6,
-    "DE": 14
+    "AT": 7,
+    "DE": 13
   },
   "visibility_counts": {
     "INTERNAL": 8,
@@ -22,8 +22,8 @@
   "distinct_make_model_family_list": [
     "BMW iX1",
     "Citroen C3 Aircross",
-    "Citroen C5 Aircross",
     "Dacia Spring",
+    "JAECOO 5",
     "Kia EV3",
     "Kia EV6",
     "Mercedes-Benz CLA 200 elektrisch (MMA, 800V)",
@@ -292,6 +292,47 @@
       "source_ids": [
         "catalog:kia.ev3.standard-range-air.json",
         "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
+      "market": "AT",
+      "label": "JAECOO 5 BEV Comfort-Line (AT)",
+      "make": "JAECOO",
+      "model": "5",
+      "variant": "BEV Comfort-Line",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_AT",
+      "consumption_kwh_100km": 16.5,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 30990.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 24.55,
+      "motor_tax_horizon_eur": 1473.0,
+      "energy_5y_eur": 4331.25,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 13148.25,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 219.14,
+      "operating_5y_excl_list_eur": 13148.25,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "336:QWC-20261212-JAECOO5-COMFORT"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -840,48 +881,6 @@
       "source_ids": [
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
         "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
-      "market": "DE",
-      "label": "Citroen C5 Aircross ë- Elektro 210 Standard Range (DE)",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "ë- Elektro 210 Standard Range",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 17.1,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 42590.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 6.67,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 4640.09,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 12056.98,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 200.95,
-      "operating_5y_excl_list_eur": 12056.99,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
-        "R17:citroen.e-c5.de.pdf:210"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

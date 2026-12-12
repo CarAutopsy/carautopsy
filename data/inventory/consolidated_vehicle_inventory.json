@@ -21,7 +21,7 @@
       "canonical_ingested": 122,
       "canonical_incomplete_identity": 2,
       "candidates_ingested": 10,
-      "nexus_ingested": 595,
+      "nexus_ingested": 706,
       "r_int_008_xpeng_editions": 12,
       "r_int_010_b002_corrections": 13,
       "r_int_010_g9l_variants": 3,
@@ -38,20 +38,20 @@
       "r_int_017_enrichments": 20,
       "r_int_017_records": 6
     },
-    "nexus_eligible_issues": 170,
-    "nexus_contributing_issues": 50,
+    "nexus_eligible_issues": 201,
+    "nexus_contributing_issues": 61,
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1297,
-    "distinct_manufacturers": 51,
-    "configs_with_price": 708,
-    "configs_with_battery": 381,
-    "configs_with_power": 948,
-    "configs_with_at_own_weight": 38,
-    "configs_with_conflicts": 21,
+    "unique_configurations": 1352,
+    "distinct_manufacturers": 52,
+    "configs_with_price": 727,
+    "configs_with_battery": 405,
+    "configs_with_power": 981,
+    "configs_with_at_own_weight": 40,
+    "configs_with_conflicts": 31,
     "configs_with_quarantine_notices": 256,
-    "average_completeness_score": 48.6,
+    "average_completeness_score": 48.5,
     "first100_families_total": 152,
     "first100_families_with_configs": 151,
     "first100_families_without_configs": 1,
@@ -299,45 +299,46 @@
     },
     "by_make": {
       "Skoda": 242,
-      "Volkswagen": 123,
+      "Volkswagen": 124,
       "BMW": 62,
       "Mercedes-Benz": 58,
       "Renault": 58,
       "Audi": 57,
-      "Peugeot": 53,
-      "Ford": 49,
+      "Peugeot": 55,
+      "Ford": 50,
       "Opel": 46,
       "Fiat": 44,
+      "XPeng": 44,
       "Dacia": 37,
       "Citroen": 34,
+      "BYD": 33,
+      "Kia": 29,
+      "Honda": 28,
       "SEAT": 28,
-      "XPeng": 28,
-      "Kia": 27,
       "Tesla": 26,
-      "Toyota": 25,
-      "Honda": 24,
+      "Toyota": 26,
       "Hyundai": 22,
-      "BYD": 20,
+      "KGM": 21,
       "Cupra": 20,
-      "KGM": 20,
       "Alfa Romeo": 17,
       "DS Automobiles": 17,
-      "Nissan": 15,
-      "Mazda": 14,
-      "Forthing": 13,
+      "Forthing": 17,
+      "Mazda": 17,
+      "Nissan": 16,
       "MG": 12,
       "EXEED": 11,
       "Leapmotor": 10,
       "Jeep": 9,
+      "Mitsubishi": 9,
       "smart": 9,
       "Chery": 8,
-      "Mitsubishi": 8,
+      "JAECOO": 8,
       "Abarth": 6,
-      "JAECOO": 6,
       "NIO": 6,
       "Geely": 5,
       "Suzuki": 5,
       "OMODA": 4,
+      "Forthing (DFM)": 3,
       "Lancia": 3,
       "Lotus": 3,
       "GAC": 2,
@@ -351,13 +352,13 @@
       "Polestar": 1
     },
     "sqlite_table_counts": {
-      "manufacturers": 51,
-      "models": 286,
-      "configurations": 1297,
-      "spec_assertions": 3967,
-      "market_observations": 870,
+      "manufacturers": 52,
+      "models": 295,
+      "configurations": 1352,
+      "spec_assertions": 4156,
+      "market_observations": 890,
       "quarantine_notices": 626,
-      "conflicts": 77,
+      "conflicts": 117,
       "family_gaps": 1,
       "identifier_observations": 0,
       "configuration_identifier_links": 0,
@@ -10110,6 +10111,101 @@
       "identifiers": []
     },
     {
+      "config_id": "byd.atto-3.design.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "ATTO 3",
+      "model_slug": "atto-3",
+      "generation": null,
+      "variant": "Design",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 60.4,
+        "wltp_consumption_kwh_100km": 16.0,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 420.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1750.0,
+        "gross_vehicle_weight_kg": 2160.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "336:QWC-20261212-ATTO3-DESIGN",
+        "battery_unspecified_kwh": "336:QWC-20261212-ATTO3-DESIGN",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-ATTO3-DESIGN",
+        "wltp_range_km": "336:QWC-20261212-ATTO3-DESIGN",
+        "curb_weight_kg": "336:QWC-20261212-ATTO3-DESIGN",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-ATTO3-DESIGN"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 60.4,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 420.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1750.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2160.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO3-DESIGN"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "336:QWC-20261212-ATTO3-DESIGN"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 90,
+      "identifiers": []
+    },
+    {
       "config_id": "byd.atto-2.active.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BYD",
@@ -10121,29 +10217,33 @@
       "trim": null,
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_peak_power_kw": 130.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
+        "battery_unspecified_kwh": 45.12,
         "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 312.0,
         "measured_range_km": null,
         "at_own_weight_kg": 1570.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "curb_weight_kg": 1570.0,
+        "gross_vehicle_weight_kg": 1980.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "148:NX-148-9",
         "wltp_range_km": "148:NX-148-9",
-        "at_own_weight_kg": "148:NX-148-9"
+        "at_own_weight_kg": "148:NX-148-9",
+        "electric_peak_power_kw": "336:QWC-20261212-ATTO2-ACTIVE",
+        "battery_unspecified_kwh": "336:QWC-20261212-ATTO2-ACTIVE",
+        "curb_weight_kg": "336:QWC-20261212-ATTO2-ACTIVE",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-ATTO2-ACTIVE"
       },
       "spec_assertions": [
         {
@@ -10163,6 +10263,42 @@
           "value": 1570.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "148:NX-148-9"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 130.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 45.12,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 312.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1570.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1980.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-ATTO2-ACTIVE"
         }
       ],
       "conflicts": [],
@@ -10180,7 +10316,8 @@
         }
       ],
       "provenance": [
-        "148:NX-148-9"
+        "148:NX-148-9",
+        "336:QWC-20261212-ATTO2-ACTIVE"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -10191,8 +10328,10 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
       "model_year_to": null,
-      "merged_from": [],
-      "completeness_score": 75,
+      "merged_from": [
+        "byd.atto-2.active.fwd.bev"
+      ],
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -10612,6 +10751,86 @@
       "identifiers": []
     },
     {
+      "config_id": "byd.dolphin.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Dolphin",
+      "model_slug": "dolphin",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 150.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 427.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "332:NX-332-0",
+        "wltp_range_km": "332:NX-332-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-0"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 427.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-0"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-1"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 427.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-1"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-0",
+        "332:NX-332-1"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
       "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "BYD",
@@ -10711,6 +10930,461 @@
       "identifiers": []
     },
     {
+      "config_id": "byd.dolphin-g-dm-i.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Dolphin G DM-i",
+      "model_slug": "dolphin-g-dm-i",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 156.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 105.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "332:NX-332-2",
+        "system_power_kw": "332:NX-332-3"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 105.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-2"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 156.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-3"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 105.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-3"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 156.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-4"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 156.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-5"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-2",
+        "332:NX-332-3",
+        "332:NX-332-4",
+        "332:NX-332-5"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Dolphin Surf",
+      "model_slug": "dolphin-surf",
+      "generation": null,
+      "variant": "Active 30 kWh",
+      "trim": "Active 30 kWh",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 35.0,
+        "electric_peak_power_kw": 65.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 30.0,
+        "wltp_consumption_kwh_100km": 15.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 220.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1294.0,
+        "gross_vehicle_weight_kg": 1638.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-DSURF-ACTIVE",
+        "electric_peak_power_kw": "336:QWC-20261212-DSURF-ACTIVE",
+        "battery_unspecified_kwh": "336:QWC-20261212-DSURF-ACTIVE",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-DSURF-ACTIVE",
+        "wltp_range_km": "336:QWC-20261212-DSURF-ACTIVE",
+        "curb_weight_kg": "336:QWC-20261212-DSURF-ACTIVE",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-DSURF-ACTIVE"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 35.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 65.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 30.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 220.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1294.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1638.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-ACTIVE"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 30.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "195:NX-195-0"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 22890.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-13",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 17990.0,
+          "currency": "EUR",
+          "price_basis": "promo_cash",
+          "price_date": "2026-12-05",
+          "source_id": "NEXUS #195",
+          "source_ids": [
+            "NEXUS #195"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-DSURF-ACTIVE",
+        "195:NX-195-0"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin-surf.active-30-kwh.bev",
+        "byd.dolphin-surf.active-30-kwh.fwd.my2026.bev"
+      ],
+      "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-43-2-kwh.fwd.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Dolphin Surf",
+      "model_slug": "dolphin-surf",
+      "generation": null,
+      "variant": "Boost 43.2 kWh",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 35.0,
+        "electric_peak_power_kw": 65.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 43.2,
+        "wltp_consumption_kwh_100km": 15.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 322.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1370.0,
+        "gross_vehicle_weight_kg": 1714.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-DSURF-BOOST",
+        "electric_peak_power_kw": "336:QWC-20261212-DSURF-BOOST",
+        "battery_unspecified_kwh": "336:QWC-20261212-DSURF-BOOST",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-DSURF-BOOST",
+        "wltp_range_km": "336:QWC-20261212-DSURF-BOOST",
+        "curb_weight_kg": "336:QWC-20261212-DSURF-BOOST",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-DSURF-BOOST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 35.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 65.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 43.2,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.6,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 322.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1370.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1714.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-BOOST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 25890.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-13",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-DSURF-BOOST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin-surf.boost-43-2-kwh.fwd.my2026.bev"
+      ],
+      "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.dolphin-surf.comfort-43-2-kwh.fwd.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Dolphin Surf",
+      "model_slug": "dolphin-surf",
+      "generation": null,
+      "variant": "Comfort 43.2 kWh",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 60.0,
+        "electric_peak_power_kw": 115.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 43.2,
+        "wltp_consumption_kwh_100km": 16.0,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 310.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1390.0,
+        "gross_vehicle_weight_kg": 1734.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-DSURF-COMFORT",
+        "electric_peak_power_kw": "336:QWC-20261212-DSURF-COMFORT",
+        "battery_unspecified_kwh": "336:QWC-20261212-DSURF-COMFORT",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-DSURF-COMFORT",
+        "wltp_range_km": "336:QWC-20261212-DSURF-COMFORT",
+        "curb_weight_kg": "336:QWC-20261212-DSURF-COMFORT",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-DSURF-COMFORT"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 60.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 115.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 43.2,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 310.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1390.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1734.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-DSURF-COMFORT"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 28390.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-13",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-DSURF-COMFORT"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": 2026,
+      "model_year_to": null,
+      "merged_from": [
+        "byd.dolphin-surf.comfort-43-2-kwh.fwd.my2026.bev"
+      ],
+      "completeness_score": 100,
+      "identifiers": []
+    },
+    {
       "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BYD",
@@ -10775,78 +11449,6 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 50,
-      "identifiers": []
-    },
-    {
-      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BYD",
-      "make_slug": "byd",
-      "model": "Dolphin Surf",
-      "model_slug": "dolphin-surf",
-      "generation": null,
-      "variant": "Active 30 kWh",
-      "trim": "Active 30 kWh",
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": 30.0,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "battery_unspecified_kwh": "195:NX-195-0"
-      },
-      "spec_assertions": [
-        {
-          "field": "battery_unspecified_kwh",
-          "value": 30.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "195:NX-195-0"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "price_value": 17990.0,
-          "currency": "EUR",
-          "price_basis": "promo_cash",
-          "price_date": "2026-12-05",
-          "source_id": "NEXUS #195",
-          "source_ids": [
-            "NEXUS #195"
-          ]
-        }
-      ],
-      "provenance": [
-        "195:NX-195-0"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "model_year_from": null,
-      "model_year_to": null,
-      "merged_from": [],
-      "completeness_score": 45,
       "identifiers": []
     },
     {
@@ -11158,6 +11760,221 @@
         "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev"
       ],
       "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.seal.standard.sedan-4-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Seal",
+      "model_slug": "seal",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Sedan (4-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 230.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 570.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "332:NX-332-6",
+        "wltp_range_km": "332:NX-332-6"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 230.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-6"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 570.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-6"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 390.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-7"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 520.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-7"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 230.0,
+          "kept_source": "332:NX-332-6",
+          "conflicting_value": 390.0,
+          "conflicting_source": "332:NX-332-7"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 570.0,
+          "kept_source": "332:NX-332-6",
+          "conflicting_value": 520.0,
+          "conflicting_source": "332:NX-332-7"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-6",
+        "332:NX-332-7"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.seal.design-rwd.sedan.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Seal",
+      "model_slug": "seal",
+      "generation": null,
+      "variant": "Design (RWD)",
+      "trim": "Design (RWD)",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 230.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "333:byd.seal.at.design"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 230.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:byd.seal.at.design"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:byd.seal.at.design"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.seal.excellence-awd.sedan.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Seal",
+      "model_slug": "seal",
+      "generation": null,
+      "variant": "Excellence (AWD)",
+      "trim": "Excellence (AWD)",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 390.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "333:byd.seal.at.excellence"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 390.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:byd.seal.at.excellence"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:byd.seal.at.excellence"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 35,
       "identifiers": []
     },
     {
@@ -11628,6 +12445,275 @@
       "identifiers": []
     },
     {
+      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Sealion 7",
+      "model_slug": "sealion-7",
+      "generation": null,
+      "variant": "Comfort",
+      "trim": "Comfort",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": "SUV-coupe",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 482.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "333:byd.sealion-7.de.comfort"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 482.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:byd.sealion-7.de.comfort"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:byd.sealion-7.de.comfort"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.sealion-7.design.suv-coupe.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Sealion 7",
+      "model_slug": "sealion-7",
+      "generation": null,
+      "variant": "Design",
+      "trim": "Design",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": "SUV-coupe",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 456.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "333:byd.sealion-7.de.design"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 456.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:byd.sealion-7.de.design"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:byd.sealion-7.de.design"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Sealion 7",
+      "model_slug": "sealion-7",
+      "generation": null,
+      "variant": "Excellence",
+      "trim": "Excellence",
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": "SUV-coupe",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 502.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "333:byd.sealion-7.de.excellence"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 502.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:byd.sealion-7.de.excellence"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:byd.sealion-7.de.excellence"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.sealion-7.standard.suv-coupe-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Sealion 7",
+      "model_slug": "sealion-7",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV Coupe (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 482.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "332:NX-332-8"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 482.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-8"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 456.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-9"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 502.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-10"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "wltp_range_km",
+          "kept_value": 482.0,
+          "kept_source": "332:NX-332-8",
+          "conflicting_value": 456.0,
+          "conflicting_source": "332:NX-332-9"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 482.0,
+          "kept_source": "332:NX-332-8",
+          "conflicting_value": 502.0,
+          "conflicting_source": "332:NX-332-10"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-8",
+        "332:NX-332-9",
+        "332:NX-332-10"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 15,
+      "identifiers": []
+    },
+    {
       "config_id": "byd.shark-dmo.standard.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BYD",
@@ -11688,6 +12774,120 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 20,
+      "identifiers": []
+    },
+    {
+      "config_id": "byd.tang.flagship.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BYD",
+      "make_slug": "byd",
+      "model": "Tang",
+      "model_slug": "tang",
+      "generation": null,
+      "variant": "Flagship",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 130.0,
+        "electric_peak_power_kw": 380.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 108.8,
+        "wltp_consumption_kwh_100km": 24.0,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 530.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2630.0,
+        "gross_vehicle_weight_kg": 3205.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-TANG-FLAGSHIP",
+        "electric_peak_power_kw": "336:QWC-20261212-TANG-FLAGSHIP",
+        "battery_unspecified_kwh": "336:QWC-20261212-TANG-FLAGSHIP",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-TANG-FLAGSHIP",
+        "wltp_range_km": "336:QWC-20261212-TANG-FLAGSHIP",
+        "curb_weight_kg": "336:QWC-20261212-TANG-FLAGSHIP",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-TANG-FLAGSHIP"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 130.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 380.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 108.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 24.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 530.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2630.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3205.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-TANG-FLAGSHIP"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 72000.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-TANG-FLAGSHIP"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -26606,6 +27806,70 @@
       "identifiers": []
     },
     {
+      "config_id": "ford.courier.standard.mpv-van.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Ford",
+      "make_slug": "ford",
+      "model": "Courier",
+      "model_slug": "courier",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "MPV / Van",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 296.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "318:NX-318-5"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 296.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-5"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 296.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-6"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "318:NX-318-5",
+        "318:NX-318-6"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 15,
+      "identifiers": []
+    },
+    {
       "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Ford",
@@ -31426,6 +32690,63 @@
       "identifiers": []
     },
     {
+      "config_id": "forthing.4er.vollausstattung-single-all-in-specification.mpv-7-seat-crossover-van.phev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing",
+      "make_slug": "forthing",
+      "model": "4er",
+      "model_slug": "4er",
+      "generation": null,
+      "variant": "Vollausstattung (single all-in specification)",
+      "trim": "Vollausstattung (single all-in specification)",
+      "model_year": null,
+      "powertrain": "PHEV",
+      "drivetrain": null,
+      "body_style": "MPV / 7-seat crossover-van",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 173.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "333:forthing.4er.at.u-tour-phev"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 173.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.4er.at.u-tour-phev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:forthing.4er.at.u-tour-phev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": []
+    },
+    {
       "config_id": "forthing.4er-crossover.vollausstattung.my2026.unknown",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Forthing",
@@ -31721,6 +33042,84 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "forthing.5er.single-specification.compact-suv.erev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing",
+      "make_slug": "forthing",
+      "model": "5er",
+      "model_slug": "5er",
+      "generation": null,
+      "variant": "single specification",
+      "trim": "single specification",
+      "model_year": null,
+      "powertrain": "EREV",
+      "drivetrain": null,
+      "body_style": "compact SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 120.0,
+        "combustion_power_kw": 72.0,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 17.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1885.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "333:forthing.5er.at.reev",
+        "combustion_power_kw": "333:forthing.5er.at.reev",
+        "wltp_consumption_kwh_100km": "333:forthing.5er.at.reev",
+        "curb_weight_kg": "333:forthing.5er.at.reev"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 120.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.5er.at.reev"
+        },
+        {
+          "field": "combustion_power_kw",
+          "value": 72.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.5er.at.reev"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.5er.at.reev"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1885.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.5er.at.reev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:forthing.5er.at.reev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 75,
       "identifiers": []
     },
     {
@@ -32270,6 +33669,148 @@
       "identifiers": []
     },
     {
+      "config_id": "forthing.9er.single-specification.7-seat-van-mpv.phev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing",
+      "make_slug": "forthing",
+      "model": "9er",
+      "model_slug": "9er",
+      "generation": null,
+      "variant": "single specification",
+      "trim": "single specification",
+      "model_year": null,
+      "powertrain": "PHEV",
+      "drivetrain": null,
+      "body_style": "7-seat van/MPV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 200.0,
+        "combustion_power_kw": 110.0,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 17.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2490.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "333:forthing.9er.at.phev",
+        "combustion_power_kw": "333:forthing.9er.at.phev",
+        "wltp_consumption_kwh_100km": "333:forthing.9er.at.phev",
+        "curb_weight_kg": "333:forthing.9er.at.phev"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 200.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.phev"
+        },
+        {
+          "field": "combustion_power_kw",
+          "value": 110.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.phev"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.phev"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2490.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.phev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:forthing.9er.at.phev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 75,
+      "identifiers": []
+    },
+    {
+      "config_id": "forthing.9er.single-specification.7-seat-van-mpv.hev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing",
+      "make_slug": "forthing",
+      "model": "9er",
+      "model_slug": "9er",
+      "generation": null,
+      "variant": "single specification",
+      "trim": "single specification",
+      "model_year": null,
+      "powertrain": "HEV",
+      "drivetrain": null,
+      "body_style": "7-seat van/MPV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 180.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2195.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "333:forthing.9er.at.hev",
+        "curb_weight_kg": "333:forthing.9er.at.hev"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 180.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.hev"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2195.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "333:forthing.9er.at.hev"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "333:forthing.9er.at.hev"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 50,
+      "identifiers": []
+    },
+    {
       "config_id": "forthing.9er.eu-2026.9-hev-1-5l-turbo-gdi.fwd.my2026.hev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Forthing",
@@ -32429,6 +33970,247 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
+      "identifiers": []
+    },
+    {
+      "config_id": "forthing-dfm.5er.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing (DFM)",
+      "make_slug": "forthing-dfm",
+      "model": "5er",
+      "model_slug": "5er",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 120.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 186.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1885.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "332:NX-332-11",
+        "wltp_range_km": "332:NX-332-11",
+        "curb_weight_kg": "332:NX-332-11"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 120.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-11"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 186.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-11"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1885.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-11"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 200.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-12"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 501.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-12"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 120.0,
+          "kept_source": "332:NX-332-11",
+          "conflicting_value": 200.0,
+          "conflicting_source": "332:NX-332-12"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 186.0,
+          "kept_source": "332:NX-332-11",
+          "conflicting_value": 501.0,
+          "conflicting_source": "332:NX-332-12"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-11",
+        "332:NX-332-12"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 55,
+      "identifiers": []
+    },
+    {
+      "config_id": "forthing-dfm.7er.standard.sedan-fastback-4-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing (DFM)",
+      "make_slug": "forthing-dfm",
+      "model": "7er",
+      "model_slug": "7er",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Sedan / Fastback (4/5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 154.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 130.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1885.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "332:NX-332-13",
+        "wltp_range_km": "332:NX-332-13",
+        "curb_weight_kg": "332:NX-332-13"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 154.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-13"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 130.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-13"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1885.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-13"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-13"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 55,
+      "identifiers": []
+    },
+    {
+      "config_id": "forthing-dfm.9er.standard.mpv-van-5-door-7-seater.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Forthing (DFM)",
+      "make_slug": "forthing-dfm",
+      "model": "9er",
+      "model_slug": "9er",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "MPV / Van (5-door, 7-seater)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 200.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 145.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 2490.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "332:NX-332-14",
+        "wltp_range_km": "332:NX-332-14",
+        "curb_weight_kg": "332:NX-332-14"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 200.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-14"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 145.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-14"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2490.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "332:NX-332-14"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "332:NX-332-14"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 55,
       "identifiers": []
     },
     {
@@ -33320,6 +35102,77 @@
       "identifiers": []
     },
     {
+      "config_id": "honda.cr-v.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Honda",
+      "make_slug": "honda",
+      "model": "CR-V",
+      "model_slug": "cr-v",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 135.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-10"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 135.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-10"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 135.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-11"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 135.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-12"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-10",
+        "317:NX-317-11",
+        "317:NX-317-12"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
       "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
@@ -34002,6 +35855,70 @@
       "identifiers": []
     },
     {
+      "config_id": "honda.civic.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Honda",
+      "make_slug": "honda",
+      "model": "Civic",
+      "model_slug": "civic",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 135.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-5"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 135.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-5"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 135.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-6"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-5",
+        "317:NX-317-6"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
       "config_id": "honda.civic.fk-10th-gen-hatchback-discontinued-historical.1-0-vtec-turbo-6mt-cvt.fwd.my2024.ice",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Honda",
@@ -34558,6 +36475,70 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "honda.hr-v.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Honda",
+      "make_slug": "honda",
+      "model": "HR-V",
+      "model_slug": "hr-v",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 96.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-8"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 96.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-8"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 96.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-9"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-8",
+        "317:NX-317-9"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
       "identifiers": []
     },
     {
@@ -35172,6 +37153,63 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "honda.jazz.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Honda",
+      "make_slug": "honda",
+      "model": "Jazz",
+      "model_slug": "jazz",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 90.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-7"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 90.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-7"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-7"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
       "identifiers": []
     },
     {
@@ -36659,6 +38697,248 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
+      "identifiers": []
+    },
+    {
+      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "JAECOO",
+      "make_slug": "jaecoo",
+      "model": "5",
+      "model_slug": "5",
+      "generation": null,
+      "variant": "BEV Comfort-Line",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 67.0,
+        "electric_peak_power_kw": 155.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.9,
+        "battery_gross_kwh": 61.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 402.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1785.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2185.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-JAECOO5-COMFORT",
+        "electric_peak_power_kw": "336:QWC-20261212-JAECOO5-COMFORT",
+        "battery_usable_kwh": "336:QWC-20261212-JAECOO5-COMFORT",
+        "battery_gross_kwh": "336:QWC-20261212-JAECOO5-COMFORT",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-JAECOO5-COMFORT",
+        "wltp_range_km": "336:QWC-20261212-JAECOO5-COMFORT",
+        "at_own_weight_kg": "336:QWC-20261212-JAECOO5-COMFORT",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-JAECOO5-COMFORT"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 67.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 155.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 61.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 402.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1785.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2185.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-COMFORT"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 30990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-JAECOO5-COMFORT"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "jaecoo.5.bev-premium-line.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "JAECOO",
+      "make_slug": "jaecoo",
+      "model": "5",
+      "model_slug": "5",
+      "generation": null,
+      "variant": "BEV Premium-Line",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 67.0,
+        "electric_peak_power_kw": 155.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.9,
+        "battery_gross_kwh": 61.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 402.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1785.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2185.0
+      },
+      "spec_provenance": {
+        "electric_continuous_power_kw": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "electric_peak_power_kw": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "battery_usable_kwh": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "battery_gross_kwh": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "wltp_consumption_kwh_100km": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "wltp_range_km": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "at_own_weight_kg": "336:QWC-20261212-JAECOO5-PREMIUM",
+        "gross_vehicle_weight_kg": "336:QWC-20261212-JAECOO5-PREMIUM"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 67.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 155.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.9,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "battery_gross_kwh",
+          "value": 61.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 402.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1785.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2185.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "336:QWC-20261212-JAECOO5-PREMIUM"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 32990.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "source_id": "NEXUS #336",
+          "source_ids": [
+            "NEXUS #336"
+          ]
+        }
+      ],
+      "provenance": [
+        "336:QWC-20261212-JAECOO5-PREMIUM"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -38645,6 +40925,63 @@
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED"
       ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "kgm.actyon.standard.suv-5-door.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "KGM",
+      "make_slug": "kgm",
+      "model": "Actyon",
+      "model_slug": "actyon",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 1.83,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "319:NX-319-2"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 1.83,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "319:NX-319-2"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "319:NX-319-2"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -41279,6 +43616,261 @@
       "identifiers": []
     },
     {
+      "config_id": "kia.ev6.standard.crossover-suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV6",
+      "model_slug": "ev6",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Crossover SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 125.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 428.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "329:NX-329-0",
+        "wltp_range_km": "329:NX-329-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 125.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-0"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 428.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-0"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 125.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-1"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 428.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-1"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 168.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-2"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 582.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-2"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 168.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-3"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 560.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-3"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 239.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-4"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 522.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-4"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 239.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-5"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 522.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-5"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 448.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-6"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 450.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-6"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 168.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "331:NX-331-0"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 239.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "331:NX-331-1"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 239.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "331:NX-331-2"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 168.0,
+          "conflicting_source": "329:NX-329-2"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 428.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 582.0,
+          "conflicting_source": "329:NX-329-2"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 168.0,
+          "conflicting_source": "329:NX-329-3"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 428.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 560.0,
+          "conflicting_source": "329:NX-329-3"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 239.0,
+          "conflicting_source": "329:NX-329-4"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 428.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 522.0,
+          "conflicting_source": "329:NX-329-4"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 239.0,
+          "conflicting_source": "329:NX-329-5"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 428.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 522.0,
+          "conflicting_source": "329:NX-329-5"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 448.0,
+          "conflicting_source": "329:NX-329-6"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 428.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 450.0,
+          "conflicting_source": "329:NX-329-6"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 168.0,
+          "conflicting_source": "331:NX-331-0"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 239.0,
+          "conflicting_source": "331:NX-331-1"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 125.0,
+          "kept_source": "329:NX-329-0",
+          "conflicting_value": 239.0,
+          "conflicting_source": "331:NX-331-2"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "329:NX-329-0",
+        "329:NX-329-1",
+        "329:NX-329-2",
+        "329:NX-329-3",
+        "329:NX-329-4",
+        "329:NX-329-5",
+        "329:NX-329-6",
+        "331:NX-331-0",
+        "331:NX-331-1",
+        "331:NX-331-2"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
       "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Kia",
@@ -41739,6 +44331,106 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 70,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.niro.standard.crossover-suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "Niro",
+      "model_slug": "niro",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Crossover SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 101.5,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 460.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "329:NX-329-7",
+        "wltp_range_km": "329:NX-329-8"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 101.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-7"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 125.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-8"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 460.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-8"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 101.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-0"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 101.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-1"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 101.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-2"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 101.5,
+          "kept_source": "329:NX-329-7",
+          "conflicting_value": 125.8,
+          "conflicting_source": "329:NX-329-8"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "329:NX-329-7",
+        "329:NX-329-8",
+        "330:NX-330-0",
+        "330:NX-330-1",
+        "330:NX-330-2"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 40,
       "identifiers": []
     },
     {
@@ -45404,6 +48096,147 @@
       "identifiers": []
     },
     {
+      "config_id": "mazda.3.standard.hatchback-5-door-fastback-4-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "3",
+      "model_slug": "3",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door) / Fastback (4-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 137.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1461.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-15",
+        "curb_weight_kg": "317:NX-317-15"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 137.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-15"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1461.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-15"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-15"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
+      "config_id": "mazda.3.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "3",
+      "model_slug": "3",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 103.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": 1419.0,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-13",
+        "curb_weight_kg": "317:NX-317-13"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 103.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-13"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1419.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-13"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 103.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-14"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 1419.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-14"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-13",
+        "317:NX-317-14"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 40,
+      "identifiers": []
+    },
+    {
       "config_id": "mazda.3.bp-4th-gen-2021-present-my2025-2026.mazda3-2-0-e-skyactiv-x-186-m-hybrid-fwd-awd-6mt-6at.my2026.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mazda",
@@ -46490,6 +49323,105 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "mazda.cx-5.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "CX-5",
+      "model_slug": "cx-5",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 104.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-16"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-16"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-17"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-18"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-19"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-20"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-21"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-22"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-16",
+        "317:NX-317-17",
+        "317:NX-317-18",
+        "317:NX-317-19",
+        "317:NX-317-20",
+        "317:NX-317-21",
+        "317:NX-317-22"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
       "identifiers": []
     },
     {
@@ -52604,6 +55536,63 @@
       "identifiers": []
     },
     {
+      "config_id": "mitsubishi.asx.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mitsubishi",
+      "make_slug": "mitsubishi",
+      "model": "ASX",
+      "model_slug": "asx",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 116.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-23"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 116.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-23"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-23"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
       "config_id": "mitsubishi.asx.rjb-2nd-gen-launch-early-facelift-petrol-mhev-discontinued-historical.1-0-turbo-67-kw-91-ps-1-3-turbo-mild-hybrid-103-kw-140-ps-116-kw-158-ps.fwd.my2024.mhev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mitsubishi",
@@ -53599,6 +56588,78 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
+      "identifiers": []
+    },
+    {
+      "config_id": "nissan.leaf.standard.crossover-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Nissan",
+      "make_slug": "nissan",
+      "model": "Leaf",
+      "model_slug": "leaf",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Crossover (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 436.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "319:NX-319-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 436.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "319:NX-319-0"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 622.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "319:NX-319-1"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "wltp_range_km",
+          "kept_value": 436.0,
+          "kept_source": "319:NX-319-0",
+          "conflicting_value": 622.0,
+          "conflicting_source": "319:NX-319-1"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "319:NX-319-0",
+        "319:NX-319-1"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 15,
       "identifiers": []
     },
     {
@@ -62753,6 +65814,290 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "peugeot.308.standard.estate-station-wagon-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Peugeot",
+      "make_slug": "peugeot",
+      "model": "308 / E-308",
+      "model_slug": "308",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Estate / Station Wagon (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 115.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "330:NX-330-10"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 115.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-10"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-11"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 144.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-12"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "331:NX-331-3"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "330:NX-330-10",
+          "conflicting_value": 107.0,
+          "conflicting_source": "330:NX-330-11"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "330:NX-330-10",
+          "conflicting_value": 144.0,
+          "conflicting_source": "330:NX-330-12"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "330:NX-330-10",
+          "conflicting_value": 107.0,
+          "conflicting_source": "331:NX-331-3"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "330:NX-330-10",
+        "330:NX-330-11",
+        "330:NX-330-12",
+        "331:NX-331-3"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
+      "config_id": "peugeot.308.standard.hatchback-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Peugeot",
+      "make_slug": "peugeot",
+      "model": "308 / E-308",
+      "model_slug": "308",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 115.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "329:NX-329-9"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 115.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-9"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-10"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "329:NX-329-11"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-3"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-4"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-5"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 107.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-6"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-7"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-8"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "330:NX-330-9"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 107.0,
+          "conflicting_source": "329:NX-329-10"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 143.0,
+          "conflicting_source": "329:NX-329-11"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 107.0,
+          "conflicting_source": "330:NX-330-3"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 107.0,
+          "conflicting_source": "330:NX-330-4"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 107.0,
+          "conflicting_source": "330:NX-330-5"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 107.0,
+          "conflicting_source": "330:NX-330-6"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 143.0,
+          "conflicting_source": "330:NX-330-7"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 143.0,
+          "conflicting_source": "330:NX-330-8"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 115.0,
+          "kept_source": "329:NX-329-9",
+          "conflicting_value": 143.0,
+          "conflicting_source": "330:NX-330-9"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "329:NX-329-9",
+        "329:NX-329-10",
+        "329:NX-329-11",
+        "330:NX-330-3",
+        "330:NX-330-4",
+        "330:NX-330-5",
+        "330:NX-330-6",
+        "330:NX-330-7",
+        "330:NX-330-8",
+        "330:NX-330-9"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
       "identifiers": []
     },
     {
@@ -94026,6 +97371,113 @@
       "identifiers": []
     },
     {
+      "config_id": "toyota.c-hr.standard.suv-5-door.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Toyota",
+      "make_slug": "toyota",
+      "model": "C-HR",
+      "model_slug": "c-hr",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "SUV (5-door)",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": 103.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "system_power_kw": "317:NX-317-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "system_power_kw",
+          "value": 103.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-0"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 103.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-1"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 145.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-2"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 145.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-3"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 164.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "317:NX-317-4"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "system_power_kw",
+          "kept_value": 103.0,
+          "kept_source": "317:NX-317-0",
+          "conflicting_value": 145.0,
+          "conflicting_source": "317:NX-317-2"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 103.0,
+          "kept_source": "317:NX-317-0",
+          "conflicting_value": 145.0,
+          "conflicting_source": "317:NX-317-3"
+        },
+        {
+          "field": "system_power_kw",
+          "kept_value": 103.0,
+          "kept_source": "317:NX-317-0",
+          "conflicting_value": 164.0,
+          "conflicting_source": "317:NX-317-4"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "317:NX-317-0",
+        "317:NX-317-1",
+        "317:NX-317-2",
+        "317:NX-317-3",
+        "317:NX-317-4"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 25,
+      "identifiers": []
+    },
+    {
       "config_id": "toyota.corolla.standard.hev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Toyota",
@@ -99907,6 +103359,120 @@
       "identifiers": []
     },
     {
+      "config_id": "volkswagen.polo.standard.hatchback.unknown",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volkswagen",
+      "make_slug": "volkswagen",
+      "model": "Polo",
+      "model_slug": "polo",
+      "generation": null,
+      "variant": "Standard",
+      "trim": null,
+      "model_year": null,
+      "powertrain": null,
+      "drivetrain": null,
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 217.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "wltp_range_km": "318:NX-318-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "wltp_range_km",
+          "value": 217.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-0"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 295.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-1"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 298.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-2"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 298.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-3"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 294.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "318:NX-318-4"
+        }
+      ],
+      "conflicts": [
+        {
+          "field": "wltp_range_km",
+          "kept_value": 217.0,
+          "kept_source": "318:NX-318-0",
+          "conflicting_value": 295.0,
+          "conflicting_source": "318:NX-318-1"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 217.0,
+          "kept_source": "318:NX-318-0",
+          "conflicting_value": 298.0,
+          "conflicting_source": "318:NX-318-2"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 217.0,
+          "kept_source": "318:NX-318-0",
+          "conflicting_value": 298.0,
+          "conflicting_source": "318:NX-318-3"
+        },
+        {
+          "field": "wltp_range_km",
+          "kept_value": 217.0,
+          "kept_source": "318:NX-318-0",
+          "conflicting_value": 294.0,
+          "conflicting_source": "318:NX-318-4"
+        }
+      ],
+      "market_observations": [],
+      "provenance": [
+        "318:NX-318-0",
+        "318:NX-318-1",
+        "318:NX-318-2",
+        "318:NX-318-3",
+        "318:NX-318-4"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 15,
+      "identifiers": []
+    },
+    {
       "config_id": "volkswagen.polo.polo-vi-facelift-ae-ab-09-2021.4me-tsi-70-kw-95-ps-manual.unknown",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Volkswagen",
@@ -103538,6 +107104,222 @@
       "identifiers": []
     },
     {
+      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G6 (facelift)",
+      "model_slug": "g6-facelift",
+      "generation": null,
+      "variant": "AWD Performance",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD (Allrad; front induction + rear PMSM)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 80.8,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-2"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 80.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-2"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 51600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-2"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G6 (facelift)",
+      "model_slug": "g6-facelift",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD (Heck)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 80.8,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-1"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 80.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-1"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-1"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G6 (facelift)",
+      "model_slug": "g6-facelift",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD (Heck)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 68.5,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-0"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 68.5,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-0"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-0"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
       "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "XPeng",
@@ -104491,6 +108273,558 @@
         "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev"
       ],
       "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (new generation)",
+      "model_slug": "g9-new-generation",
+      "generation": null,
+      "variant": "AWD Performance",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD (front induction + rear PMSM)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 93.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-5"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 93.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-5"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-5"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-long-range.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (new generation)",
+      "model_slug": "g9-new-generation",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 93.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-4"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 93.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-4"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-4"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (new generation)",
+      "model_slug": "g9-new-generation",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD (Heckantrieb)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 79.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-3"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 79.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-3"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-3"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.awd-performance.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (previous edition)",
+      "model_slug": "g9-previous-edition",
+      "generation": null,
+      "variant": "AWD Performance",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 93.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-8"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 93.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-8"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-8"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-long-range.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (previous edition)",
+      "model_slug": "g9-previous-edition",
+      "generation": null,
+      "variant": "RWD Long Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 93.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-7"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 93.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-7"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-7"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-standard-range.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 (previous edition)",
+      "model_slug": "g9-previous-edition",
+      "generation": null,
+      "variant": "RWD Standard Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 79.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-6"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 79.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-6"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-6"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.awd-performance.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 first generation (pre-facelift)",
+      "model_slug": "g9-first-generation-pre-facelift",
+      "generation": null,
+      "variant": "AWD Performance",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 98.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "302:DRAGON_XPENG_G9G1_AWD"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 98.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "302:DRAGON_XPENG_G9G1_AWD"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "302:DRAGON_XPENG_G9G1_AWD"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 35,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "G9 first generation (pre-facelift)",
+      "model_slug": "g9-first-generation-pre-facelift",
+      "generation": null,
+      "variant": "RWD Long Range (AUTONOMIE ETENDUE)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 98.0,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "302:DRAGON_XPENG_G9G1_LONG"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 98.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "302:DRAGON_XPENG_G9G1_LONG"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [],
+      "provenance": [
+        "302:DRAGON_XPENG_G9G1_LONG"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 35,
       "identifiers": []
     },
     {
@@ -105837,6 +110171,366 @@
         "xpeng.l03.d03v.standard-range.rwd.my2026.bev"
       ],
       "completeness_score": 100,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.long-range.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "L03 (D03V)",
+      "model_slug": "l03-d03v",
+      "generation": null,
+      "variant": "Long Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 71.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-10"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 71.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-10"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-10"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "L03 (D03V)",
+      "model_slug": "l03-d03v",
+      "generation": null,
+      "variant": "Performance",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD (Allrad value centered at 424 between Perf(378) and Ultra(454) = merged Perf+Ultra cell covering both)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 71.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-11"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 71.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-11"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 41600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-11"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance-ultra.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "L03 (D03V)",
+      "model_slug": "l03-d03v",
+      "generation": null,
+      "variant": "Performance Ultra",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 71.1,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-12"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 71.1,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-12"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 46600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-12"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "L03 (D03V)",
+      "model_slug": "l03-d03v",
+      "generation": null,
+      "variant": "PowerX Long Range (EREV)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD (EREV)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 37.2,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-13"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 37.2,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-13"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 38600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-13"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
+      "identifiers": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "XPeng",
+      "make_slug": "xpeng",
+      "model": "L03 (D03V)",
+      "model_slug": "l03-d03v",
+      "generation": null,
+      "variant": "Standard Range",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD (Heckantrieb, merged Std+Long)",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": 58.2,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "battery_gross_kwh": "301:NX-301-9"
+      },
+      "spec_assertions": [
+        {
+          "field": "battery_gross_kwh",
+          "value": 58.2,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "301:NX-301-9"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 35600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
+        }
+      ],
+      "provenance": [
+        "301:NX-301-9"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "model_year_from": null,
+      "model_year_to": null,
+      "merged_from": [],
+      "completeness_score": 45,
       "identifiers": []
     },
     {

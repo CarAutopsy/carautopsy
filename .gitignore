@@ -59,3 +59,7 @@ data/index/
 # WO-1d: local evidence artifacts (hashes go in the register, bytes stay local)
 data/evidence-artifacts/
 .shadow/
+
+# NEXUS fetcher caches: payload bytes stay out of CarAutopsy (locators only)
+data/inventory/nexus_all_issues_cache.json
+data/inventory/nexus_payload_cache.json

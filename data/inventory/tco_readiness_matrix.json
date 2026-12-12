@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1297,
+  "total_configurations": 1352,
   "counts_by_segment": {
-    "European commercial": 1107,
+    "European commercial": 1162,
     "Historical research": 179,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 190,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1027,
-    "TCO_READY_AT": 4,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1080,
+    "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 4,
     "TCO_READY_DE": 72
   },
   "tco_ready_by_powertrain": {
-    "BEV": 75,
+    "BEV": 77,
     "HEV": 4,
     "ICE": 1
   },
@@ -3252,6 +3252,26 @@
       ]
     },
     {
+      "config_id": "byd.atto-3.design.fwd.bev",
+      "make": "BYD",
+      "model": "ATTO 3",
+      "variant": "Design",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "byd.atto-2.active.bev",
       "make": "BYD",
       "model": "Atto 2",
@@ -3263,12 +3283,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -3387,6 +3405,26 @@
       ]
     },
     {
+      "config_id": "byd.dolphin.standard.hatchback-5-door.unknown",
+      "make": "BYD",
+      "model": "Dolphin",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "byd.dolphin-g-dm-i.dm-i-2026.active-dm-super-hybrid.fwd.phev",
       "make": "BYD",
       "model": "Dolphin G DM-i",
@@ -3410,11 +3448,11 @@
       ]
     },
     {
-      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "config_id": "byd.dolphin-g-dm-i.standard.hatchback-5-door.unknown",
       "make": "BYD",
-      "model": "Dolphin Surf",
-      "variant": "Boost / Comfort 43.2 kWh",
-      "powertrain": "BEV",
+      "model": "Dolphin G DM-i",
+      "variant": "Standard",
+      "powertrain": null,
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -3422,22 +3460,72 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ]
     },
     {
-      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin Surf",
       "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-43-2-kwh.fwd.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost 43.2 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin-surf.comfort-43-2-kwh.fwd.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Comfort 43.2 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -3522,6 +3610,74 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.seal.standard.sedan-4-door.unknown",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "byd.seal.design-rwd.sedan.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.seal.excellence-awd.sedan.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
@@ -3668,6 +3824,98 @@
       ]
     },
     {
+      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.design.suv-coupe.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Design",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Excellence",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "byd.sealion-7.standard.suv-coupe-5-door.unknown",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "byd.shark-dmo.standard.phev",
       "make": "BYD",
       "model": "Shark (DMO)",
@@ -3689,6 +3937,24 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "byd.tang.flagship.awd.bev",
+      "make": "BYD",
+      "model": "Tang",
+      "variant": "Flagship",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
       ]
     },
     {
@@ -7357,6 +7623,26 @@
       ]
     },
     {
+      "config_id": "ford.courier.standard.mpv-van.unknown",
+      "make": "Ford",
+      "model": "Courier",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
       "make": "Ford",
       "model": "E-Tourneo Courier",
@@ -8431,6 +8717,30 @@
       ]
     },
     {
+      "config_id": "forthing.4er.vollausstattung-single-all-in-specification.mpv-7-seat-crossover-van.phev",
+      "make": "Forthing",
+      "model": "4er",
+      "variant": "Vollausstattung (single all-in specification)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "forthing.4er-crossover.vollausstattung.my2026.unknown",
       "make": "Forthing",
       "model": "4er (Crossover)",
@@ -8487,6 +8797,26 @@
         "supported_powertrain"
       ],
       "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing.5er.single-specification.compact-suv.erev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "single specification",
+      "powertrain": "EREV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -8609,6 +8939,53 @@
       ]
     },
     {
+      "config_id": "forthing.9er.single-specification.7-seat-van-mpv.phev",
+      "make": "Forthing",
+      "model": "9er",
+      "variant": "single specification",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "forthing.9er.single-specification.7-seat-van-mpv.hev",
+      "make": "Forthing",
+      "model": "9er",
+      "variant": "single specification",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "forthing.9er.eu-2026.9-hev-1-5l-turbo-gdi.fwd.my2026.hev",
       "make": "Forthing",
       "model": "9er",
@@ -8642,6 +9019,66 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing-dfm.5er.standard.suv-5-door.unknown",
+      "make": "Forthing (DFM)",
+      "model": "5er",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing-dfm.7er.standard.sedan-fastback-4-5-door.unknown",
+      "make": "Forthing (DFM)",
+      "model": "7er",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "forthing-dfm.9er.standard.mpv-van-5-door-7-seater.unknown",
+      "make": "Forthing (DFM)",
+      "model": "9er",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -8869,6 +9306,26 @@
       ]
     },
     {
+      "config_id": "honda.cr-v.standard.suv-5-door.unknown",
+      "make": "Honda",
+      "model": "CR-V",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
       "make": "Honda",
       "model": "CR-V",
@@ -9020,6 +9477,26 @@
       ]
     },
     {
+      "config_id": "honda.civic.standard.hatchback-5-door.unknown",
+      "make": "Honda",
+      "model": "Civic",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "honda.civic.fk-10th-gen-hatchback-discontinued-historical.1-0-vtec-turbo-6mt-cvt.fwd.my2024.ice",
       "make": "Honda",
       "model": "Civic",
@@ -9149,6 +9626,26 @@
         "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.hr-v.standard.suv-5-door.unknown",
+      "make": "Honda",
+      "model": "HR-V",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
       ]
     },
     {
@@ -9303,6 +9800,26 @@
         "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "honda.jazz.standard.hatchback-5-door.unknown",
+      "make": "Honda",
+      "model": "Jazz",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
       ]
     },
     {
@@ -9763,6 +10280,38 @@
       ]
     },
     {
+      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "variant": "BEV Comfort-Line",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "jaecoo.5.bev-premium-line.fwd.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "variant": "BEV Premium-Line",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "jaecoo.5.bev.bev",
       "make": "JAECOO",
       "model": "5",
@@ -10215,6 +10764,30 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "kgm.actyon.standard.suv-5-door.bev",
+      "make": "KGM",
+      "model": "Actyon",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -10792,6 +11365,26 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "kia.ev6.standard.crossover-suv-5-door.unknown",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
       "make": "Kia",
       "model": "EV6",
@@ -10896,6 +11489,26 @@
         "at_eur_price"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.niro.standard.crossover-suv-5-door.unknown",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
     },
     {
       "config_id": "kia.niro.de-2016-2022.gen-1-historical.fwd.crossover-suv.my2022.hev",
@@ -11726,6 +12339,46 @@
       ]
     },
     {
+      "config_id": "mazda.3.standard.hatchback-5-door-fastback-4-door.unknown",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.3.standard.hatchback-5-door.unknown",
+      "make": "Mazda",
+      "model": "3",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "mazda.3.bp-4th-gen-2021-present-my2025-2026.mazda3-2-0-e-skyactiv-x-186-m-hybrid-fwd-awd-6mt-6at.my2026.mhev",
       "make": "Mazda",
       "model": "3",
@@ -11917,6 +12570,26 @@
       "powertrain": "MHEV",
       "segment": "Historical research",
       "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-5.standard.suv-5-door.unknown",
+      "make": "Mazda",
+      "model": "CX-5",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -13259,6 +13932,26 @@
       ]
     },
     {
+      "config_id": "mitsubishi.asx.standard.suv-5-door.unknown",
+      "make": "Mitsubishi",
+      "model": "ASX",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "mitsubishi.asx.rjb-2nd-gen-launch-early-facelift-petrol-mhev-discontinued-historical.1-0-turbo-67-kw-91-ps-1-3-turbo-mild-hybrid-103-kw-140-ps-116-kw-158-ps.fwd.my2024.mhev",
       "make": "Mitsubishi",
       "model": "ASX",
@@ -13515,6 +14208,26 @@
         "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.leaf.standard.crossover-5-door.unknown",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
       ]
     },
     {
@@ -15690,6 +16403,46 @@
         "de_eur_price",
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.standard.estate-station-wagon-5-door.unknown",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.standard.hatchback-5-door.unknown",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
       ]
     },
     {
@@ -23911,6 +24664,26 @@
       ]
     },
     {
+      "config_id": "toyota.c-hr.standard.suv-5-door.unknown",
+      "make": "Toyota",
+      "model": "C-HR",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "toyota.corolla.standard.hev",
       "make": "Toyota",
       "model": "Corolla",
@@ -25839,6 +26612,26 @@
       ]
     },
     {
+      "config_id": "volkswagen.polo.standard.hatchback.unknown",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "Standard",
+      "powertrain": null,
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "volkswagen.polo.polo-vi-facelift-ae-ab-09-2021.4me-tsi-70-kw-95-ps-manual.unknown",
       "make": "Volkswagen",
       "model": "Polo",
@@ -27039,6 +27832,75 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "xpeng.g6-facelift.awd-performance.awd-allrad-front-induction-rear-pmsm.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-long-range.rwd-heck.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g6-facelift.rwd-standard-range.rwd-heck.bev",
+      "make": "XPeng",
+      "model": "G6 (facelift)",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
       "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
@@ -27144,6 +28006,192 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.awd-performance.awd-front-induction-rear-pmsm.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-long-range.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-new-generation.rwd-standard-range.rwd-heckantrieb.bev",
+      "make": "XPeng",
+      "model": "G9 (new generation)",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.awd-performance.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-long-range.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-previous-edition.rwd-standard-range.bev",
+      "make": "XPeng",
+      "model": "G9 (previous edition)",
+      "variant": "RWD Standard Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.awd-performance.bev",
+      "make": "XPeng",
+      "model": "G9 first generation (pre-facelift)",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+      "make": "XPeng",
+      "model": "G9 first generation (pre-facelift)",
+      "variant": "RWD Long Range (AUTONOMIE ETENDUE)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
@@ -27346,6 +28394,121 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "xpeng.l03-d03v.long-range.rwd.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance.awd-allrad-value-centered-at-424-between-perf-378-and-ultra-454-merged-perf-ultra-cell-covering-both.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.l03-d03v.performance-ultra.awd.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "variant": "Performance Ultra",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd-erev.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "variant": "PowerX Long Range (EREV)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "xpeng.l03-d03v.standard-range.rwd-heckantrieb-merged-std-long.bev",
+      "make": "XPeng",
+      "model": "L03 (D03V)",
+      "variant": "Standard Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
