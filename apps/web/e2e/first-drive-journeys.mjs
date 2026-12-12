@@ -88,10 +88,12 @@ await step("09-modely-missing-own-weight-blocked", blocked, async () => { await 
 await step("10-modely-longrange-matches-catalogue", (r) => (byId["tesla.model-y.juniper.long-range-rwd.bev"].markets.AT.estimate_inputs_missing.length ? blocked(r) : figures(r)) || JSON.stringify(r), async () => { await choose("tesla.model-y.juniper.long-range-rwd.bev"); return calculate(); });
 await step("11-byd-dolphin-DE-blocked", blocked, async () => { await choose(DOLPHIN, "DE"); return calculate(); });
 await step("12-byd-dolphin-DE-operator-values", figures, async () => { await choose(DOLPHIN, "DE"); await set("own_weight_kg", 1700); await set("maximum_mass_kg", 2100); await set("continuous_power_kw", 90); await set("consumption_kwh_100km", 15); return calculate(); });
-await step("13-xpeng-g6-AT-blocked", blocked, async () => { await choose(G6); return calculate(); });
+// owner 2026-12-12: a missing continuous power is prefilled from peak power, labelled derived and editable
+// (the label is checked in the catalogue: once the acknowledgement is ticked the page shows every field as adopted by the user)
+await step("13-xpeng-g6-AT-derived-power-calculates", (r) => figures(r) && /^derived: .*unverified/.test(r.label), async () => { await choose(G6); return { label: byId[G6].derived?.electric_continuous_power_kw ?? "", ...(await calculate()) }; });
 await step("14-xpeng-g6-AT-operator-values", figures, async () => { await choose(G6); await set("own_weight_kg", 2065); await set("continuous_power_kw", 110); return calculate(); });
 await step("15-xpeng-p7-DE-operator-values", figures, async () => { await choose(P7, "DE"); await set("own_weight_kg", 2100); await set("continuous_power_kw", 110); return calculate(); });
-await step("16-omoda5-DE-blocked", blocked, async () => { await choose(OMODA, "DE"); return calculate(); });
+await step("16-omoda5-DE-derived-power-calculates", (r) => figures(r) && /^derived: .*unverified/.test(r.label), async () => { await choose(OMODA, "DE"); return { label: byId[OMODA].derived?.electric_continuous_power_kw ?? "", ...(await calculate()) }; });
 await step("17-omoda5-DE-operator-values", figures, async () => { await choose(OMODA, "DE"); await set("own_weight_kg", 1785); await set("continuous_power_kw", 67); return calculate(); });
 await step("18-jaecoo5-blocker-visible", (r) => /drivetrain/.test(r.blocker) && r.noForm, async () => { await choose(JAECOO, "DE"); return { blocker: await page.locator("[data-testid=blocker]").innerText(), noForm: (await page.locator("[data-testid=inputs]").count()) === 0 }; });
 await step("19-report-a4-matches-page", (r) => r.pages === 1 && r.match.every(Boolean) && r.a4, async () => {

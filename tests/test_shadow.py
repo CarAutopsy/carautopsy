@@ -237,10 +237,42 @@ class PriceTierTests(unittest.TestCase):
         self.assertIsNone(side["values"]["at_own_weight_kg"])  # the sidecar (ledger view) is not changed
 
     def test_stated_own_weight_and_missing_curb_weight_are_left_alone(self):
-        stated = {"values": {"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, "absent": []}
-        self.assertEqual(self.G.derived_inputs(stated), ({"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, {}, []))
+        stated = {"values": {"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0, "gross_vehicle_weight_kg": 2400.0}, "absent": []}
+        self.assertEqual(self.G.derived_inputs(stated), ({"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0, "gross_vehicle_weight_kg": 2400.0}, {}, []))
         none = {"values": {"at_own_weight_kg": None, "curb_weight_kg": None}, "absent": ["own weight (statutory)"]}
         self.assertEqual(self.G.derived_inputs(none)[1:], ({}, ["own weight (statutory)"]))
+
+    def test_other_engine_inputs_are_derived_from_the_cars_own_figures_and_labelled(self):
+        # XPeng-like row: curb and gross mass stated, power and consumption derivable
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": 2115.0, "gross_vehicle_weight_kg": 2590.0,
+                           "electric_continuous_power_kw": None, "electric_peak_power_kw": 218.0,
+                           "wltp_consumption_kwh_100km": None, "battery_usable_kwh": 80.0, "wltp_range_km": 570.0},
+                "absent": ["own weight (statutory)", "continuous power", "WLTP consumption"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(absent, [])
+        self.assertEqual(values["electric_continuous_power_kw"], 109)          # 50 % of 218 kW
+        self.assertEqual(values["wltp_consumption_kwh_100km"], 16.3)           # 80 / 570 * 100 * 1.16
+        self.assertEqual(values["gross_vehicle_weight_kg"], 2590.0)            # stated value never overwritten
+        self.assertNotIn("gross_vehicle_weight_kg", derived)
+        for k in ("at_own_weight_kg", "electric_continuous_power_kw", "wltp_consumption_kwh_100km"):
+            self.assertIn("derived", derived[k]); self.assertIn("unverified", derived[k])
+        self.assertIsNone(side["values"]["electric_continuous_power_kw"])      # ledger view untouched
+
+    def test_weights_chain_from_gross_mass_only_and_unknown_battery_basis(self):
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": None, "gross_vehicle_weight_kg": 2185.0,
+                           "electric_continuous_power_kw": None, "electric_peak_power_kw": None,
+                           "wltp_consumption_kwh_100km": None, "battery_unspecified_kwh": 60.4, "wltp_range_km": None},
+                "absent": ["own weight (statutory)", "continuous power", "WLTP consumption"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual((values["curb_weight_kg"], values["at_own_weight_kg"]), (1705, 1630))   # 2185-480, then -75
+        self.assertEqual(absent, ["continuous power", "WLTP consumption"])    # no peak power, no range: still missing
+        self.assertNotIn("electric_continuous_power_kw", derived)
+
+    def test_curb_weight_gives_gross_mass_when_that_is_missing(self):
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": 1785.0, "gross_vehicle_weight_kg": None},
+                "absent": ["own weight (statutory)", "maximum permissible mass"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual((values["gross_vehicle_weight_kg"], values["at_own_weight_kg"], absent), (2265, 1710, []))
 
     def test_malformed_source_ids_do_not_crash_and_rank_lowest(self):
         bad = dict(self.obs(48990, "uvp_gross"), source_ids_json="{invalid")
