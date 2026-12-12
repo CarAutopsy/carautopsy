@@ -738,12 +738,29 @@ class PublicOnlySanitizedBranchTests(ConsolidatedInventoryTests):
         cls.conn.close()
         cls._tmp.cleanup()
 
-    _FROZEN = "the frozen audit/rosetta-public-only snapshot predates one-car-one-ID (per-year Tesla ids)"
-    @unittest.skip(_FROZEN)
-    def test_f01_unique_identities_and_generation_isolation(self) -> None: ...
+    # The frozen audit/rosetta-public-only snapshot predates one-car-one-ID, so f01/f02 assert identity
+    # isolation against that snapshot's own per-year ids instead of the merged ones.
+    # Generation isolation of the merged ledger is covered by ConsolidatedInventoryTests itself.
+    def test_f01_unique_identities_and_generation_isolation(self) -> None:
+        ids = [r[0] for r in self.conn.execute("SELECT config_id FROM configurations").fetchall()]
+        self.assertEqual(len(ids), len(set(ids)))
+        # Ensure Model 3 Highland and Pre-Highland remain distinct and unresolved observation is classified properly
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-3.pre-highland.standard-range-plus.rwd.my2021.bev'").fetchone())
+        unres = self.conn.execute("SELECT identity_status FROM configurations WHERE config_id='tesla.model-3.standard-rwd.bev'").fetchone()
+        self.assertIsNotNone(unres)
+        self.assertEqual(unres["identity_status"], "UNRESOLVED_OBSERVATION")
+        # R01: Model Y Pre-Juniper 2021 and 2024 do not collide
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2021.bev'").fetchone())
+        self.assertIsNotNone(self.conn.execute("SELECT 1 FROM configurations WHERE config_id='tesla.model-y.pre-juniper.standard-rwd.my2024.bev'").fetchone())
 
-    @unittest.skip(_FROZEN)
-    def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None: ...
+    def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
+        row = self.conn.execute(
+            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'"
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertIsNone(row["at_own_weight_kg"])
+        self.assertEqual(row["curb_weight_kg"], 1847.0)
 
 
 if __name__ == "__main__":

@@ -52,10 +52,18 @@ class RInt016IntakeTests(unittest.TestCase):
         ):
             cfg = self.by_id.get(cid)
             self.assertIsNotNone(cfg, f"Missing P1 AT GVW target {cid}")
-            # One car, one ID: the Juniper car may carry a GVW an earlier NEXUS source evidenced for it; the
-            # AT hard boundary is that the research packet itself never writes one.
+            # The AT hard boundary: the research packet itself never writes a GVW.
             self.assertFalse([a for a in cfg["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg" and a["source_kind"] == "RESEARCH PACKET PUBLIC_ONLY"], f"AT GVW must not come from the research packet for {cid}")
-            if not cid.startswith("tesla."):
+            pinned = {  # one car, one ID: the merged Juniper cars keep exactly the GVW their earlier sources evidenced
+                "tesla.model-y.juniper.long-range-rwd.bev": (2445.0, [("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.long-range-rwd")]),
+                "tesla.model-y.juniper.standard-rwd.bev": (2416.0, [("Canonical catalogue", "catalog:tesla.model-y.hinterradantrieb.rwd.json"),
+                                                             ("NEXUS PUBLIC_ONLY", "281:tesla.model-y.juniper.standard-rwd")]),
+            }
+            if cid in pinned:
+                value, sources = pinned[cid]
+                self.assertEqual(cfg["specs"]["gross_vehicle_weight_kg"], value, cid)
+                self.assertEqual(sorted((a["source_kind"], a["source_id"]) for a in cfg["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg"), sources, cid)
+            else:
                 self.assertIsNone(cfg["specs"].get("gross_vehicle_weight_kg"), cid)
 
     def test_p2_de_gvw_promotions_and_p3_de_uvp_promotions(self) -> None:
