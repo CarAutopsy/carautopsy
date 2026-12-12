@@ -23,10 +23,11 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 1100 } }
 const page = await ctx.newPage();
 const api = [];
 page.on("response", (r) => { if (r.url().includes("/api/shadow/")) api.push(`${r.request().method()} ${new URL(r.url()).pathname.replace(/[0-9a-f]{64}/, "<sha>")} ${r.status()}`); });
-const catalogue = (await (await ctx.request.get(base + "/api/shadow/configs")).json()).items;
+const configs = await (await ctx.request.get(base + "/api/shadow/configs")).json();
+const catalogue = configs.items, latestYear = Number(String(configs.as_of ?? "2026").slice(0, 4));
 const byId = Object.fromEntries(catalogue.map((i) => [i.inventory_config_id, i]));
 // Years a configuration is offered in, newest first (mirrors src/app/vehicle-selection.ts: merged rows carry a span).
-const yearsOf = (c) => { if (c.model_year_from != null) { const out = []; for (let y = c.model_year_to ?? 2026; y >= c.model_year_from; y--) out.push(String(y)); return out; }
+const yearsOf = (c) => { if (c.model_year_from != null) { const out = []; for (let y = c.model_year_to ?? latestYear; y >= c.model_year_from; y--) out.push(String(y)); return out; }
   return [c.model_year == null ? "unknown" : String(c.model_year)]; };
 const teslaCount = catalogue.filter((i) => i.make === "Tesla").length, teslaBlocked = catalogue.filter((i) => i.make === "Tesla" && !i.in_master).length;
 

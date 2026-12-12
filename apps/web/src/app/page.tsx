@@ -1,6 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { modelYearKey, modelYearOptions, variantLabel, variantsForYear } from "./vehicle-selection";
+import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
 type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null; references?: PriceReference[] };
@@ -37,6 +37,7 @@ const eur = (v: unknown) => (typeof v === "number" ? v.toLocaleString("de-AT", {
 
 export default function Calculator() {
   const [items, setItems] = useState<Cfg[]>([]);
+  const [latest, setLatest] = useState(LATEST_MODEL_YEAR);  // the gateway's as-of year closes open model-year spans
   const [loadError, setLoadError] = useState("");
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
@@ -64,12 +65,13 @@ export default function Calculator() {
   useEffect(() => {
     fetch("/api/shadow/configs")
       .then((r) => r.json())
-      .then((d: { items?: Cfg[]; error?: string }) => {
+      .then((d: { items?: Cfg[]; error?: string; as_of?: string }) => {
         const list = d.items ?? [];
         if (!list.length) { setLoadError(d.error ?? "could not load configurations"); return; }
+        const ly = yearOf(d.as_of); setLatest(ly);
         setItems(list);
         const first = list.find((i) => i.make === "Tesla" && i.in_master) ?? list.find((i) => i.in_master) ?? list[0];
-        setMake(first.make); setModel(first.model); setYear(yk(first)); setId(first.inventory_config_id);
+        setMake(first.make); setModel(first.model); setYear(yk(first, ly)); setId(first.inventory_config_id);
       })
       .catch(() => setLoadError("The gateway could not be reached; nothing is shown."));
   }, []);
@@ -77,8 +79,8 @@ export default function Calculator() {
   const makes = useMemo(() => Array.from(new Set(items.map((i) => i.make))), [items]);
   const models = useMemo(() => Array.from(new Set(items.filter((i) => i.make === make).map((i) => i.model))), [items, make]);
   const modelItems = useMemo(() => items.filter((i) => i.make === make && i.model === model), [items, make, model]);
-  const yearOptions = useMemo(() => modelYearOptions(modelItems), [modelItems]);
-  const variants = useMemo(() => variantsForYear(modelItems, year), [modelItems, year]);
+  const yearOptions = useMemo(() => modelYearOptions(modelItems, latest), [modelItems, latest]);
+  const variants = useMemo(() => variantsForYear(modelItems, year, latest), [modelItems, year, latest]);
   const cfg = items.find((i) => i.inventory_config_id === id);
   const m = cfg?.markets[market];
 
@@ -148,9 +150,9 @@ export default function Calculator() {
       <form onSubmit={calculate} data-testid="form">
         <fieldset><legend>Vehicle</legend>
           <div className="grid">
-            <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
-            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine); const first = variantsForYear(mine, ys[0])[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
-            <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
+            <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first, latest)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y, latest)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
           {cfg && <p className="tag" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}

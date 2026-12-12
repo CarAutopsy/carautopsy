@@ -96,7 +96,12 @@ class Gateway:
         numbered one. Resolved only when the highest issue carries one value; otherwise (None, None) and the operator chooses."""
         def issue(o):
             raw = o.get("source_ids_json")
-            ids = json.loads(raw) if isinstance(raw, str) else (raw or [])
+            try:  # malformed provenance must never take down /configs: it just names no issue
+                ids = json.loads(raw) if isinstance(raw, str) else (raw or [])
+            except ValueError:
+                return None
+            if not isinstance(ids, list):
+                ids = [ids]
             nums = [int(m) for s in ids for m in re.findall(r"NEXUS #(\d+)", str(s))]
             return max(nums) if nums else None
         ranked = [(issue(o), o) for o in picked]

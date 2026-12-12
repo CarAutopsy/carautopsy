@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import build_canonical_index as exporter  # noqa: E402
-import index_db, index_reconcile  # noqa: E402
+import index_db, index_reconcile, merge_model_identity  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INV = REPO / "data/inventory/carautopsy.db"
@@ -18,6 +18,9 @@ MARKER = ".commissioning-shadow-workspace"
 INDEXED_TABLES = ("vehicle_config", "source_assertions", "market_offer", "snapshot_refs", "vehicle_identifiers", "production_interval")
 AS_OF = date(2026, 12, 11)
 MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO")
+# One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
+# JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
+IDENTITY_MERGE_MAKES = ("Tesla",)
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
 FIELDS = (("at_own_weight_kg", "dimensions.own_weight_kg", 1, "kg"),
           ("gross_vehicle_weight_kg", "dimensions.max_permissible_mass_kg", 1, "kg"),
@@ -83,8 +86,16 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
         shutil.rmtree(work)
     work.mkdir(parents=True)
     (work / MARKER).write_text("disposable shadow workspace; contains no production data\n")
-    inv_sha = hashlib.sha256(INV.read_bytes()).hexdigest()
-    src = sqlite3.connect(f"file:{INV}?mode=ro", uri=True); src.row_factory = sqlite3.Row
+    inv_sha = hashlib.sha256(INV.read_bytes()).hexdigest()  # digest of the committed ledger (what shadow_verify pins)
+    inv = work / "inventory_one_car_one_id.sqlite3"
+    shutil.copyfile(INV, inv)
+    for make in IDENTITY_MERGE_MAKES:
+        with sqlite3.connect(inv) as c:
+            models = [m for (m,) in c.execute("SELECT DISTINCT model FROM configurations WHERE lower(make)=lower(?) ORDER BY model", (make,))]
+        for model in models:
+            merge_model_identity.merge(inv, make, model)
+    snap_sha = hashlib.sha256(inv.read_bytes()).hexdigest()
+    src = sqlite3.connect(f"file:{inv.as_posix()}?mode=ro", uri=True); src.row_factory = sqlite3.Row
     allrows = src.execute("SELECT * FROM configurations").fetchall()
     bev = [r for r in allrows if r["make"].upper() in MAKES and r["powertrain"] == "BEV"]
     scope = [r for r in bev if drive(r)]
@@ -103,8 +114,8 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                       r["variant"] or r["trim"] or cid, "bev", drive(r), r["body_style"], "M1"))
     conn.close()
     # NOTHING is accepted: the whole snapshot is recorded as unresolved operator-unreviewed.
-    index_reconcile.record_manifest(master, INV, {
-        "snapshot_sha256": inv_sha, "label": "COMMISSIONING II shadow: no mapping accepted (operator hypothesis only)",
+    index_reconcile.record_manifest(master, inv, {
+        "snapshot_sha256": snap_sha, "label": "COMMISSIONING II shadow: no mapping accepted (operator hypothesis only)",
         "reviewed_by": "claude-shadow-operator",
         "entries": {r["config_id"]: {"status": "unresolved"} for r in allrows}})
     conn = index_db.connect(master)
@@ -149,11 +160,11 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                 "strict_absent": ["real-world consumption"] * (r["measured_consumption_kwh_100km"] is None) + ["CO2"],
                 "conflict_count": r["conflict_count"], "quarantine_count": r["quarantine_count"],
                 "conflicts": conflicts[:5], "observations": obs}
-    side = {"inventory_sha256": inv_sha, "as_of": AS_OF.isoformat(),
+    side = {"inventory_sha256": inv_sha, "identity_snapshot_sha256": snap_sha, "as_of": AS_OF.isoformat(),
             "configs": {ca[r["config_id"]]: sidecar(r, ca[r["config_id"]]) for r in scope},
             "omitted_no_drivetrain": [sidecar(r, None) for r in omitted]}
     (work / "sidecar.json").write_text(json.dumps(side, indent=1, sort_keys=True, default=str))
-    rec = index_reconcile.report(master, INV)
+    rec = index_reconcile.report(master, inv)
     s = sqlite3.connect(selector)
     summary = {"inventory_sha256": inv_sha, "reconcile": {k: rec[k] for k in ("counts", "reconciled")},
                "in_master": len(scope), "omitted_no_drivetrain": [r["config_id"] for r in omitted],

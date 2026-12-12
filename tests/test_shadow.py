@@ -4,7 +4,7 @@ The calculation engine is replaced by a stub that mimics the pinned engine's /es
 CHRONOS checkout. The real pinned engine is exercised by apps/web/e2e/journeys.mjs (see docs/shadow/FIRST_DRIVE.md).
 """
 from fractions import Fraction
-import copy, json, shutil, sqlite3, sys, tempfile, threading, unittest, urllib.error, urllib.request
+import copy, hashlib, json, re, shutil, sqlite3, sys, tempfile, threading, unittest, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -177,7 +177,8 @@ def tearDownModule():
 
 
 def inventory_bev():
-    c = sqlite3.connect(f"file:{(ROOT / 'data/inventory/carautopsy.db').as_posix()}?mode=ro", uri=True)
+    """BEV configurations in the inventory the pack built from: the one-car-one-ID copy in the workspace."""
+    c = sqlite3.connect(f"file:{(BASE_WS / 'inventory_one_car_one_id.sqlite3').as_posix()}?mode=ro", uri=True)
     try:
         return c.execute(f"SELECT COUNT(*) FROM configurations WHERE powertrain='BEV' AND upper(make) IN ({','.join('?' * len(MAKES))})", MAKES).fetchone()[0]
     finally:
@@ -225,6 +226,15 @@ class PriceTierTests(unittest.TestCase):
         a = dict(self.obs(39990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
         b = dict(self.obs(40990, "uvp_gross"), source_ids_json='["NEXUS #281"]')
         r = self.refs(a, b)
+        self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
+
+    def test_malformed_source_ids_do_not_crash_and_rank_lowest(self):
+        bad = dict(self.obs(48990, "uvp_gross"), source_ids_json="{invalid")
+        good = dict(self.obs(49990, "uvp_gross"), source_ids_json='["NEXUS #12"]')
+        odd = dict(self.obs(47990, "uvp_gross"), source_ids_json='{"id": "NEXUS #99"}')  # valid JSON, not a list
+        r = self.refs(bad, good, odd)
+        self.assertEqual((r["prefill"], r["source"]), (47990, "NEXUS #99"))
+        r = self.refs(bad, dict(self.obs(49990, "uvp_gross"), source_ids_json="{invalid"))
         self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
 
     def test_other_market_other_currency_and_empty_ledger_give_no_price(self):
@@ -285,6 +295,16 @@ class PackTests(unittest.TestCase):
         self.assertEqual(SUMMARY["in_master"] + len(SUMMARY["omitted_no_drivetrain"]), inventory_bev())
         self.assertEqual(SUMMARY["reconcile"]["counts"]["accepted"], 0)
         self.assertEqual((SUMMARY["selector_exact_identity"], SUMMARY["selector_mapped"], SUMMARY["selector_verified"]), (0, 0, 0))
+
+    def test_identity_merge_runs_on_a_copy_and_leaves_the_ledger_alone(self):
+        ledger = ROOT / "data/inventory/carautopsy.db"
+        self.assertEqual(SUMMARY["inventory_sha256"], hashlib.sha256(ledger.read_bytes()).hexdigest())
+        side = json.loads((BASE_WS / "sidecar.json").read_text())
+        self.assertNotEqual(side["identity_snapshot_sha256"], side["inventory_sha256"])
+        ids = {c["inventory_config_id"] for c in side["configs"].values()}
+        self.assertFalse(any(re.search(r"\.my\d{4}\.", i) for i in ids if i.startswith("tesla.")), "per-year Tesla ids left")
+        m3 = [c for c in side["configs"].values() if c["model"] == "Model 3"]
+        self.assertTrue(all(c["model_year_from"] for c in m3))
 
     def test_only_dated_gross_list_prices_are_promoted(self):
         side = json.loads((BASE_WS / "sidecar.json").read_text())
