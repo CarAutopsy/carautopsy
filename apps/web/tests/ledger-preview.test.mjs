@@ -20,20 +20,23 @@ test("consolidated inventory merges all eligible research and canonical sources"
   // Tesla consolidated configurations (resolved + unresolved separated)
   const teslaResolved = filterRows(data.rows, "", "Tesla", "Vehicle configuration");
   const teslaUnresolved = filterRows(data.rows, "", "Tesla", "Unresolved observation");
-  assert.ok(teslaResolved.length >= 33);
-  assert.equal(teslaUnresolved.length, 1);
-  assert.equal(teslaUnresolved[0].id, "tesla.model-3.standard-rwd.bev");
+  assert.equal(teslaResolved.length, 26); // one car, one ID: 26 Tesla cars (was >= 33 per-year rows)
+  // One car, one ID: the yearless generationless Model 3 observation folded into the Highland car it does not
+  // contradict, so no Tesla observation is left unresolved and none of the old per-year ids survives.
+  assert.equal(teslaUnresolved.length, 0);
+  for (const old of ["tesla.model-3.standard-rwd.bev", "tesla.model-3.highland.standard-rwd.my2023.bev", "tesla.model-3.highland.standard-rwd.my2026.bev"]) {
+    assert.ok(!data.rows.some(r => r.id === old), `${old} must be folded into its car`);
+  }
 
-  const m3sr = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.my2023.bev");
+  const m3sr = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.bev");
   assert.ok(m3sr);
   assert.ok(m3sr.fields.some(([k, v]) => k === "Usable battery" && v === "60 kWh"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Peak electric power" && v === "208 kW"));
   assert.ok(!m3sr.fields.some(([k]) => k === "AT own weight (Eigengewicht)"));
   assert.ok(m3sr.fields.some(([k, v]) => k === "Curb weight (EU / reported)" && v === "1847 kg"));
 
-  const m3sr26 = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.my2026.bev");
-  assert.ok(m3sr26);
-  assert.ok(m3sr26.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
+  // The MY2026 rows are the same car: its safeguard notice must survive the fold.
+  assert.ok(m3sr.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
 
   const myMax = teslaResolved.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
   assert.ok(myMax);
@@ -203,7 +206,8 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   const exeedNonEu = filterRows(data.rows, "", "EXEED", "", "Non-European research");
   assert.equal(exeedNonEu.length, 11);
 
-  assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 37 : 34);
+  // One car, one ID: 26 Tesla cars; the owner-internal export keeps its 3 extra local-only rows (was 37 : 34)
+  assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 29 : 26);
   assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 20);
   assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 0);
   assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 18);
