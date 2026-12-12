@@ -143,7 +143,9 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     # sidecar: inventory-side facts per configuration (raw, unaccepted), keyed by ca_id; omitted ones keyed by config_id
     def sidecar(r, ca_id):
         cid = r["config_id"]
-        vals = {c: r[c] for c in ESTIMATE_INPUTS + ("measured_consumption_kwh_100km", "battery_usable_kwh", "curb_weight_kg")}
+        # the last five are raw figures the gateway derives missing engine inputs from (labelled, editable)
+        vals = {c: r[c] for c in ESTIMATE_INPUTS + ("measured_consumption_kwh_100km", "battery_usable_kwh", "curb_weight_kg",
+                                                    "electric_peak_power_kw", "wltp_range_km", "battery_gross_kwh", "battery_unspecified_kwh")}
         obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json FROM market_observations WHERE config_id = ?", (cid,))]
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],

@@ -145,16 +145,48 @@ class Gateway:
     # wrong. Only the prefill is derived here: the ledger keeps at_own_weight_kg empty (test_f02 safeguard).
     DRIVER_ALLOWANCE_KG = 75
     OWN_WEIGHT_LABEL = "own weight (statutory)"
+    # Same owner rule extended 2026-12-12 ("get it from somewhere, the user can edit it") to the other engine inputs.
+    # Each factor is the median over the BEV rows of the ledger at 0db52aa that state both values (n in brackets):
+    PAYLOAD_KG = 480               # gross vehicle weight minus curb weight (n=213, range 291-630)
+    CONTINUOUS_SHARE = 0.5         # continuous / peak electric power (n=53, range 0.33-0.71)
+    WLTP_LOSS_FACTOR = 1.16        # WLTP consumption / (battery / WLTP range) (n=81, range 0.83-1.25)
+    UNVERIFIED = "unverified: edit it if wrong"
 
     @staticmethod
     def derived_inputs(side):
+        """Prefill missing engine inputs from the car's own other figures, each labelled with how it was derived.
+        The ledger view (side) is not changed, and nothing is taken from another car."""
+        G = Gateway
         values, derived, absent = dict(side["values"]), {}, list(side["absent"])
-        curb = values.get("curb_weight_kg")
-        if values.get("at_own_weight_kg") is None and isinstance(curb, (int, float)) and curb > Gateway.DRIVER_ALLOWANCE_KG:
-            values["at_own_weight_kg"] = round(curb - Gateway.DRIVER_ALLOWANCE_KG)
-            derived["at_own_weight_kg"] = (f"derived: curb weight {curb:g} kg minus {Gateway.DRIVER_ALLOWANCE_KG} kg; "
-                                           "not the statutory value, unverified: edit it if wrong")
-            absent = [a for a in absent if a != Gateway.OWN_WEIGHT_LABEL]
+        num = lambda k: values.get(k) if isinstance(values.get(k), (int, float)) and values.get(k) > 0 else None  # noqa: E731
+
+        def put(key, value, label, how):
+            values[key] = value
+            derived[key] = f"derived: {how}; {G.UNVERIFIED}"
+            nonlocal absent
+            absent = [a for a in absent if a != label]
+
+        if num("curb_weight_kg") is None and num("gross_vehicle_weight_kg") and num("gross_vehicle_weight_kg") > G.PAYLOAD_KG + G.DRIVER_ALLOWANCE_KG:
+            gvw = num("gross_vehicle_weight_kg")
+            put("curb_weight_kg", round(gvw - G.PAYLOAD_KG), "curb weight",
+                f"maximum permissible mass {gvw:g} kg minus a typical payload of {G.PAYLOAD_KG} kg")
+        if num("gross_vehicle_weight_kg") is None and num("curb_weight_kg"):
+            curb = num("curb_weight_kg")
+            put("gross_vehicle_weight_kg", round(curb + G.PAYLOAD_KG), "maximum permissible mass",
+                f"curb weight {curb:g} kg plus a typical payload of {G.PAYLOAD_KG} kg; not the type-approval value")
+        if values.get("at_own_weight_kg") is None and num("curb_weight_kg") and num("curb_weight_kg") > G.DRIVER_ALLOWANCE_KG:
+            curb = num("curb_weight_kg")
+            put("at_own_weight_kg", round(curb - G.DRIVER_ALLOWANCE_KG), G.OWN_WEIGHT_LABEL,
+                f"curb weight {curb:g} kg minus {G.DRIVER_ALLOWANCE_KG} kg; not the statutory value")
+        if num("electric_continuous_power_kw") is None and num("electric_peak_power_kw"):
+            peak = num("electric_peak_power_kw")
+            put("electric_continuous_power_kw", round(peak * G.CONTINUOUS_SHARE), "continuous power",
+                f"{G.CONTINUOUS_SHARE:.0%} of peak power {peak:g} kW (typical ratio); not the certificate value")
+        battery = num("battery_usable_kwh") or num("battery_gross_kwh") or num("battery_unspecified_kwh")
+        if num("wltp_consumption_kwh_100km") is None and battery and num("wltp_range_km"):
+            rng = num("wltp_range_km")
+            put("wltp_consumption_kwh_100km", round(battery / rng * 100 * G.WLTP_LOSS_FACTOR, 1), "WLTP consumption",
+                f"battery {battery:g} kWh over WLTP range {rng:g} km, times {G.WLTP_LOSS_FACTOR} for charging losses")
         return values, derived, absent
 
     def view(self, side, rows):
