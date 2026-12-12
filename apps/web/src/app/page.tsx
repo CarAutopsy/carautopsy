@@ -15,7 +15,7 @@ type Estimate = {
     request: { registration_date: string; ownership_start: string; annual_km: number; years: number; electricity_tariff?: number } };
   tco: Record<string, number | string | boolean>;
   finance: { monthlyEur: Money; eurPerKm: Money; operatingTotalEur: Money; operatingMonthlyEur: Money; completeTotalEur: Money; depreciationEur: Money; interestEur: Money; feesEur: Money;
-    acquisitionEur: Money; residualEur: Money; residualPct: number; financing: "cash" | "loan"; instalmentEur: Money; downPaymentEur: Money; instalmentCount: number; termMonths: number | null; settlementEur: Money; instalmentsPaidInPeriod: number };
+    acquisitionEur: Money; residualEur: Money; residualPct: number; financing: "cash" | "loan"; instalmentEur: Money; downPaymentEur: Money; instalmentCount: number; termMonths: number | null; settlementEur: Money; instalmentsPaidInPeriod: number; nominalRatePct: number | null; cashShortfallEur: Money };
   period: { years: number; months: number; km_total: number; annual_km: number };
   consistency: Check[]; report_sha256: string; receipt_sha256: string;
 };
@@ -182,7 +182,7 @@ export default function Calculator() {
           <tr><td>Purchase price</td><td data-testid="acquisition">{eur(result.finance.acquisitionEur)}</td></tr>
           <tr><td>Residual value after {result.period.years} years ({result.finance.residualPct}% of the price)</td><td data-testid="residual">{eur(result.finance.residualEur)}</td></tr>
           <tr><td>Depreciation (price minus residual value)</td><td data-testid="depreciation">{eur(result.finance.depreciationEur)}</td></tr>
-          <tr><td>Financing</td><td data-testid="financing">{result.finance.financing === "loan" ? `Loan: down payment ${eur(result.finance.downPaymentEur)}, ${result.finance.instalmentsPaidInPeriod} instalments of ${eur(result.finance.instalmentEur)} paid during your ${result.period.months} months of ownership (loan term ${result.finance.termMonths} months), interest paid ${eur(result.finance.interestEur)}${(result.finance.settlementEur ?? 0) > 0 ? `; the remaining loan balance of ${eur(result.finance.settlementEur)} is settled when you sell the car and is repayment, not an extra cost` : ""}` : "Cash purchase, no interest or fees"}</td></tr>
+          <tr><td>Financing</td><td data-testid="financing">{result.finance.financing === "loan" ? `Loan: down payment ${eur(result.finance.downPaymentEur)}, ${result.finance.instalmentsPaidInPeriod} instalments of ${eur(result.finance.instalmentEur)} paid during your ${result.period.months} months of ownership (loan term ${result.finance.termMonths} months), interest paid ${eur(result.finance.interestEur)}; nominal rate ${result.finance.nominalRatePct}%${(result.finance.settlementEur ?? 0) > 0 ? ((result.finance.cashShortfallEur ?? 0) > 0 ? `; the remaining loan balance of ${eur(result.finance.settlementEur)} exceeds the assumed sale proceeds of ${eur(result.finance.residualEur)}: CASH SHORTFALL of ${eur(result.finance.cashShortfallEur)} to pay when you sell` : `; the remaining loan balance of ${eur(result.finance.settlementEur)} is settled from the sale proceeds and is repayment, not an extra cost`) : ""}` : "Cash purchase, no interest or fees"}</td></tr>
           <tr><td>Electricity</td><td>{eur(result.tco.energy_5y_eur)}</td></tr>
           <tr><td>Insurance</td><td>{eur(result.tco.insurance_5y_eur)}</td></tr>
           <tr><td>Maintenance</td><td>{eur(result.tco.maintenance_5y_eur)}</td></tr>

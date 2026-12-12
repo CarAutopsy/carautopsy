@@ -383,6 +383,34 @@ class GatewayTests(Base):
         self.assertNotIn("operator-entered", o["maximum_mass_kg"])
         self.assertTrue(b["receipt"]["operator_acknowledged_uncertain_inputs"]); self.assertEqual(b["receipt"]["statutory_evidence_accepted"], [])
 
+    def _summary(self, finance, **kw):
+        code, b = http(self.base, "/estimate", self.request(finance=finance, **kw))
+        self.assertEqual(code, 200, b)
+        with urllib.request.urlopen(f"{self.base}/report/{b['report_sha256']}") as r:
+            return b, " ".join(r.read().decode().replace("&nbsp;", " ").split())
+
+    def test_shortfall_is_disclosed_when_balance_exceeds_sale_proceeds(self):
+        long_loan = dict(self.LOAN, term_months=60)
+        b, doc = self._summary(dict(long_loan, residual_pct=0))
+        f = b["finance"]
+        self.assertGreater(f["settlementEur"], 0); self.assertEqual(f["residualEur"], 0)
+        self.assertEqual(f["cashShortfallEur"], f["settlementEur"])  # nothing is sold for: the whole balance is a cash shortfall
+        self.assertIn("CASH SHORTFALL", doc); self.assertNotIn("from the sale proceeds (repayment", doc)
+        b, doc = self._summary(dict(long_loan, residual_pct=50))  # proceeds cover the balance: no shortfall, plain repayment wording
+        self.assertEqual(b["finance"]["cashShortfallEur"], 0.0)
+        self.assertNotIn("CASH SHORTFALL", doc); self.assertIn("settled at the end of ownership, from the sale proceeds", doc)
+        b, doc = self._summary(dict(long_loan, residual_pct=10))  # partial cover: shortfall is balance minus proceeds
+        f = b["finance"]; self.assertAlmostEqual(f["cashShortfallEur"], max(0, f["settlementEur"] - f["residualEur"]), places=2)
+        b, _ = self._summary(self.LOAN)  # loan ends within ownership: nothing outstanding
+        self.assertEqual(b["finance"]["settlementEur"], 0.0); self.assertEqual(b["finance"]["cashShortfallEur"], 0.0)
+
+    def test_summary_states_nominal_rate_and_electricity_tariff(self):
+        b, doc = self._summary(dict(self.LOAN, rate_pct=4.5))
+        self.assertIn("Nominal interest rate", doc); self.assertIn("4.50 % a year", doc)
+        self.assertIn("EUR 0.3/kWh", doc); self.assertIn("not modelled", doc)
+        b, doc = self._summary(None)
+        self.assertIn("EUR 0.3/kWh", doc); self.assertNotIn("Nominal interest rate", doc)
+
     def test_customer_summary_and_receipt_are_separate(self):
         code, b = http(self.base, "/estimate", self.request())
         self.assertEqual(code, 200); self.assertNotEqual(b["report_sha256"], b["receipt_sha256"])

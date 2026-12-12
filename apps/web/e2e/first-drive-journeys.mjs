@@ -1,4 +1,4 @@
-// 30 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 31 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -161,6 +161,11 @@ await step("29-loan-longer-than-ownership-settles-balance", (r) => r.ok && /rema
 await step("30-invalid-down-payment-refused-before-calculation", (r) => r.noResult && /nothing would be financed/.test(r.msg), async () => {
   await loanSetup(99999999, 50, 48); await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]");
   return { noResult: (await page.locator("[data-testid=result]").count()) === 0, msg: await page.locator("[data-testid=blocked]").innerText() };
+});
+await step("31-zero-residual-long-loan-discloses-cash-shortfall", (r) => r.ok && /CASH SHORTFALL/.test(r.financing) && /nominal rate 4\.5%/.test(r.financing) && !/is settled from the sale proceeds/.test(r.financing) && /CASH SHORTFALL/.test(r.summary) && /Nominal interest rate/.test(r.summary) && /\/kWh/.test(r.summary), async () => {
+  await loanSetup(5000, 0, 60); const r = await calculate();
+  const rp = await ctx.newPage(); await rp.goto(base + r.report); const summary = (await rp.innerText("body")).replace(/\s+/g, " "); await rp.close();
+  return { ok: !!r.monthly, financing: await page.locator("[data-testid=financing]").innerText(), summary };
 });
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();

@@ -207,6 +207,8 @@ class Gateway:
             if body["finance"].get(k) is None:
                 body["finance"][k] = 0.0
         body["finance"].update({"termMonths": fin.get("term_months"), "settlementEur": sett[0] / 100 if sett else 0.0,
+                                "nominalRatePct": fin["nominal_rate_bp"] / 100 if fin["type"] == "loan" else None,
+                                "cashShortfallEur": max(0, (sett[0] if sett else 0) - resp["finance"]["residual"]["value_cents"]) / 100,
                                 "instalmentsPaidInPeriod": len(inst)})
         body["period"] = {"years": scenario["years"], "months": f["horizonMonths"], "km_total": f["horizonKm"], "annual_km": scenario["annual_km"]}
         body["report_sha256"], body["receipt_sha256"] = self.render_report(body)
@@ -355,17 +357,23 @@ class Gateway:
             fin_rows += [("Down payment", eur(f["downPaymentEur"])),
                          (f"Monthly loan instalment ({f['instalmentsPaidInPeriod']} paid in the {per['months']}-month ownership period; loan term {f['termMonths']} months)", eur(f["instalmentEur"])),
                          ]
+            fin_rows += [("Nominal interest rate", f"{f['nominalRatePct']:.2f} % a year")]
             if (f.get("settlementEur") or 0) > 0:
-                fin_rows += [("Loan balance settled at the end of ownership (repayment from the sale, not an extra cost)", eur(f["settlementEur"]))]
+                if (f.get("cashShortfallEur") or 0) > 0:
+                    fin_rows += [("Loan balance still owed at the end of ownership", eur(f["settlementEur"])),
+                                 ("Assumed sale proceeds", eur(f["residualEur"])),
+                                 ("CASH SHORTFALL you would have to pay when you sell (balance exceeds the assumed sale proceeds)", eur(f["cashShortfallEur"]))]
+                else:
+                    fin_rows += [("Loan balance settled at the end of ownership, from the sale proceeds (repayment, not an extra cost)", eur(f["settlementEur"]))]
             fin_rows += [
                          ("Interest paid during the ownership period", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
-        ops = [(f"Electricity ({per['annual_km']:,} km a year)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
+        ops = [(f"Electricity ({per['annual_km']:,} km a year at EUR {q['electricity_tariff']:.4g}/kWh)" if q.get("electricity_tariff") is not None else f"Electricity ({per['annual_km']:,} km a year, engine default tariff)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
                ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
         specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),
                  ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW"), ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km")]
         css = ("@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:9.5pt/1.3 system-ui,Segoe UI,sans-serif;color:#111;margin:0}h1{font-size:16pt;margin:0}h2{font-size:10.5pt;margin:8px 0 3px;border-bottom:1px solid #999}"
                "table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #ddd}td.n{text-align:right;white-space:nowrap}.sub{color:#444;margin:2px 0 6px}"
-               ".kpi{display:flex;gap:8px;margin:6px 0}.kpi div{flex:1;border:1.5px solid #222;padding:5px 8px}.kpi b{display:block;font-size:14pt}.warn{border:2px solid #b00;padding:5px 8px;font-weight:600;margin:6px 0}"
+               ".kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.kpi div{border:1.5px solid #222;padding:5px 8px;min-width:0}.kpi b{display:block;font-size:14pt}.warn{border:2px solid #b00;padding:5px 8px;font-weight:600;margin:6px 0}"
                ".cols{display:flex;gap:12px}.cols>div{flex:1}small{color:#444}.noprint{margin:0 0 6px}@media print{.noprint{display:none}}")
         body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost summary</h1>"
                 f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; {esc(r['market'])} &middot; ownership from {esc(q['ownership_start'])} for {yrs} years ({mo} months) &middot; first registration {esc(q['registration_date'])} &middot; {per['annual_km']:,} km a year ({per['km_total']:,} km in total)</div>"
@@ -376,7 +384,7 @@ class Gateway:
                 f"<div><h2>Operating costs over {yrs} years</h2><table>{rows(ops)}<tr><td><b>Total operating costs</b></td><td class='n'><b>{eur(f['operatingTotalEur'])}</b></td></tr></table>"
                 f"<p class='sub'>Operating cost per month {eur(f['operatingMonthlyEur'])}; per km {km(f['operatingEurPerKm'])}.</p></div></div>"
                 f"<h2>How the totals are built</h2><p class='sub'>Total economic cost = depreciation + operating costs + interest and fees. The monthly economic cost is that total spread over {mo} months. "
-                f"{'It is not the loan instalment: the instalment repays the financed price, while depreciation is the loss of value.' if loan else 'It is an economic average, not a payment schedule: a cash purchase has no monthly payment.'}</p>"
+                f"{'It is not the loan instalment: the instalment repays the financed price, while depreciation is the loss of value. Early-repayment fees, loan insurance and any difference between the nominal and the effective rate are not modelled.' if loan else 'It is an economic average, not a payment schedule: a cash purchase has no monthly payment.'}</p>"
                 f"<h2>Vehicle assumptions entered (unverified)</h2><table>{rows(specs)}</table>"
                 f"<p class='sub'><small>Insurance, maintenance, tyres, inspection and tax are the calculation engine's draft {esc(t['country_pack'])} policy assumptions and are not sourced values. "
                 f"Technical receipt (request hash {esc(r['request_sha256'][:16])}, engine {esc(str(r['engine']['version']))}) is issued separately.</small></p>")
