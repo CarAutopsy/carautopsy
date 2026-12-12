@@ -569,6 +569,14 @@ class Gateway:
                 if self.path.split("?")[0] != "/estimate":
                     return self._send(404, {"error": "not found"})
                 if int(self.headers.get("Content-Length", 0)) > MAX_BODY:
+                    # Drain the oversized body before answering: closing with unread request
+                    # bytes resets the connection on Windows and the client never sees the 413.
+                    remaining = int(self.headers.get("Content-Length", 0))
+                    while remaining > 0:
+                        chunk = self.rfile.read(min(remaining, 65536))
+                        if not chunk:
+                            break
+                        remaining -= len(chunk)
                     return self._send(413, {"error": "request too large"})
                 try:
                     req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")

@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+import merge_model_identity  # noqa: E402
 DB_PATH = ROOT / "data/inventory/carautopsy.db"
 INV_JSON_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 NEXUS_JSON_PATH = ROOT / "data/inventory/nexus_public_observations.json"
@@ -119,15 +120,33 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         # BYD, XPeng, OMODA and JAECOO: per-year ids are gone, nothing folds across makes, and a car's span
         # comes only from years its own rows state (undated cars keep NULL, never a guessed span).
         for mk in ("BYD", "XPENG", "OMODA", "JAECOO"):
-            rows = self.conn.execute("SELECT config_id, model_year, model_year_from, merged_from_json FROM configurations WHERE upper(make)=?", (mk,)).fetchall()
+            rows = self.conn.execute("SELECT * FROM configurations WHERE upper(make)=?", (mk,)).fetchall()
             self.assertTrue(rows, mk)
             for r in rows:
                 self.assertNotRegex(r["config_id"], r"\.my20\d\d\.", r["config_id"])
                 self.assertIsNone(r["model_year"], r["config_id"])
                 for old in json.loads(r["merged_from_json"] or "[]"):
                     self.assertTrue(old.startswith(r["config_id"].split(".")[0] + "."), (old, r["config_id"]))
-                    self.assertRegex(old, r"\.my(\d{4})\.")
-                    self.assertEqual(int(re.search(r"\.my(\d{4})\.", old).group(1)), r["model_year_from"], old)
+                    m = re.search(r"\.my(\d{4})\.", old)
+                    if m:
+                        self.assertEqual(int(m.group(1)), r["model_year_from"], old)
+                        continue
+                    # Owner decision 2026-12-12: a yearless legacy id may be folded only when its
+                    # hardware matches the kept car (merge_model_identity HARDWARE_COLS rule).
+                    # Post-fold evidence: every hardware assertion moved onto the kept row must
+                    # agree with the kept canonical value within HARDWARE_TOLERANCE; a hardware
+                    # mismatch would have kept the rows separate configurations.
+                    for col in merge_model_identity.HARDWARE_COLS:
+                        vals = [v for (v,) in self.conn.execute(
+                            "SELECT value_num FROM spec_assertions WHERE config_id=? AND field_name=?",
+                            (r["config_id"], col))]
+                        kept = r[col]
+                        if kept is None:
+                            self.assertEqual(vals, [], (old, r["config_id"], col))
+                        for v in vals:
+                            self.assertLessEqual(
+                                abs(v - kept), merge_model_identity.HARDWARE_TOLERANCE * max(abs(v), abs(kept)),
+                                (old, r["config_id"], col))
         # JAECOO 5 BEV still states no drivetrain, so the selector keeps its visible blocker
         self.assertIsNone(self.conn.execute("SELECT drivetrain FROM configurations WHERE config_id='jaecoo.5.bev.bev'").fetchone()["drivetrain"])
 
@@ -138,6 +157,80 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         self.assertIsNotNone(row)
         self.assertIsNone(row["at_own_weight_kg"])
         self.assertEqual(row["curb_weight_kg"], 1847.0)
+
+    def test_f06_atto2_active_leergewicht_stays_curb_not_eigengewicht(self) -> None:
+        # #148 submitted the ÖAMTC/BYD-brochure EU Leergewicht 1570 kg as eigengewicht_kg; the
+        # ingestion correction (F06) keeps it as curb only, AT statutory own weight stays NULL.
+        row = self.conn.execute(
+            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='byd.atto-2.active.bev'"
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertIsNone(row["at_own_weight_kg"])
+        self.assertEqual(row["curb_weight_kg"], 1570.0)
+        import fetch_public_nexus_observations as fpn
+        rec = {"make": "BYD", "model": "Atto 2", "variant": "Active", "powertrain": "BEV", "eigengewicht_kg": 1570}
+        out148 = fpn.extract_record(dict(rec), 148, {}, 0)
+        self.assertEqual(out148[0]["specs"]["at_own_weight_kg"], None)
+        self.assertEqual(out148[0]["specs"]["curb_weight_kg"], 1570.0)
+        out999 = fpn.extract_record(dict(rec), 999, {}, 0)
+        self.assertEqual(out999[0]["specs"]["at_own_weight_kg"], 1570.0)
+
+    def test_f07_drivetrain_prose_normalized_or_left_blocked(self) -> None:
+        import consolidate_vehicle_inventory as cvi
+        cases = {
+            "Frontantrieb": "FWD", "Vorderradantrieb": "FWD", "Vorderraeder": "FWD", "front": "FWD",
+            "Heckantrieb": "RWD", "Hinterradantrieb": "RWD", "heck": "RWD", "sDrive": "RWD",
+            "Allradantrieb": "AWD", "Allrad (quattro)": "AWD", "Allrad (xDrive)": "AWD", "4x4": "AWD",
+            "AWD (Allrad; front induction + rear PMSM)": "AWD", "RWD (Heck)": "RWD", "RWD (EREV)": "RWD",
+            "RWD (Heckantrieb, merged Std+Long)": "RWD",
+            "AWD (Allrad value centered at 424 between Perf(378) and Ultra(454) = merged Perf+Ultra cell covering both)": "AWD",
+            "FWD / AWD": None, "RWD / AWD": None, "FWD (E) / AWD (SE ALL4)": None,
+            "some unknown prose": None, None: None, "": None,
+        }
+        for raw, want in cases.items():
+            self.assertEqual(cvi.normalize_drivetrain(raw), want, raw)
+        vals = {v for (v,) in self.conn.execute("SELECT DISTINCT drivetrain FROM configurations")}
+        self.assertTrue(vals <= {None, "FWD", "RWD", "AWD"}, vals)
+
+    def test_f08_yearless_fold_requires_hardware_match(self) -> None:
+        import merge_model_identity as mmi
+        def row(cid, year, battery):
+            return {"config_id": cid, "make_slug": "byd", "model_slug": "x", "generation": None,
+                    "variant": "Active", "trim": None, "model_year": year, "model_year_from": None,
+                    "model_year_to": None, "drivetrain": "FWD", "body_style": None,
+                    "specs": {**{k: None for k in mmi.SPEC_COLS}, "battery_gross_kwh": battery, "electric_peak_power_kw": 150.0},
+                    "merged_from": [], "spec_assertions": [], "conflicts": [], "market_observations": [],
+                    "quarantine_notices": [], "evidence_flags": [], "provenance": [], "source_kinds": [],
+                    "spec_provenance": {}}
+        dated = row("byd.x.active.fwd.my2025.bev", 2025, 60.0)
+        same = row("byd.x.active.bev", None, 60.0)
+        other = row("byd.x.active.other.my2026.bev", 2026, 75.0)
+        out, _ = mmi.merge_configs([dated, same, other], "byd")
+        self.assertEqual(len(out), 2)
+        folded = [c for c in out if "byd.x.active.bev" in c["merged_from"]]
+        self.assertEqual(len(folded), 1)
+        self.assertEqual(folded[0]["specs"]["battery_gross_kwh"], 60.0)
+        self.assertEqual(folded[0]["specs"]["electric_peak_power_kw"], 150.0)
+        sep = [c for c in out if c["specs"]["battery_gross_kwh"] == 75.0]
+        self.assertEqual(len(sep), 1)
+        self.assertNotIn("byd.x.active.bev", sep[0]["merged_from"])
+
+    def test_f09_tang_flagship_alias_and_atto2_standard_identity_note(self) -> None:
+        tang = [r[0] for r in self.conn.execute("SELECT config_id FROM configurations WHERE make='BYD' AND model='Tang'")]
+        self.assertEqual(tang, ["byd.tang.standard.bev"])
+        row = self.conn.execute(
+            "SELECT trim, drivetrain, curb_weight_kg, electric_peak_power_kw FROM configurations WHERE config_id='byd.tang.standard.bev'"
+        ).fetchone()
+        self.assertEqual(row["trim"], "Flagship")
+        self.assertEqual(row["drivetrain"], "AWD")
+        self.assertEqual(row["curb_weight_kg"], 2630.0)
+        self.assertEqual(row["electric_peak_power_kw"], 380.0)
+        inv = json.loads(self.inv_json_path.read_text(encoding="utf-8"))
+        cfg = {c["config_id"]: c for c in inv["configurations"]}
+        self.assertTrue(any("Flagship" in f for f in cfg["byd.tang.standard.bev"]["evidence_flags"]))
+        std = cfg["byd.atto-2.standard.bev"]
+        self.assertTrue(any("no primary source for a Standard trim" in f for f in std["evidence_flags"]))
+        self.assertIsNone(std["drivetrain"])
 
     def test_f03_model_y_standard_rwd_does_not_inherit_max_range_consumption(self) -> None:
         for cid in ("tesla.model-y.juniper.standard-rwd.bev",):

@@ -1,9 +1,9 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1297**
-- **By segment:** `{'European commercial': 1107, 'Historical research': 179, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 190, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1027, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 72}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 75, 'HEV': 4, 'ICE': 1}`
+Total configurations evaluated: **1351**
+- **By segment:** `{'European commercial': 1161, 'Historical research': 179, 'Non-European research': 11}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 190, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1079, 'TCO_READY_AT': 6, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 72}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 77, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -28,6 +28,8 @@ Total configurations evaluated: **1297**
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
+| `jaecoo.5.bev-comfort-line.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `jaecoo.5.bev-premium-line.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `jaecoo.5.bev.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev3.58-3-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
 | `kia.ev3.58-3-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
@@ -47,5 +49,3 @@ Total configurations evaluated: **1297**
 | `mg.im5.100-kwh-premium.rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `mg.mg3-hybrid.zp22-2024-2026.hybrid-143-kw-74-kw-ice.fwd.hatchback.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
-| `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |

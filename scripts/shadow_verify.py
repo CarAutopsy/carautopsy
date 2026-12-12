@@ -5,7 +5,9 @@ import argparse, json, sys, urllib.error, urllib.request
 
 PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # carautopsy.db with one config_id per car for Tesla, BYD, XPeng, OMODA and JAECOO (consolidator IDENTITY_MERGE_MAKES)
-INVENTORY = "19faea5052470a551876ad3c288ef06503a7c6124cd18533cfd1aba7a0643724"
+# Re-pinned 2026-12-12 for the NEXUS #336 gap-closure ingestion (PR #368 delta): F06 curb/Eigengewicht
+# separation, prose drivetrain normalization, Tang Flagship alias; Tesla baseline unchanged.
+INVENTORY = "21a4fb76bf51e85e2122654ab1bae99a6b60659cae841535fb999b25d660c562"
 
 
 def get(url):

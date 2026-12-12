@@ -169,7 +169,9 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   }
 
   const xpengRows = filterRows(data.rows, "", "XPeng");
-  assert.equal(xpengRows.length, 28);
+  // 44 since 2026-12-12: prose drivetrains normalized to FWD/RWD/AWD in the consolidator put the
+  // 16 previously blocked XPeng rows into the preview (was 28).
+  assert.equal(xpengRows.length, 44);
   assert.ok(filterRows(data.rows, "P7+", "XPeng", "Vehicle configuration").length === 3);
   assert.equal(filterRows(data.rows, "G9L", "XPeng", "Vehicle configuration").length, 4);
 
@@ -208,7 +210,10 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
 
   // One car, one ID: 26 Tesla cars; the owner-internal export keeps its 3 extra local-only rows (was 37 : 34)
   assert.equal(filterRows(data.rows, "", "Tesla").length, data.ownerInternal ? 29 : 26);
-  assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 20);
+  // 32 since 2026-12-12 (was 20): the consolidator run for NEXUS #336 materialized the committed
+  // rosetta/canonical BYD stubs (Seal, Sealion 7, Dolphin, Dolphin G DM-i) and the new Dolphin Surf
+  // / ATTO 3 Design one-id-per-car configs into the European commercial segment.
+  assert.equal(filterRows(data.rows, "", "BYD", "", "European commercial").length, 32);
   assert.equal(filterRows(data.rows, "", "BYD", "Research gap (family only)").length, 0);
   assert.ok(filterRows(data.rows, "", "XPeng", "", "European commercial").length >= 18);
   assert.equal(filterRows(data.rows, "", "XPeng", "", "Historical research").length, 6);

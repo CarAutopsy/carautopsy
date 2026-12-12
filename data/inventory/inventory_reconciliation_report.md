@@ -10,17 +10,17 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | MOTOR ATLAS review correction applications (across 18 files) | 250 |
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
-| Eligible NEXUS observations ingested (PUBLIC_ONLY; 50 contributing / 170 eligible issues) | 595 |
-| **Unique consolidated vehicle configurations** | **1297** |
-| Distinct manufacturers | 51 |
-| Configurations with market price observation(s) | 708 |
-| Configurations with power data | 948 |
-| Configurations with battery data | 381 |
-| Configurations with AT statutory Eigengewicht | 38 |
-| Configurations with cross-source field conflicts flagged | 21 |
+| Eligible NEXUS observations ingested (PUBLIC_ONLY; 61 contributing / 201 eligible issues) | 706 |
+| **Unique consolidated vehicle configurations** | **1351** |
+| Distinct manufacturers | 52 |
+| Configurations with market price observation(s) | 727 |
+| Configurations with power data | 981 |
+| Configurations with battery data | 405 |
+| Configurations with AT statutory Eigengewicht | 39 |
+| Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
-| Average configuration completeness score | 48.6 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1297 configs · 3967 assertions · 870 prices |
+| Average configuration completeness score | 48.5 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1351 configs · 4156 assertions · 890 prices |
 
 ## 2. Safeguards Preserved
 
@@ -68,45 +68,46 @@ Total consolidated Tesla configurations: **26**
 | Manufacturer | Configurations |
 |---|---:|
 | Skoda | 242 |
-| Volkswagen | 123 |
+| Volkswagen | 124 |
 | BMW | 62 |
 | Mercedes-Benz | 58 |
 | Renault | 58 |
 | Audi | 57 |
-| Peugeot | 53 |
-| Ford | 49 |
+| Peugeot | 55 |
+| Ford | 50 |
 | Opel | 46 |
 | Fiat | 44 |
+| XPeng | 44 |
 | Dacia | 37 |
 | Citroen | 34 |
+| BYD | 32 |
+| Kia | 29 |
+| Honda | 28 |
 | SEAT | 28 |
-| XPeng | 28 |
-| Kia | 27 |
 | Tesla | 26 |
-| Toyota | 25 |
-| Honda | 24 |
+| Toyota | 26 |
 | Hyundai | 22 |
-| BYD | 20 |
+| KGM | 21 |
 | Cupra | 20 |
-| KGM | 20 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |
-| Nissan | 15 |
-| Mazda | 14 |
-| Forthing | 13 |
+| Forthing | 17 |
+| Mazda | 17 |
+| Nissan | 16 |
 | MG | 12 |
 | EXEED | 11 |
 | Leapmotor | 10 |
 | Jeep | 9 |
+| Mitsubishi | 9 |
 | smart | 9 |
 | Chery | 8 |
-| Mitsubishi | 8 |
+| JAECOO | 8 |
 | Abarth | 6 |
-| JAECOO | 6 |
 | NIO | 6 |
 | Geely | 5 |
 | Suzuki | 5 |
 | OMODA | 4 |
+| Forthing (DFM) | 3 |
 | Lancia | 3 |
 | Lotus | 3 |
 | GAC | 2 |
@@ -170,10 +171,10 @@ Total consolidated Tesla configurations: **26**
 
 | Brand | Before (`c9509220`) Configs / Avg | After (`R-INT-008`) Configs / Avg | Power (Before -> After) | Battery (Before -> After) | Prices (Before -> After) |
 |---|---|---|---|---|---|
-| XPeng | `17` / `36.2%` | `28` / `91.8%` | `0` -> `25` | `6` -> `25` | `15` -> `28` |
+| XPeng | `17` / `36.2%` | `44` / `74.3%` | `0` -> `25` | `6` -> `41` | `15` -> `42` |
 | Chery | `8` / `58.8%` | `8` / `24.4%` | `7` -> `1` | `0` -> `0` | `6` -> `6` |
 | OMODA | `4` / `35.0%` | `4` / `47.5%` | `1` -> `2` | `0` -> `2` | `0` -> `2` |
-| JAECOO | `1` / `35.0%` | `6` / `45.0%` | `0` -> `3` | `0` -> `3` | `0` -> `3` |
+| JAECOO | `1` / `35.0%` | `8` / `58.8%` | `0` -> `5` | `0` -> `5` | `0` -> `5` |
 | EXEED | `0` / `0.0%` | `11` / `30.0%` | `0` -> `3` | `0` -> `3` | `0` -> `7` |
 
 - **#301 XPENG B002 (`d5653c6` / `2d8a591`):** Populated G6/G9/P7+/X9/L03/original P7 variants and DE/AT/NL/NO/SE prices; original `P7` kept separate from `P7+`, historical `G9` (`Oct 2025 Historical`) separate from facelift `G9`, and `L03 PowerX Long Range (EREV)` separate from `L03` BEV. Rated power retained provisionally in assertions; German kerb mass mapped strictly to `curb_weight_kg`; `p7plus-de-2026-02` flagged narrative-only.

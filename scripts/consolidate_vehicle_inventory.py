@@ -655,6 +655,12 @@ def canonical_variant_key(make_slug: str, model_slug: str, variant_raw: str | No
         v_slug_c = catalog_quality.slugify(cleaned_ch) or "standard"
         return v_slug_c, cleaned_ch
 
+    # Owner decision 2026-12-12: AT offers the Tang in a single trim named "Flagship" (BYD AT
+    # Broschüre TANG, Stand 1.7.2026). Keep the legacy 'Standard' variant key — no new config —
+    # and record Flagship as the AT trim name via IDENTITY_NOTES below.
+    if make_slug == "byd" and model_slug == "tang":
+        return "standard", "Standard"
+
     # Strip redundant make/model words from variant string
     cleaned = raw
     for prefix in ((make_slug or "").replace("-", " "), (model_slug or "").replace("-", " ")):
@@ -670,6 +676,44 @@ def canonical_variant_key(make_slug: str, model_slug: str, variant_raw: str | No
 
 def make_empty_specs() -> dict[str, Any]:
     return {k: None for k in SPEC_KEYS}
+
+
+# Owner decision 2026-12-12: prose drivetrain strings are normalized to FWD/RWD/AWD with this
+# explicit table; anything not listed (incl. ambiguous "FWD / AWD" offers) stays NULL so the car
+# remains blocked in the shadow MASTER — never guessed.
+DRIVETRAIN_ALIASES: dict[str, str] = {
+    "frontantrieb": "FWD", "vorderradantrieb": "FWD", "vorderraeder": "FWD", "front": "FWD",
+    "heckantrieb": "RWD", "hinterradantrieb": "RWD", "heck": "RWD", "sdrive": "RWD",
+    "allradantrieb": "AWD", "allrad": "AWD", "4x4": "AWD", "4wd": "AWD", "all-wheel-drive": "AWD",
+    "allrad (4drive)": "AWD", "allrad (4x4)": "AWD", "allrad (quattro)": "AWD", "allrad (xdrive)": "AWD",
+}
+_DRIVETRAIN_PREFIX_RE = re.compile(r"^\s*(FWD|RWD|AWD)\s*\(", re.I)
+
+
+def normalize_drivetrain(raw: str | None) -> str | None:
+    s = clean_str(raw)
+    if not s:
+        return None
+    if s.upper() in ("FWD", "RWD", "AWD"):
+        return s.upper()
+    if s.lower() in DRIVETRAIN_ALIASES:
+        return DRIVETRAIN_ALIASES[s.lower()]
+    m = _DRIVETRAIN_PREFIX_RE.match(s)  # canonical token with an explanatory parenthetical
+    if m and "/" not in re.sub(r"\([^()]*\)", "", s):  # ambiguous "FWD (E) / AWD (...)" offers stay NULL
+        return m.group(1).upper()
+    return None
+
+
+# Owner decision 2026-12-12: identity notes/aliases recorded on the ledger rows (no new configs).
+IDENTITY_NOTES: dict[str, dict[str, str]] = {
+    "byd.tang.standard.bev": {
+        "trim": "Flagship",
+        "note": "AT trim name: Flagship (BYD AT Broschüre TANG, Stand 1.7.2026, single AT trim); variant key 'Standard' retained per owner decision 2026-12-12",
+    },
+    "byd.atto-2.standard.bev": {
+        "note": "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked",
+    },
+}
 
 
 def add_observation_to_store(
@@ -759,7 +803,7 @@ def add_observation_to_store(
     pt_key = catalog_quality.slugify(pt or "unknown")
     body_clean = clean_str(body_style_raw)
     body_slug = catalog_quality.slugify(body_clean) if body_clean else None
-    dt_clean = clean_str(drivetrain_raw)
+    dt_clean = normalize_drivetrain(drivetrain_raw)
     dt_slug = catalog_quality.slugify(dt_clean) if dt_clean else None
     if dt_slug in ("all-wheel-drive", "4wd", "4x4", "allrad"):
         dt_slug = "awd"
@@ -810,7 +854,7 @@ def add_observation_to_store(
             "trim": clean_str(trim_raw),
             "model_year": model_year,
             "powertrain": pt,
-            "drivetrain": clean_str(drivetrain_raw),
+            "drivetrain": dt_clean,
             "body_style": clean_str(body_style_raw),
             "specs": make_empty_specs(),
             "spec_provenance": {},
@@ -834,8 +878,8 @@ def add_observation_to_store(
         entry["generation"] = gen
     if not entry["model_year"] and model_year:
         entry["model_year"] = model_year
-    if not entry["drivetrain"] and clean_str(drivetrain_raw):
-        entry["drivetrain"] = clean_str(drivetrain_raw)
+    if not entry["drivetrain"] and dt_clean:
+        entry["drivetrain"] = dt_clean
     if not entry["body_style"] and clean_str(body_style_raw):
         entry["body_style"] = clean_str(body_style_raw)
     if confidence == "canonical" and entry["confidence"] != "canonical":
@@ -3656,6 +3700,15 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     for mk in IDENTITY_MERGE_MAKES:
         merged_list, _ = merge_model_identity.merge_configs(merged_list, mk)
     store = {c["config_id"]: c for c in merged_list}
+
+    for cid, meta in IDENTITY_NOTES.items():
+        cfg = store.get(cid)
+        if not cfg:
+            continue
+        if meta.get("trim") and not cfg.get("trim"):
+            cfg["trim"] = meta["trim"]
+        if meta["note"] not in cfg["evidence_flags"]:
+            cfg["evidence_flags"].append(meta["note"])
 
     # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
     f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))
