@@ -9,7 +9,7 @@ type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
 type Cfg = {
   ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null; model_year_from?: number | null; model_year_to?: number | null;
-  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; values: Record<string, number | null>; markets: Record<"AT" | "DE", MarketView>;
+  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; values: Record<string, number | null>; derived?: Record<string, string>; markets: Record<"AT" | "DE", MarketView>;
 };
 type Check = { check: string; ok: boolean };
 type Money = number | null | undefined;
@@ -107,7 +107,9 @@ export default function Calculator() {
     if (cur === "" || cur == null) return "missing";
     if (touched.includes(key) || ack) return "entered or adopted by you";
     if (profileUsed) return `reference scenario ${profileUsed}, unverified assumption`;
-    return inv != null && Number(inv) === Number(cur) ? "research reference value, unverified" : "entered by you";
+    const derivedNote = key === "price" ? undefined : cfg?.derived?.[source];
+    if (inv != null && Number(inv) === Number(cur)) return derivedNote ?? "research reference value, unverified";
+    return "entered by you";
   };
   const loadProfile = () => {  // a documented, previously exercised hypothetical scenario: not ledger data, not a quotation
     const pr = cfg?.reference_profile;

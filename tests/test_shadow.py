@@ -228,6 +228,20 @@ class PriceTierTests(unittest.TestCase):
         r = self.refs(a, b)
         self.assertIsNone(r["prefill"]); self.assertTrue(r["ambiguous"])
 
+    def test_missing_own_weight_is_derived_from_curb_weight_and_labelled(self):
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": 1847.0}, "absent": ["own weight (statutory)", "continuous power"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["at_own_weight_kg"], 1772)
+        self.assertIn("derived", derived["at_own_weight_kg"]); self.assertIn("1847", derived["at_own_weight_kg"]); self.assertIn("unverified", derived["at_own_weight_kg"])
+        self.assertEqual(absent, ["continuous power"])
+        self.assertIsNone(side["values"]["at_own_weight_kg"])  # the sidecar (ledger view) is not changed
+
+    def test_stated_own_weight_and_missing_curb_weight_are_left_alone(self):
+        stated = {"values": {"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, "absent": []}
+        self.assertEqual(self.G.derived_inputs(stated), ({"at_own_weight_kg": 1906.0, "curb_weight_kg": 1981.0}, {}, []))
+        none = {"values": {"at_own_weight_kg": None, "curb_weight_kg": None}, "absent": ["own weight (statutory)"]}
+        self.assertEqual(self.G.derived_inputs(none)[1:], ({}, ["own weight (statutory)"]))
+
     def test_malformed_source_ids_do_not_crash_and_rank_lowest(self):
         bad = dict(self.obs(48990, "uvp_gross"), source_ids_json="{invalid")
         good = dict(self.obs(49990, "uvp_gross"), source_ids_json='["NEXUS #12"]')
