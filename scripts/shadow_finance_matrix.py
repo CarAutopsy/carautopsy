@@ -27,7 +27,7 @@ def main(argv=None):
     ap.add_argument("--quick", action="store_true")
     a = ap.parse_args(argv)
     cfgs = json.load(urllib.request.urlopen(a.gateway + "/configs", timeout=30))["items"]
-    cfg = next(i for i in cfgs if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.my2025.bev")
+    cfg = next(i for i in cfgs if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     base = {"ca_id": cfg["ca_id"], "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],
             "inputs": {"gross_price_eur": PRICE, "own_weight_kg": 1906, "maximum_mass_kg": 2416, "continuous_power_kw": 114, "consumption_kwh_100km": 13.1}}

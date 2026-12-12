@@ -26,7 +26,6 @@ SPEC_COLS = ("electric_continuous_power_kw", "electric_peak_power_kw", "system_p
              "at_own_weight_kg", "curb_weight_kg", "gross_vehicle_weight_kg")
 TEXT_COLS = ("generation", "trim", "drivetrain", "body_style")
 CHILD_TABLES = ("spec_assertions", "market_observations", "conflicts", "quarantine_notices")
-GEN_ORDER = {"pre-highland": 0, "highland": 1}  # Tesla Model 3; unknown generations sort with the newest
 
 
 def norm(s):
@@ -92,7 +91,8 @@ def merge(db: Path, make: str, model: str) -> list[dict]:
         by_recency = sorted(g, key=lambda r: -(r["model_year"] or r["model_year_to"] or r["model_year_from"] or 0))
         years = [y for r in g for y in (r["model_year"], r["model_year_from"]) if y]
         y_from = min(years) if years else None
-        later = [y for gn, y in gen_first.items() if GEN_ORDER.get(gn, 99) > GEN_ORDER.get(gen, 99)]
+        # a generation is closed by the next one the ledger evidences (first year strictly later); unknown gen stays open
+        later = [y for gn, y in gen_first.items() if gen and gen in gen_first and gn and y > gen_first[gen]]
         y_to = min(later) if later else None
         merged = {}
         for col in SPEC_COLS + TEXT_COLS:
@@ -138,9 +138,11 @@ def merge(db: Path, make: str, model: str) -> list[dict]:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(REPO / "data/inventory/carautopsy.db"))
-    ap.add_argument("--make", default="Tesla"); ap.add_argument("--model", default="Model 3")
+    ap.add_argument("--make", default="Tesla"); ap.add_argument("--model", help="one model; default: every model of the make")
     a = ap.parse_args()
-    for r in merge(Path(a.db), a.make, a.model):
+    with sqlite3.connect(a.db) as c:
+        models = [a.model] if a.model else [m for (m,) in c.execute("SELECT DISTINCT model FROM configurations WHERE lower(make)=lower(?) ORDER BY model", (a.make,))]
+    for r in (x for m in models for x in merge(Path(a.db), a.make, m)):
         print(f"{r['config_id']:<55} {r['years']:<11} prices={r['prices']:<2} conflicts={r['conflicts']:<2} merged={r['merged']}")
 
 

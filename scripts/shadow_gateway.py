@@ -22,8 +22,8 @@ NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_po
 REFERENCE_PROFILES = {
     "tesla.model-3.highland.standard-rwd.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
     "tesla.model-3.highland.long-range-rwd.bev": {"case":"FIRST-02","gross_price_eur":45970,"own_weight_kg":1747,"maximum_mass_kg":2149,"continuous_power_kw":90,"consumption_kwh_100km":13.6},
-    "tesla.model-y.juniper.standard-rwd.my2025.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
-    "tesla.model-y.juniper.long-range-rwd.my2025.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
+    "tesla.model-y.juniper.standard-rwd.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
+    "tesla.model-y.juniper.long-range-rwd.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
 }
 MAX_BODY = 64 * 1024
 MAX_REPORTS = 200

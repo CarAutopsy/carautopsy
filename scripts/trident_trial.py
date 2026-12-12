@@ -41,7 +41,7 @@ import index_evidence as evidence  # noqa: E402
 
 AS_OF = date(2026, 12, 11)
 SEVEN = (
-    ("tesla.model-y.juniper.standard-rwd.my2025.bev", "AT", "verified attempt + USER_ASSUMPTION"),
+    ("tesla.model-y.juniper.standard-rwd.bev", "AT", "verified attempt + USER_ASSUMPTION"),
     ("tesla.model-3.highland.long-range-rwd.bev", "DE", "USER_ASSUMPTION"),
     ("tesla.model-3.highland.standard-rwd.bev", "DE", "negative"),
     ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "control"),
