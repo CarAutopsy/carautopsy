@@ -8,7 +8,7 @@ type ReferenceProfile = { case: string; gross_price_eur: number; own_weight_kg: 
 type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
 type Cfg = {
-  ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null;
+  ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null; model_year_from?: number | null; model_year_to?: number | null;
   in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; values: Record<string, number | null>; markets: Record<"AT" | "DE", MarketView>;
 };
 type Check = { check: string; ok: boolean };
@@ -149,7 +149,7 @@ export default function Calculator() {
         <fieldset><legend>Vehicle</legend>
           <div className="grid">
             <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
-            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine); const first = mine.find((i) => yk(i) === ys[0]); if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine); const first = variantsForYear(mine, ys[0])[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>

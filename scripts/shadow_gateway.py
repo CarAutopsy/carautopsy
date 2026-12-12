@@ -20,7 +20,7 @@ NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_po
 # Explicit scenario inputs from issue #344 comment 7645698419, NOT accepted catalogue values.
 # Exact IDs only; DE is the same-input comparison, not a local quotation.
 REFERENCE_PROFILES = {
-    "tesla.model-3.highland.standard-rwd.my2026.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
+    "tesla.model-3.highland.standard-rwd.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
     "tesla.model-3.highland.long-range-rwd.bev": {"case":"FIRST-02","gross_price_eur":45970,"own_weight_kg":1747,"maximum_mass_kg":2149,"continuous_power_kw":90,"consumption_kwh_100km":13.6},
     "tesla.model-y.juniper.standard-rwd.my2025.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
     "tesla.model-y.juniper.long-range-rwd.my2025.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
@@ -114,7 +114,8 @@ class Gateway:
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
-               "variant": side["variant"], "model_year": side["model_year"], "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
+               "variant": side["variant"], "model_year": side["model_year"],
+               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": side["absent"], "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
                "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}

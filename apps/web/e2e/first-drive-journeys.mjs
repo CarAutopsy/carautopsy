@@ -184,7 +184,7 @@ await step("33-year-selector-offers-only-that-years-variants", (r) => r.ok, asyn
   return { ok: right && new Set(ids).size === ids.length && ids.length === catalogue.filter((i) => i.make === "Tesla" && i.model === "Model 3").length };
 });
 await step("34-reference-scenario-loads-and-reproduces-first-01", (r) => r.loaded && r.origin && r.noAck && r.total, async () => {
-  const id = "tesla.model-3.highland.standard-rwd.my2026.bev", pr = byId[id].reference_profile;
+  const id = "tesla.model-3.highland.standard-rwd.bev", pr = byId[id].reference_profile;
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", "Model 3");
   await page.selectOption("select[name=model_year]", "2026"); await page.selectOption("select[name=variant]", id);
