@@ -1,5 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
@@ -141,27 +142,34 @@ export default function Calculator() {
     }
   }
 
-  if (loadError) return <main><p role="alert">Error: {loadError}</p></main>;
+  if (loadError) return <Desktop><MenuBar /><main className="desk"><Win id="error" title="Something went wrong" icon="⚠️" accent="red" wide><p role="alert">Error: {loadError}</p></Win></main></Desktop>;
   const result = shown?.result;
   const problem = shown?.problem;
   return (
-    <main>
-      <div className="banner">SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.</div>
-      <h1>Vehicle ownership cost</h1>
-      <p className="tag" data-testid="catalogue-count">{items.filter((i) => i.make === "Tesla").length} Tesla research configurations ({items.filter((i) => i.make === "Tesla" && i.in_master).length} can be estimated, {items.filter((i) => i.make === "Tesla" && !i.in_master).length} blocked and shown with the reason). {items.length} configurations in all.</p>
-      <form onSubmit={calculate} data-testid="form">
-        <fieldset><legend>Vehicle</legend>
+    <Desktop>
+      <MenuBar />
+      <main className="desk">
+      <div className="banner toast" role="note"><span className="toast-icon" aria-hidden>🧪</span><span>SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.</span></div>
+      <div className="hero">
+        <h1>Vehicle ownership cost</h1>
+        <p className="tag" data-testid="catalogue-count">{items.filter((i) => i.make === "Tesla").length} Tesla research configurations ({items.filter((i) => i.make === "Tesla" && i.in_master).length} can be estimated, {items.filter((i) => i.make === "Tesla" && !i.in_master).length} blocked and shown with the reason). {items.length} configurations in all.</p>
+      </div>
+      <form onSubmit={calculate} data-testid="form" className="windows">
+        <Win id="vehicle" title="Vehicle" icon="🚗" accent="orange" wide>
+        <fieldset><legend className="sr-only">Vehicle</legend>
           <div className="grid">
             <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first, latest)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y, latest)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
-          {cfg && <p className="tag" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}
-          {cfg?.reference_profile && <p className="tag" data-testid="reference-profile">A documented reference scenario ({cfg.reference_profile.case}) exists for this vehicle: hypothetical inputs, not ledger values or a quotation. <button type="button" name="load_reference" onClick={loadProfile}>Load {cfg.reference_profile.case}</button>{profileUsed ? " Loaded." : ""}</p>}
+          {cfg && <p className="tag mono" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}
+          {cfg?.reference_profile && <p className="tag" data-testid="reference-profile">A documented reference scenario ({cfg.reference_profile.case}) exists for this vehicle: hypothetical inputs, not ledger values or a quotation. <button type="button" className="chip" name="load_reference" onClick={loadProfile}>Load {cfg.reference_profile.case}</button>{profileUsed ? " Loaded." : ""}</p>}
           {cfg && !cfg.in_master && <p role="alert" className="missing" data-testid="blocker">{cfg.blocker}</p>}
         </fieldset>
-        <fieldset><legend>Scenario</legend>
+        </Win>
+        <Win id="scenario" title="Scenario" icon="🗺️" accent="purple">
+        <fieldset><legend className="sr-only">Scenario</legend>
           <div className="grid">
             <div><div className="tag">Country</div><div className="seg"><button type="button" aria-pressed={market === "AT"} onClick={() => setMarket("AT")}>Austria</button><button type="button" aria-pressed={market === "DE"} onClick={() => setMarket("DE")}>Germany</button></div></div>
             <div><div className="tag">Vehicle</div><div className="seg"><button type="button" aria-pressed={mode === "new"} onClick={() => setMode("new")}>New</button><button type="button" aria-pressed={mode === "used"} onClick={() => setMode("used")}>Used</button></div></div>
@@ -172,7 +180,9 @@ export default function Calculator() {
             <label>Electricity tariff (EUR/kWh)<input name="electricity_tariff" value={tariff} onChange={(e) => setTariff(e.target.value)} /></label>
           </div>
         </fieldset>
-        <fieldset><legend>Purchase, depreciation and financing</legend>
+        </Win>
+        <Win id="money" title="Purchase, depreciation and financing" icon="💶" accent="green">
+        <fieldset><legend className="sr-only">Purchase, depreciation and financing</legend>
           <div className="grid">
             <label>Gross purchase price (EUR) <span className={origin("price", "") === "missing" ? "missing" : "tag"}>{origin("price", "")}</span><input name="gross_price_eur" value={price} onChange={(e) => { touch("price"); setPrice(e.target.value); }} /></label>
             <label>Residual value after the period (% of price)<input name="residual_pct" value={residual} onChange={(e) => setResidual(e.target.value)} /></label>
@@ -182,23 +192,26 @@ export default function Calculator() {
           {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.note}.</p>}
         </fieldset>
-        {cfg?.in_master && <fieldset data-testid="inputs"><legend>Vehicle inputs for the engine</legend>
+        </Win>
+        {cfg?.in_master && <Win id="inputs" title="Vehicle inputs for the engine" icon="⚙️" accent="teal" testid="inputs">
+        <fieldset><legend className="sr-only">Vehicle inputs for the engine</legend>
           <p className="tag">Prefilled values are research reference values, not statutory evidence and not confirmed by anyone. A value counts as entered by you only after you type or change it. Fields marked missing must be supplied by you.</p>
           <div className="grid">{INPUTS.map((f) => <label key={f.key}>{f.label} <span className={origin(f.key, f.source) === "missing" ? "missing" : "tag"}>{origin(f.key, f.source) === "missing" ? "missing: not in the ledger for this vehicle, enter it" : origin(f.key, f.source)}</span><input name={f.key} value={vals[f.key] ?? ""} onChange={(e) => { touch(f.key); setVals({ ...vals, [f.key]: e.target.value }); }} /></label>)}</div>
-          <p data-testid="missing-list" className={missingNow.length ? "missing" : "tag"}>{missingNow.length ? `Missing inputs: ${missingNow.join(", ")}` : "All engine inputs present (still unverified)."}</p>
+          <p data-testid="missing-list" className={missingNow.length ? "missing" : "tag ok"}>{missingNow.length ? `Missing inputs: ${missingNow.join(", ")}` : "All engine inputs present (still unverified)."}</p>
           <label className="ack"><input type="checkbox" name="ack_uncertain" checked={ack} onChange={(e) => setAck(e.target.checked)} /> I adopt the vehicle inputs shown as my own assumptions and understand that they, above all the unladen weight, are unverified. Austrian statutory unladen weight (certificate of conformity mass minus 75 kg) has not been established for this vehicle, so the motor-related tax is indicative only.</label>
           <button className="primary" type="submit">Calculate</button>
-        </fieldset>}
+        </fieldset>
+        </Win>}
       </form>
-      {stale && <p role="status" data-testid="stale">Inputs changed since the last calculation: the previous figures are hidden. Calculate again.</p>}
-      {problem && <section role="alert" data-testid="blocked"><h2>No figures shown</h2><p>{problem.error}{problem.missing ? `: ${problem.missing.join(", ")}` : ""}</p></section>}
-      {result && (<section data-testid="result">
+      {stale && <p role="status" className="toast info" data-testid="stale">Inputs changed since the last calculation: the previous figures are hidden. Calculate again.</p>}
+      {problem && <section role="alert" className="win accent-red wide alert-win" data-testid="blocked"><div className="titlebar"><span className="lights"><i className="light red" /><i className="light yellow" /><i className="light green" /></span><span className="wintitle"><span aria-hidden>🚫</span> No result</span></div><div className="winbody"><h2>No figures shown</h2><p>{problem.error}{problem.missing ? `: ${problem.missing.join(", ")}` : ""}</p></div></section>}
+      {result && (<Win id="result" title="Your result" icon="📊" accent="pink" wide testid="result" openOn={result.report_sha256}>
         <h2>Ownership cost over {result.period.years} years ({result.period.months} months)</h2><p className="tag">Illustrative estimate based on your assumptions. Not verified, not a quotation.</p>
         <div className="metrics">
-          <div className="metric">Economic cost per month<b data-testid="monthly">{eur(result.finance.monthlyEur)}</b></div>
-          <div className="metric">Cost per kilometre<b data-testid="perkm">{typeof result.finance.eurPerKm === "number" ? result.finance.eurPerKm.toFixed(2) : "–"} €</b></div>
-          <div className="metric">Operating costs ({result.period.years} years)<b data-testid="operating">{eur(result.finance.operatingTotalEur)}</b></div>
-          <div className="metric">Total economic cost<b data-testid="economic">{eur(result.finance.completeTotalEur)}</b></div>
+          <div className="metric m1">Economic cost per month<b data-testid="monthly">{eur(result.finance.monthlyEur)}</b></div>
+          <div className="metric m2">Cost per kilometre<b data-testid="perkm">{typeof result.finance.eurPerKm === "number" ? result.finance.eurPerKm.toFixed(2) : "–"} €</b></div>
+          <div className="metric m3">Operating costs ({result.period.years} years)<b data-testid="operating">{eur(result.finance.operatingTotalEur)}</b></div>
+          <div className="metric m4">Total economic cost<b data-testid="economic">{eur(result.finance.completeTotalEur)}</b></div>
         </div>
         <table><tbody>
           <tr><td>Purchase price</td><td data-testid="acquisition">{eur(result.finance.acquisitionEur)}</td></tr>
@@ -213,14 +226,20 @@ export default function Calculator() {
           <tr><td>Motor-related tax</td><td data-testid="tax">{eur(result.tco.motor_tax_horizon_eur)}</td></tr>
         </tbody></table>
         <p className="tag">The monthly economic cost is the total spread over {result.period.months} months. {result.finance.financing === "loan" ? "It is not the loan instalment." : "A cash purchase has no monthly payment."} Insurance, maintenance, tyres, inspection and tax are draft policy assumptions of the calculation engine ({String(result.tco.country_pack)}), not sourced values.</p>
-        <p><a data-testid="report-link" href={`/api/shadow/report/${result.report_sha256}`} target="_blank" rel="noreferrer">Open the one-page A4 summary</a></p>
+        <p><a className="chip" data-testid="report-link" href={`/api/shadow/report/${result.report_sha256}`} target="_blank" rel="noreferrer">📄 Open the one-page A4 summary</a></p>
         <details><summary>Technical audit</summary>
           <h3>Origin of the vehicle inputs</h3><ul data-testid="origins">{INPUTS.map((f) => <li key={f.key}>{f.label}: {String(result.receipt.input_origins[f.key])}</li>)}<li>Purchase price: {String(result.receipt.input_origins.gross_price_eur)}</li></ul>
-          <p>{result.receipt.inventory_config_id} · {result.receipt.market} · registered {result.receipt.request.registration_date} · start {result.receipt.request.ownership_start} · {result.receipt.request.annual_km} km a year · {result.receipt.request.years} years · tariff {result.receipt.request.electricity_tariff}</p>
+          <p className="mono">{result.receipt.inventory_config_id} · {result.receipt.market} · registered {result.receipt.request.registration_date} · start {result.receipt.request.ownership_start} · {result.receipt.request.annual_km} km a year · {result.receipt.request.years} years · tariff {result.receipt.request.electricity_tariff}</p>
           <ul data-testid="consistency">{result.consistency.map((x) => <li key={x.check}>OK — {x.check}</li>)}</ul>
-          <p><a data-testid="receipt-link" href={`/api/shadow/report/${result.receipt_sha256}`} target="_blank" rel="noreferrer">Open the technical audit receipt</a> · SHA-256 {result.receipt_sha256}</p>
+          <p><a data-testid="receipt-link" href={`/api/shadow/report/${result.receipt_sha256}`} target="_blank" rel="noreferrer">Open the technical audit receipt</a> · <span className="mono">SHA-256 {result.receipt_sha256}</span></p>
         </details>
-      </section>)}
-    </main>
+      </Win>)}
+      </main>
+      <Dock items={[
+        { id: "vehicle", icon: "🚗", label: "Vehicle" }, { id: "scenario", icon: "🗺️", label: "Scenario" },
+        { id: "money", icon: "💶", label: "Purchase and financing" }, { id: "inputs", icon: "⚙️", label: "Engine inputs", show: !!cfg?.in_master },
+        { id: "result", icon: "📊", label: "Result", show: !!result },
+      ]} />
+    </Desktop>
   );
 }
