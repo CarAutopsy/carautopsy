@@ -54,13 +54,16 @@ export function MenuBar() {
 }
 
 /** A window. The yellow light minimises it, the green one maximises it, the red one is a polite no-op (this window can't close). */
-export function Win({ id, title, icon, accent = "teal", wide = false, children, testid }: { id: string; title: string; icon: string; accent?: string; wide?: boolean; children: ReactNode; testid?: string }) {
+/** `openOn`: whenever this value changes (e.g. a new result), the window opens again so new content is never hidden. */
+export function Win({ id, title, icon, accent = "teal", wide = false, children, testid, openOn }: { id: string; title: string; icon: string; accent?: string; wide?: boolean; children: ReactNode; testid?: string; openOn?: string }) {
   const { min, max, setMin, setMax } = useContext(Wins);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reopen only when openOn changes
+  useEffect(() => { if (openOn !== undefined) setMin(id, false); }, [openOn]);
   const isMin = !!min[id];
   const isMax = max === id;
   const [nope, setNope] = useState(false);
   return (
-    <section id={`win-${id}`} className={`win accent-${accent}${wide || isMax ? " wide" : ""}${isMax ? " maxed" : ""}${isMin ? " minimised" : ""}${nope ? " nope" : ""}`} data-testid={testid}>
+    <section id={`win-${id}`} tabIndex={-1} aria-label={title} className={`win accent-${accent}${wide || isMax ? " wide" : ""}${isMax ? " maxed" : ""}${isMin ? " minimised" : ""}${nope ? " nope" : ""}`} data-testid={testid}>
       <div className="titlebar">
         <span className="lights">
           <button type="button" className="light red" aria-label={`${title}: this window can't be closed`} onClick={() => { setNope(true); setTimeout(() => setNope(false), 450); }} />
@@ -81,7 +84,12 @@ export function Dock({ items }: { items: { id: string; icon: string; label: stri
   const go = (id: string) => {
     setMin(id, false);
     setBounce(id); setTimeout(() => setBounce(null), 600);
-    requestAnimationFrame(() => document.getElementById(`win-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`win-${id}`);
+      el?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+      el?.focus({ preventScroll: true }); // move keyboard focus to the window the dock opened
+    });
   };
   return (
     <nav className="dock" aria-label="Windows">

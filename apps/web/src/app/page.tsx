@@ -205,7 +205,7 @@ export default function Calculator() {
       </form>
       {stale && <p role="status" className="toast info" data-testid="stale">Inputs changed since the last calculation: the previous figures are hidden. Calculate again.</p>}
       {problem && <section role="alert" className="win accent-red wide alert-win" data-testid="blocked"><div className="titlebar"><span className="lights"><i className="light red" /><i className="light yellow" /><i className="light green" /></span><span className="wintitle"><span aria-hidden>🚫</span> No result</span></div><div className="winbody"><h2>No figures shown</h2><p>{problem.error}{problem.missing ? `: ${problem.missing.join(", ")}` : ""}</p></div></section>}
-      {result && (<Win id="result" title="Your result" icon="📊" accent="pink" wide testid="result">
+      {result && (<Win id="result" title="Your result" icon="📊" accent="pink" wide testid="result" openOn={result.report_sha256}>
         <h2>Ownership cost over {result.period.years} years ({result.period.months} months)</h2><p className="tag">Illustrative estimate based on your assumptions. Not verified, not a quotation.</p>
         <div className="metrics">
           <div className="metric m1">Economic cost per month<b data-testid="monthly">{eur(result.finance.monthlyEur)}</b></div>
