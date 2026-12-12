@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""Shadow gateway: reads the TRIDENT selector + sidecar, calls the pinned engine's /estimate-bev. Shadow only.
+
+Every estimate is a USER_ASSUMPTION. Nothing here sets or implies verified status, orderability or exact identity.
+Fail closed: any change to the master, selector or sidecar since the build (409), a selector row that is not current
+(409), an engine that is down (503) or an engine answer that disagrees with the request (502) yields no figures.
+"""
+import argparse, collections, hashlib, html, json, math, sqlite3, sys, threading, urllib.request, urllib.error
+from datetime import date
+from fractions import Fraction
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent)]
+import build_canonical_index as exporter  # noqa: E402
+import shadow_pack as pack  # noqa: E402
+
+GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
+NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")
+# Explicit scenario inputs from issue #344 comment 7645698419, NOT accepted catalogue values.
+# Exact IDs only; DE is the same-input comparison, not a local quotation.
+REFERENCE_PROFILES = {
+    "tesla.model-3.highland.standard-rwd.my2026.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
+    "tesla.model-3.highland.long-range-rwd.bev": {"case":"FIRST-02","gross_price_eur":45970,"own_weight_kg":1747,"maximum_mass_kg":2149,"continuous_power_kw":90,"consumption_kwh_100km":13.6},
+    "tesla.model-y.juniper.standard-rwd.my2025.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
+    "tesla.model-y.juniper.long-range-rwd.my2025.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
+}
+MAX_BODY = 64 * 1024
+MAX_REPORTS = 200
+LOOPBACK = ("127.0.0.1", "::1", "localhost")
+TCO_KEYS = ("total_5y_eur", "monthly_eur", "energy_5y_eur", "insurance_5y_eur", "maintenance_5y_eur", "tyres_5y_eur", "inspection_5y_eur",
+            "motor_tax_horizon_eur", "nova_eur", "list_price_eur")
+DISPLAY_KEYS = ("horizonMonths", "horizonKm", "operatingTotalEur", "completeTotalEur", "monthlyEur", "eurPerKm", "depreciationEur")
+
+
+class Refused(Exception):
+    def __init__(self, status, message, **extra):
+        super().__init__(message); self.status, self.message, self.extra = status, message, extra
+
+
+class Gateway:
+    def __init__(self, work: Path, engine_url: str, chronos_root: Path | None = None, expected_commit: str | None = None):
+        self.work, self.engine_url, self.chronos_root = Path(work), engine_url.rstrip("/"), chronos_root
+        if not expected_commit:
+            raise SystemExit("a declared engine commit is mandatory: the gateway will not run against an unpinned engine")
+        self.expected_commit = expected_commit  # the engine that answers must report exactly this commit
+        self.master, self.selector = self.work / "shadow_master.sqlite3", self.work / "selector.sqlite3"
+        self.manifest = json.loads((self.work / "manifest.json").read_text())
+        self.side = json.loads((self.work / "sidecar.json").read_text())
+        self.as_of = date.fromisoformat(self.side["as_of"])
+        self.reports, self.lock = collections.OrderedDict(), threading.Lock()
+
+    # -- integrity: nothing may be served from a pack that no longer matches its build manifest
+    def integrity(self):
+        want = self.manifest
+        have = {"master_content_sha256": pack.content_digest(self.master), "selector_sha256": pack.file_digest(self.selector),
+                "sidecar_sha256": pack.file_digest(self.work / "sidecar.json")}
+        bad = [k for k, v in have.items() if v != want[k]]
+        if bad:
+            raise Refused(409, "pack changed since it was built: " + ", ".join(bad) + "; rebuild before use")
+
+    def call_engine(self, path, payload=None):
+        req = urllib.request.Request(self.engine_url + path, data=None if payload is None else json.dumps(payload).encode(),
+                                     headers={"Content-Type": "application/json"}, method="GET" if payload is None else "POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            try:
+                return e.code, json.loads(e.read() or b"{}")
+            except ValueError:
+                raise Refused(502, "engine returned an unreadable answer")
+        except (urllib.error.URLError, OSError, ValueError):
+            raise Refused(503, "calculation engine unavailable; no figures were produced")
+
+    # -- reading
+    def selector_rows(self):
+        c = sqlite3.connect(f"file:{self.selector.resolve().as_posix()}?mode=ro", uri=True); c.row_factory = sqlite3.Row
+        try:
+            out = {}
+            for r in c.execute("SELECT * FROM selector"):
+                out.setdefault(r["ca_id"], {})[r["market"]] = dict(r)
+            return out
+        finally:
+            c.close()
+
+    # Price tiers, best first. Every EUR observation in the ledger is offered to the customer, labelled with its basis and date, as an
+    # unverified research reference; a weaker tier is used only when no stronger one exists. Nothing here is a quotation or availability.
+    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"),
+                   ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
+
+    @staticmethod
+    def price_refs(side, market):
+        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
+               and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
+               and math.isfinite(o["price_value"]) and o["price_value"] > 0]
+        # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
+        references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
+                       "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
+        for tier, bases, label in Gateway.PRICE_TIERS:
+            picked = [o for o in obs if o["price_basis"] in bases]
+            values = sorted({o["price_value"] for o in picked})
+            if not values:
+                continue
+            when = sorted({o["price_date"] for o in picked if o["price_value"] == values[0] and o["price_date"]})
+            one = len(values) == 1
+            return {"prefill": values[0] if one else None, "ambiguous": not one, "candidates": values, "tier": tier, "references": references,
+                    "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
+                    "note": (f"{label}, from the research ledger" + (f", dated {when[-1]}" if when else ", undated") + "; unverified, not a quotation or availability" if one
+                             else f"competing {label} values: the operator must choose one")}
+        return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
+                "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
+
+    def view(self, side, rows):
+        in_master = side["ca_id"] is not None
+        out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
+               "variant": side["variant"], "model_year": side["model_year"], "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
+               "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
+               "absent": side["absent"], "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
+               "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}
+        if not in_master:
+            out["blocker"] = "not in the shadow MASTER: the inventory states no drivetrain and MASTER requires one; none was invented"
+        for m in ("AT", "DE"):
+            p = self.price_refs(side, m)
+            out["markets"][m] = {"selector": rows.get(m), "price": p,
+                                 "estimate_inputs_missing": (side["absent"] + ([] if p["prefill"] else ["gross price: " + p["note"]])) if in_master else []}
+        return out
+
+    def listing(self):
+        self.integrity()
+        rows = self.selector_rows()
+        items = [self.view(s, rows.get(ca, {})) for ca, s in self.side["configs"].items()]
+        items += [self.view(s, {}) for s in self.side["omitted_no_drivetrain"]]
+        return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
+
+    def health(self):
+        try:
+            engine = self.call_engine("/health")[1]
+        except Refused as e:
+            engine = {"status": "unavailable", "detail": e.message}
+        return {"status": "ok", "kind": "SHADOW GATEWAY", "inventory_sha256": self.side["inventory_sha256"], "engine": engine}
+
+    # -- estimating
+    def estimate(self, req):
+        self.integrity()
+        ca, market = req.get("ca_id"), str(req.get("market", "")).upper()
+        side = self.side["configs"].get(ca)
+        if side is None:
+            raise Refused(404, "unknown or non-master configuration: it cannot be estimated from the selector")
+        if market not in ("AT", "DE"):
+            raise Refused(422, "market must be AT or DE")
+        try:  # the row is rebuilt from the master at consumption; a stored projection that differs is stale and raises
+            row = exporter.current_selector_row(self.master, self.selector, ca, market, as_of=self.as_of,
+                                                chronos_root=self.chronos_root, mode="internal")
+        except Exception as e:  # noqa: BLE001
+            raise Refused(409, f"selector row is not current: {e}")
+        if not row or not row.get("assumption_calculable"):
+            raise Refused(422, "selector does not offer this configuration for a manual estimate")
+        inputs = req.get("inputs") or {}
+        if req.get("acknowledged_uncertain_inputs") is not True:
+            raise Refused(422, "the operator must acknowledge that own weight, power and the other vehicle inputs are unverified assumptions",
+                          label="USER_ASSUMPTION — no estimate was calculated")
+        confirmed = {k for k in (req.get("confirmed_fields") or []) if k in NUMERIC}
+        missing = [k for k in NUMERIC if inputs.get(k) in (None, "")]
+        if missing:
+            raise Refused(422, "missing estimate inputs", missing=missing, label="USER_ASSUMPTION — no estimate was calculated")
+        try:
+            nums = {k: float(inputs[k]) for k in NUMERIC}
+            sc = req.get("scenario") or {}
+            reg = str(sc.get("registration_date") or "")
+            start = str(sc.get("ownership_start") or reg)
+            date.fromisoformat(reg); date.fromisoformat(start)
+            scenario = {"registration_date": reg, "ownership_start": start, "annual_km": int(sc.get("annual_km", 15000)), "years": int(sc.get("years", 4))}
+            if sc.get("electricity_tariff") not in (None, ""):
+                scenario["electricity_tariff"] = float(sc["electricity_tariff"])
+        except (TypeError, ValueError):
+            raise Refused(422, "inputs must be numbers and dates must be YYYY-MM-DD")
+        fin = self.finance(req.get("finance"))
+        if not 1 <= scenario["years"] <= 20 or not 1 <= scenario["annual_km"] <= 200000:
+            raise Refused(422, "ownership years must be 1-20 and annual km 1-200000")
+        if fin["type"] == "loan":
+            price_in = round(nums["gross_price_eur"] * 100)
+            if not 1 <= fin["term_months"] <= 600 or not 0 <= fin["nominal_rate_bp"] <= 100000:
+                raise Refused(422, "loan term must be 1-600 months and the rate 0-1000 %")
+            if not 0 <= fin["down_payment_cents"] < price_in:
+                raise Refused(422, "the down payment must be at least 0 and below the price: nothing would be financed; choose cash instead")
+        identity = {"make": side["make"], "model": f"{side['model']} {side['variant'] or ''}".strip() + f" [{side['inventory_config_id']}]",
+                    "ca_id": ca, "inventory_config_id": side["inventory_config_id"]}
+        payload = {"country": market, **nums, **scenario, "identity": identity, "finance": fin}
+        status, resp = self.call_engine("/estimate-bev", payload)
+        _, health = self.call_engine("/health")
+        pf = {"gross_price_eur": self.price_refs(side, market)["prefill"], "own_weight_kg": side["values"]["at_own_weight_kg"],
+              "maximum_mass_kg": side["values"]["gross_vehicle_weight_kg"], "continuous_power_kw": side["values"]["electric_continuous_power_kw"],
+              "consumption_kwh_100km": side["values"]["wltp_consumption_kwh_100km"]}
+        def origin(k):  # never inferred from numeric equality alone: only a field the operator confirmed or typed counts as operator-entered
+            if k in confirmed:
+                return "operator-entered or operator-confirmed test assumption"
+            if pf[k] is not None and float(pf[k]) == nums[k]:
+                return "research inventory reference value, not operator-confirmed, unaccepted"
+            return "operator-supplied, not marked as confirmed"
+        origins = {k: origin(k) for k in NUMERIC}
+        receipt = {"label": "USER_ASSUMPTION — NOT VERIFIED — ILLUSTRATIVE, NOT A BINDING QUOTATION", "ca_id": ca,
+                   "inventory_config_id": side["inventory_config_id"], "market": market, "request": payload,
+                   "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(), "input_origins": origins,
+                   "operator_acknowledged_uncertain_inputs": True, "statutory_evidence_accepted": [],
+                   "selector_at_consumption": {k: row[k] for k in ("discovered", "inventory_mapped", "exact_identity", "commercial",
+                                                                  "statutory_complete", "assumption_calculable", "verified_eligible")},
+                   "engine": {"commit": health.get("engine_commit"), "version": health.get("engine_version"),
+                              "country_pack_status": health.get("country_pack_status")}, "as_of": self.as_of.isoformat()}
+        if status != 200:
+            raise Refused(422 if status < 500 else 502, resp.get("error", "engine refused"), receipt=receipt, engine_status=status)
+        failed = self.contract_failures(resp, health, market, nums, scenario, fin, reg, start)
+        if failed:  # the engine did not calculate what was asked: show nothing rather than numbers that disagree
+            raise Refused(502, "engine answer disagrees with the request; no figures shown: " + "; ".join(failed), receipt=receipt)
+        tco, f = resp["tco"], resp["finance"]["display"]
+        checks = [c for i, c in enumerate(self.CHECK_NAMES) if i != 6 or "electricity_tariff" in scenario]
+        body = {"receipt": receipt,
+                "tco": {k: tco[k] for k in ("total_5y_eur", "monthly_eur", "energy_5y_eur", "insurance_5y_eur", "maintenance_5y_eur", "tyres_5y_eur",
+                                            "inspection_5y_eur", "motor_tax_horizon_eur", "nova_eur", "list_price_eur", "first_registration_date",
+                                            "ownership_start", "country_pack", "contains_unsourced")},
+                "finance": {k: f.get(k) for k in ("completeTotalEur", "monthlyEur", "eurPerKm", "operatingTotalEur", "operatingMonthlyEur", "operatingEurPerKm",
+                                                  "depreciationEur", "horizonMonths", "horizonKm", "interestEur", "feesEur", "effectiveAprPct")},
+                "consistency": [{"check": c, "ok": True} for c in checks]}
+        fl = resp["finance"]["flows"]
+        inst = [x["amount_cents"] for x in fl if x.get("kind") == "instalment"]
+        down = [x["amount_cents"] for x in fl if x.get("kind") == "down_payment"]
+        # downPaymentEur is the requested amount, verified equal to the dated flow; the engine omits a zero flow
+        body["finance"].update({"acquisitionEur": tco["list_price_eur"], "residualEur": resp["finance"]["residual"]["value_cents"] / 100,
+                                "residualPct": fin["residual_pct"], "financing": fin["type"], "instalmentEur": inst[0] / 100 if inst else None,
+                                "downPaymentEur": fin["down_payment_cents"] / 100 if fin["type"] == "loan" else None, "instalmentCount": len(inst)})
+        sett = [x["amount_cents"] for x in fl if x.get("kind") == "settlement"]
+        for k in ("depreciationEur", "interestEur", "feesEur"):  # the engine omits a zero component: for the customer that is EUR 0, not unknown
+            if body["finance"].get(k) is None:
+                body["finance"][k] = 0.0
+        body["finance"].update({"termMonths": fin.get("term_months"), "settlementEur": sett[0] / 100 if sett else 0.0,
+                                "nominalRatePct": fin["nominal_rate_bp"] / 100 if fin["type"] == "loan" else None,
+                                "cashShortfallEur": max(0, (sett[0] if sett else 0) - resp["finance"]["residual"]["value_cents"]) / 100,
+                                "instalmentsPaidInPeriod": len(inst)})
+        body["period"] = {"years": scenario["years"], "months": f["horizonMonths"], "km_total": f["horizonKm"], "annual_km": scenario["annual_km"]}
+        body["report_sha256"], body["receipt_sha256"] = self.render_report(body)
+        return body
+
+    CHECK_NAMES = ("engine commit is the declared pin", "response complete, finite and for the requested market", "all assumptions echoed unchanged",
+                   "registration date, ownership start and price identical in engine tco", "horizon months and km match years and annual km",
+                   "finance operating total = tco total", "tariff applied (energy = km x consumption x tariff)",
+                   "residual, depreciation and financing flows reconcile in cents with the request", "total = operating + depreciation + interest + fees; monthly and per-km totals follow")
+
+    @staticmethod
+    def expected_flows(fin, price_c, res_c, horizon):
+        """Independent exact model of the cash flows the pinned engine documents (integer cents, half-even once, final instalment absorbs rounding,
+        outstanding balance settled at the horizon, zero flows omitted). Returns (flows, schedule, interest_cents)."""
+        flows = [(0, "cash_price" if fin["type"] == "cash" else "down_payment", price_c if fin["type"] == "cash" else fin["down_payment_cents"])]
+        schedule, interest_total = [], 0
+        if fin["type"] == "loan":
+            term, principal = fin["term_months"], price_c - fin["down_payment_cents"]
+            r = Fraction(fin["nominal_rate_bp"], 120000)
+            pay = round(Fraction(principal, term)) if r == 0 else round(principal * r / (1 - (1 + r) ** -term))
+            bal = principal
+            for m in range(1, min(term, horizon) + 1):
+                i = round(bal * r)
+                prin = bal if m == term else min(pay - i, bal)
+                bal -= prin
+                interest_total += i
+                flows.append((m, "instalment", i + prin))
+                schedule.append((m, i + prin, i, prin, bal))
+            if bal:
+                flows.append((horizon, "settlement", bal))
+        flows.append((horizon, "resale", -res_c))
+        return sorted(f for f in flows if f[2]), schedule, interest_total
+
+    def contract_failures(self, resp, health, market, nums, scenario, fin, reg, start):
+        """Every statement the engine could silently get wrong. Returns the failed check names; empty means the answer may be shown.
+
+        The engine omits zero flows and zero components and returns no display figure for an absent one; those are treated as exactly zero.
+        It does not echo annual km, years, tariff or loan terms, so those are verified through their effects (horizon, energy cost, and an
+        exact re-computation of the dated cash flows, the amortisation schedule and the settlement). Fees were not requested and must be zero."""
+        bad = []
+        fin_ok = lambda cond, name: bad.append(name) if not cond else None
+        finite = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        cents = lambda v: isinstance(v, int) and not isinstance(v, bool)
+        fin_ok(health.get("engine_commit") == self.expected_commit, self.CHECK_NAMES[0])
+        try:
+            tco, f_all = resp["tco"], resp["finance"]
+            f = f_all["display"]
+            optional = {"depreciationEur", "interestEur", "feesEur", "opportunityCostEur"}  # None means an absent zero component
+            complete = (all(finite(tco.get(k)) for k in TCO_KEYS) and all(finite(f.get(k)) for k in DISPLAY_KEYS + ("operatingMonthlyEur", "operatingEurPerKm") if k not in optional)
+                        and all(f.get(k) is None or finite(f.get(k)) for k in optional)
+                        and isinstance(tco.get("contains_unsourced"), bool)
+                        and str(tco.get("country_pack", "")).split("@")[0] == market and isinstance(f_all.get("flows"), list)
+                        and isinstance(f_all.get("residual"), dict) and isinstance(f_all.get("components"), dict) and isinstance(f_all.get("totals"), dict))
+            fin_ok(complete, self.CHECK_NAMES[1])
+            if not complete:
+                return bad
+            echo = resp.get("assumptions") or {}
+            fin_ok(all(finite(echo.get(k)) and float(echo[k]) == nums[k] for k in NUMERIC) and echo.get("registration_date") == reg, self.CHECK_NAMES[2])
+            fin_ok(tco["first_registration_date"] == reg and tco["scenario_registration_date"] == reg and tco["ownership_start"] == start
+                   and float(tco["list_price_eur"]) == nums["gross_price_eur"], self.CHECK_NAMES[3])
+            years, km = scenario["years"], scenario["annual_km"]
+            months = years * 12
+            fin_ok(f["horizonMonths"] == months and f["horizonKm"] == km * years, self.CHECK_NAMES[4])
+            fin_ok(abs(f["operatingTotalEur"] - tco["total_5y_eur"]) < 0.01, self.CHECK_NAMES[5])
+            if "electricity_tariff" in scenario:
+                kwh = km * years * nums["consumption_kwh_100km"] / 100
+                fin_ok(abs(tco["energy_5y_eur"] - kwh * scenario["electricity_tariff"]) < 1.0, self.CHECK_NAMES[6])
+            price_c = round(nums["gross_price_eur"] * 100)
+            residual_c = round(price_c * fin["residual_pct"] / 100)
+            comp, flows, tot = f_all["components"], f_all["flows"], f_all["totals"]
+            res = f_all["residual"].get("value_cents")
+            shown_c = lambda k: 0 if f.get(k) is None else round(f[k] * 100)
+            ok = cents(res) and abs(res - residual_c) <= 1 and 0 <= res <= price_c
+            if not ok:
+                fin_ok(False, self.CHECK_NAMES[7])
+                return bad
+            exp_flows, exp_sched, exp_interest = self.expected_flows(fin, price_c, res, months)
+            got_flows = sorted((x.get("month"), x.get("kind"), x.get("amount_cents")) for x in flows if x.get("amount_cents") != 0)
+            got_sched = [(x.get("month"), x.get("payment_cents"), x.get("interest_cents"), x.get("principal_cents"), x.get("balance_cents"))
+                         for x in (f_all.get("schedule") or [])]
+            exp_comp = {"operating": round(tco["total_5y_eur"] * 100), "depreciation": price_c - res, "interest": exp_interest}
+            exp_comp = {k: v for k, v in exp_comp.items() if v}
+            got_comp = {k: v for k, v in comp.items() if v}
+            typed = (all(cents(x.get("amount_cents")) and cents(x.get("month")) for x in flows if isinstance(x, dict))
+                     and all(isinstance(x, dict) and all(cents(x.get(k)) for k in ("month", "payment_cents", "interest_cents", "principal_cents", "balance_cents"))
+                             for x in (f_all.get("schedule") or [])))  # a boolean or float must never stand in for an exact integer
+            ok = (typed and all(cents(v) for v in comp.values()) and set(got_comp) == set(exp_comp)
+                  and all(abs(got_comp[k] - exp_comp[k]) <= (1 if k == "operating" else 0) for k in exp_comp)  # operating is rounded once from euros
+                  and got_flows == exp_flows and got_sched == exp_sched  # dated flows, instalments and schedule exact; no fee flow
+                  and shown_c("depreciationEur") == comp.get("depreciation", 0) and shown_c("interestEur") == comp.get("interest", 0) and shown_c("feesEur") == 0)
+            fin_ok(ok, self.CHECK_NAMES[7])
+            operating = got_comp.get("operating", 0)
+            economic = sum(got_comp.values())
+            net = sum(x[2] for x in got_flows) + operating
+            seven = sum(tco[k] for k in ("nova_eur", "motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur"))
+            nonneg = (all(tco[k] >= 0 for k in ("nova_eur", "motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur"))
+                      and all(v >= 0 for v in comp.values()))  # a negative cost is never a valid answer, even when the sums still agree
+            fin_ok(nonneg and cents(tot.get("economic_cost_cents")) and cents(tot.get("cash_flow_cents")) and tot["economic_cost_cents"] == economic
+                   and tot["cash_flow_cents"] == net == economic  # no opportunity cost was requested, so cash-flow and economic totals coincide
+                   and abs(f["completeTotalEur"] * 100 - economic) <= 0.5 and abs(seven - tco["total_5y_eur"]) <= 0.04  # seven cost components, each rounded
+                   and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.006 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006
+                   and abs(f["operatingMonthlyEur"] - tco["total_5y_eur"] / months) < 0.006
+                   and abs(f["operatingEurPerKm"] - tco["total_5y_eur"] / f["horizonKm"]) < 0.006
+                   and abs(tco["monthly_eur"] - tco["total_5y_eur"] / months) < 0.011, self.CHECK_NAMES[8])
+        except (KeyError, TypeError, ValueError, ZeroDivisionError, IndexError):
+            bad.append("response is malformed")
+        return bad
+
+    @staticmethod
+    def finance(raw):
+        raw = dict(raw or {"type": "cash", "residual_pct": 50})
+        kind = str(raw.get("type", "cash")).lower()
+        try:
+            if kind == "cash":
+                out = {"type": "cash", "residual_pct": float(raw.get("residual_pct", 50))}
+            elif kind == "loan":
+                out = {"type": "loan", "residual_pct": float(raw.get("residual_pct", 50)), "down_payment_cents": int(round(float(raw.get("down_payment_eur", 0)) * 100)),
+                       "nominal_rate_bp": int(round(float(raw.get("rate_pct", 0)) * 100)), "term_months": int(raw.get("term_months", 48))}
+            else:
+                raise Refused(422, "financing must be cash or loan")
+        except (TypeError, ValueError):
+            raise Refused(422, "financing inputs must be numbers")
+        if not 0 <= out["residual_pct"] <= 100:
+            raise Refused(422, "residual value must be 0-100 % of the price")
+        return out
+
+    def store(self, doc):
+        sha = hashlib.sha256(doc.encode()).hexdigest()
+        with self.lock:
+            self.reports[sha] = doc
+            while len(self.reports) > MAX_REPORTS:
+                self.reports.popitem(last=False)
+        return sha
+
+    def render_report(self, b):
+        """Returns (customer summary sha, technical receipt sha). Both come from the same engine response."""
+        return self.render_summary(b), self.render_receipt(b)
+
+    def render_summary(self, b):
+        r, t, f, per = b["receipt"], b["tco"], b["finance"], b["period"]
+        q, esc = r["request"], html.escape
+        eur = lambda v: "n/a" if v is None else f"EUR {v:,.2f}"
+        km = lambda v: "n/a" if v is None else f"EUR {v:.2f}"
+        yrs, mo = per["years"], per["months"]
+        ident = q["identity"]["model"].rsplit(" [", 1)[0]
+        rows = lambda items: "".join(f"<tr><td>{esc(k)}</td><td class='n'>{esc(v)}</td></tr>" for k, v in items)
+        loan = f["financing"] == "loan"
+        rp = f["residualPct"]
+        fin_rows = [("Financing", "Loan" if loan else "Cash purchase (no financing)")]
+        if loan:
+            fin_rows += [("Down payment", eur(f["downPaymentEur"])),
+                         (f"Monthly loan instalment ({f['instalmentsPaidInPeriod']} paid in the {per['months']}-month ownership period; loan term {f['termMonths']} months)", eur(f["instalmentEur"])),
+                         ]
+            fin_rows += [("Nominal interest rate", f"{f['nominalRatePct']:.2f} % a year")]
+            if (f.get("settlementEur") or 0) > 0:
+                if (f.get("cashShortfallEur") or 0) > 0:
+                    fin_rows += [("Loan balance still owed at the end of ownership", eur(f["settlementEur"])),
+                                 ("Assumed sale proceeds", eur(f["residualEur"])),
+                                 ("CASH SHORTFALL you would have to pay when you sell (balance exceeds the assumed sale proceeds)", eur(f["cashShortfallEur"]))]
+                else:
+                    fin_rows += [("Loan balance settled at the end of ownership, from the sale proceeds (repayment, not an extra cost)", eur(f["settlementEur"]))]
+            fin_rows += [
+                         ("Interest paid during the ownership period", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
+        ops = [(f"Electricity ({per['annual_km']:,} km a year at EUR {q['electricity_tariff']:.4g}/kWh)" if q.get("electricity_tariff") is not None else f"Electricity ({per['annual_km']:,} km a year, engine default tariff)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
+               ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
+        specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),
+                 ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW"), ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km")]
+        css = ("@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:9.5pt/1.3 system-ui,Segoe UI,sans-serif;color:#111;margin:0}h1{font-size:16pt;margin:0}h2{font-size:10.5pt;margin:8px 0 3px;border-bottom:1px solid #999}"
+               "table{border-collapse:collapse;width:100%}td{padding:2px 4px;border-bottom:1px solid #ddd}td.n{text-align:right;white-space:nowrap}.sub{color:#444;margin:2px 0 6px}"
+               ".kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}.kpi div{border:1.5px solid #222;padding:5px 8px;min-width:0}.kpi b{display:block;font-size:14pt}.warn{border:2px solid #b00;padding:5px 8px;font-weight:600;margin:6px 0}"
+               ".cols{display:flex;gap:12px}.cols>div{flex:1}small{color:#444}.noprint{margin:0 0 6px}@media print{.noprint{display:none}}")
+        body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost summary</h1>"
+                f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; {esc(r['market'])} &middot; ownership from {esc(q['ownership_start'])} for {yrs} years ({mo} months) &middot; first registration {esc(q['registration_date'])} &middot; {per['annual_km']:,} km a year ({per['km_total']:,} km in total)</div>"
+                f"<div class='warn'>ILLUSTRATIVE ESTIMATE, NOT A QUOTATION. Vehicle data are the operator's unverified assumptions; no statutory value or availability is confirmed.</div>"
+                f"<div class='kpi'><div>Total economic cost over {yrs} years<b>{eur(f['completeTotalEur'])}</b></div><div>Economic cost per month ({mo} months)<b>{eur(f['monthlyEur'])}</b></div><div>Cost per kilometre<b>{km(f['eurPerKm'])}</b></div></div>"
+                f"<div class='cols'><div><h2>Acquisition and value</h2><table>{rows([('Purchase price', eur(f['acquisitionEur'])), (f'Residual value after {yrs} years ({rp:g}% of price)', eur(f['residualEur'])), ('Depreciation (price minus residual)', eur(f['depreciationEur']))])}</table>"
+                f"<h2>Financing</h2><table>{rows(fin_rows)}</table></div>"
+                f"<div><h2>Operating costs over {yrs} years</h2><table>{rows(ops)}<tr><td><b>Total operating costs</b></td><td class='n'><b>{eur(f['operatingTotalEur'])}</b></td></tr></table>"
+                f"<p class='sub'>Operating cost per month {eur(f['operatingMonthlyEur'])}; per km {km(f['operatingEurPerKm'])}.</p></div></div>"
+                f"<h2>How the totals are built</h2><p class='sub'>Total economic cost = depreciation + operating costs + interest and fees. The monthly economic cost is that total spread over {mo} months. "
+                f"{'It is not the loan instalment: the instalment repays the financed price, while depreciation is the loss of value. Early-repayment fees, loan insurance and any difference between the nominal and the effective rate are not modelled.' if loan else 'It is an economic average, not a payment schedule: a cash purchase has no monthly payment.'}</p>"
+                f"<h2>Vehicle assumptions entered (unverified)</h2><table>{rows(specs)}</table>"
+                f"<p class='sub'><small>Insurance, maintenance, tyres, inspection and tax are the calculation engine's draft {esc(t['country_pack'])} policy assumptions and are not sourced values. "
+                f"Technical receipt (request hash {esc(r['request_sha256'][:16])}, engine {esc(str(r['engine']['version']))}) is issued separately.</small></p>")
+        return self.store(f"<!doctype html><html><head><meta charset='utf-8'><title>Ownership cost summary</title><style>{css}</style></head><body>{body}</body></html>")
+
+    def render_receipt(self, b):
+        r, t, f = b["receipt"], b["tco"], b["finance"]
+        rows = lambda d: "".join(f"<tr><td>{html.escape(str(k))}</td><td>{html.escape(str(v))}</td></tr>" for k, v in d.items())
+        q = r["request"]
+        eng = f"{r['engine']['version']} @ {r['engine']['commit']} (country pack {r['engine']['country_pack_status']})"
+        receipt_rows = {"Config (ca_id)": r["ca_id"], "Inventory config": r["inventory_config_id"], "Market": r["market"],
+                        "Registration date": q["registration_date"], "Ownership start": q["ownership_start"], "Annual km": q["annual_km"],
+                        "Years": q["years"], "Electricity tariff EUR/kWh": q.get("electricity_tariff", "engine default"),
+                        "Finance": json.dumps(q["finance"]), "Request SHA-256": r["request_sha256"], "Engine": eng}
+        origin_rows = {k: f"{q[k]} - {r['input_origins'][k]}" for k in NUMERIC}
+        result_rows = {**t, **{"finance." + k: v for k, v in f.items()}}
+        css = "@page{size:A4;margin:16mm}body{font:11pt/1.4 system-ui,sans-serif;color:#111}h1{font-size:18pt}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #999;padding:4px 6px;text-align:left;font-size:10pt}.noprint{display:block}@media print{.noprint{display:none}}.warn{border:2px solid #b00;padding:8px;font-weight:600}"
+        body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Technical audit receipt — {html.escape(q['identity']['make'])} / {html.escape(q['identity']['model'])}</h1>"
+                f"<p class='warn'>{html.escape(r['label'])}. Every input is an assumption. No statutory value, availability or identity is verified.</p>"
+                f"<h2>Identity and scenario receipt</h2><table>{rows(receipt_rows)}</table>"
+                f"<h2>Inputs and origin</h2><table>{rows(origin_rows)}</table>"
+                f"<h2>Selector state at calculation</h2><table>{rows(r['selector_at_consumption'])}</table>"
+                f"<h2>Result (engine)</h2><table>{rows(result_rows)}</table>"
+                f"<h2>Consistency checks</h2><table>{rows({c['check']: 'OK' for c in b['consistency']})}</table>")
+        doc = f"<!doctype html><html><head><meta charset='utf-8'><title>Technical audit receipt</title><style>{css}</style></head><body>{body}</body></html>"
+        sha = hashlib.sha256(doc.encode()).hexdigest()
+        doc = doc.replace("</body>", f"<p>Content SHA-256 (of this document before this line): {sha}</p></body>")
+        with self.lock:
+            self.reports[sha] = doc
+            while len(self.reports) > MAX_REPORTS:
+                self.reports.popitem(last=False)
+        return sha
+
+    def handler(self):
+        gw = self
+
+        class H(BaseHTTPRequestHandler):
+            def _send(self, code, obj, ctype="application/json"):
+                data = obj.encode() if isinstance(obj, str) else json.dumps(obj).encode()
+                self.send_response(code); self.send_header("Content-Type", ctype); self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data)
+
+            def _run(self, fn):
+                try:
+                    code, body = 200, fn()
+                except Refused as e:
+                    code, body = e.status, {"error": e.message, **e.extra}
+                except Exception as e:  # noqa: BLE001  any other failure shows no figures
+                    code, body = 500, {"error": f"gateway error: {e}"}
+                if isinstance(body, str):
+                    return self._send(code, body, "text/html; charset=utf-8")
+                self._send(code, body)
+
+            def do_GET(self):
+                p = self.path.split("?")[0]
+                if p == "/health":
+                    return self._run(gw.health)
+                if p == "/configs":
+                    return self._run(lambda: {"items": gw.listing(), "inventory_sha256": gw.side["inventory_sha256"], "as_of": gw.side["as_of"]})
+                if p.startswith("/report/"):
+                    def rep():
+                        doc = gw.reports.get(p[len("/report/"):])
+                        if doc is None:
+                            raise Refused(404, "unknown report")
+                        return doc
+                    return self._run(rep)
+                self._send(404, {"error": "not found"})
+
+            def do_POST(self):
+                if self.path.split("?")[0] != "/estimate":
+                    return self._send(404, {"error": "not found"})
+                if int(self.headers.get("Content-Length", 0)) > MAX_BODY:
+                    return self._send(413, {"error": "request too large"})
+                try:
+                    req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                except ValueError:
+                    return self._send(422, {"error": "request body must be JSON"})
+                self._run(lambda: gw.estimate(req))
+
+            def log_message(self, *a):
+                pass
+        return H
+
+    def serve(self, port: int, host: str = "127.0.0.1", allow_non_local: bool = False):
+        if host not in LOOPBACK and not allow_non_local:
+            raise SystemExit(f"refusing to bind the shadow gateway to {host}: it serves unaccepted research data and is loopback-only")
+        return ThreadingHTTPServer((host, port), self.handler())
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("workspace", type=Path); ap.add_argument("engine_url"); ap.add_argument("port", type=int)
+    ap.add_argument("--chronos-root", type=Path, default=None)
+    ap.add_argument("--expected-commit", required=True, help="the engine commit the responding service must report")
+    a = ap.parse_args(argv)
+    Gateway(a.workspace, a.engine_url, a.chronos_root, a.expected_commit).serve(a.port).serve_forever()
+
+
+if __name__ == "__main__":
+    main()
