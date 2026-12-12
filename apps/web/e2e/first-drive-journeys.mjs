@@ -7,7 +7,7 @@ import path from "path";
 const base = process.env.BASE ?? "http://127.0.0.1:3199";
 const out = process.env.OUT ?? "first-drive-out";
 fs.mkdirSync(out, { recursive: true });
-const MY = "tesla.model-y.juniper.standard-rwd.my2025.bev";
+const MY = "tesla.model-y.juniper.standard-rwd.bev";
 const DOLPHIN = "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev";
 const G6 = "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev";
 const P7 = "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev";
@@ -25,13 +25,18 @@ const api = [];
 page.on("response", (r) => { if (r.url().includes("/api/shadow/")) api.push(`${r.request().method()} ${new URL(r.url()).pathname.replace(/[0-9a-f]{64}/, "<sha>")} ${r.status()}`); });
 const catalogue = (await (await ctx.request.get(base + "/api/shadow/configs")).json()).items;
 const byId = Object.fromEntries(catalogue.map((i) => [i.inventory_config_id, i]));
+// Years a configuration is offered in, newest first (mirrors src/app/vehicle-selection.ts: merged rows carry a span).
+const yearsOf = (c) => { if (c.model_year_from != null) { const out = []; for (let y = c.model_year_to ?? 2026; y >= c.model_year_from; y--) out.push(String(y)); return out; }
+  return [c.model_year == null ? "unknown" : String(c.model_year)]; };
+const teslaCount = catalogue.filter((i) => i.make === "Tesla").length, teslaBlocked = catalogue.filter((i) => i.make === "Tesla" && !i.in_master).length;
 
 async function choose(id, market = "AT") {
   const c = byId[id];
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", c.make);
   await page.selectOption("select[name=model]", c.model);
-  await page.selectOption("select[name=model_year]", c.model_year == null ? "unknown" : String(c.model_year));
+  // newest year the configuration covers (merged rows carry a span; open span ends at the ledger's as-of year)
+  await page.selectOption("select[name=model_year]", yearsOf(c)[0]);
   await page.selectOption("select[name=variant]", id);
   await page.getByRole("button", { name: market === "AT" ? "Austria" : "Germany" }).click();
   await page.waitForTimeout(150);
@@ -60,13 +65,15 @@ const blocked = (r) => typeof r.blocked === "string";
 const num = (s) => Number(s.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace(",", "."));
 let baseline = null;
 
-await step("01-all-77-configurations-selectable", (r) => r.total === 77 && r.makes === 5 || `total ${r.total}`, async () => {
+// A merged configuration appears in every year of its span, so count distinct IDs, not options.
+await step("01-every-configuration-selectable", (r) => r.total === catalogue.length && r.makes === 5 || `total ${r.total} of ${catalogue.length}`, async () => {
   await page.goto(base + "/", { waitUntil: "networkidle" });
-  const makes = await page.locator("select[name=make] option").allInnerTexts(); let total = 0;
+  const makes = await page.locator("select[name=make] option").allInnerTexts(); const seen = new Set();
   for (const mk of makes) { await page.selectOption("select[name=make]", mk); const models = await page.locator("select[name=model] option").allInnerTexts();
     for (const md of models) { await page.selectOption("select[name=model]", md);
-      for (const y of await page.locator("select[name=model_year] option").evaluateAll((os) => os.map((o) => o.value))) { await page.selectOption("select[name=model_year]", y); total += await page.locator("select[name=variant] option").count(); } } }
-  return { makes: makes.length, total };
+      for (const y of await page.locator("select[name=model_year] option").evaluateAll((os) => os.map((o) => o.value))) { await page.selectOption("select[name=model_year]", y);
+        for (const v of await page.locator("select[name=variant] option").evaluateAll((os) => os.map((o) => o.value))) seen.add(v); } } }
+  return { makes: makes.length, total: seen.size };
 });
 await step("02-modely-AT-new", figures, async () => { await choose(MY); const r = await calculate(); baseline = r; return r; });
 await step("03-modely-AT-used", (r) => figures(r) && num(r.operating) !== num(baseline.operating), async () => { await choose(MY); await page.getByRole("button", { name: "Used" }).click(); await set("registration_date", "2024-03-15"); return calculate(); });
@@ -76,7 +83,8 @@ await step("06-modely-AT-8y-tariff040", (r) => figures(r) && num(r.operating) > 
 await step("07-modely-AT-residual30", (r) => figures(r) && num(r.economic) > num(baseline.economic), async () => { await choose(MY); await set("residual_pct", 30); return calculate(); });
 await step("08-modely-AT-loan", (r) => figures(r) && num(r.economic) > num(baseline.economic), async () => { await choose(MY); await page.getByRole("button", { name: "Loan" }).click(); await set("down_payment_eur", 5000); await set("rate_pct", 4.5); await set("term_months", 48); return calculate(); });
 await step("09-modely-missing-own-weight-blocked", blocked, async () => { await choose(MY); await set("own_weight_kg", ""); if (!/unladen weight/i.test(await page.locator("[data-testid=missing-list]").innerText())) throw new Error("missing list does not name own weight"); return calculate(); });
-await step("10-modely-longrange-incomplete", blocked, async () => { await choose("tesla.model-y.juniper.long-range-rwd.bev"); return calculate(); });
+// The merged Long Range RWD carries the my2025 row's values: it is complete unless the catalogue says otherwise.
+await step("10-modely-longrange-matches-catalogue", (r) => (byId["tesla.model-y.juniper.long-range-rwd.bev"].markets.AT.estimate_inputs_missing.length ? blocked(r) : figures(r)) || JSON.stringify(r), async () => { await choose("tesla.model-y.juniper.long-range-rwd.bev"); return calculate(); });
 await step("11-byd-dolphin-DE-blocked", blocked, async () => { await choose(DOLPHIN, "DE"); return calculate(); });
 await step("12-byd-dolphin-DE-operator-values", figures, async () => { await choose(DOLPHIN, "DE"); await set("own_weight_kg", 1700); await set("maximum_mass_kg", 2100); await set("continuous_power_kw", 90); await set("consumption_kwh_100km", 15); return calculate(); });
 await step("13-xpeng-g6-AT-blocked", blocked, async () => { await choose(G6); return calculate(); });
@@ -107,7 +115,7 @@ await step("21-edit-after-result-hides-figures", (r) => r.hidden && r.stale && r
 await step("22-switch-vehicle-while-request-in-flight", (r) => r.none, async () => {
   await choose(MY);
   await page.route("**/api/shadow/estimate", async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue(); });
-  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "unknown"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
+  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "2025"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
   await page.unroute("**/api/shadow/estimate");
   return { none: (await page.locator("[data-testid=result]").count()) === 0 && (await page.locator("[data-testid=blocked]").count()) === 0 };
 });
@@ -126,29 +134,29 @@ await step("24-network-failure-shows-no-figures", (r) => r.msg && r.none, async 
 });
 
 // Tesla One: all 34 Tesla configurations are reachable through the page's own selectors, and the acknowledgement is enforced.
-await step("25-tesla-34-discoverable-with-blocker", (r) => r.options === 34 && r.blocked === 1 && /34 Tesla/.test(r.count), async () => {
+await step("25-every-tesla-discoverable-with-blocker", (r) => r.ids === teslaCount && r.blocked === teslaBlocked && new RegExp(`^${teslaCount} Tesla`).test(r.count) || `ids ${r.ids}/${teslaCount}`, async () => {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", "Tesla");
   const models = await page.locator("select[name=model] option").allInnerTexts();
-  let options = 0, blockedCount = 0;
+  const ids = new Set(), blockedIds = new Set();
   for (const m of models) {
     await page.selectOption("select[name=model]", m);
     for (const y of await page.locator("select[name=model_year] option").evaluateAll((os) => os.map((o) => o.value))) {
       await page.selectOption("select[name=model_year]", y);
-      const o = await page.locator("select[name=variant] option").allInnerTexts(); options += o.length; blockedCount += o.filter((t) => /blocked/.test(t)).length;
+      for (const o of await page.locator("select[name=variant] option").evaluateAll((os) => os.map((x) => [x.value, x.textContent]))) { ids.add(o[0]); if (/blocked/.test(o[1])) blockedIds.add(o[0]); }
     }
   }
-  return { options, blocked: blockedCount, models: models.length, count: await page.locator("[data-testid=catalogue-count]").innerText() };
+  return { ids: ids.size, blocked: blockedIds.size, models: models.length, count: await page.locator("[data-testid=catalogue-count]").innerText() };
 });
 // Vehicle picker: every Tesla is reached through manufacturer, model, model year, variant, and what is pre-filled matches the ledger exactly.
 const INPUT_SOURCES = { own_weight_kg: "at_own_weight_kg", maximum_mass_kg: "gross_vehicle_weight_kg", continuous_power_kw: "electric_continuous_power_kw", consumption_kwh_100km: "wltp_consumption_kwh_100km" };
-await step("32-all-tesla-via-four-selectors-prefill-matches-ledger", (r) => r.problems.length === 0 && r.checked === 34 && r.withPrice === r.expectedWithPrice, async () => {
+await step("32-all-tesla-via-four-selectors-prefill-matches-ledger", (r) => r.problems.length === 0 && r.checked === teslaCount && r.withPrice === r.expectedWithPrice, async () => {
   const problems = []; let checked = 0, withPrice = 0;
   for (const market of ["AT"]) for (const c of catalogue.filter((i) => i.make === "Tesla")) {
     await page.goto(base + "/", { waitUntil: "networkidle" });
     await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", c.model);
     const years = await page.locator("select[name=model_year] option").evaluateAll((os) => os.map((o) => o.value));
-    const wantYear = c.model_year == null ? "unknown" : String(c.model_year);
+    const wantYear = yearsOf(c)[0];
     if (!years.includes(wantYear)) { problems.push(`${c.inventory_config_id}: year ${wantYear} not offered`); continue; }
     await page.selectOption("select[name=model_year]", wantYear);
     const offered = await page.locator("select[name=variant] option").evaluateAll((os) => os.map((o) => o.value));
@@ -180,11 +188,13 @@ await step("33-year-selector-offers-only-that-years-variants", (r) => r.ok, asyn
     sets[y] = await page.locator("select[name=variant] option").evaluateAll((os) => os.map((o) => o.value));
   }
   const ids = Object.values(sets).flat();
-  const right = Object.entries(sets).every(([y, list]) => list.every((id) => { const c = byId[id]; return (c.model_year == null ? "unknown" : String(c.model_year)) === y; }));
-  return { ok: right && new Set(ids).size === ids.length && ids.length === catalogue.filter((i) => i.make === "Tesla" && i.model === "Model 3").length };
+  // each year lists exactly the configurations whose span covers it, and every Model 3 is reachable
+  const m3 = catalogue.filter((i) => i.make === "Tesla" && i.model === "Model 3");
+  const right = Object.entries(sets).every(([y, list]) => list.length === m3.filter((c) => yearsOf(c).includes(y)).length && list.every((id) => yearsOf(byId[id]).includes(y)));
+  return { ok: right && new Set(ids).size === m3.length && ["2021", "2022", "2023", "2024", "2025", "2026"].every((y) => y in sets) };
 });
 await step("34-reference-scenario-loads-and-reproduces-first-01", (r) => r.loaded && r.origin && r.noAck && r.total, async () => {
-  const id = "tesla.model-3.highland.standard-rwd.my2026.bev", pr = byId[id].reference_profile;
+  const id = "tesla.model-3.highland.standard-rwd.bev", pr = byId[id].reference_profile;
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", "Model 3");
   await page.selectOption("select[name=model_year]", "2026"); await page.selectOption("select[name=variant]", id);

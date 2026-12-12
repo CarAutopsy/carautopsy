@@ -5,7 +5,7 @@ Every estimate is a USER_ASSUMPTION. Nothing here sets or implies verified statu
 Fail closed: any change to the master, selector or sidecar since the build (409), a selector row that is not current
 (409), an engine that is down (503) or an engine answer that disagrees with the request (502) yields no figures.
 """
-import argparse, collections, hashlib, html, json, math, sqlite3, sys, threading, urllib.request, urllib.error
+import argparse, collections, hashlib, html, json, math, re, sqlite3, sys, threading, urllib.request, urllib.error
 from datetime import date
 from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,10 +20,10 @@ NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_po
 # Explicit scenario inputs from issue #344 comment 7645698419, NOT accepted catalogue values.
 # Exact IDs only; DE is the same-input comparison, not a local quotation.
 REFERENCE_PROFILES = {
-    "tesla.model-3.highland.standard-rwd.my2026.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
+    "tesla.model-3.highland.standard-rwd.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
     "tesla.model-3.highland.long-range-rwd.bev": {"case":"FIRST-02","gross_price_eur":45970,"own_weight_kg":1747,"maximum_mass_kg":2149,"continuous_power_kw":90,"consumption_kwh_100km":13.6},
-    "tesla.model-y.juniper.standard-rwd.my2025.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
-    "tesla.model-y.juniper.long-range-rwd.my2025.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
+    "tesla.model-y.juniper.standard-rwd.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
+    "tesla.model-y.juniper.long-range-rwd.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
 }
 MAX_BODY = 64 * 1024
 MAX_REPORTS = 200
@@ -90,6 +90,23 @@ class Gateway:
                    ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
 
     @staticmethod
+    def newest_source(picked):
+        """Owner rule (2026-12-12): competing values in one tier resolve to the observation from the newest source, i.e.
+        the highest NEXUS issue number. An observation that names no issue (e.g. a catalogue import) ranks below every
+        numbered one. Resolved only when the highest issue carries one value; otherwise (None, None) and the operator chooses."""
+        def issue(o):
+            raw = o.get("source_ids_json")
+            ids = json.loads(raw) if isinstance(raw, str) else (raw or [])
+            nums = [int(m) for s in ids for m in re.findall(r"NEXUS #(\d+)", str(s))]
+            return max(nums) if nums else None
+        ranked = [(issue(o), o) for o in picked]
+        if not any(n is not None for n, _ in ranked):
+            return None, None
+        top = max(n for n, _ in ranked if n is not None)
+        vals = {o["price_value"] for n, o in ranked if n == top}
+        return (vals.pop(), f"NEXUS #{top}") if len(vals) == 1 else (None, None)
+
+    @staticmethod
     def price_refs(side, market):
         obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
@@ -102,19 +119,27 @@ class Gateway:
             values = sorted({o["price_value"] for o in picked})
             if not values:
                 continue
-            when = sorted({o["price_date"] for o in picked if o["price_value"] == values[0] and o["price_date"]})
             one = len(values) == 1
-            return {"prefill": values[0] if one else None, "ambiguous": not one, "candidates": values, "tier": tier, "references": references,
+            chosen, newest = (values[0], None) if one else Gateway.newest_source(picked)
+            when = sorted({o["price_date"] for o in picked if o["price_value"] == chosen and o["price_date"]})
+            others = [v for v in values if v != chosen]
+            if chosen is None:
+                note = f"competing {label} values: the operator must choose one"
+            else:
+                note = (f"{label}, from the research ledger" + (f" ({newest}, the newest source)" if newest else "")
+                        + (f", dated {when[-1]}" if when else ", undated") + "; unverified, not a quotation or availability"
+                        + (f"; other ledger value{'s' if len(others) > 1 else ''}: {', '.join(f'{v:g}' for v in others)}" if others else ""))
+            return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
-                    "note": (f"{label}, from the research ledger" + (f", dated {when[-1]}" if when else ", undated") + "; unverified, not a quotation or availability" if one
-                             else f"competing {label} values: the operator must choose one")}
+                    "source": newest, "note": note}
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
                 "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
 
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
-               "variant": side["variant"], "model_year": side["model_year"], "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
+               "variant": side["variant"], "model_year": side["model_year"],
+               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": side["absent"], "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
                "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}

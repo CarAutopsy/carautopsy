@@ -40,7 +40,7 @@ def main(argv=None):
     tesla = [i for i in items if i["make"] == "Tesla"]
     check("34 Tesla configurations discoverable", len(tesla) == 34, str(len(tesla)))
     check("33 estimable, 1 visible blocker", sum(i["in_master"] for i in tesla) == 33 and sum(not i["in_master"] for i in tesla) == 1)
-    cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.my2025.bev")
+    cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],
             "inputs": {"gross_price_eur": 39990, "own_weight_kg": 1906, "maximum_mass_kg": 2416, "continuous_power_kw": 114, "consumption_kwh_100km": 13.1},
