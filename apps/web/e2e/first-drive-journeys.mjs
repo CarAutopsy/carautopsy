@@ -1,4 +1,4 @@
-// 27 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 30 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -143,6 +143,24 @@ await step("27-customer-result-labels-and-separate-receipt", (r) => r.clean && r
   const rc = await ctx.newPage(); await rc.goto(base + (await page.locator("[data-testid=receipt-link]").getAttribute("href"))); const rec = await rc.innerText("body"); await rc.close();
   const internal = /total_5y|_eur\b|motor_tax_horizon|assumption_calculable|5y/.test(body + sum);
   return { clean: !internal && /Residual value/.test(body) && /Economic cost per month/.test(body) && /Total economic cost/.test(sum), receiptSeparate: /Technical audit receipt/.test(rec) && !/Technical audit receipt/.test(sum) };
+});
+
+// Financial contract: valid edge cases are calculated, never mysteriously refused, and shown in plain customer words.
+const loanSetup = async (down, residual, term, rate = "4.5") => {
+  await choose(MY); await set("residual_pct", residual); await page.click("button:has-text('Loan')");
+  await set("down_payment_eur", down); await set("rate_pct", rate); await set("term_months", term);
+};
+await step("28-zero-down-loan-full-residual-shows-zero-depreciation", (r) => r.ok && /€\s?0,00/.test(r.dep) && /48 months of ownership/.test(r.financing) && !/null|undefined|NaN|n\/a|–/.test(r.body + r.financing) && /down payment €\s0,00/.test(r.financing), async () => {
+  await loanSetup(0, 100, 48); const r = await calculate();
+  return { ok: !!r.monthly, dep: await page.locator("[data-testid=depreciation]").innerText(), financing: await page.locator("[data-testid=financing]").innerText(), body: await page.locator("[data-testid=result]").innerText() };
+});
+await step("29-loan-longer-than-ownership-settles-balance", (r) => r.ok && /remaining loan balance/.test(r.financing) && /36 instalments|48 instalments/.test(r.financing) && /60 months/.test(r.financing), async () => {
+  await loanSetup(5000, 50, 60); const r = await calculate();
+  return { ok: !!r.monthly, financing: await page.locator("[data-testid=financing]").innerText() };
+});
+await step("30-invalid-down-payment-refused-before-calculation", (r) => r.noResult && /nothing would be financed/.test(r.msg), async () => {
+  await loanSetup(99999999, 50, 48); await page.click("button:has-text('Calculate')"); await page.waitForSelector("[data-testid=blocked]");
+  return { noResult: (await page.locator("[data-testid=result]").count()) === 0, msg: await page.locator("[data-testid=blocked]").innerText() };
 });
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();

@@ -1,9 +1,9 @@
-import urllib.request
 """First-drive shadow stack: builder, gateway (fail-closed), census.
 
 The calculation engine is replaced by a stub that mimics the pinned engine's /estimate-bev answer shape, so these tests need no
 CHRONOS checkout. The real pinned engine is exercised by apps/web/e2e/journeys.mjs (see docs/shadow/FIRST_DRIVE.md).
 """
+from fractions import Fraction
 import copy, json, shutil, sqlite3, sys, tempfile, threading, unittest, urllib.error, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,69 +30,113 @@ class _Engine(BaseHTTPRequestHandler):
     def do_POST(self):
         p = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         mode = STUB["mode"]
-        reg, start = p["registration_date"], p.get("ownership_start") or p["registration_date"]
-        years, km, cons = p["years"], p["annual_km"], p["consumption_kwh_100km"]
-        energy = km * years * cons / 100 * p.get("electricity_tariff", 0.30)
-        total = round(energy + 1000 * years, 2)
-        fin = p["finance"]
-        price_c = round(p["gross_price_eur"] * 100)
-        res_pct = fin["residual_pct"] + (10 if mode == "bad_residual" else 0)
-        residual_c = round(price_c * res_pct / 100)
-        dep_c, op_c = price_c - residual_c, round(total * 100)
-        flows, schedule, interest_c = [], [], 0
-        if fin["type"] == "cash":
-            flows = [{"kind": "cash_price", "month": 0, "amount_cents": price_c}]
-        else:
-            down_c, term = fin["down_payment_cents"], fin["term_months"]
-            principal = (price_c - down_c) / 100
-            r = fin["nominal_rate_bp"] / 10000 / 12
-            pmt = principal / term if r == 0 else principal * r / (1 - (1 + r) ** -term)
-            interest_c = round((term * pmt - principal) * 100)
-            n = term - (1 if mode == "bad_term" else 0)
-            flows = [{"kind": "down_payment", "month": 0, "amount_cents": down_c}] + [{"kind": "instalment", "month": i + 1, "amount_cents": round(pmt * 100)} for i in range(n)]
-            schedule = [{"month": i + 1} for i in range(n)]
-        econ_c = op_c + dep_c + interest_c + (777 if mode == "bad_totals" else 0)
-        complete = econ_c / 100
-        months = years * 12
-        if mode == "wrong_reg":
-            reg = "2000-01-01"
-        display = {"horizonMonths": months, "horizonKm": km * years, "operatingTotalEur": total + (5 if mode == "wrong_total" else 0), "completeTotalEur": complete,
-                   "monthlyEur": round(complete / months, 2), "eurPerKm": round(complete / (km * years), 2), 
-                   "depreciationEur": dep_c / 100, "interestEur": interest_c / 100 if interest_c else None, "feesEur": None}
-        if mode == "nan":
-            display["monthlyEur"] = float("nan")
-        assumptions = {k: p[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")}
-        assumptions["registration_date"] = p["registration_date"]
-        if mode == "drop_assumptions":
-            assumptions = {}
-        body = {"assumptions": assumptions,
-                "tco": {"total_5y_eur": total, "monthly_eur": round(total / months, 2), "energy_5y_eur": energy, "insurance_5y_eur": 1, "maintenance_5y_eur": 1,
-                        "tyres_5y_eur": 1, "inspection_5y_eur": 1, "motor_tax_horizon_eur": 0, "nova_eur": 0, "list_price_eur": p["gross_price_eur"],
-                        "first_registration_date": reg, "scenario_registration_date": reg, "ownership_start": start,
-                        "country_pack": ("DE" if p["country"] == "AT" else "AT") + "@stub" if mode == "wrong_market" else f"{p['country']}@stub", "contains_unsourced": True},
-                "finance": {"display": display, "flows": flows, "schedule": schedule, "residual": {"value_cents": residual_c},
-                            "components": {"operating": op_c, "depreciation": dep_c, **({"interest": interest_c} if interest_c else {})},
-                            "totals": {"economic_cost_cents": econ_c}}}
-        if mode == "zero_residual_missing":
-            body["finance"]["residual"] = {}
-            body["finance"]["components"]["depreciation"] = price_c
-        if mode == "component_mismatch":
-            body["finance"]["components"]["operating"] += 5000
-            body["finance"]["totals"]["economic_cost_cents"] += 5000
-            body["finance"]["display"]["completeTotalEur"] += 50
-        if mode == "display_dep":
-            body["finance"]["display"]["depreciationEur"] += 100
-        if mode == "cash_interest":
-            body["finance"]["components"]["interest"] = 900
-            body["finance"]["totals"]["economic_cost_cents"] += 900
-            body["finance"]["display"]["completeTotalEur"] += 9
-        if mode == "loan_display_interest":
-            body["finance"]["display"]["interestEur"] += 7
-        if mode == "malformed":
-            del body["finance"]["components"]
+        body = engine_answer(p, mode)
         data = json.dumps(body).encode()  # NaN is emitted as the JSON token NaN, as a broken engine might
         self.send_response(200); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(data)))
         self.end_headers(); self.wfile.write(data)
+
+
+def engine_finance(p):
+    """Faithful model of the pinned engine's documented finance rules (engine/finance/schedules.py): integer cents, half-even once, final instalment
+    absorbs rounding, balance settled at the horizon, zero flows and zero components omitted. Written separately from the gateway's own check."""
+    fin, years = p["finance"], p["years"]
+    horizon = years * 12
+    price = round(p["gross_price_eur"] * 100)
+    resale = round(price * fin["residual_pct"] / 100)
+    flows, sched, interest = [], [], 0
+    if fin["type"] == "cash":
+        flows = [(0, "cash_price", price)]
+    else:
+        down, term = fin["down_payment_cents"], fin["term_months"]
+        principal = price - down
+        rate = Fraction(fin["nominal_rate_bp"], 10000 * 12)
+        if rate == 0:
+            pmt = round(Fraction(principal, term))
+        else:
+            pmt = round(Fraction(principal) * rate / (1 - (1 + rate) ** (-term)))
+        balance = principal
+        flows.append((0, "down_payment", down))
+        for month in range(1, min(term, horizon) + 1):
+            part_interest = round(balance * rate)
+            part_principal = balance if month == term else min(pmt - part_interest, balance)
+            balance -= part_principal
+            interest += part_interest
+            flows.append((month, "instalment", part_interest + part_principal))
+            sched.append({"month": month, "payment_cents": part_interest + part_principal, "interest_cents": part_interest,
+                          "principal_cents": part_principal, "balance_cents": balance})
+        if balance:
+            flows.append((horizon, "settlement", balance))
+            sched[-1]["settlement_cents"] = balance
+    flows.append((horizon, "resale", -resale))
+    flows = [{"month": m, "kind": k, "amount_cents": a} for m, k, a in sorted(flows) if a]
+    return price, resale, flows, sched, interest
+
+
+def engine_answer(p, mode):
+    reg, start = p["registration_date"], p.get("ownership_start") or p["registration_date"]
+    years, km, cons = p["years"], p["annual_km"], p["consumption_kwh_100km"]
+    energy = round(km * years * cons / 100 * p.get("electricity_tariff", 0.30), 2)
+    parts = {"nova_eur": 0.0, "motor_tax_horizon_eur": 0.0, "energy_5y_eur": energy, "maintenance_5y_eur": 300.0 * years,
+             "insurance_5y_eur": 500.0 * years, "tyres_5y_eur": 100.0 * years, "inspection_5y_eur": 100.0 * years}
+    total = round(sum(parts.values()), 2)
+    months = years * 12
+    price, resale, flows, sched, interest = engine_finance(dict(p, years=years))
+    if mode == "bad_residual":
+        resale += price // 10
+    dep, op = price - resale, round(total * 100)
+    comp = {k: v for k, v in {"operating": op, "depreciation": dep, "interest": interest}.items() if v}
+    econ = sum(comp.values())
+    totals = {"cash_flow_cents": sum(x["amount_cents"] for x in flows) + op, "economic_cost_cents": econ}
+    complete = econ / 100
+    display = {"operatingTotalEur": total, "completeTotalEur": complete, "depreciationEur": dep / 100 if dep else None,
+               "interestEur": interest / 100 if interest else None, "feesEur": None, "opportunityCostEur": None,
+               "monthlyEur": round(complete / months, 2), "eurPerKm": round(complete / (km * years), 2),
+               "operatingMonthlyEur": round(total / months, 2), "operatingEurPerKm": round(total / (km * years), 2),
+               "horizonMonths": months, "horizonKm": km * years}
+    assumptions = {k: p[k] for k in ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")}
+    assumptions["registration_date"] = p["registration_date"]
+    tco = {"total_5y_eur": total, "monthly_eur": round(total / months, 2), **parts, "list_price_eur": p["gross_price_eur"],
+           "first_registration_date": reg, "scenario_registration_date": reg, "ownership_start": start, "contains_unsourced": True,
+           "country_pack": f"{p['country']}@stub"}
+    body = {"assumptions": assumptions, "tco": tco,
+            "finance": {"display": display, "flows": flows, "schedule": sched, "residual": {"value_cents": resale}, "components": comp, "totals": totals}}
+    F, D, T = body["finance"], body["finance"]["display"], body["tco"]
+    first = lambda kind: next(x for x in F["flows"] if x["kind"] == kind)
+    if mode == "wrong_reg": T["first_registration_date"] = "2000-01-01"
+    elif mode == "wrong_total": D["operatingTotalEur"] += 5
+    elif mode == "drop_assumptions": body["assumptions"] = {}
+    elif mode == "wrong_market": T["country_pack"] = ("DE" if p["country"] == "AT" else "AT") + "@stub"
+    elif mode == "bad_totals": totals["economic_cost_cents"] += 777
+    elif mode == "malformed": del F["components"]
+    elif mode == "nan": D["monthlyEur"] = float("nan")
+    elif mode == "bad_term": F["flows"].remove(F["flows"][-3]); F["schedule"].pop()
+    elif mode == "zero_residual_missing": F["residual"] = {}
+    elif mode == "component_mismatch":
+        comp["operating"] += 5000; totals["economic_cost_cents"] += 5000; D["completeTotalEur"] += 50
+    elif mode == "display_dep": D["depreciationEur"] = (D["depreciationEur"] or 0) + 100
+    elif mode == "cash_interest":
+        comp["interest"] = 900; totals["economic_cost_cents"] += 900; D["completeTotalEur"] += 9
+    elif mode == "loan_display_interest": D["interestEur"] += 7
+    elif mode == "insurance_plus_1000": T["insurance_5y_eur"] += 1000
+    elif mode == "tco_monthly_1": T["monthly_eur"] = 1
+    elif mode == "operating_monthly_1": D["operatingMonthlyEur"] = 1; D["operatingEurPerKm"] = 0.01
+    elif mode == "resale_flow_minus_1c": first("resale")["amount_cents"] += 1
+    elif mode == "first_instalment_1c": first("instalment")["amount_cents"] += 1
+    elif mode == "unrequested_fee":
+        F["flows"].append({"month": 0, "kind": "fees", "amount_cents": 100000}); comp["fees"] = 100000
+        totals["economic_cost_cents"] += 100000; totals["cash_flow_cents"] += 100000
+        D["feesEur"] = 1000.0; D["completeTotalEur"] += 1000
+        D["monthlyEur"] = round(D["completeTotalEur"] / months, 2); D["eurPerKm"] = round(D["completeTotalEur"] / (km * years), 2)
+    elif mode == "missing_unsourced": del T["contains_unsourced"]
+    elif mode == "schedule_balance_wrong": F["schedule"][2]["balance_cents"] += 1
+    elif mode == "settlement_missing": F["flows"].remove(first("settlement")); totals["cash_flow_cents"] -= 1
+    elif mode == "settlement_wrong": first("settlement")["amount_cents"] += 100
+    elif mode == "cash_flow_total_off": totals["cash_flow_cents"] += 1
+    elif mode == "opportunity_cost": comp["opportunity_cost"] = 100; totals["economic_cost_cents"] += 100
+    elif mode == "component_sum_off": T["tyres_5y_eur"] += 1
+    elif mode == "depreciation_omitted_but_due": comp.pop("depreciation")
+    elif mode not in ("ok", "bad_residual"): raise AssertionError(f"unknown stub mode {mode}")
+    return body
 
 
 def _serve(handler):
@@ -128,6 +172,24 @@ def inventory_bev():
         return c.execute(f"SELECT COUNT(*) FROM configurations WHERE powertrain='BEV' AND upper(make) IN ({','.join('?' * len(MAKES))})", MAKES).fetchone()[0]
     finally:
         c.close()
+
+
+class LauncherTests(unittest.TestCase):
+    def test_piped_engine_log_is_drained_so_the_engine_never_blocks(self):
+        """Regression: an engine writing more than the pipe buffer to a piped stderr hung the whole stack after a few hundred calculations."""
+        import subprocess, shadow_up
+        proc = shadow_up._DrainedSubprocess.Popen([sys.executable, "-c", "import sys; sys.stderr.write('x' * 5_000_000)"],
+                                                  stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        try:
+            self.assertEqual(proc.wait(timeout=20), 0)  # without the drain this never returns
+        finally:
+            proc.kill() if proc.poll() is None else None
+            proc.wait()
+
+    def test_launcher_routes_trident_trial_through_the_drain(self):
+        import shadow_up
+        src = (ROOT / "scripts" / "shadow_up.py").read_text()
+        self.assertIn("trident_trial.subprocess = _DrainedSubprocess()", src)
 
 
 class Base(unittest.TestCase):
@@ -217,16 +279,77 @@ class GatewayTests(Base):
         p.write_text(json.dumps(side))
         self.assertEqual(http(self.base, "/estimate", self.request())[0], 409)
 
+    LOAN = {"type": "loan", "residual_pct": 50, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}
+
     def test_altered_or_incomplete_engine_answers_are_refused(self):
-        loan = {"type": "loan", "residual_pct": 50, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}
+        loan, long_loan = self.LOAN, dict(self.LOAN, term_months=60)
         cases = [("wrong_reg", None), ("wrong_total", None), ("drop_assumptions", None), ("wrong_market", None), ("bad_residual", None),
                  ("bad_totals", None), ("malformed", None), ("nan", None), ("bad_term", loan), ("zero_residual_missing", None), ("component_mismatch", None),
-                 ("display_dep", None), ("cash_interest", None), ("loan_display_interest", loan)]
+                 ("display_dep", None), ("cash_interest", None), ("loan_display_interest", loan),
+                 # mutations an engine could make while keeping its own totals consistent
+                 ("insurance_plus_1000", None), ("tco_monthly_1", None), ("operating_monthly_1", None), ("resale_flow_minus_1c", None),
+                 ("first_instalment_1c", loan), ("unrequested_fee", loan), ("unrequested_fee", None), ("missing_unsourced", None),
+                 ("schedule_balance_wrong", loan), ("settlement_missing", long_loan), ("settlement_wrong", long_loan), ("cash_flow_total_off", loan),
+                 ("opportunity_cost", loan), ("component_sum_off", None), ("depreciation_omitted_but_due", None)]
         for mode, finance in cases:
             STUB["mode"] = mode
             body = self.request(**({"finance": finance} if finance else {}))
             code, b = http(self.base, "/estimate", body)
-            self.assertEqual(code, 502, mode); self.assertNotIn("tco", b); self.assertNotIn("finance", b); self.assertIn("disagrees", b["error"], mode)
+            self.assertEqual(code, 502, f"{mode} {finance}"); self.assertNotIn("tco", b); self.assertNotIn("finance", b)
+            self.assertIn("disagrees", b["error"], mode)
+
+    def test_valid_financing_edge_cases_are_accepted_and_exact(self):
+        """Ordinary valid scenarios the engine answers with omitted zero flows/components must not be refused."""
+        cases = {"cash 50%": {"type": "cash", "residual_pct": 50}, "cash 0% residual": {"type": "cash", "residual_pct": 0},
+                 "cash 100% residual": {"type": "cash", "residual_pct": 100},
+                 "loan zero down": dict(self.LOAN, down_payment_eur=0), "loan zero rate": dict(self.LOAN, rate_pct=0),
+                 "loan 100% residual": dict(self.LOAN, residual_pct=100), "loan 0% residual": dict(self.LOAN, residual_pct=0),
+                 "loan zero down 100% residual": dict(self.LOAN, down_payment_eur=0, residual_pct=100),
+                 "loan term 60 over 48-month horizon": dict(self.LOAN, term_months=60), "loan term 120": dict(self.LOAN, term_months=120),
+                 "loan term 12": dict(self.LOAN, term_months=12), "loan term equals horizon": dict(self.LOAN, term_months=48),
+                 "loan 1 month": dict(self.LOAN, term_months=1), "loan 600 months": dict(self.LOAN, term_months=600, rate_pct=9.99)}
+        for name, finance in cases.items():
+            code, b = http(self.base, "/estimate", self.request(finance=finance))
+            self.assertEqual(code, 200, f"{name}: {b.get('error')}")
+            f = b["finance"]
+            self.assertEqual(len(b["consistency"]), 9 - 0 if "electricity_tariff" in self.request()["scenario"] else 8, name)
+            for k in ("depreciationEur", "interestEur", "feesEur"):
+                self.assertIsInstance(f[k], float, f"{name} {k} must be a number, EUR 0 rather than unknown")
+            self.assertEqual(f["feesEur"], 0.0)
+            if finance["type"] == "loan": self.assertEqual(f["downPaymentEur"], finance["down_payment_eur"], name)
+            if finance["residual_pct"] == 100: self.assertEqual(f["depreciationEur"], 0.0)
+            if finance["type"] == "cash": self.assertEqual(f["interestEur"], 0.0)
+            horizon = self.request()["scenario"]["years"] * 12
+            if finance["type"] == "loan":
+                self.assertEqual(f["instalmentsPaidInPeriod"], min(finance["term_months"], horizon), name)
+                self.assertEqual(f["settlementEur"] > 0, finance["term_months"] > horizon and finance["residual_pct"] >= 0 and f["settlementEur"] > 0, name)
+                if finance["term_months"] <= horizon: self.assertEqual(f["settlementEur"], 0.0, name)
+                else: self.assertGreater(f["settlementEur"], 0, name)
+
+    def test_loan_figures_are_independently_reconciled(self):
+        """Instalment, interest and settlement are re-derived here from first principles, not read from the gateway."""
+        req = self.request(finance=dict(self.LOAN, term_months=60))
+        code, b = http(self.base, "/estimate", req)
+        self.assertEqual(code, 200, b)
+        price = round(req["inputs"]["gross_price_eur"] * 100); principal = price - 500000
+        r = Fraction(450, 120000); n = 60
+        pmt = round(principal * r / (1 - (1 + r) ** -n))
+        bal, paid, interest = principal, 0, 0
+        for _ in range(48):
+            i = round(bal * r); interest += i; bal -= pmt - i; paid += pmt
+        self.assertAlmostEqual(b["finance"]["instalmentEur"], pmt / 100, places=2)
+        self.assertAlmostEqual(b["finance"]["settlementEur"], bal / 100, delta=0.5)  # balance may drift by cents from the final-instalment rule
+        self.assertAlmostEqual(b["finance"]["interestEur"], interest / 100, delta=0.5)
+        # depreciation + interest + operating = the complete total
+        f = b["finance"]
+        self.assertAlmostEqual(f["completeTotalEur"], f["operatingTotalEur"] + f["depreciationEur"] + f["interestEur"], places=2)
+
+    def test_invalid_financing_is_refused_before_calculation(self):
+        for finance in (dict(self.LOAN, down_payment_eur=10 ** 9), dict(self.LOAN, down_payment_eur=-1), dict(self.LOAN, term_months=0),
+                        dict(self.LOAN, term_months=601), dict(self.LOAN, rate_pct=-1), dict(self.LOAN, rate_pct=1001),
+                        dict(self.LOAN, residual_pct=101), dict(self.LOAN, residual_pct=-1), {"type": "lease"}):
+            code, b = http(self.base, "/estimate", self.request(finance=finance))
+            self.assertEqual(code, 422, finance); self.assertNotIn("tco", b)
 
     def test_loan_and_cash_reconcile_in_cents(self):
         loan = {"type": "loan", "residual_pct": 40, "down_payment_eur": 5000, "rate_pct": 4.5, "term_months": 48}

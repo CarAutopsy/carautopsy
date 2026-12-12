@@ -7,6 +7,7 @@ Fail closed: any change to the master, selector or sidecar since the build (409)
 """
 import argparse, collections, hashlib, html, json, math, sqlite3, sys, threading, urllib.request, urllib.error
 from datetime import date
+from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -149,6 +150,14 @@ class Gateway:
         except (TypeError, ValueError):
             raise Refused(422, "inputs must be numbers and dates must be YYYY-MM-DD")
         fin = self.finance(req.get("finance"))
+        if not 1 <= scenario["years"] <= 20 or not 1 <= scenario["annual_km"] <= 200000:
+            raise Refused(422, "ownership years must be 1-20 and annual km 1-200000")
+        if fin["type"] == "loan":
+            price_in = round(nums["gross_price_eur"] * 100)
+            if not 1 <= fin["term_months"] <= 600 or not 0 <= fin["nominal_rate_bp"] <= 100000:
+                raise Refused(422, "loan term must be 1-600 months and the rate 0-1000 %")
+            if not 0 <= fin["down_payment_cents"] < price_in:
+                raise Refused(422, "the down payment must be at least 0 and below the price: nothing would be financed; choose cash instead")
         identity = {"make": side["make"], "model": f"{side['model']} {side['variant'] or ''}".strip() + f" [{side['inventory_config_id']}]",
                     "ca_id": ca, "inventory_config_id": side["inventory_config_id"]}
         payload = {"country": market, **nums, **scenario, "identity": identity, "finance": fin}
@@ -189,9 +198,16 @@ class Gateway:
         fl = resp["finance"]["flows"]
         inst = [x["amount_cents"] for x in fl if x.get("kind") == "instalment"]
         down = [x["amount_cents"] for x in fl if x.get("kind") == "down_payment"]
+        # downPaymentEur is the requested amount, verified equal to the dated flow; the engine omits a zero flow
         body["finance"].update({"acquisitionEur": tco["list_price_eur"], "residualEur": resp["finance"]["residual"]["value_cents"] / 100,
                                 "residualPct": fin["residual_pct"], "financing": fin["type"], "instalmentEur": inst[0] / 100 if inst else None,
-                                "downPaymentEur": down[0] / 100 if down else None, "instalmentCount": len(inst)})
+                                "downPaymentEur": fin["down_payment_cents"] / 100 if fin["type"] == "loan" else None, "instalmentCount": len(inst)})
+        sett = [x["amount_cents"] for x in fl if x.get("kind") == "settlement"]
+        for k in ("depreciationEur", "interestEur", "feesEur"):  # the engine omits a zero component: for the customer that is EUR 0, not unknown
+            if body["finance"].get(k) is None:
+                body["finance"][k] = 0.0
+        body["finance"].update({"termMonths": fin.get("term_months"), "settlementEur": sett[0] / 100 if sett else 0.0,
+                                "instalmentsPaidInPeriod": len(inst)})
         body["period"] = {"years": scenario["years"], "months": f["horizonMonths"], "km_total": f["horizonKm"], "annual_km": scenario["annual_km"]}
         body["report_sha256"], body["receipt_sha256"] = self.render_report(body)
         return body
@@ -201,19 +217,47 @@ class Gateway:
                    "finance operating total = tco total", "tariff applied (energy = km x consumption x tariff)",
                    "residual, depreciation and financing flows reconcile in cents with the request", "total = operating + depreciation + interest + fees; monthly and per-km totals follow")
 
+    @staticmethod
+    def expected_flows(fin, price_c, res_c, horizon):
+        """Independent exact model of the cash flows the pinned engine documents (integer cents, half-even once, final instalment absorbs rounding,
+        outstanding balance settled at the horizon, zero flows omitted). Returns (flows, schedule, interest_cents)."""
+        flows = [(0, "cash_price" if fin["type"] == "cash" else "down_payment", price_c if fin["type"] == "cash" else fin["down_payment_cents"])]
+        schedule, interest_total = [], 0
+        if fin["type"] == "loan":
+            term, principal = fin["term_months"], price_c - fin["down_payment_cents"]
+            r = Fraction(fin["nominal_rate_bp"], 120000)
+            pay = round(Fraction(principal, term)) if r == 0 else round(principal * r / (1 - (1 + r) ** -term))
+            bal = principal
+            for m in range(1, min(term, horizon) + 1):
+                i = round(bal * r)
+                prin = bal if m == term else min(pay - i, bal)
+                bal -= prin
+                interest_total += i
+                flows.append((m, "instalment", i + prin))
+                schedule.append((m, i + prin, i, prin, bal))
+            if bal:
+                flows.append((horizon, "settlement", bal))
+        flows.append((horizon, "resale", -res_c))
+        return sorted(f for f in flows if f[2]), schedule, interest_total
+
     def contract_failures(self, resp, health, market, nums, scenario, fin, reg, start):
         """Every statement the engine could silently get wrong. Returns the failed check names; empty means the answer may be shown.
 
-        Limit: the engine does not echo annual km, years, tariff or loan terms, so those are verified through their effects (horizon,
-        energy cost, instalments, annuity interest) rather than through an echo."""
+        The engine omits zero flows and zero components and returns no display figure for an absent one; those are treated as exactly zero.
+        It does not echo annual km, years, tariff or loan terms, so those are verified through their effects (horizon, energy cost, and an
+        exact re-computation of the dated cash flows, the amortisation schedule and the settlement). Fees were not requested and must be zero."""
         bad = []
         fin_ok = lambda cond, name: bad.append(name) if not cond else None
         finite = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+        cents = lambda v: isinstance(v, int) and not isinstance(v, bool)
         fin_ok(health.get("engine_commit") == self.expected_commit, self.CHECK_NAMES[0])
         try:
             tco, f_all = resp["tco"], resp["finance"]
             f = f_all["display"]
-            complete = (all(finite(tco.get(k)) for k in TCO_KEYS) and all(finite(f.get(k)) for k in DISPLAY_KEYS)
+            optional = {"depreciationEur", "interestEur", "feesEur", "opportunityCostEur"}  # None means an absent zero component
+            complete = (all(finite(tco.get(k)) for k in TCO_KEYS) and all(finite(f.get(k)) for k in DISPLAY_KEYS + ("operatingMonthlyEur", "operatingEurPerKm") if k not in optional)
+                        and all(f.get(k) is None or finite(f.get(k)) for k in optional)
+                        and isinstance(tco.get("contains_unsourced"), bool)
                         and str(tco.get("country_pack", "")).split("@")[0] == market and isinstance(f_all.get("flows"), list)
                         and isinstance(f_all.get("residual"), dict) and isinstance(f_all.get("components"), dict) and isinstance(f_all.get("totals"), dict))
             fin_ok(complete, self.CHECK_NAMES[1])
@@ -224,7 +268,8 @@ class Gateway:
             fin_ok(tco["first_registration_date"] == reg and tco["scenario_registration_date"] == reg and tco["ownership_start"] == start
                    and float(tco["list_price_eur"]) == nums["gross_price_eur"], self.CHECK_NAMES[3])
             years, km = scenario["years"], scenario["annual_km"]
-            fin_ok(f["horizonMonths"] == years * 12 and f["horizonKm"] == km * years, self.CHECK_NAMES[4])
+            months = years * 12
+            fin_ok(f["horizonMonths"] == months and f["horizonKm"] == km * years, self.CHECK_NAMES[4])
             fin_ok(abs(f["operatingTotalEur"] - tco["total_5y_eur"]) < 0.01, self.CHECK_NAMES[5])
             if "electricity_tariff" in scenario:
                 kwh = km * years * nums["consumption_kwh_100km"] / 100
@@ -232,34 +277,36 @@ class Gateway:
             price_c = round(nums["gross_price_eur"] * 100)
             residual_c = round(price_c * fin["residual_pct"] / 100)
             comp, flows, tot = f_all["components"], f_all["flows"], f_all["totals"]
-            cents = lambda v: finite(v) and float(v) == int(v)
-            c0 = lambda k: comp.get(k, 0)  # an absent component is zero, a present one must be whole cents
-            near = lambda a_, b_: abs(a_ - b_) <= 1  # rounding policy: one cent per engine rounding step
-            shown_c = lambda k: None if f.get(k) is None else round(f[k] * 100)
             res = f_all["residual"].get("value_cents")
-            ok = (set(comp) <= {"operating", "depreciation", "interest", "fees"} and "operating" in comp and "depreciation" in comp
-                  and all(cents(v) for v in comp.values()) and cents(res) and near(res, residual_c)
-                  and near(comp["depreciation"], price_c - residual_c) and near(shown_c("depreciationEur"), comp["depreciation"])
-                  and near(comp["operating"], round(tco["total_5y_eur"] * 100)))
-            if fin["type"] == "cash":
-                ok = (ok and c0("interest") == 0 and c0("fees") == 0 and shown_c("interestEur") in (None, 0) and shown_c("feesEur") in (None, 0)
-                      and any(x.get("kind") == "cash_price" and x.get("amount_cents") == price_c for x in flows))
-            else:
-                down_c, term = fin["down_payment_cents"], fin["term_months"]
-                inst = [x for x in flows if x.get("kind") == "instalment"]
-                principal = (price_c - down_c) / 100
-                r = fin["nominal_rate_bp"] / 10000 / 12
-                pmt = principal / term if r == 0 else principal * r / (1 - (1 + r) ** -term)
-                interest = term * pmt - principal
-                ok = (ok and any(x.get("kind") == "down_payment" and x.get("amount_cents") == down_c for x in flows) and len(inst) == term
-                      and len(f_all.get("schedule") or []) == term and abs(c0("interest") / 100 - interest) < 1.0
-                      and near(shown_c("interestEur") or 0, c0("interest")) and near(shown_c("feesEur") or 0, c0("fees")))
+            shown_c = lambda k: 0 if f.get(k) is None else round(f[k] * 100)
+            ok = cents(res) and abs(res - residual_c) <= 1 and 0 <= res <= price_c
+            if not ok:
+                fin_ok(False, self.CHECK_NAMES[7])
+                return bad
+            exp_flows, exp_sched, exp_interest = self.expected_flows(fin, price_c, res, months)
+            got_flows = sorted((x.get("month"), x.get("kind"), x.get("amount_cents")) for x in flows if x.get("amount_cents") != 0)
+            got_sched = [(x.get("month"), x.get("payment_cents"), x.get("interest_cents"), x.get("principal_cents"), x.get("balance_cents"))
+                         for x in (f_all.get("schedule") or [])]
+            exp_comp = {"operating": round(tco["total_5y_eur"] * 100), "depreciation": price_c - res, "interest": exp_interest}
+            exp_comp = {k: v for k, v in exp_comp.items() if v}
+            got_comp = {k: v for k, v in comp.items() if v}
+            ok = (all(cents(v) for v in comp.values()) and set(got_comp) == set(exp_comp)
+                  and all(abs(got_comp[k] - exp_comp[k]) <= (1 if k == "operating" else 0) for k in exp_comp)  # operating is rounded once from euros
+                  and got_flows == exp_flows and got_sched == exp_sched  # dated flows, instalments and schedule exact; no fee flow
+                  and shown_c("depreciationEur") == comp.get("depreciation", 0) and shown_c("interestEur") == comp.get("interest", 0) and shown_c("feesEur") == 0)
             fin_ok(ok, self.CHECK_NAMES[7])
-            parts = comp.get("operating", 0) + comp.get("depreciation", 0) + comp.get("interest", 0) + comp.get("fees", 0)
-            months = f["horizonMonths"]
-            fin_ok(cents(tot.get("economic_cost_cents")) and abs(tot["economic_cost_cents"] - parts) <= 1 and abs(f["completeTotalEur"] * 100 - parts) <= 1
-                   and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.011 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006, self.CHECK_NAMES[8])
-        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            operating = got_comp.get("operating", 0)
+            economic = sum(got_comp.values())
+            net = sum(x[2] for x in got_flows) + operating
+            seven = sum(tco[k] for k in ("nova_eur", "motor_tax_horizon_eur", "energy_5y_eur", "maintenance_5y_eur", "insurance_5y_eur", "tyres_5y_eur", "inspection_5y_eur"))
+            fin_ok(cents(tot.get("economic_cost_cents")) and cents(tot.get("cash_flow_cents")) and tot["economic_cost_cents"] == economic
+                   and tot["cash_flow_cents"] == net == economic  # no opportunity cost was requested, so cash-flow and economic totals coincide
+                   and abs(f["completeTotalEur"] * 100 - economic) <= 0.5 and abs(seven - tco["total_5y_eur"]) <= 0.04  # seven cost components, each rounded
+                   and abs(f["monthlyEur"] - f["completeTotalEur"] / months) < 0.006 and abs(f["eurPerKm"] - f["completeTotalEur"] / f["horizonKm"]) < 0.006
+                   and abs(f["operatingMonthlyEur"] - tco["total_5y_eur"] / months) < 0.006
+                   and abs(f["operatingEurPerKm"] - tco["total_5y_eur"] / f["horizonKm"]) < 0.006
+                   and abs(tco["monthly_eur"] - tco["total_5y_eur"] / months) < 0.011, self.CHECK_NAMES[8])
+        except (KeyError, TypeError, ValueError, ZeroDivisionError, IndexError):
             bad.append("response is malformed")
         return bad
 
@@ -305,8 +352,13 @@ class Gateway:
         rp = f["residualPct"]
         fin_rows = [("Financing", "Loan" if loan else "Cash purchase (no financing)")]
         if loan:
-            fin_rows += [("Down payment", eur(f["downPaymentEur"])), (f"Monthly loan instalment ({f['instalmentCount']} payments)", eur(f["instalmentEur"])),
-                         ("Interest over the loan", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
+            fin_rows += [("Down payment", eur(f["downPaymentEur"])),
+                         (f"Monthly loan instalment ({f['instalmentsPaidInPeriod']} paid in the {per['months']}-month ownership period; loan term {f['termMonths']} months)", eur(f["instalmentEur"])),
+                         ]
+            if (f.get("settlementEur") or 0) > 0:
+                fin_rows += [("Loan balance settled at the end of ownership (repayment from the sale, not an extra cost)", eur(f["settlementEur"]))]
+            fin_rows += [
+                         ("Interest paid during the ownership period", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
         ops = [(f"Electricity ({per['annual_km']:,} km a year)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
                ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
         specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),

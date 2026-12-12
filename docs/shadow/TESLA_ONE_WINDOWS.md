@@ -1,36 +1,98 @@
-# Tesla One: owner-local demonstration (Windows or a VM)
+# Tesla One: owner-local demonstration (Windows PC or Hyper-V Ubuntu VM)
 
-Unverified shadow demo on this computer only (127.0.0.1). Every figure is a labelled user assumption, not a quotation. Nothing is published, imported or deployed.
+Unverified shadow demo on one computer only (127.0.0.1). Every figure is a labelled user assumption, not a quotation. Nothing is published, imported or deployed. The demo needs nothing from any cloud workspace: everything below runs from two Git checkouts on your own machine.
 
-## You need
-- Windows 10/11 or a Linux/macOS VM, Python 3.11+, Node.js 22 with npm, Git, Google Chrome or Edge.
-- A clean checkout of this repository at the reviewed head, and a clean checkout of CHRONOS at the pin
-  `edab39be54e2eb6d3b26ae64fddb82d298b1e362`. The launcher refuses any other commit or a dirty checkout.
-- Once: `cd apps\web` then `npm ci`.
+## Execution status of this document
+- Linux (`shadow_demo.sh`, bare system Python 3.13, Node 22): start, verify, finance and stop were run end to end by the author.
+- Windows PowerShell (`shadow_demo.ps1`): **NOT RUN by the author** (no Windows machine available). Treat the first Windows start as untested and read every `PASS` or `FAIL` line.
 
-## Start (PowerShell, from the repository root)
+## 1. Prerequisites
+| | Windows PC | Ubuntu VM |
+|---|---|---|
+| Git | Git for Windows | `sudo apt install -y git curl` |
+| Python 3.11+ (standard library only, no packages) | python.org installer, "Add to PATH" | `sudo apt install -y python3` |
+| Windows only | `python -m pip install tzdata` | not needed |
+| Node.js 22 with npm | nodejs.org 22.x LTS | `curl -fsSL https://deb.nodesource.com/setup_22.x \| sudo -E bash - ; sudo apt install -y nodejs` |
+| Browser | Chrome or Edge | not needed (you view the site from Windows through an SSH tunnel) |
+
+## 2. Get the code (once)
+The reviewed head and CHRONOS are two checkouts of the same public repository. The Tesla One commit is delivered as a Git bundle (`tesla-one-local.bundle`); it is **not** on GitHub. Copy the bundle next to where you work and check its SHA-256 against the receipt.
+
+### Windows PowerShell
 ```powershell
-.\scripts\shadow_demo.ps1 start -ChronosRoot C:\path\to\chronos-pin
+$W = "C:\CarAutopsy"; New-Item -ItemType Directory -Force $W | Out-Null
+git clone https://github.com/CarAutopsy/carautopsy.git "$W\carautopsy"
+git clone https://github.com/CarAutopsy/carautopsy.git "$W\chronos-pin"
+git -C "$W\chronos-pin" checkout --detach edab39be54e2eb6d3b26ae64fddb82d298b1e362
+Get-FileHash "$W\tesla-one-local.bundle" -Algorithm SHA256           # compare with the receipt
+git -C "$W\carautopsy" fetch "$W\tesla-one-local.bundle" local/tesla-one-prep:local/tesla-one-prep
+git -C "$W\carautopsy" checkout local/tesla-one-prep
+git -C "$W\carautopsy" rev-parse HEAD                                 # must equal the commit in the receipt
+Set-Location "$W\carautopsy\apps\web"; npm ci; Set-Location "$W\carautopsy"
+python -m pip install tzdata
 ```
-It checks the pin and the ports, builds the shadow pack from `data\inventory\carautopsy.db`, starts the pinned engine, the gateway (8800) and the website (3199), waits until the site answers, then runs `scripts\shadow_verify.py`. Open http://127.0.0.1:3199/ only if every check printed PASS.
 
-Without PowerShell (Linux, macOS, VM shell):
+### Hyper-V Ubuntu VM (from Windows PowerShell, then inside the VM)
+```powershell
+scp C:\CarAutopsy\tesla-one-local.bundle <user>@<vm-ip>:~/
+ssh <user>@<vm-ip>
 ```
-python scripts/shadow_up.py --chronos-root /path/to/chronos-pin --web
-python scripts/shadow_verify.py
+```bash
+mkdir -p ~/ca && cd ~/ca
+git clone https://github.com/CarAutopsy/carautopsy.git carautopsy
+git clone https://github.com/CarAutopsy/carautopsy.git chronos-pin
+git -C chronos-pin checkout --detach edab39be54e2eb6d3b26ae64fddb82d298b1e362
+sha256sum ~/tesla-one-local.bundle                                      # compare with the receipt
+git -C carautopsy fetch ~/tesla-one-local.bundle local/tesla-one-prep:local/tesla-one-prep
+git -C carautopsy checkout local/tesla-one-prep
+git -C carautopsy rev-parse HEAD                                         # must equal the commit in the receipt
+(cd carautopsy/apps/web && npm ci)
 ```
 
-## What the verification proves
-Engine commit equals the pin; inventory digest equals `e8847e1f9f84186b12075c4ce002b18943617686dbb87ca54c9c2c1ce1dfdebc`; 34 Tesla configurations (33 estimable, 1 blocked) are served; one live calculation (Tesla Model Y Standard RWD, Austria, the recorded FIRST FOUR inputs) returns 30,464.04 EUR total, 634.67 per month, 0.51 per km with all 9 gateway checks; a request without the acknowledgement is refused. The engine and catalogue revision it prints are those the engine reports.
+## 3. Start
+The launcher refuses any CHRONOS commit other than the pin and any dirty CHRONOS checkout. It builds the shadow pack from `data/inventory/carautopsy.db`, starts the pinned engine, the gateway (8800) and the website (3199), waits for the site, then runs `shadow_verify.py`. Open the site only if every line printed `PASS`.
 
-## Stop
+### Windows PowerShell
+```powershell
+Set-Location C:\CarAutopsy\carautopsy
+.\scripts\shadow_demo.ps1 start -ChronosRoot C:\CarAutopsy\chronos-pin
+```
+If script execution is blocked: `powershell -ExecutionPolicy Bypass -File .\scripts\shadow_demo.ps1 start -ChronosRoot C:\CarAutopsy\chronos-pin`. Then open http://127.0.0.1:3199/
+
+### Ubuntu VM (view from Windows through an SSH tunnel)
+In a Windows PowerShell window leave this open (it forwards the VM's loopback port to yours):
+```powershell
+ssh -L 3199:127.0.0.1:3199 <user>@<vm-ip>
+```
+In that SSH session:
+```bash
+cd ~/ca/carautopsy && bash scripts/shadow_demo.sh start ~/ca/chronos-pin
+```
+Then open http://127.0.0.1:3199/ in the Windows browser. The demo never listens on a non-loopback address.
+
+## 4. Verify (any time while it runs)
+```powershell
+.\scripts\shadow_demo.ps1 verify      # pin, inventory digest, 34 Tesla configurations, one live calculation, refusal without acknowledgement
+.\scripts\shadow_demo.ps1 finance     # 668 financing combinations against the live engine, about 30 seconds
+```
+VM: `bash scripts/shadow_demo.sh verify` and `bash scripts/shadow_demo.sh finance`.
+
+`verify` proves: engine commit equals the pin; inventory digest equals `e8847e1f9f84186b12075c4ce002b18943617686dbb87ca54c9c2c1ce1dfdebc`; 34 Tesla configurations (33 estimable, 1 blocked) are served; one live calculation (Tesla Model Y Standard RWD, Austria, the recorded FIRST FOUR inputs) returns 30,464.04 EUR total, 634.67 per month, 0.51 per km with all 9 gateway checks; a request without the acknowledgement is refused.
+
+`finance` proves: cash and loan scenarios (zero and 100 % residual, zero down payment, zero rate, terms from 1 to 600 months including loans longer than the ownership period, 1/4/10 years, Austria and Germany) are all accepted by the gateway's contract checks and reconcile to the cent against closed-form annuity identities.
+
+## 5. Stop
 ```powershell
 .\scripts\shadow_demo.ps1 stop
 ```
-It ends only the process tree this script started. If you started the launcher by hand, close that terminal.
+VM: `bash scripts/shadow_demo.sh stop`. Each ends only the process tree its own `start` created (launcher, engine, website). If you started the launcher by hand, close that terminal.
+
+## 6. Reports
+Each calculation offers a one-page A4 customer summary (print it from the browser with Ctrl+P, paper A4, margins default) and a separate technical audit receipt. Reports live in the gateway's memory, last 200 only, and disappear when the demo stops.
 
 ## Limits
-- Vehicle inputs, above all the unladen weight, are unverified assumptions. The Austrian statutory unladen weight (certificate of conformity mass minus 75 kg) is not established for any configuration, so the motor-related tax is indicative.
+- Vehicle inputs, above all the unladen weight, are unverified assumptions. The Austrian statutory unladen weight (certificate of conformity mass minus 75 kg) is not established for any configuration, so the motor-related tax is indicative. The page requires you to acknowledge this and to adopt the inputs as your own.
 - Insurance, maintenance, tyres, inspection and tax come from draft engine country packs and contain unsourced values.
 - The German run holds the Austrian vehicle inputs fixed and is a jurisdiction comparison, not a German quotation.
-- The PowerShell script has not been run on Windows by its author. Treat the first Windows start as untested and read the `shadow_verify` output.
+- A loan longer than the ownership period is calculated with the outstanding balance repaid from the sale at the end of ownership (the engine's documented settlement). Real contracts may add early-repayment fees, insurance or an effective rate that differs from the nominal rate entered; none of these is modelled, and fees must be zero.
+- `npm test` in `apps/web` fails on Node 22 (`node --test tests/` treats the folder as a file). This predates Tesla One. The same 93 unit tests pass with `node --test --experimental-strip-types tests/*.test.*`.
