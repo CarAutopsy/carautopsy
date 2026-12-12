@@ -1,4 +1,4 @@
-// 31 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
+// 34 browser journeys against the running first-drive shadow site (see docs/shadow/FIRST_DRIVE.md).
 // usage: BASE=http://127.0.0.1:3199 OUT=<dir> CHROME=<path to chrome/edge, optional> node e2e/first-drive-journeys.mjs
 import { chromium } from "playwright";
 import fs from "fs";
@@ -26,11 +26,15 @@ page.on("response", (r) => { if (r.url().includes("/api/shadow/")) api.push(`${r
 const catalogue = (await (await ctx.request.get(base + "/api/shadow/configs")).json()).items;
 const byId = Object.fromEntries(catalogue.map((i) => [i.inventory_config_id, i]));
 
+const yearKey = (c) => Number.isInteger(c.model_year) && c.model_year > 0 ? String(c.model_year) : "unknown";
+const optionValues = (name) => page.locator(`select[name=${name}] option`).evaluateAll((nodes) => nodes.map((n) => n.value).filter(Boolean));
+
 async function choose(id, market = "AT") {
   const c = byId[id];
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", c.make);
   await page.selectOption("select[name=model]", c.model);
+  await page.selectOption("select[name=model_year]", yearKey(c));
   await page.selectOption("select[name=variant]", id);
   await page.getByRole("button", { name: market === "AT" ? "Austria" : "Germany" }).click();
   await page.waitForTimeout(150);
@@ -63,7 +67,7 @@ await step("01-all-77-configurations-selectable", (r) => r.total === 77 && r.mak
   await page.goto(base + "/", { waitUntil: "networkidle" });
   const makes = await page.locator("select[name=make] option").allInnerTexts(); let total = 0;
   for (const mk of makes) { await page.selectOption("select[name=make]", mk); const models = await page.locator("select[name=model] option").allInnerTexts();
-    for (const md of models) { await page.selectOption("select[name=model]", md); total += await page.locator("select[name=variant] option").count(); } }
+    for (const md of models) { await page.selectOption("select[name=model]", md); for (const year of await optionValues("model_year")) { await page.selectOption("select[name=model_year]", year); total += (await optionValues("variant")).length; } } }
   return { makes: makes.length, total };
 });
 await step("02-modely-AT-new", figures, async () => { await choose(MY); const r = await calculate(); baseline = r; return r; });
@@ -105,7 +109,7 @@ await step("21-edit-after-result-hides-figures", (r) => r.hidden && r.stale && r
 await step("22-switch-vehicle-while-request-in-flight", (r) => r.none, async () => {
   await choose(MY);
   await page.route("**/api/shadow/estimate", async (route) => { await new Promise((res) => setTimeout(res, 1500)); await route.continue(); });
-  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
+  await page.click("button:has-text('Calculate')"); await page.selectOption("select[name=model_year]", "unknown"); await page.selectOption("select[name=variant]", "tesla.model-y.juniper.long-range-rwd.bev"); await page.waitForTimeout(2500);
   await page.unroute("**/api/shadow/estimate");
   return { none: (await page.locator("[data-testid=result]").count()) === 0 && (await page.locator("[data-testid=blocked]").count()) === 0 };
 });
@@ -129,7 +133,7 @@ await step("25-tesla-34-discoverable-with-blocker", (r) => r.options === 34 && r
   await page.selectOption("select[name=make]", "Tesla");
   const models = await page.locator("select[name=model] option").allInnerTexts();
   let options = 0, blockedCount = 0;
-  for (const m of models) { await page.selectOption("select[name=model]", m); const o = await page.locator("select[name=variant] option").allInnerTexts(); options += o.length; blockedCount += o.filter((t) => /blocked/.test(t)).length; }
+  for (const m of models) { await page.selectOption("select[name=model]", m); for (const year of await optionValues("model_year")) { await page.selectOption("select[name=model_year]", year); options += (await optionValues("variant")).length; const labels = await page.locator("select[name=variant] option").allInnerTexts(); blockedCount += labels.filter((t) => /blocked/.test(t)).length; } }
   return { options, blocked: blockedCount, models: models.length, count: await page.locator("[data-testid=catalogue-count]").innerText() };
 });
 await step("26-acknowledgement-required-no-request-sent", (r) => r.noResult && r.askedToAck && r.noPost, async () => {
@@ -166,6 +170,31 @@ await step("31-zero-residual-long-loan-discloses-cash-shortfall", (r) => r.ok &&
   await loanSetup(5000, 0, 60); const r = await calculate();
   const rp = await ctx.newPage(); await rp.goto(base + r.report); const summary = (await rp.innerText("body")).replace(/\s+/g, " "); await rp.close();
   return { ok: !!r.monthly, financing: await page.locator("[data-testid=financing]").innerText(), summary };
+});
+await step("32-model3-year-before-variant", (r) => r.disabled && r.yearsExact && r.groupsExact, async () => {
+  await page.goto(base + "/", { waitUntil: "networkidle" }); await page.selectOption("select[name=make]", "Tesla"); await page.selectOption("select[name=model]", "Model 3");
+  const disabled = await page.locator("select[name=variant]").isDisabled();
+  const records = catalogue.filter((c) => c.make === "Tesla" && c.model === "Model 3");
+  const years = await optionValues("model_year");
+  const yearsExact = JSON.stringify([...years].sort()) === JSON.stringify([...new Set(records.map(yearKey))].sort());
+  let groupsExact = true;
+  for (const year of years) {
+    await page.selectOption("select[name=model_year]", year);
+    groupsExact = groupsExact && JSON.stringify((await optionValues("variant")).sort()) === JSON.stringify(records.filter((c) => yearKey(c) === year).map((c) => c.inventory_config_id).sort());
+  }
+  return { disabled, yearsExact, groupsExact };
+});
+await step("33-change-year-clears-variant-inputs-and-result", (r) => r.calculated && r.cleared && r.noResult && r.noAck && r.noPrefill, async () => {
+  await choose(MY); const first = await calculate(); await page.selectOption("select[name=model_year]", "2024");
+  return { calculated: !!first.economic, cleared: await page.locator("select[name=variant]").inputValue() === "",
+    noResult: await page.locator("[data-testid=result]").count() === 0, noAck: await page.locator("input[name=ack_uncertain]").count() === 0,
+    noPrefill: await page.locator("input[name=gross_price_eur]").inputValue() === "" };
+});
+await step("34-model3-2026-reference-and-exact-year-prices", (r) => r.profile && r.price === "37970" && figures(r) && num(r.economic) === 28525.08, async () => {
+  await choose("tesla.model-3.highland.standard-rwd.my2026.bev");
+  const profile = /FIRST-01/.test(await page.locator("[data-testid=reference-profile]").innerText());
+  const price = await page.locator("input[name=gross_price_eur]").inputValue();
+  return { profile, price, ...(await calculate()) };
 });
 fs.writeFileSync(path.join(out, "journeys.json"), JSON.stringify(results, null, 1));
 await browser.close();

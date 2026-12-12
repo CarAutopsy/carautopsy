@@ -17,6 +17,14 @@ import shadow_pack as pack  # noqa: E402
 
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
 NUMERIC = ("gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km")
+# Explicit scenario inputs from issue #344 comment 7645698419, NOT accepted catalogue values.
+# Exact IDs only; DE is the same-input comparison, not a local quotation.
+REFERENCE_PROFILES = {
+    "tesla.model-3.highland.standard-rwd.my2026.bev": {"case":"FIRST-01","gross_price_eur":37970,"own_weight_kg":1772,"maximum_mass_kg":2189,"continuous_power_kw":88,"consumption_kwh_100km":12.2},
+    "tesla.model-3.highland.long-range-rwd.bev": {"case":"FIRST-02","gross_price_eur":45970,"own_weight_kg":1747,"maximum_mass_kg":2149,"continuous_power_kw":90,"consumption_kwh_100km":13.6},
+    "tesla.model-y.juniper.standard-rwd.my2025.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
+    "tesla.model-y.juniper.long-range-rwd.my2025.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
+}
 MAX_BODY = 64 * 1024
 MAX_REPORTS = 200
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
@@ -78,18 +86,26 @@ class Gateway:
 
     @staticmethod
     def price_refs(side, market):
-        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"]
+        obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
+               and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
+               and math.isfinite(o["price_value"]) and o["price_value"] > 0]
         values = sorted({o["price_value"] for o in obs if o["price_basis"] in GROSS_LIST})
+        # Other price observations remain visible, not promoted to current list prices.
+        references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
+                       "date": o.get("price_date"), "vat_status": o.get("vat_status")}
+                      for o in obs]
         return {"prefill": values[0] if len(values) == 1 else None, "ambiguous": len(values) > 1,
-                "candidates": values,
+                "candidates": values, "references": references,
                 "note": ("one recognised gross list value (inventory observation, unaccepted)" if len(values) == 1 else
                          "competing gross list values: the operator must choose one" if values else
-                         "no recognised gross EUR list price observation for this market")}
+                         "other price references exist; choose an assumption explicitly" if references else
+                         "no EUR price recorded for this exact configuration and market")}
 
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
-               "variant": side["variant"], "model_year": side["model_year"], "drivetrain": side["drivetrain"], "values": side["values"],
+               "variant": side["variant"], "model_year": side["model_year"], "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": side["values"],
+               "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": side["absent"], "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
                "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}
         if not in_master:
