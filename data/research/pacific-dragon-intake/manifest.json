@@ -1,0 +1,89 @@
+{
+  "classification": "RESEARCH_ONLY",
+  "files": [
+    {
+      "batch": "TW-B001",
+      "original_filename": "PART 1 — Airport transport-Gemini.md",
+      "archive_path": "submissions/TW-B001.md",
+      "bytes": 61279,
+      "sha256": "348bbf3e30b56f17af84407b1ebff38b0042f56465156c7ed9a14830dd1ea805",
+      "single_line_json_object_count": 58,
+      "groups": {
+        "place": 4,
+        "stop": 10,
+        "service": 6,
+        "departure": 21,
+        "fare": 5,
+        "transfer": 3,
+        "source": 9
+      },
+      "unparsed_object_line_numbers": []
+    },
+    {
+      "batch": "JP-B001",
+      "original_filename": "PART 1 — Airport Connectors-DeepSeek.md",
+      "archive_path": "submissions/JP-B001.md",
+      "bytes": 50253,
+      "sha256": "cffab3a0bb09646b323f1bc1ee8d833a40beece68e372b4b055bd1f8374f26cf",
+      "single_line_json_object_count": 87,
+      "groups": {
+        "sources": 12,
+        "stops": 6,
+        "services": 10,
+        "departures": 2,
+        "fares": 9,
+        "transfers": 1,
+        "passes": 3,
+        "attractions": 44
+      },
+      "unparsed_object_line_numbers": []
+    },
+    {
+      "batch": "KR-PH-B001",
+      "original_filename": "PART 1 — South Korea (KR-PH-B001)-DeepSeek.md",
+      "archive_path": "submissions/KR-PH-B001.md",
+      "bytes": 46797,
+      "sha256": "7a80742d1f8a4b69a13b69e80b93f1c8560cf056f280d5cf5b077776cf65cfde",
+      "single_line_json_object_count": 76,
+      "groups": {
+        "sources": 14,
+        "stops": 13,
+        "services": 9,
+        "departures": 2,
+        "fares": 9,
+        "transfers": 4,
+        "attractions": 25
+      },
+      "unparsed_object_line_numbers": []
+    },
+    {
+      "batch": "TW-B002",
+      "original_filename": "TW-B002 CORRECTIVE DELTA.md",
+      "archive_path": "submissions/TW-B002.md",
+      "bytes": 23957,
+      "sha256": "fef5ac7fed80d467cb4ead86b7dd37cc209754f60fd220fd8b15dd84f7eb5572",
+      "single_line_json_object_count": 21,
+      "groups": {
+        "stop_delta": 4,
+        "departure_delta": 12,
+        "fare_delta": 1,
+        "transfer_delta": 2,
+        "source_delta": 2
+      },
+      "unparsed_object_line_numbers": []
+    },
+    {
+      "batch": "JP-B002_KR-PH-B002",
+      "original_filename": "JP-B002 — Corrective Delta.md",
+      "archive_path": "submissions/JP-B002_KR-PH-B002.md",
+      "bytes": 10071,
+      "sha256": "effe2d92b6b0df1a5a917dc2d1c681a82fe0dd26d2c2fc480bfadabfe01dce49",
+      "single_line_json_object_count": 20,
+      "groups": {
+        "field_correction_or_retraction": 15,
+        "departures": 5
+      },
+      "unparsed_object_line_numbers": []
+    }
+  ]
+}

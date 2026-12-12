@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "classification": "RESEARCH_ONLY",
+  "source_archive": "FareGraph-Pacific-Dragon-Research-Intake.zip",
+  "sha256_verified": true,
+  "raw_counts": {
+    "TW-B001": 58,
+    "JP-B001": 87,
+    "KR-PH-B001": 76,
+    "TW-B002": 21,
+    "JP-B002_KR-PH-B002": 20,
+    "total_raw": 262
+  },
+  "b001_counts": {
+    "sources": 26,
+    "stops": 19,
+    "services": 19,
+    "departures": 4,
+    "fares": 18,
+    "transfers": 5,
+    "passes": 3,
+    "attractions": 69,
+    "place": 4,
+    "stop": 10,
+    "service": 6,
+    "departure": 21,
+    "fare": 5,
+    "transfer": 3,
+    "source": 9
+  },
+  "b002_counts": {
+    "null": 15,
+    "departures": 5,
+    "stop_delta": 4,
+    "departure_delta": 12,
+    "fare_delta": 1,
+    "transfer_delta": 2,
+    "source_delta": 2
+  },
+  "referential_integrity": {
+    "services_bad_stop_refs": 10,
+    "departures_bad_refs": 2,
+    "fares_bad_service_refs": 3,
+    "transfers_bad_refs": 4,
+    "attractions_bad_nearest_station": 43,
+    "attractions_bad_source_id": 23,
+    "duplicate_stop_ids": [
+      19,
+      19,
+      []
+    ],
+    "duplicate_service_ids": [
+      19,
+      17,
+      [
+        "SVC-UBE-NAIA-LOOP",
+        "SVC-UBE-NAIA-PITX"
+      ]
+    ],
+    "duplicate_source_ids": [
+      26,
+      24,
+      [
+        "SRC-PH-UBE-POORTRAVELER",
+        "SRC-PH-NAIA-FLYPILIPINAS"
+      ]
+    ]
+  },
+  "readiness_counters": {
+    "discovery_only": 114,
+    "priced": 87,
+    "timetable_supported": 23,
+    "routing_ready": 9,
+    "total_b001": 221,
+    "total_b002_corrective": 41
+  },
+  "known_corrections_applied_as_pending": [
+    {
+      "id": "TERMINAL-PAL-NAIA-INTERNATIONAL",
+      "field": "terminal",
+      "previous": "T2",
+      "corrected": "T1",
+      "status": "B002 corrective, pending validation"
+    },
+    {
+      "id": "ATTR-OSA-OSAKA-CASTLE-TOWER",
+      "field": "adult_admission_jpy",
+      "previous": 600,
+      "corrected": 1200,
+      "status": "B002 corrective, pending validation"
+    },
+    {
+      "id": "ATTR-FUK-MARINOA-CITY",
+      "field": "closures",
+      "previous": "None",
+      "corrected": "closed since 2024-08-18",
+      "status": "B002 corrective, pending validation"
+    }
+  ],
+  "b002_applied_as_linked_observations": true,
+  "records_accepted": 0,
+  "status": "RESEARCH_ONLY",
+  "engine_consumable": "None - all records RESEARCH_ONLY pending independent validation"
+}
