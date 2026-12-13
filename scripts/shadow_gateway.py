@@ -89,6 +89,12 @@ class Gateway:
     PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"),
                    ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
 
+    # R-UI-020a: legacy XPeng model names -> (display name, model year of the generation they duplicate). Display only:
+    # config_ids are untouched; listing() then hides the duplicate that carries less data.
+    XPENG_DISPLAY = {"G6 (facelift)": ("G6", 2026), "G9 (new generation)": ("G9", 2026),
+                     "G9 (previous edition)": ("G9", 2025), "G9 first generation (pre-facelift)": ("G9", 2025),
+                     "L03 (D03V)": ("L03", None)}
+
     @staticmethod
     def newest_source(picked):
         """Owner rule (2026-12-12): competing values in one tier resolve to the observation from the newest source, i.e.
@@ -139,8 +145,15 @@ class Gateway:
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
                     "source": newest, "note": note}
+        hist = sorted((o for o in obs if o.get("kind") == "historical" and o.get("price_date")), key=lambda o: o["price_date"])
+        if hist:
+            last = hist[-1]
+            note = (f"historical list price {last['price_value']:g} EUR from {last['price_date'][:7]}, not a current price: "
+                    "enter today's price yourself")
+        else:
+            note = "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
-                "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
+                "note": note}
 
     # Owner decision 2026-12-12: when the ledger has no Austrian statutory own weight but has a curb weight, prefill
     # own weight = curb weight - 75 kg (driver allowance), clearly labelled as derived and unverified; the user edits it if
@@ -222,18 +235,15 @@ class Gateway:
         make = side["make"]
         model = side["model"]
         if make == "XPeng" and model:
-            _xp_map = {"G6 (facelift)": "G6", "G9 (new generation)": "G9",
-                       "G9 (previous edition)": "G9", "G9 first generation (pre-facelift)": "G9",
-                       "L03 (D03V)": "L03"}
-            model = _xp_map.get(model, model)
-        # year derivation from generation
+            model, legacy_year = self.XPENG_DISPLAY.get(model, (model, None))
+        else:
+            legacy_year = None
+        # Year from the generation label when the ledger states none (display only).
         my_from = side.get("model_year_from")
         gen = side.get("generation") or ""
-        if my_from is None and make == "XPeng" and gen:
-            import re
-            m = re.search(r"(202[3-6])", gen)
-            if m:
-                my_from = int(m.group(1))
+        if my_from is None and make == "XPeng":
+            m = re.search(r"(20[12]\d)", gen)
+            my_from = int(m.group(1)) if m else legacy_year
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": make, "model": model,
                "variant": side["variant"], "model_year": side["model_year"],
                "model_year_from": my_from, "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
