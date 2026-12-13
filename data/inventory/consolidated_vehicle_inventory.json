@@ -356,7 +356,7 @@
       "models": 293,
       "configurations": 1349,
       "spec_assertions": 4197,
-      "market_observations": 923,
+      "market_observations": 931,
       "quarantine_notices": 630,
       "conflicts": 117,
       "family_gaps": 1,
@@ -69850,6 +69850,20 @@
           "source_ids": [
             "atlas:megane-at-esprit-alpine-electric-220"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Esprit Alpine 220, 2026-08"
         }
       ],
       "provenance": [
@@ -69983,6 +69997,20 @@
           "source_ids": [
             "NEXUS-334+335:renault.megane.de.techno220"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 38490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-08",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Techno 220 comfort, 2026-08"
         }
       ],
       "provenance": [
@@ -70710,6 +70738,20 @@
           "source_ids": [
             "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29690.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Evolution 120 urban, 2026-11"
         }
       ],
       "provenance": [
@@ -70834,6 +70876,20 @@
           "source_ids": [
             "atlas:r4-at-techno-electric-150"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Evolution 150 comfort, 2026-11"
         }
       ],
       "provenance": [
@@ -71166,14 +71222,14 @@
           "currency": "EUR",
           "price_value": 27590.0,
           "price_basis": "uvp_gross",
-          "price_date": "2026-01",
+          "price_date": "2026-11",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
           "source_id": "R-INT-024",
           "source_ids": [
             "R-INT-024"
           ],
-          "note": "from Evolution, 2026-01"
+          "note": "from Evolution 120 urban, 2026-11"
         }
       ],
       "provenance": [
@@ -71439,6 +71495,20 @@
           "source_ids": [
             "atlas:r5-at-roland-garros-electric-150"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36590.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Roland Garros 150, 2026-11"
         }
       ],
       "provenance": [
@@ -71551,6 +71621,20 @@
           "source_ids": [
             "atlas:r5-at-techno-electric-120"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29690.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Techno 120 urban, 2026-11"
         }
       ],
       "provenance": [
@@ -71663,6 +71747,20 @@
           "source_ids": [
             "atlas:r5-at-techno-electric-150"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Techno 150 comfort, 2026-11"
         }
       ],
       "provenance": [
@@ -73189,6 +73287,20 @@
             "NEXUS #219",
             "NEXUS #220"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 19990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Evolution, 2026-01"
         }
       ],
       "provenance": [
@@ -77159,14 +77271,14 @@
           "currency": "EUR",
           "price_value": 37780.0,
           "price_basis": "uvp_gross",
-          "price_date": "2026-01",
+          "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
           "source_id": "R-INT-024",
           "source_ids": [
             "R-INT-024"
           ],
-          "note": "from Essence 50, 2026-01"
+          "note": "from Essence 50, 2026-12"
         }
       ],
       "provenance": [
@@ -102642,14 +102754,14 @@
           "currency": "EUR",
           "price_value": 52490.0,
           "price_basis": "uvp_gross",
-          "price_date": "2026-01",
+          "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
           "source_id": "R-INT-024",
           "source_ids": [
             "R-INT-024"
           ],
-          "note": "from Pure, 2026-01"
+          "note": "from Pure, 2026-12"
         }
       ],
       "provenance": [

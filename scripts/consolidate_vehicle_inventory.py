@@ -4233,9 +4233,17 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-024 post-processing: EU5 round-6 prices
     _by_id = {c["config_id"]: c for c in inventory["configurations"]}
     _prices = [
-        ("renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 27590.0, "2026-01", "Evolution"),
-        ("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", 37780.0, "2026-01", "Essence 50"),
-        ("volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev", 52490.0, "2026-01", "Pure"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 27590.0, "2026-11", "Evolution 120 urban"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev", 29690.0, "2026-11", "Techno 120 urban"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev", 32690.0, "2026-11", "Techno 150 comfort"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev", 36590.0, "2026-11", "Roland Garros 150"),
+        ("renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 29690.0, "2026-11", "Evolution 120 urban"),
+        ("renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev", 32690.0, "2026-11", "Evolution 150 comfort"),
+        ("renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev", 38490.0, "2026-08", "Techno 220 comfort"),
+        ("renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev", 41490.0, "2026-08", "Esprit Alpine 220"),
+        ("renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev", 19990.0, "2026-01", "Evolution"),
+        ("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", 37780.0, "2026-12", "Essence 50"),
+        ("volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev", 52490.0, "2026-12", "Pure"),
     ]
     for _cid, _pv, _pd, _trim in _prices:
         if _cid not in _by_id:

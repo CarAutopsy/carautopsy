@@ -14,7 +14,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Re-pinned 2026-12-13 for R-INT-023 (EU5 cleanup: scoped BEV fold, label normalisation,
 # Vollhybrid -> HEV): sha256 of the committed data/inventory/carautopsy.db after the
 # corrected consolidator rebuild (DB bytes change on every run via ingestion_runs.run_id).
-INVENTORY = "b4fc028930ef71537b4c7462d658f5fd163bad31799b6934f65d78dbc931baf2"  # R-INT-024
+INVENTORY = "5acaaae6e750ab5f85667157788a82ea8326a523a0c28ffbf6ef1e951d3c4ebd"  # R-INT-024
 
 
 def get(url):
