@@ -11,7 +11,10 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
 # run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
 # sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
-INVENTORY = "11c1af6e39dbeff401413a4ab197f349b88de0fb24837cc4b4e18f91da4efe85"  # R-INT-023
+# Re-pinned 2026-12-13 for R-INT-023 (EU5 cleanup: scoped BEV fold, label normalisation,
+# Vollhybrid -> HEV): sha256 of the committed data/inventory/carautopsy.db after the
+# corrected consolidator rebuild (DB bytes change on every run via ingestion_runs.run_id).
+INVENTORY = "3dad97c0807e17302f1b37d2d39786aa6a8ecd34098471222e74a225f659f414"  # R-INT-023
 
 
 def get(url):

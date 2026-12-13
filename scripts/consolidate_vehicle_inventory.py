@@ -711,6 +711,50 @@ def normalize_drivetrain(raw: str | None) -> str | None:
     return None
 
 
+def r_int_023_fold(inventory: dict[str, Any], keep_id: str, merged_ids: list[str]) -> None:
+    """R-INT-023: fold `merged_ids` into the surviving row `keep_id` (one car, one ID).
+
+    List-valued fields are unioned (survivor first), NULL specs/text fields are filled from
+    the folded rows, and every folded id is recorded in the survivor's `merged_from` so the
+    old ids stay resolvable. Raises if any row is missing (fail loud, never delete silently).
+    """
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    if keep_id not in by_id:
+        raise ValueError(f"R-INT-023 fold: survivor missing: {keep_id}")
+    missing = [m for m in merged_ids if m not in by_id]
+    if missing:
+        raise ValueError(f"R-INT-023 fold: rows to fold missing: {missing}")
+    keep = by_id[keep_id]
+    rows = [by_id[m] for m in merged_ids]
+    for lk in ("spec_assertions", "conflicts", "market_observations", "quarantine_notices",
+               "evidence_flags", "provenance", "source_kinds"):
+        acc: list[Any] = []
+        for c in [keep] + rows:
+            for x in (c.get(lk) or []):
+                if x not in acc:
+                    acc.append(x)
+        keep[lk] = acc
+    for c in rows:
+        for sk, sv in (c.get("specs") or {}).items():
+            if sv is not None and keep["specs"].get(sk) is None:
+                keep["specs"][sk] = sv
+                prov = c.get("spec_provenance") or {}
+                keep.setdefault("spec_provenance", {})[sk] = prov.get(sk) or f"folded:{c['config_id']}"
+        for tk in ("generation", "trim", "drivetrain", "body_style"):
+            if keep.get(tk) is None and c.get(tk):
+                keep[tk] = c[tk]
+        if keep.get("confidence") != "canonical" and c.get("confidence") == "canonical":
+            keep["confidence"] = "canonical"
+    lineage = set(merged_ids)
+    for c in rows:
+        lineage.update(c.get("merged_from") or [])
+    lineage.discard(keep_id)
+    keep["merged_from"] = sorted(set(keep.get("merged_from") or []) | lineage)
+    keep.pop("_spec_ranks", None)
+    gone = set(merged_ids)
+    inventory["configurations"] = [c for c in inventory["configurations"] if c["config_id"] not in gone]
+
+
 # Owner decision 2026-12-12: identity notes/aliases recorded on the ledger rows (no new configs).
 IDENTITY_NOTES: dict[str, dict[str, str]] = {
     "byd.tang.standard.bev": {
@@ -757,7 +801,16 @@ def add_observation_to_store(
         eff_variant_raw = re.sub(r"^G6\s+", "", m_clean, flags=re.I)
     elif make_slug == "chery" and re.match(r"^Tiggo\s+\d+\s+", m_clean, re.I) and (not clean_str(variant_raw) or clean_str(variant_raw).lower() == "standard"):
         eff_variant_raw = re.sub(r"^Tiggo\s+\d+\s+", "", m_clean, flags=re.I).strip()
+    _r23_hev = False
     pt = norm_powertrain(powertrain_raw)
+    # R-INT-023 (rule 4): "Vollhybrid" is a full hybrid (HEV), never ICE Petrol. The raw AT
+    # label "Super"/"Super Plus" normalizes to ICE Petrol, but rows whose name says
+    # Vollhybrid are full hybrids.
+    if pt == "ICE Petrol" and "vollhybrid" in (
+        f"{clean_str(variant_raw) or ''} {clean_str(trim_raw) or ''} {m_clean}"
+    ).lower():
+        pt = "HEV"
+        _r23_hev = True
     if not pt:
         has_elec = any(
             specs.get(k) is not None
@@ -876,6 +929,23 @@ def add_observation_to_store(
             "research_visibility": "INTERNAL_PREVIEW",
         },
     )
+
+    # R-INT-023 (rule 3): when label normalisation changes the powertrain segment of the
+    # config_id (e.g. "Elektrizitaet" -> BEV, "Super" -> ICE Petrol or HEV), record the id
+    # this row carried before the rename so old ids stay resolvable via merged_from. Only
+    # R-INT-023-caused renames are recorded: the six newly mapped labels and the Vollhybrid
+    # override. Pre-existing mappings already shaped the base ids and get no lineage.
+    _raw_pt = clean_str(powertrain_raw)
+    if _raw_pt:
+        _raw_pt_key = catalog_quality.slugify(_raw_pt)
+        _r23_labels = ("strom", "elektrizitaet", "super", "super plus",
+                       "super/strom", "super plus/strom")
+        if _raw_pt_key != pt_key and (_raw_pt.lower() in _r23_labels or _r23_hev):
+            _legacy_id = ".".join(id_parts[:-1] + [_raw_pt_key])
+            if _legacy_id != cfg_id:
+                _lineage = entry.setdefault("merged_from", [])
+                if _legacy_id not in _lineage:
+                    _lineage.append(_legacy_id)
 
     if source_id not in entry["provenance"]:
         entry["provenance"].append(source_id)
@@ -4058,6 +4128,9 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     for _cfg in inventory["configurations"]:
         if _cfg.get("make_slug") not in _brands and _cfg.get("make", "").lower() not in ("bmw", "mercedes-benz", "renault", "skoda", "volkswagen"):
             continue
+        if _cfg.get("powertrain") not in ("BEV", None):
+            continue  # R-INT-023 rule 1 scope: non-BEV rows get label normalisation only;
+                      # never derive electric specs from combustion model names (F04)
         _cid = _cfg["config_id"]
         _txt = (_cid + " " + str(_cfg.get("variant") or "")).lower()
         _specs = _cfg.setdefault("specs", {})
@@ -4106,6 +4179,57 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
                     _prov["electric_continuous_power_kw"] = _src
                 except ValueError:
                     pass
+    # R-INT-023 (rules 1-3): scoped BEV fold for the five EU5 brands. ONLY BEV rows (or
+    # powertrain-unknown rows that provably duplicate BEV hardware) of BMW, Mercedes-Benz,
+    # Renault, Skoda and Volkswagen may fold, and only when make, model, body, battery AND
+    # power are present and equal on both rows, generation is equal on both rows (generation
+    # is identity per merge_model_identity), and drivetrain is equal or NULL on one side.
+    # Rows with mostly NULL specs are never a hardware match. Petrol, diesel, hybrid and
+    # other-brand rows are never folded or deleted (label normalisation only). Every folded
+    # id is recorded in the survivor's merged_from.
+    _fold_groups: dict[tuple, list] = {}
+    for _cfg in inventory["configurations"]:
+        _mk = (_cfg.get("make_slug") or "").lower()
+        if _mk not in ("bmw", "mercedes-benz", "renault", "skoda", "volkswagen"):
+            continue
+        if _cfg.get("powertrain") not in ("BEV", None):
+            continue
+        _s = _cfg.get("specs") or {}
+        _bu, _bg = _s.get("battery_usable_kwh"), _s.get("battery_gross_kwh")
+        _pk, _ct = _s.get("electric_peak_power_kw"), _s.get("electric_continuous_power_kw")
+        if _cfg.get("model") is None or not _cfg.get("body_style") or _bu is None or _pk is None:
+            continue  # battery AND power (and body) must be present; NULL-heavy rows never match
+        _fold_groups.setdefault((
+            _mk, _cfg["model"], _cfg["body_style"], _bu, _bg, _pk, _ct,
+            _cfg.get("generation") or "",
+        ), []).append(_cfg)
+    for _grp in _fold_groups.values():
+        if len(_grp) < 2:
+            continue
+        if len({c.get("drivetrain") for c in _grp if c.get("drivetrain")}) > 1:
+            continue  # drivetrain must be equal or NULL on one side
+        if not any(c.get("powertrain") == "BEV" for c in _grp):
+            continue  # the group must be a BEV car
+        _keep = sorted(_grp, key=lambda c: (
+            c.get("powertrain") != "BEV",
+            -sum(1 for v in (c.get("specs") or {}).values() if v is not None),
+            c["config_id"],
+        ))[0]
+        r_int_023_fold(
+            inventory,
+            _keep["config_id"],
+            sorted(c["config_id"] for c in _grp if c["config_id"] != _keep["config_id"]),
+        )
+    # R-INT-023 (rule 5): the three "Elroq 85 (77 kWh net ...)" rows are the same car -> fold.
+    r_int_023_fold(
+        inventory,
+        "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+        [
+            "skoda.elroq-85-77-kwh-net-82-kwh-gross-nmc-210-kw-peak-my2026.standard.unknown",
+            "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
+        ],
+    )
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
     # Group 2: not offered in AT
     for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
                  "byd.sealion-7.eu-2026.design-awd.bev"):
