@@ -358,7 +358,7 @@
       "spec_assertions": 4197,
       "market_observations": 943,
       "quarantine_notices": 630,
-      "conflicts": 117,
+      "conflicts": 118,
       "family_gaps": 1,
       "identifier_observations": 0,
       "configuration_identifier_links": 0,
@@ -9181,7 +9181,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 105.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": 250.0,
         "combustion_power_kw": null,
@@ -9202,7 +9202,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "drivetrain": "derived:name:bmw.i5.edrive40-250-kw-340-ps-at.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf",
+        "electric_continuous_power_kw": "R-INT-024:primary:bmw.i5:edrive40"
       },
       "spec_assertions": [
         {
@@ -9256,7 +9257,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 127.0,
         "electric_peak_power_kw": 290.0,
         "system_power_kw": 290.0,
         "combustion_power_kw": null,
@@ -9276,7 +9277,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf",
+        "electric_continuous_power_kw": "R-INT-024:primary:bmw.i5:xdrive40"
       },
       "spec_assertions": [
         {
@@ -9330,7 +9332,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 95.0,
         "electric_peak_power_kw": 335.0,
         "system_power_kw": 335.0,
         "combustion_power_kw": null,
@@ -9350,7 +9352,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf",
+        "electric_continuous_power_kw": "R-INT-024:primary:bmw.i7:50-xdrive"
       },
       "spec_assertions": [
         {
@@ -9802,7 +9805,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 68.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": 150.0,
         "combustion_power_kw": null,
@@ -9823,7 +9826,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
         "drivetrain": "derived:name:bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+        "electric_continuous_power_kw": "R-INT-024:primary:bmw.ix1:edrive20"
       },
       "spec_assertions": [
         {
@@ -9920,7 +9924,14 @@
           "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
         }
       ],
-      "conflicts": [],
+      "conflicts": [
+        {
+          "field": "electric_continuous_power_kw",
+          "existing": 225.0,
+          "proposed": 110,
+          "source": "R-INT-024"
+        }
+      ],
       "market_observations": [],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
@@ -51852,7 +51863,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -51874,7 +51885,8 @@
         "wltp_range_km": "215:G22-MB-001",
         "curb_weight_kg": "215:G22-MB-001",
         "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-001"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-001",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-200"
       },
       "spec_assertions": [
         {
@@ -51968,7 +51980,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -51991,7 +52003,8 @@
         "curb_weight_kg": "215:G22-MB-002",
         "battery_gross_kwh": "215:G22-MB-003",
         "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-002"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-002",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-250"
       },
       "spec_assertions": [
         {
@@ -52149,7 +52162,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 200.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -52172,7 +52185,8 @@
         "wltp_range_km": "215:G22-MB-004",
         "curb_weight_kg": "215:G22-MB-004",
         "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-004"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-004",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-350-4matic"
       },
       "spec_assertions": [
         {
@@ -52712,7 +52726,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135.0,
         "electric_peak_power_kw": 165.0,
         "system_power_kw": 165.0,
         "combustion_power_kw": null,
@@ -52735,7 +52749,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-200-224-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-200-224-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-200-224-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-200-224-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-200-224-bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-200"
       },
       "spec_assertions": [
         {
@@ -52814,7 +52829,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": 200.0,
         "system_power_kw": 200.0,
         "combustion_power_kw": null,
@@ -52837,7 +52852,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-250-272-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-250-272-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-250-272-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-250-272-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-250-272-bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-250"
       },
       "spec_assertions": [
         {
@@ -52981,7 +52997,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 200.0,
         "electric_peak_power_kw": 260.0,
         "system_power_kw": 260.0,
         "combustion_power_kw": null,
@@ -53004,7 +53020,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-350-354-xdrive-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-350-354-xdrive-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-350-354-xdrive-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-350-354-xdrive-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-e-at-350-354-xdrive-bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:cla-350-4matic"
       },
       "spec_assertions": [
         {
@@ -54129,7 +54146,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 920.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2475.0,
         "curb_weight_kg": 2550.0,
         "gross_vehicle_weight_kg": 3120.0
       },
@@ -54140,7 +54157,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-450p-408-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-450p-408-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-450p-408-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-450p-408-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-450p-408-bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))"
       },
       "spec_assertions": [
         {
@@ -54231,7 +54249,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 869.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2585.0,
         "curb_weight_kg": 2660.0,
         "gross_vehicle_weight_kg": 3205.0
       },
@@ -54242,7 +54260,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))"
       },
       "spec_assertions": [
         {
@@ -54333,7 +54352,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 869.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2585.0,
         "curb_weight_kg": 2660.0,
         "gross_vehicle_weight_kg": 3205.0
       },
@@ -54344,7 +54363,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))"
       },
       "spec_assertions": [
         {
@@ -55234,7 +55254,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -55246,14 +55266,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 430.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2110.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-7",
         "wltp_range_km": "215:NX-215-7",
-        "drivetrain": "derived:name:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev"
+        "drivetrain": "derived:name:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glb-200"
       },
       "spec_assertions": [
         {
@@ -55299,7 +55321,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 180.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -55318,7 +55340,8 @@
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-4",
         "wltp_range_km": "215:NX-215-4",
-        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev"
+        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-250"
       },
       "spec_assertions": [
         {
@@ -55364,7 +55387,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -55383,7 +55406,8 @@
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-5",
         "wltp_range_km": "215:NX-215-5",
-        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev"
+        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-300-4matic"
       },
       "spec_assertions": [
         {
@@ -55429,7 +55453,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -55448,7 +55472,8 @@
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-6",
         "wltp_range_km": "215:NX-215-6",
-        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev"
+        "drivetrain": "derived:name:mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-400-4matic"
       },
       "spec_assertions": [
         {
@@ -55494,7 +55519,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 180.0,
         "electric_peak_power_kw": 260.0,
         "system_power_kw": 260.0,
         "combustion_power_kw": null,
@@ -55506,7 +55531,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 647.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2295.0,
         "curb_weight_kg": 2370.0,
         "gross_vehicle_weight_kg": 2915.0
       },
@@ -55517,7 +55542,9 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-250"
       },
       "spec_assertions": [
         {
@@ -55596,7 +55623,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": 310.0,
         "system_power_kw": 310.0,
         "combustion_power_kw": null,
@@ -55608,7 +55635,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 613.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2410.0,
         "curb_weight_kg": 2485.0,
         "gross_vehicle_weight_kg": 3030.0
       },
@@ -55619,7 +55646,9 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-300-4matic"
       },
       "spec_assertions": [
         {
@@ -55698,7 +55727,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": 360.0,
         "system_power_kw": 360.0,
         "combustion_power_kw": null,
@@ -55710,7 +55739,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 673.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2460.0,
         "curb_weight_kg": 2535.0,
         "gross_vehicle_weight_kg": 3040.0
       },
@@ -55721,7 +55750,9 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-400-4matic"
       },
       "spec_assertions": [
         {
@@ -70683,7 +70714,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 310.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1410.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1895.0
       },
@@ -70694,7 +70725,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)"
       },
       "spec_assertions": [
         {
@@ -70824,7 +70856,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -70836,7 +70868,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 415.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1462.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1980.0
       },
@@ -70847,7 +70879,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r4:150"
       },
       "spec_assertions": [
         {
@@ -71149,7 +71183,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1381.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -71160,7 +71194,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)"
       },
       "spec_assertions": [
         {
@@ -71314,7 +71349,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 317.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1381.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -71324,7 +71359,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:renault.r5.evo120.my26.gvw"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:renault.r5.evo120.my26.gvw",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)"
       },
       "spec_assertions": [
         {
@@ -71443,7 +71479,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -71466,7 +71502,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r5:150"
       },
       "spec_assertions": [
         {
@@ -71581,7 +71618,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1381.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -71592,7 +71629,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)"
       },
       "spec_assertions": [
         {
@@ -71695,7 +71733,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -71718,7 +71756,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r5:150"
       },
       "spec_assertions": [
         {
@@ -71821,7 +71860,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -71842,7 +71881,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r5:150"
       },
       "spec_assertions": [
         {
@@ -71919,7 +71959,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -71939,7 +71979,8 @@
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
         "curb_weight_kg": "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
-        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK"
+        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r5:150"
       },
       "spec_assertions": [
         {
@@ -72142,7 +72183,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -72162,7 +72203,8 @@
         "battery_usable_kwh": "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
-        "measured_range_km": "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW"
+        "measured_range_km": "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
+        "electric_continuous_power_kw": "R-INT-024:primary:renault.r5:150"
       },
       "spec_assertions": [
         {
@@ -72748,7 +72790,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 460.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1777.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2345.0
       },
@@ -72759,7 +72801,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)"
       },
       "spec_assertions": [
         {
@@ -75675,7 +75718,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 581.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2056.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -75684,7 +75727,8 @@
         "battery_usable_kwh": "285:skoda.elroq.gen1-2024.85",
         "battery_gross_kwh": "285:skoda.elroq.gen1-2024.85",
         "wltp_consumption_kwh_100km": "285:skoda.elroq.gen1-2024.85",
-        "wltp_range_km": "285:skoda.elroq.gen1-2024.85"
+        "wltp_range_km": "285:skoda.elroq.gen1-2024.85",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -75898,7 +75942,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 560.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2123.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -75906,7 +75950,8 @@
         "electric_peak_power_kw": "285:skoda.elroq.gen1-2024.85x",
         "battery_usable_kwh": "285:skoda.elroq.gen1-2024.85x",
         "battery_gross_kwh": "285:skoda.elroq.gen1-2024.85x",
-        "wltp_range_km": "285:skoda.elroq.gen1-2024.85x"
+        "wltp_range_km": "285:skoda.elroq.gen1-2024.85x",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -76352,14 +76397,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1957.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.elroq.gen1-2024.60",
         "battery_usable_kwh": "285:skoda.elroq.gen1-2024.60",
-        "battery_gross_kwh": "285:skoda.elroq.gen1-2024.60"
+        "battery_gross_kwh": "285:skoda.elroq.gen1-2024.60",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -76435,14 +76481,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.elroq.gen1-2024.rs",
         "battery_usable_kwh": "285:skoda.elroq.gen1-2024.rs",
-        "battery_gross_kwh": "285:skoda.elroq.gen1-2024.rs"
+        "battery_gross_kwh": "285:skoda.elroq.gen1-2024.rs",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -77013,13 +77060,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1957.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-60",
-        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-60"
+        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-60",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -77080,13 +77128,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2056.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85",
-        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85"
+        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -77154,7 +77203,7 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85x",
         "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85x",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -77242,7 +77291,7 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-rs",
         "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-rs",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -77747,7 +77796,7 @@
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -78046,7 +78095,7 @@
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -78164,7 +78213,7 @@
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -78282,7 +78331,7 @@
         "measured_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -78404,7 +78453,7 @@
         "measured_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -78866,7 +78915,7 @@
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80226,7 +80275,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 504.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2168.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -80235,7 +80284,8 @@
         "battery_usable_kwh": "285:skoda.enyaq-coupe.gen1-2021.rs",
         "battery_gross_kwh": "285:skoda.enyaq-coupe.gen1-2021.rs",
         "wltp_consumption_kwh_100km": "285:skoda.enyaq-coupe.gen1-2021.rs",
-        "wltp_range_km": "285:skoda.enyaq-coupe.gen1-2021.rs"
+        "wltp_range_km": "285:skoda.enyaq-coupe.gen1-2021.rs",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80316,14 +80366,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1995.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.facelift-2025.60",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.facelift-2025.60",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.60"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.60",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80399,14 +80450,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.facelift-2025.85",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.facelift-2025.85",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.85"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.85",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80482,14 +80534,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2168.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.facelift-2025.rs",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.facelift-2025.rs",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.rs"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.rs",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80712,14 +80765,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.gen1-2021.85",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.gen1-2021.85",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.gen1-2021.85"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.gen1-2021.85",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80783,14 +80837,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2148.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.facelift-2025.85x",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.facelift-2025.85x",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.85x"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.facelift-2025.85x",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -80859,14 +80914,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2148.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "285:skoda.enyaq-coupe.gen1-2021.85x",
         "battery_usable_kwh": "285:skoda.enyaq-coupe.gen1-2021.85x",
-        "battery_gross_kwh": "285:skoda.enyaq-coupe.gen1-2021.85x"
+        "battery_gross_kwh": "285:skoda.enyaq-coupe.gen1-2021.85x",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))"
       },
       "spec_assertions": [
         {
@@ -101648,12 +101704,13 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1494.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "battery_usable_kwh": "derived:name:volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev"
+        "battery_usable_kwh": "derived:name:volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:VW newsroom DE (EU-Leergewicht mit Fahrer)"
       },
       "spec_assertions": [],
       "conflicts": [],
@@ -101843,7 +101900,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 125.0,
         "system_power_kw": 125.0,
         "combustion_power_kw": null,
@@ -101863,7 +101920,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b010_20261204.json:id3-at-125-50",
         "system_power_kw": "atlas:motor_atlas_mistral_b010_20261204.json:id3-at-125-50",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b010_20261204.json:id3-at-125-50",
-        "battery_usable_kwh": "derived:name:volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"
+        "battery_usable_kwh": "derived:name:volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:volkswagen.id-3.neo:125-kw"
       },
       "spec_assertions": [
         {
@@ -102631,7 +102689,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 90.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": 250.0,
         "combustion_power_kw": null,
@@ -102651,7 +102709,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b010_20261204.json:id7-at-gtx-250-86-4motion",
         "system_power_kw": "atlas:motor_atlas_mistral_b010_20261204.json:id7-at-gtx-250-86-4motion",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b010_20261204.json:id7-at-gtx-250-86-4motion",
-        "battery_usable_kwh": "derived:name:volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev"
+        "battery_usable_kwh": "derived:name:volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
+        "electric_continuous_power_kw": "R-INT-024:primary:volkswagen.id-7:gtx"
       },
       "spec_assertions": [
         {

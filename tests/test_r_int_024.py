@@ -56,5 +56,19 @@ class T(unittest.TestCase):
     def test_tiguan_mhev(self):
         cid = "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"
         self.assertEqual(self.by_id[cid].get("powertrain"), "MHEV")
+    def test_r7_derived_weights(self):
+        self.assertEqual(self.by_id["mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev"]["specs"].get("at_own_weight_kg"), 2460.0)
+        self.assertEqual(self.by_id["skoda.elroq.gen1-2024.85.rwd.suv.my2024.bev"]["specs"].get("at_own_weight_kg"), 2056.0)
+        self.assertEqual(self.by_id["renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev"]["specs"].get("at_own_weight_kg"), 1410.0)
+    def test_r7_primary_powers(self):
+        self.assertEqual(self.by_id["mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"]["specs"].get("electric_continuous_power_kw"), 135.0)
+        self.assertEqual(self.by_id["mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev"]["specs"].get("electric_continuous_power_kw"), 180.0)
+    def test_vw_weight_not_derived(self):
+        cid = "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"
+        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+    def test_skoda_provenance_switched(self):
+        cid = "skoda.enyaq.60-suv.bev"
+        prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
+        self.assertIn("skoda.at", prov)
 if __name__ == "__main__":
     unittest.main()

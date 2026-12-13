@@ -4394,6 +4394,24 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             # never overwrite existing; only set provenance if we derived
             if _specs.get("at_own_weight_kg") == _pw.get("value"):
                 _prov["at_own_weight_kg"] = _pw.get("provenance") or _pw.get("label") or "derived:eu_running_order_minus_75:R-INT-024"
+        # primary continuous power (round 7)
+        for _mt, _vt, _pv in (_dig24.get("primary_power") or []):
+            for _cfg in inventory["configurations"]:
+                if _cfg.get("powertrain") != "BEV":
+                    continue
+                _cid = _cfg["config_id"]
+                if _mt not in _cid:
+                    continue
+                if _vt not in _cid:
+                    continue
+                _specs = _cfg.setdefault("specs", {})
+                _prov = _cfg.setdefault("spec_provenance", {})
+                if _specs.get("electric_continuous_power_kw") is None:
+                    _specs["electric_continuous_power_kw"] = float(_pv)
+                    _prov["electric_continuous_power_kw"] = "R-INT-024:primary:" + _mt + ":" + _vt
+                # list conflicts (do not overwrite)
+                elif _specs.get("electric_continuous_power_kw") != float(_pv):
+                    _cfg.setdefault("conflicts", []).append({"field": "electric_continuous_power_kw", "existing": _specs.get("electric_continuous_power_kw"), "proposed": _pv, "source": "R-INT-024"})
     try:
         _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
     except Exception:

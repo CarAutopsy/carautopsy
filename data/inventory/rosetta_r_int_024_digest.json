@@ -3,113 +3,14 @@
   "work_order": "R-INT-024",
   "independent_of_submitter": true,
   "summary": {
-    "derived_weights": 26,
-    "staged_items": 14,
+    "derived_weights": 61,
+    "staged_items": 1,
+    "primary_power_entries": 18,
     "rejected_count": 3
   },
   "enrichments": [],
   "records": [],
   "staged": [
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
     {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
       "field": "electric_continuous_power_kw",
@@ -118,164 +19,17 @@
       "source_type": "secondary",
       "url": "",
       "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 70,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
-      "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
-    },
-    {
-      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 90,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
-      "label": "ID.7 Tourer GTX 90 kW (staged)"
+      "label": "Scenic continuous 55 kW (staged, secondary)"
     }
   ],
   "staged_by_config": {
-    "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.electric-150-comfort-range-52-kwh-techno.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown": {
-      "electric_continuous_power_kw": {
-        "value": 78,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-      }
-    },
-    "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 55,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at: Scenic continuous 55 kW",
-        "label": "Scenic continuous 55 kW (staged)"
-      }
-    },
-    "renault.scenic.i.iconic-220-long-range.suv.my2026.bev": {
-      "electric_continuous_power_kw": {
-        "value": 55,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at: Scenic continuous 55 kW",
-        "label": "Scenic continuous 55 kW (staged)"
-      }
-    },
-    "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 55,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at: Scenic continuous 55 kW",
-        "label": "Scenic continuous 55 kW (staged)"
-      }
-    },
     "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev": {
       "electric_continuous_power_kw": {
         "value": 55,
         "source_type": "secondary",
         "url": "",
         "quote": "renault.at: Scenic continuous 55 kW",
-        "label": "Scenic continuous 55 kW (staged)"
-      }
-    },
-    "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 55,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "renault.at: Scenic continuous 55 kW",
-        "label": "Scenic continuous 55 kW (staged)"
-      }
-    },
-    "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 70,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
-        "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
-      }
-    },
-    "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev": {
-      "electric_continuous_power_kw": {
-        "value": 90,
-        "source_type": "secondary",
-        "url": "",
-        "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
-        "label": "ID.7 Tourer GTX 90 kW (staged)"
+        "label": "Scenic continuous 55 kW (staged, secondary)"
       }
     }
   },
@@ -315,56 +69,56 @@
     {
       "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
       "value": 2123.0,
-      "provenance": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
-      "label": "derived Eigengewicht = EU mass in running order 2198.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2198.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
       "value": 2143.0,
-      "provenance": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD",
-      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.enyaq.60-suv.bev",
       "value": 1989.0,
-      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
-      "label": "derived Eigengewicht = EU mass in running order 2064.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2064.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.enyaq.85-suv.bev",
       "value": 2075.0,
-      "provenance": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.enyaq.85-selection-suv.bev",
       "value": 2075.0,
-      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.enyaq.85x-suv.bev",
       "value": 2143.0,
-      "provenance": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
     {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
       "value": 2143.0,
-      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
@@ -387,8 +141,288 @@
     {
       "config_id": "skoda.enyaq.rs-suv.bev",
       "value": 2162.0,
-      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
-      "label": "derived Eigengewicht = EU mass in running order 2237.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "provenance": "derived:eu_running_order_minus_75:skoda.at:Enyaq/Elroq PDF",
+      "label": "derived Eigengewicht = EU mass in running order 2237.0 kg - 75 kg (driver), source skoda.at price-list/technical PDF (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+      "value": 2110.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2185.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+      "value": 2295.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2370.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+      "value": 2410.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2485.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
+      "value": 2460.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2535.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+      "value": 2475.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2550.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+      "value": 2585.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2660.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+      "value": 2585.0,
+      "provenance": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+      "label": "derived Eigengewicht = EU mass in running order 2660.0 kg - 75 kg (driver), source mercedes-benz.at (Leergewicht (EU))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
+      "value": 1957.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2032.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.85.rwd.suv.my2024.bev",
+      "value": 2056.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2131.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "value": 2123.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2198.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.bev",
+      "value": 1957.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2032.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev",
+      "value": 2056.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2131.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "value": 1995.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2070.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "value": 2080.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2155.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "value": 2148.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2223.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "value": 2168.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2243.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
+      "value": 2080.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2155.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
+      "value": 2148.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2223.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
+      "value": 2168.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2243.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "value": 1381.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1456.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
+      "value": 1381.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1456.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "value": 1381.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1456.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "value": 1410.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1485.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "value": 1462.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1537.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "value": 1777.0,
+      "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+      "label": "derived Eigengewicht = EU mass in running order 1852.0 kg - 75 kg (driver), source renault.at (Leergewicht fahrbereit)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
+      "value": 1494.0,
+      "provenance": "derived:eu_running_order_minus_75:VW newsroom DE (EU-Leergewicht mit Fahrer)",
+      "label": "derived Eigengewicht = EU mass in running order 1569.0 kg - 75 kg (driver), source VW newsroom DE (EU-Leergewicht mit Fahrer)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.60-suv.bev",
+      "value": 1989.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2064.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85-suv.bev",
+      "value": 2075.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85-selection-suv.bev",
+      "value": 2075.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-suv.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-selection-suv.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.rs-suv.bev",
+      "value": 2162.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2237.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
+      "value": 2123.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2198.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source skoda.at (Leergewicht inkl. Fahrer (75 kg))",
       "source_url": "",
       "source_id": "R-INT-024"
     },
@@ -491,106 +525,6 @@
   ],
   "staged_secondary_c": [
     {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 78,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
-      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
       "field": "electric_continuous_power_kw",
       "ledger_field": "electric_continuous_power_kw",
@@ -598,38 +532,100 @@
       "source_type": "secondary",
       "url": "",
       "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 55,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "renault.at: Scenic continuous 55 kW",
-      "label": "Scenic continuous 55 kW (staged)"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 70,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
-      "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
-    },
-    {
-      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
-      "field": "electric_continuous_power_kw",
-      "ledger_field": "electric_continuous_power_kw",
-      "value": 90,
-      "source_type": "secondary",
-      "url": "",
-      "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
-      "label": "ID.7 Tourer GTX 90 kW (staged)"
+      "label": "Scenic continuous 55 kW (staged, secondary)"
     }
+  ],
+  "primary_power": [
+    [
+      "mercedes-benz",
+      "cla-200",
+      135
+    ],
+    [
+      "mercedes-benz",
+      "cla-250",
+      145
+    ],
+    [
+      "mercedes-benz",
+      "cla-350-4matic",
+      200
+    ],
+    [
+      "mercedes-benz",
+      "glb-200",
+      135
+    ],
+    [
+      "mercedes-benz",
+      "glb-250",
+      145
+    ],
+    [
+      "mercedes-benz",
+      "glb-350-4matic",
+      200
+    ],
+    [
+      "mercedes-benz",
+      "glc-250",
+      180
+    ],
+    [
+      "mercedes-benz",
+      "glc-300-4matic",
+      265
+    ],
+    [
+      "mercedes-benz",
+      "glc-400-4matic",
+      265
+    ],
+    [
+      "renault.r5",
+      "150",
+      78
+    ],
+    [
+      "renault.r4",
+      "150",
+      78
+    ],
+    [
+      "volkswagen.id-3.neo",
+      "125-kw",
+      70
+    ],
+    [
+      "volkswagen.id-7",
+      "gtx",
+      90
+    ],
+    [
+      "bmw.ix1",
+      "edrive20",
+      68
+    ],
+    [
+      "bmw.ix1",
+      "xdrive30",
+      110
+    ],
+    [
+      "bmw.i5",
+      "edrive40",
+      105
+    ],
+    [
+      "bmw.i5",
+      "xdrive40",
+      127
+    ],
+    [
+      "bmw.i7",
+      "50-xdrive",
+      95
+    ]
   ],
   "rejected": [
     {
