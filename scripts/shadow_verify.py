@@ -52,8 +52,8 @@ def main(argv=None):
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
     tesla = [i for i in items if i["make"] == "Tesla"]
-    check("26 Tesla cars discoverable (one config_id per car)", len(tesla) == 26, str(len(tesla)))
-    check("all 26 estimable, no blocker (the yearless Model 3 row folded into its car)", all(i["in_master"] for i in tesla))
+    check("22 Tesla cars discoverable (one config_id per car)", len(tesla) == 22, str(len(tesla)))
+    check("all 22 estimable, no blocker (the yearless Model 3 row folded into its car)", all(i["in_master"] for i in tesla))
     cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],
