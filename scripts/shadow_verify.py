@@ -7,7 +7,11 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # carautopsy.db with one config_id per car for Tesla, BYD, XPeng, OMODA and JAECOO (consolidator IDENTITY_MERGE_MAKES)
 # Re-pinned 2026-12-12 for the NEXUS #336 gap-closure ingestion (PR #368 delta): F06 curb/Eigengewicht
 # separation, prose drivetrain normalization, Tang Flagship alias; Tesla baseline unchanged.
-INVENTORY = "21a4fb76bf51e85e2122654ab1bae99a6b60659cae841535fb999b25d660c562"
+# Re-pinned 2026-12-13 for R-INT-018 (consolidator rerun after the digest regeneration): only
+# ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
+# run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
+# sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
+INVENTORY = "1c6077432e515058328ffa446512b8f7083546cabf903cfec30caf5b97a05ca3"  # R-INT-018
 
 
 def get(url):

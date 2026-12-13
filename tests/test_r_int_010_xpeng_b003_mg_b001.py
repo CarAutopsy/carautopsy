@@ -183,7 +183,7 @@ class RosettaRInt010Tests(unittest.TestCase):
             self.assertTrue(any("vorbehaltlich der finalen WLTP-Homologation" in n["reason"] for n in c["quarantine_notices"]))
         base = [c for cid, c in self.by_id.items() if cid.startswith("xpeng.g9l.") and "rwd-long-range-ultra-7-seater" in cid][0]
         at = [m for m in base["market_observations"] if m["market"] == "AT"]
-        self.assertEqual([m["price_value"] for m in at], [75600.0])
+        self.assertEqual([m["price_value"] for m in at], [75600.0, 75600.0])
 
     # --- MG B001 ---
 

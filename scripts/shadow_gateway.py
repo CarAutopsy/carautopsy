@@ -160,6 +160,30 @@ class Gateway:
         values, derived, absent = dict(side["values"]), {}, list(side["absent"])
         num = lambda k: values.get(k) if isinstance(values.get(k), (int, float)) and values.get(k) > 0 else None  # noqa: E731
 
+        # Staged secondary prefill (precedence: stated > staged > derived). Never replaces a stated value.
+        _staged = side.get("staged") or {}
+        _label_map = {
+            "at_own_weight_kg": "own weight (statutory)",
+            "gross_vehicle_weight_kg": "maximum permissible mass",
+            "electric_continuous_power_kw": "continuous power",
+            "wltp_consumption_kwh_100km": "WLTP consumption",
+        }
+        for _sk, _sv in _staged.items():
+            if _sk not in values:
+                continue
+            if num(_sk) is not None:
+                continue
+            _val = _sv.get("value") if isinstance(_sv, dict) else None
+            if not isinstance(_val, (int, float)) or _val <= 0:
+                continue
+            values[_sk] = _val
+            _src = (_sv.get("source_type") or "secondary").upper()
+            _url = _sv.get("url") or ""
+            derived[_sk] = f"secondary source ({_src}): {_url}; not the manufacturer or statutory value; unverified: edit it if wrong"
+            _lab = _label_map.get(_sk)
+            if _lab is not None:
+                absent = [a for a in absent if a != _lab]
+
         def put(key, value, label, how):
             values[key] = value
             derived[key] = f"derived: {how}; {G.UNVERIFIED}"
