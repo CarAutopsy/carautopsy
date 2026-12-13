@@ -86,8 +86,14 @@ class Gateway:
 
     # Price tiers, best first. Every EUR observation in the ledger is offered to the customer, labelled with its basis and date, as an
     # unverified research reference; a weaker tier is used only when no stronger one exists. Nothing here is a quotation or availability.
-    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"),
-                   ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
+    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"))
+    HISTORICAL_BASES = {"historical_list_price"}
+
+    # R-UI-020a: legacy XPeng model names -> (display name, model year of the generation they duplicate). Display only:
+    # config_ids are untouched; listing() then hides the duplicate that carries less data.
+    XPENG_DISPLAY = {"G6 (facelift)": ("G6", 2026), "G9 (new generation)": ("G9", 2026),
+                     "G9 (previous edition)": ("G9", 2025), "G9 first generation (pre-facelift)": ("G9", 2025),
+                     "L03 (D03V)": ("L03", 2026)}
 
     @staticmethod
     def newest_source(picked):
@@ -117,7 +123,11 @@ class Gateway:
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
                and math.isfinite(o["price_value"]) and o["price_value"] > 0]
         # Historical (used-market) prices are reference-only: never prefilled, never count toward "complete".
-        prefill_obs = [o for o in obs if o.get("kind") != "historical"]
+        # Owner rule 2026-12-13: a historical list price (ledger basis "historical_list_price", or kind "historical") is a
+        # reference only, never a prefill.
+        def is_hist(o):
+            return o.get("kind") == "historical" or o.get("price_basis") in Gateway.HISTORICAL_BASES
+        prefill_obs = [o for o in obs if not is_hist(o)]
         # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
                        "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
@@ -139,8 +149,15 @@ class Gateway:
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
                     "source": newest, "note": note}
+        hist = sorted((o for o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
+        if hist:
+            last = hist[-1]
+            note = (f"historical list price {last['price_value']:g} EUR from {last['price_date'][:7]}, not a current price: "
+                    "enter today's price yourself")
+        else:
+            note = "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
-                "note": "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"}
+                "note": note}
 
     # Owner decision 2026-12-12: when the ledger has no Austrian statutory own weight but has a curb weight, prefill
     # own weight = curb weight - 75 kg (driver allowance), clearly labelled as derived and unverified; the user edits it if
@@ -218,9 +235,23 @@ class Gateway:
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
         values, derived, absent = self.derived_inputs(side)
-        out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
-               "variant": side["variant"], "model_year": side["model_year"],
-               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
+        # R-UI-020a: display-only normalization for XPeng
+        make = side["make"]
+        model = side["model"]
+        legacy = make == "XPeng" and model in self.XPENG_DISPLAY
+        if make == "XPeng" and model:
+            model, legacy_year = self.XPENG_DISPLAY.get(model, (model, None))
+        else:
+            legacy_year = None
+        # Year from the generation label when the ledger states none (display only).
+        my_from = side.get("model_year_from")
+        gen = side.get("generation") or ""
+        if my_from is None and make == "XPeng":
+            m = re.search(r"(20[12]\d)", gen)
+            my_from = int(m.group(1)) if m else legacy_year
+        out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": make, "model": model,
+               "variant": side["variant"], "model_year": side["model_year"], "_legacy_name": legacy,
+               "model_year_from": my_from, "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
                "derived": derived,
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": absent, "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
@@ -239,6 +270,30 @@ class Gateway:
         rows = self.selector_rows()
         items = [self.view(s, rows.get(ca, {})) for ca, s in self.side["configs"].items()]
         items += [self.view(s, {}) for s in self.side["omitted_no_drivetrain"]]
+        # R-UI-020a: hide display duplicates (same normalized model + year + trim + drivetrain)
+        def _key(i):
+            return (i.get("make",""), i.get("model",""), i.get("model_year_from"),
+                    (i.get("variant") or "").strip().lower(), (i.get("drivetrain") or "").upper())
+        # A legacy-named row never replaces a canonical one: it shows only when no canonical row has the same key.
+        # Among rows of the same kind, the one with a price, then more engine inputs, wins. The XPeng range extender
+        # (EREV) stays out of the BEV selector (owner decision pending).
+        def _score(i):
+            price = i["markets"].get("AT", {}).get("price", {}).get("prefill")
+            return (0 if i.get("_legacy_name") else 1, 1 if price is not None else 0,
+                    sum(1 for v in (i.get("values") or {}).values() if v is not None))
+        seen = {}
+        for i in items:
+            if i.get("make") == "XPeng" and "(EREV)" in (i.get("variant") or ""):
+                continue
+            if i.get("make") != "XPeng":  # R-UI-020a dedup is scoped to XPeng; other makes are listed as before
+                seen[("_", i["inventory_config_id"])] = i
+                continue
+            k = _key(i)
+            if k not in seen or _score(i) > _score(seen[k]):
+                seen[k] = i
+        items = list(seen.values())
+        for i in items:
+            i.pop("_legacy_name", None)
         return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
 
     def health(self):
