@@ -4230,6 +4230,29 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         ],
     )
     _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    # R-INT-024 post-processing: EU5 round-6 prices
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    _prices = [
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 27590.0, "2026-01", "Evolution"),
+        ("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", 37780.0, "2026-01", "Essence 50"),
+        ("volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev", 52490.0, "2026-01", "Pure"),
+    ]
+    for _cid, _pv, _pd, _trim in _prices:
+        if _cid not in _by_id:
+            continue
+        _cfg = _by_id[_cid]
+        _mos = _cfg.setdefault("market_observations", [])
+        _mo = {"market":"AT","currency":"EUR","price_value":_pv,"price_basis":"uvp_gross","price_date":_pd,"vat_status":"brutto_incl_vat","source_url":"","source_id":"R-INT-024","source_ids":["R-INT-024"],"note":f"from {_trim}, {_pd}"}
+        _dup = any(m.get("price_value")==_pv and m.get("price_date")==_pd for m in _mos)
+        if not _dup:
+            _mos.append(_mo)
+    # petrol rows not BEV
+    for _pcid in ["skoda.koda-karoq-selection-85-110-kw-115-150-ps.koda-karoq-selection-85-110-kw-115-150-ps.bev",
+                  "volkswagen.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.bev",
+                  "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev",
+                  "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"]:
+        if _pcid in _by_id:
+            _by_id[_pcid]["powertrain"] = "ICE Petrol"
     # Group 2: not offered in AT
     for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
                  "byd.sealion-7.eu-2026.design-awd.bev"):

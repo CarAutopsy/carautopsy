@@ -356,7 +356,7 @@
       "models": 293,
       "configurations": 1349,
       "spec_assertions": 4197,
-      "market_observations": 920,
+      "market_observations": 923,
       "quarantine_notices": 630,
       "conflicts": 117,
       "family_gaps": 1,
@@ -71160,6 +71160,20 @@
           "source_ids": [
             "NEXUS-334+335:renault.r5.de.evo120"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27590.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Evolution, 2026-01"
         }
       ],
       "provenance": [
@@ -77139,7 +77153,22 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37780.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Essence 50, 2026-01"
+        }
+      ],
       "provenance": [
         "190:VEH-08"
       ],
@@ -93271,7 +93300,7 @@
       "variant": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -102607,7 +102636,22 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 52490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-024",
+          "source_ids": [
+            "R-INT-024"
+          ],
+          "note": "from Pure, 2026-01"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b010_20261204.json:id7-at-150-59"
       ],
@@ -104527,7 +104571,7 @@
       "variant": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -105004,7 +105048,7 @@
       "variant": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -107433,7 +107477,7 @@
       "variant": "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
