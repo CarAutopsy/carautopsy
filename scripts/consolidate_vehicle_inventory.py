@@ -4041,16 +4041,71 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         _cfg["market_status_reason"] = "model discontinued; no current new price"
 
     # R-INT-023 post-processing: EU5 cleanup
+    import re as _re
     _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    _brands = {"bmw", "mercedes-benz", "renault", "skoda", "volkswagen"}
     # wrong row: BMW X1 two cars in one row -> quarantine
     _x1 = "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev"
     if _x1 in _by_id:
         _by_id[_x1].setdefault("quarantine_notices", []).append({"source_id": "R-INT-023", "reason": "mixed two cars in one row"})
         _by_id[_x1]["market_status"] = "quarantined"
+        _by_id[_x1]["powertrain"] = "BEV"
     # Renault Clio Petrol row labelled BEV -> ICE Petrol
     _clio = "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
     if _clio in _by_id:
         _by_id[_clio]["powertrain"] = "ICE Petrol"
+    # name-derived values for EU5 brands
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("make_slug") not in _brands and _cfg.get("make", "").lower() not in ("bmw", "mercedes-benz", "renault", "skoda", "volkswagen"):
+            continue
+        _cid = _cfg["config_id"]
+        _txt = (_cid + " " + str(_cfg.get("variant") or "")).lower()
+        _specs = _cfg.setdefault("specs", {})
+        _prov = _cfg.setdefault("spec_provenance", {})
+        _src = "derived:name:" + _cid
+        # drivetrain
+        if _cfg.get("drivetrain") is None:
+            _dt = None
+            if any(w in _txt for w in ["4matic", "xdrive", "allrad", "2 elektromotoren", "awd", "4m"]):
+                _dt = "AWD"
+            elif "ix1" in _txt and "edrive" in _txt:
+                _dt = "FWD"
+            elif any(w in _txt for w in ["heck", "1 elektromotor", "sdrive", "rwd"]):
+                _dt = "RWD"
+            elif "edrive" in _txt:
+                _dt = "RWD"
+            if _dt is not None:
+                _cfg["drivetrain"] = _dt
+                _prov["drivetrain"] = _src
+        # battery usable
+        if _specs.get("battery_usable_kwh") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kwh", _txt)
+            if m:
+                try:
+                    _specs["battery_usable_kwh"] = float(m.group(1))
+                    _prov["battery_usable_kwh"] = _src
+                except ValueError:
+                    pass
+        # peak power: pattern "210 kw max" or "210-kw" or "210 kw peak"
+        if _specs.get("electric_peak_power_kw") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kw\s*(?:max|peak)", _txt)
+            if not m:
+                m = _re.search(r"(\d+(?:\.\d+)?)\s*-\s*kw(?![a-z])", _txt)
+            if m:
+                try:
+                    _specs["electric_peak_power_kw"] = float(m.group(1))
+                    _prov["electric_peak_power_kw"] = _src
+                except ValueError:
+                    pass
+        # continuous power: "89 kw 30-min" or "89-kw-30"
+        if _specs.get("electric_continuous_power_kw") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kw[-\s]*(?:30|min|continuous)", _txt)
+            if m:
+                try:
+                    _specs["electric_continuous_power_kw"] = float(m.group(1))
+                    _prov["electric_continuous_power_kw"] = _src
+                except ValueError:
+                    pass
     # Group 2: not offered in AT
     for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
                  "byd.sealion-7.eu-2026.design-awd.bev"):
