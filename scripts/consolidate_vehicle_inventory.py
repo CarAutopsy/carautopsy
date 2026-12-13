@@ -3168,7 +3168,8 @@ def write_sqlite_db(
                 conflict_count INTEGER NOT NULL,
                 quarantine_count INTEGER NOT NULL,
                 confidence TEXT NOT NULL,
-                identity_status TEXT NOT NULL
+                identity_status TEXT NOT NULL,
+                market_status TEXT
             );
             CREATE TABLE spec_assertions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3295,8 +3296,8 @@ def write_sqlite_db(
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
-                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status, market_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
@@ -3309,7 +3310,7 @@ def write_sqlite_db(
                     s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
                     s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
                     cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
-                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"),
+                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"), cfg.get("market_status"),
                 ),
             )
             counts["configurations"] += 1

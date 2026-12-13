@@ -222,7 +222,8 @@ class Gateway:
                "derived": derived,
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": absent, "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
-               "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {}}
+               "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {},
+                "market_status": side.get("market_status")}
         if not in_master:
             out["blocker"] = "not in the shadow MASTER: the inventory states no drivetrain and MASTER requires one; none was invented"
         for m in ("AT", "DE"):
