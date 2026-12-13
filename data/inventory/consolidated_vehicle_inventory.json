@@ -9119,14 +9119,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 535.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2295.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9192,7 +9193,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 601.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2120.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -9200,7 +9201,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
-        "drivetrain": "derived:name:bmw.i5.edrive40-250-kw-340-ps-at.bev"
+        "drivetrain": "derived:name:bmw.i5.edrive40-250-kw-340-ps-at.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9266,14 +9268,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 564.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2270.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9339,14 +9342,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 726.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2695.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9412,14 +9416,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 725.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2695.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9485,14 +9490,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 686.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2770.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf"
       },
       "spec_assertions": [
         {
@@ -9558,7 +9564,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1865.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2435.0
       },
@@ -9568,7 +9574,8 @@
         "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
         "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
-        "drivetrain": "derived:name:bmw.ix1.u11.edrive20.bev"
+        "drivetrain": "derived:name:bmw.ix1.u11.edrive20.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
       },
       "spec_assertions": [
         {
@@ -9682,7 +9689,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2010.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2580.0
       },
@@ -9692,7 +9699,8 @@
         "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
         "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-        "drivetrain": "derived:name:bmw.ix1.u11.xdrive30.bev"
+        "drivetrain": "derived:name:bmw.ix1.u11.xdrive30.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
       },
       "spec_assertions": [
         {
@@ -9806,7 +9814,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 516.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1865.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -9814,7 +9822,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "drivetrain": "derived:name:bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev"
+        "drivetrain": "derived:name:bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
       },
       "spec_assertions": [
         {
@@ -9880,7 +9889,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 468.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2010.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -9888,7 +9897,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "electric_continuous_power_kw": "derived:name:bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev"
+        "electric_continuous_power_kw": "derived:name:bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
       },
       "spec_assertions": [
         {
@@ -9954,13 +9964,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 632.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2010.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:G22-BMW-001",
-        "wltp_range_km": "215:G22-BMW-001"
+        "wltp_range_km": "215:G22-BMW-001",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_iX3.pdf"
       },
       "spec_assertions": [
         {
@@ -10030,13 +10041,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 609.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2165.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:G22-BMW-002",
-        "wltp_range_km": "215:G22-BMW-002"
+        "wltp_range_km": "215:G22-BMW-002",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_iX3.pdf"
       },
       "spec_assertions": [
         {
@@ -10106,13 +10118,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2285.0,
         "curb_weight_kg": 2360.0,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "215:G22-BMW-003",
-        "curb_weight_kg": "215:G22-BMW-003"
+        "curb_weight_kg": "215:G22-BMW-003",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-BMW-003"
       },
       "spec_assertions": [
         {
@@ -51851,7 +51864,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 541.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1970.0,
         "curb_weight_kg": 2045.0,
         "gross_vehicle_weight_kg": 2500.0
       },
@@ -51860,7 +51873,8 @@
         "wltp_consumption_kwh_100km": "215:G22-MB-001",
         "wltp_range_km": "215:G22-MB-001",
         "curb_weight_kg": "215:G22-MB-001",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-001"
       },
       "spec_assertions": [
         {
@@ -51966,7 +51980,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 673.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1980.0,
         "curb_weight_kg": 2055.0,
         "gross_vehicle_weight_kg": 2510.0
       },
@@ -51976,7 +51990,8 @@
         "wltp_range_km": "215:G22-MB-002",
         "curb_weight_kg": "215:G22-MB-002",
         "battery_gross_kwh": "215:G22-MB-003",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-002"
       },
       "spec_assertions": [
         {
@@ -52146,7 +52161,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 769.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2060.0,
         "curb_weight_kg": 2135.0,
         "gross_vehicle_weight_kg": 2575.0
       },
@@ -52156,7 +52171,8 @@
         "wltp_consumption_kwh_100km": "215:G22-MB-004",
         "wltp_range_km": "215:G22-MB-004",
         "curb_weight_kg": "215:G22-MB-004",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:215:G22-MB-004"
       },
       "spec_assertions": [
         {
@@ -77131,13 +77147,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2123.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85x",
-        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85x"
+        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-85x",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD"
       },
       "spec_assertions": [
         {
@@ -77218,13 +77235,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-rs",
-        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-rs"
+        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:elroq-de-bev-rs",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD"
       },
       "spec_assertions": [
         {
@@ -77719,7 +77737,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1989.0,
         "curb_weight_kg": 2064.0,
         "gross_vehicle_weight_kg": 2600.0
       },
@@ -77728,7 +77746,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP"
       },
       "spec_assertions": [
         {
@@ -78017,7 +78036,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": 2150.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -78026,7 +78045,8 @@
         "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
       },
       "spec_assertions": [
         {
@@ -78134,7 +78154,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": 2150.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -78143,7 +78163,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
       },
       "spec_assertions": [
         {
@@ -78251,7 +78272,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": 2218.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -78260,7 +78281,8 @@
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "measured_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
       },
       "spec_assertions": [
         {
@@ -78372,7 +78394,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": 2218.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -78381,7 +78403,8 @@
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "measured_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD"
       },
       "spec_assertions": [
         {
@@ -78493,7 +78516,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": 2155.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -78502,7 +78525,8 @@
         "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
       },
       "spec_assertions": [
         {
@@ -78610,7 +78634,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": 2155.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -78619,7 +78643,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO"
       },
       "spec_assertions": [
         {
@@ -78832,7 +78857,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2162.0,
         "curb_weight_kg": 2237.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -78840,7 +78865,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD"
       },
       "spec_assertions": [
         {
@@ -93513,12 +93539,12 @@
       "variant": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "MHEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 110.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
@@ -104859,12 +104885,12 @@
       "variant": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
       "trim": null,
       "model_year": null,
-      "powertrain": "MHEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 70.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
@@ -105336,12 +105362,12 @@
       "variant": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
       "trim": null,
       "model_year": null,
-      "powertrain": "MHEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 70.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,

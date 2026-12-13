@@ -4,11 +4,13 @@ import json, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INV = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
+DIGEST = ROOT / "data/inventory/rosetta_r_int_024_digest.json"
 class T(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.inv = json.loads(INV.read_text(encoding="utf-8"))
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.digest = json.loads(DIGEST.read_text(encoding="utf-8"))
     def test_prices(self):
         c = self.by_id["renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev"]
         prices = [m["price_value"] for m in c["market_observations"] if m["market"]=="AT"]
@@ -26,5 +28,33 @@ class T(unittest.TestCase):
                     "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"]:
             self.assertIn(cid, self.by_id)
             self.assertNotEqual(self.by_id[cid].get("powertrain"), "BEV")
+    def test_derived_weight_eu_label(self):
+        cid = "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev"
+        self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 2285.0)
+        prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
+        self.assertTrue(prov.startswith("derived:eu_running_order_minus_75:"))
+    def test_plain_leergewicht_not_derived(self):
+        cid = "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
+        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+    def test_range_not_derived(self):
+        cid = "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev"
+        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+    def test_staged_not_canonical(self):
+        sbc = self.digest.get("staged_by_config", {})
+        # at least one staged continuous power entry
+        self.assertTrue(any(f.get("electric_continuous_power_kw", {}).get("value") is not None for f in sbc.values()))
+        for cid, fields in sbc.items():
+            v = (fields.get("electric_continuous_power_kw") or {}).get("value")
+            if v is None:
+                continue
+            cfg = self.by_id.get(cid)
+            if cfg is None:
+                continue
+            canon = (cfg.get("specs") or {}).get("electric_continuous_power_kw")
+            if canon is None:
+                self.assertNotEqual(canon, v, msg=cid)
+    def test_tiguan_mhev(self):
+        cid = "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"
+        self.assertEqual(self.by_id[cid].get("powertrain"), "MHEV")
 if __name__ == "__main__":
     unittest.main()

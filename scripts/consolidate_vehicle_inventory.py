@@ -4266,14 +4266,17 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         _dup = any(m.get("price_value")==_pv and m.get("price_date")==_pd for m in _mos)
         if not _dup:
             _mos.append(_mo)
-    # petrol rows not BEV
-    for _pcid in ["skoda.koda-karoq-selection-85-110-kw-115-150-ps.koda-karoq-selection-85-110-kw-115-150-ps.bev",
-                  "volkswagen.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.bev",
-                  "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev",
-                  "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"]:
+    # petrol rows not BEV (D): give them the powertrain their name states
+    _petrol_ice = ["skoda.koda-karoq-selection-85-110-kw-115-150-ps.koda-karoq-selection-85-110-kw-115-150-ps.bev",
+                   "volkswagen.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.bev",
+                   "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev"]
+    for _pcid in _petrol_ice:
         if _pcid in _by_id:
-            _by_id[_pcid]["powertrain"] = "MHEV"
-    # remove tiguan from ICE petrol list above by overriding
+            _by_id[_pcid]["powertrain"] = "ICE Petrol"
+            _s = _by_id[_pcid].setdefault("specs", {})
+            _s["electric_peak_power_kw"] = None
+            _s["electric_continuous_power_kw"] = None
+            _s["system_power_kw"] = None
     _tig = "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"
     if _tig in _by_id:
         _by_id[_tig]["powertrain"] = "MHEV"
@@ -4372,6 +4375,25 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             if _cid in _by_id:
                 _by_id[_cid]["market_status"] = "not_offered_in_AT"
                 _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
+    # R-INT-024 post-processing: derived own weights (EU running order - 75)
+    try:
+        _dig24 = json.loads((ROOT / "data/inventory/rosetta_r_int_024_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig24 = None
+    if _dig24 is not None and _dig24.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _pw in (_dig24.get("at_own_weight_prefill") or []):
+            _cid = _pw.get("config_id")
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            if _specs.get("at_own_weight_kg") is None:
+                _specs["at_own_weight_kg"] = _pw.get("value")
+            # never overwrite existing; only set provenance if we derived
+            if _specs.get("at_own_weight_kg") == _pw.get("value"):
+                _prov["at_own_weight_kg"] = _pw.get("provenance") or _pw.get("label") or "derived:eu_running_order_minus_75:R-INT-024"
     try:
         _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
     except Exception:

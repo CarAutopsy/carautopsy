@@ -1,0 +1,649 @@
+{
+  "schema_version": "carautopsy.r_int_024_digest.v1",
+  "work_order": "R-INT-024",
+  "independent_of_submitter": true,
+  "summary": {
+    "derived_weights": 26,
+    "staged_items": 14,
+    "rejected_count": 3
+  },
+  "enrichments": [],
+  "records": [],
+  "staged": [
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 70,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
+      "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
+    },
+    {
+      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 90,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
+      "label": "ID.7 Tourer GTX 90 kW (staged)"
+    }
+  ],
+  "staged_by_config": {
+    "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.electric-150-comfort-range-52-kwh-techno.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown": {
+      "electric_continuous_power_kw": {
+        "value": 78,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+        "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+      }
+    },
+    "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 55,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at: Scenic continuous 55 kW",
+        "label": "Scenic continuous 55 kW (staged)"
+      }
+    },
+    "renault.scenic.i.iconic-220-long-range.suv.my2026.bev": {
+      "electric_continuous_power_kw": {
+        "value": 55,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at: Scenic continuous 55 kW",
+        "label": "Scenic continuous 55 kW (staged)"
+      }
+    },
+    "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 55,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at: Scenic continuous 55 kW",
+        "label": "Scenic continuous 55 kW (staged)"
+      }
+    },
+    "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 55,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at: Scenic continuous 55 kW",
+        "label": "Scenic continuous 55 kW (staged)"
+      }
+    },
+    "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 55,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "renault.at: Scenic continuous 55 kW",
+        "label": "Scenic continuous 55 kW (staged)"
+      }
+    },
+    "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 70,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
+        "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
+      }
+    },
+    "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 90,
+        "source_type": "secondary",
+        "url": "",
+        "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
+        "label": "ID.7 Tourer GTX 90 kW (staged)"
+      }
+    }
+  },
+  "at_own_weight_prefill": [
+    {
+      "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
+      "value": 2285.0,
+      "provenance": "derived:eu_running_order_minus_75:215:G22-BMW-003",
+      "label": "derived Eigengewicht = EU mass in running order 2360.0 kg - 75 kg (driver), source BMW iX3.pdf (bmw.at), p.20 (Leergewicht EG incl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+      "value": 1970.0,
+      "provenance": "derived:eu_running_order_minus_75:215:G22-MB-001",
+      "label": "derived Eigengewicht = EU mass in running order 2045.0 kg - 75 kg (driver), source mercedes-benz.at overview 2026-12 (Leergewicht EU)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+      "value": 1980.0,
+      "provenance": "derived:eu_running_order_minus_75:215:G22-MB-002",
+      "label": "derived Eigengewicht = EU mass in running order 2055.0 kg - 75 kg (driver), source mercedes-benz.at overview 2026-12 (Leergewicht EU)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+      "value": 2060.0,
+      "provenance": "derived:eu_running_order_minus_75:215:G22-MB-004",
+      "label": "derived Eigengewicht = EU mass in running order 2135.0 kg - 75 kg (driver), source mercedes-benz.at overview 2026-12 (Leergewicht EU)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
+      "value": 2123.0,
+      "provenance": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-85X-AWD",
+      "label": "derived Eigengewicht = EU mass in running order 2198.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:140:FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.60-suv.bev",
+      "value": 1989.0,
+      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
+      "label": "derived Eigengewicht = EU mass in running order 2064.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85-suv.bev",
+      "value": 2075.0,
+      "provenance": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85-selection-suv.bev",
+      "value": 2075.0,
+      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+      "label": "derived Eigengewicht = EU mass in running order 2150.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-suv.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-selection-suv.bev",
+      "value": 2143.0,
+      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
+      "label": "derived Eigengewicht = EU mass in running order 2218.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.coup-85.bev",
+      "value": 2080.0,
+      "provenance": "derived:eu_running_order_minus_75:145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+      "label": "derived Eigengewicht = EU mass in running order 2155.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.coup-85-selection.bev",
+      "value": 2080.0,
+      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
+      "label": "derived Eigengewicht = EU mass in running order 2155.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "skoda.enyaq.rs-suv.bev",
+      "value": 2162.0,
+      "provenance": "derived:eu_running_order_minus_75:144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
+      "label": "derived Eigengewicht = EU mass in running order 2237.0 kg - 75 kg (driver), source Skoda data (Leergewicht inkl. 75 kg driver)",
+      "source_url": "",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix1.u11.edrive20.bev",
+      "value": 1865.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 1940.0 kg - 75 kg (driver), source bmw.at pricelist BMW_X1.pdf, p.24",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
+      "value": 1865.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 1940.0 kg - 75 kg (driver), source bmw.at pricelist BMW_X1.pdf, p.24",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix1.u11.xdrive30.bev",
+      "value": 2010.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2085.0 kg - 75 kg (driver), source bmw.at pricelist BMW_X1.pdf, p.24",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
+      "value": 2010.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2085.0 kg - 75 kg (driver), source bmw.at pricelist BMW_X1.pdf, p.24",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "value": 2010.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_iX3.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2085.0 kg - 75 kg (driver), source bmw.at pricelist BMW_iX3.pdf, p.20",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "value": 2165.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_iX3.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2240.0 kg - 75 kg (driver), source bmw.at pricelist BMW_iX3.pdf, p.20",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+      "value": 2120.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2195.0 kg - 75 kg (driver), source bmw.at pricelist BMW_5er_Limousine.pdf, p.28",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev",
+      "value": 2270.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2345.0 kg - 75 kg (driver), source bmw.at pricelist BMW_5er_Limousine.pdf, p.28",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev",
+      "value": 2295.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_5er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2370.0 kg - 75 kg (driver), source bmw.at pricelist BMW_5er_Limousine.pdf, p.28",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev",
+      "value": 2695.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2770.0 kg - 75 kg (driver), source bmw.at pricelist BMW_7er_Limousine.pdf, p.23",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev",
+      "value": 2695.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2770.0 kg - 75 kg (driver), source bmw.at pricelist BMW_7er_Limousine.pdf, p.23",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    },
+    {
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev",
+      "value": 2770.0,
+      "provenance": "derived:eu_running_order_minus_75:bmw.at:BMW_7er_Limousine.pdf",
+      "label": "derived Eigengewicht = EU mass in running order 2845.0 kg - 75 kg (driver), source bmw.at pricelist BMW_7er_Limousine.pdf, p.23",
+      "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+      "source_id": "R-INT-024"
+    }
+  ],
+  "staged_secondary_c": [
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 78,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at konfigurator: 150 PS continuous 78 kW",
+      "label": "Renault 5 150 PS continuous 78 kW (staged, single source)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 55,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "renault.at: Scenic continuous 55 kW",
+      "label": "Scenic continuous 55 kW (staged)"
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 70,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "volkswagen.at infomaterial: ID.3 Neo 125 kW continuous 70 kW",
+      "label": "ID.3 Neo 125 kW continuous 70 kW (staged)"
+    },
+    {
+      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 90,
+      "source_type": "secondary",
+      "url": "",
+      "quote": "volkswagen.at: ID.7 Tourer GTX 90 kW",
+      "label": "ID.7 Tourer GTX 90 kW (staged)"
+    }
+  ],
+  "rejected": [
+    {
+      "value": "DeepSeek 70 kW on BMW",
+      "reason": "pattern fill not supported"
+    },
+    {
+      "value": "Skoda 121 kW",
+      "reason": "contradicts ledger"
+    },
+    {
+      "price": 29390,
+      "reason": "R5 29390 from 2024-11 stale"
+    }
+  ],
+  "market_status_exceptions": []
+}
