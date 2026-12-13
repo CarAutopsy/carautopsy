@@ -1,0 +1,270 @@
+{
+  "schema_version": "carautopsy.r_int_019_digest.v1",
+  "work_order": "R-INT-019",
+  "independent_of_submitter": true,
+  "summary": {
+    "xpeng_prices_ingested": 7,
+    "used_market_only_configs": 4,
+    "historical_prices": 2
+  },
+  "enrichments": [
+    {
+      "target_config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 47600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 51600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.l03.d03v.long-range.rwd.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 39600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.l03.d03v.performance.awd.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 42600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.l03.d03v.performance-ultra.awd.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 47600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 63600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    },
+    {
+      "target_config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
+      "source_id": "R-INT-019",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-11-06",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+          "source_id": "R-INT-019",
+          "source_ids": [
+            "R-INT-019"
+          ],
+          "note": "XPeng locked AT price list: 72600 EUR (document_date 2026-11-06)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_019",
+        "PRICE_LOCKED"
+      ],
+      "notices": [],
+      "price_lock": {
+        "locked": true,
+        "until": "first 2027 XPeng AT price list",
+        "note": "Do not overwrite these prices from any source older than or equal to 2026-11-06; only a newer official AT price list may replace them."
+      }
+    }
+  ],
+  "records": [
+    {
+      "target_config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
+      "source_id": "R-INT-019",
+      "market_status": "used_market_only",
+      "historical_price": {
+        "value": 44990.0,
+        "price_date": "2023-01-13",
+        "kind": "historical"
+      },
+      "reason": "model discontinued; no current new price"
+    },
+    {
+      "target_config_id": "tesla.model-y.pre-juniper.long-range-awd.bev",
+      "source_id": "R-INT-019",
+      "market_status": "used_market_only",
+      "historical_price": {
+        "value": 49990.0,
+        "price_date": "2024-01-22",
+        "kind": "historical"
+      },
+      "reason": "model discontinued; no current new price"
+    }
+  ],
+  "used_market_configs": [
+    "fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
+    "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel",
+    "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
+    "tesla.model-y.pre-juniper.long-range-awd.bev"
+  ],
+  "price_lock": {
+    "until": "first 2027 XPeng AT price list",
+    "min_newer_than": "2026-11-06"
+  }
+}

@@ -10,7 +10,7 @@ type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
 type Cfg = {
   ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null; model_year_from?: number | null; model_year_to?: number | null;
-  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; values: Record<string, number | null>; derived?: Record<string, string>; markets: Record<"AT" | "DE", MarketView>;
+  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; market_status?: string | null; values: Record<string, number | null>; derived?: Record<string, string>; markets: Record<"AT" | "DE", MarketView>;
 };
 type Check = { check: string; ok: boolean };
 type Money = number | null | undefined;
@@ -165,6 +165,7 @@ export default function Calculator() {
           </div>
           {cfg && <p className="tag mono" data-testid="identity">Inventory ID {cfg.inventory_config_id} · MASTER ID {cfg.ca_id ?? "none"} · research identity, not accepted · verified: {m?.selector?.verified_eligible ? "yes" : "no"}</p>}
           {cfg?.reference_profile && <p className="tag" data-testid="reference-profile">A documented reference scenario ({cfg.reference_profile.case}) exists for this vehicle: hypothetical inputs, not ledger values or a quotation. <button type="button" className="chip" name="load_reference" onClick={loadProfile}>Load {cfg.reference_profile.case}</button>{profileUsed ? " Loaded." : ""}</p>}
+          {cfg?.market_status === "used_market_only" && <p className="tag" data-testid="used-market-only" title="Model discontinued; no current new-car price. Last list price historical.">Nur Gebrauchtmarkt / Used market only</p>}
           {cfg && !cfg.in_master && <p role="alert" className="missing" data-testid="blocker">{cfg.blocker}</p>}
         </fieldset>
         </Win>
