@@ -3985,7 +3985,61 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 
 
 
-    # R-INT-019 post-processing: XPeng locked AT prices + used-market-only flag
+    # R-INT-021 post-processing: extend used_market_only rule (generic)
+    # A config is used_market_only if discontinued (newer generation exists or production_to set)
+    # AND no AT list price dated >= 2025-01-01.
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    # build model -> set of generations
+    _model_gens = {}
+    for _c in inventory["configurations"]:
+        _model_gens.setdefault((_c["make_slug"], _c["model"]), set()).add(_c.get("generation") or "")
+    # determine newest generation per (make, model) by year
+    _gen_year = {}
+    for _c in inventory["configurations"]:
+        g = _c.get("generation") or ""
+        y = _c.get("model_year_from") or _c.get("model_year")
+        if y is not None:
+            key = (_c["make_slug"], _c["model"], g)
+            if key not in _gen_year or y > _gen_year[key]:
+                _gen_year[key] = y
+    # newest generation per model = the one with the highest year
+    _newest_gen = {}
+    for (mk, mod, g), y in _gen_year.items():
+        if mk not in _newest_gen or mod not in _newest_gen.get(mk, {}) or y > _newest_gen[mk].get(mod, (None, -999))[1]:
+            _newest_gen.setdefault(mk, {})[mod] = (g, y)
+    _discontinued_markers = ["pre-highland", "pre-juniper", "facelift-2016", "original-2016",
+                            "oct-2025-historical", "original-2023-2024", "first-generation-pre-facelift",
+                            "2021-2023"]
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("market_status") == "used_market_only":
+            continue
+        _cid = _cfg["config_id"]
+        _prod_to = _cfg.get("model_year_to")
+        _gens = _model_gens.get((_cfg["make_slug"], _cfg["model"]), set())
+        _gen = _cfg.get("generation") or ""
+        # discontinued if: legacy marker (or production_to set)
+        _is_legacy = any(m in _cid.lower() for m in _discontinued_markers) or (_prod_to is not None and _prod_to < 2025)
+        # Only apply to BEV (electric) configs
+        if _cfg.get("powertrain") != "BEV":
+            continue
+        if not _is_legacy:
+            continue
+        # check no AT list price >= 2025-01-01
+        _at = [m for m in (_cfg.get("market_observations") or []) if m.get("market") == "AT"]
+        _has_current = any((m.get("price_date") or "") >= "2025-01-01" for m in _at)
+        if _has_current:
+            continue
+        _cfg["market_status"] = "used_market_only"
+        _cfg["market_status_reason"] = "model discontinued; no current new price"
+        _cfg["market_status"] = "used_market_only"
+        _cfg["market_status_reason"] = "model discontinued; no current new price"
+
+    # Group 2: not offered in AT
+    for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+                 "byd.sealion-7.eu-2026.design-awd.bev"):
+        if _cid in _by_id:
+            _by_id[_cid]["market_status"] = "not_offered_in_AT"
+            _by_id[_cid]["market_status_reason"] = "not offered in AT"
     try:
         _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
     except Exception:
