@@ -355,8 +355,8 @@
       "manufacturers": 52,
       "models": 295,
       "configurations": 1351,
-      "spec_assertions": 4199,
-      "market_observations": 915,
+      "spec_assertions": 4207,
+      "market_observations": 920,
       "quarantine_notices": 629,
       "conflicts": 117,
       "family_gaps": 1,
@@ -10188,7 +10188,22 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2025-01-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.prod.website-files.com/...6772786c..._BYD_Folder_ATTO%203%20FL_010125.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 42990 EUR (document_date 2025-01)"
+        }
+      ],
       "provenance": [
         "336:QWC-20261212-ATTO3-DESIGN"
       ],
@@ -10196,7 +10211,10 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -10365,24 +10383,41 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1570,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "ROSETTA-R-INT-022",
+        "wltp_consumption_kwh_100km": "ROSETTA-R-INT-022",
+        "at_own_weight_kg": "AT price list weight, called Eigengewicht by ÖAMTC test"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -10405,7 +10440,9 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked"
+        "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked",
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -12163,7 +12200,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -12173,7 +12210,8 @@
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "333:byd.seal.at.design"
+        "electric_peak_power_kw": "333:byd.seal.at.design",
+        "wltp_consumption_kwh_100km": "ROSETTA-R-INT-022"
       },
       "spec_assertions": [
         {
@@ -12181,10 +12219,31 @@
           "value": 230.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "333:byd.seal.at.design"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.6,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_seal_my26_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 50990 EUR (document_date 2026-09)"
+        }
+      ],
       "provenance": [
         "333:byd.seal.at.design"
       ],
@@ -12192,7 +12251,10 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -12223,17 +12285,19 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2185,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "333:byd.seal.at.excellence"
+        "electric_peak_power_kw": "333:byd.seal.at.excellence",
+        "wltp_consumption_kwh_100km": "ROSETTA-R-INT-022",
+        "at_own_weight_kg": "AT price list weight, called Eigengewicht by Das WeltAuto listing"
       },
       "spec_assertions": [
         {
@@ -12241,10 +12305,31 @@
           "value": 390.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "333:byd.seal.at.excellence"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 18.2,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_seal_my26_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 53990 EUR (document_date 2026-09)"
+        }
+      ],
       "provenance": [
         "333:byd.seal.at.excellence"
       ],
@@ -12252,7 +12337,10 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -12798,24 +12886,27 @@
       "drivetrain": null,
       "body_style": "SUV-coupe",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 19.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 482.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2225,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "wltp_range_km": "333:byd.sealion-7.de.comfort"
+        "wltp_range_km": "333:byd.sealion-7.de.comfort",
+        "electric_continuous_power_kw": "ROSETTA-R-INT-022",
+        "wltp_consumption_kwh_100km": "ROSETTA-R-INT-022",
+        "at_own_weight_kg": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at"
       },
       "spec_assertions": [
         {
@@ -12823,10 +12914,37 @@
           "value": 482.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "333:byd.sealion-7.de.comfort"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 19.9,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_sealion-7_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 49990 EUR (document_date 2026-09)"
+        }
+      ],
       "provenance": [
         "333:byd.sealion-7.de.comfort"
       ],
@@ -12834,7 +12952,10 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -12901,7 +13022,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 25,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "not_offered_in_AT",
+      "market_status_reason": "BYD AT list: only Comfort RWD / Excellence AWD"
     },
     {
       "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
@@ -12918,24 +13041,27 @@
       "drivetrain": null,
       "body_style": "SUV-coupe",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 21.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 502.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2435,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "wltp_range_km": "333:byd.sealion-7.de.excellence"
+        "wltp_range_km": "333:byd.sealion-7.de.excellence",
+        "electric_continuous_power_kw": "ROSETTA-R-INT-022",
+        "wltp_consumption_kwh_100km": "ROSETTA-R-INT-022",
+        "at_own_weight_kg": "AT price list weight, called Eigengewicht by motorprofis.at"
       },
       "spec_assertions": [
         {
@@ -12943,10 +13069,37 @@
           "value": 502.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "333:byd.sealion-7.de.excellence"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 145.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 21.9,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "ROSETTA-R-INT-022"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_sealion-7_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 56490 EUR (document_date 2026-09)"
+        }
+      ],
       "provenance": [
         "333:byd.sealion-7.de.excellence"
       ],
@@ -12954,7 +13107,10 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": null,
@@ -58272,7 +58428,9 @@
         "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "not_offered_in_AT",
+      "market_status_reason": "omodajaecoo.at: OMODA 5 in AT = Hybrid SHS only"
     },
     {
       "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
@@ -109967,7 +110125,9 @@
         "xpeng.g9l.standard.rwd.my2026.bev"
       ],
       "completeness_score": 60,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "not_offered_in_AT",
+      "market_status_reason": "not in the EU lineup"
     },
     {
       "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",

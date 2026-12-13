@@ -4040,6 +4040,95 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         if _cid in _by_id:
             _by_id[_cid]["market_status"] = "not_offered_in_AT"
             _by_id[_cid]["market_status_reason"] = "not offered in AT"
+    # R-INT-022 post-processing: BEV round-5 ingest
+    try:
+        _dig22 = json.loads((ROOT / "data/inventory/rosetta_r_int_022_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig22 = None
+    if _dig22 is not None and _dig22.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _patch in (_dig22.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-022"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "fuel_type":
+                    _specs[_af] = _av
+                    _prov[_af] = _src
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+        for _rec in (_dig22.get("records") or []):
+            _tcid = _rec.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _rec.get("source_id") or "ROSETTA-R-INT-022"
+            for _k, _v in (_rec.get("specs") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+            for _mo in (_rec.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _mos = _cfg.setdefault("market_observations", [])
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+        # at_own_weight prefill (secondary exception)
+        for _pw in (_dig22.get("at_own_weight_prefill") or []):
+            _cid = _pw.get("config_id")
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            if _specs.get("at_own_weight_kg") is None:
+                _specs["at_own_weight_kg"] = _pw.get("value")
+            _prov["at_own_weight_kg"] = _pw.get("label") or "ROSETTA-R-INT-022"
+        for _exc in (_dig22.get("market_status_exceptions") or []):
+            _cid = _exc.get("config_id")
+            if _cid in _by_id:
+                _by_id[_cid]["market_status"] = "not_offered_in_AT"
+                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
     try:
         _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
     except Exception:
