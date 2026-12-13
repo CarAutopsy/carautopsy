@@ -12042,7 +12042,9 @@
         "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev"
       ],
       "completeness_score": 45,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "not_offered_in_AT",
+      "market_status_reason": "not offered in AT"
     },
     {
       "config_id": "byd.seal.standard.sedan-4-door.unknown",
@@ -12667,7 +12669,9 @@
         "byd.sealion-7.eu-2026.design-awd.my2026.bev"
       ],
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "not_offered_in_AT",
+      "market_status_reason": "not offered in AT"
     },
     {
       "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
@@ -93449,7 +93453,9 @@
         "tesla.model-3.pre-highland.long-range-awd.my2021.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.bev",
@@ -93893,7 +93899,9 @@
         "tesla.model-3.pre-highland.performance.awd.my2021.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
@@ -94410,7 +94418,9 @@
         "tesla.model-s.facelift-2016.100d.awd.my2017.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-s.facelift-2016.75d.awd.bev",
@@ -94526,7 +94536,9 @@
         "tesla.model-s.facelift-2016.75d.awd.my2016.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
@@ -94770,7 +94782,9 @@
         "tesla.model-s.facelift-2016.p100d.awd.my2016.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-s.palladium.plaid.awd.bev",
@@ -95002,7 +95016,9 @@
         "tesla.model-x.original-2016.100d.awd.my2017.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-x.original-2016.75d.awd.bev",
@@ -95118,7 +95134,9 @@
         "tesla.model-x.original-2016.75d.awd.my2016.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-x.palladium.dual-motor-awd.bev",
@@ -95350,7 +95368,9 @@
         "tesla.model-x.original-2016.p100d.awd.my2017.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-x.palladium.plaid.awd.bev",
@@ -95698,7 +95718,9 @@
         "tesla.model-y.pre-juniper.long-range-awd.my2021.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
@@ -96178,7 +96200,9 @@
         "tesla.model-y.pre-juniper.performance.awd.my2021.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.bev",
@@ -96641,7 +96665,9 @@
         "tesla.model-y.pre-juniper.standard-rwd.my2021.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "tesla.model-y.pre-juniper.long-range-awd.bev",
@@ -96859,7 +96885,9 @@
         "tesla.model-y.pre-juniper.standard-rwd.my2024.bev"
       ],
       "completeness_score": 75,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "toyota.c-hr.ax20-my2025-2026-euro-6e.2-0-vvt-i-hybrid-awd-i.my2026.hev",
@@ -107880,7 +107908,9 @@
         "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
@@ -108204,7 +108234,9 @@
         "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
@@ -108536,7 +108568,9 @@
         "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev"
       ],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.bev",
@@ -109238,7 +109272,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
@@ -109298,7 +109334,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.bev",
@@ -111417,7 +111455,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
@@ -111600,7 +111640,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
@@ -111688,7 +111730,9 @@
       "model_year_to": null,
       "merged_from": [],
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "used_market_only",
+      "market_status_reason": "model discontinued; no current new price"
     },
     {
       "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
