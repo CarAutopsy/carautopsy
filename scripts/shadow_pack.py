@@ -95,6 +95,12 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     src = sqlite3.connect(f"file:{inv.as_posix()}?mode=ro", uri=True); src.row_factory = sqlite3.Row
     allrows = src.execute("SELECT * FROM configurations").fetchall()
     bev = [r for r in allrows if r["make"].upper() in MAKES and r["powertrain"] == "BEV"]
+    # R-INT-025: hide empty shells (no battery, no power, no weight, no source) from the selector
+    def _is_shell(r):
+        return (r["battery_usable_kwh"] is None and r["battery_gross_kwh"] is None and r["battery_unspecified_kwh"] is None
+                and r["electric_continuous_power_kw"] is None and r["electric_peak_power_kw"] is None
+                and r["at_own_weight_kg"] is None and r["curb_weight_kg"] is None and r["gross_vehicle_weight_kg"] is None)
+    bev = [r for r in bev if not _is_shell(r)]
     scope = [r for r in bev if drive(r)]
     omitted = [r for r in bev if not drive(r)]
     master = work / "shadow_master.sqlite3"

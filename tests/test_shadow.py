@@ -182,7 +182,13 @@ def inventory_bev():
     """BEV configurations in the inventory the pack built from: the one-car-one-ID copy in the workspace."""
     c = sqlite3.connect(f"file:{(BASE_WS / 'inventory_one_car_one_id.sqlite3').as_posix()}?mode=ro", uri=True)
     try:
-        return c.execute(f"SELECT COUNT(*) FROM configurations WHERE powertrain='BEV' AND upper(make) IN ({','.join('?' * len(MAKES))})", MAKES).fetchone()[0]
+        rows = c.execute(f"SELECT battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh, electric_continuous_power_kw, electric_peak_power_kw, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg FROM configurations WHERE powertrain='BEV' AND upper(make) IN ({','.join('?' * len(MAKES))})", MAKES).fetchall()
+        n = 0
+        for r in rows:
+            if all(v is None for v in r):
+                continue
+            n += 1
+        return n
     finally:
         c.close()
 

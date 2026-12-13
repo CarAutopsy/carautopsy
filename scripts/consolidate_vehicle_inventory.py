@@ -4471,6 +4471,176 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             _cfg["market_status"] = "price_outdated"
             _cfg["market_status_reason"] = "price outdated, needs a current price"
 
+    # R-INT-025: fill the ledger with best available data (pilot mode).
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    import re as _re25
+
+    def _infer_drivetrain(cfg):
+        cid = (cfg.get("config_id") or "").lower()
+        make = (cfg.get("make") or "").lower()
+        model = (cfg.get("model") or "").lower()
+        variant = (str(cfg.get("variant") or "") + " " + str(cfg.get("trim") or "")).lower()
+        text = cid + " " + variant
+        # explicit token in id
+        m = _re25.search(r"(?:^|[.\-_])(rwd|fwd|awd)(?:[.\-_]|$)", cid)
+        if m:
+            return m.group(1).upper(), "inferred:id_token:drivetrain"
+        if any(t in text for t in ("4motion", "xdrive", "4matic", "awd", "dual motor", "dual-motor", "85x")):
+            return "AWD", "inferred:name:awd_marker"
+        if make in ("renault",):
+            if any(t in (model + " " + cid) for t in ("r5", "r4", "megane", "scenic", "twingo")):
+                return "FWD", "inferred:name:renault_fwd"
+        if make in ("mercedes-benz", "mercedes"):
+            if "cla" in model or "cla" in cid:
+                if "4matic" not in text:
+                    return "RWD", "inferred:name:cla_eq_rwd"
+            if "gla" in model or "glb" in model or "gla" in cid or "glb" in cid:
+                if "4matic" not in text:
+                    return "FWD", "inferred:name:glx_fwd"
+        if make in ("volkswagen", "skoda", "cupra", "seat", "vw"):
+            if "4motion" not in text and "4matic" not in text and "xdrive" not in text:
+                return "RWD", "inferred:name:meb_rwd"
+        return None, None
+
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("drivetrain") is None:
+            _dt, _basis = _infer_drivetrain(_cfg)
+            if _dt is not None:
+                _cfg["drivetrain"] = _dt
+                _cfg["drivetrain_confidence"] = "inferred"
+                _cfg["drivetrain_basis"] = _basis
+                _cfg["drivetrain_needs_research"] = True
+        else:
+            _cfg.setdefault("drivetrain_confidence", "verified")
+            _cfg.setdefault("drivetrain_basis", "source:existing")
+            _cfg.setdefault("drivetrain_needs_research", False)
+
+    # spec fills
+    def _sib(cfg, field):
+        s = cfg.get("specs") or {}
+        for o in inventory["configurations"]:
+            if o is cfg or o.get("config_id") == cfg.get("config_id"):
+                continue
+            os_ = o.get("specs") or {}
+            if o.get("make") != cfg.get("make"):
+                continue
+            if o.get("model") != cfg.get("model"):
+                continue
+            if o.get("drivetrain") != cfg.get("drivetrain"):
+                continue
+            if s.get("electric_peak_power_kw") is not None and os_.get("electric_peak_power_kw") is not None and s.get("electric_peak_power_kw") != os_.get("electric_peak_power_kw"):
+                continue
+            if os_.get(field) is not None:
+                return o.get("config_id"), os_.get(field)
+        return None, None
+
+    for _cfg in inventory["configurations"]:
+        _specs = _cfg.setdefault("specs", {})
+        _prov = _cfg.setdefault("spec_provenance", {})
+        _conf = _cfg.setdefault("spec_confidence", {})
+        _nr = _cfg.setdefault("needs_research_fields", [])
+        # at_own_weight_kg
+        if _specs.get("at_own_weight_kg") is None:
+            if _specs.get("curb_weight_kg") is not None:
+                _specs["at_own_weight_kg"] = _specs.get("curb_weight_kg")
+                _prov["at_own_weight_kg"] = "derived:din_leergewicht_without_driver:curb_weight"
+                _conf["at_own_weight_kg"] = "derived"
+                if "at_own_weight_kg" not in _nr:
+                    _nr.append("at_own_weight_kg")
+            else:
+                _dc, _dv = _sib(_cfg, "at_own_weight_kg")
+                if _dv is not None:
+                    _specs["at_own_weight_kg"] = _dv
+                    _prov["at_own_weight_kg"] = "inferred:sibling_hardware:{}:range_lower_end".format(_dc)
+                    _conf["at_own_weight_kg"] = "inferred"
+                    if "at_own_weight_kg" not in _nr:
+                        _nr.append("at_own_weight_kg")
+        else:
+            _conf.setdefault("at_own_weight_kg", "verified" if str(_prov.get("at_own_weight_kg", "")).startswith(("catalog:", "atlas:", "primary")) else "secondary")
+            # mark derived if provenance says derived
+            if str(_prov.get("at_own_weight_kg", "")).startswith("derived:"):
+                _conf["at_own_weight_kg"] = "derived"
+            if str(_prov.get("at_own_weight_kg", "")).startswith("inferred:"):
+                _conf["at_own_weight_kg"] = "inferred"
+        # gross_vehicle_weight_kg
+        if _specs.get("gross_vehicle_weight_kg") is None:
+            _base = _specs.get("at_own_weight_kg") or _specs.get("curb_weight_kg")
+            if _base is not None:
+                _specs["gross_vehicle_weight_kg"] = round(float(_base) + 480.0, 1)
+                _prov["gross_vehicle_weight_kg"] = "derived:own_weight_plus_typical_payload_480kg"
+                _conf["gross_vehicle_weight_kg"] = "derived"
+                if "gross_vehicle_weight_kg" not in _nr:
+                    _nr.append("gross_vehicle_weight_kg")
+            else:
+                _dc, _dv = _sib(_cfg, "gross_vehicle_weight_kg")
+                if _dv is not None:
+                    _specs["gross_vehicle_weight_kg"] = _dv
+                    _prov["gross_vehicle_weight_kg"] = "inferred:sibling_hardware:{}".format(_dc)
+                    _conf["gross_vehicle_weight_kg"] = "inferred"
+                    if "gross_vehicle_weight_kg" not in _nr:
+                        _nr.append("gross_vehicle_weight_kg")
+        else:
+            _conf.setdefault("gross_vehicle_weight_kg", "verified")
+            if str(_prov.get("gross_vehicle_weight_kg", "")).startswith("derived:"):
+                _conf["gross_vehicle_weight_kg"] = "derived"
+            if str(_prov.get("gross_vehicle_weight_kg", "")).startswith("inferred:"):
+                _conf["gross_vehicle_weight_kg"] = "inferred"
+        # max permissible from sibling already handled; curb fill own-75? leave
+        # needs_research flag for all non-verified spec fields
+        for _f, _v in list(_specs.items()):
+            if _v is None:
+                continue
+            if _f not in _prov:
+                continue
+            if str(_prov.get(_f, "")).startswith(("derived:", "inferred:", "secondary")):
+                if _f not in _nr:
+                    _nr.append(_f)
+
+    # empty shells: hide from selector
+    for _cfg in inventory["configurations"]:
+        _specs = _cfg.get("specs") or {}
+        _all_null = all(_specs.get(k) is None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh",
+                                                       "electric_continuous_power_kw", "electric_peak_power_kw",
+                                                       "at_own_weight_kg", "curb_weight_kg", "gross_vehicle_weight_kg"))
+        if _all_null and not (_cfg.get("market_observations") or []):
+            _cfg["research_visibility"] = "HIDDEN_SHELL"
+            _cfg["hidden_shell"] = True
+        else:
+            _cfg.setdefault("research_visibility", "INTERNAL_PREVIEW")
+            _cfg.setdefault("hidden_shell", False)
+
+    # fold true duplicates (identical make+model+body+battery+peak power+drivetrain), keep fullest
+    _groups = {}
+    for _cfg in inventory["configurations"]:
+        _s = _cfg.get("specs") or {}
+        _bat = _s.get("battery_usable_kwh") or _s.get("battery_gross_kwh") or _s.get("battery_unspecified_kwh")
+        _pk = _s.get("electric_peak_power_kw")
+        if _bat is None and _pk is None:
+            _groups.setdefault(("__nodedup__", _cfg["config_id"]), []).append(_cfg)
+            continue
+        _key = (_cfg.get("make"), _cfg.get("model"), _cfg.get("body_style"), _bat, _pk, _cfg.get("drivetrain"))
+        _groups.setdefault(_key, []).append(_cfg)
+    _new_configs = []
+    for _key, _grp in _groups.items():
+        if len(_grp) <= 1:
+            _new_configs.extend(_grp)
+            continue
+        def _score(c):
+            s = c.get("specs") or {}
+            return (c.get("completeness_score") or 0,
+                    sum(1 for v in s.values() if v is not None),
+                    len(c.get("market_observations") or []))
+        _survivor = max(_grp, key=_score)
+        _survivor.setdefault("merged_from", [])
+        for _c in _grp:
+            if _c is _survivor:
+                continue
+            if _c["config_id"] not in _survivor["merged_from"]:
+                _survivor["merged_from"].append(_c["config_id"])
+        _new_configs.append(_survivor)
+    inventory["configurations"] = _new_configs
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
 

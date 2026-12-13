@@ -33,12 +33,19 @@ class T(unittest.TestCase):
         self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 2285.0)
         prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
         self.assertTrue(prov.startswith("derived:eu_running_order_minus_75:"))
-    def test_plain_leergewicht_not_derived(self):
+    def test_plain_leergewicht_now_derived_din(self):
         cid = "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
-        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
-    def test_range_not_derived(self):
+        self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 2045.0)
+        prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
+        self.assertTrue(prov.startswith("derived:"))
+    def test_range_now_lower_end(self):
         cid = "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev"
-        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+        # folded into a sibling row; old id must stay resolvable
+        if cid in self.by_id:
+            self.assertIsNotNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+        else:
+            surv = [c for c in self.inv["configurations"] if cid in (c.get("merged_from") or [])][0]
+            self.assertEqual(surv["specs"].get("at_own_weight_kg"), 1524.0)
     def test_staged_not_canonical(self):
         sbc = self.digest.get("staged_by_config", {})
         # at least one staged continuous power entry
