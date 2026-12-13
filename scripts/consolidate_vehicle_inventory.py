@@ -232,6 +232,10 @@ SPEC_KEYS = (
     "at_own_weight_kg",
     "curb_weight_kg",
     "gross_vehicle_weight_kg",
+    "wltp_co2_g_km",
+    "wltp_co2_weighted_g_km",
+    "fuel_type",
+    "phev_discharged_l_100km",
 )
 
 
@@ -3163,6 +3167,10 @@ def write_sqlite_db(
                 at_own_weight_kg REAL,
                 curb_weight_kg REAL,
                 gross_vehicle_weight_kg REAL,
+                wltp_co2_g_km REAL,
+                wltp_co2_weighted_g_km REAL,
+                fuel_type TEXT,
+                phev_discharged_l_100km REAL,
                 completeness_score INTEGER NOT NULL,
                 source_count INTEGER NOT NULL,
                 conflict_count INTEGER NOT NULL,
@@ -3296,8 +3304,9 @@ def write_sqlite_db(
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
+                    wltp_co2_g_km, wltp_co2_weighted_g_km, fuel_type, phev_discharged_l_100km,
                     completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status, market_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
@@ -3309,6 +3318,7 @@ def write_sqlite_db(
                     s["battery_usable_kwh"], s["battery_gross_kwh"], s["battery_unspecified_kwh"],
                     s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
                     s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
+                    s.get("wltp_co2_g_km"), s.get("wltp_co2_weighted_g_km"), s.get("fuel_type"), s.get("phev_discharged_l_100km"),
                     cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
                     cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"), cfg.get("market_status"),
                 ),
@@ -4045,6 +4055,162 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             _cfg["market_status"] = "price_outdated"
             _cfg["market_status_reason"] = "price outdated, needs a current price"
 
+    # R-INT-020 post-processing: hybrid/ICE research
+    try:
+        _dig20 = json.loads((ROOT / "data/inventory/rosetta_r_int_020_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig20 = None
+    if _dig20 is not None and _dig20.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _patch in (_dig20.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-020"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "fuel_type":
+                    _specs[_af] = _av
+                    _prov[_af] = _src
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+        for _rec in (_dig20.get("records") or []):
+            _tcid = _rec.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _rec.get("source_id") or "ROSETTA-R-INT-020"
+            for _k, _v in (_rec.get("specs") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+            for _mo in (_rec.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _mos = _cfg.setdefault("market_observations", [])
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+        for _exc in (_dig20.get("market_status_exceptions") or []):
+            _cid = _exc.get("config_id")
+            if _cid in _by_id:
+                _by_id[_cid]["market_status"] = "not_offered_in_AT"
+                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
+    # R-INT-020 post-processing: hybrid/ICE research
+    try:
+        _dig20 = json.loads((ROOT / "data/inventory/rosetta_r_int_020_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig20 = None
+    if _dig20 is not None and _dig20.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _patch in (_dig20.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-020"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "fuel_type":
+                    _specs[_af] = _av
+                    _prov[_af] = _src
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+        for _rec in (_dig20.get("records") or []):
+            _tcid = _rec.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _rec.get("source_id") or "ROSETTA-R-INT-020"
+            for _k, _v in (_rec.get("specs") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+            for _mo in (_rec.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _mos = _cfg.setdefault("market_observations", [])
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+        for _exc in (_dig20.get("market_status_exceptions") or []):
+            _cid = _exc.get("config_id")
+            if _cid in _by_id:
+                _by_id[_cid]["market_status"] = "not_offered_in_AT"
+                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
 

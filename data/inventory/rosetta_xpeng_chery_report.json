@@ -60,23 +60,23 @@
     "Chery": {
       "configurations": 8,
       "avg_completeness": 24.4,
-      "with_power": 1,
+      "with_power": 6,
       "with_battery": 0,
-      "with_price": 6
+      "with_price": 8
     },
     "OMODA": {
       "configurations": 4,
       "avg_completeness": 47.5,
-      "with_power": 2,
+      "with_power": 3,
       "with_battery": 2,
-      "with_price": 2
+      "with_price": 4
     },
     "JAECOO": {
       "configurations": 8,
       "avg_completeness": 58.8,
       "with_power": 5,
       "with_battery": 5,
-      "with_price": 5
+      "with_price": 6
     },
     "EXEED": {
       "configurations": 11,
@@ -123,13 +123,35 @@
       "completeness_score": 50,
       "specs": {
         "system_power_kw": 120.0,
+        "combustion_power_kw": 70.0,
+        "wltp_consumption_l_100km": 5.3,
         "curb_weight_kg": 1475.0,
-        "gross_vehicle_weight_kg": 1905.0
+        "gross_vehicle_weight_kg": 1905.0,
+        "wltp_co2_g_km": 120.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 23490 EUR (document_date 2026-07)"
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -142,7 +164,12 @@
       "powertrain": "HEV",
       "completeness_score": 20,
       "specs": {
-        "gross_vehicle_weight_kg": 1905.0
+        "combustion_power_kw": 70.0,
+        "wltp_consumption_l_100km": 5.3,
+        "gross_vehicle_weight_kg": 1905.0,
+        "wltp_co2_g_km": 120.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -155,11 +182,27 @@
           "source_ids": [
             "NEXUS #193"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 23490 EUR (document_date 2026-07)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -171,7 +214,12 @@
       "variant": "Tiggo 7 Benzin AWD",
       "powertrain": "ICE",
       "completeness_score": 20,
-      "specs": {},
+      "specs": {
+        "combustion_power_kw": 108.0,
+        "wltp_consumption_l_100km": 7.9,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
       "market_observations": [
         {
           "market": "AT",
@@ -192,10 +240,27 @@
           "price_date": "2026-12-08",
           "vat_status": "incl_vat",
           "source_id": "NEXUS-298:CN-PRICE"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/models/tiggo-7-ice-awd/",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 37900 EUR (document_date 2026-10)"
         }
       ],
       "conflicts": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "identifiers_count": 0
     },
     {
@@ -207,7 +272,10 @@
       "powertrain": "HEV",
       "completeness_score": 20,
       "specs": {
-        "gross_vehicle_weight_kg": 2125.0
+        "wltp_consumption_l_100km": 5.7,
+        "gross_vehicle_weight_kg": 2125.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -229,11 +297,27 @@
           "price_date": "2026-12-08",
           "vat_status": "incl_vat",
           "source_id": "NEXUS-298:CN-PRICE"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 28990 EUR (document_date 2026-07)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -246,7 +330,12 @@
       "powertrain": "PHEV",
       "completeness_score": 20,
       "specs": {
-        "gross_vehicle_weight_kg": 2310.0
+        "wltp_consumption_l_100km": 2.4,
+        "wltp_range_km": 90.0,
+        "gross_vehicle_weight_kg": 2310.0,
+        "wltp_co2_weighted_g_km": 54.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -268,11 +357,27 @@
           "price_date": "2026-12-08",
           "vat_status": "incl_vat",
           "source_id": "NEXUS-298:CN-PRICE"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/models/tiggo-7-phev/",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 34990 EUR (document_date 2026-10)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -285,7 +390,14 @@
       "powertrain": "PHEV",
       "completeness_score": 20,
       "specs": {
-        "gross_vehicle_weight_kg": 2585.0
+        "combustion_power_kw": 105.0,
+        "wltp_consumption_kwh_100km": 15.5,
+        "wltp_consumption_l_100km": 2.5,
+        "wltp_range_km": 90.0,
+        "gross_vehicle_weight_kg": 2585.0,
+        "wltp_co2_weighted_g_km": 56.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -298,11 +410,27 @@
           "source_ids": [
             "NEXUS #193"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-8-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 37990 EUR (document_date 2026-10)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -315,13 +443,38 @@
       "powertrain": "PHEV",
       "completeness_score": 25,
       "specs": {
+        "combustion_power_kw": 105.0,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_consumption_l_100km": 1.68,
+        "wltp_range_km": 144.0,
         "curb_weight_kg": 2308.0,
-        "gross_vehicle_weight_kg": 2886.0
+        "gross_vehicle_weight_kg": 2886.0,
+        "wltp_co2_weighted_g_km": 39.72,
+        "fuel_type": "petrol",
+        "phev_discharged_l_100km": 6.88,
+        "model_year": 2026
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-9-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 47990 EUR (document_date 2026-10)"
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -334,7 +487,15 @@
       "powertrain": "PHEV",
       "completeness_score": 20,
       "specs": {
-        "gross_vehicle_weight_kg": 2886.0
+        "combustion_power_kw": 105.0,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_consumption_l_100km": 1.68,
+        "wltp_range_km": 144.0,
+        "gross_vehicle_weight_kg": 2886.0,
+        "wltp_co2_weighted_g_km": 39.72,
+        "fuel_type": "petrol",
+        "phev_discharged_l_100km": 6.88,
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -347,11 +508,27 @@
           "source_ids": [
             "NEXUS #193"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-9-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 47990 EUR (document_date 2026-10)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
-        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED"
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -796,7 +973,10 @@
         "combustion_power_kw": 105.0,
         "battery_unspecified_kwh": 1.83,
         "wltp_consumption_l_100km": 5.3,
-        "gross_vehicle_weight_kg": 2044.0
+        "gross_vehicle_weight_kg": 2044.0,
+        "wltp_co2_g_km": 120.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -826,6 +1006,20 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:jaecoo-5-hev-exclusive"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/jaecoo5",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 27990 EUR (document_date 2026-10)"
         }
       ],
       "conflicts": [],
@@ -833,7 +1027,9 @@
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
         "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -849,8 +1045,13 @@
         "system_power_kw": 205.0,
         "combustion_power_kw": 105.0,
         "battery_unspecified_kwh": 18.3,
+        "wltp_consumption_kwh_100km": 15.1,
+        "wltp_consumption_l_100km": 2.4,
         "wltp_range_km": 90.0,
-        "gross_vehicle_weight_kg": 2310.0
+        "gross_vehicle_weight_kg": 2310.0,
+        "wltp_co2_weighted_g_km": 54.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -880,6 +1081,20 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:jaecoo-7-phev-exclusive"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-05-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/unsere-preise",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 35990 EUR (document_date 2026-05)"
         }
       ],
       "conflicts": [],
@@ -887,7 +1102,9 @@
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
         "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -938,13 +1155,36 @@
       "powertrain": "PHEV",
       "completeness_score": 10,
       "specs": {
-        "gross_vehicle_weight_kg": 2893.0
+        "wltp_consumption_kwh_100km": 21.2,
+        "wltp_consumption_l_100km": 2.1,
+        "wltp_range_km": 134.0,
+        "gross_vehicle_weight_kg": 2893.0,
+        "wltp_co2_weighted_g_km": 47.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 51990 EUR (document_date 2026-10)"
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -998,7 +1238,10 @@
       "specs": {
         "system_power_kw": 165.0,
         "battery_unspecified_kwh": 1.83,
-        "wltp_consumption_l_100km": 5.3
+        "wltp_consumption_l_100km": 5.3,
+        "wltp_co2_g_km": 120.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
       "market_observations": [
         {
@@ -1028,12 +1271,28 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:omoda-5-hev-exclusive"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-05-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/unsere-preise",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 26990 EUR (document_date 2026-05)"
         }
       ],
       "conflicts": [],
       "evidence_flags": [
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -1046,13 +1305,37 @@
       "powertrain": "PHEV",
       "completeness_score": 10,
       "specs": {
-        "gross_vehicle_weight_kg": 2392.0
+        "combustion_power_kw": 105.0,
+        "wltp_consumption_kwh_100km": 15.2,
+        "wltp_consumption_l_100km": 2.3,
+        "wltp_range_km": 90.0,
+        "gross_vehicle_weight_kg": 2392.0,
+        "wltp_co2_weighted_g_km": 53.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/omoda7",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 41990 EUR (document_date 2026-09)"
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
@@ -1065,13 +1348,36 @@
       "powertrain": "PHEV",
       "completeness_score": 10,
       "specs": {
-        "gross_vehicle_weight_kg": 2717.0
+        "wltp_consumption_kwh_100km": 19.5,
+        "wltp_consumption_l_100km": 1.6,
+        "wltp_range_km": 145.0,
+        "gross_vehicle_weight_kg": 2717.0,
+        "wltp_co2_weighted_g_km": 38.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
       },
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-03-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/omoda9",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 48990 EUR (document_date 2026-03)"
+        }
+      ],
       "conflicts": [],
       "evidence_flags": [
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
-        "RD_B001_C02_RESOLVED_BY_OVC_INDEX"
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
       ],
       "identifiers_count": 0
     },
