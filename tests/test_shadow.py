@@ -609,3 +609,46 @@ class CensusTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StagedPrefillTests(unittest.TestCase):
+    G = shadow_gateway.Gateway
+
+    def test_staged_fills_an_empty_value_with_secondary_label(self):
+        side = {"values": {"curb_weight_kg": None, "at_own_weight_kg": None},
+                "absent": ["own weight (statutory)"],
+                "staged": {"curb_weight_kg": {"value": 1500.0, "source_type": "adac",
+                                              "url": "https://example.test", "quote": "curb 1500"}}}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["curb_weight_kg"], 1500.0)
+        self.assertIn("secondary source (ADAC)", derived["curb_weight_kg"])
+        self.assertIn("unverified", derived["curb_weight_kg"])
+        self.assertIsNone(side["values"]["curb_weight_kg"])
+
+    def test_staged_never_overrides_a_stated_value(self):
+        side = {"values": {"curb_weight_kg": 1800.0, "at_own_weight_kg": None},
+                "absent": ["own weight (statutory)"],
+                "staged": {"curb_weight_kg": {"value": 1500.0, "source_type": "adac",
+                                              "url": "https://example.test", "quote": "curb 1500"}}}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["curb_weight_kg"], 1800.0)
+        self.assertNotIn("curb_weight_kg", derived)
+
+    def test_derivation_from_staged_curb_weight_carries_derived_label(self):
+        side = {"values": {"curb_weight_kg": None, "at_own_weight_kg": None},
+                "absent": ["own weight (statutory)"],
+                "staged": {"curb_weight_kg": {"value": 1847.0, "source_type": "adac",
+                                              "url": "https://example.test", "quote": "curb 1847"}}}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["curb_weight_kg"], 1847.0)
+        self.assertEqual(values["at_own_weight_kg"], 1772)
+        self.assertIn("derived", derived["at_own_weight_kg"])
+        self.assertIn("secondary source (ADAC)", derived["curb_weight_kg"])
+
+    def test_sidecar_without_staged_behaves_as_before(self):
+        side = {"values": {"at_own_weight_kg": None, "curb_weight_kg": 1847.0},
+                "absent": ["own weight (statutory)", "continuous power"]}
+        values, derived, absent = self.G.derived_inputs(side)
+        self.assertEqual(values["at_own_weight_kg"], 1772)
+        self.assertIn("derived", derived["at_own_weight_kg"])
+        self.assertNotIn("secondary source", derived.get("at_own_weight_kg", ""))

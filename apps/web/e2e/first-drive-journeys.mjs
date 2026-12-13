@@ -86,7 +86,10 @@ await step("08-modely-AT-loan", (r) => figures(r) && num(r.economic) > num(basel
 await step("09-modely-missing-own-weight-blocked", blocked, async () => { await choose(MY); await set("own_weight_kg", ""); if (!/unladen weight/i.test(await page.locator("[data-testid=missing-list]").innerText())) throw new Error("missing list does not name own weight"); return calculate(); });
 // The merged Long Range RWD carries the my2025 row's values: it is complete unless the catalogue says otherwise.
 await step("10-modely-longrange-matches-catalogue", (r) => (byId["tesla.model-y.juniper.long-range-rwd.bev"].markets.AT.estimate_inputs_missing.length ? blocked(r) : figures(r)) || JSON.stringify(r), async () => { await choose("tesla.model-y.juniper.long-range-rwd.bev"); return calculate(); });
-await step("11-byd-dolphin-DE-blocked", blocked, async () => { await choose(DOLPHIN, "DE"); return calculate(); });
+// R-INT-018: the vetted primary curb weight fills the ledger, so the derived own weight
+// (curb minus the 75 kg driver allowance) completes the car: it now calculates in DE
+// instead of blocking (same journey update as PR #367 made for cars that gained data).
+await step("11-byd-dolphin-DE-derived-weight-calculates", (r) => figures(r) && /^derived: .*unverified/.test(r.label), async () => { await choose(DOLPHIN, "DE"); return { label: byId[DOLPHIN].derived?.at_own_weight_kg ?? "", ...(await calculate()) }; });
 await step("12-byd-dolphin-DE-operator-values", figures, async () => { await choose(DOLPHIN, "DE"); await set("own_weight_kg", 1700); await set("maximum_mass_kg", 2100); await set("continuous_power_kw", 90); await set("consumption_kwh_100km", 15); return calculate(); });
 // owner 2026-12-12: a missing continuous power is prefilled from peak power, labelled derived and editable
 // (the label is checked in the catalogue: once the acknowledgement is ticked the page shows every field as adopted by the user)

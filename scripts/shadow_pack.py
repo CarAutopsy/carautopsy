@@ -14,6 +14,7 @@ import index_db, index_reconcile  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INV = REPO / "data/inventory/carautopsy.db"
+STAGED_DIGEST = REPO / "data/inventory/rosetta_r_int_018_digest.json"
 MARKER = ".commissioning-shadow-workspace"
 INDEXED_TABLES = ("vehicle_config", "source_assertions", "market_offer", "snapshot_refs", "vehicle_identifiers", "production_interval")
 AS_OF = date(2026, 12, 11)
@@ -140,6 +141,31 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     selector = work / "selector.sqlite3"
     exporter.build_selector_index(master, selector, as_of=AS_OF, mode="internal", allow_internal=True,
                                   allow_local_only=True, chronos_root=chronos_root)
+    # staged secondary values (R-INT-018) for calculator prefill, keyed by config_id. The digest
+    # (scripts/audit_and_digest_r_int_018.py) emits `staged_by_config` in exactly the shape the
+    # sidecar loads below - {config_id: {ledger_field: {"value", "source_type", "url", "quote"}}} -
+    # so it is passed through unchanged, dropping only fields the gateway never prefills from.
+    _staged_fields = {"at_own_weight_kg", "gross_vehicle_weight_kg", "electric_continuous_power_kw",
+                      "wltp_consumption_kwh_100km", "curb_weight_kg", "electric_peak_power_kw",
+                      "battery_usable_kwh", "wltp_range_km"}
+    staged_by_config = {}
+    if STAGED_DIGEST.exists():
+        try:
+            _dig = json.loads(STAGED_DIGEST.read_text(encoding="utf-8"))
+            for _cid, _fields in (_dig.get("staged_by_config") or {}).items():
+                if not isinstance(_fields, dict):
+                    continue
+                _clean = {}
+                for _lf, _entry in _fields.items():
+                    if _lf not in _staged_fields or not isinstance(_entry, dict):
+                        continue
+                    _clean[_lf] = {"value": _entry.get("value"), "source_type": _entry.get("source_type"),
+                                   "url": _entry.get("url"), "quote": _entry.get("quote")}
+                if _clean:
+                    staged_by_config[_cid] = _clean
+        except Exception:
+            staged_by_config = {}
+
     # sidecar: inventory-side facts per configuration (raw, unaccepted), keyed by ca_id; omitted ones keyed by config_id
     def sidecar(r, ca_id):
         cid = r["config_id"]
@@ -157,7 +183,8 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                 "unaccepted_present": [LABEL[c] for c in ESTIMATE_INPUTS if r[c] is not None],
                 "strict_absent": ["real-world consumption"] * (r["measured_consumption_kwh_100km"] is None) + ["CO2"],
                 "conflict_count": r["conflict_count"], "quarantine_count": r["quarantine_count"],
-                "conflicts": conflicts[:5], "observations": obs}
+                "conflicts": conflicts[:5], "observations": obs,
+                "staged": staged_by_config.get(cid, {})}
     side = {"inventory_sha256": inv_sha, "identity_snapshot_sha256": snap_sha, "as_of": AS_OF.isoformat(),
             "configs": {ca[r["config_id"]]: sidecar(r, ca[r["config_id"]]) for r in scope},
             "omitted_no_drivetrain": [sidecar(r, None) for r in omitted]}

@@ -20,7 +20,7 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
 | Average configuration completeness score | 48.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1351 configs · 4156 assertions · 890 prices |
+| SQLite database (`data/inventory/carautopsy.db`) | 1351 configs · 4199 assertions · 906 prices |
 
 ## 2. Safeguards Preserved
 
@@ -60,8 +60,8 @@ Total consolidated Tesla configurations: **26**
 | `tesla.model-y.pre-juniper.performance.awd.bev` | Model Y | Performance | 79.0 / 82.0 kWh | — / 338.0 kW | — | DE €65,990 | 1 |
 | `tesla.model-y.juniper.standard-rwd.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | 114.0 / 220.0 kW | 1906.0 kg | AT €39,990, AT €39,990, DE €39,990, AT €40,990, AT €40,990 | 11 |
 | `tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev` | Model Y | Standard Range RWD | 60.0 / 64.5 kWh | — / 220.0 kW | — | DE €45,990 | 1 |
-| `tesla.model-y.pre-juniper.long-range-awd.bev` | Model Y | Long Range AWD | 75.0 / 79.0 kWh | — / 255.0 kW | — | — | 1 |
-| `tesla.model-y.pre-juniper.standard-rwd.bev` | Model Y | Standard Range RWD | 57.5 / 60.0 kWh | — / 220.0 kW | — | — | 1 |
+| `tesla.model-y.pre-juniper.long-range-awd.bev` | Model Y | Long Range AWD | 75.0 / 79.0 kWh | 179 / 255.0 kW | — | — | 1 |
+| `tesla.model-y.pre-juniper.standard-rwd.bev` | Model Y | Standard Range RWD | 57.5 / 60.0 kWh | 114 / 220.0 kW | — | — | 1 |
 
 ## 4. Manufacturer Breakdown (Unique Consolidated Configurations)
 

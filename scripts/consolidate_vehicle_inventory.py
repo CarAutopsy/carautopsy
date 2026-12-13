@@ -54,6 +54,7 @@ ROSETTA_R_INT_014_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_014_digest.
 ROSETTA_R_INT_015_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_015_digest.json"
 ROSETTA_R_INT_016_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_016_digest.json"
 ROSETTA_R_INT_017_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_017_digest.json"
+ROSETTA_R_INT_018_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_018_digest.json"
 ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
 ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
 ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
@@ -3827,6 +3828,161 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         "identifier_observations": rosetta_json_obs,
         "family_gaps": sorted(family_gaps, key=lambda g: (g["target_rank"] if isinstance(g["target_rank"], int) else 9999, g["canonical_family"])),
     }
+    # R-INT-018 post-processing: apply vetted primary values to the consolidated inventory
+    # (target ids in the digest are raw; map to final config ids by prefix/exact match).
+    try:
+        _dig18 = json.loads((ROOT / "data/inventory/rosetta_r_int_018_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig18 = None
+    if _dig18 is not None and _dig18.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        _final_ids = list(_by_id.keys())
+        def _resolve(raw):
+            if raw in _by_id:
+                return raw
+            cands = [fid for fid in _final_ids if fid == raw or fid.startswith(raw)]
+            # prefer exact raw, then shortest (base) id
+            if raw in cands:
+                return raw
+            if cands:
+                return sorted(cands, key=len)[0]
+            # prefix on core (strip .bev)
+            core = raw[:-4] if raw.endswith(".bev") else raw
+            cands = [fid for fid in _final_ids if fid.startswith(core)]
+            if cands:
+                return sorted(cands, key=len)[0]
+            return None
+        for _patch in (_dig18.get("enrichments") or []):
+            _tcid = _resolve(_patch.get("target_config_id"))
+            if _tcid is None:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-018"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                elif _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            # drivetrain
+            _dt = _patch.get("drivetrain")
+            if _dt is None:
+                _dt = (_patch.get("assertions") or {}).get("drivetrain")
+            if _dt is not None and _cfg.get("drivetrain") is None:
+                # normalize via DRIVETRAIN_ALIASES
+                _norm = None
+                try:
+                    import importlib.util
+                except Exception:
+                    pass
+                _s = str(_dt).strip()
+                if _s.upper() in ("FWD", "RWD", "AWD"):
+                    _norm = _s.upper()
+                else:
+                    # try alias map from consolidator module namespace
+                    try:
+                        _norm = DRIVETRAIN_ALIASES.get(_s.lower())
+                    except Exception:
+                        _norm = None
+                if _norm:
+                    _cfg["drivetrain"] = _norm
+                    _prov["drivetrain"] = _src
+            # assertions -> spec_assertions list
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "drivetrain":
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            # market observations
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            # flags
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+            # notices
+            for _nt in (_patch.get("notices") or []):
+                _cfg.setdefault("quarantine_notices", []).append({"source_id": _src, "reason": _nt})
+        # records (new configs): apply specs/market obs/drivetrain
+            for _rec in (_dig18.get("records") or []):
+                _tcid = _resolve(_rec.get("target_config_id"))
+                if _tcid is None:
+                    continue
+                _cfg = _by_id[_tcid]
+                _specs = _cfg.setdefault("specs", {})
+                _prov = _cfg.setdefault("spec_provenance", {})
+                _src = _rec.get("source_id") or "ROSETTA-R-INT-018"
+                for _k, _v in (_rec.get("specs") or {}).items():
+                    if _v is None:
+                        continue
+                    if _k not in _specs or _specs.get(_k) is None:
+                        _specs[_k] = _v
+                        _prov[_k] = _src
+                _dt = _rec.get("drivetrain")
+                if _dt is not None and _cfg.get("drivetrain") is None:
+                    _s = str(_dt).strip()
+                    _norm = _s.upper() if _s.upper() in ("FWD", "RWD", "AWD") else DRIVETRAIN_ALIASES.get(_s.lower())
+                    if _norm:
+                        _cfg["drivetrain"] = _norm
+                        _prov["drivetrain"] = _src
+                _mos = _cfg.setdefault("market_observations", [])
+                for _mo in (_rec.get("market_observations") or []):
+                    if not _mo or _mo.get("price_value") is None:
+                        continue
+                    _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                    if not _dup:
+                        _mos.append(_mo)
+                for _af, _av in (_rec.get("assertions") or {}).items():
+                    if _af == "drivetrain":
+                        continue
+                    try:
+                        _num = float(_av)
+                    except (TypeError, ValueError):
+                        continue
+                    _sa = _cfg.setdefault("spec_assertions", [])
+                    _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+                for _k, _v in (_rec.get("specs") or {}).items():
+                    if _v is None:
+                        continue
+                    try:
+                        _num = float(_v)
+                    except (TypeError, ValueError):
+                        continue
+                    _sa = _cfg.setdefault("spec_assertions", [])
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+
+# records (new configs) - dolphin active already handled by record path; skip here to avoid dup
+
+
 
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
