@@ -86,8 +86,8 @@ class Gateway:
 
     # Price tiers, best first. Every EUR observation in the ledger is offered to the customer, labelled with its basis and date, as an
     # unverified research reference; a weaker tier is used only when no stronger one exists. Nothing here is a quotation or availability.
-    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"),
-                   ("historical", {"historical_list_price"}, "historical list price, possibly outdated"))
+    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"))
+    HISTORICAL_BASES = {"historical_list_price"}
 
     # R-UI-020a: legacy XPeng model names -> (display name, model year of the generation they duplicate). Display only:
     # config_ids are untouched; listing() then hides the duplicate that carries less data.
@@ -123,7 +123,11 @@ class Gateway:
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
                and math.isfinite(o["price_value"]) and o["price_value"] > 0]
         # Historical (used-market) prices are reference-only: never prefilled, never count toward "complete".
-        prefill_obs = [o for o in obs if o.get("kind") != "historical"]
+        # Owner rule 2026-12-13: a historical list price (ledger basis "historical_list_price", or kind "historical") is a
+        # reference only, never a prefill.
+        def is_hist(o):
+            return o.get("kind") == "historical" or o.get("price_basis") in Gateway.HISTORICAL_BASES
+        prefill_obs = [o for o in obs if not is_hist(o)]
         # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
                        "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
@@ -145,7 +149,7 @@ class Gateway:
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
                     "source": newest, "note": note}
-        hist = sorted((o for o in obs if o.get("kind") == "historical" and o.get("price_date")), key=lambda o: o["price_date"])
+        hist = sorted((o for o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
         if hist:
             last = hist[-1]
             note = (f"historical list price {last['price_value']:g} EUR from {last['price_date'][:7]}, not a current price: "
@@ -280,6 +284,9 @@ class Gateway:
         seen = {}
         for i in items:
             if i.get("make") == "XPeng" and "(EREV)" in (i.get("variant") or ""):
+                continue
+            if i.get("make") != "XPeng":  # R-UI-020a dedup is scoped to XPeng; other makes are listed as before
+                seen[("_", i["inventory_config_id"])] = i
                 continue
             k = _key(i)
             if k not in seen or _score(i) > _score(seen[k]):

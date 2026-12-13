@@ -19,8 +19,8 @@ class XpengDisplayTests(unittest.TestCase):
             self.assertNotIn("(", name)
 
     def test_historical_only_price_is_annotated_never_prefilled(self):
-        side = {"observations": [{"market": "AT", "currency": "EUR", "price_value": 44990, "price_basis": "uvp_gross",
-                                  "price_date": "2023-01-13", "kind": "historical"}]}
+        side = {"observations": [{"market": "AT", "currency": "EUR", "price_value": 44990, "price_basis": "historical_list_price",
+                                  "price_date": "2023-01-13"}]}
         ref = Gateway.price_refs(side, "AT")
         self.assertIsNone(ref["prefill"])
         self.assertIn("historical list price 44990 EUR from 2023-01", ref["note"])

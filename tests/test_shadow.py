@@ -205,9 +205,12 @@ class PriceTierTests(unittest.TestCase):
         self.assertEqual((r["prefill"], r["tier"], r["date"]), (40990, "observed", "2026-02-28"))
         self.assertIn("not a list price", r["note"]); self.assertIn("unverified", r["note"]); self.assertIn("2026-02-28", r["note"])
 
-    def test_historical_price_is_offered_as_possibly_outdated(self):
+    def test_historical_price_is_a_reference_never_a_prefill(self):
+        # Owner rule 2026-12-13 (supersedes the #363 "possibly outdated" prefill): an old list price is history only.
         r = self.refs(self.obs(58990, "historical_list_price", market="DE"), market="DE")
-        self.assertEqual((r["prefill"], r["tier"]), (58990, "historical")); self.assertIn("possibly outdated", r["note"])
+        self.assertEqual((r["prefill"], r["tier"]), (None, None))
+        self.assertEqual([x["value"] for x in r["references"]], [58990])
+        self.assertIn("not a current price", r["note"])
 
     def test_competing_values_in_the_best_tier_are_not_guessed(self):
         r = self.refs(self.obs(49990, "uvp_gross"), self.obs(48990, "uvp_gross"), self.obs(30000, "observed_gross"))
