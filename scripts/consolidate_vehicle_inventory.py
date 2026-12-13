@@ -4025,7 +4025,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
                     "market": "AT",
                     "currency": "EUR",
                     "price_value": _hp["value"],
-                    "price_basis": "uvp_gross",
+                    "price_basis": "historical",
                     "price_date": _hp["price_date"],
                     "vat_status": "brutto_incl_vat",
                     "source_url": "",
