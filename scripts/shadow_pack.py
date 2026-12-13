@@ -184,6 +184,7 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                 "strict_absent": ["real-world consumption"] * (r["measured_consumption_kwh_100km"] is None) + ["CO2"],
                 "conflict_count": r["conflict_count"], "quarantine_count": r["quarantine_count"],
                 "conflicts": conflicts[:5], "observations": obs,
+                "market_status": (r["market_status"] if "market_status" in r.keys() else None),
                 "staged": staged_by_config.get(cid, {})}
     side = {"inventory_sha256": inv_sha, "identity_snapshot_sha256": snap_sha, "as_of": AS_OF.isoformat(),
             "configs": {ca[r["config_id"]]: sidecar(r, ca[r["config_id"]]) for r in scope},

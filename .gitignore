@@ -63,3 +63,7 @@ data/evidence-artifacts/
 # NEXUS fetcher caches: payload bytes stay out of CarAutopsy (locators only)
 data/inventory/nexus_all_issues_cache.json
 data/inventory/nexus_payload_cache.json
+
+# shadow workspaces and journey output
+shadow-r-*/
+apps/web/first-drive-out/

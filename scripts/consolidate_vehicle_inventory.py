@@ -3168,7 +3168,8 @@ def write_sqlite_db(
                 conflict_count INTEGER NOT NULL,
                 quarantine_count INTEGER NOT NULL,
                 confidence TEXT NOT NULL,
-                identity_status TEXT NOT NULL
+                identity_status TEXT NOT NULL,
+                market_status TEXT
             );
             CREATE TABLE spec_assertions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3295,8 +3296,8 @@ def write_sqlite_db(
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
-                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status, market_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
@@ -3309,7 +3310,7 @@ def write_sqlite_db(
                     s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
                     s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
                     cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
-                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"),
+                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"), cfg.get("market_status"),
                 ),
             )
             counts["configurations"] += 1
@@ -3983,6 +3984,66 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 # records (new configs) - dolphin active already handled by record path; skip here to avoid dup
 
 
+
+    # R-INT-019 post-processing: XPeng locked AT prices + used-market-only flag
+    try:
+        _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig19 = None
+    if _dig19 is not None and _dig19.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        # Part A: locked XPeng AT prices
+        for _patch in (_dig19.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            _cfg.setdefault("evidence_flags", [])
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg["evidence_flags"]:
+                    _cfg["evidence_flags"].append(_fl)
+            _cfg["price_lock"] = _patch.get("price_lock") or _dig19.get("price_lock")
+        # Part B: used-market-only flag
+        for _cid in (_dig19.get("used_market_configs") or []):
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _cfg["market_status"] = "used_market_only"
+            _cfg["market_status_reason"] = "model discontinued; no current new price"
+            _rec = next((r for r in (_dig19.get("records") or []) if r.get("target_config_id") == _cid), None)
+            if _rec and _rec.get("historical_price"):
+                _hp = _rec["historical_price"]
+                _mos = _cfg.setdefault("market_observations", [])
+                _hmo = {
+                    "market": "AT",
+                    "currency": "EUR",
+                    "price_value": _hp["value"],
+                    "price_basis": "historical",
+                    "price_date": _hp["price_date"],
+                    "vat_status": "brutto_incl_vat",
+                    "source_url": "",
+                    "source_id": "R-INT-019",
+                    "source_ids": ["R-INT-019"],
+                    "kind": "historical",
+                    "note": "historical list price {} EUR ({})".format(_hp["value"], _hp["price_date"]),
+                }
+                _dup = any(m.get("price_value") == _hmo["price_value"] and m.get("price_date") == _hmo["price_date"] and m.get("kind") == "historical" for m in _mos)
+                if not _dup:
+                    _mos.append(_hmo)
+        # price-outdated (still sold, needs current price)
+        for _cid in (_dig19.get("price_outdated_configs") or []):
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _cfg["market_status"] = "price_outdated"
+            _cfg["market_status_reason"] = "price outdated, needs a current price"
 
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
