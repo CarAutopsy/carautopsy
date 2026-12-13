@@ -116,11 +116,13 @@ class Gateway:
         obs = [o for o in side["observations"] if o["market"] == market and o["currency"] == "EUR"
                and isinstance(o.get("price_value"), (int, float)) and not isinstance(o["price_value"], bool)
                and math.isfinite(o["price_value"]) and o["price_value"] > 0]
+        # Historical (used-market) prices are reference-only: never prefilled, never count toward "complete".
+        prefill_obs = [o for o in obs if o.get("kind") != "historical"]
         # Every observation stays visible as a reference, whatever its basis; none of them is a quotation or availability.
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
                        "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
         for tier, bases, label in Gateway.PRICE_TIERS:
-            picked = [o for o in obs if o["price_basis"] in bases]
+            picked = [o for o in prefill_obs if o["price_basis"] in bases]
             values = sorted({o["price_value"] for o in picked})
             if not values:
                 continue
