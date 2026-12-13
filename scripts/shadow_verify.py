@@ -11,10 +11,6 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
 # run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
 # sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
-# Re-pinned 2026-12-13 after the dead-code removal rebuild: pin restored to the hash of the
-# committed carautopsy.db (2b18bd9c...), because head 7f554da1 had left this constant at the
-# pre-R-INT-018 value 4c85ab7d..., which matches no buildable database and failed the
-# inventory-digest check.
 INVENTORY = "2b18bd9c84192ff0d7c65e30f948f96ac7bd8416e4c44a97ab4f6a6f0bbab1ca"  # R-INT-018
 
 
