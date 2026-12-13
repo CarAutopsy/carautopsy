@@ -93,7 +93,7 @@ class Gateway:
     # config_ids are untouched; listing() then hides the duplicate that carries less data.
     XPENG_DISPLAY = {"G6 (facelift)": ("G6", 2026), "G9 (new generation)": ("G9", 2026),
                      "G9 (previous edition)": ("G9", 2025), "G9 first generation (pre-facelift)": ("G9", 2025),
-                     "L03 (D03V)": ("L03", None)}
+                     "L03 (D03V)": ("L03", 2026)}
 
     @staticmethod
     def newest_source(picked):
@@ -234,6 +234,7 @@ class Gateway:
         # R-UI-020a: display-only normalization for XPeng
         make = side["make"]
         model = side["model"]
+        legacy = make == "XPeng" and model in self.XPENG_DISPLAY
         if make == "XPeng" and model:
             model, legacy_year = self.XPENG_DISPLAY.get(model, (model, None))
         else:
@@ -245,7 +246,7 @@ class Gateway:
             m = re.search(r"(20[12]\d)", gen)
             my_from = int(m.group(1)) if m else legacy_year
         out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": make, "model": model,
-               "variant": side["variant"], "model_year": side["model_year"],
+               "variant": side["variant"], "model_year": side["model_year"], "_legacy_name": legacy,
                "model_year_from": my_from, "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
                "derived": derived,
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
@@ -269,20 +270,23 @@ class Gateway:
         def _key(i):
             return (i.get("make",""), i.get("model",""), i.get("model_year_from"),
                     (i.get("variant") or "").strip().lower(), (i.get("drivetrain") or "").upper())
+        # A legacy-named row never replaces a canonical one: it shows only when no canonical row has the same key.
+        # Among rows of the same kind, the one with a price, then more engine inputs, wins. The XPeng range extender
+        # (EREV) stays out of the BEV selector (owner decision pending).
+        def _score(i):
+            price = i["markets"].get("AT", {}).get("price", {}).get("prefill")
+            return (0 if i.get("_legacy_name") else 1, 1 if price is not None else 0,
+                    sum(1 for v in (i.get("values") or {}).values() if v is not None))
         seen = {}
         for i in items:
+            if i.get("make") == "XPeng" and "(EREV)" in (i.get("variant") or ""):
+                continue
             k = _key(i)
-            if k not in seen:
+            if k not in seen or _score(i) > _score(seen[k]):
                 seen[k] = i
-            else:
-                cur = seen[k]
-                cur_price = cur["markets"].get("AT",{}).get("price",{}).get("prefill")
-                new_price = i["markets"].get("AT",{}).get("price",{}).get("prefill")
-                cur_score = (1 if cur_price is not None else 0, sum(1 for v in (cur.get("values") or {}).values() if v is not None))
-                new_score = (1 if new_price is not None else 0, sum(1 for v in (i.get("values") or {}).values() if v is not None))
-                if new_score > cur_score:
-                    seen[k] = i
         items = list(seen.values())
+        for i in items:
+            i.pop("_legacy_name", None)
         return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
 
     def health(self):

@@ -14,7 +14,7 @@ class XpengDisplayTests(unittest.TestCase):
         self.assertEqual(m["G9 (new generation)"], ("G9", 2026))
         self.assertEqual(m["G9 (previous edition)"], ("G9", 2025))
         self.assertEqual(m["G9 first generation (pre-facelift)"], ("G9", 2025))
-        self.assertEqual(m["L03 (D03V)"][0], "L03")
+        self.assertEqual(m["L03 (D03V)"], ("L03", 2026))
         for name, _ in m.values():
             self.assertNotIn("(", name)
 
