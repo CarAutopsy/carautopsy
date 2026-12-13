@@ -11,7 +11,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
 # run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
 # sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
-INVENTORY = "88846a220fa785b9b2f867daf9631e37829a78e05a4f7fe57194f5c3a7cbf447"  # R-INT-022
+INVENTORY = "3d7b015d293e810ce23e22af569e797c4bc8b72eb625d4f4f9c7e0572677b70f"  # R-INT-023
 
 
 def get(url):

@@ -113,6 +113,12 @@ MAKE_DISPLAY = {
 }
 
 POWERTRAIN_MAP = {
+    "strom": "BEV",
+    "elektrizitaet": "BEV",
+    "super/strom": "PHEV",
+    "super plus/strom": "PHEV",
+    "super": "ICE Petrol",
+    "super plus": "ICE Petrol",
     "erev": "EREV",
     "reev": "EREV",
     "range extender": "EREV",
@@ -4034,6 +4040,17 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         _cfg["market_status"] = "used_market_only"
         _cfg["market_status_reason"] = "model discontinued; no current new price"
 
+    # R-INT-023 post-processing: EU5 cleanup
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    # wrong row: BMW X1 two cars in one row -> quarantine
+    _x1 = "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev"
+    if _x1 in _by_id:
+        _by_id[_x1].setdefault("quarantine_notices", []).append({"source_id": "R-INT-023", "reason": "mixed two cars in one row"})
+        _by_id[_x1]["market_status"] = "quarantined"
+    # Renault Clio Petrol row labelled BEV -> ICE Petrol
+    _clio = "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
+    if _clio in _by_id:
+        _by_id[_clio]["powertrain"] = "ICE Petrol"
     # Group 2: not offered in AT
     for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
                  "byd.sealion-7.eu-2026.design-awd.bev"):

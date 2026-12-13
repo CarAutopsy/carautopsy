@@ -355,9 +355,9 @@
       "manufacturers": 52,
       "models": 295,
       "configurations": 1351,
-      "spec_assertions": 4207,
+      "spec_assertions": 4187,
       "market_observations": 920,
-      "quarantine_notices": 629,
+      "quarantine_notices": 630,
       "conflicts": 117,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -367,7 +367,7 @@
   },
   "configurations": [
     {
-      "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -377,7 +377,7 @@
       "variant": "Cabrio Elettrica 42,2 kWh",
       "trim": "500e Cabrio",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -486,7 +486,7 @@
       "identifiers": []
     },
     {
-      "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -496,7 +496,7 @@
       "variant": "Hatchback Elettrica 42,2 kWh",
       "trim": "500e Hatchback",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -605,7 +605,7 @@
       "identifiers": []
     },
     {
-      "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -615,7 +615,7 @@
       "variant": "TURISMO (Cabrio) Elettrica 42,2 kWh",
       "trim": "500e TURISMO (Cabrio)",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -724,7 +724,7 @@
       "identifiers": []
     },
     {
-      "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -734,7 +734,7 @@
       "variant": "TURISMO (Hatchback) Elettrica 42,2 kWh",
       "trim": "500e TURISMO (Hatchback)",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -843,7 +843,7 @@
       "identifiers": []
     },
     {
-      "config_id": "abarth.600e.competizione-elettrica-54-kwh.elektrizitaet",
+      "config_id": "abarth.600e.competizione-elettrica-54-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -853,7 +853,7 @@
       "variant": "COMPETIZIONE Elettrica 54 kWh",
       "trim": "COMPETIZIONE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -962,7 +962,7 @@
       "identifiers": []
     },
     {
-      "config_id": "abarth.600e.turismo-elettrica-54-kwh.elektrizitaet",
+      "config_id": "abarth.600e.turismo-elettrica-54-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Abarth",
       "make_slug": "abarth",
@@ -972,7 +972,7 @@
       "variant": "TURISMO Elettrica 54 kWh",
       "trim": "TURISMO",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -1235,7 +1235,7 @@
       "identifiers": []
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Alfa Romeo",
       "make_slug": "alfa-romeo",
@@ -1245,7 +1245,7 @@
       "variant": "Elettrica 115 kW (156 PS)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -1312,7 +1312,7 @@
       "identifiers": []
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Alfa Romeo",
       "make_slug": "alfa-romeo",
@@ -1322,7 +1322,7 @@
       "variant": "Elettrica 280 Veloce 207 kW (280 PS)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -1389,7 +1389,7 @@
       "identifiers": []
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Alfa Romeo",
       "make_slug": "alfa-romeo",
@@ -1399,7 +1399,7 @@
       "variant": "Elettrica 54 kWh 115 kW (156 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -1468,7 +1468,7 @@
       "identifiers": []
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Alfa Romeo",
       "make_slug": "alfa-romeo",
@@ -1478,7 +1478,7 @@
       "variant": "Elettrica Veloce 207 kW (280 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -8743,12 +8743,18 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-023",
+          "reason": "mixed two cars in one row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
-      "identifiers": []
+      "identifiers": [],
+      "market_status": "quarantined"
     },
     {
       "config_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.awd.phev",
@@ -14099,7 +14105,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14109,7 +14115,7 @@
       "variant": "YOU Elektro 113 Standard Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -14218,7 +14224,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14228,7 +14234,7 @@
       "variant": "YOU Elektro 113 Urban Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -14435,7 +14441,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14445,7 +14451,7 @@
       "variant": "MAX Elektromotor 113 Standard-Range",
       "trim": "MAX",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -14617,7 +14623,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14627,7 +14633,7 @@
       "variant": "OUTDOOR Elektromotor 113 Standard-Range",
       "trim": "OUTDOOR",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -14715,7 +14721,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14725,7 +14731,7 @@
       "variant": "YOU Elektromotor 113 Standard-Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -14813,7 +14819,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -14823,7 +14829,7 @@
       "variant": "YOU Elektromotor 113 Urban-Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -15415,7 +15421,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -15425,7 +15431,7 @@
       "variant": "MAX Elektro 113 Extended Range",
       "trim": "MAX",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -15925,7 +15931,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -15935,7 +15941,7 @@
       "variant": "MAX Elektromotor 113 Extended-Range",
       "trim": "MAX",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -16030,7 +16036,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -16040,7 +16046,7 @@
       "variant": "YOU Elektromotor 113 Standard-Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -16251,7 +16257,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -16261,7 +16267,7 @@
       "variant": "MAX Elektromotor 156 Extended-Range",
       "trim": "MAX",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -16454,7 +16460,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -16464,7 +16470,7 @@
       "variant": "PLUS Elektromotor 136 Standard-Range",
       "trim": "PLUS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -16552,7 +16558,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -16562,7 +16568,7 @@
       "variant": "PLUS Elektromotor 156 Extended-Range",
       "trim": "PLUS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -16650,7 +16656,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -16660,7 +16666,7 @@
       "variant": "YOU Elektromotor 136 Standard-Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -17176,7 +17182,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -17186,7 +17192,7 @@
       "variant": "PLUS Elektromotor 230 Long-Range",
       "trim": "PLUS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -17379,7 +17385,7 @@
       "identifiers": []
     },
     {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.elektrizitaet",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Citroen",
       "make_slug": "citroen",
@@ -17389,7 +17395,7 @@
       "variant": "YOU Elektromotor 210 Komfort-Range",
       "trim": "YOU",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -17666,7 +17672,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17676,7 +17682,7 @@
       "variant": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -17751,7 +17757,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17761,7 +17767,7 @@
       "variant": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -17836,7 +17842,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -17846,7 +17852,7 @@
       "variant": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -18791,7 +18797,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.strom",
+      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18801,7 +18807,7 @@
       "variant": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -18876,7 +18882,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18886,7 +18892,7 @@
       "variant": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -18961,7 +18967,7 @@
       "identifiers": []
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Cupra",
       "make_slug": "cupra",
@@ -18971,7 +18977,7 @@
       "variant": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -19046,7 +19052,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19056,7 +19062,7 @@
       "variant": "E-TENSE 115 kW (156 PS) 54 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -19254,7 +19260,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-3.pallas-e-tense-pallas-startpreis.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-3.pallas-e-tense-pallas-startpreis.fwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19264,7 +19270,7 @@
       "variant": "PALLAS E-TENSE (Pallas, Startpreis)",
       "trim": "PALLAS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -19476,7 +19482,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19486,7 +19492,7 @@
       "variant": "E-TENSE (Motorleistung nicht ausgewiesen)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -19598,7 +19604,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19608,7 +19614,7 @@
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -19675,7 +19681,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19685,7 +19691,7 @@
       "variant": "E-TENSE FWD 169 kW (230 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -19752,7 +19758,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19762,7 +19768,7 @@
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -19969,7 +19975,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -19979,7 +19985,7 @@
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -20053,7 +20059,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -20063,7 +20069,7 @@
       "variant": "E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -20137,7 +20143,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -20147,7 +20153,7 @@
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -20221,7 +20227,7 @@
       "identifiers": []
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.pallas-e-tense-fwd-standard-range-pallas-aktionspreis.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.pallas-e-tense-fwd-standard-range-pallas-aktionspreis.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "DS Automobiles",
       "make_slug": "ds-automobiles",
@@ -20231,7 +20237,7 @@
       "variant": "PALLAS E-TENSE FWD Standard Range (Pallas, Aktionspreis)",
       "trim": "PALLAS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -24101,7 +24107,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.3-1-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.3-1-elettrica-23-8-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24111,7 +24117,7 @@
       "variant": "3+1 Elettrica 23,8 kWh",
       "trim": "3+1",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -24220,7 +24226,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.3-1-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24230,7 +24236,7 @@
       "variant": "3+1 Elettrica 42 kWh",
       "trim": "3+1",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -24339,7 +24345,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24349,7 +24355,7 @@
       "variant": "Cabrio Elettrica 23,8 kWh",
       "trim": "Cabrio",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -24458,7 +24464,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.cabrio-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24468,7 +24474,7 @@
       "variant": "Cabrio Elettrica 42 kWh",
       "trim": "Cabrio",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -24577,7 +24583,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.limousine-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24587,7 +24593,7 @@
       "variant": "Limousine Elettrica 23,8 kWh",
       "trim": "Limousine",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -24696,7 +24702,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.500.limousine-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -24706,7 +24712,7 @@
       "variant": "Limousine Elettrica 42 kWh",
       "trim": "Limousine",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -25046,7 +25052,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.elektrizitaet",
+      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -25056,7 +25062,7 @@
       "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
       "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -25919,7 +25925,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.elektrizitaet",
+      "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -25929,7 +25935,7 @@
       "variant": "e- Kastenwagen L1 E-Antrieb 100 kW (e- )",
       "trim": "e-Doblo Kastenwagen L1",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -26346,7 +26352,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -26356,7 +26362,7 @@
       "variant": "ICON Elektro 44 kWh LFP",
       "trim": "ICON",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -26465,7 +26471,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -26475,7 +26481,7 @@
       "variant": "LA PRIMA Elektro 44 kWh LFP",
       "trim": "LA PRIMA",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -26584,7 +26590,7 @@
       "identifiers": []
     },
     {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Fiat",
       "make_slug": "fiat",
@@ -26594,7 +26600,7 @@
       "variant": "POP Elektro 44 kWh LFP",
       "trim": "POP",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -40299,7 +40305,7 @@
       "identifiers": []
     },
     {
-      "config_id": "jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.elektrizitaet",
+      "config_id": "jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Jeep",
       "make_slug": "jeep",
@@ -40309,7 +40315,7 @@
       "variant": "Elektro 54 kWh 115 kW (156 PS)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -40677,7 +40683,7 @@
       "identifiers": []
     },
     {
-      "config_id": "jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Jeep",
       "make_slug": "jeep",
@@ -40687,7 +40693,7 @@
       "variant": "Elektro 74 kWh 157 kW (213 PS)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -40775,7 +40781,7 @@
       "identifiers": []
     },
     {
-      "config_id": "jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Jeep",
       "make_slug": "jeep",
@@ -40785,7 +40791,7 @@
       "variant": "Elektro 96 kWh 170 kW (231 PS) FWD",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -40873,7 +40879,7 @@
       "identifiers": []
     },
     {
-      "config_id": "jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Jeep",
       "make_slug": "jeep",
@@ -40883,7 +40889,7 @@
       "variant": "Elektro 96 kWh AWD 276 kW (375 PS)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -45400,7 +45406,7 @@
       "identifiers": []
     },
     {
-      "config_id": "lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.elektrizitaet",
+      "config_id": "lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Lancia",
       "make_slug": "lancia",
@@ -45410,7 +45416,7 @@
       "variant": "Elettrica 156pk 54 kWh 115 kW (156 pk)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -45505,7 +45511,7 @@
       "identifiers": []
     },
     {
-      "config_id": "lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.elektrizitaet",
+      "config_id": "lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Lancia",
       "make_slug": "lancia",
@@ -45515,7 +45521,7 @@
       "variant": "HF Elettrica HF 280pk 54 kWh 207 kW (280 pk)",
       "trim": "HF",
       "model_year": 2026,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -50042,7 +50048,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.super-strom",
+      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50052,7 +50058,7 @@
       "variant": "A 250 e (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -50155,7 +50161,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.super",
+      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50165,12 +50171,12 @@
       "variant": "A 180 (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 10.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 100.0,
         "battery_usable_kwh": null,
@@ -50186,19 +50192,12 @@
         "gross_vehicle_weight_kg": 1920.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 10.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-180-136-mhev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 100.0,
@@ -50318,7 +50317,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.super",
+      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50328,12 +50327,12 @@
       "variant": "A 200 (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 10.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 120.0,
         "battery_usable_kwh": null,
@@ -50349,19 +50348,12 @@
         "gross_vehicle_weight_kg": 1920.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 10.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-200-163-mhev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 120.0,
@@ -50481,7 +50473,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50491,12 +50483,12 @@
       "variant": "A 220 4MATIC (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 10.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 140.0,
         "battery_usable_kwh": null,
@@ -50512,19 +50504,12 @@
         "gross_vehicle_weight_kg": 2055.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 10.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-220-190-mhev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 140.0,
@@ -50644,7 +50629,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50654,12 +50639,12 @@
       "variant": "A 250 4MATIC (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 10.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 165.0,
         "battery_usable_kwh": null,
@@ -50675,19 +50660,12 @@
         "gross_vehicle_weight_kg": 2060.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 10.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:a-at-250-224-mhev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 165.0,
@@ -50729,7 +50707,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50739,7 +50717,7 @@
       "variant": "C 300 e (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -50842,7 +50820,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50852,7 +50830,7 @@
       "variant": "C 300 e 4MATIC (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -50955,7 +50933,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -50965,7 +50943,7 @@
       "variant": "C 400 e 4MATIC (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -51068,7 +51046,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51078,12 +51056,12 @@
       "variant": "C 200 (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 130.0,
         "battery_usable_kwh": null,
@@ -51099,19 +51077,12 @@
         "gross_vehicle_weight_kg": 2250.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-200-177-mhev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 130.0,
@@ -51231,7 +51202,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51241,12 +51212,12 @@
       "variant": "C 250 (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 160.0,
         "battery_usable_kwh": null,
@@ -51262,19 +51233,12 @@
         "gross_vehicle_weight_kg": 2265.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 160.0,
@@ -51316,7 +51280,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51326,12 +51290,12 @@
       "variant": "C 250 4MATIC (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 160.0,
         "battery_usable_kwh": null,
@@ -51347,19 +51311,12 @@
         "gross_vehicle_weight_kg": 2320.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-250-218-mhev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 160.0,
@@ -51557,7 +51514,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -51567,12 +51524,12 @@
       "variant": "C 300 (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 190.0,
         "battery_usable_kwh": null,
@@ -51588,19 +51545,12 @@
         "gross_vehicle_weight_kg": 2280.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:c-at-300-258-mhev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 190.0,
@@ -52059,7 +52009,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52069,12 +52019,12 @@
       "variant": "CLA 180 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 100.0,
         "battery_usable_kwh": null,
@@ -52090,19 +52040,12 @@
         "gross_vehicle_weight_kg": 2125.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-180-136-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 100.0,
@@ -52144,7 +52087,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52154,12 +52097,12 @@
       "variant": "CLA 200 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 120.0,
         "battery_usable_kwh": null,
@@ -52175,19 +52118,12 @@
         "gross_vehicle_weight_kg": 2135.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 120.0,
@@ -52229,7 +52165,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52239,12 +52175,12 @@
       "variant": "CLA 200 4MATIC (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 120.0,
         "battery_usable_kwh": null,
@@ -52260,19 +52196,12 @@
         "gross_vehicle_weight_kg": 2200.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-200-163-hev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 120.0,
@@ -52314,7 +52243,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52324,12 +52253,12 @@
       "variant": "CLA 220 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 140.0,
         "battery_usable_kwh": null,
@@ -52345,19 +52274,12 @@
         "gross_vehicle_weight_kg": 2135.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 140.0,
@@ -52399,7 +52321,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52409,12 +52331,12 @@
       "variant": "CLA 220 4MATIC (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 140.0,
         "battery_usable_kwh": null,
@@ -52430,19 +52352,12 @@
         "gross_vehicle_weight_kg": 2200.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:cla-at-220-190-hev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 140.0,
@@ -52484,7 +52399,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52494,7 +52409,7 @@
       "variant": "CLA 200 elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -52583,7 +52498,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52593,7 +52508,7 @@
       "variant": "CLA 250 elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -52747,7 +52662,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -52757,7 +52672,7 @@
       "variant": "CLA 350 4MATIC elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -53058,7 +52973,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53068,7 +52983,7 @@
       "variant": "E 300 e (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -53171,7 +53086,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53181,7 +53096,7 @@
       "variant": "E 300 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -53284,7 +53199,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-plus-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.phev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53294,7 +53209,7 @@
       "variant": "E 400 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super Plus/Strom",
+      "powertrain": "PHEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -53397,7 +53312,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53407,12 +53322,12 @@
       "variant": "E 200 4MATIC (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 150.0,
         "battery_usable_kwh": null,
@@ -53428,19 +53343,12 @@
         "gross_vehicle_weight_kg": 2515.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-200-204-mhev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 150.0,
@@ -53716,7 +53624,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.super-plus",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53726,12 +53634,12 @@
       "variant": "E 450 4MATIC (Mild Hybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super Plus",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 17.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 280.0,
         "battery_usable_kwh": null,
@@ -53747,19 +53655,12 @@
         "gross_vehicle_weight_kg": 2585.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 17.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:e-at-450-381-mhev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 280.0,
@@ -53879,7 +53780,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53889,7 +53790,7 @@
       "variant": "EQS 450+",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -53978,7 +53879,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -53988,7 +53889,7 @@
       "variant": "EQS 500 4MATIC",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -54077,7 +53978,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54087,7 +53988,7 @@
       "variant": "EQS 580 4MATIC",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -54176,7 +54077,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54186,12 +54087,12 @@
       "variant": "180 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 100.0,
         "battery_usable_kwh": null,
@@ -54207,19 +54108,12 @@
         "gross_vehicle_weight_kg": 2250.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-180-156-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 100.0,
@@ -54261,7 +54155,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54271,12 +54165,12 @@
       "variant": "200 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 120.0,
         "battery_usable_kwh": null,
@@ -54292,19 +54186,12 @@
         "gross_vehicle_weight_kg": 2250.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 120.0,
@@ -54346,7 +54233,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54356,12 +54243,12 @@
       "variant": "200 4MATIC (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 120.0,
         "battery_usable_kwh": null,
@@ -54377,19 +54264,12 @@
         "gross_vehicle_weight_kg": 2320.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-200-184-hev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 120.0,
@@ -54431,7 +54311,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54441,12 +54321,12 @@
       "variant": "220 (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 140.0,
         "battery_usable_kwh": null,
@@ -54462,19 +54342,12 @@
         "gross_vehicle_weight_kg": 2250.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev"
-        },
         {
           "field": "combustion_power_kw",
           "value": 140.0,
@@ -54516,7 +54389,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.ice-petrol",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54526,12 +54399,12 @@
       "variant": "220 4MATIC (Vollhybrid)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 22.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": 140.0,
         "battery_usable_kwh": null,
@@ -54547,19 +54420,12 @@
         "gross_vehicle_weight_kg": 2320.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive",
         "combustion_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive",
         "wltp_consumption_l_100km": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive",
         "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive"
       },
       "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 22.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:gla-at-220-211-hev-xdrive"
-        },
         {
           "field": "combustion_power_kw",
           "value": 140.0,
@@ -54601,7 +54467,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54611,7 +54477,7 @@
       "variant": "GLA 200 elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -54700,7 +54566,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54710,7 +54576,7 @@
       "variant": "GLA 250 elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -54864,7 +54730,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -54874,7 +54740,7 @@
       "variant": "GLA 350 4MATIC elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -55219,7 +55085,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -55229,7 +55095,7 @@
       "variant": "GLC 250 elektrisch (mit EQ Technologie)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -55318,7 +55184,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -55328,7 +55194,7 @@
       "variant": "GLC 300 4MATIC elektrisch",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -55417,7 +55283,7 @@
       "identifiers": []
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Mercedes-Benz",
       "make_slug": "mercedes-benz",
@@ -55427,7 +55293,7 @@
       "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -58752,7 +58618,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -58762,7 +58628,7 @@
       "variant": "START Electric 156",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -58867,7 +58733,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -58877,7 +58743,7 @@
       "variant": "Ultimate Electric 156",
       "trim": "Ultimate",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -59436,7 +59302,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -59446,7 +59312,7 @@
       "variant": "GSE GSE 281",
       "trim": "GSE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -59541,7 +59407,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -59551,7 +59417,7 @@
       "variant": "START Electric e-136",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -59646,7 +59512,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -59656,7 +59522,7 @@
       "variant": "START Electric e-156",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -59744,7 +59610,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -59754,7 +59620,7 @@
       "variant": "ULTIMATE Electric e-136",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -59849,7 +59715,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -59859,7 +59725,7 @@
       "variant": "ULTIMATE Electric e-156",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -60513,7 +60379,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -60523,7 +60389,7 @@
       "variant": "EDITION Electric 113 Extended",
       "trim": "EDITION",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -60632,7 +60498,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -60642,7 +60508,7 @@
       "variant": "START Electric 113",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -60751,7 +60617,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -60761,7 +60627,7 @@
       "variant": "ULTIMATE Electric 113",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -61311,7 +61177,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -61321,7 +61187,7 @@
       "variant": "EDITION Electric 213",
       "trim": "EDITION",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -61402,7 +61268,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -61412,7 +61278,7 @@
       "variant": "EDITION Electric 325 AWD",
       "trim": "EDITION",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -61584,7 +61450,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -61594,7 +61460,7 @@
       "variant": "START Electric 231 Long Range",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -61759,7 +61625,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -61769,7 +61635,7 @@
       "variant": "ULTIMATE Electric 213",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -61850,7 +61716,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -61860,7 +61726,7 @@
       "variant": "ULTIMATE Electric 231 Long Range",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -62264,7 +62130,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -62274,7 +62140,7 @@
       "variant": "GSE GSE 281",
       "trim": "GSE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -62453,7 +62319,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -62463,7 +62329,7 @@
       "variant": "START Electric 156",
       "trim": "START",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -62642,7 +62508,7 @@
       "identifiers": []
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Opel",
       "make_slug": "opel",
@@ -62652,7 +62518,7 @@
       "variant": "ULTIMATE Electric 156",
       "trim": "ULTIMATE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -62891,7 +62757,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.elektrizitaet",
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -62901,7 +62767,7 @@
       "variant": "STYLE Elektromotor 156",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -63422,7 +63288,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.elektrizitaet",
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -63432,7 +63298,7 @@
       "variant": "STYLE ELEKTRO 156",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -63749,7 +63615,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -63759,7 +63625,7 @@
       "variant": "GT PLUS Elektromotor 156",
       "trim": "GT PLUS",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -63840,7 +63706,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -63850,7 +63716,7 @@
       "variant": "STYLE Elektromotor 136",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -64071,7 +63937,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -64081,7 +63947,7 @@
       "variant": "GT EXCLUSIVE ELEKTRO 156",
       "trim": "GT EXCLUSIVE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -64148,7 +64014,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -64158,7 +64024,7 @@
       "variant": "STYLE ELEKTRO 136",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -64607,7 +64473,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -64617,7 +64483,7 @@
       "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
       "trim": "ALLURE Plus",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -64684,7 +64550,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -64694,7 +64560,7 @@
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "trim": "ALLURE Plus",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -64768,7 +64634,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -64778,7 +64644,7 @@
       "variant": "STYLE Elektromotor 210",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -66896,7 +66762,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -66906,7 +66772,7 @@
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "trim": "ALLURE Plus",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -66980,7 +66846,7 @@
       "identifiers": []
     },
     {
-      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.elektrizitaet",
+      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Peugeot",
       "make_slug": "peugeot",
@@ -66990,7 +66856,7 @@
       "variant": "STYLE Elektromotor 210",
       "trim": "STYLE",
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -69237,7 +69103,7 @@
       "variant": "Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -76485,7 +76351,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.strom",
+      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76495,7 +76361,7 @@
       "variant": "BEV 140 kW (190 PS) Heck ( 60)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -76549,7 +76415,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.strom",
+      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76559,7 +76425,7 @@
       "variant": "BEV 210 kW (286 PS) Heck ( 85)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -76613,7 +76479,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.strom",
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76623,7 +76489,7 @@
       "variant": "BEV 220 kW (299 PS) Allrad ( 85x)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -76682,7 +76548,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.strom",
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -76692,7 +76558,7 @@
       "variant": "BEV 250 kW (340 PS) Allrad ( RS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -79390,7 +79256,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -79400,7 +79266,7 @@
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -79454,7 +79320,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -79464,7 +79330,7 @@
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -79518,7 +79384,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -79528,7 +79394,7 @@
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -79587,7 +79453,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -79597,7 +79463,7 @@
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -80436,7 +80302,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80446,7 +80312,7 @@
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -80500,7 +80366,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80510,7 +80376,7 @@
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -80564,7 +80430,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80574,7 +80440,7 @@
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -80633,7 +80499,7 @@
       "identifiers": []
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Skoda",
       "make_slug": "skoda",
@@ -80643,7 +80509,7 @@
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -101256,7 +101122,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -101266,7 +101132,7 @@
       "variant": "Neo 125 kW - 50 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -101329,7 +101195,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -101339,7 +101205,7 @@
       "variant": "Neo 140 kW - 58 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -101402,7 +101268,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -101412,7 +101278,7 @@
       "variant": "Neo 170 kW - 79 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -102000,7 +101866,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.elektrizitaet",
+      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -102010,7 +101876,7 @@
       "variant": "GTX 4MOTION 250 kW - 86 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
@@ -102073,7 +101939,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -102083,7 +101949,7 @@
       "variant": "Pro 210 kW - 77 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -102146,7 +102012,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -102156,7 +102022,7 @@
       "variant": "Pro S 210 kW - 86 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
@@ -102219,7 +102085,7 @@
       "identifiers": []
     },
     {
-      "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "Volkswagen",
       "make_slug": "volkswagen",
@@ -102229,7 +102095,7 @@
       "variant": "Pure 150 kW - 59 kWh",
       "trim": null,
       "model_year": null,
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
