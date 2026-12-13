@@ -4037,6 +4037,13 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
                 _dup = any(m.get("price_value") == _hmo["price_value"] and m.get("price_date") == _hmo["price_date"] and m.get("kind") == "historical" for m in _mos)
                 if not _dup:
                     _mos.append(_hmo)
+        # price-outdated (still sold, needs current price)
+        for _cid in (_dig19.get("price_outdated_configs") or []):
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _cfg["market_status"] = "price_outdated"
+            _cfg["market_status_reason"] = "price outdated, needs a current price"
 
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts

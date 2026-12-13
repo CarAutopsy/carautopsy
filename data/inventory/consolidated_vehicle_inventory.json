@@ -27632,8 +27632,8 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
       "identifiers": [],
-      "market_status": "used_market_only",
-      "market_status_reason": "model discontinued; no current new price"
+      "market_status": "price_outdated",
+      "market_status_reason": "price outdated, needs a current price"
     },
     {
       "config_id": "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel",
@@ -27718,8 +27718,8 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
       "identifiers": [],
-      "market_status": "used_market_only",
-      "market_status_reason": "model discontinued; no current new price"
+      "market_status": "price_outdated",
+      "market_status_reason": "price outdated, needs a current price"
     },
     {
       "config_id": "fiat.ulysse.basis-l2-2-2-diesel-180-s-s-8-stufen-automatik.fwd.ice-diesel",

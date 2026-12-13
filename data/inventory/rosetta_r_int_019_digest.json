@@ -4,7 +4,8 @@
   "independent_of_submitter": true,
   "summary": {
     "xpeng_prices_ingested": 7,
-    "used_market_only_configs": 4,
+    "used_market_only_configs": 2,
+    "price_outdated_configs": 2,
     "historical_prices": 2
   },
   "enrichments": [
@@ -258,10 +259,12 @@
     }
   ],
   "used_market_configs": [
-    "fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
-    "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel",
     "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
     "tesla.model-y.pre-juniper.long-range-awd.bev"
+  ],
+  "price_outdated_configs": [
+    "fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
+    "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel"
   ],
   "price_lock": {
     "until": "first 2027 XPeng AT price list",

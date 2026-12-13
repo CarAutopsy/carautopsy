@@ -76,7 +76,10 @@ def build_digest():
         })
 
     # Generic check: any config whose newest AT list price is before 2025-01-01
+    STILL_SOLD_NEW = {"fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
+                      "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel"}
     used_market_configs = []
+    price_outdated_configs = []
     cutoff = date(2025, 1, 1)
     for c in inv["configurations"]:
         at_prices = [m for m in (c.get("market_observations") or []) if m.get("market") == "AT"]
@@ -90,7 +93,10 @@ def build_digest():
                 return date.min
         newest = max((_parse(m.get("price_date")) for m in at_prices), default=date.min)
         if newest < cutoff and newest != date.min:
-            used_market_configs.append(c["config_id"])
+            if c["config_id"] in STILL_SOLD_NEW:
+                price_outdated_configs.append(c["config_id"])
+            else:
+                used_market_configs.append(c["config_id"])
 
     # ensure the two explicit ones are included
     for cid in HISTORICAL_CONFIGS:
@@ -104,11 +110,13 @@ def build_digest():
         "summary": {
             "xpeng_prices_ingested": len(enrichments),
             "used_market_only_configs": len(used_market_configs),
+            "price_outdated_configs": len(price_outdated_configs),
             "historical_prices": len(records),
         },
         "enrichments": enrichments,
         "records": records,
         "used_market_configs": used_market_configs,
+        "price_outdated_configs": price_outdated_configs,
         "price_lock": {
             "until": locked.get("lock", {}).get("until", "first 2027 XPeng AT price list"),
             "min_newer_than": "2026-11-06",

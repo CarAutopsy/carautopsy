@@ -73,12 +73,12 @@ class RInt019Tests(unittest.TestCase):
                       self.digest.get("used_market_configs", []))
 
     def test_generic_check_catches_old_prices(self):
-        # Fiat Tipo configs with 2024 prices should be flagged
+        # Fiat Tipo configs with 2024 prices are still sold new -> price_outdated, not used_market_only
         for cid in ("fiat.tipo.1-6-turbodiesel-130.fwd.ice-diesel",
                     "fiat.tipo.city-1-6-turbodiesel-130.fwd.ice-diesel"):
             cfg = self.by_id.get(cid)
             if cfg is not None:
-                self.assertEqual(cfg.get("market_status"), "used_market_only")
+                self.assertEqual(cfg.get("market_status"), "price_outdated")
 
 
 if __name__ == "__main__":
