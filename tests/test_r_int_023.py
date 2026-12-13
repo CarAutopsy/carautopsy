@@ -43,6 +43,7 @@ class RInt023Tests(unittest.TestCase):
         x1 = "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev"
         cfg = self.by_id[x1]
         self.assertEqual(cfg.get("market_status"), "quarantined")
+        self.assertNotEqual(cfg.get("powertrain"), "BEV")
         clio = "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
         self.assertEqual(self.by_id[clio].get("powertrain"), "ICE Petrol")
 

@@ -4049,7 +4049,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     if _x1 in _by_id:
         _by_id[_x1].setdefault("quarantine_notices", []).append({"source_id": "R-INT-023", "reason": "mixed two cars in one row"})
         _by_id[_x1]["market_status"] = "quarantined"
-        _by_id[_x1]["powertrain"] = "BEV"
+        _by_id[_x1]["powertrain"] = None
     # Renault Clio Petrol row labelled BEV -> ICE Petrol
     _clio = "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
     if _clio in _by_id:

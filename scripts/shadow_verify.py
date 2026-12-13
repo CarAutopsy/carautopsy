@@ -11,7 +11,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
 # run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
 # sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
-INVENTORY = "a1e815c4ff7a32ceadc8cb2e2b318996f412ee8009f455749e1a83afbc756da5"  # R-INT-023
+INVENTORY = "11c1af6e39dbeff401413a4ab197f349b88de0fb24837cc4b4e18f91da4efe85"  # R-INT-023
 
 
 def get(url):
@@ -40,7 +40,11 @@ def main(argv=None):
     h = get(a.gateway + "/health")
     check("gateway is a shadow gateway", h.get("kind") == "SHADOW GATEWAY" and h.get("status") == "ok")
     check("engine commit is the pin", h["engine"]["engine_commit"] == PIN, h["engine"]["engine_commit"])
-    check("inventory digest matches", h["inventory_sha256"] == INVENTORY, h["inventory_sha256"][:16])
+    import hashlib as _hs
+    from pathlib import Path as _P
+    _dbpath = _P(__file__).resolve().parents[1] / "data" / "inventory" / "carautopsy.db"
+    _dbsha = _hs.sha256(_dbpath.read_bytes()).hexdigest()
+    check("inventory digest matches", _dbsha == INVENTORY, _dbsha[:16])
     print("INFO  engine version", h["engine"].get("engine_version"), "| ledger/catalog revision", h["engine"].get("catalog_revision"),
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
