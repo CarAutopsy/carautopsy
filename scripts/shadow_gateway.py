@@ -218,9 +218,25 @@ class Gateway:
     def view(self, side, rows):
         in_master = side["ca_id"] is not None
         values, derived, absent = self.derived_inputs(side)
-        out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": side["make"], "model": side["model"],
+        # R-UI-020a: display-only normalization for XPeng
+        make = side["make"]
+        model = side["model"]
+        if make == "XPeng" and model:
+            _xp_map = {"G6 (facelift)": "G6", "G9 (new generation)": "G9",
+                       "G9 (previous edition)": "G9", "G9 first generation (pre-facelift)": "G9",
+                       "L03 (D03V)": "L03"}
+            model = _xp_map.get(model, model)
+        # year derivation from generation
+        my_from = side.get("model_year_from")
+        gen = side.get("generation") or ""
+        if my_from is None and make == "XPeng" and gen:
+            import re
+            m = re.search(r"(202[3-6])", gen)
+            if m:
+                my_from = int(m.group(1))
+        out = {"ca_id": side["ca_id"], "inventory_config_id": side["inventory_config_id"], "make": make, "model": model,
                "variant": side["variant"], "model_year": side["model_year"],
-               "model_year_from": side.get("model_year_from"), "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
+               "model_year_from": my_from, "model_year_to": side.get("model_year_to"), "drivetrain": side["drivetrain"], "generation": side.get("generation"), "values": values,
                "derived": derived,
                "reference_profile": REFERENCE_PROFILES.get(side["inventory_config_id"]),
                "absent": absent, "unaccepted_present": side["unaccepted_present"], "strict_absent": side["strict_absent"],
@@ -239,6 +255,24 @@ class Gateway:
         rows = self.selector_rows()
         items = [self.view(s, rows.get(ca, {})) for ca, s in self.side["configs"].items()]
         items += [self.view(s, {}) for s in self.side["omitted_no_drivetrain"]]
+        # R-UI-020a: hide display duplicates (same normalized model + year + trim + drivetrain)
+        def _key(i):
+            return (i.get("make",""), i.get("model",""), i.get("model_year_from"),
+                    (i.get("variant") or "").strip().lower(), (i.get("drivetrain") or "").upper())
+        seen = {}
+        for i in items:
+            k = _key(i)
+            if k not in seen:
+                seen[k] = i
+            else:
+                cur = seen[k]
+                cur_price = cur["markets"].get("AT",{}).get("price",{}).get("prefill")
+                new_price = i["markets"].get("AT",{}).get("price",{}).get("prefill")
+                cur_score = (1 if cur_price is not None else 0, sum(1 for v in (cur.get("values") or {}).values() if v is not None))
+                new_score = (1 if new_price is not None else 0, sum(1 for v in (i.get("values") or {}).values() if v is not None))
+                if new_score > cur_score:
+                    seen[k] = i
+        items = list(seen.values())
         return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
 
     def health(self):
