@@ -12,7 +12,8 @@ sys.path[:0] = [str(Path(__file__).resolve().parent)]
 import shadow_pack  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
-PRIORITY = {"tesla": 1, "xpeng": 2, "byd": 3, "omoda": 4, "jaecoo": 5}
+PRIORITY = {"tesla": 1, "xpeng": 2, "byd": 3, "omoda": 4, "jaecoo": 5,
+            "renault": 6, "skoda": 7, "volkswagen": 8, "bmw": 9, "mercedes-benz": 10}  # R-INT-023: EU5 brands enter the shadow workspace
 GROSS = shadow_pack.GROSS_LIST
 STRICT_FIELDS = ["own weight (statutory Eigengewicht)", "maximum permissible mass", "continuous power (30-minute rating)",
                  "real-world (measured) consumption", "CO2 (WLTP)"]
@@ -82,7 +83,7 @@ def build(work: Path, inventory: Path | None = None) -> dict:
             "note": "Names only. No value was invented, no operator assumption promoted, nothing verified.",
             "common": {"needed_for_strict_verification": STRICT_FIELDS,
                        "registry_state": "evidence artifact registry empty; the pinned register accepts 0 fields; every identifier table in the inventory snapshot is empty"},
-            "country_statutory_requirements": COUNTRY, "priority_order": ["Tesla", "XPeng", "BYD", "OMODA", "JAECOO"], "queue": queue}
+            "country_statutory_requirements": COUNTRY, "priority_order": ["Tesla", "XPeng", "BYD", "OMODA", "JAECOO", "Renault", "Skoda", "Volkswagen", "BMW", "Mercedes-Benz"], "queue": queue}
 
 
 def main(argv=None):

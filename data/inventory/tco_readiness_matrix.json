@@ -1,137 +1,155 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1351,
+  "total_configurations": 1349,
   "counts_by_segment": {
-    "European commercial": 1161,
+    "European commercial": 1159,
     "Historical research": 179,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 190,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1079,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1070,
     "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 72
+    "TCO_READY_DE": 79
   },
   "tco_ready_by_powertrain": {
-    "BEV": 77,
+    "BEV": 84,
     "HEV": 4,
     "ICE": 1
   },
   "entries": [
     {
-      "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.bev",
       "make": "Abarth",
       "model": "500e",
       "variant": "Cabrio Elettrica 42,2 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.bev",
       "make": "Abarth",
       "model": "500e",
       "variant": "Hatchback Elettrica 42,2 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev",
       "make": "Abarth",
       "model": "500e",
       "variant": "TURISMO (Cabrio) Elettrica 42,2 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.elektrizitaet",
+      "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev",
       "make": "Abarth",
       "model": "500e",
       "variant": "TURISMO (Hatchback) Elettrica 42,2 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "abarth.600e.competizione-elettrica-54-kwh.elektrizitaet",
+      "config_id": "abarth.600e.competizione-elettrica-54-kwh.bev",
       "make": "Abarth",
       "model": "600e",
       "variant": "COMPETIZIONE Elettrica 54 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "abarth.600e.turismo-elettrica-54-kwh.elektrizitaet",
+      "config_id": "abarth.600e.turismo-elettrica-54-kwh.bev",
       "make": "Abarth",
       "model": "600e",
       "variant": "TURISMO Elettrica 54 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -179,11 +197,11 @@
       ]
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev",
       "make": "Alfa Romeo",
       "model": "Junior",
       "variant": "Elettrica 115 kW (156 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -191,18 +209,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev",
       "make": "Alfa Romeo",
       "model": "Junior",
       "variant": "Elettrica 280 Veloce 207 kW (280 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -210,48 +232,60 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.bev",
       "make": "Alfa Romeo",
       "model": "Junior",
       "variant": "Elettrica 54 kWh 115 kW (156 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.elektrizitaet",
+      "config_id": "alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.bev",
       "make": "Alfa Romeo",
       "model": "Junior",
       "variant": "Elettrica Veloce 207 kW (280 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -2825,7 +2859,7 @@
       "make": "BMW",
       "model": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
       "variant": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
-      "powertrain": "BEV",
+      "powertrain": null,
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -2833,15 +2867,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ]
     },
     {
@@ -3176,7 +3206,6 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
@@ -3263,7 +3292,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -3302,14 +3330,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3349,7 +3373,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -3366,21 +3389,14 @@
       "variant": "Comfort (60.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
@@ -3394,7 +3410,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -3534,16 +3549,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -3558,14 +3567,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3581,14 +3586,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3647,15 +3648,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3671,15 +3669,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3767,14 +3761,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3813,7 +3803,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -3836,15 +3825,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3884,15 +3868,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -4151,41 +4130,45 @@
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektro 113 Standard Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektro 113 Urban Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -4212,11 +4195,11 @@
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "MAX Elektromotor 113 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4224,10 +4207,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4251,11 +4238,11 @@
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "OUTDOOR Elektromotor 113 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4263,18 +4250,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4282,18 +4273,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektromotor 113 Urban-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4301,10 +4296,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4437,22 +4436,24 @@
       ]
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 Aircross",
       "variant": "MAX Elektro 113 Extended Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -4510,11 +4511,11 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 Aircross",
       "variant": "MAX Elektromotor 113 Extended-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4522,18 +4523,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 Aircross",
       "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4541,10 +4544,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -4570,11 +4575,11 @@
       ]
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.bev",
       "make": "Citroen",
       "model": "C4 / e-C4",
       "variant": "MAX Elektromotor 156 Extended-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4582,10 +4587,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4611,11 +4620,11 @@
       ]
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C4 / e-C4",
       "variant": "PLUS Elektromotor 136 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4623,18 +4632,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev",
       "make": "Citroen",
       "model": "C4 / e-C4",
       "variant": "PLUS Elektromotor 156 Extended-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4642,18 +4655,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.elektrizitaet",
+      "config_id": "citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C4 / e-C4",
       "variant": "YOU Elektromotor 136 Standard-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4661,10 +4678,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4722,11 +4743,11 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
       "variant": "PLUS Elektromotor 230 Long-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4734,10 +4755,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4763,11 +4788,11 @@
       ]
     },
     {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.elektrizitaet",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
       "variant": "YOU Elektromotor 210 Komfort-Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4775,10 +4800,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -4827,11 +4856,11 @@
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4839,19 +4868,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4859,19 +4892,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.strom",
+      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev",
       "make": "Cupra",
       "model": "Born",
       "variant": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -4879,11 +4916,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -5193,11 +5234,11 @@
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.strom",
+      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5205,19 +5246,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5225,19 +5270,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.strom",
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev",
       "make": "Cupra",
       "model": "Tavascan",
       "variant": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5245,19 +5294,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.bev",
       "make": "DS Automobiles",
       "model": "DS 3",
       "variant": "E-TENSE 115 kW (156 PS) 54 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5265,10 +5318,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -5319,22 +5376,26 @@
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-3.pallas-e-tense-pallas-startpreis.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-3.pallas-e-tense-pallas-startpreis.fwd.bev",
       "make": "DS Automobiles",
       "model": "DS 3",
       "variant": "PALLAS E-TENSE (Pallas, Startpreis)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -5383,11 +5444,11 @@
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.bev",
       "make": "DS Automobiles",
       "model": "DS N°4",
       "variant": "E-TENSE (Motorleistung nicht ausgewiesen)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5395,10 +5456,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -5425,11 +5490,11 @@
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev",
       "make": "DS Automobiles",
       "model": "DS N°7",
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5437,18 +5502,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev",
       "make": "DS Automobiles",
       "model": "DS N°7",
       "variant": "E-TENSE FWD 169 kW (230 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5456,18 +5525,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.bev",
       "make": "DS Automobiles",
       "model": "DS N°7",
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5475,10 +5548,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -5529,11 +5606,11 @@
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.bev",
       "make": "DS Automobiles",
       "model": "DS N°8",
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5541,18 +5618,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev",
       "make": "DS Automobiles",
       "model": "DS N°8",
       "variant": "E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5560,18 +5641,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev",
       "make": "DS Automobiles",
       "model": "DS N°8",
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5579,18 +5664,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "ds-automobiles.ds-n-8.pallas-e-tense-fwd-standard-range-pallas-aktionspreis.elektrizitaet",
+      "config_id": "ds-automobiles.ds-n-8.pallas-e-tense-fwd-standard-range-pallas-aktionspreis.bev",
       "make": "DS Automobiles",
       "model": "DS N°8",
       "variant": "PALLAS E-TENSE FWD Standard Range (Pallas, Aktionspreis)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -5598,11 +5687,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -6637,11 +6730,11 @@
       ]
     },
     {
-      "config_id": "fiat.500.3-1-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.3-1-elettrica-23-8-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "3+1 Elettrica 23,8 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6649,18 +6742,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "fiat.500.3-1-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "3+1 Elettrica 42 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6668,18 +6763,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Cabrio Elettrica 23,8 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6687,18 +6784,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "fiat.500.cabrio-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Cabrio Elettrica 42 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6706,18 +6805,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "fiat.500.limousine-elettrica-23-8-kwh.elektrizitaet",
+      "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 23,8 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6725,18 +6826,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "fiat.500.limousine-elettrica-42-kwh.elektrizitaet",
+      "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 42 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6744,10 +6847,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -6817,11 +6922,11 @@
       ]
     },
     {
-      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.elektrizitaet",
+      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
       "make": "Fiat",
       "model": "600",
       "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -6829,10 +6934,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -6984,22 +7093,23 @@
       ]
     },
     {
-      "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.elektrizitaet",
+      "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
       "make": "Fiat",
       "model": "Doblo",
       "variant": "e- Kastenwagen L1 E-Antrieb 100 kW (e- )",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -7095,60 +7205,69 @@
       ]
     },
     {
-      "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "ICON Elektro 44 kWh LFP",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "LA PRIMA Elektro 44 kWh LFP",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.elektrizitaet",
+      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "POP Elektro 44 kWh LFP",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -10300,7 +10419,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -10465,22 +10583,24 @@
       ]
     },
     {
-      "config_id": "jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.elektrizitaet",
+      "config_id": "jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.bev",
       "make": "Jeep",
       "model": "Avenger",
       "variant": "Elektro 54 kWh 115 kW (156 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -10553,60 +10673,72 @@
       ]
     },
     {
-      "config_id": "jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.bev",
       "make": "Jeep",
       "model": "Compass",
       "variant": "Elektro 74 kWh 157 kW (213 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.bev",
       "make": "Jeep",
       "model": "Compass",
       "variant": "Elektro 96 kWh 170 kW (231 PS) FWD",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.elektrizitaet",
+      "config_id": "jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.bev",
       "make": "Jeep",
       "model": "Compass",
       "variant": "Elektro 96 kWh AWD 276 kW (375 PS)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -11635,11 +11767,11 @@
       ]
     },
     {
-      "config_id": "lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.elektrizitaet",
+      "config_id": "lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.bev",
       "make": "Lancia",
       "model": "Ypsilon",
       "variant": "Elettrica 156pk 54 kWh 115 kW (156 pk)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -11647,19 +11779,21 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
-      "config_id": "lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.elektrizitaet",
+      "config_id": "lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.bev",
       "make": "Lancia",
       "model": "Ypsilon",
       "variant": "HF Elettrica HF 280pk 54 kWh 207 kW (280 pk)",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -11667,11 +11801,13 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -12627,11 +12763,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.super-strom",
+      "config_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.fwd.phev",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 250 e (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12639,19 +12775,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.super",
+      "config_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.fwd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 180 (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12659,11 +12796,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -12688,11 +12826,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.super",
+      "config_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.fwd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 200 (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12700,11 +12838,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -12729,11 +12868,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.awd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 220 4MATIC (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12741,11 +12880,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -12770,11 +12910,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.awd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "A-Klasse",
       "variant": "A 250 4MATIC (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12782,19 +12922,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.rwd.phev",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 e (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12802,19 +12943,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.awd.phev",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 e 4MATIC (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12822,19 +12964,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.awd.phev",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 400 e 4MATIC (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12842,19 +12985,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.rwd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 200 (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12862,11 +13006,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -12891,11 +13036,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.rwd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12903,19 +13048,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.awd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 250 4MATIC (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12923,11 +13069,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -12973,11 +13120,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.super",
+      "config_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.rwd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "C-Klasse Limousine",
       "variant": "C 300 (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -12985,11 +13132,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -13047,11 +13195,11 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 180 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13059,19 +13207,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 200 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13079,19 +13228,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.awd.hev",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 200 4MATIC (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13099,19 +13249,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 220 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13119,19 +13270,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.awd.hev",
       "make": "Mercedes-Benz",
       "model": "CLA Limousine",
       "variant": "CLA 220 4MATIC (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13139,19 +13291,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 200 elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13159,19 +13312,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 250 elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13179,19 +13332,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
       "make": "Mercedes-Benz",
       "model": "CLA elektrisch",
       "variant": "CLA 350 4MATIC elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13199,11 +13352,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
@@ -13249,11 +13402,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.rwd.phev",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 e (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13261,19 +13414,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.phev",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 300 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
-      "powertrain": "Super/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13281,19 +13435,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.super-plus-strom",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.awd.phev",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 400 e 4MATIC mit EQ Hybrid Technologie (Plug-In Hybrid)",
-      "powertrain": "Super Plus/Strom",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13301,19 +13456,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.super",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.awd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 200 4MATIC (Mild Hybrid)",
-      "powertrain": "Super",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13321,11 +13477,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -13392,11 +13549,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.super-plus",
+      "config_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.awd.ice-petrol",
       "make": "Mercedes-Benz",
       "model": "E-Klasse Limousine",
       "variant": "E 450 4MATIC (Mild Hybrid)",
-      "powertrain": "Super Plus",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13404,11 +13561,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -13433,11 +13591,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 450+",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13445,19 +13603,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 500 4MATIC",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13465,19 +13623,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.strom",
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
       "make": "Mercedes-Benz",
       "model": "EQS Limousine",
       "variant": "EQS 580 4MATIC",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13485,19 +13643,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.180-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "180 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13505,19 +13663,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.200-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "200 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13525,19 +13684,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.gla.200-4matic-vollhybrid.awd.hev",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "200 4MATIC (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13545,19 +13705,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.super",
+      "config_id": "mercedes-benz.gla.220-vollhybrid.fwd.hev",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "220 (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13565,19 +13726,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.super",
+      "config_id": "mercedes-benz.gla.220-4matic-vollhybrid.awd.hev",
       "make": "Mercedes-Benz",
       "model": "GLA",
       "variant": "220 4MATIC (Vollhybrid)",
-      "powertrain": "Super",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13585,19 +13747,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 200 elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13605,19 +13768,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 250 elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13625,19 +13788,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
       "make": "Mercedes-Benz",
       "model": "GLA elektrisch",
       "variant": "GLA 350 4MATIC elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13645,11 +13808,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
@@ -13741,11 +13904,11 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 250 elektrisch (mit EQ Technologie)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13753,19 +13916,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 300 4MATIC elektrisch",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13773,19 +13936,19 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.strom",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
       "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13793,11 +13956,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
+        "de_eur_price"
       ]
     },
     {
@@ -14546,11 +14709,11 @@
       ]
     },
     {
-      "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev",
       "make": "Opel",
       "model": "Astra",
       "variant": "START Electric 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14558,18 +14721,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.bev",
       "make": "Opel",
       "model": "Astra",
       "variant": "Ultimate Electric 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14577,10 +14744,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -14692,11 +14863,11 @@
       ]
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
       "variant": "GSE GSE 281",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14704,18 +14875,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
       "variant": "START Electric e-136",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14723,18 +14896,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
       "variant": "START Electric e-156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14742,18 +14917,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
       "variant": "ULTIMATE Electric e-136",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14761,18 +14940,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.elektrizitaet",
+      "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
       "variant": "ULTIMATE Electric e-156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -14780,10 +14961,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -14962,61 +15147,58 @@
       ]
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.bev",
       "make": "Opel",
       "model": "Frontera",
       "variant": "EDITION Electric 113 Extended",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "supported_powertrain"
-      ]
+      "missing_de_fields": []
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
       "make": "Opel",
       "model": "Frontera",
       "variant": "START Electric 113",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "supported_powertrain"
-      ]
+      "missing_de_fields": []
     },
     {
-      "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.elektrizitaet",
+      "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.bev",
       "make": "Opel",
       "model": "Frontera",
       "variant": "ULTIMATE Electric 113",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "supported_powertrain"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.frontera.b-seit-2024.start-1-2-di-turbo-100.fwd.ice-petrol",
@@ -15129,11 +15311,11 @@
       ]
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
       "make": "Opel",
       "model": "Grandland",
       "variant": "EDITION Electric 213",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15141,18 +15323,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.bev",
       "make": "Opel",
       "model": "Grandland",
       "variant": "EDITION Electric 325 AWD",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15160,10 +15344,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15187,11 +15373,11 @@
       ]
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
       "make": "Opel",
       "model": "Grandland",
       "variant": "START Electric 231 Long Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15199,10 +15385,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15226,11 +15414,11 @@
       ]
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.bev",
       "make": "Opel",
       "model": "Grandland",
       "variant": "ULTIMATE Electric 213",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15238,18 +15426,20 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.elektrizitaet",
+      "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
       "make": "Opel",
       "model": "Grandland",
       "variant": "ULTIMATE Electric 231 Long Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15257,10 +15447,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15346,11 +15538,11 @@
       ]
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
       "make": "Opel",
       "model": "Mokka",
       "variant": "GSE GSE 281",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15358,10 +15550,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15385,11 +15579,11 @@
       ]
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.bev",
       "make": "Opel",
       "model": "Mokka",
       "variant": "START Electric 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15397,10 +15591,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15424,11 +15620,11 @@
       ]
     },
     {
-      "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.elektrizitaet",
+      "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
       "make": "Opel",
       "model": "Mokka",
       "variant": "ULTIMATE Electric 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15436,10 +15632,12 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15482,11 +15680,11 @@
       ]
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.elektrizitaet",
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
       "make": "Peugeot",
       "model": "2008 / E-2008",
       "variant": "STYLE Elektromotor 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15494,10 +15692,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15607,22 +15809,26 @@
       ]
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.elektrizitaet",
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
       "make": "Peugeot",
       "model": "2008 / E-2008",
       "variant": "STYLE ELEKTRO 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15706,11 +15912,11 @@
       ]
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "GT PLUS Elektromotor 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15718,18 +15924,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "STYLE Elektromotor 136",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15737,10 +15947,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15790,41 +16004,49 @@
       ]
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "GT EXCLUSIVE ELEKTRO 156",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.elektrizitaet",
+      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "STYLE ELEKTRO 136",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -15953,11 +16175,11 @@
       ]
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
       "make": "Peugeot",
       "model": "3008 / E-3008",
       "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15965,18 +16187,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
       "make": "Peugeot",
       "model": "3008 / E-3008",
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -15984,18 +16210,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.elektrizitaet",
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
       "make": "Peugeot",
       "model": "3008 / E-3008",
       "variant": "STYLE Elektromotor 210",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -16003,10 +16233,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -16512,11 +16746,11 @@
       ]
     },
     {
-      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.elektrizitaet",
+      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
       "make": "Peugeot",
       "model": "5008 / E-5008",
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -16524,18 +16758,22 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.elektrizitaet",
+      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
       "make": "Peugeot",
       "model": "5008 / E-5008",
       "variant": "STYLE Elektromotor 210",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -16543,10 +16781,14 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -17126,7 +17368,7 @@
       "make": "Renault",
       "model": "Clio",
       "variant": "Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
-      "powertrain": "BEV",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -17134,15 +17376,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -18941,11 +19183,11 @@
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.strom",
+      "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.bev",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 140 kW (190 PS) Heck ( 60)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -18953,19 +19195,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.strom",
+      "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 210 kW (286 PS) Heck ( 85)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -18973,19 +19219,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.strom",
+      "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 220 kW (299 PS) Allrad ( 85x)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -18993,19 +19243,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.strom",
+      "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
       "make": "Skoda",
       "model": "Elroq",
       "variant": "BEV 250 kW (340 PS) Allrad ( RS)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19013,11 +19267,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -19034,7 +19292,6 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
@@ -19083,26 +19340,6 @@
       ]
     },
     {
-      "config_id": "skoda.elroq-85-77-kwh-net-82-kwh-gross-nmc-210-kw-peak-my2026.standard.unknown",
-      "make": "Skoda",
-      "model": "Elroq 85 (77 kWh net / 82 kWh gross NMC, 210 kW peak, MY2026)",
-      "variant": "Standard",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
       "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
       "make": "Skoda",
       "model": "Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026)",
@@ -19114,34 +19351,13 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
-      "make": "Skoda",
-      "model": "Elroq 85 (77 kWh net, 210 kW peak / 89 kW 30-min, MY2026)",
-      "variant": "Standard",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
       ]
     },
     {
@@ -19592,11 +19808,11 @@
       ]
     },
     {
-      "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19604,19 +19820,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19624,19 +19844,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19644,19 +19868,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19664,11 +19892,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -19905,11 +20137,11 @@
       ]
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19917,19 +20149,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19937,19 +20173,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19957,19 +20197,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
-      "powertrain": "Strom",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -19977,11 +20221,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -24099,7 +24347,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -24437,9 +24684,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
@@ -24463,7 +24708,6 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
@@ -25777,11 +26021,11 @@
       ]
     },
     {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.3",
       "variant": "Neo 125 kW - 50 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25789,19 +26033,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.3",
       "variant": "Neo 140 kW - 58 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25809,19 +26057,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.3",
       "variant": "Neo 170 kW - 79 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25829,11 +26081,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -25980,11 +26236,11 @@
       ]
     },
     {
-      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.elektrizitaet",
+      "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
       "make": "Volkswagen",
       "model": "ID.7",
       "variant": "GTX 4MOTION 250 kW - 86 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25992,19 +26248,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.7",
       "variant": "Pro 210 kW - 77 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -26012,19 +26272,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.7",
       "variant": "Pro S 210 kW - 86 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -26032,19 +26296,23 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
-      "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.elektrizitaet",
+      "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.7",
       "variant": "Pure 150 kW - 59 kWh",
-      "powertrain": "Elektrizitaet",
+      "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -26052,11 +26320,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "supported_powertrain"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -27767,7 +28039,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -27785,7 +28056,6 @@
       "de_ready": true,
       "scenario_verified": true,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -27907,7 +28177,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -27943,7 +28212,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -28177,21 +28445,15 @@
       "variant": "AWD Performance Ultra (6-seater)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.bev",
@@ -28200,21 +28462,15 @@
       "variant": "AWD Performance Ultra (7-seater)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev",
@@ -28223,20 +28479,15 @@
       "variant": "RWD Long Range Ultra (7-seater)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.standard.rwd.bev",
@@ -28271,15 +28522,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -28294,7 +28541,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -28312,7 +28558,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -28330,7 +28575,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],

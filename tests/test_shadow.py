@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 import shadow_census, shadow_gateway, shadow_pack  # noqa: E402
 
-MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO")
+# The pack's scope is defined by shadow_pack.MAKES; the tests must follow it (R-INT-023
+# added the five EU5 brands to the shadow workspace).
+MAKES = shadow_pack.MAKES
 STUB = {"mode": "ok"}
 
 
