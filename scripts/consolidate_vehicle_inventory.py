@@ -4243,7 +4243,19 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         ("renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev", 41490.0, "2026-08", "Esprit Alpine 220"),
         ("renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev", 19990.0, "2026-01", "Evolution"),
         ("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", 37780.0, "2026-12", "Essence 50"),
+        ("skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev", 42660.0, "2026-12", "Selection 60"),
+        ("skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev", 46620.0, "2026-12", "Selection 85"),
+        ("skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev", 49220.0, "2026-12", "Selection 85x"),
+        ("skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev", 55460.0, "2026-12", "RS"),
+        ("skoda.enyaq.60-suv.bev", 44780.0, "2026-12", "60"),
+        ("skoda.enyaq.rs-suv.bev", 60390.0, "2026-12", "RS"),
         ("volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev", 52490.0, "2026-12", "Pure"),
+        ("volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev", 58890.0, "2026-12", "Pro"),
+        ("volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev", 62890.0, "2026-12", "Pro S"),
+        ("volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev", 70890.0, "2026-12", "GTX"),
+        ("volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev", 36690.0, "2026-12", "Life 125 kW 50 kWh"),
+        ("volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev", 40090.0, "2026-12", "Style 170 kW 79 kWh"),
+        ("bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev", 70900.0, "2026-07", "iX3 50 xDrive"),
     ]
     for _cid, _pv, _pd, _trim in _prices:
         if _cid not in _by_id:
@@ -4260,7 +4272,11 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
                   "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev",
                   "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"]:
         if _pcid in _by_id:
-            _by_id[_pcid]["powertrain"] = "ICE Petrol"
+            _by_id[_pcid]["powertrain"] = "MHEV"
+    # remove tiguan from ICE petrol list above by overriding
+    _tig = "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"
+    if _tig in _by_id:
+        _by_id[_tig]["powertrain"] = "MHEV"
     # Group 2: not offered in AT
     for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
                  "byd.sealion-7.eu-2026.design-awd.bev"):
