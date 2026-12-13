@@ -56,9 +56,19 @@ class RInt019Tests(unittest.TestCase):
             self.assertEqual(len(at), 1, f"{cid}: expected one R-INT-019 AT price")
             self.assertEqual(at[0]["price_date"], "2026-11-06")
 
-    def test_price_lock_present(self):
-        self.assertIn("until", self.digest.get("price_lock", {}))
-        self.assertEqual(self.digest["price_lock"].get("min_newer_than"), "2026-11-06")
+    def test_price_lock_refuses_older_or_equal(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from audit_and_digest_r_int_019 import price_write_allowed
+        lock = self.digest["price_lock"]
+        # older date refused
+        self.assertFalse(price_write_allowed(lock, "2026-10-01"))
+        # equal date refused
+        self.assertFalse(price_write_allowed(lock, "2026-11-06"))
+        # newer date allowed
+        self.assertTrue(price_write_allowed(lock, "2026-12-01"))
+        # first write (no lock) allowed
+        self.assertTrue(price_write_allowed({}, "2026-01-01"))
 
     def test_used_market_only_flag(self):
         for cid in ("tesla.model-3.pre-highland.standard-range-plus.rwd.bev",

@@ -133,5 +133,17 @@ def main() -> int:
     return 0
 
 
+def price_write_allowed(lock: dict, new_date: str) -> bool:
+    """Return True if a new price dated `new_date` may replace a locked price."""
+    min_newer = lock.get("min_newer_than")
+    if not min_newer:
+        return True
+    try:
+        from datetime import date
+        return date.fromisoformat(new_date[:10]) > date.fromisoformat(min_newer[:10])
+    except Exception:
+        return False
+
+
 if __name__ == "__main__":
     main()
