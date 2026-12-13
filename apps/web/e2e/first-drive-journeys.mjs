@@ -67,7 +67,9 @@ const num = (s) => Number(s.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace
 let baseline = null;
 
 // A merged configuration appears in every year of its span, so count distinct IDs, not options.
-await step("01-every-configuration-selectable", (r) => r.total === catalogue.length && r.makes === 5 || `total ${r.total} of ${catalogue.length}`, async () => {
+// The selector must offer exactly the makes the catalogue serves (R-INT-023 added the five EU5 brands).
+const expectedMakes = new Set(catalogue.map((i) => i.make)).size;
+await step("01-every-configuration-selectable", (r) => r.total === catalogue.length && r.makes === expectedMakes || `total ${r.total} of ${catalogue.length}, makes ${r.makes} of ${expectedMakes}`, async () => {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   const makes = await page.locator("select[name=make] option").allInnerTexts(); const seen = new Set();
   for (const mk of makes) { await page.selectOption("select[name=make]", mk); const models = await page.locator("select[name=model] option").allInnerTexts();
