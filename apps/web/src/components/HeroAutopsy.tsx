@@ -6,9 +6,10 @@ import { useEffect, useRef } from "react";
 
 const LOOP = 20; // seconds
 const CAR_W = 424; // car group width in scene units
-const HOME_X = 388; // resting car x so the car is centred in the 1200-wide scene
+const HOME_X = 560; // resting car x so the car sits centred-right in the scene
 const WHEEL_R = 30;
 const LIFT_H = 66; // how far the lift raises the car
+const CAR_SCALE = 1.25; // car drawn at ~44% of hero width
 
 const clamp01 = (v: number) => Math.max(0, Math.min(v, 1));
 const seg = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
@@ -40,7 +41,7 @@ export function HeroAutopsy() {
   useEffect(() => {
     const apply = (t: number) => {
       const p = pose(t);
-      carRef.current?.setAttribute("transform", `translate(${p.x.toFixed(1)} 196)`);
+      carRef.current?.setAttribute("transform", `translate(${p.x.toFixed(1)} 196) scale(${CAR_SCALE})`);
       liftRef.current?.setAttribute("transform", `translate(0 ${(-LIFT_H * p.lift).toFixed(1)})`);
       platformRef.current?.setAttribute("transform", `translate(0 ${(-LIFT_H * p.lift).toFixed(1)})`);
       const wheels = wheelsRef.current?.querySelectorAll<SVGGElement>(".ha-wheel");
@@ -79,7 +80,7 @@ export function HeroAutopsy() {
   return (
     <svg
       className="hero-autopsy"
-      viewBox="0 0 1200 340"
+      viewBox="0 0 1200 300"
       preserveAspectRatio="xMidYMax meet"
       aria-hidden="true"
       focusable="false"
@@ -87,47 +88,47 @@ export function HeroAutopsy() {
       <g fill="none" strokeLinecap="round" strokeLinejoin="round">
         {/* workshop backdrop: blueprint arcs, floor, posts, platform */}
         <g stroke="var(--accent)">
-          <circle cx="600" cy="150" r="240" strokeWidth="1" strokeOpacity="0.05" strokeDasharray="4 8" />
-          <circle cx="600" cy="150" r="320" strokeWidth="1" strokeOpacity="0.035" />
-          <path className="ha-draw" d="M 60 300 L 1140 300" strokeWidth="1.2" strokeOpacity="0.12" />
-          <path className="ha-draw" d="M 344 300 L 344 96 M 856 300 L 856 96" strokeWidth="1.2" strokeOpacity="0.1" />
-          <path className="ha-draw" d="M 330 96 L 358 96 M 842 96 L 870 96 M 344 108 L 358 96 M 856 108 L 842 96" strokeWidth="1" strokeOpacity="0.08" />
+          <circle cx="600" cy="150" r="240" strokeWidth="1" strokeOpacity="0.06" strokeDasharray="4 8" />
+          <circle cx="600" cy="150" r="320" strokeWidth="1" strokeOpacity="0.04" />
+          <path className="ha-draw" d="M 60 300 L 1140 300" strokeWidth="1.5" strokeOpacity="0.35" />
+          <path className="ha-draw" d="M 344 300 L 344 96 M 856 300 L 856 96" strokeWidth="1.5" strokeOpacity="0.3" />
+          <path className="ha-draw" d="M 330 96 L 358 96 M 842 96 L 870 96 M 344 108 L 358 96 M 856 108 L 842 96" strokeWidth="1.2" strokeOpacity="0.22" />
         </g>
         <g ref={platformRef} stroke="var(--accent)">
-          <path d="M 336 292 L 420 292 M 780 292 L 864 292 M 336 292 L 344 300 M 864 292 L 856 300" strokeWidth="1.4" strokeOpacity="0.13" />
+          <path d="M 336 292 L 420 292 M 780 292 L 864 292 M 336 292 L 344 300 M 864 292 L 856 300" strokeWidth="1.8" strokeOpacity="0.38" />
         </g>
-        <g stroke="var(--accent)" strokeOpacity="0.1" strokeWidth="1">
+        <g stroke="var(--accent)" strokeOpacity="0.22" strokeWidth="1.2">
           <path d="M 120 300 L 120 306 M 240 300 L 240 306 M 360 300 L 360 306 M 480 300 L 480 306 M 600 300 L 600 306 M 720 300 L 720 306 M 840 300 L 840 306 M 960 300 L 960 306 M 1080 300 L 1080 306" />
         </g>
 
         {/* the car on the lift */}
         <g ref={liftRef}>
-          <g ref={carRef} transform={`translate(${HOME_X} 196)`}>
+          <g ref={carRef} transform={`translate(${HOME_X} 196) scale(${CAR_SCALE})`}>
             {/* battery pack: drops away in the exploded view */}
-            <g ref={batteryRef} stroke="var(--accent)" strokeOpacity="0.14">
-              <rect x="140" y="72" width="150" height="14" rx="4" strokeWidth="1.2" />
-              <path d="M 165 72 L 165 86 M 190 72 L 190 86 M 215 72 L 215 86 M 240 72 L 240 86 M 265 72 L 265 86" strokeWidth="0.8" strokeOpacity="0.09" />
+            <g ref={batteryRef} stroke="var(--accent)" strokeOpacity="0.4">
+              <rect x="140" y="72" width="150" height="14" rx="4" strokeWidth="1.5" />
+              <path d="M 165 72 L 165 86 M 190 72 L 190 86 M 215 72 L 215 86 M 240 72 L 240 86 M 265 72 L 265 86" strokeWidth="1" strokeOpacity="0.3" />
             </g>
             {/* motor: slides out towards the rear */}
-            <g ref={motorRef} stroke="var(--accent)" strokeOpacity="0.14">
-              <circle cx="66" cy="62" r="15" strokeWidth="1.2" />
-              <circle cx="66" cy="62" r="6" strokeWidth="0.9" strokeOpacity="0.1" />
-              <path d="M 51 62 L 40 62 M 66 47 L 66 38" strokeWidth="1" strokeOpacity="0.1" />
+            <g ref={motorRef} stroke="var(--accent)" strokeOpacity="0.4">
+              <circle cx="66" cy="62" r="15" strokeWidth="1.5" />
+              <circle cx="66" cy="62" r="6" strokeWidth="1.2" strokeOpacity="0.3" />
+              <path d="M 51 62 L 40 62 M 66 47 L 66 38" strokeWidth="1.2" strokeOpacity="0.3" />
             </g>
             {/* wheels: roll apart in the exploded view */}
             <g ref={wheelsRef}>
               <g className="ha-wheel" transform="translate(116 70)">
-                <g className="ha-spin" stroke="var(--accent)" strokeOpacity="0.15">
-                  <circle cx="0" cy="0" r="30" strokeWidth="1.3" />
-                  <circle cx="0" cy="0" r="16" strokeWidth="1" strokeOpacity="0.12" />
-                  <path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" strokeWidth="0.8" strokeOpacity="0.1" />
+                <g className="ha-spin" stroke="var(--accent)" strokeOpacity="0.4">
+                  <circle cx="0" cy="0" r="30" strokeWidth="1.8" />
+                  <circle cx="0" cy="0" r="16" strokeWidth="1.2" strokeOpacity="0.3" />
+                  <path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" strokeWidth="1" strokeOpacity="0.3" />
                 </g>
               </g>
               <g className="ha-wheel" transform="translate(338 70)">
-                <g className="ha-spin" stroke="var(--accent)" strokeOpacity="0.15">
-                  <circle cx="0" cy="0" r="30" strokeWidth="1.3" />
-                  <circle cx="0" cy="0" r="16" strokeWidth="1" strokeOpacity="0.12" />
-                  <path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" strokeWidth="0.8" strokeOpacity="0.1" />
+                <g className="ha-spin" stroke="var(--accent)" strokeOpacity="0.4">
+                  <circle cx="0" cy="0" r="30" strokeWidth="1.8" />
+                  <circle cx="0" cy="0" r="16" strokeWidth="1.2" strokeOpacity="0.3" />
+                  <path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" strokeWidth="1" strokeOpacity="0.3" />
                 </g>
               </g>
             </g>
@@ -135,31 +136,31 @@ export function HeroAutopsy() {
             <g stroke="var(--accent)">
               <path
                 className="ha-draw"
-                strokeWidth="1.4"
-                strokeOpacity="0.15"
+                strokeWidth="2"
+                strokeOpacity="0.4"
                 d="M 30 70 L 24 44 C 22 18 42 4 82 -2 L 200 -8 C 252 -6 284 8 314 28 L 362 40 C 396 46 408 58 406 70 L 372 70 A 34 34 0 0 0 304 70 L 150 70 A 34 34 0 0 0 82 70 Z"
               />
-              <path className="ha-draw" strokeWidth="1" strokeOpacity="0.11" d="M 92 6 C 120 -2 160 -4 196 -4 L 246 -2 C 250 8 248 16 244 22 L 98 24 C 90 18 88 12 92 6 Z" />
-              <path strokeWidth="1" strokeOpacity="0.09" d="M 168 -3 L 166 23 M 396 52 L 404 52 M 20 34 L 28 34" />
-              <circle cx="400" cy="46" r="3" strokeWidth="1" strokeOpacity="0.12" />
+              <path className="ha-draw" strokeWidth="1.5" strokeOpacity="0.3" d="M 92 6 C 120 -2 160 -4 196 -4 L 246 -2 C 250 8 248 16 244 22 L 98 24 C 90 18 88 12 92 6 Z" />
+              <path strokeWidth="1.2" strokeOpacity="0.25" d="M 168 -3 L 166 23 M 396 52 L 404 52 M 20 34 L 28 34" />
+              <circle cx="400" cy="46" r="3" strokeWidth="1.2" strokeOpacity="0.3" />
             </g>
           </g>
         </g>
 
         {/* scan line sweep */}
         <g ref={scanRef} opacity="0">
-          <line x1="0" y1="60" x2="0" y2="300" stroke="var(--accent)" strokeWidth="1.2" strokeOpacity="0.15" />
-          <line x1="5" y1="60" x2="5" y2="300" stroke="var(--accent)" strokeWidth="3" strokeOpacity="0.05" />
+          <line x1="0" y1="60" x2="0" y2="300" stroke="var(--accent)" strokeWidth="1.8" strokeOpacity="0.4" />
+          <line x1="5" y1="60" x2="5" y2="300" stroke="var(--accent)" strokeWidth="4" strokeOpacity="0.12" />
         </g>
 
         {/* cost labels, visible only while exploded */}
-        <g ref={labelsRef} opacity="0" stroke="var(--accent)" strokeWidth="0.9" strokeOpacity="0.12">
-          <g transform={`translate(${HOME_X} ${196 - LIFT_H})`}>
+        <g ref={labelsRef} opacity="0" stroke="var(--accent)" strokeWidth="1.5" strokeOpacity="0.4">
+          <g transform={`translate(${HOME_X} ${196 - LIFT_H}) scale(${CAR_SCALE})`}>
             <path d="M 215 128 L 215 160 L 240 160" fill="none" />
             <path d="M 424 86 L 452 86 L 464 72" fill="none" />
             <path d="M 200 26 L 200 -20 L 172 -34" fill="none" />
             <path d="M 10 90 L 10 120 L -22 120" fill="none" />
-            <g stroke="none" fill="var(--accent)" fillOpacity="0.5" fontFamily="var(--font-mono)" fontSize="11">
+            <g stroke="none" fill="var(--accent)" fillOpacity="0.6" fontFamily="var(--font-mono)" fontSize="11">
               <text x="244" y="164">Battery</text>
               <text x="468" y="76">Tyres</text>
               <text x="166" y="-38" textAnchor="end">Insurance</text>
