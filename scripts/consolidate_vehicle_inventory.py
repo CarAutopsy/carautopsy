@@ -4190,7 +4190,23 @@ def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
             m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
             stats["prices_superseded"] += 1
         active = [m for m in active if m not in stale]
-        if any(abs(float(m.get("price_value") or 0) - value) <= 0.005 for m in active):
+        if obs.get("authoritative"):
+            # official configurator price (round 14): every other live AT price on the
+            # config is superseded; an equal one is kept and takes the stronger basis
+            for m in active:
+                if abs(float(m.get("price_value") or 0) - value) > 0.005:
+                    m["superseded_by"] = "R-INT-034"
+                    m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+                    stats["prices_superseded"] += 1
+            active = [m for m in active
+                      if not str(m.get("price_basis") or "").startswith("superseded")]
+        equal = [m for m in active if abs(float(m.get("price_value") or 0) - value) <= 0.005]
+        if equal:
+            if basis == "list":
+                for m in equal:
+                    if m.get("price_basis") != "list":
+                        m["price_basis"] = "list"
+                        m["note"] = (str(m.get("note") or "") + "; basis upgraded to list by R-INT-034").lstrip("; ")
             stats["prices_kept"] += 1
             return label + " kept (equal existing price)"
         # newest vetted source wins (owner 2026-12-12): a list price replaces every active

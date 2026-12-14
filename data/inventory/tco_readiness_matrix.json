@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1193,
-    "TCO_READY_AT": 92,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1191,
+    "TCO_READY_AT": 94,
     "TCO_READY_AT_AND_DE": 65,
     "TCO_READY_DE": 259
   },
   "tco_ready_by_powertrain": {
-    "BEV": 261,
+    "BEV": 263,
     "HEV": 26,
     "ICE": 2,
     "ICE Diesel": 39,
@@ -17569,13 +17569,11 @@
       "variant": "EQS 500 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -17587,13 +17585,11 @@
       "variant": "EQS 580 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -18239,10 +18235,10 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
-      "variant": "GLC 300 4MATIC elektrisch",
+      "variant": "GLC 250 elektrisch (mit EQ Technologie)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "TCO_READY_AT",
@@ -18255,10 +18251,10 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
       "make": "Mercedes-Benz",
       "model": "GLC elektrisch",
-      "variant": "GLC 250 elektrisch (mit EQ Technologie)",
+      "variant": "GLC 300 4MATIC elektrisch",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "TCO_READY_AT",

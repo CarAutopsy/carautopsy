@@ -1,22 +1,23 @@
 {
   "work_order": "R-INT-034",
   "title": "Round-11/12/13 AT prices and the current Enyaq/G9 configurations",
-  "generated_at": "2026-12-14T13:11:47Z",
+  "generated_at": "2026-12-14T13:44:11Z",
   "independent_of_submitter": true,
   "inputs": [
     "RESEARCH_ROUND11_PART1_VETTING_2026-12-14.md",
     "RESEARCH_ROUND11_PART2_VETTING_2026-12-14.md",
     "RESEARCH_ROUND12_GEMINI_VETTING_2026-12-14.md",
-    "RESEARCH_ROUND13_PDF_VETTING_2026-12-14.md"
+    "RESEARCH_ROUND13_PDF_VETTING_2026-12-14.md",
+    "RESEARCH_ROUND14_MERCEDES_CONFIGURATOR_VETTING_2026-12-14.md"
   ],
   "at_missing_gross": {
     "before": 1190,
-    "after": 1144
+    "after": 1142
   },
   "summary": {
-    "accept_rows": 60,
-    "accepted_targets": 60,
-    "at_missing_gross_after": 1144,
+    "accept_rows": 69,
+    "accepted_targets": 69,
+    "at_missing_gross_after": 1142,
     "at_missing_gross_before": 1190,
     "de_targets": 3,
     "e208_technical_rows": 8,
@@ -943,6 +944,54 @@
       ]
     },
     {
+      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50690.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "same car, second ledger row",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50690.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 49,950 (2026-11)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
+      ]
+    },
+    {
       "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
       "observations": [
         {
@@ -970,13 +1019,76 @@
           "needs_research": true,
           "confidence": "secondary-official",
           "row_key": "r11p2:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 115090.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen, EQS 450+",
+          "source_url": "",
+          "note": "upgrades the earlier \"from\" price: footnote [2] labels it the RRP",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+          "authoritative": true
         }
       ],
       "specs": {},
       "market_status": null,
       "source_rows": [
         "r11p1:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
-        "r11p2:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+        "r11p2:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+        "r14:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 130610.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen",
+          "source_url": "",
+          "note": "350 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 142280.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen",
+          "source_url": "",
+          "note": "430 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev"
       ]
     },
     {
@@ -994,12 +1106,27 @@
           "needs_research": false,
           "confidence": "secondary-official",
           "row_key": "r11p1:mercedes-benz.g-class.g-580-…awd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 152480.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "the G 580 is the only electric G-Class, so the model \"ab\" is its base price; replaces 147,900 (2026-11)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev",
+          "authoritative": true
         }
       ],
       "specs": {},
       "market_status": null,
       "source_rows": [
-        "r11p1:mercedes-benz.g-class.g-580-…awd.bev"
+        "r11p1:mercedes-benz.g-class.g-580-…awd.bev",
+        "r14:mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev"
       ]
     },
     {
@@ -1017,12 +1144,27 @@
           "needs_research": true,
           "confidence": "secondary-official",
           "row_key": "r11p1:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 48580.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 47,870 (2026-07), which becomes superseded",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+          "authoritative": true
         }
       ],
       "specs": {},
       "market_status": null,
       "source_rows": [
-        "r11p1:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev"
+        "r11p1:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+        "r14:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev"
       ]
     },
     {
@@ -1086,12 +1228,51 @@
           "needs_research": true,
           "confidence": "secondary-official",
           "row_key": "r11p1:mercedes-benz.glb-electric-…glb-200-elektrisch.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 53020.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 52,250 (2026-04)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+          "authoritative": true
         }
       ],
       "specs": {},
       "market_status": null,
       "source_rows": [
-        "r11p1:mercedes-benz.glb-electric-…glb-200-elektrisch.bev"
+        "r11p1:mercedes-benz.glb-electric-…glb-200-elektrisch.bev",
+        "r14:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 64770.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "needs_research: conflicts with the ledger's 59,588.40 uvp_gross (2026-12); the configurator footnote is explicit, so 64,770 wins",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev"
       ]
     },
     {
