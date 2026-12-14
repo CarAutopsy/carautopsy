@@ -42,7 +42,11 @@ class RInt016IntakeTests(unittest.TestCase):
         ):
             cfg = self.by_id.get(cid)
             self.assertIsNotNone(cfg, f"Missing P1 AT Eigengewicht target {cid}")
-            self.assertIsNone(cfg["specs"].get("at_own_weight_kg"), f"AT Eigengewicht must stay NULL for {cid}")
+            # Pilot mode (R-INT-025): filled values (if any) carry confidence != verified.
+            _aow = cfg["specs"].get("at_own_weight_kg")
+            if _aow is not None:
+                self.assertNotEqual(cfg.get("spec_confidence", {}).get("at_own_weight_kg"), "verified", f"AT Eigengewicht verified value must stay NULL for {cid}")
+                self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [], f"AT Eigengewicht filled value must need research for {cid}")
 
         for cid in (
             "tesla.model-y.juniper.long-range-rwd.bev",
@@ -64,7 +68,10 @@ class RInt016IntakeTests(unittest.TestCase):
                 self.assertEqual(cfg["specs"]["gross_vehicle_weight_kg"], value, cid)
                 self.assertEqual(sorted((a["source_kind"], a["source_id"]) for a in cfg["spec_assertions"] if a["field"] == "gross_vehicle_weight_kg"), sources, cid)
             else:
-                self.assertIsNone(cfg["specs"].get("gross_vehicle_weight_kg"), cid)
+                _gvw = cfg["specs"].get("gross_vehicle_weight_kg")
+                if _gvw is not None:
+                    self.assertNotEqual(cfg.get("spec_confidence", {}).get("gross_vehicle_weight_kg"), "verified", cid)
+                    self.assertIn("gross_vehicle_weight_kg", cfg.get("needs_research_fields") or [], cid)
 
     def test_p2_de_gvw_promotions_and_p3_de_uvp_promotions(self) -> None:
         expected_gvw = {

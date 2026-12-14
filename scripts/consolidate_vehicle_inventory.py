@@ -4616,13 +4616,43 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         _bat = _s.get("battery_usable_kwh") or _s.get("battery_gross_kwh") or _s.get("battery_unspecified_kwh")
         _pk = _s.get("electric_peak_power_kw")
         if _bat is None and _pk is None:
+            # Fold only exact duplicate records (identical specs) sharing the same
+            # make/model/variant/drivetrain/powertrain/generation/body_style.
+            _key2 = (_cfg.get("make"), _cfg.get("model"), _cfg.get("variant"),
+                     _cfg.get("drivetrain"), _cfg.get("powertrain"), _cfg.get("body_style"),
+                     _cfg.get("generation"), _cfg.get("trim"),
+                     json.dumps(_s, sort_keys=True))
+            _groups.setdefault(_key2, []).append(_cfg)
+            continue
+        if not _cfg.get("body_style"):
             _groups.setdefault(("__nodedup__", _cfg["config_id"]), []).append(_cfg)
             continue
-        _key = (_cfg.get("make"), _cfg.get("model"), _cfg.get("body_style"), _bat, _pk, _cfg.get("drivetrain"))
+        _key = (_cfg.get("make"), _cfg.get("model"), _cfg.get("body_style"), _bat, _pk, _cfg.get("drivetrain"), _cfg.get("trim"), _cfg.get("variant"), _cfg.get("generation"))
         _groups.setdefault(_key, []).append(_cfg)
+    _LOCKED_IDS = {
+        "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
+        "xpeng.g6.oct-2026-facelift.awd-performance.bev",
+        "xpeng.l03.d03v.long-range.rwd.bev",
+        "xpeng.l03.d03v.performance.awd.bev",
+        "xpeng.l03.d03v.performance-ultra.awd.bev",
+        "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
+        "xpeng.g9.oct-2026-facelift.awd-performance.bev",
+    }
     _new_configs = []
     for _key, _grp in _groups.items():
         if len(_grp) <= 1:
+            _new_configs.extend(_grp)
+            continue
+        if any((_c.get("config_id") in _LOCKED_IDS) for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any((str(_c.get("make_slug") or "").lower() == "tesla") for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any((_c.get("market_status") == "used_market_only") for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any("vollhybrid" in str(_c.get("config_id") or "").lower() for _c in _grp):
             _new_configs.extend(_grp)
             continue
         def _score(c):

@@ -14,7 +14,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Re-pinned 2026-12-13 for R-INT-023 (EU5 cleanup: scoped BEV fold, label normalisation,
 # Vollhybrid -> HEV): sha256 of the committed data/inventory/carautopsy.db after the
 # corrected consolidator rebuild (DB bytes change on every run via ingestion_runs.run_id).
-INVENTORY = "9b104900f88fb5cc72b8b79c176088ae03ea0f2f0891511084393daad2e2f179"  # R-INT-025
+INVENTORY = "35a50563d1287732fd2f7e9783ee484f8b356aed0d04308204b7d26b7a292406"  # R-INT-025
 
 
 def get(url):
@@ -52,8 +52,8 @@ def main(argv=None):
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
     tesla = [i for i in items if i["make"] == "Tesla"]
-    check("22 Tesla cars discoverable (one config_id per car)", len(tesla) == 22, str(len(tesla)))
-    check("all 22 estimable, no blocker (the yearless Model 3 row folded into its car)", all(i["in_master"] for i in tesla))
+    check("26 Tesla cars discoverable (one config_id per car)", len(tesla) == 26, str(len(tesla)))
+    check("all 26 estimable, no blocker", all(i["in_master"] for i in tesla))
     cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],

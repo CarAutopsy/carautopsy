@@ -29,7 +29,7 @@ ELROQ_MERGED = [
     "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
 ]
 # The only allowed fold is the Elroq 85 trio (3 rows -> 1 survivor, on Skoda).
-EXPECTED_PER_MAKE_DELTA = {"skoda": -2}
+EXPECTED_PER_MAKE_DELTA = {"skoda": -2, "volkswagen": -1}  # R-INT-025: exact-duplicate VW Passat fold
 
 
 class RInt023Tests(unittest.TestCase):
