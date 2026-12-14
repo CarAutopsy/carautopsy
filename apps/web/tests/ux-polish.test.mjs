@@ -91,7 +91,7 @@ test("zero-match filtering renders an empty state naming active filters with a r
   assert.ok(html.includes('class="empty-state" role="status"'));
   assert.ok(html.includes("No matching vehicles"));
   assert.ok(html.includes("<strong>Search:</strong> zzz-no-such-vehicle"));
-  assert.ok(html.includes("<strong>Make:</strong> Tesla"));
+  assert.ok(html.includes('<strong>Make:</strong> <span style="display:inline-flex;align-items:center;gap:5px"><img src="/brand-logos/tesla.png" alt="" width="20" height="20" loading="lazy"'));
   assert.ok(html.includes("<strong>Segment:</strong> European commercial"));
   assert.ok(html.includes("<strong>Powertrain:</strong> BEV"));
   assert.ok(html.includes('<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a>'));

@@ -307,6 +307,14 @@ export function renderComparatorHtml(comparison) {
     return `${ambiguousNote}<p class="muted">Select up to ${TCO_MAX_COMPARE} EVs (checkboxes in the scenario table or on scenario-verified vehicle cards) to compare 5-year operating + statutory tax costs (${escapeHtml(COST_SCOPE_NOTE)}).</p>`;
   }
   const summary = comparison.summary;
+  const availableBrandLogos = new Set("abarth alfa-romeo alpine audi bmw byd chery citroen cupra dacia dongfeng ds-automobiles exeed fiat ford gac geely honda hyundai jaecoo jeep kgm kia lancia land-rover leapmotor lotus maxus mazda mercedes-benz mg mini mitsubishi nio nissan omoda opel peugeot polestar porsche renault rimac rolls-royce seat skoda smart suzuki tesla toyota volkswagen volvo xpeng".split(" "));
+  const vehicleName = row => {
+    const make = String(row.make ?? "");
+    const slug = make.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const logo = availableBrandLogos.has(slug) ? `<img src="/brand-logos/${slug}.png" alt="" width="20" height="20" loading="lazy" style="width:20px;height:20px;object-fit:contain;vertical-align:middle" onerror="this.hidden=true">` : "";
+    const label = String(row.label ?? "");
+    return label.startsWith(make) ? `<span style="display:inline-flex;align-items:center;gap:5px">${logo}${escapeHtml(make)}</span>${escapeHtml(label.slice(make.length))}` : `${logo}${escapeHtml(label)}`;
+  };
   const body = rows.map(row => {
     const opsOther = round2(row.maintenance_5y_eur + row.insurance_5y_eur + row.tyres_5y_eur + row.inspection_5y_eur);
     const badge = row.isUserAssumption
@@ -315,7 +323,7 @@ export function renderComparatorHtml(comparison) {
     const delta = row.isLowestMonthly
       ? `<span class="best">Best monthly (Op.+Tax)</span>`
       : `+${money(row.deltaMonthlyEur)}/mo · +${money(row.delta5yEur)} 5y`;
-    return `<tr><td>${escapeHtml(row.label)}<br>${badge}${renderCostBreakdownBar(row)}</td><td>${escapeHtml(row.market)}</td><td class="num">${money(row.list_price_eur)}</td><td class="num">${money(row.motor_tax_horizon_eur)}</td><td class="num">${money(row.energy_5y_eur)}</td><td class="num">${money(opsOther)}</td><td class="num"><strong>${money(row.total_5y_eur)}</strong></td><td class="num">${money(row.monthly_eur)}</td><td class="num">${money(row.cost_per_km_eur)}/km</td><td class="num">${delta}</td></tr>`;
+    return `<tr><td>${vehicleName(row)}<br>${badge}${renderCostBreakdownBar(row)}</td><td>${escapeHtml(row.market)}</td><td class="num">${money(row.list_price_eur)}</td><td class="num">${money(row.motor_tax_horizon_eur)}</td><td class="num">${money(row.energy_5y_eur)}</td><td class="num">${money(opsOther)}</td><td class="num"><strong>${money(row.total_5y_eur)}</strong></td><td class="num">${money(row.monthly_eur)}</td><td class="num">${money(row.cost_per_km_eur)}/km</td><td class="num">${delta}</td></tr>`;
   }).join("");
   const noteParts = [];
   if (comparison.annualKm !== TCO_BASELINE_ANNUAL_KM) {
@@ -328,5 +336,6 @@ export function renderComparatorHtml(comparison) {
     ? `<p class="note">USER_ASSUMPTION: ${noteParts.join("; ")}; statutory motor tax and NoVA left untouched. Not a statutory engine result.</p>`
     : "";
   const legend = `<p class="cb-legend muted" aria-hidden="true"><span><span class="cb-key cb-tax"></span>Tax</span><span><span class="cb-key cb-energy"></span>Energy</span><span><span class="cb-key cb-tyres"></span>Tyres</span><span><span class="cb-key cb-other"></span>Maint/Ins/Insp</span></p>`;
-  return `${ambiguousNote}${assumptionNote}<p class="muted">${summary.count} vehicle${summary.count === 1 ? "" : "s"} · ${comparison.annualKm.toLocaleString("en-US")} km/yr · Lowest monthly operating + tax: ${escapeHtml(summary.cheapestLabel)} (${money(summary.cheapestMonthlyEur)}/mo) · Scope: ${escapeHtml(COST_SCOPE_NOTE)}</p>${legend}<div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th>Vehicle</th><th>Market</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyres/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th class="num">€/km</th><th class="num">Delta vs Best</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  const cheapest = rows.find(row => row.isLowestMonthly);
+  return `${ambiguousNote}${assumptionNote}<p class="muted">${summary.count} vehicle${summary.count === 1 ? "" : "s"} · ${comparison.annualKm.toLocaleString("en-US")} km/yr · Lowest monthly operating + tax: ${cheapest ? vehicleName(cheapest) : escapeHtml(summary.cheapestLabel)} (${money(summary.cheapestMonthlyEur)}/mo) · Scope: ${escapeHtml(COST_SCOPE_NOTE)}</p>${legend}<div class="table-scroll" style="overflow-x:auto"><table class="tco-table"><thead><tr><th>Vehicle</th><th>Market</th><th class="num">List Price (Ref.)</th><th class="num">5y Tax</th><th class="num">5y Energy</th><th class="num">Maint/Ins/Tyres/Insp</th><th class="num">5y Op. + Tax (excl. dep./fin.)</th><th class="num">Monthly Op. + Tax</th><th class="num">€/km</th><th class="num">Delta vs Best</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }

@@ -419,7 +419,7 @@ test("preview offers a Research Only readiness option with a clean deep link and
   assert.ok(html.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
   assert.ok(html.includes('<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a>'));
   const combined = page(previewData, new URL("http://127.0.0.1/?tco=research&make=Tesla&segment=European+commercial"));
-  assert.ok(combined.includes("<strong>Make:</strong> Tesla"));
+  assert.ok(combined.includes('<strong>Make:</strong> <span style="display:inline-flex;align-items:center;gap:5px"><img src="/brand-logos/tesla.png" alt="" width="20" height="20" loading="lazy"'));
   assert.ok(combined.includes("<strong>Segment:</strong> European commercial"));
   assert.ok(combined.includes("<strong>TCO readiness:</strong> Research Only (not TCO-ready)"));
 });
