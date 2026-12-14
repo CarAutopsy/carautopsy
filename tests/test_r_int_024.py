@@ -33,11 +33,14 @@ class T(unittest.TestCase):
         self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 2285.0)
         prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
         self.assertTrue(prov.startswith("derived:eu_running_order_minus_75:"))
-    def test_plain_leergewicht_now_derived_din(self):
+    def test_plain_leergewicht_now_derived_minus_75(self):
+        # R-INT-024 derived a plain "Leergewicht" from the curb value; R-INT-030 fixed the
+        # basis: without an explicit DIN/"ohne Fahrer"/Eigengewicht label the curb value is
+        # EU running order, so the derived own weight is curb - 75 (2045 - 75 = 1970).
         cid = "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
-        self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 2045.0)
+        self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 1970.0)
         prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
-        self.assertTrue(prov.startswith("derived:"))
+        self.assertEqual(prov, "derived:eu_running_order_minus_75:curb_weight")
     def test_range_now_lower_end(self):
         cid = "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev"
         # folded into a sibling row; old id must stay resolvable

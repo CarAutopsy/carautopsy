@@ -29,13 +29,14 @@ ELROQ_MERGED = [
     "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
 ]
 # The only allowed fold is the Elroq 85 trio (3 rows -> 1 survivor, on Skoda).
-# R-INT-025 folded an exact-duplicate VW Passat (-1); R-INT-028 added top-200 batch configs
-# per make (Porsche and Volvo are new makes absent from the base snapshot, so not listed).
+# R-INT-025 folded an exact-duplicate VW Passat (-1); R-INT-028 added top-200 batch 1-5 configs
+# per make; R-INT-029 added top-200 batch 6-7 configs per make (Porsche, Volvo and Land Rover
+# are makes absent from the base snapshot, so not listed).
 EXPECTED_PER_MAKE_DELTA = {
-    "skoda": -2, "volkswagen": 25, "audi": 35, "bmw": 52, "citroen": 6, "cupra": 8,
-    "dacia": 1, "fiat": 3, "ford": 17, "hyundai": 21, "jeep": 2, "kia": 9, "mg": 1,
-    "mini": 8, "mazda": 9, "mercedes-benz": 59, "mitsubishi": 5, "nissan": 7, "opel": 1,
-    "peugeot": 2, "seat": 4, "suzuki": 8, "toyota": 1,
+    "skoda": -2, "volkswagen": 28, "audi": 37, "bmw": 73, "citroen": 17, "cupra": 8,
+    "dacia": 1, "fiat": 3, "ford": 20, "hyundai": 25, "jeep": 2, "kia": 11, "mg": 3,
+    "mini": 8, "mazda": 13, "mercedes-benz": 75, "mitsubishi": 6, "nissan": 9, "opel": 1,
+    "peugeot": 5, "polestar": 2, "renault": 8, "seat": 4, "suzuki": 10, "toyota": 17,
 }
 
 
@@ -109,7 +110,8 @@ class RInt023Tests(unittest.TestCase):
     def test_vollhybrid_is_hev_never_ice_petrol(self):
         rows = [c for c in self.inv["configurations"]
                 if "vollhybrid" in (c["config_id"] + " " + str(c.get("variant") or "")).lower()]
-        self.assertEqual(len(rows), 10)
+        # R-INT-029 added the Mazda2 Hybrid (HEV/Vollhybrid) row -> 11.
+        self.assertEqual(len(rows), 11)
         for c in rows:
             self.assertEqual(c["powertrain"], "HEV", c["config_id"])
             self.assertTrue(c["config_id"].endswith(".hev"), c["config_id"])

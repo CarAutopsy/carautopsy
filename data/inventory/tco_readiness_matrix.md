@@ -1,9 +1,9 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1670**
-- **By segment:** `{'European commercial': 1476, 'Historical research': 183, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 194, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1165, 'TCO_READY_AT': 74, 'TCO_READY_AT_AND_DE': 28, 'TCO_READY_DE': 209}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 192, 'HEV': 14, 'ICE': 2, 'ICE Diesel': 23, 'ICE Petrol': 80}`
+Total configurations evaluated: **1795**
+- **By segment:** `{'European commercial': 1601, 'Historical research': 183, 'Non-European research': 11}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 194, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1230, 'TCO_READY_AT': 82, 'TCO_READY_AT_AND_DE': 30, 'TCO_READY_DE': 259}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 213, 'HEV': 22, 'ICE': 2, 'ICE Diesel': 39, 'ICE Petrol': 95}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -37,6 +37,8 @@ Total configurations evaluated: **1670**
 | `audi.q2.35-tfsi-110-kw-150-ps-s-tronic-7-gang-fwd-my2025.my2025.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `audi.q2.40-tfsi-quattro-140-kw-190-ps-s-tronic-7-gang-awd-my2025.my2025.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `audi.q2.s-tfsi-quattro-221-kw-300-ps-s-tronic-7-gang-awd-my2025.my2025.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.awd.ice-diesel` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `bmw.1er.120-125-kw-170-ps-7-gang-steptronic.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `bmw.4-series.420i-coup-g22-lci-135-kw-184-ps-at-antriebstyp-benzin-ohne-48v-label.rwd.my2025.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `bmw.5-series.520i-153-kw-208-ps-8-gang-steptronic.ice-petrol` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
@@ -47,5 +49,3 @@ Total configurations evaluated: **1670**
 | `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |

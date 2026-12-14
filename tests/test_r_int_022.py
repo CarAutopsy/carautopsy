@@ -225,12 +225,12 @@ class RInt022Tests(unittest.TestCase):
         for c in self.inv["configurations"]:
             counts[c.get("market_status")] = counts.get(c.get("market_status"), 0) + 1
         # Integrated chain (R-INT-027): 2 before + 3 new + 2 R-INT-020 JAECOO
-        # exceptions; the None bucket grows with the R-INT-028 top-200 ingest (1670 rows).
+        # exceptions; the None bucket grows with the R-INT-028/029 top-200 ingests (1795 rows).
         self.assertEqual(counts.get("not_offered_in_AT"), 7)
         self.assertEqual(counts.get("used_market_only"), 22)
         self.assertEqual(counts.get("price_outdated"), 2)
         self.assertEqual(counts.get("quarantined"), 1)
-        self.assertEqual(counts.get(None), 1638)  # calculates
+        self.assertEqual(counts.get(None), 1763)  # calculates
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -276,9 +276,10 @@ class RInt022Tests(unittest.TestCase):
     def test_atto3_design_fwd_got_only_the_price(self):
         cfg = self.by_id["byd.atto-3.design.fwd.bev"]
         self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
-        # Pilot mode (R-INT-025): filled from curb as derived; R-INT-022 filled nothing.
-        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1750.0)
-        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "derived")
+        # Pilot mode (R-INT-025) + R-INT-030: derived from curb as the EU running order
+        # (curb - 75, confidence inferred - the curb label does not say DIN).
+        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1675.0)
+        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "inferred")
         self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [])
         mos = [m for m in (cfg.get("market_observations") or [])
                if PRICE_SOURCE in (m.get("source_ids") or [])]
@@ -344,7 +345,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(rows.get("used_market_only"), 22)
         self.assertEqual(rows.get("price_outdated"), 2)
         self.assertEqual(rows.get("quarantined"), 1)
-        self.assertEqual(rows.get(None), 1638)
+        self.assertEqual(rows.get(None), 1763)
         for cid in NOT_OFFERED_IN_AT:
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",

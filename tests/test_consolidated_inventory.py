@@ -155,7 +155,9 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        self.assertEqual(row["at_own_weight_kg"], 1847.0)
+        # R-INT-030: the derived own weight is the EU running order (curb - 75), never the
+        # unverified Eigengewicht; the ADAC curb value itself stays untouched.
+        self.assertEqual(row["at_own_weight_kg"], 1772.0)
         self.assertEqual(row["curb_weight_kg"], 1847.0)
 
     def test_f06_atto2_active_leergewicht_stays_curb_not_eigengewicht(self) -> None:
@@ -165,8 +167,10 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='byd.atto-2.active.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        # Pilot mode (R-INT-025): filled from curb as derived; verified value stays null.
-        self.assertEqual(row["at_own_weight_kg"], 1570.0)
+        # Pilot mode (R-INT-025) + R-INT-030: derived from curb as the EU running order
+        # (curb - 75, confidence inferred - the curb label does not say DIN); the
+        # ÖAMTC/EU Leergewicht itself is never promoted into the AT statutory own weight.
+        self.assertEqual(row["at_own_weight_kg"], 1495.0)
         self.assertEqual(row["curb_weight_kg"], 1570.0)
         import fetch_public_nexus_observations as fpn
         rec = {"make": "BYD", "model": "Atto 2", "variant": "Active", "powertrain": "BEV", "eigengewicht_kg": 1570}
@@ -878,7 +882,9 @@ class PublicOnlySanitizedBranchTests(ConsolidatedInventoryTests):
             "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        self.assertEqual(row["at_own_weight_kg"], 1847.0)
+        # R-INT-030: the derived own weight is the EU running order (curb - 75), never the
+        # unverified Eigengewicht; the ADAC curb value itself stays untouched.
+        self.assertEqual(row["at_own_weight_kg"], 1772.0)
         self.assertEqual(row["curb_weight_kg"], 1847.0)
 
 

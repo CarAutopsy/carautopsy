@@ -18,7 +18,9 @@ PRIORITY = {"tesla": 1, "xpeng": 2, "byd": 3, "omoda": 4, "jaecoo": 5,
             "audi": 11, "citroen": 12, "cupra": 13, "dacia": 14, "fiat": 15, "ford": 16,
             "hyundai": 17, "jeep": 18, "kia": 19, "mazda": 20, "mini": 21, "mitsubishi": 22,
             "mg": 23, "nissan": 24, "opel": 25, "peugeot": 26, "porsche": 27, "seat": 28,
-            "suzuki": 29, "toyota": 30, "volvo": 31}
+            "suzuki": 29, "toyota": 30, "volvo": 31,
+            # R-INT-029: top-200 research batches 6-7 added these makes to the shadow workspace
+            "land rover": 32, "polestar": 33}
 GROSS = shadow_pack.GROSS_LIST
 STRICT_FIELDS = ["own weight (statutory Eigengewicht)", "maximum permissible mass", "continuous power (30-minute rating)",
                  "real-world (measured) consumption", "CO2 (WLTP)"]
@@ -91,7 +93,8 @@ def build(work: Path, inventory: Path | None = None) -> dict:
             "country_statutory_requirements": COUNTRY,
             "priority_order": ["Tesla", "XPeng", "BYD", "OMODA", "JAECOO", "Renault", "Skoda", "Volkswagen", "BMW", "Mercedes-Benz",
                                "Audi", "Citroen", "Cupra", "Dacia", "Fiat", "Ford", "Hyundai", "Jeep", "Kia", "Mazda", "MINI",
-                               "Mitsubishi", "MG", "Nissan", "Opel", "Peugeot", "Porsche", "SEAT", "Suzuki", "Toyota", "Volvo"],
+                               "Mitsubishi", "MG", "Nissan", "Opel", "Peugeot", "Porsche", "SEAT", "Suzuki", "Toyota", "Volvo",
+                               "Land Rover", "Polestar"],
             "queue": queue}
 
 

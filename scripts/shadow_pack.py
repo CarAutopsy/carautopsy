@@ -22,7 +22,9 @@ MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO", "RENAULT", "SKODA", "VOLKSW
          # R-INT-028: top-200 research batches 1-5 added configs for these makes
          "AUDI", "CITROEN", "CUPRA", "DACIA", "FIAT", "FORD", "HYUNDAI", "JEEP", "KIA", "MAZDA",
          "MINI", "MITSUBISHI", "MG", "NISSAN", "OPEL", "PEUGEOT", "PORSCHE", "SEAT", "SUZUKI",
-         "TOYOTA", "VOLVO")
+         "TOYOTA", "VOLVO",
+         # R-INT-029: top-200 research batches 6-7 added configs for these makes
+         "LAND ROVER", "POLESTAR")
 # One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
 # JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}

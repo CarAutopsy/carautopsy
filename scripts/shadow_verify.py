@@ -26,7 +26,18 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # added + 478 spec fills / 77 displacement assertions / 73 price observations across 25 makes;
 # no config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "d8d07a2c793491e5321b0402cd4445cbe47a7ca855901a00ec4a82aa543ff67e"  # R-INT-028
+# Re-pinned 2026-12-14 for R-INT-029 (top-200 research batches 6-7, pilot mode): 125 configs
+# added across 20 makes + 86 spec fills / 11 displacement assertions / 17 price observations
+# on 8 existing-config makes; no config_id lost, no verified value changed, Tesla baseline
+# intact (26). DB bytes change on every consolidator run via ingestion_runs.run_id.
+# Re-pinned 2026-12-14 for R-INT-030 (review fixes on PR #380: gateway-reported inventory
+# digest check restored, own weight derived from curb only as DIN when the curb label says
+# so, otherwise EU running order minus 75 kg; duplicate R-INT-020 block and duplicate
+# market_status lines removed; final count printed): 234 derived own weights moved from
+# curb to curb - 75 (+113 sibling inferences and 176 derived gross weights follow); no
+# config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change
+# on every consolidator run via ingestion_runs.run_id.
+INVENTORY = "4750ad10b93dfad2e97369a4fdb40113347f0eae2465f0eef1e6a1cb1cb355c0"  # R-INT-030
 
 
 def get(url):
@@ -55,11 +66,15 @@ def main(argv=None):
     h = get(a.gateway + "/health")
     check("gateway is a shadow gateway", h.get("kind") == "SHADOW GATEWAY" and h.get("status") == "ok")
     check("engine commit is the pin", h["engine"]["engine_commit"] == PIN, h["engine"]["engine_commit"])
+    # R-INT-030: compare the GATEWAY-REPORTED inventory digest with the pin (as the base
+    # code did) so a wrong inventory served by the gateway/web fails here; the local repo
+    # DB hash is kept in addition, never instead.
+    check("inventory digest matches", h["inventory_sha256"] == INVENTORY, str(h.get("inventory_sha256", ""))[:16])
     import hashlib as _hs
     from pathlib import Path as _P
     _dbpath = _P(__file__).resolve().parents[1] / "data" / "inventory" / "carautopsy.db"
     _dbsha = _hs.sha256(_dbpath.read_bytes()).hexdigest()
-    check("inventory digest matches", _dbsha == INVENTORY, _dbsha[:16])
+    check("local repo DB digest matches", _dbsha == INVENTORY, _dbsha[:16])
     print("INFO  engine version", h["engine"].get("engine_version"), "| ledger/catalog revision", h["engine"].get("catalog_revision"),
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
