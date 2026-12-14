@@ -75,7 +75,8 @@ NOT_OFFERED_IN_AT = {
     "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev": "omodajaecoo.at: OMODA 5 in AT = Hybrid SHS only",
 }
 
-# Atto 3 FL (EV Design) and Seal Design RWD: no AT Eigengewicht source, stay NULL.
+# Atto 3 FL (EV Design), Atto 3 Design FWD and Seal Design RWD: no AT Eigengewicht
+# source, so R-INT-022 leaves them NULL (pilot-mode derived/inferred fills may apply).
 WEIGHT_STILL_NULL = (
     "byd.atto-3.ev-design.bev",
     "byd.atto-3.design.fwd.bev",
@@ -197,9 +198,18 @@ class RInt022Tests(unittest.TestCase):
             self.assertEqual(cfg["spec_provenance"]["at_own_weight_kg"], label, cid)
 
     def test_blocked_weights_still_null(self):
+        # R-INT-022 fills no weight here. Pilot mode (R-INT-025) may fill a
+        # derived/inferred value (confidence != verified, needs_research=True);
+        # the verified R-INT-022 value stays null.
         for cid in WEIGHT_STILL_NULL:
             cfg = self.by_id[cid]
-            self.assertIsNone(cfg["specs"].get("at_own_weight_kg"), cid)
+            aow = cfg["specs"].get("at_own_weight_kg")
+            prov = str((cfg.get("spec_provenance") or {}).get("at_own_weight_kg", ""))
+            self.assertNotIn("R-INT-022", prov, cid)
+            if aow is not None:
+                self.assertIn(cfg.get("spec_confidence", {}).get("at_own_weight_kg"), ("derived", "inferred"), cid)
+                self.assertTrue(prov.startswith(("derived:", "inferred:")), cid)
+                self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [], cid)
 
     def test_not_offered_marks(self):
         for cid, reason in NOT_OFFERED_IN_AT.items():
@@ -214,10 +224,13 @@ class RInt022Tests(unittest.TestCase):
         counts = {}
         for c in self.inv["configurations"]:
             counts[c.get("market_status")] = counts.get(c.get("market_status"), 0) + 1
-        self.assertEqual(counts.get("not_offered_in_AT"), 5)  # 2 before + 3 new
+        # Integrated chain (R-INT-027): 2 before + 3 new + 2 R-INT-020 JAECOO
+        # exceptions; totals reflect the R-INT-025 folded ledger (1348 rows).
+        self.assertEqual(counts.get("not_offered_in_AT"), 7)
         self.assertEqual(counts.get("used_market_only"), 22)
         self.assertEqual(counts.get("price_outdated"), 2)
-        self.assertEqual(counts.get(None), 1322)  # calculates
+        self.assertEqual(counts.get("quarantined"), 1)
+        self.assertEqual(counts.get(None), 1316)  # calculates
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -256,12 +269,17 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(marked, ENRICHED_CONFIGS)
         not_offered = {c["config_id"] for c in self.inv["configurations"]
                        if c.get("market_status") == "not_offered_in_AT"}
-        self.assertEqual(not_offered, set(NOT_OFFERED_IN_AT) | NOT_OFFERED_BEFORE)
+        # R-INT-020 (integrated via R-INT-027) adds two JAECOO not-offered exceptions.
+        r_int_020_not_offered = {"jaecoo.7.hev.hev", "jaecoo.7.phev-4x4.awd.phev"}
+        self.assertEqual(not_offered, set(NOT_OFFERED_IN_AT) | NOT_OFFERED_BEFORE | r_int_020_not_offered)
 
     def test_atto3_design_fwd_got_only_the_price(self):
         cfg = self.by_id["byd.atto-3.design.fwd.bev"]
         self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
-        self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
+        # Pilot mode (R-INT-025): filled from curb as derived; R-INT-022 filled nothing.
+        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1750.0)
+        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "derived")
+        self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [])
         mos = [m for m in (cfg.get("market_observations") or [])
                if PRICE_SOURCE in (m.get("source_ids") or [])]
         self.assertEqual(len(mos), 1)
@@ -288,7 +306,12 @@ class RInt022Tests(unittest.TestCase):
                 "select at_own_weight_kg from configurations where config_id = ?",
                 (cid,)).fetchone()
             self.assertIsNotNone(row, cid)
-            self.assertIsNone(row[0], cid)
+            # Pilot mode (R-INT-025): derived/inferred fills may apply; the
+            # verified R-INT-022 value stays null (checked in the ledger test).
+            cfg = self.by_id[cid]
+            self.assertEqual(row[0], cfg["specs"].get("at_own_weight_kg"), cid)
+            if row[0] is not None:
+                self.assertIn(cfg.get("spec_confidence", {}).get("at_own_weight_kg"), ("derived", "inferred"), cid)
 
     def test_db_primary_spec_assertions_exact(self):
         rows = self.conn.execute(
@@ -316,10 +339,12 @@ class RInt022Tests(unittest.TestCase):
     def test_db_market_status_counts(self):
         rows = dict(self.conn.execute(
             "select market_status, count(*) from configurations group by market_status"))
-        self.assertEqual(rows.get("not_offered_in_AT"), 5)
+        # Integrated chain (R-INT-027): counts match test_at_market_status_counts.
+        self.assertEqual(rows.get("not_offered_in_AT"), 7)
         self.assertEqual(rows.get("used_market_only"), 22)
         self.assertEqual(rows.get("price_outdated"), 2)
-        self.assertEqual(rows.get(None), 1322)
+        self.assertEqual(rows.get("quarantined"), 1)
+        self.assertEqual(rows.get(None), 1316)
         for cid in NOT_OFFERED_IN_AT:
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",
