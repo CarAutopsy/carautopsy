@@ -445,6 +445,10 @@
       "folded": 2,
       "historical": 0
     },
+    "r_int_036": {
+      "present": true,
+      "model_year_filled": 131
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 378,
@@ -470,7 +474,7 @@
       "generation": null,
       "variant": "Cabrio Elettrica 42,2 kWh",
       "trim": "500e Cabrio",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -593,9 +597,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.bev",
@@ -607,7 +614,7 @@
       "generation": null,
       "variant": "Hatchback Elettrica 42,2 kWh",
       "trim": "500e Hatchback",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -730,9 +737,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev",
@@ -744,7 +754,7 @@
       "generation": null,
       "variant": "TURISMO (Cabrio) Elettrica 42,2 kWh",
       "trim": "500e TURISMO (Cabrio)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -867,9 +877,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev",
@@ -881,7 +894,7 @@
       "generation": null,
       "variant": "TURISMO (Hatchback) Elettrica 42,2 kWh",
       "trim": "500e TURISMO (Hatchback)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -1004,9 +1017,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.600e.competizione-elettrica-54-kwh.bev",
@@ -1018,7 +1034,7 @@
       "generation": null,
       "variant": "COMPETIZIONE Elettrica 54 kWh",
       "trim": "COMPETIZIONE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -1141,9 +1157,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.600e.turismo-elettrica-54-kwh.bev",
@@ -1155,7 +1174,7 @@
       "generation": null,
       "variant": "TURISMO Elettrica 54 kWh",
       "trim": "TURISMO",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -1278,9 +1297,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "alfa-romeo.giulia.quadrifoglio-oro-quadrifoglio-oro-2-9-v6-bi-turbo-382-kw-520-ps.rwd.ice-petrol",
@@ -15442,7 +15464,7 @@
       "generation": null,
       "variant": "Elektro 370 kW (503 PS) Automatik quattro",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -15537,7 +15559,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -15560,7 +15583,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.1er.116-90-kw-122-ps-7-gang-steptronic.ice-petrol",
@@ -36986,7 +37011,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -37069,9 +37094,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.atto-2-dm-i.standard.phev",
@@ -38296,7 +38324,7 @@
       "generation": null,
       "variant": "Boost / Comfort 43.2 kWh",
       "trim": "Boost / Comfort 43.2 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -38418,9 +38446,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
@@ -39033,7 +39064,7 @@
       "generation": null,
       "variant": "Design (RWD)",
       "trim": "Design (RWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": "sedan",
@@ -39122,9 +39153,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.seal.excellence-awd.sedan.bev",
@@ -39136,7 +39170,7 @@
       "generation": null,
       "variant": "Excellence (AWD)",
       "trim": "Excellence (AWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": "sedan",
@@ -39224,9 +39258,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.seal-6-dm-i-touring.standard.phev",
@@ -39822,7 +39859,7 @@
       "generation": null,
       "variant": "Comfort",
       "trim": "Comfort",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": "SUV-coupe",
@@ -39914,9 +39951,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.sealion-7.design.suv-coupe.bev",
@@ -40005,7 +40045,7 @@
       "generation": null,
       "variant": "Excellence",
       "trim": "Excellence",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": "SUV-coupe",
@@ -40097,9 +40137,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.sealion-7.standard.suv-coupe-5-door.unknown",
@@ -40285,7 +40328,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": "Flagship",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -40420,9 +40463,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "chery.tiggo-4.hybrid-comfort-unique.hev",
@@ -41631,7 +41677,7 @@
       "generation": null,
       "variant": "Citroën ë- Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Lä",
       "trim": "Citroën ë-Berlingo Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Länge M/XL)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -41836,13 +41882,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.berlingo.citro-n-bluehdi-100-75-kw-diesel-1-5-4-zyl-fwd-6-gang-manuell-l-nge-m.ice-diesel",
@@ -43472,7 +43521,7 @@
       "generation": "III (seit 2024)",
       "variant": "YOU Elektromotor 113 Urban-Range",
       "trim": "YOU",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -43599,7 +43648,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -43607,7 +43657,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.max-hybrid-110.fwd.ice-petrol",
@@ -45757,7 +45809,7 @@
       "generation": "III (seit 2020)",
       "variant": "PLUS Elektromotor 136 Standard-Range",
       "trim": "PLUS",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -45880,7 +45932,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -45888,7 +45941,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev",
@@ -46043,7 +46098,7 @@
       "generation": "III (seit 2020)",
       "variant": "YOU Elektromotor 136 Standard-Range",
       "trim": "YOU",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -46166,7 +46221,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -46174,7 +46230,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.c4.iii-seit-2020.you-hybrid-110.fwd.ice-petrol",
@@ -49090,7 +49148,7 @@
       "generation": null,
       "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
       "trim": "Citroën ë-Jumpy/ë-SpaceTourer 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-Gang)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -49292,14 +49350,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
@@ -49311,7 +49372,7 @@
       "generation": null,
       "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
       "trim": "Citroën ë-Jumpy/ë-SpaceTourer 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD, 1-Gang)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -49513,14 +49574,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "citroen.spacetourer.citro-n-jumpy-1-5-bluehdi-120-88-kw-120-ps-diesel-6-gang-manuell-fwd-kasten-kombi-har.ice-diesel",
@@ -49923,7 +49987,7 @@
       "generation": null,
       "variant": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -50038,7 +50102,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -50046,7 +50111,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "cupra.born.vz.bev",
@@ -50058,7 +50125,7 @@
       "generation": null,
       "variant": "VZ",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -50151,7 +50218,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -50164,7 +50232,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev",
@@ -52529,7 +52599,7 @@
       "generation": null,
       "variant": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -52644,7 +52714,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -52662,7 +52733,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev",
@@ -52674,7 +52747,7 @@
       "generation": null,
       "variant": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -52789,7 +52862,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -52807,7 +52881,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev",
@@ -62353,7 +62429,7 @@
       "generation": null,
       "variant": "600 Elektro ICON",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -62530,9 +62606,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "fiat.600e.600-elektro-pop.bev",
@@ -62544,7 +62623,7 @@
       "generation": null,
       "variant": "600 Elektro POP",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -62721,9 +62800,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "fiat.600e.laprima.bev",
@@ -63806,7 +63888,7 @@
       "generation": null,
       "variant": "ICON Elektro 44 kWh LFP",
       "trim": "ICON",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -63929,9 +64011,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
@@ -63943,7 +64028,7 @@
       "generation": null,
       "variant": "LA PRIMA Elektro 44 kWh LFP",
       "trim": "LA PRIMA",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -64066,9 +64151,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
@@ -64080,7 +64168,7 @@
       "generation": null,
       "variant": "POP Elektro 44 kWh LFP",
       "trim": "POP",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -64203,9 +64291,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "fiat.grande-panda.icon-hybrid-t-gen3-48v.ice-petrol",
@@ -66155,7 +66246,7 @@
       "generation": null,
       "variant": "Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.2",
       "trim": "Ford Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.25)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -66378,13 +66469,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "ford.capri-ev.capri-extended-range-awd-250-kw-340-ps-bev-77-kwh-nutzbar-nmc-dual-e-motor-awd-1-gang.bev",
@@ -66396,7 +66490,7 @@
       "generation": null,
       "variant": "Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang",
       "trim": "Ford Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang-Automatik; MY27.25)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -66619,13 +66713,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-lfp-rwd-1-gang-automatik-my27-2.bev",
@@ -66637,7 +66734,7 @@
       "generation": null,
       "variant": "Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.2",
       "trim": "Ford Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.25)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -66860,13 +66957,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "ford.courier.standard.mpv-van.unknown",
@@ -67436,7 +67536,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -67539,7 +67639,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -67557,7 +67658,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
@@ -72513,7 +72616,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -72661,7 +72764,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -72669,7 +72773,9 @@
           "market": "AT",
           "date": "2026-07"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "ford.tourneo-courier.v769.active-1-0-ecoboost-92-kw-6mt.fwd.my2026.ice",
@@ -81115,7 +81221,7 @@
       "generation": null,
       "variant": "63 kWh 125 kW/170 PS (RWD, Reduktionsgetriebe)",
       "trim": "Hyundai IONIQ 5 63 kWh 125 kW/170 PS (RWD, Reduktionsgetriebe)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -81332,13 +81438,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "hyundai.ioniq-5.84-kwh-168-kw-229-ps-rwd-reduktionsgetriebe.bev",
@@ -81350,7 +81459,7 @@
       "generation": null,
       "variant": "84 kWh 168 kW/229 PS (RWD, Reduktionsgetriebe)",
       "trim": "Hyundai IONIQ 5 84 kWh 168 kW/229 PS (RWD, Reduktionsgetriebe)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -81567,13 +81676,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "hyundai.ioniq-5.84-kwh-239-kw-325-ps-awd-reduktionsgetriebe.bev",
@@ -81585,7 +81697,7 @@
       "generation": null,
       "variant": "84 kWh 239 kW/325 PS (AWD, Reduktionsgetriebe)",
       "trim": "Hyundai IONIQ 5 84 kWh 239 kW/325 PS (AWD, Reduktionsgetriebe)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -81802,13 +81914,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "hyundai.ioniq-5.n-84-kwh-448-kw-609-ps-n-grin-boost-478-kw-650-ps-awd.bev",
@@ -81820,7 +81935,7 @@
       "generation": null,
       "variant": "N 84 kWh 448 kW/609 PS (N Grin Boost 478 kW/650 PS, AWD)",
       "trim": "Hyundai IONIQ 5 N 84 kWh 448 kW/609 PS (N Grin Boost 478 kW/650 PS, AWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -82037,13 +82152,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
@@ -87300,7 +87418,7 @@
       "generation": null,
       "variant": "BEV Comfort-Line",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -87421,8 +87539,12 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "jaecoo.5.bev-premium-line.fwd.bev",
@@ -87434,7 +87556,7 @@
       "generation": null,
       "variant": "BEV Premium-Line",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -87555,8 +87677,12 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "jaecoo.5.bev.bev",
@@ -87568,7 +87694,7 @@
       "generation": null,
       "variant": "BEV",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -87733,8 +87859,12 @@
       "spec_confidence": {
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "jaecoo.5.hev.hev",
@@ -102480,7 +102610,7 @@
       "generation": null,
       "variant": "100 kWh Premium",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -102657,7 +102787,11 @@
       "spec_confidence": {
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mg.im5.100-kwh-premium-awd.bev",
@@ -102669,7 +102803,7 @@
       "generation": null,
       "variant": "100 kWh Premium AWD",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -102840,7 +102974,11 @@
       "spec_confidence": {
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
@@ -114128,7 +114266,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -114296,9 +114434,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "spec_basis": {}
+      "spec_basis": {},
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
@@ -114310,7 +114451,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -114525,9 +114666,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "spec_basis": {}
+      "spec_basis": {},
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
@@ -114539,7 +114683,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -114696,9 +114840,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "spec_basis": {}
+      "spec_basis": {},
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.fwd.hev",
@@ -115601,7 +115748,7 @@
       "generation": null,
       "variant": "CLA 200 elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -115767,7 +115914,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -115779,7 +115927,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
@@ -115791,7 +115941,7 @@
       "generation": null,
       "variant": "CLA 250 elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -116004,7 +116154,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -116016,7 +116167,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
@@ -116028,7 +116181,7 @@
       "generation": null,
       "variant": "CLA 350 4MATIC elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -116176,7 +116329,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -116188,7 +116342,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.cle.180-coup-9g-tronic-mhev-125-kw-170-ps-17-kw-e-boost-2-0-r4-rwd.mhev",
@@ -120071,7 +120227,7 @@
       "generation": null,
       "variant": "350+ Limousine (BEV)",
       "trim": "Mercedes-Benz EQE 350+ Limousine (BEV)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -120255,13 +120411,16 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev",
@@ -120840,7 +120999,7 @@
       "generation": null,
       "variant": "EQS 450+",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -121013,7 +121172,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -121034,7 +121194,9 @@
           "market": "DE",
           "date": "2024-07"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
@@ -121046,7 +121208,7 @@
       "generation": null,
       "variant": "EQS 500 4MATIC",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -121187,7 +121349,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -121208,7 +121371,9 @@
           "market": "EU",
           "date": "2026-04"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
@@ -121220,7 +121385,7 @@
       "generation": null,
       "variant": "EQS 580 4MATIC",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -121361,7 +121526,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -121382,7 +121548,9 @@
           "market": "EU",
           "date": "2026-04"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev",
@@ -121394,7 +121562,7 @@
       "generation": null,
       "variant": "G 580 mit EQ Technologie (BEV, 432 kW/587 PS, Nenndauerleistung 216 kW, 117 kWh nutzbar, A",
       "trim": "Mercedes-Benz G 580 mit EQ Technologie (BEV, 432 kW/587 PS, Nenndauerleistung 216 kW, 117 kWh nutzbar, AWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -121646,13 +121814,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.g-class.g-450-d-4matic-9g-tronic-mhev-270-kw-367-ps-15-kw-e-boost-3-0-r6-diesel.awd.mhev",
@@ -123487,7 +123658,7 @@
       "generation": null,
       "variant": "GLA 200 elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -123660,7 +123831,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -123681,7 +123853,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
@@ -123693,7 +123867,7 @@
       "generation": null,
       "variant": "GLA 250 elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -123899,7 +124073,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -123920,7 +124095,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
@@ -123932,7 +124109,7 @@
       "generation": null,
       "variant": "GLA 350 4MATIC elektrisch",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -124088,7 +124265,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -124109,7 +124287,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.glb.180-x248-hybrid.fwd.my2026.mhev",
@@ -125061,7 +125241,7 @@
       "generation": null,
       "variant": "GLB 200 elektrisch",
       "trim": "GLB 200 elektrisch",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -125191,7 +125371,8 @@
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -125203,7 +125384,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.glc.300-de-4matic-mit-eq-hybrid-technologie-9g-tronic-phev-diesel-x254.awd.phev",
@@ -127356,7 +127539,7 @@
       "generation": null,
       "variant": "GLC 250 elektrisch (mit EQ Technologie)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -127505,7 +127688,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -127518,7 +127702,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
@@ -136851,7 +137037,7 @@
       "generation": null,
       "variant": "Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe)",
       "trim": "Nissan Townstar Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -137056,14 +137242,17 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "nissan.townstar.kombi-evalia-1-3-dig-t-130-96-kw-130-ps-benzin-fwd-6-gang-manuell-7-stufen-dct.ice-petrol",
@@ -139003,7 +139192,7 @@
       "generation": "L (seit 2021, Facelift 2026)",
       "variant": "START Electric 156",
       "trim": "START",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -139163,7 +139352,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -139181,7 +139371,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.bev",
@@ -140255,7 +140447,7 @@
       "generation": "F (seit 2019)",
       "variant": "GSE GSE 281",
       "trim": "GSE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -140378,7 +140570,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
@@ -140507,7 +140703,7 @@
       "generation": "F (seit 2019)",
       "variant": "START Electric e-156",
       "trim": "START",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -140628,7 +140824,8 @@
         "wltp_consumption_kwh_100km": "inferred"
       },
       "needs_research_fields": [
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -140636,7 +140833,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev",
@@ -141787,7 +141986,7 @@
       "generation": "B (seit 2024)",
       "variant": "START Electric 113",
       "trim": "START",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -141945,8 +142144,11 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
-      ]
+        "at_own_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.bev",
@@ -143089,7 +143291,7 @@
       "generation": "II (seit 2024/2025)",
       "variant": "START Electric 231 Long Range",
       "trim": "START",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -143206,7 +143408,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -143219,7 +143422,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.bev",
@@ -144633,7 +144838,7 @@
       "generation": "B (seit 2020)",
       "variant": "START Electric 156",
       "trim": "START",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -144756,7 +144961,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.mokka.b-seit-2020.ultimate-1-2-di-turbo-136.fwd.ice-petrol",
@@ -144862,7 +145071,7 @@
       "generation": "B (seit 2020)",
       "variant": "ULTIMATE Electric 156",
       "trim": "ULTIMATE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -144985,7 +145194,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "opel.mokka.b-seit-2020.ultimate-hybrid-145.fwd.ice-petrol",
@@ -145361,7 +145574,7 @@
       "generation": null,
       "variant": "ë- ELEKTRO 156 (51 kWh)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -145495,9 +145708,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
@@ -145509,7 +145725,7 @@
       "generation": "II (seit 2020)",
       "variant": "STYLE Elektromotor 156",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -145615,8 +145831,11 @@
         "gross_vehicle_weight_kg": "inferred"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+        "gross_vehicle_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.style-turbo-100.fwd.ice-petrol",
@@ -145948,7 +146167,7 @@
       "generation": "II (seit 2020)",
       "variant": "STYLE ELEKTRO 156",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -146032,9 +146251,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.turbo-100.fwd.ice-petrol",
@@ -146705,7 +146927,7 @@
       "generation": "II (seit 2019)",
       "variant": "STYLE Elektromotor 136",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -146834,7 +147056,8 @@
       },
       "needs_research_fields": [
         "wltp_range_km",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_range_km": {
@@ -146857,7 +147080,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
@@ -146869,7 +147094,7 @@
       "generation": "II (seit 2019)",
       "variant": "GT EXCLUSIVE ELEKTRO 156",
       "trim": "GT EXCLUSIVE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -146957,7 +147182,8 @@
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -146981,7 +147207,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
@@ -146993,7 +147221,7 @@
       "generation": "II (seit 2019)",
       "variant": "STYLE ELEKTRO 136",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -147081,7 +147309,8 @@
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -147105,7 +147334,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-allure-plus-156-ps-115-kw-51-kwh.unknown",
@@ -148136,7 +148367,7 @@
       "generation": "III (seit 2023)",
       "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
       "trim": "ALLURE Plus",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -148239,7 +148470,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -148252,7 +148484,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
@@ -148264,7 +148498,7 @@
       "generation": "III (seit 2023)",
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "trim": "ALLURE Plus",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -148373,8 +148607,11 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ]
+        "gross_vehicle_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev",
@@ -148592,7 +148829,7 @@
       "generation": "III (seit 2023)",
       "variant": "STYLE Elektromotor 210",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -148701,8 +148938,11 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ]
+        "gross_vehicle_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
@@ -149150,7 +149390,7 @@
       "generation": null,
       "variant": "e- 210 GT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -149227,8 +149467,12 @@
       "completeness_score": 45,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
@@ -152137,7 +152381,7 @@
       "generation": "III (seit 2024)",
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "trim": "ALLURE Plus",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -152239,7 +152483,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
@@ -152251,7 +152499,7 @@
       "generation": "III (seit 2024)",
       "variant": "STYLE Elektromotor 210",
       "trim": "STYLE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -152353,7 +152601,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.5008.iii-seit-2024.allure-plus-plug-in-hybrid-225-e-dsc7.fwd.ice-petrol",
@@ -152833,7 +153085,7 @@
       "generation": null,
       "variant": "e- 230 Long Range GT Exclusive",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -152910,8 +153162,12 @@
       "completeness_score": 45,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
@@ -153043,7 +153299,7 @@
       "generation": null,
       "variant": "Long Range Dual Motor (00 kW/5 PS, AWD, 9 kWh nutzbar; Performance-Paket ohne eigene Antri",
       "trim": "Polestar 4 Long Range Dual Motor (400 kW/544 PS, AWD, 94 kWh nutzbar; Performance-Paket ohne eigene Antriebsdaten)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -153242,14 +153498,17 @@
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_range_km",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "polestar.4.long-range-single-motor-rear-motor-200-kw-272-ps-rwd-9-kwh-nutzbar.bev",
@@ -153261,7 +153520,7 @@
       "generation": null,
       "variant": "Long Range Single Motor ('Rear Motor', 200 kW/272 PS, RWD, 9 kWh nutzbar)",
       "trim": "Polestar 4 Long Range Single Motor ('Rear Motor', 200 kW/272 PS, RWD, 94 kWh nutzbar)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -153460,14 +153719,17 @@
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_range_km",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "polestar.coup.live-page-undated.bev",
@@ -173434,7 +173696,7 @@
       "generation": null,
       "variant": "85x",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -173603,7 +173865,8 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -173629,7 +173892,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
@@ -173824,7 +174089,7 @@
       "generation": null,
       "variant": "BEV 140 kW (190 PS) Heck ( 60)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -173959,7 +174224,8 @@
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -173994,7 +174260,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev",
@@ -174006,7 +174274,7 @@
       "generation": null,
       "variant": "BEV 210 kW (286 PS) Heck ( 85)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -174102,7 +174370,8 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -174115,7 +174384,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
@@ -174127,7 +174398,7 @@
       "generation": null,
       "variant": "BEV 220 kW (299 PS) Allrad ( 85x)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -174232,7 +174503,8 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -174245,7 +174517,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.koda-85.bev",
@@ -174257,7 +174531,7 @@
       "generation": null,
       "variant": "Škoda 85",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -174392,7 +174666,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -174409,7 +174684,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.60.bev",
@@ -174945,7 +175222,7 @@
       "generation": null,
       "variant": "RS",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -175090,7 +175367,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -175112,7 +175390,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
@@ -175124,7 +175404,7 @@
       "generation": "Elroq I, model period 01/2025–04/2026",
       "variant": "50 (125 kW / 170 PS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -175229,7 +175509,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -175242,7 +175523,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
@@ -175254,7 +175537,7 @@
       "generation": "Elroq I, model period 01/2025–04/2026",
       "variant": "60 (150 kW / 204 PS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -175358,7 +175641,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -175371,7 +175655,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
@@ -176088,7 +176374,7 @@
       "generation": null,
       "variant": "BEV 250 kW (340 PS) Allrad ( RS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -176206,7 +176492,8 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -176237,7 +176524,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
@@ -176249,7 +176538,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -176338,7 +176627,8 @@
         "electric_continuous_power_kw",
         "electric_peak_power_kw",
         "battery_usable_kwh",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -176351,7 +176641,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.elroq-50-52-kwh-net-125-kw-peak-70-kw-30-min-my2026.standard.unknown",
@@ -176531,7 +176823,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -176649,7 +176941,8 @@
         "electric_continuous_power_kw",
         "electric_peak_power_kw",
         "battery_usable_kwh",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -176662,7 +176955,9 @@
           "market": "EU",
           "date": "2025-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
@@ -176816,7 +177111,7 @@
       "generation": null,
       "variant": "85 (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -176979,7 +177274,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -176996,7 +177292,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.85-selection-suv.bev",
@@ -177008,7 +177306,7 @@
       "generation": null,
       "variant": "85 Selection (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -177150,7 +177448,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -177163,7 +177462,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
@@ -177341,7 +177642,7 @@
       "generation": null,
       "variant": "85x (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -177517,7 +177818,8 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -177543,7 +177845,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
@@ -177555,7 +177859,7 @@
       "generation": null,
       "variant": "85x Selection (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -177701,7 +178005,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -177714,7 +178019,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev",
@@ -177726,7 +178033,7 @@
       "generation": null,
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -177826,7 +178133,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -177844,7 +178152,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
@@ -177856,7 +178166,7 @@
       "generation": null,
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -177956,7 +178266,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -177974,7 +178285,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
@@ -177986,7 +178299,7 @@
       "generation": null,
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -178091,7 +178404,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -178109,7 +178423,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.coup-85.bev",
@@ -178121,7 +178437,7 @@
       "generation": null,
       "variant": "Coupé 85",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -178263,7 +178579,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -178276,7 +178593,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.coup-85-selection.bev",
@@ -178288,7 +178607,7 @@
       "generation": null,
       "variant": "Coupé 85 Selection",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -178426,7 +178745,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -178439,7 +178759,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
@@ -179308,7 +179630,7 @@
       "generation": null,
       "variant": "60 (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -179477,7 +179799,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -179490,7 +179813,9 @@
           "market": "EU",
           "date": "2025-05"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
@@ -179823,7 +180148,7 @@
       "generation": null,
       "variant": "RS (SUV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -179996,7 +180321,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -180018,7 +180344,9 @@
           "market": "EU",
           "date": "2023-02"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
@@ -180712,7 +181040,7 @@
       "generation": null,
       "variant": "85x Sportline",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -180849,7 +181177,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -180871,7 +181200,9 @@
           "market": "DE",
           "date": "2026-04"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
@@ -180883,7 +181214,7 @@
       "generation": null,
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -181003,7 +181334,8 @@
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -181034,7 +181366,9 @@
           "market": "EU",
           "date": "2025-05"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
@@ -181189,7 +181523,7 @@
       "generation": null,
       "variant": "85",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -181295,7 +181629,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -181312,7 +181647,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
@@ -181482,7 +181819,7 @@
       "generation": null,
       "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -181603,7 +181940,8 @@
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -181638,7 +181976,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
@@ -181650,7 +181990,7 @@
       "generation": null,
       "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -181776,7 +182116,8 @@
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "electric_continuous_power_kw": {
@@ -181811,7 +182152,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
@@ -183086,7 +183429,7 @@
       "generation": null,
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -183201,7 +183544,8 @@
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -183232,7 +183576,9 @@
           "market": "EU",
           "date": "2025-05"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
@@ -183244,7 +183590,7 @@
       "generation": null,
       "variant": "BEV 250 kW (340 PS) 2 Elektromotoren ( RS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -183364,7 +183710,8 @@
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -183395,7 +183742,9 @@
           "market": "EU",
           "date": "2025-05"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "skoda.fabia.gen4-2021.1-0-tsi-70-kw.fwd.hatchback.my2021.ice",
@@ -206496,7 +206845,7 @@
       "generation": null,
       "variant": "City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
       "trim": "Toyota Proace City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -206671,13 +207020,16 @@
         "wltp_co2_g_km",
         "wltp_range_km",
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
@@ -206689,7 +207041,7 @@
       "generation": null,
       "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
       "trim": "Toyota Proace Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -206864,13 +207216,16 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
@@ -206882,7 +207237,7 @@
       "generation": null,
       "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
       "trim": "Toyota Proace Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -207057,13 +207412,16 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "toyota.proace.city-1-2-turbo-81-kw-110-ps-benzin-6-gang-schaltgetriebe-fwd-kba-z-hlt-city-unter.ice-petrol",
@@ -209434,7 +209792,7 @@
       "generation": null,
       "variant": "123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active)",
       "trim": "Toyota bZ4X 123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -209639,14 +209997,17 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
@@ -209658,7 +210019,7 @@
       "generation": null,
       "variant": "165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge",
       "trim": "Toyota bZ4X 165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -209863,14 +210224,17 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
@@ -209882,7 +210246,7 @@
       "generation": null,
       "variant": "252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu",
       "trim": "Toyota bZ4X 252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -210087,14 +210451,17 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.caddy.vw-ehybrid-110-kw-150-ps-6-gang-dsg-maxi-cargo-life-style-ab-09-2024.my2025.phev",
@@ -213803,7 +214170,7 @@
       "generation": null,
       "variant": "ID.3 Neo Trend",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -213947,7 +214314,8 @@
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -213965,7 +214333,9 @@
           "market": "AT",
           "date": "2026-11"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.bev",
@@ -214376,7 +214746,7 @@
       "generation": null,
       "variant": "Neo 125 kW - 50 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -214489,7 +214859,8 @@
         "gross_vehicle_weight_kg",
         "battery_usable_kwh",
         "at_own_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -214511,7 +214882,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev",
@@ -214523,7 +214896,7 @@
       "generation": null,
       "variant": "Neo 170 kW - 79 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -214638,7 +215011,8 @@
         "gross_vehicle_weight_kg",
         "battery_usable_kwh",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -214660,7 +215034,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
@@ -214672,7 +215048,7 @@
       "generation": null,
       "variant": "Neo (50 kWh) Life",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -214786,7 +215162,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -214799,7 +215176,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
@@ -214811,7 +215190,7 @@
       "generation": null,
       "variant": "ID.4 Pro Performance (77 kWh) Max",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -214937,7 +215316,8 @@
         "battery_usable_kwh",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -214967,7 +215347,9 @@
           "market": "DE",
           "date": "2021-10"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-4-id-tiguan.id-4-01-24-03-26-id-tiguan-2026-at-lineup.id-tiguan-life-bev.unknown",
@@ -215189,7 +215571,7 @@
       "generation": null,
       "variant": "ID.7 Pro",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -215306,7 +215688,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -215345,7 +215728,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
@@ -215357,7 +215742,7 @@
       "generation": null,
       "variant": "GTX 4MOTION 250 kW - 86 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -215476,7 +215861,8 @@
         "battery_usable_kwh",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -215507,7 +215893,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev",
@@ -215519,7 +215907,7 @@
       "generation": null,
       "variant": "Pro 210 kW - 77 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -215646,7 +216034,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -215686,7 +216075,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev",
@@ -215698,7 +216089,7 @@
       "generation": null,
       "variant": "Pro S 210 kW - 86 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -215825,7 +216216,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -215865,7 +216257,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev",
@@ -215877,7 +216271,7 @@
       "generation": null,
       "variant": "Pure 150 kW - 59 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -216004,7 +216398,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -216044,7 +216439,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
@@ -218770,7 +219167,7 @@
       "generation": null,
       "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
       "trim": "ID. Polo Trend 85 kW (115 PS) 37 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -218844,7 +219241,8 @@
         "battery_usable_kwh",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -218862,7 +219260,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.polo.basis-59-kw.fwd.ice-petrol",
@@ -219082,7 +219482,7 @@
       "generation": null,
       "variant": "ID. Life 155 kW (211 PS) 52 kWh",
       "trim": "ID. Polo Life 155 kW (211 PS) 52 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -219182,7 +219582,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -219222,7 +219623,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
@@ -219234,7 +219637,7 @@
       "generation": null,
       "variant": "ID. Life 85 kW (115 PS) 37 kWh",
       "trim": "ID. Polo Life 85 kW (115 PS) 37 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -219334,7 +219737,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -219374,7 +219778,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.polo.life-tsi-dsg-70-kw-95-ps.ice-petrol",
@@ -234346,7 +234752,7 @@
       "generation": null,
       "variant": "Long Range 2WD 7-seat Ultra",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -234457,8 +234863,11 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
-      ]
+        "at_own_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "xpeng.l03.d03v.long-range.rwd.bev",

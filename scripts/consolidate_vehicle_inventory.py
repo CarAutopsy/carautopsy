@@ -4333,6 +4333,39 @@ def r_int_035_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     print("R-INT-035 BMW identity:", stats)
     return stats
 
+
+# -- R-INT-036: model_year for every BEV with a live 2026 AT price (owner 2026-12-14) ---
+# Same rule as R-INT-035 for BMW, for all makes: a config whose live AT prefill price
+# (production rule, shadow_pack.list_price_basis) is dated 2026 is in the current model
+# year. Derived, labelled, needs_research; existing values are never overwritten.
+def r_int_036_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    filled = 0
+    for c in inventory["configurations"]:
+        if c.get("powertrain") != "BEV" or c.get("model_year"):
+            continue
+        if c.get("model_year_from") or c.get("model_year_to"):
+            continue  # a stated year span already drives the calculator's year list
+        if c.get("market_status") in ("historical", "not_sold_new"):
+            continue
+        live = [m for m in c.get("market_observations") or []
+                if m.get("market") == "AT" and m.get("price_value")
+                and str(m.get("price_date") or "").startswith("2026")
+                and not str(m.get("price_basis") or "").startswith("superseded")
+                and _lpb(m.get("price_basis")) is not None]
+        if not live:
+            continue
+        c["model_year"] = 2026
+        c["model_year_provenance"] = "derived:R-INT-036:current_at_price_list_2026"
+        c["model_year_confidence"] = "derived"
+        nrf = c.setdefault("needs_research_fields", [])
+        if "model_year" not in nrf:
+            nrf.append("model_year")
+        filled += 1
+    inventory["summary"]["r_int_036"] = {"present": True, "model_year_filled": filled}
+    print("R-INT-036 model years:", filled)
+    return {"model_year_filled": filled}
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6369,6 +6402,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-035: BMW BEV generation / model-year identity (derived, labelled) and the
     # two duplicate iX1 rows folded into their U11 survivors.
     r_int_035_integrate(inventory)
+
+    # R-INT-036: model_year 2026 (derived, labelled) for every BEV whose live AT price
+    # comes from a 2026 price list, so the calculator's year filter shows them.
+    r_int_036_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as
