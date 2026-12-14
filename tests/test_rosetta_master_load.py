@@ -39,18 +39,42 @@ class Case(unittest.TestCase):
 class Selection(Case):
     def test_row_count_equals_selected_configs(self):
         expected = [item for item in self.inventory["configurations"]
-                    if str(item.get("powertrain") or "").strip().upper() == "BEV"
-                    and item.get("market_status") not in ("historical", "not_sold_new", "used_market_only")]
+                    if str(item.get("powertrain") or "").strip().upper() == "BEV"]
         self.assertEqual(len(self.rows), len(expected))
         self.assertEqual(len({row["config_id"] for row in self.rows}), len(expected))
         self.assertEqual(len({row["ca_id"] for row in self.rows}), len(self.rows))
 
-    def test_only_current_electric_cars(self):
+    def test_only_electric_cars_each_with_its_section(self):
         records = {item["config_id"]: item for item in self.inventory["configurations"]}
         for row in self.rows:
-            self.assertEqual(records[row["config_id"]]["powertrain"].strip().upper(), "BEV")
-            self.assertNotIn(records[row["config_id"]].get("market_status"),
-                             ("historical", "not_sold_new", "used_market_only"))
+            record = records[row["config_id"]]
+            self.assertEqual(record["powertrain"].strip().upper(), "BEV")
+            want = "used" if record.get("market_status") in loader.USED_MARKET_STATUS else "new"
+            self.assertEqual(row["section"], want, row["config_id"])
+        self.assertGreater(sum(1 for row in self.rows if row["section"] == "used"), 0)
+        self.assertGreater(sum(1 for row in self.rows if row["section"] == "new"), 0)
+
+    def test_no_used_row_has_a_current_at_list_price(self):
+        """A used car's AT price is a historical price: it keeps its stated date and is
+        never loaded as an offer without one, so it can never pass for a current list price."""
+        for row in self.rows:
+            if row["section"] != "used" or not row["at_price_eur"]:
+                continue
+            self.assertTrue(row["at_price_date"], f"{row['config_id']}: used AT price without a stated date")
+        path = self.tmp / "used-prices.sqlite3"
+        loader.load_master(self.rows, path)
+        conn = index_db.connect(path, readonly=True)
+        try:
+            used_ids = {row["ca_id"] for row in self.rows
+                        if row["section"] == "used" and not row["blocked_reason"]}
+            for ca_id, valid_from in conn.execute(
+                    "SELECT ca_id, valid_from FROM market_offer WHERE market = 'AT'"):
+                if ca_id in used_ids:
+                    row = next(r for r in self.rows if r["ca_id"] == ca_id)
+                    self.assertEqual(valid_from, row["at_price"]["valid_from"])
+                    self.assertTrue(row["at_price_date"])
+        finally:
+            conn.close()
 
     def test_stable_ids_from_config_id(self):
         for row in self.rows:

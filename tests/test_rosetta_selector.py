@@ -98,7 +98,8 @@ class Listing(unittest.TestCase):
 
     def test_no_duplicate_make_model_year_variant_drivetrain(self):
         keys = [(item["make"], item["model"], item["model_year_from"],
-                 (item["variant"] or "").strip().lower(), (item["drivetrain"] or "").upper())
+                 (item["variant"] or "").strip().lower(), (item["drivetrain"] or "").upper(),
+                 item["section"])
                 for item in self.items]
         self.assertEqual(len(keys), len(set(keys)))
 
@@ -115,14 +116,27 @@ class Listing(unittest.TestCase):
         shadow_items = SHADOW.listing()
         self.assertGreater(len(shadow_items), 0)
         shadow_keys = {frozenset(item) for item in shadow_items}
-        rosetta_keys = {frozenset(item) for item in self.items}
-        # The same two shapes as the shadow gateway: a listed car, and a car with a blocker.
-        self.assertEqual(rosetta_keys, shadow_keys)
+        self.assertNotIn("section", shadow_items[0])  # the default shadow mode is unchanged
+        # The shadow shapes plus the ROSETTA section (and a note on used items).
         for item in self.items:
-            self.assertIn("markets", item)
-            self.assertIn("values", item)
+            self.assertIn(item["section"], ("new", "used"))
+            extra = {"section"} | ({"note"} if item["section"] == "used" else set())
+            self.assertIn(frozenset(item) - extra, shadow_keys)
             for market in ("AT", "DE"):
                 self.assertIn(market, item["markets"])
+            self.assertIn("markets", item)
+            self.assertIn("values", item)
+
+    def test_used_items_are_marked_and_have_no_current_at_list_price(self):
+        used = [item for item in self.items if item["section"] == "used"]
+        self.assertGreater(len(used), 0)
+        for item in used:
+            self.assertEqual(item["note"], shadow_gateway.RosettaGateway.used_note)
+            # A historical price is a reference only: never a current-price prefill.
+            self.assertIsNone(item["markets"]["AT"]["price"]["prefill"])
+        for item in self.items:
+            if item["section"] == "new":
+                self.assertNotIn("note", item)
 
     def test_values_keep_their_labels_and_nothing_is_invented(self):
         with loader.CSV_PATH.open(encoding="utf-8") as handle:
