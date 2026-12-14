@@ -56,14 +56,6 @@
   "quote": "Alpine A290 ab EUR 39.200 * Listenpreis exkl. Aktionen"
  },
  {
-  "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
-  "field": "at_list_price_eur",
-  "value": 37120.0,
-  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
-  "source_date": "2026-08-03",
-  "quote": "Peugeot 208 price list: Elektromotor 156 PS (115 kW) Batterie 51 kWh GT EUR 37.120"
- },
- {
   "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev",
   "field": "at_list_price_eur",
   "value": 60000.0,
@@ -102,13 +94,5 @@
   "source_url": "https://www.skoda.at/dam/files/72b4940c7d41068627681b933f6569916526962d/bbd128ec2063eb047fbe0e482fb0c38f/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste",
   "source_date": "2026-12-14",
   "quote": "50 Heck 55/52 125/170 70/95 0 376 15,8 35.490,–"
- },
- {
-  "config_id": "xpeng.l03-d03v.standard-range.rwd.bev",
-  "field": "at_list_price_eur",
-  "value": 36600.0,
-  "source_url": "https://www.xpeng.com/at/model/l03",
-  "source_date": "2026-12-14",
-  "quote": "UVP ab 36.600 €"
  }
 ]

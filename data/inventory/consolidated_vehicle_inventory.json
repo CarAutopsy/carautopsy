@@ -499,14 +499,14 @@
     },
     "r_int_043": {
       "present": true,
-      "at_price": 14
+      "at_price": 12
     },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
       "configurations": 1763,
       "spec_assertions": 7634,
-      "market_observations": 1701,
+      "market_observations": 1699,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -146349,22 +146349,6 @@
           "source_ids": [
             "atlas:peugeot-208-de-electromotor-156-gt-plus"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 37120.0,
-          "price_basis": "ab",
-          "price_date": "2026-08-03",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
-          "source_id": "R-INT-043",
-          "source_ids": [
-            "R-INT-043"
-          ],
-          "note": "research fill, official AT source; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "research"
         }
       ],
       "provenance": [
@@ -146397,8 +146381,7 @@
       "needs_research_fields": [
         "wltp_range_km",
         "wltp_consumption_kwh_100km",
-        "model_year",
-        "price"
+        "model_year"
       ],
       "spec_basis": {
         "wltp_range_km": {
@@ -235277,22 +235260,6 @@
           "source_ids": [
             "NEXUS #301"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 36600.0,
-          "price_basis": "ab",
-          "price_date": "2026-12-14",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.xpeng.com/at/model/l03",
-          "source_id": "R-INT-043",
-          "source_ids": [
-            "R-INT-043"
-          ],
-          "note": "research fill, official AT source; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "research"
         }
       ],
       "provenance": [
@@ -235315,8 +235282,7 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year",
-        "price"
+        "model_year"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",

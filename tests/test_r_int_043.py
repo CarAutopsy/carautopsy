@@ -1,4 +1,4 @@
-"""R-INT-043: 14 vetted AT list prices, gap only, through the R-INT-042 integration."""
+"""R-INT-043: 12 vetted AT list prices, gap only, through the R-INT-042 integration."""
 import json
 import sys
 import unittest
@@ -35,7 +35,7 @@ class RInt043Artifact(unittest.TestCase):
     def test_summary(self):
         s = self.inv["summary"]["r_int_043"]
         self.assertTrue(s["present"])
-        self.assertEqual(s["at_price"], 14)
+        self.assertEqual(s["at_price"], 12)
         self.assertNotIn("unknown_config", s)
         self.assertNotIn("skipped_old_generation", s)
         self.assertNotIn("drivetrain", s)
@@ -59,7 +59,7 @@ class RInt043Artifact(unittest.TestCase):
             self.assertEqual(m["currency"], "EUR")
             self.assertEqual(m["source_url"], r["source_url"])
             self.assertIn("price", c["needs_research_fields"])
-        self.assertEqual(n, 14)
+        self.assertEqual(n, 12)
 
     def test_no_existing_live_at_price_overwritten(self):
         from shadow_pack import list_price_basis as _lpb
