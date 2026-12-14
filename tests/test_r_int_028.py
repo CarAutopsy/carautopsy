@@ -111,7 +111,7 @@ class T(unittest.TestCase):
         # duplicate verified pairs of folded rows onto the surviving canonical rows (311 -> 308); the R-INT-032 Renault fold retired the duplicate Scenic Iconic row (one verified GVW pair), 308 -> 307).
         verified = sum(1 for c in self.inv["configurations"]
                        for v in (c.get("spec_confidence") or {}).values() if v == "verified")
-        self.assertEqual(verified, 307)
+        self.assertEqual(verified, 295)  # R-INT-037 folds consolidated verified pairs
 
     def test_top200_table_stored_with_sources(self):
         top = json.loads(TOP200.read_text(encoding="utf-8"))

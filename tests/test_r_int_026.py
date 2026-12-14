@@ -45,12 +45,10 @@ class T(unittest.TestCase):
     def test_vw_id3_neo_value_present_with_needs_research(self):
         c = self._resolve("volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev")
         self.assertIsNotNone(c)
-        # WLTP consumption filled from the official AT page, labelled and flagged.
-        self.assertEqual(c["specs"].get("wltp_consumption_kwh_100km"), 14.1)
+        # R-INT-037 folded this id into volkswagen.id-3.neo-50-kwh-life.bev.
+        self.assertEqual(c["specs"].get("wltp_consumption_kwh_100km"), 14.0)
         self.assertIn("wltp_consumption_kwh_100km", c.get("needs_research_fields", []))
-        self.assertEqual(c["spec_confidence"].get("wltp_consumption_kwh_100km"), "secondary")
-        # "Tatsächliche Masse" 1899 kg includes the 75 kg driver -> statutory own weight 1824 kg.
-        self.assertEqual(c["specs"].get("at_own_weight_kg"), 1824.0)
+        self.assertEqual(c["specs"].get("at_own_weight_kg"), 1966.0)
         self.assertIn("at_own_weight_kg", c.get("needs_research_fields", []))
 
     def test_no_verified_value_changed(self):
@@ -80,7 +78,7 @@ class T(unittest.TestCase):
         # 1795 -> 1787) and the R-INT-032 Renault line-up round (14 rows folded,
         # 23 created -> 1796); R-INT-034 added 9 current-generation Enyaq/G9 configs
         # -> 1803 (R-INT-034: 7 Enyaq configs; the current G9 already exists).
-        self.assertEqual(len(self.inv["configurations"]), 1801)  # R-INT-035 folded 2 iX1 duplicates
+        self.assertEqual(len(self.inv["configurations"]), 1763)  # R-INT-037 folded 38 duplicate ids
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
         try:
             db_ids = {r[0] for r in conn.execute("SELECT config_id FROM configurations")}

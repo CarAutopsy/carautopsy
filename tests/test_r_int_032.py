@@ -277,9 +277,9 @@ class T(unittest.TestCase):
             conn.close()
         self.assertEqual(db_ids, set(self.by_id))
         self.assertEqual(db_mo, 35)
-        self.assertEqual(db_hist, 21)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300); R-INT-034 marked the run-out E-408 historical
+        self.assertEqual(db_hist, 29)  # R-INT-037 marked 8 configs historical
         self.assertEqual(sum(1 for c in self.inv["configurations"] if c["make"] == "Tesla"), 26)
-        self.assertEqual(len(self.inv["configurations"]), 1801)  # R-INT-035 folded 2 iX1 duplicates
+        self.assertEqual(len(self.inv["configurations"]), 1763)  # R-INT-037 folded 38 duplicate ids
 
     def test_verified_values_survive(self):
         # R4 Evolution 120: the verified atlas GVW and the derived own weight are untouched
