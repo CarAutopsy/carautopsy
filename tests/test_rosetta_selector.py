@@ -98,7 +98,8 @@ class Listing(unittest.TestCase):
 
     def test_no_duplicate_make_model_year_variant_drivetrain(self):
         keys = [(item["make"], item["model"], item["model_year_from"],
-                 (item["variant"] or "").strip().lower(), (item["drivetrain"] or "").upper())
+                 (item["variant"] or "").strip().lower(), (item["drivetrain"] or "").upper(),
+                 item["section"])
                 for item in self.items]
         self.assertEqual(len(keys), len(set(keys)))
 
@@ -115,14 +116,27 @@ class Listing(unittest.TestCase):
         shadow_items = SHADOW.listing()
         self.assertGreater(len(shadow_items), 0)
         shadow_keys = {frozenset(item) for item in shadow_items}
-        rosetta_keys = {frozenset(item) for item in self.items}
-        # The same two shapes as the shadow gateway: a listed car, and a car with a blocker.
-        self.assertEqual(rosetta_keys, shadow_keys)
+        self.assertNotIn("section", shadow_items[0])  # the default shadow mode is unchanged
+        # The shadow shapes plus the ROSETTA section (and a note on used items).
         for item in self.items:
-            self.assertIn("markets", item)
-            self.assertIn("values", item)
+            self.assertIn(item["section"], ("new", "used"))
+            extra = {"section"} | ({"note"} if item["section"] == "used" else set())
+            self.assertIn(frozenset(item) - extra, shadow_keys)
             for market in ("AT", "DE"):
                 self.assertIn(market, item["markets"])
+            self.assertIn("markets", item)
+            self.assertIn("values", item)
+
+    def test_used_items_are_marked_and_have_no_current_at_list_price(self):
+        used = [item for item in self.items if item["section"] == "used"]
+        self.assertGreater(len(used), 0)
+        for item in used:
+            self.assertEqual(item["note"], shadow_gateway.RosettaGateway.used_note)
+            # A historical price is a reference only: never a current-price prefill.
+            self.assertIsNone(item["markets"]["AT"]["price"]["prefill"])
+        for item in self.items:
+            if item["section"] == "new":
+                self.assertNotIn("note", item)
 
     def test_values_keep_their_labels_and_nothing_is_invented(self):
         with loader.CSV_PATH.open(encoding="utf-8") as handle:
@@ -147,6 +161,105 @@ class Listing(unittest.TestCase):
             for key, label in (item.get("derived") or {}).items():
                 self.assertIn("derived", label)
                 self.assertIn("unverified", label)
+
+
+class YearFields(unittest.TestCase):
+    """A model year or evidenced span the inventory states reaches the /configs item
+    with exactly the year fields shadow mode carries (model_year, model_year_from,
+    model_year_to) — no 'Year not stated' for a car the ledger dates."""
+
+    FIELDS = ("model_year", "model_year_from", "model_year_to")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.records = {item["config_id"]: item
+                       for item in json.loads(loader.INVENTORY.read_bytes())["configurations"]}
+        cls.shadow = {item["inventory_config_id"]: item for item in SHADOW.listing()}
+        cls.items = ROSETTA.listing()
+
+    def test_stated_years_match_the_shadow_item(self):
+        stated = 0
+        for item in self.items:
+            record = self.records[item["inventory_config_id"]]
+            if not any(record.get(field) is not None for field in self.FIELDS):
+                continue
+            stated += 1
+            shadow_item = self.shadow.get(item["inventory_config_id"])
+            for field in self.FIELDS:
+                if shadow_item is not None:
+                    self.assertEqual(item[field], shadow_item[field],
+                                     f"{item['inventory_config_id']}: {field} differs from shadow mode")
+                else:
+                    self.assertEqual(item[field], record.get(field),
+                                     f"{item['inventory_config_id']}: {field} lost from the inventory")
+        self.assertGreater(stated, 0)
+
+    def test_tesla_model_3_highland_span_is_carried(self):
+        item = next(item for item in self.items
+                    if item["inventory_config_id"] == "tesla.model-3.highland.long-range-awd.bev")
+        self.assertEqual(item["model_year_from"], 2023)
+        shadow_item = self.shadow["tesla.model-3.highland.long-range-awd.bev"]
+        for field in self.FIELDS:
+            self.assertEqual(item[field], shadow_item[field], field)
+
+
+class UsedDayPrecisePriceIsNoSelectorPrice(unittest.TestCase):
+    """A used row whose AT price states a day still reaches no list_cash offer and no prefill;
+    the price stays visible as a historical reference."""
+
+    INVENTORY = {
+        "generated_at": "2026-12-01T00:00:00Z",
+        "configurations": [{
+            "config_id": "at.bev.test-car.1.rwd",
+            "make": "Test", "model": "Car", "powertrain": "BEV", "drivetrain": "RWD",
+            "confidence": "verified", "market_status": "used_market_only",
+            "market_observations": [{
+                "market": "AT", "currency": "EUR", "price_basis": "uvp", "price_value": 30000,
+                "price_date": "2019-03-01", "source_id": "src-1", "confidence": "verified",
+            }],
+        }],
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="rosetta-used-test-"))
+        rows = loader.build_rows(cls.INVENTORY, "ab" * 32)
+        cls.row = rows[0]
+        cls.csv = cls.tmp / "rosetta_cars.csv"
+        cls.csv.write_text(loader.csv_text(rows), encoding="utf-8", newline="\n")
+        cls.master = cls.tmp / "carautopsy_master.sqlite3"
+        loader.load_master(rows, cls.master)
+        cls.selector = cls.tmp / "rosetta_selector.sqlite3"
+        cls.gateway = shadow_gateway.RosettaGateway("http://127.0.0.1:1", csv_path=cls.csv, master=cls.master,
+                                                    selector=cls.selector, expected_commit="stub")
+        cls.items = cls.gateway.listing()
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_no_offer_no_prefill_but_a_visible_reference(self):
+        self.assertEqual(len(self.items), 1)
+        item = self.items[0]
+        self.assertEqual(item["ca_id"], self.row["ca_id"])
+        self.assertEqual(item["section"], "used")
+        self.assertEqual(item["note"], shadow_gateway.RosettaGateway.used_note)
+        price = item["markets"]["AT"]["price"]
+        self.assertIsNone(price["prefill"])
+        self.assertEqual([r["value"] for r in price["references"]], [30000.0])
+        self.assertIn("historical list price 30000 EUR from 2019-03", price["note"])
+        conn = sqlite3.connect(self.master)
+        try:
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM market_offer").fetchone()[0], 0)
+        finally:
+            conn.close()
+        conn = sqlite3.connect(self.selector)
+        try:
+            prices = [tuple(r) for r in conn.execute(
+                "SELECT offer_id, price_minor FROM selector WHERE ca_id = ?", (self.row["ca_id"],))]
+            self.assertTrue(all(price is None for _, price in prices), prices)
+        finally:
+            conn.close()
 
 
 class Estimate(unittest.TestCase):

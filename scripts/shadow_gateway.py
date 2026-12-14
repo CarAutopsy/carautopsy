@@ -717,6 +717,7 @@ class RosettaGateway(Gateway):
     DEFAULT_MASTER = Path(__file__).resolve().parents[1] / "data" / "master" / "carautopsy_master.sqlite3"
     blocker_text = ("not in the ROSETTA master: the inventory states no drivetrain and the master requires "
                     "one; none was invented")
+    used_note = "Used / no longer sold new"
 
     def __init__(self, engine_url, *, csv_path=None, master=None, selector=None,
                  chronos_root: Path | None = None, expected_commit: str | None = None):
@@ -763,6 +764,9 @@ class RosettaGateway(Gateway):
                        "battery_usable_kwh": _number(row.get("battery_usable_kwh"))})
         if weight_basis in ("at_own_weight_kg", "curb_weight_kg"):
             values[weight_basis] = own
+        # Owner decision 2026-12-14: a used-section price is a historical price with its stated
+        # date; it stays visible as a reference but is never a current list price prefill.
+        section = row.get("section") or "new"
         observations = []
         for market in ("AT", "DE"):
             price = _number(row.get(f"{market.lower()}_price_eur"))
@@ -772,19 +776,21 @@ class RosettaGateway(Gateway):
             observations.append({"id": f"rosetta:{market}:{row['ca_id']}", "market": market, "price_value": price,
                                  "currency": "EUR", "price_basis": row.get(f"{market.lower()}_price_basis") or "",
                                  "price_date": row.get(f"{market.lower()}_price_date") or "", "vat_status": None,
-                                 "kind": "list_price_observation", "source_ids_json": json.dumps([source] if source else [])})
+                                 "kind": "historical" if section == "used" else "list_price_observation",
+                                 "source_ids_json": json.dumps([source] if source else [])})
         missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
         return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
                 "inventory_config_id": row.get("config_id"), "make": row.get("make") or "", "model": row.get("model") or "",
                 "variant": row.get("variant") or row.get("trim") or None,
                 "model_year": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,
-                "model_year_from": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,
-                "model_year_to": None, "drivetrain": row.get("drivetrain") or None,
+                "model_year_from": int(row["model_year_from"]) if str(row.get("model_year_from", "")).isdigit() else None,
+                "model_year_to": int(row["model_year_to"]) if str(row.get("model_year_to", "")).isdigit() else None,
+                "drivetrain": row.get("drivetrain") or None,
                 "generation": row.get("generation") or None, "values": values, "absent": missing,
                 "unaccepted_present": [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is not None],
                 "strict_absent": (["real-world consumption"] if values["measured_consumption_kwh_100km"] is None else []) + ["CO2"],
                 "conflict_count": 0, "quarantine_count": 0, "conflicts": [], "observations": observations,
-                "market_status": row.get("market_status") or None, "staged": {}}
+                "market_status": row.get("market_status") or None, "section": section, "staged": {}}
 
     def _build_selector(self):
         """The same disposable projection the shadow pack builds, from the ROSETTA master."""
@@ -803,10 +809,19 @@ class RosettaGateway(Gateway):
             raise Refused(409, "ROSETTA files changed since the gateway was built: " + ", ".join(bad)
                           + "; rebuild before use")
 
+    def view(self, side, rows):
+        """The shadow shape plus the ROSETTA section; a used item carries a visible note."""
+        out = super().view(side, rows)
+        out["section"] = side.get("section") or "new"
+        if out["section"] == "used":
+            out["note"] = self.used_note
+        return out
+
     @staticmethod
     def _key(item):
         return (item.get("make", ""), item.get("model", ""), item.get("model_year_from"),
-                (item.get("variant") or "").strip().lower(), (item.get("drivetrain") or "").upper())
+                (item.get("variant") or "").strip().lower(), (item.get("drivetrain") or "").upper(),
+                item.get("section") or "new")
 
     def listing(self):
         self.integrity()

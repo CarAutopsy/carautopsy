@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""ROSETTA master load: current electric cars, one configuration, one ca_id, one row.
+"""ROSETTA master load: electric cars, one configuration, one ca_id, one row.
 
 Reads the committed research ledger (read-only) and emits
 
     data/master/rosetta_cars.csv          committed projection, one row per config_id
     data/master/carautopsy_master.sqlite3 not committed, v2.1 schema via scripts/index_db.py
 
-Selection: ``powertrain`` is BEV and ``market_status`` is not one of the three
-non-current states (``historical``, ``not_sold_new``, ``used_market_only``).
+Selection: ``powertrain`` is BEV. Owner decision 2026-12-14: the three
+non-current states (``historical``, ``not_sold_new``, ``used_market_only``) are
+listed too, in a separate ``used`` section of the CSV; every other car is
+``new``. A used car's price stays a historical price with its stated date and
+never becomes a current list price.
 
 The ca_id is a stable function of the inventory ``config_id`` (SHA-256 prefix), so
 a reload of the same input issues the same ids. This is a deliberate deviation
@@ -41,9 +44,9 @@ MASTER_DIR = ROOT / "data" / "master"
 CSV_PATH = MASTER_DIR / "rosetta_cars.csv"
 MASTER_PATH = MASTER_DIR / "carautopsy_master.sqlite3"
 
-# The three states the task excludes. Every other state (absent, not_offered_in_AT,
-# price_outdated, quarantined) stays visible; its reason is exported beside it.
-EXCLUDED_MARKET_STATUS = ("historical", "not_sold_new", "used_market_only")
+# The three non-current states: listed in the CSV's "used" section. Every other state
+# (absent, not_offered_in_AT, price_outdated, quarantined) is "new"; its reason is exported beside it.
+USED_MARKET_STATUS = ("historical", "not_sold_new", "used_market_only")
 
 # A price counts as a list/ab price when its basis says so and nothing marks it as
 # superseded, promotional, used, net, dealer-specific or merely observed.
@@ -75,8 +78,9 @@ TECHNICAL = (
 HEADER = [
     "config_id", "ca_id",
     "make", "make_label", "model", "model_label", "generation", "generation_label",
-    "model_year", "model_year_label", "variant", "variant_label", "trim", "trim_label",
-    "drivetrain", "drivetrain_label", "market_status", "market_status_reason",
+    "model_year", "model_year_label", "model_year_from", "model_year_to",
+    "variant", "variant_label", "trim", "trim_label",
+    "drivetrain", "drivetrain_label", "section", "market_status", "market_status_reason",
     "battery_usable_kwh", "battery_usable_kwh_label", "battery_usable_kwh_source",
     "peak_power_kw", "peak_power_kw_label", "peak_power_kw_source",
     "continuous_power_kw", "continuous_power_kw_label", "continuous_power_kw_source",
@@ -188,10 +192,13 @@ def newest_price(observations, market: str):
 
 
 def selection(record) -> bool:
-    """Current electric car: BEV and not in one of the three non-current states."""
-    if str(record.get("powertrain") or "").strip().upper() != "BEV":
-        return False
-    return record.get("market_status") not in EXCLUDED_MARKET_STATUS
+    """Every electric car: BEV. The market status decides the section, not the selection."""
+    return str(record.get("powertrain") or "").strip().upper() == "BEV"
+
+
+def section_for(record) -> str:
+    """``used`` for the three non-current market states, ``new`` for everything else."""
+    return "used" if record.get("market_status") in USED_MARKET_STATUS else "new"
 
 
 # ------------------------------------------------------------------ rows
@@ -218,12 +225,16 @@ def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
             "model_year": number(record.get("model_year")),
             "model_year_label": (str(record.get("model_year_confidence") or UNLABELLED)
                                  if record.get("model_year") else ""),
+            # Evidenced span written by the consolidator; carried verbatim like the shadow sidecar.
+            "model_year_from": number(record.get("model_year_from")),
+            "model_year_to": number(record.get("model_year_to")),
             "variant": record.get("variant") or "",
             "variant_label": identity_label if record.get("variant") else "",
             "trim": record.get("trim") or "",
             "trim_label": identity_label if record.get("trim") else "",
             "drivetrain": stated_drive or "",
             "drivetrain_label": identity_label if stated_drive else "",
+            "section": section_for(record),
             "market_status": record.get("market_status") or "",
             "market_status_reason": record.get("market_status_reason") or "",
             "inventory_snapshot_sha256": snapshot_sha256,
@@ -284,11 +295,14 @@ def _assert(conn, row, field: str, value, label: str, source: str = "") -> None:
 
 
 def _offer(conn, row, market: str, price: dict) -> bool:
-    """One market offer. ``valid_from`` is NOT NULL and day-precise in the schema, so an
-    offer whose date states no day is not loaded; neither ``as_of`` nor a month start is
-    ever substituted. The price itself stays visible in the CSV with its stated date."""
+    """One market offer. A used-section row never gets one, however precise its date is: its
+    price is a historical reference, and a loaded ``list_cash`` offer would make it eligible
+    for the selector and pass for a current price. ``valid_from`` is NOT NULL and day-precise
+    in the schema, so an offer whose date states no day is not loaded; neither ``as_of`` nor a
+    month start is ever substituted. The price itself stays visible in the CSV with its
+    stated date."""
     valid_from = price["valid_from"]
-    if not valid_from:
+    if row["section"] == "used" or not valid_from:
         return False
     label = price["label"]
     tier = "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
@@ -369,10 +383,13 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                     "INSERT INTO production_interval (ca_id, from_state, to_state, evidence_ref,"
                     " rights_status) VALUES (?, 'unknown', 'unknown', ?, 'research_only')",
                     (row["ca_id"], f"inventory:{row['config_id']}"))
-                for market in ("AT", "DE"):
-                    price = row[f"{market.lower()}_price"]
-                    if price is not None and not _offer(conn, row, market, price):
-                        offers_without_day += 1
+                # A used row's price is a dated reference, not a missing day, so it is
+                # neither loaded nor counted as an offer without a stated day.
+                if row["section"] != "used":
+                    for market in ("AT", "DE"):
+                        price = row[f"{market.lower()}_price"]
+                        if price is not None and not _offer(conn, row, market, price):
+                            offers_without_day += 1
             loaded += 1
     finally:
         conn.close()
@@ -387,7 +404,9 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
 # ------------------------------------------------------------------ report
 def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
     """Text lines: row counts, empty fields, and values the ledger leaves unlabelled."""
-    lines = [f"rows: {len(rows)}"]
+    lines = [f"rows: {len(rows)}",
+             f"section new: {sum(1 for row in rows if row['section'] == 'new')}",
+             f"section used: {sum(1 for row in rows if row['section'] == 'used')}"]
     if stats:
         lines += [f"master loaded: {stats['loaded']}", f"already in master: {stats['already_loaded']}",
                   f"refused by master schema: {stats['blocked']}",

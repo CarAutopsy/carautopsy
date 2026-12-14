@@ -39,18 +39,37 @@ class Case(unittest.TestCase):
 class Selection(Case):
     def test_row_count_equals_selected_configs(self):
         expected = [item for item in self.inventory["configurations"]
-                    if str(item.get("powertrain") or "").strip().upper() == "BEV"
-                    and item.get("market_status") not in ("historical", "not_sold_new", "used_market_only")]
+                    if str(item.get("powertrain") or "").strip().upper() == "BEV"]
         self.assertEqual(len(self.rows), len(expected))
         self.assertEqual(len({row["config_id"] for row in self.rows}), len(expected))
         self.assertEqual(len({row["ca_id"] for row in self.rows}), len(self.rows))
 
-    def test_only_current_electric_cars(self):
+    def test_only_electric_cars_each_with_its_section(self):
         records = {item["config_id"]: item for item in self.inventory["configurations"]}
         for row in self.rows:
-            self.assertEqual(records[row["config_id"]]["powertrain"].strip().upper(), "BEV")
-            self.assertNotIn(records[row["config_id"]].get("market_status"),
-                             ("historical", "not_sold_new", "used_market_only"))
+            record = records[row["config_id"]]
+            self.assertEqual(record["powertrain"].strip().upper(), "BEV")
+            want = "used" if record.get("market_status") in loader.USED_MARKET_STATUS else "new"
+            self.assertEqual(row["section"], want, row["config_id"])
+        self.assertGreater(sum(1 for row in self.rows if row["section"] == "used"), 0)
+        self.assertGreater(sum(1 for row in self.rows if row["section"] == "new"), 0)
+
+    def test_no_used_row_has_a_current_at_list_price(self):
+        """A used car's AT price is a historical price: it keeps its stated date and is never
+        loaded as an offer, so it can never pass for a current list price."""
+        for row in self.rows:
+            if row["section"] != "used" or not row["at_price_eur"]:
+                continue
+            self.assertTrue(row["at_price_date"], f"{row['config_id']}: used AT price without a stated date")
+        path = self.tmp / "used-prices.sqlite3"
+        loader.load_master(self.rows, path)
+        conn = index_db.connect(path, readonly=True)
+        try:
+            used_ids = {row["ca_id"] for row in self.rows if row["section"] == "used"}
+            loaded = {ca_id for ca_id, in conn.execute("SELECT ca_id FROM market_offer")}
+            self.assertFalse(used_ids & loaded)
+        finally:
+            conn.close()
 
     def test_stable_ids_from_config_id(self):
         for row in self.rows:
@@ -279,6 +298,56 @@ class StatedPrecisionOnly(Case):
         row, stats, offers = self.load("2026-03-15", "day.sqlite3")
         self.assertEqual(row["at_price_date"], "2026-03-15")
         self.assertEqual(offers, [("2026-03-15", "stated")])
+        self.assertEqual(stats["offers_without_stated_day"], 0)
+
+
+class UsedRowIsNeverAnOffer(Case):
+    """A used-section price stays a dated reference: even a day-precise one is no offer."""
+
+    INVENTORY = {
+        "generated_at": "2026-12-01T00:00:00Z",
+        "configurations": [{
+            "config_id": "at.bev.test-car.1.rwd",
+            "make": "Test", "model": "Car", "powertrain": "BEV", "drivetrain": "RWD",
+            "confidence": "verified", "market_status": "historical",
+            "market_observations": [{
+                "market": "AT", "currency": "EUR", "price_basis": "uvp", "price_value": 30000,
+                "price_date": "2019-03-01", "source_id": "src-1", "confidence": "verified",
+            }],
+        }],
+    }
+
+    def load(self, inventory, name):
+        rows = loader.build_rows(inventory, "ab" * 32)
+        path = self.tmp / name
+        stats = loader.load_master(rows, path)
+        conn = index_db.connect(path, readonly=True)
+        offers = [tuple(item) for item in
+                  conn.execute("SELECT offer_kind, valid_from FROM market_offer")]
+        conn.close()
+        return rows[0], stats, offers
+
+    def test_day_precise_used_price_loads_no_list_cash_offer(self):
+        row, stats, offers = self.load(self.INVENTORY, "used.sqlite3")
+        self.assertEqual(row["section"], "used")
+        self.assertEqual(row["at_price"]["valid_from"], "2019-03-01")  # the day is stated
+        self.assertEqual(offers, [])
+        # Not counted as a missing day either: the price is a reference, not an offer.
+        self.assertEqual(stats["offers_without_stated_day"], 0)
+        self.assertEqual(stats["loaded"], 1)
+
+    def test_used_price_stays_visible_with_its_date(self):
+        row, _, _ = self.load(self.INVENTORY, "used-csv.sqlite3")
+        parsed = list(csv.DictReader(io.StringIO(loader.csv_text([row]))))[0]
+        self.assertEqual(parsed["section"], "used")
+        self.assertEqual((parsed["at_price_eur"], parsed["at_price_date"]), ("30000", "2019-03-01"))
+
+    def test_the_same_day_precise_price_on_a_new_row_is_an_offer(self):
+        inventory = json.loads(json.dumps(self.INVENTORY))
+        del inventory["configurations"][0]["market_status"]
+        row, stats, offers = self.load(inventory, "new.sqlite3")
+        self.assertEqual(row["section"], "new")
+        self.assertEqual(offers, [("list_cash", "2019-03-01")])
         self.assertEqual(stats["offers_without_stated_day"], 0)
 
 
