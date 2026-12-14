@@ -151,9 +151,14 @@ class RInt017IntakeTests(unittest.TestCase):
             "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         ):
             self.assertIsNone(self.by_id[cid]["specs"].get("electric_continuous_power_kw"), cid)
-        # Skoda JS-gated battery stays NULL where it was NULL
-        self.assertIsNone(self.by_id["skoda.enyaq.85-suv.bev"]["specs"].get("battery_usable_kwh"))
-        self.assertIsNone(self.by_id["skoda.elroq.85x.bev"]["specs"].get("battery_usable_kwh"))
+        # Skoda JS-gated battery: R-INT-026 round 8 quoted the official Škoda technical-data PDF
+        # ("82 (77)"), so the value is now filled as a researched secondary value that needs
+        # research — never a fabricated verified value. Where still NULL it stays NULL.
+        for cid in ("skoda.enyaq.85-suv.bev", "skoda.elroq.85x.bev"):
+            _bat = self.by_id[cid]["specs"].get("battery_usable_kwh")
+            if _bat is not None:
+                self.assertNotEqual(self.by_id[cid].get("spec_confidence", {}).get("battery_usable_kwh"), "verified", cid)
+                self.assertIn("battery_usable_kwh", self.by_id[cid].get("needs_research_fields") or [], cid)
         # Hyundai Kona AT-trim configs: no DE binding
         for cid in (
             "hyundai.kona.kona-ii-sx2-my26.elektro-go-64-8-kwh-150-kw-204-ps-k6eg2.unknown",

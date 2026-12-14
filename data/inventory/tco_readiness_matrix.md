@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1348**
 - **By segment:** `{'European commercial': 1158, 'Historical research': 179, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 190, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1051, 'TCO_READY_AT': 20, 'TCO_READY_AT_AND_DE': 12, 'TCO_READY_DE': 75}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 102, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 190, 'PARTIAL_MISSING_STATUTORY_FIELDS': 984, 'TCO_READY_AT': 68, 'TCO_READY_AT_AND_DE': 28, 'TCO_READY_DE': 78}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 169, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -19,8 +19,19 @@ Total configurations evaluated: **1348**
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
-| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.dolphin-surf.active-30-kwh.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.dolphin-surf.boost-43-2-kwh.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
@@ -38,14 +49,3 @@ Total configurations evaluated: **1348**
 | `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `fiat.600e.600-elektro-icon.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `fiat.600e.600-elektro-pop.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
-| `jaecoo.5.bev-comfort-line.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `jaecoo.5.bev-premium-line.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `jaecoo.5.bev.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev3.58-3-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `kia.ev3.58-3-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `kia.ev3.81-4-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |

@@ -20,7 +20,7 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
 | Average configuration completeness score | 48.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1348 configs · 4196 assertions · 943 prices |
+| SQLite database (`data/inventory/carautopsy.db`) | 1348 configs · 4413 assertions · 991 prices |
 
 ## 2. Safeguards Preserved
 

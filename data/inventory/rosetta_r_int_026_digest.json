@@ -1,0 +1,2935 @@
+{
+ "schema_version": "carautopsy.r_int_026_digest.v1",
+ "work_order": "R-INT-026",
+ "mode": "pilot_best_available",
+ "source": "R8_QWEN_RESULTS.json - round 8 (Qwen): Renault / Skoda / VW / BMW / Mercedes-Benz BEV",
+ "pilot_rules": "R-INT-025 pilot: best value; confidence + basis + needs_research; uncertainty is a label; research answers are never 'verified'; never replace a verified value; replace a filled non-verified value only with a better source (official > database site > inferred).",
+ "weight_rule": "EU/EG running-order / fahrbereit / inkl. Fahrer 75 kg / Tatsaechliche Masse -> minus 75 kg; DIN / ohne Fahrer / Eigengewicht -> as is.",
+ "configs": [
+  {
+   "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 150,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – i5 M60 xDrive",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "442 (601) / 150 (204)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 17.1,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 19,5–17,1, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "19,5–17,1",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 81.2,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar; brutto 84,4 laut ev-database)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "81,2",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 99360.0,
+     "label": "BMW i5 M60 xDrive – Fahrzeugpreis in EUR inkl. 20% MwSt. und modellspezifischem NoVA-%-Satz (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+     "quote": "i5 M60 xDrive A 41HG E-Motor AT 442 601 ... 82.800,00 99.360,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 14.7,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 17,9–14,7, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "17,9–14,7",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 81.2,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "81,2",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 67860.0,
+     "label": "BMW i5 eDrive40 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+     "quote": "i5 eDrive40 A 61HG E-Motor AT 250 340 ... 56.550,00 67.860,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.8,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 18,8–15,8, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "18,8–15,8",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 81.2,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/i5/bmw-i5-technische-daten.html",
+     "quote": "81,2",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 73452.0,
+     "label": "BMW i5 xDrive40 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+     "quote": "i5 xDrive40 A 31HG E-Motor AT 290 394 ... 61.210,00 73.452,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 17.6,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 20,4–17,6, Unterwert; aktuelle AT-Daten, Modellpflege 2026)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "20,4–17,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 112.5,
+     "label": "Energieinhalt Batterie in kWh (nutzbar; aktuelle AT-Daten, Modellpflege 2026)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "112,5",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 119950.8,
+     "label": "BMW i7 50 xDrive – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+     "quote": "i7 50 xDrive 61HY E-Motor AT 335 455 ... 99.959,00 119.950,80",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 172,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – i7 60 xDrive",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "400 (544) / 172 (234)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 17.6,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 20,8–17,6, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "20,8–17,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 112.5,
+     "label": "Energieinhalt Batterie in kWh (nutzbar)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "112,5",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 138950.4,
+     "label": "BMW i7 60 xDrive – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+     "quote": "i7 60 xDrive 71HY E-Motor AT 400 544 ... 115.792,00 138.950,40",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 193,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – i7 M70 xDrive",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "500 (680) / 193 (262)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 18.6,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 21,1–18,6, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "21,1–18,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 112.4,
+     "label": "Energieinhalt Batterie in kWh (nutzbar; M70 laut BMW AT 112,4)",
+     "url": "https://www.bmw.at/de/all-models/7er/limousine/bmw-i7-limousine-technische-daten.html",
+     "quote": "112,4",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 174950.4,
+     "label": "BMW i7 M70 xDrive – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf",
+     "quote": "i7 M70 xDrive 81HY E-Motor AT 500 680 ... 145.792,00 174.950,40",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix1.u11.edrive20.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 46788.0,
+     "label": "BMW iX1 eDrive20 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+     "quote": "iX1 eDrive20 11HM E-Motor 1-Stufen Getriebe 150 204 ... 38.990,00 46.788,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix1.u11.xdrive30.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 56796.0,
+     "label": "BMW iX1 xDrive30 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+     "quote": "iX1 xDrive30 21HM E-Motor 1-Stufen Getriebe 225 306 ... 47.330,00 56.796,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 14.2,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 16–14,2, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
+     "quote": "16–14,2",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 65.2,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
+     "quote": "65,2",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 46788.0,
+     "label": "BMW iX1 eDrive20 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+     "quote": "iX1 eDrive20 11HM ... 38.990,00 46.788,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.6,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 17,2–15,6, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
+     "quote": "17,2–15,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 65.0,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar; BMW AT nennt 65)",
+     "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
+     "quote": "65",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 56796.0,
+     "label": "BMW iX1 xDrive30 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
+     "quote": "iX1 xDrive30 21HM ... 47.330,00 56.796,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 110,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – iX3 40 sDrive (235 kW)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "235 (320) / 110 (150)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 82.6,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar; iX3 40)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "82,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 170,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – iX3 40 xDrive (275 kW)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "275 (374) / 170 (231)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 82.6,
+     "label": "Energieinhalt Batterie in kWh (netto nutzbar; iX3 40)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "82,6",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 170,
+     "label": "(Nenn-) Leistung/30-Minuten-Leistung in kW (PS) – iX3 50 xDrive (345 kW)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "345 (469) / 170 (231)",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.1,
+     "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 18,1–16,1, Unterwert)",
+     "url": "https://www.bmw.at/de/all-models/x-series/ix3/bmw-ix3-technische-daten.html",
+     "quote": "18,1–16,1",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 46634.81,
+     "label": "Diese Konfiguration um € 46.634,81 – CLA 200 elektrisch, Ausstattungslinie Progressive (Konfigurator-Preis, kein Basislistenpreis)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+     "quote": "Diese Konfiguration um € 46.634,81",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 52872,
+     "label": "CLA 250 elektrisch – Listenpreis (Markt DE, Fallback mangels AT-Preis)",
+     "url": "https://www.autobild.de/marken-modelle/mercedes-benz/cla/",
+     "quote": "CLA 250 elektrisch · 52.872 €",
+     "market": "DE",
+     "date": "2026-03",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 60285,
+     "label": "CLA 350 elektrisch 4MATIC – Listenpreis (Markt DE, Fallback mangels AT-Preis)",
+     "url": "https://www.autobild.de/marken-modelle/mercedes-benz/cla/",
+     "quote": "CLA 350 elektrisch 4MATIC · 60.285 €",
+     "market": "DE",
+     "date": "2026-03",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 58,
+     "label": "Nutzbarer Energieinhalt Batterie – CLA 200 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+     "quote": "58 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 46634.81,
+     "label": "Diese Konfiguration um € 46.634,81 – CLA 200 elektrisch, Progressive (Konfigurator-Preis)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+     "quote": "Diese Konfiguration um € 46.634,81",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 71,
+     "label": "Nutzbarer Energieinhalt Batterie – CLA 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+     "quote": "71 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 52872,
+     "label": "CLA 250 elektrisch – Listenpreis (Markt DE, Fallback)",
+     "url": "https://www.autobild.de/marken-modelle/mercedes-benz/cla/",
+     "quote": "CLA 250 elektrisch · 52.872 €",
+     "market": "DE",
+     "date": "2026-03",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – CLA 350 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/saloon/cla-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 60285,
+     "label": "CLA 350 elektrisch 4MATIC – Listenpreis (Markt DE, Fallback)",
+     "url": "https://www.autobild.de/marken-modelle/mercedes-benz/cla/",
+     "quote": "CLA 350 elektrisch 4MATIC · 60.285 €",
+     "market": "DE",
+     "date": "2026-03",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 109,
+     "label": "Dauerleistung nach Fahrzeugschein – EQS 450+ (265 kW, Facelift)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6569-mercedes-benz-eqs-450plus-amg-line/mercedes-benz-eqs-450plus-amg-line.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 109 kW",
+     "market": "DE",
+     "date": "2024-07",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 118,
+     "label": "Batteriegröße gesamt/nutzbar – EQS 450+ Facelift (nutzbar 118 kWh; neu ab 2026: 122 kWh)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6569-mercedes-benz-eqs-450plus-amg-line/mercedes-benz-eqs-450plus-amg-line.pdf",
+     "quote": "Batteriegröße gesamt/nutzbar n.b./118 kWh",
+     "market": "DE",
+     "date": "2024-07",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 111931,
+     "label": "Basispreis EQS 450+ AMG Line (Markt DE, Fallback; Preis zum Testzeitpunkt EZ 07/2024)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6569-mercedes-benz-eqs-450plus-amg-line/mercedes-benz-eqs-450plus-amg-line.pdf",
+     "quote": "Basispreis EQS 450+ AMG Line 111.931 Euro",
+     "market": "DE",
+     "date": "2024-07",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 135,
+     "label": "Dauerleistung EQS 500 4matic: 184 PS ≈ 135 kW (Umrechnung PS→kW)",
+     "url": "https://jesmb.de/21281/",
+     "quote": "EQS 500 4matic — Dauerleistung: 184 PS",
+     "market": "DE",
+     "date": "2024-03",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 118,
+     "label": "usable pack des EQS 450+/500/580 vor der 2026-Überarbeitung (118 kWh; neu: 122 kWh)",
+     "url": "https://evkx.net/articles/mercedes/eqs-2026-world-premiere/",
+     "quote": "The EQS 450+, 500 4MATIC and 580 4MATIC share a 122 kWh usable pack, up from 118 kWh in the outgoing",
+     "market": "EU",
+     "date": "2026-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 135,
+     "label": "Dauerleistung EQS 580 4matic: 184 PS ≈ 135 kW (Umrechnung PS→kW)",
+     "url": "https://jesmb.de/21281/",
+     "quote": "EQS 580 4matic — Dauerleistung: 184 PS",
+     "market": "DE",
+     "date": "2024-03",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 118,
+     "label": "usable pack des EQS 450+/500/580 vor der 2026-Überarbeitung (118 kWh; neu: 122 kWh)",
+     "url": "https://evkx.net/articles/mercedes/eqs-2026-world-premiere/",
+     "quote": "The EQS 450+, 500 4MATIC and 580 4MATIC share a 122 kWh usable pack, up from 118 kWh in the outgoing",
+     "market": "EU",
+     "date": "2026-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 135,
+     "label": "Nenndauerleistung (Elektromotor) – GLA 200 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "135 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 58,
+     "label": "Nutzbarer Energieinhalt Batterie – GLA 200 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "58 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 44693.59,
+     "label": "Diese Konfiguration um € 44.693,59 – GLA 200 elektrisch, Ausstattungslinie Style (Konfigurator-Preis)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "Diese Konfiguration um € 44.693,59",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 145,
+     "label": "Nenndauerleistung (Elektromotor) – GLA 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "145 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 71,
+     "label": "Nutzbarer Energieinhalt Batterie – GLA 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "71 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 200,
+     "label": "Nenndauerleistung (Elektromotor) – GLA 350 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "200 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – GLA 350 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/gla-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 58108,
+     "label": "Topmodell (GLA 350 4MATIC) – Basispreis ab (Markt DE, Fallback)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/mercedes-gla-neuvorstellung/",
+     "quote": "für das Topmodell werden mindestens 58.108 Euro fällig",
+     "market": "DE",
+     "date": "2026-07",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 58,
+     "label": "Nutzbarer Energieinhalt Batterie – GLB 200 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glb-electric/overview.html",
+     "quote": "58 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 48778.39,
+     "label": "Diese Konfiguration um € 48.778,39 – GLB 200 elektrisch, Ausstattungslinie Progressive (Konfigurator-Preis)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glb-electric/overview.html",
+     "quote": "Diese Konfiguration um € 48.778,39",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2370,
+     "label": "Leergewicht (EU) – GLC 250 elektrisch (inkl. 75 kg Fahrer)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "2 370 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2915,
+     "label": "Zul. Gesamtgewicht (EU) – GLC 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "2 915 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 59588.4,
+     "label": "Diese Konfiguration um € 59.588,40 – GLC 250 elektrisch Österreich-Edition, Avantgarde (Konfigurator-Preis)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "Diese Konfiguration um € 59.588,40",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2485,
+     "label": "Leergewicht (EU) – GLC 300 4MATIC elektrisch (inkl. 75 kg Fahrer)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "2 485 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3030,
+     "label": "Zul. Gesamtgewicht (EU) – GLC 300 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "3 030 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 300 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2535,
+     "label": "Leergewicht (EU) – GLC 400 4MATIC mit EQ Technologie (inkl. 75 kg Fahrer)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "2 535 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3040,
+     "label": "Zul. Gesamtgewicht (EU) – GLC 400 4MATIC mit EQ Technologie",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "3 040 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 94,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 400 4MATIC mit EQ Technologie",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "94 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 250 elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 59588.4,
+     "label": "Diese Konfiguration um € 59.588,40 – GLC 250 elektrisch Österreich-Edition, Avantgarde (einziger verfügbarer AT-Preis für GLC 250)",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "Diese Konfiguration um € 59.588,40",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 85,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 300 4MATIC elektrisch",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "85 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 94,
+     "label": "Nutzbarer Energieinhalt Batterie – GLC 400 4MATIC mit EQ Technologie",
+     "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+     "quote": "94 kWh",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.4-e-tech.evolution.fwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1485,
+     "label": "Leergewicht / inkl. Fahrer 75kg – 120 PS urban range (Unterwert der Spanne 1.485–1.508; Zuordnung 120 PS angenommen, siehe Summary)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "1.410 - 1.433 / 1.485 - 1.508",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 1895,
+     "label": "höchstzulässiges Gesamtgewicht – 120 PS urban range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "1.895",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 78,
+     "label": "Dauerleistung kW (PS) – 120 PS und 150 PS",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 40,
+     "label": "verwendbare Speicherkapazität (kWh) – 120 PS urban range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "40",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.4-e-tech.iconic.fwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1537,
+     "label": "Leergewicht / inkl. Fahrer 75kg – 150 PS comfort range (Unterwert der Spanne 1.537–1.596)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "1.462 - 1.521 / 1.537 - 1.596",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 1980,
+     "label": "höchstzulässiges Gesamtgewicht – 150 PS comfort range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "1.980",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 78,
+     "label": "Dauerleistung kW (PS) – 150 PS comfort range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 52,
+     "label": "verwendbare Speicherkapazität (kWh) – 150 PS comfort range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "52",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 36790,
+     "label": "Iconic 150 PS comfort range – Bruttopreis Basisausstattung (inkl. NoVA 0% und MwSt.; zzgl. € 350 netto Auslieferungspauschale)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "Iconic 150 PS comfort range Elektro AC11 / DC100 ICO A1 N0 6 30.658,33 0% 36.790,00",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1871,
+     "label": "Weight Unladen (EU) – Kangoo E-Tech Electric M1 Passenger (inkl. 75 kg Fahrer)",
+     "url": "https://ev-database.org/car/1802/Renault-Kangoo-E-Tech-Electric",
+     "quote": "Weight Unladen (EU) 1871 kg",
+     "market": "EU",
+     "date": "2022-12",
+     "class": "secondary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2370,
+     "label": "Gross Vehicle Weight (GVWR) – Kangoo E-Tech Electric M1",
+     "url": "https://ev-database.org/car/1802/Renault-Kangoo-E-Tech-Electric",
+     "quote": "Gross Vehicle Weight (GVWR) 2370 kg",
+     "market": "EU",
+     "date": "2022-12",
+     "class": "secondary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 51,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Kangoo E-Tech Electric 90 kW (M1); bestätigt durch Renault AT Kangoo Van Preisliste (Dauerleistung kW (30min) 51)",
+     "url": "https://www.angurten.de/is/technische-daten/Renault-Kangoo+2021-E-Tech+Electric+90+kW+DC80-0-kW-0-PS-2012-19657.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 51 kW (69 PS)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 35950,
+     "label": "Grundpreis Deutschland (Markt DE, Fallback mangels AT-Preis für M1 Equilibre)",
+     "url": "https://ev-database.org/car/1802/Renault-Kangoo-E-Tech-Electric",
+     "quote": "Germany €35,950",
+     "market": "DE",
+     "date": "2022-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1772,
+     "label": "Leergewicht mit Fahrer – 220 Comfort Range (67 kWh, ab 09/2026; EU inkl. 75 kg Fahrer; ADAC nennt Leergewicht (EU) 1.772 kg)",
+     "url": "https://de.wikipedia.org/wiki/Renault_Megane_E-Tech",
+     "quote": "Leergewicht mit Fahrer ... 1772 kg",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 55,
+     "label": "Dauerleistung bei min−1 – alle Megane E-Tech Varianten (55 kW)",
+     "url": "https://de.wikipedia.org/wiki/Renault_Megane_E-Tech",
+     "quote": "Dauerleistung bei min−1 ... 55 kW (75 PS)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 78,
+     "label": "Dauerleistung kW (PS) – 120 PS urban range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+     "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+     "market": "AT",
+     "date": "2026-10",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 78,
+     "label": "Dauerleistung kW (PS) – 120 PS urban range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 52,
+     "label": "verwendbare Speicherkapazität (kWh) – 150 PS comfort range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "52",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 32690,
+     "label": "Techno 150 PS comfort range – Bruttopreis Basisausstattung (inkl. NoVA 0% und MwSt.; zzgl. € 350 netto Auslieferungspauschale)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "150 PS comfort range Elektro AC11 / DC100 E3 A1 N 6 ... 32.690,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.r5.standard.fwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 78,
+     "label": "Dauerleistung kW (PS) – 120 PS urban range (40 kWh)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.1,
+     "label": "homologierter Stromverbrauch (kWh/100 km) laut WLTP, gemischter Zyklus – 120 PS urban range",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "14,1",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+   "values": {
+    "at_gross_list_price_eur": {
+     "value": 32690,
+     "label": "Techno 150 PS comfort range – Bruttopreis Basisausstattung (inkl. NoVA 0% und MwSt.; zzgl. € 350 netto Auslieferungspauschale)",
+     "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+     "quote": "150 PS comfort range Elektro AC11 / DC100 E3 A1 N 6 ... 32.690,00",
+     "market": "AT",
+     "date": "2026-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 55,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Scenic E-Tech 160 kW / 87 kWh",
+     "url": "https://www.angurten.de/is/technische-daten/Renault-Scenic+E-Tech-160+kW+-+87+kWh-0-kW-0-PS-2146-19592.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 55 kW (75 PS)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 87,
+     "label": "Useable Capacity – Scenic E-Tech EV87 220hp",
+     "url": "https://ev-database.org/car/2069/Renault-Scenic-E-Tech-EV87-220hp",
+     "quote": "Useable Capacity 87.0 kWh",
+     "market": "EU",
+     "date": "2024-02",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 55,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Scenic E-Tech 160 kW (gleicher Motor wie 87 kWh; 30-Minuten-Dauerleistung 55 kW laut autofilou.at)",
+     "url": "https://www.angurten.de/is/technische-daten/Renault-Scenic+E-Tech-160+kW+-+87+kWh-0-kW-0-PS-2146-19592.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 55 kW (75 PS)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1275,
+     "label": "Leergewicht (EG) – Twingo E-Tech 27.5 kWh (inkl. 75 kg Fahrer)",
+     "url": "https://ev-database.org/de/pkw/3392/Renault-Twingo-E-Tech-275-kWh",
+     "quote": "Leergewicht (EG) 1275 kg",
+     "market": "EU",
+     "date": "2026-03",
+     "class": "secondary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 1595,
+     "label": "Zulässige Gesamtmasse (zGM) – Twingo E-Tech 27.5 kWh",
+     "url": "https://ev-database.org/de/pkw/3392/Renault-Twingo-E-Tech-275-kWh",
+     "quote": "Zulässige Gesamtmasse (zGM) 1595 kg",
+     "market": "EU",
+     "date": "2026-03",
+     "class": "secondary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 35,
+     "label": "Dauerleistung – Twingo E-Tech (60 kW Spitze)",
+     "url": "https://www.firmenauto.de/fahrzeuge/pkw/renault-twingo-e-tech-im-test-kleinstwagen-preis-reichweite-ausstattung-garantie/",
+     "quote": "die Dauerleistung allerdings nur 35 kW/48 PS",
+     "market": "DE",
+     "date": "2026-08",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 12.7,
+     "label": "kombinierter Stromverbrauch nach WLTP (Renault-Angabe; ev-database nennt Nennverbrauch 12,2 inkl. Ladeverluste)",
+     "url": "https://de.motor1.com/reviews/814099/renault-twingo-elektro-2026-alltagstest/",
+     "quote": "Den kombinierte Stromverbrauch nach WLTP beziffert Renault auf 12,7 kWh pro 100 Kilometer.",
+     "market": "DE",
+     "date": "2026-11",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.citigo-e-iv.gen1-2019.bev.fwd.hatchback.my2019.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1235,
+     "label": "Weight Unladen (EU) – CITIGOe iV (inkl. 75 kg Fahrer)",
+     "url": "https://ev-database.org/car/1190/Skoda-CITIGOe-iV",
+     "quote": "Weight Unladen (EU) 1235 kg",
+     "market": "EU",
+     "date": "2020-01",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 12.5,
+     "label": "WLTP (TEL) Vehicle Consumption – CITIGOe iV (Nennverbrauch inkl. Ladeverluste: 13,5)",
+     "url": "https://ev-database.org/car/1190/Skoda-CITIGOe-iV",
+     "quote": "WLTP TEL Vehicle: 125 Wh/km = 12.5 kWh/100km",
+     "market": "EU",
+     "date": "2020-01",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 24990,
+     "label": "Preis ab (Markt DE, Fallback; Modell nicht mehr bestellbar)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/skoda-citigo-e-iv/",
+     "quote": "ab 24.990 € (nicht mehr bestellbar)",
+     "market": "DE",
+     "date": "2021-03",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.gen1-2024.85.rwd.suv.my2024.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung nach Fahrzeugschein – Elroq 85",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 89 kW",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.85x.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung – Elroq 85x (220 kW Spitze)",
+     "url": "https://autoinfos.at/skoda-elroq-sportline-85x-im-test-allrad-elektro-suv-mit-starker-performance/",
+     "quote": "220 kW/299 PS Spitzenleistung, 77 kW/105 PS Dauerleistung",
+     "market": "AT",
+     "date": "2026-05",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Batteriekapazität [kWh] – Elroq 85x: 82 (77), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 49190,
+     "label": "Grundpreis Deutschland (Markt DE, Fallback; Preis zum Bestellstart 01/2025, ca.)",
+     "url": "https://vision-mobility.de/elektroauto/kompaktklasse/skoda-elroq-85x-voll-elektrisch-49190-euro-reichweite-445-km-299-ps-bestellbar-390939.html",
+     "quote": "Skoda Elroq 85x voll elektrisch 49190 Euro Reichweite 445 km 299 PS bestellbar",
+     "market": "DE",
+     "date": "2025-01",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung – Elroq 85x (220 kW Spitze)",
+     "url": "https://autoinfos.at/skoda-elroq-sportline-85x-im-test-allrad-elektro-suv-mit-starker-performance/",
+     "quote": "220 kW/299 PS Spitzenleistung, 77 kW/105 PS Dauerleistung",
+     "market": "AT",
+     "date": "2026-05",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.1,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 85x",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "16,1",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 49190,
+     "label": "Grundpreis Deutschland (Markt DE, Fallback; Preis zum Bestellstart 01/2025, ca.)",
+     "url": "https://vision-mobility.de/elektroauto/kompaktklasse/skoda-elroq-85x-voll-elektrisch-49190-euro-reichweite-445-km-299-ps-bestellbar-390939.html",
+     "quote": "Skoda Elroq 85x voll elektrisch 49190 Euro Reichweite 445 km 299 PS bestellbar",
+     "market": "DE",
+     "date": "2025-01",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.rs.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Elroq RS",
+     "url": "https://www.skoda.at/elroq/elroq-rs",
+     "quote": "Der Elroq RS verfügt über eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 79,
+     "label": "Batteriekapazität [kWh] – Elroq RS: 84 (79), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "84 (79)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 55460,
+     "label": "Elroq RS – Preis ab (Modellübersicht skoda.at)",
+     "url": "https://www.skoda.at/elroq/elroq",
+     "quote": "Elroq RS € 55.460,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 52,
+     "label": "Batteriekapazität [kWh] – Elroq 50: 55 (52), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "55 (52)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 37780,
+     "label": "Elroq Preis ab (Essence, aktuelles Modell MY27; Modelllinien-Basispreis, nicht trim-spezifisch für MY25)",
+     "url": "https://www.skoda.at/elroq/elroq",
+     "quote": "Preis ab € 37.780,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 59,
+     "label": "Batteriekapazität [kWh] – Elroq 60: 63 (59), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "63 (59)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Batteriekapazität [kWh] – Elroq 85: 82 (77), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 43900,
+     "label": "Preis [Euro] – Elroq 85 (preisgünstigste Modellversion, Markt DE; ADAC Elroq-Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Preis [Euro] 33.900 38.400 43.900",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Elroq 60 (150 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Elroq-60+%28150+kW%29-0-kW-0-PS-2186-19723.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS (Typ: 8004 / AYT)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.7,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 60",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "15,7",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 38400,
+     "label": "Preis [Euro] – Elroq 60 (preisgünstigste Modellversion, Markt DE; ADAC Elroq-Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Preis [Euro] 33.900 38.400 43.900",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Elroq RS",
+     "url": "https://www.skoda.at/elroq/elroq-rs",
+     "quote": "Der Elroq RS verfügt über eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.0,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq RS",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "16,0",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.50.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Elroq 50 (125 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Elroq-50+tour+%28125+kW%29-0-kW-0-PS-2186-19603.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.gen1-2024.50.rwd.suv.my2024.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Elroq 50 (125 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Elroq-50+tour+%28125+kW%29-0-kW-0-PS-2186-19603.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.7,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 50",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "15,7",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 37780,
+     "label": "Elroq Preis ab (Essence, aktuelles Modell MY27; Modelllinien-Basispreis)",
+     "url": "https://www.skoda.at/elroq/elroq",
+     "quote": "Preis ab € 37.780,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.koda-85.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung nach Fahrzeugschein – Elroq 85",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 89 kW",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 43900,
+     "label": "Preis [Euro] – Elroq 85 (Markt DE; ADAC Elroq-Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Preis [Euro] 33.900 38.400 43.900",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Elroq 60 (150 kW; Variante nennt 140 kW, siehe Summary)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Elroq-60+%28150+kW%29-0-kW-0-PS-2186-19723.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS (Typ: 8004 / AYT)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.7,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 60",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "15,7",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 59,
+     "label": "Batteriekapazität [kWh] – Elroq 60: 63 (59), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "63 (59)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 38400,
+     "label": "Preis [Euro] – Elroq 60 (Markt DE; ADAC Elroq-Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6474-skoda-elroq-85/skoda-elroq-85.pdf",
+     "quote": "Preis [Euro] 33.900 38.400 43.900",
+     "market": "DE",
+     "date": "2025-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Elroq RS",
+     "url": "https://www.skoda.at/elroq/elroq-rs",
+     "quote": "Der Elroq RS verfügt über eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.0,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq RS",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "16,0",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 79,
+     "label": "Batteriekapazität [kWh] – Elroq RS: 84 (79), netto in Klammern",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "84 (79)",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.7,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 50",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "15,7",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.2,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Elroq 85",
+     "url": "https://cdn.skoda-storyboard.com/2024/10/TD-Elroq-de_cb942f55.pdf",
+     "quote": "15,2",
+     "market": "EU",
+     "date": "2025-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 60 (150 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-60+-+150+kW+-+59+kWh-0-kW-0-PS-2226-19690.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS (Typ: 8004 / AWR)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.60-suv.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 59,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq 60 Facelift: 63 (59); falls Vor-Facelift gemeint: 58 (siehe Summary)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "63 (59)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 85 (210 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-85+-+210+kW+-+77+kWh-0-kW-0-PS-2226-19691.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 89 kW / 121 PS (Typ: 8004 / AXP)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.85-suv.bev",
+   "values": {
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq 85: 82 (77)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 48900,
+     "label": "Listenpreis ab (Ausstattung: Enyaq 85; Markt DE, Preishistorie 17.01.2025)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-85+-+210+kW+-+77+kWh-0-kW-0-PS-2226-19691.html",
+     "quote": "Preishistorie 17.01.2025: 48.900 € (Ausstattung: Enyaq 85)",
+     "market": "DE",
+     "date": "2025-01",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.85x-suv.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq 85x: 82 (77)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 51150,
+     "label": "Preis [Euro] – Enyaq 85x (preisgünstigste Modellversion, Markt DE; ADAC Enyaq 85x Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Preis [Euro] 44.400 48.900 51.150",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Enyaq RS",
+     "url": "https://www.skoda.at/enyaq/enyaq-rs",
+     "quote": "Der Elektromotor dieses Modells erbringt eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.rs-suv.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Enyaq RS",
+     "url": "https://www.skoda.at/enyaq/enyaq-rs",
+     "quote": "Der Elektromotor dieses Modells erbringt eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Batteriekapazität [kWh] – Enyaq RS iV (220 kW, 2023): 82 (77); Facelift-RS ab 01/2025: 79 (siehe Summary)",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.9,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – ENYAQ iV 50 (Spanne 15,9–16,4, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2020/08/TD-ENYAQ-iV-de.pdf",
+     "quote": "15,9–16,4",
+     "market": "EU",
+     "date": "2021-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.6,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – ENYAQ iV 60 (Spanne 15,6–16,7, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2020/08/TD-ENYAQ-iV-de.pdf",
+     "quote": "15,6–16,7",
+     "market": "EU",
+     "date": "2021-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.9,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – ENYAQ iV 80 (Spanne 15,9–18,0, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2020/08/TD-ENYAQ-iV-de.pdf",
+     "quote": "15,9–18,0",
+     "market": "EU",
+     "date": "2021-11",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 48900,
+     "label": "Listenpreis ab (Ausstattung: 80; Markt DE, Preishistorie 26.07.2023)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+iV-80+%28150+kW%29-0-kW-0-PS-2137-19043.html",
+     "quote": "Preishistorie: 26.07.2023: 48.900 €, Ausstattung: 80",
+     "market": "DE",
+     "date": "2023-07",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 17.3,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – ENYAQ iV 80x (Spanne 17,3–18,7, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2020/08/TD-ENYAQ-iV-de.pdf",
+     "quote": "17,3–18,7",
+     "market": "EU",
+     "date": "2021-11",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 51150,
+     "label": "Preis [Euro] – Enyaq 85x (Markt DE; ADAC Enyaq 85x Test)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Preis [Euro] 44.400 48.900 51.150",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 16.9,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Enyaq RS iV (Spanne 16,9–17,8, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "16,9–17,8",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.85-rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 85 (210 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-85+-+210+kW+-+77+kWh-0-kW-0-PS-2226-19691.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 89 kW / 121 PS (Typ: 8004 / AXP)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.85x-awd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.7,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq 85x",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "15.7",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.85x-sportline.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x (Sportline)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Batteriegröße gesamt/nutzbar – Enyaq 85x: 82 kWh/77 kWh",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Batteriegröße gesamt/nutzbar 82 kWh/77 kWh",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 55190,
+     "label": "Enyaq Sportline – Preis ab (Modellübersicht skoda.at; Sportline-Linie, i.d.R. 85x)",
+     "url": "https://www.skoda.at/enyaq/enyaq",
+     "quote": "Enyaq Sportline € 55.190,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Enyaq RS",
+     "url": "https://www.skoda.at/enyaq/enyaq-rs",
+     "quote": "Der Elektromotor dieses Modells erbringt eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.8,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq RS",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "15.8",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 79,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq RS: 84 (79)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
+     "quote": "84 (79)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 60390,
+     "label": "Enyaq RS – Preis ab (Modellübersicht skoda.at)",
+     "url": "https://www.skoda.at/enyaq/enyaq",
+     "quote": "Enyaq RS € 60.390,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 60 (gleicher Antrieb wie Coupé 60)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-60+-+150+kW+-+59+kWh-0-kW-0-PS-2226-19690.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS (Typ: 8004 / AWR)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.1,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 60",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.1",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 Coupé 85 (210 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025+Coupe-85+-+210+kW+-+77+kWh-0-kW-0-PS-2227-19694.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 89 kW / 121 PS (Typ: 8004 / AXK)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.7,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 85",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "14.7",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Enyaq RS (gleicher Antrieb wie Coupé RS)",
+     "url": "https://www.skoda.at/enyaq/enyaq-rs",
+     "quote": "Der Elektromotor dieses Modells erbringt eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.6,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé RS",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.6",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
+   "values": {
+    "wltp_consumption_kwh_100km": {
+     "value": 15.2,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Enyaq Coupé iV 80 (Spanne 15,2–16,6, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "15,2–16,6",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 54400,
+     "label": "Listenpreis ab (Ausstattung: Enyaq 80 Coupé; Markt DE, Preishistorie 25.07.2023)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+Coupe+iV-80+%28150+kW%29-0-kW-0-PS-2138-19039.html",
+     "quote": "Preishistorie: 25.07.2023: 54.400 €, Ausstattung: Enyaq 80",
+     "market": "DE",
+     "date": "2023-07",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2214,
+     "label": "Leergewicht – mit Fahrer 75 kg – Enyaq Coupé iV 80x (Unterwert der Spanne 2214–2359)",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "2214–2359",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2750,
+     "label": "Zulässiges Gesamtgewicht [kg] – Enyaq Coupé iV 80x",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "2750",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.2,
+     "label": "Verbrauch – kombiniert (WLTP) [kWh/100 km] – Enyaq Coupé iV 80x (Spanne 16,2–17,4, Unterwert)",
+     "url": "https://cdn.skoda-storyboard.com/2022/03/TD-ENYAQ-iV-de.pdf",
+     "quote": "16,2–17,4",
+     "market": "EU",
+     "date": "2023-02",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x (gleicher Antrieb wie Coupé 85x)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.4,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 85x",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.4",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.85.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 Coupé 85 (210 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025+Coupe-85+-+210+kW+-+77+kWh-0-kW-0-PS-2227-19694.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 89 kW / 121 PS (Typ: 8004 / AXK)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 60 (gleicher Antrieb wie Coupé 60; Variante nennt 140 kW, siehe Summary)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025-60+-+150+kW+-+59+kWh-0-kW-0-PS-2226-19690.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 70 kW / 95 PS (Typ: 8004 / AWR)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.1,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 60 Facelift",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.1",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 59,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq Coupé 60 Facelift: 63 (59)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "63 (59)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 47480,
+     "label": "Enyaq Coupé 60 Selection – Preis ab (Modellübersicht skoda.at)",
+     "url": "https://www.skoda.at/enyaq-coupe/enyaq-coupe",
+     "quote": "60 — Preis ab € 47.480,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Dauerleistung (Nennleistung, 30 Min.) – Enyaq 2025 Coupé 85 (210 kW)",
+     "url": "https://www.angurten.de/is/technische-daten/Skoda-Enyaq+2025+Coupe-85+-+210+kW+-+77+kWh-0-kW-0-PS-2227-19694.html",
+     "quote": "Dauerleistung (Nennleistung, 30 Min.) 89 kW / 121 PS (Typ: 8004 / AXK)",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.7,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 85",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "14.7",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq Coupé 85: 82 (77)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Dauerleistung nach Fahrzeugschein – Enyaq 85x (220 kW Vor-Facelift; Dauerleistung des 210-kW-Nachfolgers 77 kW, siehe Summary)",
+     "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6505-skoda-enyaq-85x-sportline/skoda-enyaq-85x-sportline.pdf",
+     "quote": "Dauerleistung nach Fahrzeugschein 77 kW",
+     "market": "DE",
+     "date": "2026-04",
+     "class": "secondary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.4,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé 85x Facelift (Vor-Facelift-Wert nicht belegt)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.4",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq Coupé 85x: 82 (77)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "82 (77)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "maximale Dauerleistung (30-Minuten-Leistung) – Enyaq RS (gleicher Antrieb wie Coupé RS)",
+     "url": "https://www.skoda.at/enyaq/enyaq-rs",
+     "quote": "Der Elektromotor dieses Modells erbringt eine maximale Dauerleistung (30-Minuten-Leistung) von 77 kW (105 PS).",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 15.6,
+     "label": "Fuel consumption – combined (WLTP) [kWh/100 km] – Enyaq Coupé RS",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "15.6",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 79,
+     "label": "Battery capacity gross (net) [kWh] – Enyaq Coupé RS: 84 (79)",
+     "url": "https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-Coupe-en_d0e93c99.pdf",
+     "quote": "84 (79)",
+     "market": "EU",
+     "date": "2025-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 63090,
+     "label": "Enyaq Coupé RS – Preis ab (Modellübersicht skoda.at)",
+     "url": "https://www.skoda.at/enyaq-coupe/enyaq-coupe",
+     "quote": "Enyaq Coupé RS € 63.090,00",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 45,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Polo GTI",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/gti",
+     "quote": "45 kW / 61 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.2,
+     "label": "Stromverbrauch kombiniert – ID. Polo GTI (Spanne 14,2–19,4, Unterwert)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/gti",
+     "quote": "14,2 - 19,4 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 52,
+     "label": "Batteriegröße (netto) – ID. Polo GTI (NMC)",
+     "url": "https://www.volkswagen-newsroom.com/de/pressemitteilungen/100-elektrisch-100-gti-volkswagen-praesentiert-den-neuen-id-polo-gti-20375",
+     "quote": "NMC-Batterie mit einem Energiegehalt von 52 kWh (netto)",
+     "market": "DE",
+     "date": "2026-05",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 39995,
+     "label": "Grundpreis Deutschland (Markt DE, Fallback; bestellbar seit 10/2026)",
+     "url": "https://ev-database.org/car/3825/Volkswagen-ID-Polo-GTI",
+     "quote": "German price €39,995",
+     "market": "DE",
+     "date": "2026-10",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 45,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Polo Trend 85 kW 37 kWh",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/trend",
+     "quote": "45 kW / 61 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 13.8,
+     "label": "Stromverbrauch kombiniert – ID. Polo Trend 85 kW 37 kWh (Spanne 13,8–19,2, Unterwert)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/trend",
+     "quote": "13,8 - 19,2 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1899,
+     "label": "Tatsächliche Masse – ID.3 Neo Style 125 kW 50 kWh (fahrbereit inkl. 75 kg Fahrer; Ausstattungsvariante Style)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "1.899 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.1,
+     "label": "Stromverbrauch kombiniert – ID.3 Neo 125 kW 50 kWh (Spanne 14,1–18,8, Unterwert)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "14,1 - 18,8 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1899,
+     "label": "Tatsächliche Masse – ID.3 Neo Style 140 kW 58 kWh (fahrbereit inkl. 75 kg Fahrer; Ausstattungsvariante Style)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "1.899 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.3 Neo 140 kW 58 kWh",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "70 kW / 95 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.0,
+     "label": "Stromverbrauch kombiniert – ID.3 Neo 140 kW 58 kWh (Spanne 14,0–18,6, Unterwert)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "14,0 - 18,6 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.3 Neo 170 kW 79 kWh",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "70 kW / 95 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.4,
+     "label": "Stromverbrauch kombiniert – ID.3 Neo 170 kW 79 kWh (Spanne 14,4–18,6, Unterwert)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "14,4 - 18,6 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
+   "values": {
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.3 Neo 125 kW 50 kWh",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo/technische-daten/style",
+     "quote": "70 kW / 95 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 36690,
+     "label": "ID.3 Neo Life – Preis ab (FAQ-Preisübersicht volkswagen.at; Life-Basispreis, i.d.R. 125 kW 50 kWh)",
+     "url": "https://www.volkswagen.at/id3-neo/id3-neo",
+     "quote": "Life ab € 36.690,-",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2120,
+     "label": "Leergewicht (EU) – ID.4 Pro Performance (05/21–10/23, inkl. 75 kg Fahrer)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/vw-id-4/",
+     "quote": "Leergewicht (EU) 2.120 kg",
+     "market": "DE",
+     "date": "2024-10",
+     "class": "secondary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2660,
+     "label": "zulässiges Gesamtgewicht – ID.4 Pro Performance (Wikipedia; ADAC: Leergewicht EU 2120 + Zuladung 540 = 2660)",
+     "url": "https://de.wikipedia.org/wiki/VW_ID.4",
+     "quote": "zulässiges Gesamtgewicht ... 2660 kg",
+     "market": "DE",
+     "date": "2026-12",
+     "class": "secondary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Nennleistung P.2/P.4 Zulassungsbescheinigung Teil 1 – ID.4 PRO 150 KW (höchste 30-Minuten-Leistung)",
+     "url": "https://www.motor-talk.de/forum/id-4-daten-in-zulassungsbesch-teil-1-t7175981.html",
+     "quote": "Beim ID.4 steht unter D.3 \"ID.4 PRO 150 KW\" und unter P.2/P.4 \"70/-\".",
+     "market": "DE",
+     "date": "2021-10",
+     "class": "secondary"
+    },
+    "at_gross_list_price_eur": {
+     "value": 58820,
+     "label": "Testwagenpreis Pro Performance Max (Editionsmodell bis 05/21; Markt DE, ADAC-Test 10/2024)",
+     "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/vw-id-4/",
+     "quote": "Pro Performance Max für satte 58.820 Euro",
+     "market": "DE",
+     "date": "2024-10",
+     "class": "secondary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2341,
+     "label": "Tatsächliche Masse – ID.7 GTX 4MOTION 250 kW 86 kWh (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.341 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2790,
+     "label": "Höchstzulässiges Gesamtgewicht – ID.7 GTX 4MOTION",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.790 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 16.0,
+     "label": "Stromverbrauch kombiniert – ID.7 GTX (Spanne 16,0–20,1, Unterwert)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "16,0 - 20,1 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2190,
+     "label": "Tatsächliche Masse – ID.7 Pro 210 kW 77 kWh (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.190 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2650,
+     "label": "Höchstzulässiges Gesamtgewicht – ID.7 Pro 210 kW 77 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.650 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.7 Pro 210 kW 77 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "89 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.6,
+     "label": "Stromverbrauch kombiniert – ID.7 Pro 210 kW 77 kWh (Spanne 14,6–19,5, Unterwert)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "14,6 - 19,5 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2236,
+     "label": "Tatsächliche Masse – ID.7 Pro S 210 kW 86 kWh (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.236 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2690,
+     "label": "Höchstzulässiges Gesamtgewicht – ID.7 Pro S 210 kW 86 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.690 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.7 Pro S 210 kW 86 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "89 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 13.6,
+     "label": "Stromverbrauch kombiniert – ID.7 Pro S (Spanne 13,6–19,6, Unterwert)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "13,6 - 19,6 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2071,
+     "label": "Tatsächliche Masse – ID.7 Pure 150 kW 59 kWh (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.071 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2530,
+     "label": "Höchstzulässiges Gesamtgewicht – ID.7 Pure 150 kW 59 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.530 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.7 Pure 150 kW 59 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "70 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 14.2,
+     "label": "Stromverbrauch kombiniert – ID.7 Pure (Spanne 14,2–18,9, Unterwert)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "14,2 - 18,9 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-7.id-7-pro.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2190,
+     "label": "Tatsächliche Masse – ID.7 Pro 210 kW 77 kWh (Zuordnung zur Pro-77-kWh-Variante angenommen, siehe Summary)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.190 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2650,
+     "label": "Höchstzulässiges Gesamtgewicht – ID.7 Pro 210 kW 77 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "2.650 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID.7 Pro 210 kW 77 kWh",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "89 kW",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "battery_usable_kwh": {
+     "value": 77,
+     "label": "Batteriekapazität netto – ID.7 Pro (Variante 210 kW - 77 kWh)",
+     "url": "https://www.volkswagen.at/id7/id7/technische-daten/alle-varianten",
+     "quote": "ID.7 Pro 210 kW - 77 kWh Automatik",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2670,
+     "label": "Tatsächliche Masse – ID. Buzz GTX 4MOTION 250 kW (KR, fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "2.670 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3150,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Buzz GTX 4MOTION (KR)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "3.150 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 77,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Buzz GTX 4MOTION 250 kW (KR)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "77 kW / 105 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 21.4,
+     "label": "Stromverbrauch kombiniert – ID. Buzz GTX KR (Spanne 21,4–25,9, Unterwert)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "21,4 - 25,9 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2844,
+     "label": "Tatsächliche Masse – ID. Buzz GTX LR 4MOTION 250 kW (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "2.844 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3400,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Buzz GTX LR 4MOTION",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "3.400 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 90,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Buzz GTX LR 4MOTION 250 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "90 kW / 122 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 20.9,
+     "label": "Stromverbrauch kombiniert – ID. Buzz GTX LR (Spanne 20,9–25,2, Unterwert)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "20,9 - 25,2 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2540,
+     "label": "Tatsächliche Masse – ID. Buzz Pro 210 kW (KR, fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "2.540 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3000,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Buzz Pro 210 kW (KR)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "3.000 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Buzz Pro 210 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "89 kW / 121 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 19.3,
+     "label": "Stromverbrauch kombiniert – ID. Buzz Pro KR (Spanne 19,3–23,9, Unterwert)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "19,3 - 23,9 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2721,
+     "label": "Tatsächliche Masse – ID. Buzz Pro LR 210 kW (fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "2.721 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3310,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Buzz Pro LR 210 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "3.310 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 89,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Buzz Pro LR 210 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "89 kW / 121 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 19.9,
+     "label": "Stromverbrauch kombiniert – ID. Buzz Pro LR (Spanne 19,9–24,4, Unterwert)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "19,9 - 24,4 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 2438,
+     "label": "Tatsächliche Masse – ID. Buzz Pure 140 kW (KR, fahrbereit inkl. 75 kg Fahrer)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "2.438 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 3000,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Buzz Pure 140 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "3.000 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 70,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Buzz Pure 140 kW",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "70 kW / 95 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 19.1,
+     "label": "Stromverbrauch kombiniert – ID. Buzz Pure (Spanne 19,1–24,2, Unterwert)",
+     "url": "https://www.vw-nutzfahrzeuge.at/id-buzz/id-buzz/technische-daten/alle-varianten",
+     "quote": "19,1 - 24,2 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1583,
+     "label": "Tatsächliche Masse – ID. Polo Life 155 kW 52 kWh (fahrbereit inkl. 75 kg Fahrer; known drivetrain RWD widerspricht Quelle Frontantrieb)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "1.583 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2020,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Polo Life 155 kW 52 kWh",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "2.020 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 45,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Polo Life 155 kW 52 kWh",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "45 kW / 61 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 13.3,
+     "label": "Stromverbrauch kombiniert – ID. Polo Life 155 kW 52 kWh (Spanne 13,3–19,2, Unterwert)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "13,3 - 19,2 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  },
+  {
+   "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
+   "values": {
+    "at_own_weight_kg": {
+     "value": 1582,
+     "label": "Tatsächliche Masse – ID. Polo Life 85 kW 37 kWh (fahrbereit inkl. 75 kg Fahrer; known drivetrain RWD widerspricht Quelle Frontantrieb)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "1.582 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "gross_vehicle_weight_kg": {
+     "value": 2000,
+     "label": "Höchstzulässiges Gesamtgewicht – ID. Polo Life 85 kW 37 kWh",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "2.000 kg",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "electric_continuous_power_kw": {
+     "value": 45,
+     "label": "Höchste Dauerleistung des Elektromotors (30-Minuten-Leistung) – ID. Polo Life 85 kW 37 kWh",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "45 kW / 61 PS",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    },
+    "wltp_consumption_kwh_100km": {
+     "value": 13.9,
+     "label": "Stromverbrauch kombiniert – ID. Polo Life 85 kW 37 kWh (Spanne 13,9–19,2, Unterwert)",
+     "url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+     "quote": "13,9 - 19,2 kWh/100km",
+     "market": "AT",
+     "date": "2026-12",
+     "class": "primary"
+    }
+   }
+  }
+ ]
+}

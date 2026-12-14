@@ -72,7 +72,13 @@ class T(unittest.TestCase):
         self.assertEqual(self.by_id["mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev"]["specs"].get("electric_continuous_power_kw"), 180.0)
     def test_vw_weight_not_derived(self):
         cid = "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"
-        self.assertIsNone(self.by_id[cid]["specs"].get("at_own_weight_kg"))
+        # R-INT-026 round 8: the official AT page quotes "Tatsächliche Masse" 1899 kg (fahrbereit
+        # inkl. 75 kg Fahrer) -> statutory own weight 1824 kg. It is a researched secondary value
+        # (needs research), not a sibling/DIN derivation, so it still is not "derived".
+        c = self.by_id[cid]
+        self.assertEqual(c["specs"].get("at_own_weight_kg"), 1824.0)
+        self.assertEqual(c["spec_confidence"].get("at_own_weight_kg"), "secondary")
+        self.assertIn("at_own_weight_kg", c.get("needs_research_fields", []))
     def test_skoda_provenance_switched(self):
         cid = "skoda.enyaq.60-suv.bev"
         prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")

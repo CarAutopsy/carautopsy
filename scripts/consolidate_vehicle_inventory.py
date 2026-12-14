@@ -4671,6 +4671,125 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     inventory["configurations"] = _new_configs
     _by_id = {c["config_id"]: c for c in inventory["configurations"]}
 
+    # R-INT-026: ingest research round 8 (Qwen) for Renault / Skoda / VW / BMW / Mercedes-Benz BEV
+    # under the R-INT-025 pilot rules. Research answers are never "verified": a class-primary value
+    # quoted from an official AT/EU site and a class-secondary value both land as confidence
+    # "secondary" (official source ranked above a database site), and every applied field is flagged
+    # needs_research. A verified value is never touched; a filled non-verified value is replaced only
+    # by a strictly better source (official > database site > inferred). Runs after folding so a
+    # config_id the ledger no longer keeps as its own row is applied to the row it was folded into.
+    try:
+        _dig26 = json.loads((ROOT / "data/inventory/rosetta_r_int_026_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig26 = None
+    if _dig26 is not None and _dig26.get("work_order") == "R-INT-026":
+        _by_id26 = {c["config_id"]: c for c in inventory["configurations"]}
+        _merged26 = {}
+        for _c in inventory["configurations"]:
+            for _m in (_c.get("merged_from") or []):
+                _merged26[_m] = _c["config_id"]
+        _OFFICIAL26 = ("bmw.at", "mercedes-benz.at", "volkswagen.at", "vw-nutzfahrzeuge.at", "skoda.at",
+                       "cdn.skoda-storyboard.com", "skoda-storyboard.com", "cdn.group.renault.com",
+                       "group.renault.com", "renault.at", "volkswagen-newsroom.com", "skoda-auto.com",
+                       "mercedes-benz.com", "bmw.com", "volkswagen.com", "renault.com")
+        _EU_MARKERS26 = ("(eu)", "(eg)", "fahrbereit", "inkl. fahrer", "mit fahrer", "tatsächliche masse",
+                         "running order", "eu-leergewicht", "leergewicht eu", "weight unladen (eu)")
+        _ASIS_MARKERS26 = ("din", "ohne fahrer", "eigengewicht")
+
+        def _source_rank26(meta):
+            _url = (meta.get("url") or "").lower()
+            if meta.get("class") == "primary" and any(_d in _url for _d in _OFFICIAL26):
+                return 3, "official"
+            return 2, "database"
+
+        def _existing_rank26(cfg, field):
+            _cv = (cfg.get("spec_confidence") or {}).get(field)
+            if _cv == "verified":
+                return 99
+            if _cv == "secondary":
+                return 2
+            if _cv == "derived":
+                return 1
+            if _cv == "inferred":
+                return 0
+            _pv = str((cfg.get("spec_provenance") or {}).get(field, ""))
+            if _pv.startswith("inferred:"):
+                return 0
+            if _pv.startswith("derived:"):
+                return 1
+            return 2
+
+        def _weight_value26(meta):
+            _v = float(meta["value"])
+            _lab = (meta.get("label") or "").lower()
+            if any(_m in _lab for _m in _ASIS_MARKERS26):
+                return _v
+            if any(_m in _lab for _m in _EU_MARKERS26):
+                return _v - 75.0
+            return _v
+
+        _r26 = Counter()
+        for _entry in (_dig26.get("configs") or []):
+            _cid = _entry.get("config_id")
+            _surv_id = _cid if _cid in _by_id26 else _merged26.get(_cid)
+            if _surv_id is None:
+                _r26["skipped_missing_config"] += len(_entry.get("values") or {})
+                continue
+            _cfg = _by_id26[_surv_id]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _conf = _cfg.setdefault("spec_confidence", {})
+            _basis = _cfg.setdefault("spec_basis", {})
+            _nr = _cfg.setdefault("needs_research_fields", [])
+            _sa = _cfg.setdefault("spec_assertions", [])
+            _mos = _cfg.setdefault("market_observations", [])
+            for _f, _meta in (_entry.get("values") or {}).items():
+                if _meta is None or _meta.get("value") is None:
+                    _r26["skipped_no_value"] += 1
+                    continue
+                if _f == "at_gross_list_price_eur":
+                    _lab = (_meta.get("label") or "")
+                    _mo = {"market": _meta.get("market") or "AT", "currency": "EUR",
+                           "price_value": float(_meta["value"]),
+                           "price_basis": ("configurator_gross" if "konfigurator" in _lab.lower() else "uvp_gross"),
+                           "price_date": _meta.get("date"), "vat_status": "brutto_incl_vat",
+                           "source_url": _meta.get("url") or "", "source_id": "R-INT-026",
+                           "source_ids": ["R-INT-026"], "note": _lab, "kind": "list_price_observation"}
+                    _dup = any(m.get("market") == _mo["market"] and m.get("price_value") == _mo["price_value"]
+                               and m.get("price_date") == _mo["price_date"] for m in _mos)
+                    if not _dup:
+                        _mos.append(_mo)
+                        _r26["prices_applied"] += 1
+                    else:
+                        _r26["prices_duplicate"] += 1
+                    continue
+                _new_rank, _rank_name = _source_rank26(_meta)
+                _cur = _specs.get(_f)
+                if _cur is not None:
+                    if _conf.get(_f) == "verified":
+                        _r26["skipped_verified"] += 1
+                        continue
+                    if _new_rank <= _existing_rank26(_cfg, _f):
+                        _r26["skipped_not_better_source"] += 1
+                        continue
+                _val = _weight_value26(_meta) if _f == "at_own_weight_kg" else float(_meta["value"])
+                _specs[_f] = _val
+                _prov[_f] = "R-INT-026:" + str(_meta.get("class")) + ":" + (_meta.get("url") or "")
+                _conf[_f] = "secondary"
+                _basis[_f] = {"class": _meta.get("class"), "source_rank": _rank_name,
+                              "url": _meta.get("url"), "quote": _meta.get("quote"),
+                              "label": _meta.get("label"), "market": _meta.get("market"),
+                              "date": _meta.get("date")}
+                if _f not in _nr:
+                    _nr.append(_f)
+                _a = {"field": _f, "value": float(_val), "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+                      "source_id": "R-INT-026"}
+                if _a not in _sa:
+                    _sa.append(_a)
+                _r26["specs_applied"] += 1
+        inventory["summary"]["r_int_026"] = dict(_r26)
+        print("R-INT-026 round-8 ingest:", dict(_r26))
+
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
 

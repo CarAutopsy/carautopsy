@@ -1,6 +1,6 @@
 # CarAutopsy Inventory & SQLite Quality Audit
 
-- Generated: `2026-12-13T22:53:09Z`
+- Generated: `2026-12-14T00:28:21Z`
 - Scope: `PUBLIC_ONLY`
 - Clean: **True**
 - Critical failures: **0**
@@ -26,7 +26,7 @@
 
 ### Currency distribution — `PASS`
 
-- EUR: 928
+- EUR: 976
 - CNY: 10
 - SEK: 3
 - NOK: 2
@@ -87,7 +87,7 @@
 - manufacturers: 52
 - models: 293
 - configurations: 1348
-- market_observations: 943
+- market_observations: 991
 - conflicts: 118
 - quarantine_notices: 630
 - family_gaps: 1
