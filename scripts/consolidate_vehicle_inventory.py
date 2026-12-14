@@ -4344,7 +4344,7 @@ def r_int_036_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     for c in inventory["configurations"]:
         if c.get("powertrain") != "BEV" or c.get("model_year"):
             continue
-        if c.get("model_year_from"):
+        if c.get("model_year_from") or c.get("model_year_to"):
             continue  # a stated year span already drives the calculator's year list
         if c.get("market_status") in ("historical", "not_sold_new"):
             continue
