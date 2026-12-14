@@ -3568,6 +3568,7 @@ def r_int_031_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 
 
 ROSETTA_R_INT_032_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_032_digest.json"
+ROSETTA_R_INT_033_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_033_digest.json"
 
 
 def r_int_032_apply_spec(row: dict[str, Any], field: str, meta: dict[str, Any],
@@ -3881,6 +3882,235 @@ def r_int_032_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     )
     inventory["summary"]["r_int_032"] = dict(stats)
     print("R-INT-032 Renault line-up AT:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+def r_int_033_apply_spec(row: dict[str, Any], field: str, meta: dict[str, Any],
+                         stats: dict[str, Any]) -> None:
+    """R-INT-033: one consensus value per spec field, never over an existing value.
+
+    NULL fields are filled; an equal existing value keeps its own provenance (a
+    consensus fill upgrades the confidence to secondary); a differing value is only
+    recorded as a conflict - the row keeps its own value.
+    """
+    value = meta.get("value")
+    prov = row.setdefault("spec_provenance", {})
+    conf = row.setdefault("spec_confidence", {})
+    nr = row.setdefault("needs_research_fields", [])
+    cur = (row.get("specs") or {}).get(field)
+    if cur is not None:
+        if value is not None and abs(float(cur) - float(value)) <= max(0.05, 0.002 * abs(float(cur))):
+            if meta.get("confidence") == "secondary" and conf.get(field) != "verified":
+                conf[field] = "secondary"
+                if field in nr:
+                    nr.remove(field)
+                stats["consensus_upgrades"] += 1
+            return
+        row.setdefault("conflicts", []).append({
+            "field": field,
+            "kept_value": float(cur),
+            "kept_source": prov.get(field) or "existing",
+            "conflicting_value": float(value) if value is not None else None,
+            "conflicting_source": meta.get("provenance"),
+        })
+        stats["spec_conflicts"] += 1
+        return
+    if value is None:
+        return
+    row["specs"][field] = value
+    prov[field] = meta.get("provenance")
+    if meta.get("confidence"):
+        conf[field] = meta["confidence"]
+    if meta.get("basis"):
+        row.setdefault("spec_basis", {})[field] = meta["basis"]
+    if meta.get("needs_research"):
+        if field not in nr:
+            nr.append(field)
+    elif field in nr:
+        nr.remove(field)
+
+
+def r_int_033_promotable(basis: Any) -> str | None:
+    """Gateway tier of an AT price basis: 'list', 'from' or None."""
+    if not basis:
+        return None
+    b = str(basis).strip()
+    if str(basis) in GROSS_LIST_BASES or b in GROSS_LIST_BASES:
+        return "list"
+    lb = b.lower()
+    if any(t in lb for t in ("superseded", "promo", "observed", "netto", "net_",
+                             "leasing", "lager", "dealer")):
+        return None
+    if lb in ("ab", "starting_from") or lb.startswith("ab "):
+        return "from"
+    if lb == "list" or any(t in lb for t in ("uvp", "upe", "richtpreis", "listenpreis",
+                                             "list_price", "listprice", "kaufpreis",
+                                             "list price")):
+        return "list"
+    return None
+
+
+GROSS_LIST_BASES = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur",
+                    "canonical_list_price"}
+
+
+def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-033: round-10 consensus fills for the 224 app-gap configurations.
+
+    The digest (scripts/r_int_033_consensus.py) carries, per config: consensus tech
+    values (own weight, GVW, WLTP, 30-min power, battery, range), AT gross prices
+    (basis list for exact trim rows, ab for model "Preis ab" tiers), sibling
+    fallbacks (inferred) and the historical known facts (Skoda Citigo-e iV, BMW iX
+    xDrive40 pre-facelift, Tesla Model S/X 75D/100D/P100D). Existing values are
+    never overwritten: an equal value upgrades to consensus, a differing value is
+    recorded as a conflict. Older AT list prices of a re-priced config are marked
+    superseded (R-INT-032 rule).
+    """
+    stats: dict[str, Any] = {"present": False, "specs_applied": 0, "prices_added": 0,
+                             "prices_superseded": 0, "prices_kept": 0,
+                             "consensus_upgrades": 0, "spec_conflicts": 0,
+                             "sibling_fills": 0, "historical": 0,
+                             "pre_existing_ids_lost": 0}
+    dig_path = ROSETTA_R_INT_033_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-033":
+        return stats
+    stats["present"] = True
+    pre_ids = [c["config_id"] for c in inventory["configurations"]]
+    tesla_before = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- fail loud: every digest config must exist -------------------------------------
+    problems = [c["config_id"] for c in (dig.get("configs") or []) if c["config_id"] not in by_id]
+    if problems:
+        raise ValueError("R-INT-033: digest configs missing from the ledger: "
+                         + ", ".join(problems[:10]))
+
+    for c in (dig.get("configs") or []):
+        row = by_id[c["config_id"]]
+        applied = []
+        for field, meta in (c.get("fills") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                applied.append(field)
+                stats["specs_applied"] += 1
+        # -- price -------------------------------------------------------------------
+        p = c.get("price")
+        price_flag = None
+        if p and row.get("market_status") != "historical":
+            mos = row.setdefault("market_observations", [])
+            gross = float(p["gross_eur"])
+            existing = [m for m in mos
+                        if m.get("market") == "AT"
+                        and not str(m.get("price_basis") or "").startswith("superseded")
+                        and m.get("kind") != "historical"
+                        and m.get("price_basis") != "historical_list_price"
+                        and r_int_033_promotable(m.get("price_basis"))]
+            equal = [m for m in existing if abs(float(m["price_value"]) - gross) <= 0.005]
+            if equal and r_int_033_promotable(equal[0].get("price_basis")) in ("list", "from"):
+                price_flag = ("R-INT-033: existing AT "
+                              + str(r_int_033_promotable(equal[0].get("price_basis")))
+                              + f" price {gross:,.2f} kept (research value equal, "
+                              + p["row_key"] + ")")
+                stats["prices_kept"] += 1
+            else:
+                if p["basis"] == "list":
+                    for m2 in existing:
+                        if r_int_033_promotable(m2.get("price_basis")) in ("list", "from"):
+                            m2["superseded_by"] = "R-INT-033"
+                            if not str(m2.get("price_basis") or "").startswith("superseded:"):
+                                m2["price_basis"] = "superseded:" + str(m2.get("price_basis") or "unknown")
+                            stats["prices_superseded"] += 1
+                mos.append({
+                    "market": "AT",
+                    "currency": "EUR",
+                    "price_value": gross,
+                    "price_basis": p["basis"],
+                    "price_date": p.get("price_date"),
+                    "vat_status": "brutto_incl_vat",
+                    "source_url": p.get("source_url") or "",
+                    "source_id": "R-INT-033",
+                    "source_ids": ["R-INT-033"],
+                    "note": p["note"],
+                    "kind": "list_price_observation",
+                    "confidence": p.get("confidence"),
+                })
+                price_flag = ("R-INT-033: AT gross " + p["basis"] + " price "
+                              + f"{gross:,.2f} EUR ({p['row_key']}, "
+                              + ("needs_research=false" if p["basis"] == "list"
+                                 else "needs_research=true") + ")")
+                stats["prices_added"] += 1
+                applied.append("gross price")
+        elif p and row.get("market_status") == "historical":
+            price_flag = "R-INT-033: research price not applied - config marked historical"
+        elif c.get("price_skip"):
+            price_flag = "R-INT-033: " + c["price_skip"]
+            row.setdefault("conflicts", []).append({
+                "field": "gross price",
+                "kept_source": "existing AT observation",
+                "conflicting_source": c["price_skip"],
+            })
+        # -- sibling fallback ----------------------------------------------------------
+        for field, sib_id in sorted((c.get("sibling") or {}).items()):
+            sib = by_id.get(sib_id)
+            if sib is None:
+                raise ValueError("R-INT-033: sibling row missing: " + sib_id)
+            if (row.get("specs") or {}).get(field) is None and (sib.get("specs") or {}).get(field) is not None:
+                row["specs"][field] = sib["specs"][field]
+                row.setdefault("spec_provenance", {})[field] = (
+                    "inferred:sibling_hardware:" + sib_id)
+                row.setdefault("spec_confidence", {})[field] = "inferred"
+                row.setdefault("spec_basis", {})[field] = {
+                    "label": "sibling:" + sib_id, "market": "AT"}
+                if field not in row.setdefault("needs_research_fields", []):
+                    row["needs_research_fields"].append(field)
+                applied.append(field + " (sibling)")
+                stats["sibling_fills"] += 1
+        # -- historical known facts ------------------------------------------------------
+        ms = c.get("market_status")
+        if ms:
+            row["market_status"] = ms["status"]
+            row["market_status_reason"] = ms["reason"]
+            stats["historical"] += 1
+            applied.append("market_status historical")
+        if applied or price_flag:
+            flag = ("R-INT-033: " + str(row.get("make")) + " " + str(row.get("model"))
+                    + " " + str(row.get("variant"))[:60]
+                    + "; " + ", ".join(applied)
+                    + (("; " + price_flag) if price_flag else ""))
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+        row["identity_status"] = "RESOLVED_CONFIGURATION"
+        row["research_visibility"] = "INTERNAL_PREVIEW"
+        row.pop("hidden_shell", None)
+
+    # -- safety: no pre-existing config_id may be lost --------------------------------
+    merged: dict[str, str] = {}
+    for c in inventory["configurations"]:
+        for m in (c.get("merged_from") or []):
+            merged.setdefault(m, c["config_id"])
+    now_ids = {c["config_id"] for c in inventory["configurations"]}
+    lost = [cid for cid in pre_ids if cid not in now_ids and cid not in merged]
+    stats["pre_existing_ids_lost"] = len(lost)
+    if lost:
+        raise ValueError("R-INT-033: config ids lost: " + ", ".join(sorted(lost)[:20]))
+    tesla_after = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    if tesla_before != tesla_after or tesla_after != 26:
+        raise ValueError(f"R-INT-033: Tesla baseline changed: {tesla_before} -> {tesla_after}")
+
+    touched = {c["config_id"] for c in (dig.get("configs") or [])}
+    for cid in touched:
+        row = by_id.get(cid)
+        if row is not None:
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"])
+    )
+    inventory["summary"]["r_int_033"] = dict(stats)
+    print("R-INT-033 consensus fills:", {k: v for k, v in stats.items() if k != "present"})
     return stats
 
 
@@ -5749,6 +5979,11 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # prices from the round-9 vetting (folds, historical rows, HEV/MHEV/PHEV rules);
     # the R-INT-031 Renault 5 rows are protected and stay untouched.
     r_int_032_integrate(inventory)
+
+    # R-INT-033: round-10 consensus fills for the 224 app-gap configurations
+    # (tech consensus, AT list/ab prices, sibling fallbacks, historical known facts);
+    # existing values are never overwritten, differing ones recorded as conflicts.
+    r_int_033_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

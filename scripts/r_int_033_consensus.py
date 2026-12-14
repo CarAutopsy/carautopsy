@@ -132,7 +132,10 @@ def eur(value: Any) -> float | None:
         s = s.replace(".", "").replace(",", ".")
     elif "," in s:
         frac = s.split(",")[-1]
-        s = s.replace(",", "." if len(frac) == 2 else "")
+        if len(frac) in (1, 2):        # 19,5 / 39.830,00-style decimal comma
+            s = s.replace(".", "").replace(",", ".")
+        else:                           # 39,830 thousands
+            s = s.replace(",", "")
     try:
         return float(s)
     except ValueError:
@@ -168,6 +171,8 @@ def tokens_of(text: str) -> dict[str, Any]:
     out["kw"] = list(dict.fromkeys(out["kw"]))
     out["kwh"] = list(dict.fromkeys(out["kwh"]))
     out["ps"] = list(dict.fromkeys(out["ps"]))
+    out["multi"] = (bool(re.search(r"\d\s*/\s*\d", t)) or len(out["kw"]) > 1
+                    or len(out["kwh"]) > 1 or len(out["ps"]) > 1)
     return out
 
 
@@ -358,19 +363,23 @@ def load_corpus() -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
             bat = specs.get("battery_gross_kwh")
         if bat is None:
             bat = specs.get("battery_unspecified_kwh")
+        gap_missing = {FIELD_OF_GAP[m] for m in g["missing"] if m in FIELD_OF_GAP}
         corpus[g["config_id"]] = {
             "config_id": g["config_id"], "make": row.get("make"),
             "make_l": norm_text(row.get("make")), "model": row.get("model"),
             "model_l": norm_text(row.get("model")), "variant": row.get("variant") or "",
             "trim": row.get("trim"), "drivetrain": row.get("drivetrain"),
             "kw": specs.get("electric_peak_power_kw"), "kwh": bat,
-            "have": {"W": specs.get("at_own_weight_kg") is not None,
-                     "G": specs.get("gross_vehicle_weight_kg") is not None,
-                     "C": specs.get("wltp_consumption_kwh_100km") is not None,
-                     "K": specs.get("electric_continuous_power_kw") is not None,
+            # the five gap fields are authoritative by the gap list, so the digest is
+            # reproducible against an already-integrated inventory as well; the bonus
+            # fields (battery, range) stay live-inventory checks
+            "have": {"W": "W" not in gap_missing,
+                     "G": "G" not in gap_missing,
+                     "C": "C" not in gap_missing,
+                     "K": "K" not in gap_missing,
                      "battery": bat is not None,
                      "range": specs.get("wltp_range_km") is not None,
-                     "P": at_price_state(row) is not None},
+                     "P": "P" not in gap_missing},
             "row": row, "gap": g,
             "model_key": model_key(row.get("make"), row.get("model")),
             "match_key": FAMILY_MERGE.get(
@@ -482,7 +491,8 @@ def note_values(entry: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     """Row-specific values that only exist in the notes/quote text (per-trim prices,
     per-engine WLTP). Candidates carry trim/kw/kwh ties so the matcher binds them to
     the right config."""
-    out: dict[str, list[dict[str, Any]]] = {"price": [], "wltp": [], "battery": []}
+    out: dict[str, list[dict[str, Any]]] = {"price": [], "wltp": [], "battery": [],
+                                            "range": []}
     row = entry["row"]
     notes = str(row.get("notes") or "")
     vals = row.get("values") or {}
@@ -561,6 +571,44 @@ def note_values(entry: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
                                 "Q4 Sportback e-tron ab " + m.group(2), trim="Sportback")
             c_spb["model_ab"] = True
             out["price"].append(c_spb)
+
+    if key == ("GEMINI_2", 5):
+        # Audi Q4 price list: per-engine consumption/range rows in the quote
+        q = quote_of("wltp_consumption")
+        for m in re.finditer(r"(\d{3})\s*kW.{0,170}?([\d.,]+)\s*-\s*([\d.,]+)\s*kWh/100km", q):
+            kw, lo, hi = eur(m.group(1)), eur(m.group(2)), eur(m.group(3))
+            if kw and lo and hi:
+                out["wltp"].append({"value": [lo, hi], "cls": "A",
+                                    "url": url_of("wltp_consumption"), "quote": m.group(0),
+                                    "label": None, "date": value_date({}, row),
+                                    "row_key": entry["key"], "kw": kw})
+        qr = quote_of("wltp_range_km")
+        for m in re.finditer(r"(\d{3})\s*kW.{0,170}?([\d.,]+)\s*-\s*([\d.,]+)\s*km", qr):
+            kw, lo, hi = eur(m.group(1)), eur(m.group(2)), eur(m.group(3))
+            if kw and lo and hi:
+                out["range"].append({"value": [lo, hi], "cls": "A",
+                                     "url": url_of("wltp_range_km"), "quote": m.group(0),
+                                     "label": None, "date": value_date({}, row),
+                                     "row_key": entry["key"], "kw": kw})
+
+    if key == ("GEMINI_2", 6):
+        # Audi Q6 price list: per-engine consumption/range rows in the quote
+        q = quote_of("wltp_consumption")
+        for m in re.finditer(r"(\d{3})\s*kW.{0,170}?([\d.,]+)\s*-\s*([\d.,]+)\s*kWh/100km", q):
+            kw, lo, hi = eur(m.group(1)), eur(m.group(2)), eur(m.group(3))
+            if kw and lo and hi:
+                out["wltp"].append({"value": [lo, hi], "cls": "A",
+                                    "url": url_of("wltp_consumption"), "quote": m.group(0),
+                                    "label": None, "date": value_date({}, row),
+                                    "row_key": entry["key"], "kw": kw})
+        qr = quote_of("wltp_range_km")
+        for m in re.finditer(r"(\d{3})\s*kW.{0,170}?([\d.,]+)\s*-\s*([\d.,]+)\s*km", qr):
+            kw, lo, hi = eur(m.group(1)), eur(m.group(2)), eur(m.group(3))
+            if kw and lo and hi:
+                out["range"].append({"value": [lo, hi], "cls": "A",
+                                     "url": url_of("wltp_range_km"), "quote": m.group(0),
+                                     "label": None, "date": value_date({}, row),
+                                     "row_key": entry["key"], "kw": kw})
 
     if key == ("GEMINI_2", 8):
         # Porsche AT model pages: Macan 4S Electric 94.856,16 / Turbo Electric 108.873,12
@@ -687,7 +735,7 @@ def tied_configs(cands_pool: list[dict[str, Any]], kw: float | None, kwh: float 
                  cand_trim: str | None = None) -> list[dict[str, Any]]:
     """Configs a candidate/row binds to (engine + drivetrain + trim-words rules)."""
     lumped = (is_lumped(str(cand_trim or entry["row"].get("trim") or ""))
-              or len(toks["kw"]) > 1 or len(toks["kwh"]) > 1)
+              or toks.get("multi", False))
     twords = trim_words(str(cand_trim or entry["row"].get("trim") or ""))
     hits: list[dict[str, Any]] = []
     for c in cands_pool:
@@ -927,9 +975,21 @@ def build() -> dict[str, Any]:
             continue
         toks = row_tokens(entry)
         cands = extract_candidates(entry)
+        nv_early = note_values(entry)
+        note_bound: set[tuple[str, str]] = set()
         hits = match_configs(entry, corpus, toks)
+        for ncand in nv_early.get("wltp", []):
+            for cfg in match_configs(entry, corpus, toks,
+                                     cand={"kw": ncand.get("kw"), "kwh": ncand.get("kwh")}):
+                note_bound.add((cfg["config_id"], "wltp"))
+        for ncand in nv_early.get("range", []):
+            for cfg in match_configs(entry, corpus, toks,
+                                     cand={"kw": ncand.get("kw"), "kwh": ncand.get("kwh")}):
+                note_bound.add((cfg["config_id"], "range"))
         for cfg in hits:
             for kind in ("eigen", "eu_mass", "gvw", "wltp", "cont", "battery", "range"):
+                if (cfg["config_id"], kind) in note_bound:
+                    continue          # the per-engine note value replaces the model-wide one
                 for cand in cands.get(kind, []):
                     bind(kind, cand, cfg, entry)
         # note-parsed prices carry their own trim/kW/kWh ties
@@ -961,12 +1021,18 @@ def build() -> dict[str, Any]:
                 unmatched.append({"row_key": entry["key"], "kind": "note-price",
                                   "value": ncand.get("value"), "trim": ncand.get("trim"),
                                   "reason": "no config carries this trim/engine row"})
-        # note WLTP / battery candidates
-        nv = note_values(entry)
+        # note WLTP / battery candidates (more specific than the row-own values)
+        nv = nv_early
         for ncand in nv.get("wltp", []):
             for cfg in match_configs(entry, corpus, toks,
                                      cand={"kw": ncand.get("kw"), "kwh": ncand.get("kwh")}):
                 bind("wltp", ncand, cfg, entry)
+                note_bound.add((cfg["config_id"], "wltp"))
+        for ncand in nv.get("range", []):
+            for cfg in match_configs(entry, corpus, toks,
+                                     cand={"kw": ncand.get("kw"), "kwh": ncand.get("kwh")}):
+                bind("range", ncand, cfg, entry)
+                note_bound.add((cfg["config_id"], "range"))
         for ncand in nv.get("battery", []):
             for cfg in match_configs(entry, corpus, toks,
                                      cand={"kw": ncand.get("kw"), "kwh": ncand.get("kwh")}):
@@ -1001,8 +1067,9 @@ def build() -> dict[str, Any]:
                 continue
             pc = dict(pc)
             pc["model_ab"] = model_ab_row
-            pc["kw"] = pc.get("kw") if pc.get("kw") is not None else prim_kw
-            pc["kwh"] = pc.get("kwh") if pc.get("kwh") is not None else prim_kwh
+            if not model_ab_row:
+                pc["kw"] = pc.get("kw") if pc.get("kw") is not None else prim_kw
+                pc["kwh"] = pc.get("kwh") if pc.get("kwh") is not None else prim_kwh
             if explicit:
                 for cid in explicit["configs"]:
                     c = dict(pc)
@@ -1020,7 +1087,7 @@ def build() -> dict[str, Any]:
                          if (prim_kw is None or (c["kw"] is not None and abs(prim_kw - c["kw"]) <= max(2.0, 0.02 * c["kw"])))
                          and (prim_kwh is None or (c["kwh"] is not None and abs(prim_kwh - c["kwh"]) <= 1.6))]
             tw = trim_words(str(row.get("trim") or ""))
-            lumped = is_lumped(str(row.get("trim") or "")) or len(toks["kw"]) > 1 or len(toks["kwh"]) > 1
+            lumped = is_lumped(str(row.get("trim") or "")) or toks.get("multi", False)
             for cfg in bound:
                 c = dict(pc)
                 twe = tw - model_words(cfg)
@@ -1231,13 +1298,12 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
         p = overlay[cid].get("price")
         if not p:
             continue
-        existing = at_price_state(corpus[cid]["row"])
         cand, basis = p
-        if existing == "list" or (existing == "ab" and basis != "list"):
+        if corpus[cid]["have"]["P"]:
             overlay[cid]["price_out"] = None
             overlay[cid]["price_skip"] = (
-                f"config already carries an AT {existing}-tier price observation; "
-                f"research value {cand['value']:,.2f} ({cand['row_key']}) recorded as conflict")
+                "config already carried an AT price when the gap list was cut; "
+                f"research value {cand['value']:,.2f} ({cand['row_key']}) not applied")
             overlay[cid]["contradictions"].append({
                 "field": "gross price",
                 "note": overlay[cid]["price_skip"]})
@@ -1266,7 +1332,7 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
     for cid, cfg in corpus.items():
         if overlay[cid].get("price_out") or overlay[cid].get("price_skip"):
             continue
-        if cid in HISTORICAL or at_price_state(cfg["row"]) is not None:
+        if cid in HISTORICAL or corpus[cid]["have"]["P"]:
             continue
         lowest = None
         existing_at = []

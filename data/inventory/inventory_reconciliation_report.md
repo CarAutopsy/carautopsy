@@ -20,7 +20,7 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
 | Average configuration completeness score | 56.8 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1796 configs · 7639 assertions · 1501 prices |
+| SQLite database (`data/inventory/carautopsy.db`) | 1796 configs · 7639 assertions · 1605 prices |
 
 ## 2. Safeguards Preserved
 
@@ -174,7 +174,7 @@ Total consolidated Tesla configurations: **26**
 
 | Brand | Before (`c9509220`) Configs / Avg | After (`R-INT-008`) Configs / Avg | Power (Before -> After) | Battery (Before -> After) | Prices (Before -> After) |
 |---|---|---|---|---|---|
-| XPeng | `17` / `36.2%` | `44` / `74.3%` | `0` -> `25` | `6` -> `41` | `15` -> `42` |
+| XPeng | `17` / `36.2%` | `44` / `76.5%` | `0` -> `25` | `6` -> `41` | `15` -> `42` |
 | Chery | `8` / `58.8%` | `8` / `24.4%` | `7` -> `6` | `0` -> `0` | `6` -> `8` |
 | OMODA | `4` / `35.0%` | `4` / `47.5%` | `1` -> `3` | `0` -> `2` | `0` -> `4` |
 | JAECOO | `1` / `35.0%` | `8` / `58.8%` | `0` -> `5` | `0` -> `5` | `0` -> `6` |
