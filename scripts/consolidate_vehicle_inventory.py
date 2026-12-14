@@ -4893,9 +4893,13 @@ def r_int_041_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 # or database) and drivetrain_needs_research True. A price fills only a config with no
 # live AT prefill price (same liveness rule as R-INT-038): basis "ab", confidence
 # "research", dated with source_date. Runs after R-INT-041.
-def r_int_042_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+# R-INT-043 reuses the same integration for a second digest (fills_file/tag), running
+# after the R-INT-042 pass; the summary key is the lowercased tag.
+def r_int_042_integrate(inventory: dict[str, Any],
+                        fills_file: str = "r_int_042_research_fills.json",
+                        tag: str = "R-INT-042") -> dict[str, Any]:
     from shadow_pack import list_price_basis as _lpb
-    fills = json.loads((ROOT / "data/inventory/r_int_042_research_fills.json").read_text(encoding="utf-8"))
+    fills = json.loads((ROOT / "data/inventory" / fills_file).read_text(encoding="utf-8"))
     by_id = {c["config_id"]: c for c in inventory["configurations"]}
     for c in inventory["configurations"]:
         for old in c.get("merged_from") or []:
@@ -4919,7 +4923,7 @@ def r_int_042_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
             bump("skipped_old_generation")
             continue
-        prov = "research:R-INT-042:" + (r.get("source_url") or "")
+        prov = "research:" + tag + ":" + (r.get("source_url") or "")
         if f == "drivetrain":
             if c.get("drivetrain"):
                 bump("drivetrain_present")
@@ -4941,13 +4945,14 @@ def r_int_042_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
             c.setdefault("market_observations", []).append({
                 "market": "AT", "currency": "EUR", "price_value": float(v), "price_basis": "ab",
                 "price_date": str(r.get("source_date") or "")[:10] or None, "vat_status": "brutto_incl_vat",
-                "source_url": r.get("source_url") or "", "source_id": "R-INT-042", "source_ids": ["R-INT-042"],
+                "source_url": r.get("source_url") or "", "source_id": tag, "source_ids": [tag],
                 "note": "research fill, official AT source; needs_research",
                 "kind": "list_price_observation", "confidence": "research"})
             flag(c, "price")
             bump("at_price")
-    inventory["summary"]["r_int_042"] = {"present": True, **stats}
-    print("R-INT-042 research fills:", stats)
+    key = tag.lower().replace("-", "_")
+    inventory["summary"][key] = {"present": True, **stats}
+    print(tag, "research fills:", stats)
     return stats
 
 
@@ -7014,6 +7019,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-042: vetted research fills (20 drivetrains, 7 AT list prices), gap only,
     # labelled research with needs_research. Runs after R-INT-041.
     r_int_042_integrate(inventory)
+
+    # R-INT-043: 14 more vetted AT list prices through the same gap-only integration.
+    # Runs after R-INT-042.
+    r_int_042_integrate(inventory, "r_int_043_research_fills.json", "R-INT-043")
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

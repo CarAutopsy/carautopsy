@@ -47,7 +47,12 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Re-pinned 2026-12-14 for R-INT-039 (derived drivetrains for 6 gap configs, BYD Atto 2
 # FWD->RWD correction with the old value in evidence_flags, 3 powertrain fixes HEV/ICE/EREV
 # so mislabelled rows leave the BEV lists); no config_id lost, Tesla baseline intact (26).
-INVENTORY = "d32143e7875ee0bcad3ce195b97d3af15e8f13caecd9aa6af007abf06003c40d"  # R-INT-042
+# Re-pinned 2026-12-14 for R-INT-043 (14 vetted AT list prices from official manufacturer
+# sources, gap only through the R-INT-042 integration, basis ab / confidence research,
+# provenance research:R-INT-043:<url>); no config_id lost, no verified value changed,
+# Tesla baseline intact (26). DB bytes change on every consolidator run via
+# ingestion_runs.run_id.
+INVENTORY = "04b0e760f6889a4dcf989dc0d45fc78633f959b85ce5279a0b48046a8f5fedfc"  # R-INT-043
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -67,7 +72,9 @@ INVENTORY = "d32143e7875ee0bcad3ce195b97d3af15e8f13caecd9aa6af007abf06003c40d"  
 # models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "d32143e7875ee0bcad3ce195b97d3af15e8f13caecd9aa6af007abf06003c40d"  # R-INT-042
+# Re-pinned 2026-12-14 for R-INT-043 (14 vetted AT list prices, gap only, labelled
+# research with needs_research); no config_id lost, Tesla baseline intact (26).
+INVENTORY = "04b0e760f6889a4dcf989dc0d45fc78633f959b85ce5279a0b48046a8f5fedfc"  # R-INT-043
 
 
 def get(url):

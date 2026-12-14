@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 418,
+    "total_entries": 419,
     "by_market": {
-      "AT": 190,
+      "AT": 191,
       "DE": 228
     },
     "by_missing_count": {
-      "1": 317,
-      "2": 101
+      "1": 319,
+      "2": 100
     },
-    "one_field_away": 317,
-    "two_fields_away": 101
+    "one_field_away": 319,
+    "two_fields_away": 100
   },
   "at_near_ready": [
     {
@@ -525,6 +525,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev",
       "make": "Hyundai",
       "model": "Ioniq 5",
@@ -622,6 +647,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "GT PLUS Elektromotor 156",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
       "research_priority": "P1"
     },
     {
@@ -3941,38 +3991,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
       "make": "Hyundai",
       "model": "Kona",
@@ -4034,38 +4052,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "GT PLUS Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -4585,6 +4571,38 @@
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 42 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
+      "make": "Fiat",
+      "model": "600",
+      "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -11686,6 +11704,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev",
       "make": "Hyundai",
       "model": "Ioniq 5",
@@ -11783,6 +11826,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "GT PLUS Elektromotor 156",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
       "research_priority": "P1"
     },
     {
@@ -19552,38 +19620,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
       "make": "Hyundai",
       "model": "Kona",
@@ -19645,38 +19681,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "GT PLUS Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -20196,6 +20200,38 @@
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 42 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
+      "make": "Fiat",
+      "model": "600",
+      "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
