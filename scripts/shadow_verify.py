@@ -44,14 +44,14 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # trim; no config_id lost (old ids in merged_from), no verified value changed outside the
 # R5 consolidation, Tesla baseline intact (26). DB bytes change on every consolidator run
 # via ingestion_runs.run_id.
-INVENTORY = "f9dcb72eaa11191ae894301e8864486bdb38e32a41199b8a2bcd5c0b07cea09f"  # R-INT-033
+INVENTORY = "2667746050186608dbe249d8e248cd6a60d61ad25389becd0e4b34be3cf99015"  # R-INT-033c
 # Re-pinned 2026-12-14 for R-INT-032 (Renault line-up AT from the official price lists,
 # round 9): 14 overlapping Renault rows folded into canonical price-list configs, 23 created,
 # 10 unmatched rows kept as market_status historical, 34 AT list-price observations across 12
 # models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "f9dcb72eaa11191ae894301e8864486bdb38e32a41199b8a2bcd5c0b07cea09f"  # R-INT-033
+INVENTORY = "2667746050186608dbe249d8e248cd6a60d61ad25389becd0e4b34be3cf99015"  # R-INT-033c
 
 
 def get(url):

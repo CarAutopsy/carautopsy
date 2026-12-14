@@ -409,13 +409,14 @@
     "r_int_033": {
       "present": true,
       "specs_applied": 226,
-      "prices_added": 73,
+      "prices_added": 72,
       "prices_superseded": 0,
       "prices_kept": 1,
       "consensus_upgrades": 0,
       "spec_conflicts": 0,
       "sibling_fills": 0,
-      "historical": 9,
+      "sibling_sources_corrected": 0,
+      "historical": 10,
       "pre_existing_ids_lost": 0
     },
     "sqlite_table_counts": {
@@ -423,7 +424,7 @@
       "models": 378,
       "configurations": 1796,
       "spec_assertions": 7639,
-      "market_observations": 1574,
+      "market_observations": 1573,
       "quarantine_notices": 630,
       "conflicts": 150,
       "family_gaps": 1,
@@ -49912,7 +49913,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 49500.0,
-          "price_basis": "list",
+          "price_basis": "ab",
           "price_date": "2026-04",
           "vat_status": "brutto_incl_vat",
           "source_url": "https://kurier.at",
@@ -49920,7 +49921,7 @@
           "source_ids": [
             "R-INT-033"
           ],
-          "note": "R-INT-033 addendum: Cupra Born VZ 49,500.00 EUR (list); needs_research=true",
+          "note": "R-INT-033 addendum: Cupra Born VZ 49,500.00 EUR (ab); needs_research=true",
           "kind": "list_price_observation",
           "confidence": "secondary"
         }
@@ -49933,7 +49934,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-033: Cupra Born VZ; electric_continuous_power_kw, battery_usable_kwh, gross price; R-INT-033: AT gross list price 49,500.00 EUR (addendum:Cupra Born VZ, needs_research=true)"
+        "R-INT-033: Cupra Born VZ; electric_continuous_power_kw, battery_usable_kwh, gross price; R-INT-033: AT gross ab price 49,500.00 EUR (addendum:Cupra Born VZ, needs_research=true)"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -130941,7 +130942,9 @@
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-033: Mercedes-Benz V-Class EQV 300 lang (90 kWh) (BEV, 150 kW/204 PS, 01/2024-07/2026, ; market_status historical"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "spec_confidence": {
@@ -131033,7 +131036,9 @@
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "market_status": "historical",
+      "market_status_reason": "Mercedes EQV 300 production ended 07/2026 (vetted known fact, round-10 addendum)"
     },
     {
       "config_id": "mercedes-benz.v-class.v-300-d-lang-avantgarde-9g-tronic-174-kw-237-ps-01-2024-06-2025-48v-mildhybrid-laut-mod.rwd.my2024.mhev",
@@ -135166,7 +135171,7 @@
       },
       "spec_provenance": {
         "gross_vehicle_weight_kg": "inferred:sibling_hardware:nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev (origin: NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh)"
       },
       "spec_assertions": [],
       "conflicts": [],
@@ -139934,7 +139939,7 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)"
       },
       "spec_assertions": [
         {
@@ -140011,7 +140016,7 @@
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
-          "label": "sibling:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+          "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
           "market": "AT",
           "date": null
         }
@@ -140175,7 +140180,7 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)"
       },
       "spec_assertions": [
         {
@@ -140252,7 +140257,7 @@
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
-          "label": "sibling:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+          "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
           "market": "AT",
           "date": null
         }
@@ -142464,8 +142469,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-start",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-start",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-start",
-        "at_own_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
       },
       "spec_assertions": [
         {
@@ -142538,12 +142543,12 @@
       ],
       "spec_basis": {
         "at_own_weight_kg": {
-          "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+          "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+          "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "market": "AT",
           "date": null
         }
@@ -142714,8 +142719,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-ultimate",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-ultimate",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-grandland-de-electric-231-long-range-ultimate",
-        "at_own_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
       },
       "spec_assertions": [
         {
@@ -142788,12 +142793,12 @@
       ],
       "spec_basis": {
         "at_own_weight_kg": {
-          "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+          "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+          "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "market": "AT",
           "date": null
         }
@@ -143834,22 +143839,6 @@
           "source_ids": [
             "atlas:opel-mokka-de-gse-281"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 35790.0,
-          "price_basis": "ab",
-          "price_date": "2026-11",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://ev.guru/de-at/elektroautos/opel/",
-          "source_id": "R-INT-033",
-          "source_ids": [
-            "R-INT-033"
-          ],
-          "note": "R-INT-033: AT gross ab price 35,790.00 EUR (ab) from DEEPSEEK_3#5 (class B): Opel Mokka Electric | 35.790 €; confidence secondary, needs_research=True",
-          "kind": "list_price_observation",
-          "confidence": "secondary"
         }
       ],
       "provenance": [
@@ -143859,9 +143848,7 @@
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [
-        "R-INT-033: Opel Mokka GSE GSE 281; gross price; R-INT-033: AT gross ab price 35,790.00 EUR (DEEPSEEK_3#5, needs_research=true)"
-      ],
+      "evidence_flags": [],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "merged_from": [
@@ -147178,8 +147165,8 @@
       "spec_provenance": {
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-dual-electromotor-325-awd-allure-plus",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-dual-electromotor-325-awd-allure-plus",
-        "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)"
       },
       "spec_assertions": [
         {
@@ -147702,8 +147689,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "93:B015-005:e-3008-dual-motor-320-awd",
-        "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)"
       },
       "spec_assertions": [
         {
@@ -147742,12 +147729,12 @@
       ],
       "spec_basis": {
         "at_own_weight_kg": {
-          "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+          "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+          "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
           "market": "AT",
           "date": null
         }
@@ -155488,8 +155475,8 @@
         "wltp_co2_g_km": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "fuel_type": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "battery_usable_kwh": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
-        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)"
       },
       "spec_assertions": [
         {
@@ -155625,12 +155612,12 @@
           "date": "2026-11"
         },
         "at_own_weight_kg": {
-          "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -155693,8 +155680,8 @@
         "wltp_co2_g_km": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "fuel_type": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "battery_usable_kwh": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
-        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)"
       },
       "spec_assertions": [
         {
@@ -155830,12 +155817,12 @@
           "date": "2026-11"
         },
         "at_own_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -156133,8 +156120,8 @@
         "wltp_co2_g_km": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "fuel_type": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "battery_usable_kwh": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
-        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)"
       },
       "spec_assertions": [
         {
@@ -156254,12 +156241,12 @@
           "date": "2026-11"
         },
         "at_own_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -156322,8 +156309,8 @@
         "wltp_co2_g_km": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "fuel_type": "R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/",
         "battery_usable_kwh": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
-        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)"
       },
       "spec_assertions": [
         {
@@ -156380,7 +156367,7 @@
           "source_ids": [
             "R-INT-033"
           ],
-          "note": "R-INT-033: AT gross list price 108,873.12 EUR (list) from GEMINI_2#8 (class A): Macan Turbo Electric. Elektro. € 108.873,12.; confidence secondary-official, needs_research=False",
+          "note": "R-INT-033: AT gross list price 108,873.12 EUR (list) from GEMINI_2#8 (class A): Macan Turbo Electric. Elektro. € 108.873,12.; confidence secondary-official, needs_research=True; source page is the Macan 4S page; the price is quoted in the same research row",
           "kind": "list_price_observation",
           "confidence": "secondary-official"
         }
@@ -156393,7 +156380,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-033: Porsche Macan Turbo Electric 470 kW/639 PS (Overboost, AWD); battery_usable_kwh, at_own_weight_kg, gross_vehicle_weight_kg, gross price; R-INT-033: AT gross list price 108,873.12 EUR (GEMINI_2#8, needs_research=false)"
+        "R-INT-033: Porsche Macan Turbo Electric 470 kW/639 PS (Overboost, AWD); battery_usable_kwh, at_own_weight_kg, gross_vehicle_weight_kg, gross price; R-INT-033: AT gross list price 108,873.12 EUR (GEMINI_2#8, needs_research=true)"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -156459,12 +156446,12 @@
           "date": "2026-11"
         },
         "at_own_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -216720,9 +216707,9 @@
       "spec_provenance": {
         "battery_usable_kwh": "derived:name:volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
         "electric_peak_power_kw": "derived:name:volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-        "at_own_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev:range_lower_end)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/gti)"
       },
       "spec_assertions": [],
       "conflicts": [],
@@ -226753,8 +226740,8 @@
         "wltp_range_km": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
         "wltp_co2_g_km": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
         "fuel_type": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
-        "at_own_weight_kg": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)"
       },
       "spec_assertions": [
         {
@@ -226868,12 +226855,12 @@
           "date": "2026-09"
         },
         "at_own_weight_kg": {
-          "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+          "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+          "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -227151,8 +227138,8 @@
         "wltp_range_km": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
         "wltp_co2_g_km": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
         "fuel_type": "R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/",
-        "at_own_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)"
       },
       "spec_assertions": [
         {
@@ -227266,12 +227253,12 @@
           "date": "2026-09"
         },
         "at_own_weight_kg": {
-          "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+          "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
           "market": "AT",
           "date": null
         },
         "gross_vehicle_weight_kg": {
-          "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+          "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
           "market": "AT",
           "date": null
         }
@@ -231322,9 +231309,9 @@
       },
       "spec_provenance": {
         "battery_gross_kwh": "302:DRAGON_XPENG_G9G1_LONG",
-        "at_own_weight_kg": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev"
+        "at_own_weight_kg": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: derived:eu_running_order_minus_75:curb_weight)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: NEXUS-301:g9-de-2025-10)",
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: NEXUS-301:g9-de-2025-10)"
       },
       "spec_assertions": [
         {
@@ -234041,7 +234028,7 @@
         "curb_weight_kg": "NEXUS-301:p7-se-2023-05",
         "gross_vehicle_weight_kg": "NEXUS-301:p7-se-2023-05",
         "at_own_weight_kg": "derived:eu_running_order_minus_75:curb_weight",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:xpeng.p7.original-2023-2024.awd-performance.bev"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:xpeng.p7.original-2023-2024.awd-performance.bev (origin: NEXUS-301:p7-no-2024-01)"
       },
       "spec_assertions": [
         {

@@ -40,6 +40,7 @@ HISTORICAL = {
     "tesla.model-x.original-2016.100d.awd.bev",
     "tesla.model-x.original-2016.p100d.awd.bev",
     "skoda.rs.live-page-undated.bev",
+    "mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev",
 }
 
 REJECTED_URLS = ("autoscout", "autouncle", "gebrauchtwagen", "marktplatz",
@@ -213,9 +214,10 @@ class RInt033(unittest.TestCase):
         self.assertEqual(self.at_prices(Q6_185)[0]["price_value"], 59365.0)
 
     def test_gaps_after_by_field_pin(self):
-        # Re-pinned for R-INT-033b: the ab prices of old generations, stock/offer
-        # pages and performance lines were dropped, so P rose; W/G/C/K are the
-        # consensus/sibling fills of the 224 gap configs.
+        # Re-pinned for R-INT-033c (review 389): the EQV 300 is historical (so its P is
+        # resolved) while the Mokka GSE no longer takes the model ab price; the Born VZ
+        # addendum price is a from price (bare domain) and the Macan Turbo price is no
+        # longer settled. W/G/C/K are the consensus/sibling fills of the 224 gap configs.
         self.assertEqual(self.digest["gaps_after_by_field"],
                          {"P": 122, "K": 8, "W": 16, "G": 16, "C": 11})
 
@@ -230,6 +232,58 @@ class RInt033(unittest.TestCase):
                 self.assertTrue(meta.get("needs_research"))
                 checked += 1
         self.assertGreater(checked, 0)
+
+    # -- R-INT-033c fixes (review 389) ---------------------------------------------------
+
+    def active_r033_prices(self, cid):
+        return [m for m in (self.by_id[cid].get("market_observations") or [])
+                if m.get("market") == "AT"
+                and not str(m.get("price_basis") or "").startswith("superseded")
+                and ("R-INT-033" in (m.get("source_ids") or [])
+                     or m.get("source_id") == "R-INT-033")]
+
+    def test_eqv_300_is_historical_without_price(self):
+        cid = ("mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-"
+               "01-2024-07-2026-ausgelaufen.fwd.my2024.bev")
+        self.assertEqual(self.by_id[cid].get("market_status"), "historical")
+        self.assertEqual(self.active_r033_prices(cid), [])
+
+    def test_cupra_born_vz_is_a_from_price(self):
+        at = self.at_prices("cupra.born.vz.bev")
+        self.assertTrue(at, "no AT price observation on the Cupra Born VZ")
+        self.assertEqual(at[0]["price_value"], 49500.0)
+        self.assertEqual(at[0]["price_basis"], "ab")
+
+    def test_mokka_gse_has_no_active_rint033_price(self):
+        self.assertEqual(
+            self.active_r033_prices("opel.mokka.b-seit-2020.gse-gse-281.fwd.bev"), [])
+
+    def test_macan_turbo_price_is_not_settled(self):
+        p = self.digest_price(
+            "porsche.macan.turbo-electric-470-kw-639-ps-overboost-awd.my2027.bev")
+        self.assertIsNotNone(p)
+        self.assertEqual(p["gross_eur"], 108873.12)
+        self.assertTrue(p["needs_research"])
+        self.assertIn("Macan 4S page", p["note"])
+
+    def test_no_sibling_fill_cites_a_rint033_sibling_inference(self):
+        # a sibling chain must end at a real source, never at another R-INT-033 inference
+        by_id = {c["config_id"]: c for c in self.digest["configs"]}
+        for c in self.digest["configs"]:
+            for field, sib_id in (c.get("sibling") or {}).items():
+                src = by_id.get(sib_id)
+                self.assertIsNotNone(src, f"{c['config_id']} cites unknown sibling {sib_id}")
+                meta = (src.get("fills") or {}).get(field) or {}
+                self.assertFalse(
+                    str(meta.get("provenance") or "").startswith("inferred:sibling_hardware:"),
+                    f"{c['config_id']} {field} cites sibling inference of {sib_id}")
+        for cid in ("opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+                    "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev"):
+            c = by_id[cid]
+            self.assertEqual(c["sibling"]["wltp_consumption_kwh_100km"],
+                             "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev")
+            self.assertIn("origin: atlas:",
+                          c["fills"]["wltp_consumption_kwh_100km"]["provenance"])
 
 
 if __name__ == "__main__":

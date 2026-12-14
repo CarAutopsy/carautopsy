@@ -233,8 +233,8 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(counts.get("used_market_only"), 16)  # R-INT-033 historical known facts
         self.assertEqual(counts.get("price_outdated"), 2)
         self.assertEqual(counts.get("quarantined"), 1)
-        self.assertEqual(counts.get("historical"), 19)  # R-INT-033 marked 9 vetted known facts historical  # R-INT-032: unmatched Renault rows stay
-        self.assertEqual(counts.get(None), 1751)  # R-INT-033: 3 calculatable rows became historical  # calculates
+        self.assertEqual(counts.get("historical"), 20)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300)  # R-INT-032: unmatched Renault rows stay
+        self.assertEqual(counts.get(None), 1750)  # R-INT-033: 4 calculatable rows became historical  # calculates
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -349,8 +349,8 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(rows.get("used_market_only"), 16)  # R-INT-033 historical known facts
         self.assertEqual(rows.get("price_outdated"), 2)
         self.assertEqual(rows.get("quarantined"), 1)
-        self.assertEqual(rows.get("historical"), 19)  # R-INT-033 marked 9 vetted known facts historical  # R-INT-032
-        self.assertEqual(rows.get(None), 1751)  # R-INT-033: 3 calculatable rows became historical
+        self.assertEqual(rows.get("historical"), 20)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300)
+        self.assertEqual(rows.get(None), 1750)  # R-INT-033: 4 calculatable rows became historical
         for cid in NOT_OFFERED_IN_AT:
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",

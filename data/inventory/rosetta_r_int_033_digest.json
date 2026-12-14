@@ -1,7 +1,7 @@
 {
   "work_order": "R-INT-033",
   "title": "Round-10 consensus fills for the 224 app-gap configs (Austria)",
-  "generated_at": "2026-12-14T08:03:35Z",
+  "generated_at": "2026-12-14T11:23:49Z",
   "independent_of_submitter": true,
   "inputs": [
     "RESEARCH_PROMPT_10A_GAPS_AT_GEMINI_1.md",
@@ -28,11 +28,10 @@
   },
   "summary": {
     "addendum_kept": 5,
-    "addendum_price_ab": 1,
-    "addendum_price_list": 1,
-    "configs_historical": 9,
-    "configs_priced": 74,
-    "configs_still_missing": 131,
+    "addendum_price_ab": 2,
+    "configs_historical": 10,
+    "configs_priced": 73,
+    "configs_still_missing": 130,
     "configs_with_fills": 105,
     "configs_with_sibling": 17,
     "consensus_battery_usable_kwh": 14,
@@ -41,7 +40,7 @@
     "consensus_wltp_consumption_kwh_100km": 39,
     "consensus_wltp_range_km": 7,
     "own_weight_derived": 33,
-    "price_ab": 55,
+    "price_ab": 54,
     "price_list": 17,
     "sibling_fills": 32,
     "single_A_battery_usable_kwh": 7,
@@ -54,6 +53,10 @@
     {
       "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
       "reason": "BMW iX xDrive40 pre-facelift run-out 07/2021-01/2025, no longer orderable (vetted known fact)"
+    },
+    {
+      "config_id": "mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev",
+      "reason": "Mercedes EQV 300 production ended 07/2026 (vetted known fact, round-10 addendum)"
     },
     {
       "config_id": "skoda.citigo-e-iv.gen1-2019.bev.fwd.hatchback.my2019.bev",
@@ -2407,12 +2410,12 @@
       },
       "price": {
         "gross_eur": 49500.0,
-        "basis": "list",
+        "basis": "ab",
         "price_date": "2026-04",
         "source_url": "https://kurier.at",
         "confidence": "secondary",
         "needs_research": true,
-        "note": "R-INT-033 addendum: Cupra Born VZ 49,500.00 EUR (list); needs_research=true",
+        "note": "R-INT-033 addendum: Cupra Born VZ 49,500.00 EUR (ab); needs_research=true",
         "row_key": "addendum:Cupra Born VZ",
         "cls": "C"
       },
@@ -5500,12 +5503,13 @@
       "fills": {},
       "price": null,
       "price_skip": null,
-      "market_status": null,
+      "market_status": {
+        "status": "historical",
+        "reason": "Mercedes EQV 300 production ended 07/2026 (vetted known fact, round-10 addendum)"
+      },
       "sibling": null,
       "mapped_rows": [],
-      "still_missing": [
-        "P"
-      ],
+      "still_missing": [],
       "contradictions": []
     },
     {
@@ -5622,7 +5626,7 @@
           "value": 14.2,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+          "provenance": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev (origin: NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh)",
           "basis": {
             "label": "sibling:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
             "market": "AT",
@@ -5853,9 +5857,9 @@
           "value": 16.9,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)",
           "basis": {
-            "label": "sibling:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+            "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -5865,7 +5869,7 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev"
+        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -5907,9 +5911,9 @@
           "value": 16.9,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)",
           "basis": {
-            "label": "sibling:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+            "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -5919,7 +5923,7 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev"
+        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6141,9 +6145,9 @@
           "value": 1815.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6152,9 +6156,9 @@
           "value": 2310.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6164,8 +6168,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
-        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev"
+        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6241,9 +6245,9 @@
           "value": 1815.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6252,9 +6256,9 @@
           "value": 2310.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6264,8 +6268,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
-        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev"
+        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6281,17 +6285,7 @@
       "trim": "GSE",
       "drivetrain": "FWD",
       "fills": {},
-      "price": {
-        "gross_eur": 35790.0,
-        "basis": "ab",
-        "price_date": "2026-11",
-        "source_url": "https://ev.guru/de-at/elektroautos/opel/",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 35,790.00 EUR (ab) from DEEPSEEK_3#5 (class B): Opel Mokka Electric | 35.790 €; confidence secondary, needs_research=True",
-        "row_key": "DEEPSEEK_3#5",
-        "cls": "B"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
@@ -6300,7 +6294,8 @@
       ],
       "still_missing": [
         "W",
-        "G"
+        "G",
+        "P"
       ],
       "contradictions": []
     },
@@ -6477,9 +6472,9 @@
           "value": 1547.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
           "basis": {
-            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6488,9 +6483,9 @@
           "value": 2027.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
           "basis": {
-            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6500,8 +6495,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
-        "gross_vehicle_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+        "at_own_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+        "gross_vehicle_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6522,7 +6517,7 @@
           "value": 1547.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
           "basis": {
             "label": "sibling:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
             "market": "AT",
@@ -6533,7 +6528,7 @@
           "value": 2027.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
           "basis": {
             "label": "sibling:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
             "market": "AT",
@@ -6822,9 +6817,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6833,9 +6828,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6855,8 +6850,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -6897,9 +6892,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6908,9 +6903,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6930,8 +6925,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -7014,9 +7009,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7025,9 +7020,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7037,8 +7032,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -7081,9 +7076,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7092,9 +7087,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev (origin: R-INT-028:primary:https://www.porsche.com/germany/models/macan/macan-electric-models/)",
           "basis": {
-            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7106,16 +7101,16 @@
         "price_date": null,
         "source_url": "https://www.porsche.com/de-AT/models/macan/macan-electric-models/macan-4s-electric/",
         "confidence": "secondary-official",
-        "needs_research": false,
-        "note": "R-INT-033: AT gross list price 108,873.12 EUR (list) from GEMINI_2#8 (class A): Macan Turbo Electric. Elektro. € 108.873,12.; confidence secondary-official, needs_research=False",
+        "needs_research": true,
+        "note": "R-INT-033: AT gross list price 108,873.12 EUR (list) from GEMINI_2#8 (class A): Macan Turbo Electric. Elektro. € 108.873,12.; confidence secondary-official, needs_research=True; source page is the Macan 4S page; the price is quoted in the same research row",
         "row_key": "GEMINI_2#8",
         "cls": "A"
       },
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -9382,7 +9377,7 @@
           "value": 1494.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev:range_lower_end)",
           "basis": {
             "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
             "market": "AT",
@@ -9393,7 +9388,7 @@
           "value": 1974.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
           "basis": {
             "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
             "market": "AT",
@@ -9404,7 +9399,7 @@
           "value": 14.2,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "provenance": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/gti)",
           "basis": {
             "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
             "market": "AT",
@@ -9581,9 +9576,9 @@
           "value": 1965.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
           "basis": {
-            "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9592,9 +9587,9 @@
           "value": 2470.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
           "basis": {
-            "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9604,8 +9599,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+        "gross_vehicle_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_2#6"
@@ -9636,9 +9631,9 @@
           "value": 1965.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9647,9 +9642,9 @@
           "value": 2470.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev (origin: R-INT-028:secondary:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/volvo-xc40-ex40-facelift-neuvorstellung/)",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9659,8 +9654,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+        "gross_vehicle_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_2#6"
@@ -9691,7 +9686,7 @@
           "value": 2320.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev",
+          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: derived:eu_running_order_minus_75:curb_weight)",
           "basis": {
             "label": "sibling:xpeng.g9.oct-2025-historical.awd-performance.bev",
             "market": "AT",
@@ -9702,7 +9697,7 @@
           "value": 2910.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev",
+          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: NEXUS-301:g9-de-2025-10)",
           "basis": {
             "label": "sibling:xpeng.g9.oct-2025-historical.awd-performance.bev",
             "market": "AT",
@@ -9713,7 +9708,7 @@
           "value": 20.1,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev",
+          "provenance": "inferred:sibling_hardware:xpeng.g9.oct-2025-historical.awd-performance.bev (origin: NEXUS-301:g9-de-2025-10)",
           "basis": {
             "label": "sibling:xpeng.g9.oct-2025-historical.awd-performance.bev",
             "market": "AT",
@@ -9885,7 +9880,7 @@
           "value": 19.2,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:xpeng.p7.original-2023-2024.awd-performance.bev",
+          "provenance": "inferred:sibling_hardware:xpeng.p7.original-2023-2024.awd-performance.bev (origin: NEXUS-301:p7-no-2024-01)",
           "basis": {
             "label": "sibling:xpeng.p7.original-2023-2024.awd-performance.bev",
             "market": "AT",

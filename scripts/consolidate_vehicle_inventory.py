@@ -3969,7 +3969,8 @@ def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     stats: dict[str, Any] = {"present": False, "specs_applied": 0, "prices_added": 0,
                              "prices_superseded": 0, "prices_kept": 0,
                              "consensus_upgrades": 0, "spec_conflicts": 0,
-                             "sibling_fills": 0, "historical": 0,
+                             "sibling_fills": 0, "sibling_sources_corrected": 0,
+                             "historical": 0,
                              "pre_existing_ids_lost": 0}
     dig_path = ROSETTA_R_INT_033_DIGEST_PATH
     if not dig_path.exists():
@@ -4000,8 +4001,32 @@ def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         # -- price -------------------------------------------------------------------
         p = c.get("price")
         price_flag = None
+        # reconcile observations this work order added on an earlier run: the digest is
+        # the source of truth, so a withdrawn or re-tiered price must not survive as is
+        mos = row.setdefault("market_observations", [])
+        prior = [m for m in mos
+                 if m.get("market") == "AT"
+                 and not str(m.get("price_basis") or "").startswith("superseded")
+                 and ("R-INT-033" in (m.get("source_ids") or [])
+                      or m.get("source_id") == "R-INT-033")]
+
+        def _retract(m: dict[str, Any], why: str) -> None:
+            m["superseded_by"] = "R-INT-033"
+            if not str(m.get("price_basis") or "").startswith("superseded:"):
+                m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+            m["superseded_reason"] = why
+            stats["prices_superseded"] += 1
+
+        if p is None and not c.get("price_skip") and row.get("market_status") != "historical":
+            for m in prior:
+                _retract(m, "withdrawn by the R-INT-033 consensus digest")
+        elif p:
+            for m in prior:
+                same = abs(float(m.get("price_value") or 0) - float(p["gross_eur"])) <= 0.005
+                if (not same or r_int_033_promotable(m.get("price_basis"))
+                        != r_int_033_promotable(p["basis"])):
+                    _retract(m, "replaced by the R-INT-033 consensus price")
         if p and row.get("market_status") != "historical":
-            mos = row.setdefault("market_observations", [])
             gross = float(p["gross_eur"])
             existing = [m for m in mos
                         if m.get("market") == "AT"
@@ -4059,6 +4084,19 @@ def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
             sib = by_id.get(sib_id)
             if sib is None:
                 raise ValueError("R-INT-033: sibling row missing: " + sib_id)
+            cur = (row.get("specs") or {}).get(field)
+            if cur is not None:
+                old_prov = str((row.get("spec_provenance") or {}).get(field) or "")
+                old_basis = str(((row.get("spec_basis") or {}).get(field) or {}).get("label") or "")
+                # a circular R-INT-033 sibling chain is re-pointed to the real origin
+                if (old_prov.startswith("inferred:sibling_hardware:")
+                        and old_basis.startswith("sibling:")
+                        and not old_prov.startswith("inferred:sibling_hardware:" + sib_id)):
+                    row["spec_provenance"][field] = "inferred:sibling_hardware:" + sib_id
+                    row["spec_basis"][field] = {"label": "sibling:" + sib_id, "market": "AT"}
+                    applied.append(field + " (sibling source corrected)")
+                    stats["sibling_sources_corrected"] += 1
+                continue
             if (row.get("specs") or {}).get(field) is None and (sib.get("specs") or {}).get(field) is not None:
                 row["specs"][field] = sib["specs"][field]
                 row.setdefault("spec_provenance", {})[field] = (

@@ -108,6 +108,54 @@ def is_bare_domain(url: Any) -> bool:
     return parts.path in ("", "/") and not parts.query
 
 
+def list_basis_for_url(basis: str, url: Any) -> str:
+    """A bare-domain URL is at most a from price: never keep 'list' for it.
+
+    Shared by pick_price and the addendum path so both apply the same rule.
+    """
+    if basis == "list" and is_bare_domain(url):
+        return "ab"
+    return basis
+
+
+# a source page that names another trim may not settle a price
+# (the Macan 4S page quotes the Turbo price in the same research row)
+URL_TRIM_TOKENS = ("4s", "turbo", "gts", "gti", "gse", "vz", "amg", "m70", "rs")
+
+
+def url_names_other_trim(url: Any, cfg: dict[str, Any]) -> str | None:
+    """Trim token named by the URL path that the config itself does not carry."""
+    if not real_url(url):
+        return None
+    try:
+        path = urlsplit(str(url).strip()).path
+    except ValueError:
+        return None
+    toks = set(re.findall(r"[a-z0-9]+", norm_text(path)))
+    blob = norm_text(" ".join([str(cfg.get("trim") or ""),
+                              str(cfg.get("variant") or ""),
+                              str(cfg.get("config_id") or "")]))
+    for token in URL_TRIM_TOKENS:
+        if token in toks and not re.search(
+                r"(?<![a-z0-9])" + re.escape(token) + r"(?![a-z0-9])", blob):
+            return token
+    return None
+
+
+def flag_trim_mismatch(po: dict[str, Any] | None, cfg: dict[str, Any]) -> None:
+    """Never settle a price whose source page names a different trim."""
+    if not po:
+        return
+    mismatch = url_names_other_trim(po.get("source_url"), cfg)
+    if not mismatch:
+        return
+    po["needs_research"] = True
+    po["note"] = ((str(po.get("note") or "").replace("needs_research=False",
+                                                     "needs_research=True"))
+                  + f"; source page is the {cfg.get('model')} {mismatch.upper()} page; "
+                    "the price is quoted in the same research row")
+
+
 def strip_invisible(text: str) -> str:
     return "".join(ch for ch in text if ch not in INVISIBLE)
 
@@ -1175,6 +1223,8 @@ HISTORICAL = {
     "tesla.model-x.original-2016.p100d.awd.bev": "Tesla Model X P100D historical generation (vetted known fact)",
     "skoda.rs.live-page-undated.bev":
         "unparseable label ('RS | live page, undated') - no such Skoda model (round-10 vetting)",
+    "mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev":
+        "Mercedes EQV 300 production ended 07/2026 (vetted known fact, round-10 addendum)",
 }
 
 SIBLING_FIELDS = ("W", "G", "C")          # 30-min power gets no sibling fallback
@@ -1200,7 +1250,7 @@ def old_generation(cfg: dict[str, Any]) -> str | None:
 
 
 # fix 5: separate performance lines never inherit a base "ab" price
-PERF_WORDS = ("gti", "rs", "m70", "turbo", "gts", "amg", "vz")
+PERF_WORDS = ("gti", "rs", "m70", "turbo", "gts", "amg", "vz", "gse")
 
 
 def perf_line(cfg: dict[str, Any]) -> str | None:
@@ -1293,8 +1343,7 @@ def pick_price(cands: list[dict[str, Any]], cfg: dict[str, Any],
         basis = (best_exact["forced_basis"] if best_exact.get("forced_basis")
                  else ("list" if best_exact["cls"] == "A" else "ab"))
         # fix 4: a bare-domain URL can never be a list price
-        if basis == "list" and best_exact.get("bare_domain"):
-            basis = "ab"
+        basis = list_basis_for_url(basis, best_exact.get("url"))
         if not perf_price_ok(best_exact, basis, cfg):
             return None, ""
         return best_exact, basis
@@ -1313,8 +1362,8 @@ def pick_price(cands: list[dict[str, Any]], cfg: dict[str, Any],
             uniq = tie_uniqueness.get(_tie_key(best, cfg), 99) == 1
         if supported and len(values) == 1 and uniq:
             basis = "list"
-    if basis == "list" and best.get("bare_domain"):
-        basis = "ab"
+    if basis == "list":
+        basis = list_basis_for_url(basis, best.get("url"))
     if not perf_price_ok(best, basis, cfg):
         return None, ""
     return best, basis
@@ -1408,6 +1457,15 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
     eff: dict[str, dict[str, Any]] = {}
     for cid, cfg in corpus.items():
         specs = dict(cfg["row"].get("specs") or {})
+        prov = cfg["row"].get("spec_provenance") or {}
+        basis = cfg["row"].get("spec_basis") or {}
+        # fix 5: a sibling source may never be another R-INT-033 sibling inference
+        # (that produced circular provenance when the digest was regenerated against
+        # an already-integrated inventory). Values from before R-INT-033 stay usable.
+        for field in list(specs):
+            if (str(prov.get(field) or "").startswith("inferred:sibling_hardware:")
+                    and str((basis.get(field) or {}).get("label") or "").startswith("sibling:")):
+                del specs[field]
         specs.update({k: m["value"] for k, m in overlay[cid]["fills"].items()})
         eff[cid] = specs
     # pass 2: price metadata (never onto a config that already has an AT list price)
@@ -1450,6 +1508,7 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
         if cid_hist:
             overlay[cid]["price_out"] = None
             overlay[cid]["price_skip"] = "config is marked historical"
+        flag_trim_mismatch(overlay[cid].get("price_out"), corpus[cid])
         stats[f"price_{basis}"] += 1
     # pass 2b: model ab fallback from the model's lowest known exact list price
     for cid, cfg in corpus.items():
@@ -1537,9 +1596,11 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
                 continue
             cands.sort()
             _, _, sid, sv = cands[0]
+            origin = str((corpus[sid]["row"].get("spec_provenance") or {}).get(spec) or "")
             o["fills"][spec] = {
                 "value": float(sv), "confidence": "inferred", "needs_research": True,
-                "provenance": f"inferred:sibling_hardware:{sid}",
+                "provenance": (f"inferred:sibling_hardware:{sid}"
+                               + (f" (origin: {origin})" if origin else "")),
                 "basis": {"label": f"sibling:{sid}", "market": "AT", "date": None},
                 "row_key": "sibling", "cls": "S"}
             sib_pick[spec] = sid
@@ -1648,15 +1709,18 @@ def apply_addendum(b: dict[str, Any], fin: dict[str, Any]) -> None:
         for cfg in matches:
             cid = cfg["config_id"]
             o = overlay[cid]
+            # fix 2: the same bare-domain rule as pick_price - at most a from price
+            basis = list_basis_for_url(e["basis"], e["url"])
+            needs = bool(e["needs_research"] or basis != e["basis"])
             old = old_generation(cfg)
-            if e["basis"] == "ab" and old:
+            if basis == "ab" and old:
                 o["contradictions"].append({
                     "field": "gross price",
                     "note": (f"addendum {e['price']:g} ab not applied: older "
                              f"generation ({old})")})
                 continue
             marker = perf_line(cfg)
-            if e["basis"] == "ab" and marker and not names_line(e["label"], marker):
+            if basis == "ab" and marker and not names_line(e["label"], marker):
                 o["contradictions"].append({
                     "field": "gross price",
                     "note": (f"addendum {e['price']:g} ab not applied: performance "
@@ -1669,20 +1733,21 @@ def apply_addendum(b: dict[str, Any], fin: dict[str, Any]) -> None:
                 else:
                     o["contradictions"].append({
                         "field": "gross price",
-                        "note": (f"addendum {e['price']:g} ({e['basis']}) differs "
+                        "note": (f"addendum {e['price']:g} ({basis}) differs "
                                  f"from kept {po['gross_eur']:g} ({po['basis']})")})
                     stats["addendum_conflicts"] += 1
                 continue
             o["price_out"] = {
-                "gross_eur": round(float(e["price"]), 2), "basis": e["basis"],
+                "gross_eur": round(float(e["price"]), 2), "basis": basis,
                 "price_date": e.get("date"), "source_url": e["url"],
                 "confidence": "secondary-official" if e["cls"] == "A" else "secondary",
-                "needs_research": e["needs_research"],
+                "needs_research": needs,
                 "note": (f"R-INT-033 addendum: {e['label']} {e['price']:,.2f} EUR "
-                         f"({e['basis']}); needs_research="
-                         f"{str(e['needs_research']).lower()}"),
+                         f"({basis}); needs_research="
+                         f"{str(needs).lower()}"),
                 "row_key": "addendum:" + e["label"], "cls": e["cls"]}
-            stats[f"addendum_price_{e['basis']}"] += 1
+            flag_trim_mismatch(o["price_out"], cfg)
+            stats[f"addendum_price_{basis}"] += 1
 
 
 def emit_digest(b: dict[str, Any], fin: dict[str, Any]) -> dict[str, Any]:
