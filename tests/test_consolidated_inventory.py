@@ -124,7 +124,13 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             self.assertTrue(rows, mk)
             for r in rows:
                 self.assertNotRegex(r["config_id"], r"\.my20\d\d\.", r["config_id"])
-                self.assertIsNone(r["model_year"], r["config_id"])
+                if r["model_year"] is not None:
+                    # R-INT-036 (owner pilot rule 2026-12-14): a labelled, derived current
+                    # model year is allowed; a stated (non-derived) year is not
+                    if not hasattr(self, "_r036"):
+                        inv = json.loads((Path(__file__).resolve().parents[1] / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
+                        self._r036 = {c["config_id"]: c.get("model_year_provenance") for c in inv["configurations"]}
+                    self.assertTrue(str(self._r036.get(r["config_id"]) or "").startswith("derived:R-INT-036"), r["config_id"])
                 for old in json.loads(r["merged_from_json"] or "[]"):
                     self.assertTrue(old.startswith(r["config_id"].split(".")[0] + "."), (old, r["config_id"]))
                     m = re.search(r"\.my(\d{4})\.", old)
