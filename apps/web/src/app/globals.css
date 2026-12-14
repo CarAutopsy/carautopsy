@@ -212,6 +212,8 @@ a { color: var(--accent); }
 .make-value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .make-caret { flex: 0 0 auto; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
 .make-picker[data-open] .make-caret { transform: rotate(225deg) translateY(-1px); }
+/* the window clips its content; let the open list overflow it and sit above the next window */
+.win:has(.make-picker[data-open]) { overflow: visible; position: relative; z-index: 50; }
 .make-listbox {
   position: absolute; top: calc(100% + 4px); left: 0; z-index: 40; min-width: 100%; margin: 0; padding: 4px; list-style: none;
   max-height: 300px; overflow: auto; overscroll-behavior: contain; border-radius: 10px;
