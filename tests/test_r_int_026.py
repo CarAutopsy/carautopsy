@@ -80,7 +80,7 @@ class T(unittest.TestCase):
         # 1795 -> 1787) and the R-INT-032 Renault line-up round (14 rows folded,
         # 23 created -> 1796); R-INT-034 added 9 current-generation Enyaq/G9 configs
         # -> 1803 (R-INT-034: 7 Enyaq configs; the current G9 already exists).
-        self.assertEqual(len(self.inv["configurations"]), 1803)
+        self.assertEqual(len(self.inv["configurations"]), 1801)  # R-INT-035 folded 2 iX1 duplicates
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
         try:
             db_ids = {r[0] for r in conn.execute("SELECT config_id FROM configurations")}

@@ -45,7 +45,7 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1803,
+    "unique_configurations": 1801,
     "distinct_manufacturers": 55,
     "configs_with_price": 1070,
     "configs_with_battery": 568,
@@ -438,12 +438,19 @@
       "historical": 1,
       "pre_existing_ids_lost": 0
     },
+    "r_int_035": {
+      "present": true,
+      "generation_filled": 21,
+      "model_year_filled": 15,
+      "folded": 2,
+      "historical": 0
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 378,
-      "configurations": 1803,
+      "configurations": 1801,
       "spec_assertions": 7639,
-      "market_observations": 1647,
+      "market_observations": 1645,
       "quarantine_notices": 630,
       "conflicts": 152,
       "family_gaps": 1,
@@ -29500,7 +29507,7 @@
       "make_slug": "bmw",
       "model": "X5",
       "model_slug": "x5",
-      "generation": null,
+      "generation": "G65",
       "variant": "i 60 xDrive (G65, BEV)",
       "trim": "BMW iX5 60 xDrive (G65, BEV)",
       "model_year": 2027,
@@ -29720,14 +29727,17 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_l_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.x5.40-xdrive-g65-48v-mhev-benzin.awd.my2027.mhev",
@@ -32351,7 +32361,7 @@
       "make_slug": "bmw",
       "model": "i4",
       "model_slug": "i4",
-      "generation": null,
+      "generation": "G26 facelift",
       "variant": "M60 xDrive Gran Coupé (442 kW/601 PS; Nachfolger des M50)",
       "trim": "BMW i4 M60 xDrive Gran Coupé (442 kW/601 PS; Nachfolger des M50)",
       "model_year": 2026,
@@ -32553,14 +32563,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev",
@@ -32569,7 +32582,7 @@
       "make_slug": "bmw",
       "model": "i4",
       "model_slug": "i4",
-      "generation": null,
+      "generation": "G26 facelift",
       "variant": "eDrive35 Gran Coupé (210 kW/286 PS)",
       "trim": "BMW i4 eDrive35 Gran Coupé (210 kW/286 PS)",
       "model_year": 2026,
@@ -32771,14 +32784,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev",
@@ -32787,7 +32803,7 @@
       "make_slug": "bmw",
       "model": "i4",
       "model_slug": "i4",
-      "generation": null,
+      "generation": "G26 facelift",
       "variant": "eDrive40 Gran Coupé (250 kW/340 PS)",
       "trim": "BMW i4 eDrive40 Gran Coupé (250 kW/340 PS)",
       "model_year": 2026,
@@ -32989,14 +33005,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev",
@@ -33005,7 +33024,7 @@
       "make_slug": "bmw",
       "model": "i4",
       "model_slug": "i4",
-      "generation": null,
+      "generation": "G26 facelift",
       "variant": "xDrive40 Gran Coupé (295 kW/401 PS; Blockzuordnung aus Leistung/Antrieb)",
       "trim": "BMW i4 xDrive40 Gran Coupé (295 kW/401 PS; Blockzuordnung aus Leistung/Antrieb)",
       "model_year": 2026,
@@ -33207,14 +33226,17 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.i4.m50-xdrive-gran-coup-400-kw-544-ps-techdaten-block-nicht-in-aktueller-at-preisliste.awd.my2025.bev",
@@ -33223,7 +33245,7 @@
       "make_slug": "bmw",
       "model": "i4",
       "model_slug": "i4",
-      "generation": null,
+      "generation": "G26 facelift",
       "variant": "M50 xDrive Gran Coupé (400 kW/544 PS; Techdaten-Block, nicht in aktueller AT-Preisliste)",
       "trim": "BMW i4 M50 xDrive Gran Coupé (400 kW/544 PS; Techdaten-Block, nicht in aktueller AT-Preisliste)",
       "model_year": 2025,
@@ -33411,7 +33433,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 90,
       "identifiers": [],
@@ -33419,7 +33442,9 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "market_status": "not_sold_new",
-      "market_status_reason": "BMW i4 M50: disputed not-sold-new (Gemini only; the config says not in the current AT price list) - needs_research"
+      "market_status_reason": "BMW i4 M50: disputed not-sold-new (Gemini only; the config says not in the current AT price list) - needs_research",
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev",
@@ -33428,10 +33453,10 @@
       "make_slug": "bmw",
       "model": "i5",
       "model_slug": "i5",
-      "generation": null,
+      "generation": "G60",
       "variant": "M60 xDrive 442 kW (601 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -33551,7 +33576,9 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -33582,7 +33609,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
@@ -33591,10 +33622,10 @@
       "make_slug": "bmw",
       "model": "i5",
       "model_slug": "i5",
-      "generation": null,
+      "generation": "G60",
       "variant": "eDrive40 250 kW (340 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -33707,7 +33738,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -33729,7 +33762,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev",
@@ -33738,10 +33775,10 @@
       "make_slug": "bmw",
       "model": "i5",
       "model_slug": "i5",
-      "generation": null,
+      "generation": "G60",
       "variant": "xDrive40 290 kW (394 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -33853,7 +33890,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -33875,7 +33914,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev",
@@ -33884,10 +33927,10 @@
       "make_slug": "bmw",
       "model": "i7",
       "model_slug": "i7",
-      "generation": null,
+      "generation": "G70",
       "variant": "50 xDrive 335 kW (455 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -33999,7 +34042,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -34021,7 +34066,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev",
@@ -34030,10 +34079,10 @@
       "make_slug": "bmw",
       "model": "i7",
       "model_slug": "i7",
-      "generation": null,
+      "generation": "G70",
       "variant": "60 xDrive 400 kW (544 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -34153,7 +34202,9 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -34184,7 +34235,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev",
@@ -34193,10 +34248,10 @@
       "make_slug": "bmw",
       "model": "i7",
       "model_slug": "i7",
-      "generation": null,
+      "generation": "G70",
       "variant": "M70 xDrive 500 kW (680 PS) AT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -34316,7 +34371,9 @@
         "at_own_weight_kg",
         "electric_continuous_power_kw",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -34347,7 +34404,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix.m70-xdrive-485-kw-659-ps-bev-108-9-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
@@ -34356,10 +34417,10 @@
       "make_slug": "bmw",
       "model": "iX",
       "model_slug": "ix",
-      "generation": null,
+      "generation": "I20",
       "variant": "M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "trim": "BMW iX M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -34582,13 +34643,19 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
@@ -34597,7 +34664,7 @@
       "make_slug": "bmw",
       "model": "iX",
       "model_slug": "ix",
-      "generation": null,
+      "generation": "I20",
       "variant": "xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out",
       "trim": "BMW iX xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out - auf AT-Tech-Seite noch gelistet)",
       "model_year": null,
@@ -34813,7 +34880,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
@@ -34821,7 +34889,9 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "market_status": "historical",
-      "market_status_reason": "BMW iX xDrive40 pre-facelift run-out 07/2021-01/2025, no longer orderable (vetted known fact)"
+      "market_status_reason": "BMW iX xDrive40 pre-facelift run-out 07/2021-01/2025, no longer orderable (vetted known fact)",
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
@@ -34830,10 +34900,10 @@
       "make_slug": "bmw",
       "model": "iX",
       "model_slug": "ix",
-      "generation": null,
+      "generation": "I20",
       "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
       "trim": "BMW iX xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -35048,13 +35118,19 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "generation",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
@@ -35063,7 +35139,7 @@
       "make_slug": "bmw",
       "model": "iX",
       "model_slug": "ix",
-      "generation": null,
+      "generation": "I20",
       "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "trim": "BMW iX xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "model_year": null,
@@ -35279,13 +35355,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived"
     },
     {
       "config_id": "bmw.ix1.u11.edrive20.bev",
@@ -35297,14 +35376,14 @@
       "generation": "U11",
       "variant": "eDrive20",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 68.0,
         "electric_peak_power_kw": 150.0,
-        "system_power_kw": null,
+        "system_power_kw": 150.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 65.2,
         "battery_gross_kwh": null,
@@ -35312,7 +35391,7 @@
         "wltp_consumption_kwh_100km": 14.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 516.0,
         "measured_range_km": null,
         "at_own_weight_kg": 1865.0,
         "curb_weight_kg": null,
@@ -35329,7 +35408,9 @@
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
         "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
         "drivetrain": "derived:name:bmw.ix1.u11.edrive20.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
       },
       "spec_assertions": [
         {
@@ -35367,6 +35448,36 @@
           "value": 1940.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 150.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 516.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.2,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-026"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 65.2,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-026"
         }
       ],
       "conflicts": [],
@@ -35404,11 +35515,13 @@
       ],
       "provenance": [
         "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
-        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+        "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
-        "RESEARCH PACKET PUBLIC_ONLY"
+        "RESEARCH PACKET PUBLIC_ONLY",
+        "MOTOR ATLAS"
       ],
       "quarantine_notices": [
         {
@@ -35424,7 +35537,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "BMW_DE_PDF_2026_11",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "NOT_INDEPENDENTLY_AUDITABLE"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -35438,10 +35552,19 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
-      "spec_basis": {}
+      "spec_basis": {},
+      "merged_from": [
+        "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev"
+      ],
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix1.u11.xdrive30.bev",
@@ -35453,14 +35576,14 @@
       "generation": "U11",
       "variant": "xDrive30",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 110.0,
         "electric_peak_power_kw": 225.0,
-        "system_power_kw": null,
+        "system_power_kw": 225.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 65.0,
         "battery_gross_kwh": null,
@@ -35468,7 +35591,7 @@
         "wltp_consumption_kwh_100km": 15.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 468.0,
         "measured_range_km": null,
         "at_own_weight_kg": 2010.0,
         "curb_weight_kg": null,
@@ -35485,7 +35608,9 @@
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
         "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
         "drivetrain": "derived:name:bmw.ix1.u11.xdrive30.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf"
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
+        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
       },
       "spec_assertions": [
         {
@@ -35523,275 +35648,7 @@
           "value": 2085.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "country": "DE",
-          "market": "DE",
-          "currency": "EUR",
-          "price_value": 56600.0,
-          "price_basis": "oem_list_price_brutto_eur",
-          "price_date": "2026-09-30",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
-          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 56,600 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung",
-          "source_ids": [
-            "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
-          ]
         },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 56796.0,
-          "price_basis": "uvp_gross",
-          "price_date": "2026-11",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
-          "source_id": "R-INT-026",
-          "source_ids": [
-            "R-INT-026"
-          ],
-          "note": "BMW iX1 xDrive30 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
-          "kind": "list_price_observation"
-        }
-      ],
-      "provenance": [
-        "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
-        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
-      ],
-      "source_kinds": [
-        "NEXUS PUBLIC_ONLY",
-        "RESEARCH PACKET PUBLIC_ONLY"
-      ],
-      "quarantine_notices": [
-        {
-          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-          "reason": "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 110 kW, Batterie netto 65.0 kWh, Leergewicht 2085 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only."
-        },
-        {
-          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-          "reason": "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
-        }
-      ],
-      "evidence_flags": [
-        "ROSETTA_R_INT_017",
-        "PUBLIC_ONLY_CORROBORATED",
-        "BMW_DE_PDF_2026_11",
-        "DE_UVP_PROMOTED"
-      ],
-      "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
-      "identifiers": [],
-      "drivetrain_confidence": "verified",
-      "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false,
-      "spec_confidence": {
-        "at_own_weight_kg": "derived",
-        "gross_vehicle_weight_kg": "verified"
-      },
-      "needs_research_fields": [
-        "at_own_weight_kg"
-      ],
-      "hidden_shell": false,
-      "spec_basis": {}
-    },
-    {
-      "config_id": "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BMW",
-      "make_slug": "bmw",
-      "model": "iX1",
-      "model_slug": "ix1",
-      "generation": null,
-      "variant": "eDrive20 150 kW (204 PS) 1-Stufen Getriebe",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "FWD",
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 68.0,
-        "electric_peak_power_kw": 150.0,
-        "system_power_kw": 150.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 65.2,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.2,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 516.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": 1865.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2345.0,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "drivetrain": "derived:name:bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
-        "electric_continuous_power_kw": "R-INT-024:primary:bmw.ix1:edrive20",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
-        "wltp_consumption_kwh_100km": "R-INT-026:primary:https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-        "battery_usable_kwh": "R-INT-026:primary:https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 150.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        },
-        {
-          "field": "system_power_kw",
-          "value": 150.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 516.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 14.2,
-          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
-          "source_id": "R-INT-026"
-        },
-        {
-          "field": "battery_usable_kwh",
-          "value": 65.2,
-          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
-          "source_id": "R-INT-026"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 46788.0,
-          "price_basis": "uvp_gross",
-          "price_date": "2026-11",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf.asset.1793785532202.pdf",
-          "source_id": "R-INT-026",
-          "source_ids": [
-            "R-INT-026"
-          ],
-          "note": "BMW iX1 eDrive20 – Fahrzeugpreis in EUR inkl. 20% MwSt. und NoVA (Preisstand 11/2026)",
-          "kind": "list_price_observation"
-        }
-      ],
-      "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-      ],
-      "source_kinds": [
-        "MOTOR ATLAS"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
-      "identifiers": [],
-      "drivetrain_confidence": "verified",
-      "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false,
-      "spec_confidence": {
-        "at_own_weight_kg": "derived",
-        "gross_vehicle_weight_kg": "derived",
-        "wltp_consumption_kwh_100km": "secondary",
-        "battery_usable_kwh": "secondary"
-      },
-      "needs_research_fields": [
-        "gross_vehicle_weight_kg",
-        "at_own_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
-      ],
-      "hidden_shell": false,
-      "spec_basis": {
-        "wltp_consumption_kwh_100km": {
-          "class": "primary",
-          "source_rank": "official",
-          "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-          "quote": "16–14,2",
-          "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 16–14,2, Unterwert)",
-          "market": "AT",
-          "date": "2026-12"
-        },
-        "battery_usable_kwh": {
-          "class": "primary",
-          "source_rank": "official",
-          "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-          "quote": "65,2",
-          "label": "Energieinhalt Batterie in kWh (netto nutzbar)",
-          "market": "AT",
-          "date": "2026-12"
-        }
-      }
-    },
-    {
-      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BMW",
-      "make_slug": "bmw",
-      "model": "iX1",
-      "model_slug": "ix1",
-      "generation": null,
-      "variant": "xDrive30 225 kW (306 PS) 1-Stufen Getriebe",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "AWD",
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 225.0,
-        "electric_peak_power_kw": 225.0,
-        "system_power_kw": 225.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 65.0,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.6,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 468.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": 2010.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2490.0,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "electric_continuous_power_kw": "derived:name:bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:bmw.at:BMW_X1.pdf",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
-        "wltp_consumption_kwh_100km": "R-INT-026:primary:https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-        "battery_usable_kwh": "R-INT-026:primary:https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html"
-      },
-      "spec_assertions": [
         {
           "field": "electric_peak_power_kw",
           "value": 225.0,
@@ -35833,6 +35690,21 @@
       ],
       "market_observations": [
         {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-09-30",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwx1-003.pdf.coredownload.inline.pdf",
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "note": "BMW DE X1/iX1 Preisliste (November 2026, Ausgabe 1 30.09.2026) Fahrzeuggrundpreis EUR 56,600 inkl. 19% MwSt, UVP ab Werk ohne Ueberfuehrung",
+          "source_ids": [
+            "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+          ]
+        },
+        {
           "market": "AT",
           "currency": "EUR",
           "price_value": 56796.0,
@@ -35849,56 +35721,58 @@
         }
       ],
       "provenance": [
+        "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
         "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
       ],
       "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY",
         "MOTOR ATLAS"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "reason": "Official BMW PDF Technische Werte: (Nenn-) 30-Minuten-Leistung 110 kW, Batterie netto 65.0 kWh, Leergewicht 2085 kg (incl. 75 kg driver), GVW corroborates existing spec; WLTP published as range only."
+        },
+        {
+          "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+          "reason": "xDrive30 footnote 7: electric drive up to 200 kW, temporary boost <10 s up to 230 kW; existing 225 kW peak retained."
+        }
+      ],
       "evidence_flags": [
+        "ROSETTA_R_INT_017",
+        "PUBLIC_ONLY_CORROBORATED",
+        "BMW_DE_PDF_2026_11",
+        "DE_UVP_PROMOTED",
         "NOT_INDEPENDENTLY_AUDITABLE"
       ],
-      "confidence": "research",
+      "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 70,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "derived",
-        "gross_vehicle_weight_kg": "derived",
-        "wltp_consumption_kwh_100km": "secondary",
-        "battery_usable_kwh": "secondary"
+        "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
+        "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "wltp_consumption_kwh_100km",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "model_year"
       ],
       "hidden_shell": false,
-      "spec_basis": {
-        "wltp_consumption_kwh_100km": {
-          "class": "primary",
-          "source_rank": "official",
-          "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-          "quote": "17,2–15,6",
-          "label": "Stromverbrauch, kombiniert WLTP in kWh/100 km (Spanne 17,2–15,6, Unterwert)",
-          "market": "AT",
-          "date": "2026-12"
-        },
-        "battery_usable_kwh": {
-          "class": "primary",
-          "source_rank": "official",
-          "url": "https://www.bmw.at/de/all-models/bmw-i/ix1/bmw-ix1-technische-daten.html",
-          "quote": "65",
-          "label": "Energieinhalt Batterie in kWh (netto nutzbar; BMW AT nennt 65)",
-          "market": "AT",
-          "date": "2026-12"
-        }
-      }
+      "spec_basis": {},
+      "merged_from": [
+        "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev"
+      ],
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix2.edrive20-bev-150-kw-204-ps-65-2-kwh-1-gang-fwd.bev",
@@ -35907,10 +35781,10 @@
       "make_slug": "bmw",
       "model": "iX2",
       "model_slug": "ix2",
-      "generation": null,
+      "generation": "U10",
       "variant": "eDrive20 (BEV, 150 kW/204 PS, 65,2 kWh, 1-Gang, FWD)",
       "trim": "BMW iX2 eDrive20 (BEV, 150 kW/204 PS, 65,2 kWh, 1-Gang, FWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -36127,14 +36001,20 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix2.xdrive30-bev-225-kw-306-ps-nenn-230-kw-boost-65-kwh-1-gang-awd.bev",
@@ -36143,10 +36023,10 @@
       "make_slug": "bmw",
       "model": "iX2",
       "model_slug": "ix2",
-      "generation": null,
+      "generation": "U10",
       "variant": "xDrive30 (BEV, 225 kW/306 PS Nenn / 230 kW Boost, 65 kWh, 1-Gang, AWD)",
       "trim": "BMW iX2 xDrive30 (BEV, 225 kW/306 PS Nenn / 230 kW Boost, 65 kWh, 1-Gang, AWD)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -36363,14 +36243,20 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "generation",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "hidden_shell": false
+      "hidden_shell": false,
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
@@ -36379,10 +36265,10 @@
       "make_slug": "bmw",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
       "model_slug": "ix3-40-sdrive-neue-klasse-na5-my2026",
-      "generation": null,
+      "generation": "NA5 Neue Klasse",
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -36480,7 +36366,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -36502,7 +36390,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
@@ -36511,10 +36403,10 @@
       "make_slug": "bmw",
       "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
       "model_slug": "ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026",
-      "generation": null,
+      "generation": "NA5 Neue Klasse",
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -36612,7 +36504,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -36634,7 +36528,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
@@ -36643,10 +36541,10 @@
       "make_slug": "bmw",
       "model": "iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026)",
       "model_slug": "ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026",
-      "generation": null,
+      "generation": "NA5 Neue Klasse",
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -36758,7 +36656,9 @@
         "gross_vehicle_weight_kg",
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "generation",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -36780,7 +36680,11 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-035:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "byd.atto-3.design.fwd.bev",

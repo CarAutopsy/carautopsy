@@ -238,7 +238,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(counts.get("quarantined"), 1)
         self.assertEqual(counts.get("not_sold_new"), 8)  # R-INT-034
         self.assertEqual(counts.get("historical"), 21)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300); R-INT-034 added the run-out E-408  # R-INT-032: unmatched Renault rows stay
-        self.assertEqual(counts.get(None), 1748)  # R-INT-033: 4 calculatable rows became historical  # calculates
+        self.assertEqual(counts.get(None), 1746)  # R-INT-035: 2 iX1 duplicates folded  # R-INT-033: 4 calculatable rows became historical  # calculates
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -355,7 +355,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(rows.get("quarantined"), 1)
         self.assertEqual(rows.get("not_sold_new"), 8)  # R-INT-034
         self.assertEqual(rows.get("historical"), 21)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300); R-INT-034 added the run-out E-408
-        self.assertEqual(rows.get(None), 1748)  # R-INT-033: 4 calculatable rows became historical
+        self.assertEqual(rows.get(None), 1746)  # R-INT-033: 4 calculatable rows became historical
         for cid in NOT_OFFERED_IN_AT:
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",
