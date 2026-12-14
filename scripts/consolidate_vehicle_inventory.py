@@ -4473,6 +4473,33 @@ def r_int_037_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
                 nrf.append("model_year")
             yr += 1
     stats["model_year_currently_offered"] = yr
+
+    # Remaining no-year BEVs: agent research (Qwen, 2026-12-14), vetted by Claude.
+    # YEAR -> model_year (derived_weak, needs_research); HIST -> historical status.
+    # DUP suggestions are NOT applied (several were wrong, e.g. Born e-Boost vs VZ).
+    cls_path = ROOT / "data/inventory/r_int_037_no_year_classification.md"
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    stats["research_year"] = stats["research_hist"] = 0
+    for line in cls_path.read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) < 3 or parts[0] not in by_id:
+            continue
+        c, verdict = by_id[parts[0]], parts[1]
+        if c.get("model_year") or c.get("model_year_from") or c.get("model_year_to"):
+            continue
+        m = re.fullmatch(r"YEAR (20\d\d)", verdict)
+        if m:
+            c["model_year"] = int(m.group(1))
+            c["model_year_provenance"] = "derived:R-INT-037:agent_research"
+            c["model_year_confidence"] = "derived_weak"
+            nrf = c.setdefault("needs_research_fields", [])
+            if "model_year" not in nrf:
+                nrf.append("model_year")
+            stats["research_year"] += 1
+        elif verdict == "HIST" and c.get("market_status") is None:
+            c["market_status"] = "historical"
+            c["market_status_reason"] = "R-INT-037 agent research: " + parts[2]
+            stats["research_hist"] += 1
     inventory["summary"]["r_int_037"] = {"present": True, **stats}
     print("R-INT-037 duplicate folds:", stats)
     return stats

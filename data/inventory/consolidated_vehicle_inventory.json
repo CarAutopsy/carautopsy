@@ -455,7 +455,9 @@
       "folded": 38,
       "prices_superseded": 1,
       "skipped_missing": 0,
-      "model_year_currently_offered": 21
+      "model_year_currently_offered": 21,
+      "research_year": 84,
+      "research_hist": 8
     },
     "sqlite_table_counts": {
       "manufacturers": 55,
@@ -2887,7 +2889,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -2961,8 +2963,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "audi.a1.sportback-25-tfsi-95-5-gang-my26.fwd.my2026.ice-petrol",
@@ -8501,7 +8507,7 @@
       "generation": null,
       "variant": "Avant e-tron performance",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -8559,8 +8565,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.awd.ice-petrol",
@@ -35076,7 +35086,7 @@
       "generation": "I20",
       "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "trim": "BMW iX xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -35290,7 +35300,8 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "generation"
+        "generation",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
@@ -35298,7 +35309,9 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "generation_provenance": "derived:R-INT-035:bmw_chassis_code",
-      "generation_confidence": "derived"
+      "generation_confidence": "derived",
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "bmw.ix1.u11.edrive20.bev",
@@ -42554,7 +42567,7 @@
       "generation": "III (seit 2024)",
       "variant": "MAX Elektromotor 113 Standard-Range",
       "trim": "MAX",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -42664,7 +42677,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -42672,7 +42686,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.bev",
@@ -42684,7 +42700,7 @@
       "generation": "III (seit 2024)",
       "variant": "OUTDOOR Elektromotor 113 Standard-Range",
       "trim": "OUTDOOR",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -42794,7 +42810,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -42802,7 +42819,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.plus-hybrid-110.fwd.ice-petrol",
@@ -45872,7 +45891,7 @@
       "generation": "II (seit 2025)",
       "variant": "PLUS Elektromotor 230 Long-Range",
       "trim": "PLUS",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -46116,7 +46135,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -46124,7 +46144,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
@@ -46136,7 +46158,7 @@
       "generation": "II (seit 2025)",
       "variant": "YOU Elektromotor 210 Komfort-Range",
       "trim": "YOU",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -46353,7 +46375,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -46361,7 +46384,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "citroen.c5-aircross.ii-seit-2025.prime-hybrid-145.fwd.ice-petrol",
@@ -49251,7 +49276,7 @@
       "generation": null,
       "variant": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -49348,7 +49373,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -49356,7 +49382,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev",
@@ -49368,7 +49396,7 @@
       "generation": null,
       "variant": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -49465,7 +49493,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -49473,7 +49502,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "cupra.born.e-boost-58-kwh.bev",
@@ -51900,7 +51931,7 @@
       "generation": null,
       "variant": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -51997,7 +52028,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -52015,7 +52047,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "cupra.terramar.vz-1-5-e-hybrid-200-kw-272-ps-6-gang-dsg-frontantrieb-phev.fwd.my2025.phev",
@@ -52967,7 +53001,7 @@
       "generation": null,
       "variant": "E-TENSE 115 kW (156 PS) 54 kWh",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -53044,8 +53078,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-3.hybrid-107-kw-145-ps.fwd.ice-petrol",
@@ -53208,7 +53246,7 @@
       "generation": null,
       "variant": "PALLAS E-TENSE (Pallas, Startpreis)",
       "trim": "PALLAS",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -53269,8 +53307,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-7.bluehdi-130-eat8-96-kw-130-ps.fwd.ice-diesel",
@@ -53469,7 +53511,7 @@
       "generation": null,
       "variant": "E-TENSE (Motorleistung nicht ausgewiesen)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -53530,8 +53572,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-4.hybrid-automatik-48v-systemleistung-nicht-ausgewiesen.fwd.ice-petrol",
@@ -53614,7 +53660,7 @@
       "generation": null,
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -53691,8 +53737,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev",
@@ -53704,7 +53754,7 @@
       "generation": null,
       "variant": "E-TENSE FWD 169 kW (230 PS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -53781,8 +53831,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.bev",
@@ -53794,7 +53848,7 @@
       "generation": null,
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -53871,8 +53925,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-7.hybrid-107-kw-145-ps.fwd.ice-petrol",
@@ -54044,7 +54102,7 @@
       "generation": null,
       "variant": "E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -54128,8 +54186,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev",
@@ -54141,7 +54203,7 @@
       "generation": null,
       "variant": "E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -54225,8 +54287,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev",
@@ -54238,7 +54304,7 @@
       "generation": null,
       "variant": "E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -54322,8 +54388,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "ds-automobiles.ds-n-8.pallas-e-tense-fwd-standard-range-pallas-aktionspreis.bev",
@@ -54335,7 +54405,7 @@
       "generation": null,
       "variant": "PALLAS E-TENSE FWD Standard Range (Pallas, Aktionspreis)",
       "trim": "PALLAS",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -54396,8 +54466,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "dacia.bigster.i.essential-mild-hybrid-140.fwd.my2026.ice-petrol",
@@ -56292,7 +56366,7 @@
       "generation": null,
       "variant": "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -56337,8 +56411,12 @@
       "drivetrain_basis": "inferred:id_token:drivetrain",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "dacia.jogger.i-neuer-jogger-longbody.expression-7-sitzer-hybrid-155.fwd.my2026.ice-petrol",
@@ -57107,7 +57185,7 @@
       "generation": null,
       "variant": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -57149,8 +57227,12 @@
       "completeness_score": 10,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "dacia.sandero-essential-tce-100-6-gang-74-kw-101-ps-h4d-timing-chain-my2026.standard.unknown",
@@ -58556,7 +58638,9 @@
       "needs_research_fields": [
         "gross_vehicle_weight_kg"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: new 2026 Spring only 60 kW/80 hp motor"
     },
     {
       "config_id": "dacia.spring.extreme-electric-65.unknown",
@@ -58650,7 +58734,7 @@
       "generation": null,
       "variant": "E3 42.3 kWh Premium Edition",
       "trim": "E3 42.3 kWh Premium Edition",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -58701,8 +58785,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "exeed.es.cn-spec.exlantix-sterling.my2026.erev",
@@ -59531,7 +59619,7 @@
       "generation": null,
       "variant": "3+1 Elettrica 23,8 kWh",
       "trim": "3+1",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -59652,9 +59740,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
@@ -59666,7 +59757,7 @@
       "generation": null,
       "variant": "3+1 Elettrica 42 kWh",
       "trim": "3+1",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -59787,9 +59878,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
@@ -59801,7 +59895,7 @@
       "generation": null,
       "variant": "Cabrio Elettrica 23,8 kWh",
       "trim": "Cabrio",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -59922,9 +60016,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
@@ -59936,7 +60033,7 @@
       "generation": null,
       "variant": "Cabrio Elettrica 42 kWh",
       "trim": "Cabrio",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -60057,9 +60154,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
@@ -60071,7 +60171,7 @@
       "generation": null,
       "variant": "Limousine Elettrica 23,8 kWh",
       "trim": "Limousine",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -60192,9 +60292,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
@@ -60206,7 +60309,7 @@
       "generation": null,
       "variant": "Limousine Elettrica 42 kWh",
       "trim": "Limousine",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -60327,9 +60430,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.500.3-1-hybrid-1-0-firefly-48v.ice-petrol",
@@ -61822,7 +61928,7 @@
       "generation": null,
       "variant": "LaPrima",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -61904,9 +62010,12 @@
         "gross_vehicle_weight_kg": "derived"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
@@ -79669,7 +79778,7 @@
       "generation": null,
       "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
       "trim": "Hyundai INSTER 42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -79868,13 +79977,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
@@ -79886,7 +79998,7 @@
       "generation": null,
       "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
       "trim": "Hyundai INSTER 49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prime",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -80085,13 +80197,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev",
@@ -89611,7 +89726,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": "SUV (5-door)",
@@ -89662,8 +89777,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "kgm.actyon-hybrid.1-5-gdi-t-204-ps-premium-edition-fwd.unknown",
@@ -90576,7 +90695,7 @@
       "generation": null,
       "variant": "73.4 kWh FWD",
       "trim": "73.4 kWh FWD",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -90630,8 +90749,12 @@
       "drivetrain_basis": "inferred:id_token:drivetrain",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
@@ -90643,7 +90766,7 @@
       "generation": null,
       "variant": "(81,4 kWh) Air",
       "trim": null,
-      "model_year": null,
+      "model_year": 2027,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -90781,8 +90904,12 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
@@ -91016,7 +91143,7 @@
       "generation": null,
       "variant": "(58,3 kWh) Earth",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -91158,9 +91285,12 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.unknown",
@@ -99753,7 +99883,7 @@
       "generation": null,
       "variant": "Design / Long Range 67.1 kWh",
       "trim": "Design / Long Range 67.1 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -99832,9 +99962,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.b10.life-56-2-kwh.bev",
@@ -99846,7 +99979,7 @@
       "generation": null,
       "variant": "Life 56.2 kWh",
       "trim": "Life 56.2 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -99925,9 +100058,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
@@ -100101,7 +100237,7 @@
       "generation": null,
       "variant": "Design Pro 69.9 kWh",
       "trim": "C10 Design Pro 69.9 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -100152,8 +100288,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
@@ -100165,7 +100305,7 @@
       "generation": null,
       "variant": "Design ProMax 81.9 kWh",
       "trim": "C10 Design ProMax 81.9 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -100216,8 +100356,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.c10.design-promax-awd-81-9-kwh.bev",
@@ -100229,7 +100373,7 @@
       "generation": null,
       "variant": "Design ProMax AWD 81.9 kWh",
       "trim": "C10 Design ProMax AWD 81.9 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -100283,8 +100427,12 @@
       "drivetrain_basis": "inferred:id_token:drivetrain",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.c10.life-pro-69-9-kwh.bev",
@@ -100296,7 +100444,7 @@
       "generation": null,
       "variant": "Life Pro 69.9 kWh",
       "trim": "C10 Life Pro 69.9 kWh",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -100347,8 +100495,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "leapmotor.t03.standard.unknown",
@@ -100607,7 +100759,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -100668,8 +100820,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
@@ -100681,7 +100837,7 @@
       "generation": null,
       "variant": "Emeya 600 AWD",
       "trim": "Emeya 600 AWD",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -100735,8 +100891,12 @@
       "drivetrain_basis": "inferred:id_token:drivetrain",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
@@ -100748,7 +100908,7 @@
       "generation": null,
       "variant": "Emeya 900 AWD",
       "trim": "Emeya 900 AWD",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -100802,8 +100962,12 @@
       "drivetrain_basis": "inferred:id_token:drivetrain",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mg.hs.hybrid-165-kw-224-ps-system-1-5t-105-kw-146-kw-e-motor-1-83-kwh-2-gang-hybridautomat.fwd.hev",
@@ -102225,7 +102389,7 @@
       "generation": null,
       "variant": "Luxury / Design Edition",
       "trim": "Luxury / Design Edition",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -102369,9 +102533,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
@@ -102567,7 +102734,7 @@
       "generation": null,
       "variant": "Comfort Standard Range",
       "trim": "Comfort Standard Range",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -102698,9 +102865,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
@@ -102712,7 +102882,7 @@
       "generation": null,
       "variant": "Comfort Long Range",
       "trim": "Comfort Long Range",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -102831,9 +103001,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mg.mgs5-ev.luxury-long-range.bev",
@@ -102845,7 +103018,7 @@
       "generation": null,
       "variant": "Luxury Long Range",
       "trim": "Luxury Long Range",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -102964,9 +103137,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mg.zs.1-5-benzin-85-kw-116-ps-5-gang-handschaltung-fwd-standard-comfort.ice-petrol",
@@ -103207,7 +103383,7 @@
       "generation": null,
       "variant": "E Classic Trim",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -103299,8 +103475,12 @@
       "completeness_score": 50,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mini.cooper-countryman-aceman.countryman-c-u25-1-5-turbo-125-kw-170-ps-system-mild-hybrid-steptronic-dkg-fwd.my2024.mhev",
@@ -104510,7 +104690,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -104561,8 +104741,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "maxus.mifa-9.standard.unknown",
@@ -118875,7 +119059,7 @@
       "generation": null,
       "variant": "300 Limousine (BEV, zählt laut KBA-Systematik zur E-Class-Familie)",
       "trim": "Mercedes-Benz EQE 300 Limousine (BEV, zählt laut KBA-Systematik zur E-Class-Familie)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -119058,13 +119242,16 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 90,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.eqe.350-4matic-limousine-bev.awd.bev",
@@ -119076,7 +119263,7 @@
       "generation": null,
       "variant": "350 4MATIC Limousine (BEV)",
       "trim": "Mercedes-Benz EQE 350 4MATIC Limousine (BEV)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -119241,13 +119428,16 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 90,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.eqe.500-4matic-limousine-bev.awd.bev",
@@ -119259,7 +119449,7 @@
       "generation": null,
       "variant": "500 4MATIC Limousine (BEV)",
       "trim": "Mercedes-Benz EQE 500 4MATIC Limousine (BEV)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -119424,13 +119614,16 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 90,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
@@ -126097,7 +126290,7 @@
       "generation": null,
       "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
       "trim": "GLC 400 4MATIC",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -126239,7 +126432,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "battery_usable_kwh",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -126251,7 +126445,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.gle.450-e-4matic-9g-tronic-phev-320-kw-435-ps-system-240-kw-verbrenner-135-kw-e-motor-3.awd.phev",
@@ -129074,7 +129270,7 @@
       "generation": null,
       "variant": "e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD",
       "trim": "Mercedes-Benz eSprinter 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -129221,13 +129417,16 @@
         "battery_usable_kwh",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 75,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev",
@@ -129239,7 +129438,7 @@
       "generation": null,
       "variant": "e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD",
       "trim": "Mercedes-Benz eSprinter 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -129386,13 +129585,16 @@
         "battery_usable_kwh",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "completeness_score": 75,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false
+      "drivetrain_needs_research": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.sprinter.diesel-110-kw-150-ps-2-0-r4-315-415-515-cdi-6mt-9g-tronic-fwd-rwd-4x4.awd.ice-diesel",
@@ -134449,7 +134651,9 @@
       "identifiers": [],
       "spec_confidence": {},
       "needs_research_fields": [],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: ZE1 40 kWh ended; new Leaf has 52/75 kWh"
     },
     {
       "config_id": "nissan.qashqai.1-3-dig-t-mhev-158-6mt-my26.fwd.my2026.mhev",
@@ -137621,7 +137825,7 @@
       "generation": "L (seit 2021, Facelift 2026)",
       "variant": "Ultimate Electric 156",
       "trim": "Ultimate",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -137748,7 +137952,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -137766,7 +137971,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.astra.l-seit-2021-facelift-2026.edition-plug-in-hybrid-196.fwd.ice-petrol",
@@ -138927,7 +139134,9 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [],
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: E-136 dropped from MY26 Corsa lineup"
     },
     {
       "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
@@ -139188,7 +139397,9 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [],
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: E-136 dropped from MY26 Corsa lineup"
     },
     {
       "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
@@ -139200,7 +139411,7 @@
       "generation": "F (seit 2019)",
       "variant": "ULTIMATE Electric e-156",
       "trim": "ULTIMATE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -139304,7 +139515,8 @@
         "wltp_consumption_kwh_100km": "inferred"
       },
       "needs_research_fields": [
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -139312,7 +139524,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.corsa.f-seit-2019.ultimate-hybrid-110.fwd.ice-petrol",
@@ -139858,7 +140072,9 @@
       "identifiers": [],
       "spec_confidence": {},
       "needs_research_fields": [],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: Corsa Electric 136 PS discontinued"
     },
     {
       "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
@@ -140085,7 +140301,7 @@
       "generation": "B (seit 2024)",
       "variant": "EDITION Electric 113 Extended",
       "trim": "EDITION",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -140209,8 +140425,11 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
-      ]
+        "at_own_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
@@ -140396,7 +140615,7 @@
       "generation": "B (seit 2024)",
       "variant": "ULTIMATE Electric 113",
       "trim": "ULTIMATE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -140520,8 +140739,11 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
-      ]
+        "at_own_weight_kg",
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.frontera.b-seit-2024.start-1-2-di-turbo-100.fwd.ice-petrol",
@@ -141277,7 +141499,7 @@
       "generation": "II (seit 2024/2025)",
       "variant": "EDITION Electric 213",
       "trim": "EDITION",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -141377,7 +141599,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141390,7 +141613,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.bev",
@@ -141402,7 +141627,7 @@
       "generation": "II (seit 2024/2025)",
       "variant": "EDITION Electric 325 AWD",
       "trim": "EDITION",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -141502,7 +141727,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141515,7 +141741,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
@@ -141672,7 +141900,7 @@
       "generation": "II (seit 2024/2025)",
       "variant": "ULTIMATE Electric 213",
       "trim": "ULTIMATE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -141772,7 +142000,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141785,7 +142014,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
@@ -141797,7 +142028,7 @@
       "generation": "II (seit 2024/2025)",
       "variant": "ULTIMATE Electric 231 Long Range",
       "trim": "ULTIMATE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -141897,7 +142128,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141910,7 +142142,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.edition-plug-in-hybrid-225.fwd.ice-petrol",
@@ -142863,7 +143097,7 @@
       "generation": "B (seit 2020)",
       "variant": "GSE GSE 281",
       "trim": "GSE",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -142968,7 +143202,11 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": []
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.mokka.b-seit-2020.start-1-2-di-turbo-136.fwd.ice-petrol",
@@ -144878,7 +145116,7 @@
       "generation": "II (seit 2019)",
       "variant": "GT PLUS Elektromotor 156",
       "trim": "GT PLUS",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
@@ -144991,7 +145229,8 @@
       },
       "needs_research_fields": [
         "wltp_range_km",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "spec_basis": {
         "wltp_range_km": {
@@ -145014,7 +145253,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
@@ -145452,7 +145693,7 @@
       "generation": null,
       "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -145508,7 +145749,8 @@
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "hidden_shell": true,
       "spec_basis": {
@@ -145532,7 +145774,9 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-style-156-ps-115-kw-51-kwh.unknown",
@@ -151740,7 +151984,7 @@
       "generation": null,
       "variant": "live page, undated",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -151791,8 +152035,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "porsche.911.carrera-coup-pdk-290-kw-394-ps-3-0-boxer-rwd.my2027.ice-petrol",
@@ -167798,7 +168046,7 @@
       "generation": null,
       "variant": "Nevera (150 units)",
       "trim": "Nevera (150 units)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -167856,8 +168104,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "rimac.nevera-nevera-r.nevera-r.bev",
@@ -167869,7 +168121,7 @@
       "generation": null,
       "variant": "Nevera R",
       "trim": "Nevera R",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -167920,8 +168172,12 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
@@ -167933,7 +168189,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -168022,9 +168278,12 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "model_year"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
@@ -168036,7 +168295,7 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -168104,8 +168363,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.fwd.ice-petrol",
@@ -169747,7 +170010,7 @@
       "generation": null,
       "variant": "Ibiza entry (AT promo page located; unbundled list-price PDF pending)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -169792,8 +170055,12 @@
       "drivetrain_basis": "inferred:name:meb_rwd",
       "drivetrain_needs_research": true,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.fwd.ice-petrol",
@@ -207668,7 +207935,7 @@
       "generation": null,
       "variant": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -207710,8 +207977,12 @@
       "completeness_score": 10,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": true
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": true,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "toyota.yaris-hybrid-116-active-my2026.standard.unknown",
@@ -231091,7 +231362,9 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: superseded by current facelift G9"
     },
     {
       "config_id": "xpeng.g9-previous-edition.rwd-long-range.bev",
@@ -231173,7 +231446,9 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: superseded by current facelift G9"
     },
     {
       "config_id": "xpeng.g9-previous-edition.rwd-standard-range.bev",
@@ -231255,7 +231530,9 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "market_status": "historical",
+      "market_status_reason": "R-INT-037 agent research: superseded by current facelift G9"
     },
     {
       "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
@@ -233077,7 +233354,7 @@
       "generation": null,
       "variant": "Long Range",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -233146,8 +233423,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "xpeng.l03-d03v.performance.awd.bev",
@@ -233159,7 +233440,7 @@
       "generation": null,
       "variant": "Performance",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -233228,8 +233509,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "xpeng.l03-d03v.performance-ultra.awd.bev",
@@ -233241,7 +233526,7 @@
       "generation": null,
       "variant": "Performance Ultra",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -233310,8 +233595,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "xpeng.l03-d03v.powerx-long-range-erev.rwd.bev",
@@ -233323,7 +233612,7 @@
       "generation": null,
       "variant": "PowerX Long Range (EREV)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -233392,8 +233681,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "xpeng.l03-d03v.standard-range.rwd.bev",
@@ -233405,7 +233698,7 @@
       "generation": null,
       "variant": "Standard Range",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -233474,8 +233767,12 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
@@ -235751,7 +236048,7 @@
       "generation": null,
       "variant": "Brabus",
       "trim": "Brabus",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -235816,8 +236113,12 @@
       "completeness_score": 50,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "smart.1.premium.bev",
@@ -235829,7 +236130,7 @@
       "generation": null,
       "variant": "Premium",
       "trim": "Premium",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -235894,8 +236195,12 @@
       "completeness_score": 50,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "smart.1.pro.bev",
@@ -235907,7 +236212,7 @@
       "generation": null,
       "variant": "Pro+",
       "trim": "Pro+",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -235972,8 +236277,12 @@
       "completeness_score": 50,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "smart.1.pure.bev",
@@ -235985,7 +236294,7 @@
       "generation": null,
       "variant": "Pure",
       "trim": "Pure",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": null,
       "body_style": null,
@@ -236091,8 +236400,12 @@
       "completeness_score": 50,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "derived:R-INT-037:agent_research",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "smart.3.pro.rwd.my2026.bev",
