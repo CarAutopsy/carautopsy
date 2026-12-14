@@ -125,7 +125,7 @@
         "system_power_kw": 120.0,
         "combustion_power_kw": 70.0,
         "wltp_consumption_l_100km": 5.3,
-        "at_own_weight_kg": 1475.0,
+        "at_own_weight_kg": 1400.0,
         "curb_weight_kg": 1475.0,
         "gross_vehicle_weight_kg": 1905.0,
         "wltp_co2_g_km": 120.0,
@@ -167,7 +167,7 @@
       "specs": {
         "combustion_power_kw": 70.0,
         "wltp_consumption_l_100km": 5.3,
-        "at_own_weight_kg": 1475.0,
+        "at_own_weight_kg": 1400.0,
         "gross_vehicle_weight_kg": 1905.0,
         "wltp_co2_g_km": 120.0,
         "fuel_type": "petrol",
@@ -449,7 +449,7 @@
         "wltp_consumption_kwh_100km": 25.3,
         "wltp_consumption_l_100km": 1.68,
         "wltp_range_km": 144.0,
-        "at_own_weight_kg": 2308.0,
+        "at_own_weight_kg": 2233.0,
         "curb_weight_kg": 2308.0,
         "gross_vehicle_weight_kg": 2886.0,
         "wltp_co2_weighted_g_km": 39.72,
@@ -494,7 +494,7 @@
         "wltp_consumption_kwh_100km": 25.3,
         "wltp_consumption_l_100km": 1.68,
         "wltp_range_km": 144.0,
-        "at_own_weight_kg": 2308.0,
+        "at_own_weight_kg": 2233.0,
         "gross_vehicle_weight_kg": 2886.0,
         "wltp_co2_weighted_g_km": 39.72,
         "fuel_type": "petrol",
@@ -1205,7 +1205,7 @@
         "battery_unspecified_kwh": 61.0,
         "wltp_consumption_kwh_100km": 15.9,
         "wltp_range_km": 430.0,
-        "at_own_weight_kg": 1785.0,
+        "at_own_weight_kg": 1710.0,
         "curb_weight_kg": 1785.0,
         "gross_vehicle_weight_kg": 2246.0
       },
@@ -1400,7 +1400,7 @@
         "battery_gross_kwh": 80.8,
         "wltp_consumption_kwh_100km": 18.4,
         "wltp_range_km": 510.0,
-        "at_own_weight_kg": 2220.0,
+        "at_own_weight_kg": 2145.0,
         "curb_weight_kg": 2220.0,
         "gross_vehicle_weight_kg": 2690.0
       },
@@ -1457,7 +1457,7 @@
         "battery_gross_kwh": 80.8,
         "wltp_consumption_kwh_100km": 17.5,
         "wltp_range_km": 525.0,
-        "at_own_weight_kg": 2115.0,
+        "at_own_weight_kg": 2040.0,
         "curb_weight_kg": 2115.0,
         "gross_vehicle_weight_kg": 2590.0
       },
@@ -1515,7 +1515,7 @@
         "battery_unspecified_kwh": 67.8,
         "wltp_consumption_kwh_100km": 16.6,
         "wltp_range_km": 480.0,
-        "at_own_weight_kg": 2065.0,
+        "at_own_weight_kg": 1990.0,
         "curb_weight_kg": 2065.0,
         "gross_vehicle_weight_kg": 2535.0
       },
@@ -1670,7 +1670,7 @@
         "battery_gross_kwh": 93.1,
         "wltp_consumption_kwh_100km": 20.1,
         "wltp_range_km": 540.0,
-        "at_own_weight_kg": 2395.0,
+        "at_own_weight_kg": 2320.0,
         "curb_weight_kg": 2395.0,
         "gross_vehicle_weight_kg": 2910.0
       },
@@ -1708,7 +1708,7 @@
         "battery_gross_kwh": 93.1,
         "wltp_consumption_kwh_100km": 20.1,
         "wltp_range_km": 540.0,
-        "at_own_weight_kg": 2395.0,
+        "at_own_weight_kg": 2320.0,
         "curb_weight_kg": 2395.0,
         "gross_vehicle_weight_kg": 2910.0
       },
@@ -1765,7 +1765,7 @@
         "battery_gross_kwh": 93.1,
         "wltp_consumption_kwh_100km": 18.6,
         "wltp_range_km": 585.0,
-        "at_own_weight_kg": 2290.0,
+        "at_own_weight_kg": 2215.0,
         "curb_weight_kg": 2290.0,
         "gross_vehicle_weight_kg": 2810.0
       },
@@ -1804,7 +1804,7 @@
         "battery_unspecified_kwh": 92.2,
         "wltp_consumption_kwh_100km": 18.6,
         "wltp_range_km": 585.0,
-        "at_own_weight_kg": 2290.0,
+        "at_own_weight_kg": 2215.0,
         "curb_weight_kg": 2290.0,
         "gross_vehicle_weight_kg": 2810.0
       },
@@ -1861,7 +1861,7 @@
         "battery_gross_kwh": 79.0,
         "wltp_consumption_kwh_100km": 18.4,
         "wltp_range_km": 502.0,
-        "at_own_weight_kg": 2210.0,
+        "at_own_weight_kg": 2135.0,
         "curb_weight_kg": 2210.0,
         "gross_vehicle_weight_kg": 2730.0
       },
@@ -1900,7 +1900,7 @@
         "battery_unspecified_kwh": 87.2,
         "wltp_consumption_kwh_100km": 18.4,
         "wltp_range_km": 502.0,
-        "at_own_weight_kg": 2210.0,
+        "at_own_weight_kg": 2135.0,
         "curb_weight_kg": 2210.0,
         "gross_vehicle_weight_kg": 2730.0
       },
@@ -2214,7 +2214,7 @@
         "battery_unspecified_kwh": 110.0,
         "wltp_consumption_kwh_100km": 22.5,
         "wltp_range_km": 553.0,
-        "at_own_weight_kg": 2760,
+        "at_own_weight_kg": 2685.0,
         "curb_weight_kg": 2760,
         "gross_vehicle_weight_kg": 3400
       },
@@ -2268,7 +2268,7 @@
         "battery_unspecified_kwh": 110.0,
         "wltp_consumption_kwh_100km": 21.1,
         "wltp_range_km": 591.0,
-        "at_own_weight_kg": 2700,
+        "at_own_weight_kg": 2625.0,
         "curb_weight_kg": 2700,
         "gross_vehicle_weight_kg": 3300
       },
@@ -2333,8 +2333,8 @@
       "specs": {
         "wltp_consumption_kwh_100km": 22.5,
         "wltp_range_km": 553.0,
-        "at_own_weight_kg": 2700,
-        "gross_vehicle_weight_kg": 3180.0
+        "at_own_weight_kg": 2625.0,
+        "gross_vehicle_weight_kg": 3105.0
       },
       "market_observations": [
         {
@@ -2363,7 +2363,7 @@
       "completeness_score": 20,
       "specs": {
         "wltp_consumption_kwh_100km": 21.1,
-        "at_own_weight_kg": 2700,
+        "at_own_weight_kg": 2625.0,
         "curb_weight_kg": 2700,
         "gross_vehicle_weight_kg": 3300
       },
@@ -2416,7 +2416,7 @@
         "battery_gross_kwh": 71.1,
         "wltp_consumption_kwh_100km": 16.0,
         "wltp_range_km": 520.0,
-        "at_own_weight_kg": 1940.0,
+        "at_own_weight_kg": 1865.0,
         "curb_weight_kg": 1940.0,
         "gross_vehicle_weight_kg": 2465.0
       },
@@ -2472,7 +2472,7 @@
         "battery_gross_kwh": 71.1,
         "wltp_consumption_kwh_100km": 18.4,
         "wltp_range_km": 440.0,
-        "at_own_weight_kg": 2040.0,
+        "at_own_weight_kg": 1965.0,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -2528,7 +2528,7 @@
         "battery_gross_kwh": 71.1,
         "wltp_consumption_kwh_100km": 18.4,
         "wltp_range_km": 440.0,
-        "at_own_weight_kg": 2040.0,
+        "at_own_weight_kg": 1965.0,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -2585,7 +2585,7 @@
         "wltp_consumption_kwh_100km": 16.9,
         "wltp_consumption_l_100km": 5.5,
         "wltp_range_km": 215.0,
-        "at_own_weight_kg": 1935.0,
+        "at_own_weight_kg": 1860.0,
         "curb_weight_kg": 1935.0,
         "gross_vehicle_weight_kg": 2465.0
       },
@@ -2626,7 +2626,7 @@
         "battery_gross_kwh": 58.2,
         "wltp_consumption_kwh_100km": 15.3,
         "wltp_range_km": 445.0,
-        "at_own_weight_kg": 1870.0,
+        "at_own_weight_kg": 1795.0,
         "curb_weight_kg": 1870.0,
         "gross_vehicle_weight_kg": 2375.0
       },
@@ -2828,7 +2828,7 @@
         "battery_gross_kwh": 86.2,
         "wltp_consumption_kwh_100km": 19.2,
         "wltp_range_km": 505.0,
-        "at_own_weight_kg": 2140.0,
+        "at_own_weight_kg": 2065.0,
         "curb_weight_kg": 2140.0,
         "gross_vehicle_weight_kg": 2570.0
       },
@@ -2876,7 +2876,7 @@
         "battery_gross_kwh": 86.2,
         "wltp_consumption_kwh_100km": 16.8,
         "wltp_range_km": 576.0,
-        "at_own_weight_kg": 2020.0,
+        "at_own_weight_kg": 1945.0,
         "curb_weight_kg": 2020.0,
         "gross_vehicle_weight_kg": 2450.0
       },
@@ -2919,7 +2919,7 @@
       "powertrain": "BEV",
       "completeness_score": 35,
       "specs": {
-        "at_own_weight_kg": 2180.0,
+        "at_own_weight_kg": 2105.0,
         "curb_weight_kg": 2180.0,
         "gross_vehicle_weight_kg": 2600.0
       },
@@ -2958,7 +2958,7 @@
         "battery_gross_kwh": 74.9,
         "wltp_consumption_kwh_100km": 17.4,
         "wltp_range_km": 500.0,
-        "at_own_weight_kg": 2200.0,
+        "at_own_weight_kg": 2125.0,
         "curb_weight_kg": 2200.0,
         "gross_vehicle_weight_kg": 2685.0
       },
@@ -3035,7 +3035,7 @@
         "battery_gross_kwh": 74.9,
         "wltp_consumption_kwh_100km": 16.4,
         "wltp_range_km": 530.0,
-        "at_own_weight_kg": 2100.0,
+        "at_own_weight_kg": 2025.0,
         "curb_weight_kg": 2100.0,
         "gross_vehicle_weight_kg": 2585.0
       },
@@ -3112,7 +3112,7 @@
         "battery_gross_kwh": 61.7,
         "wltp_consumption_kwh_100km": 15.2,
         "wltp_range_km": 455.0,
-        "at_own_weight_kg": 1999.0,
+        "at_own_weight_kg": 1924.0,
         "curb_weight_kg": 1999.0,
         "gross_vehicle_weight_kg": 2485.0
       },
@@ -3200,7 +3200,7 @@
         "battery_gross_kwh": 110.0,
         "wltp_consumption_kwh_100km": 20.0,
         "wltp_range_km": 615.0,
-        "at_own_weight_kg": 2690.0,
+        "at_own_weight_kg": 2615.0,
         "curb_weight_kg": 2690.0,
         "gross_vehicle_weight_kg": 3300.0
       },
@@ -3259,7 +3259,7 @@
         "battery_gross_kwh": 110.0,
         "wltp_consumption_kwh_100km": 20.8,
         "wltp_range_km": 580.0,
-        "at_own_weight_kg": 2745.0,
+        "at_own_weight_kg": 2670.0,
         "curb_weight_kg": 2745.0,
         "gross_vehicle_weight_kg": 3320.0
       },
@@ -3310,7 +3310,7 @@
         "battery_gross_kwh": 94.8,
         "wltp_consumption_kwh_100km": 20.0,
         "wltp_range_km": 535.0,
-        "at_own_weight_kg": 2750.0,
+        "at_own_weight_kg": 2675.0,
         "curb_weight_kg": 2750.0,
         "gross_vehicle_weight_kg": 3325.0
       },

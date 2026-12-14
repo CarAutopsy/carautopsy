@@ -276,9 +276,10 @@ class RInt022Tests(unittest.TestCase):
     def test_atto3_design_fwd_got_only_the_price(self):
         cfg = self.by_id["byd.atto-3.design.fwd.bev"]
         self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
-        # Pilot mode (R-INT-025): filled from curb as derived; R-INT-022 filled nothing.
-        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1750.0)
-        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "derived")
+        # Pilot mode (R-INT-025) + R-INT-030: derived from curb as the EU running order
+        # (curb - 75, confidence inferred - the curb label does not say DIN).
+        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1675.0)
+        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "inferred")
         self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [])
         mos = [m for m in (cfg.get("market_observations") or [])
                if PRICE_SOURCE in (m.get("source_ids") or [])]

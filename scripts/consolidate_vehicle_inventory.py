@@ -3604,6 +3604,28 @@ def write_sqlite_db(
 
 
 
+# R-INT-030: at_own_weight_kg may be derived from curb_weight_kg ONLY when the curb
+# value's own source label/provenance explicitly says the value is a driver-less kerb
+# weight (DIN, "ohne Fahrer", Eigengewicht) - then own = curb. Everything else (EU
+# running order, "fahrbereit", "inkl. Fahrer", ADAC "Leergewicht", or a label that
+# does not say) includes the 75 kg driver, so own = curb - 75 with basis
+# "derived:eu_running_order_minus_75:curb_weight"; an unknown label gets confidence
+# "inferred", a known non-DIN label "derived". needs_research stays set either way.
+_DIN_CURB_LABEL_RE = re.compile(r"(?i)(?<![a-z])din(?![a-z])|ohne fahrer|without driver|(?<![a-z])eigengewicht(?![a-z])")
+_RUNNING_ORDER_CURB_LABEL_RE = re.compile(r"(?i)(?<![a-z])(eu|fahrbereit|fahrer|leergewicht|running order|curb)(?![a-z])")
+
+
+def _own_weight_from_curb(curb_kg, curb_label):
+    """R-INT-030 own-weight rule -> (value, provenance, confidence)."""
+    label = " ".join(str(curb_label or "").replace("-", " ").replace("_", " ").split()).lower()
+    if label and _DIN_CURB_LABEL_RE.search(label):
+        return float(curb_kg), "derived:din_leergewicht_without_driver:curb_weight", "derived"
+    value = round(float(curb_kg) - 75.0, 1)
+    if label and _RUNNING_ORDER_CURB_LABEL_RE.search(label):
+        return value, "derived:eu_running_order_minus_75:curb_weight", "derived"
+    return value, "derived:eu_running_order_minus_75:curb_weight", "inferred"
+
+
 def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], str]:
     if public_only is None:
         public_only = os.environ.get("CARAUTOPSY_SCOPE", "").upper() == "PUBLIC_ONLY"
@@ -4225,8 +4247,6 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             continue
         _cfg["market_status"] = "used_market_only"
         _cfg["market_status_reason"] = "model discontinued; no current new price"
-        _cfg["market_status"] = "used_market_only"
-        _cfg["market_status_reason"] = "model discontinued; no current new price"
 
     # R-INT-023 post-processing: EU5 cleanup
     import re as _re
@@ -4667,84 +4687,6 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
             if _cid in _by_id:
                 _by_id[_cid]["market_status"] = "not_offered_in_AT"
                 _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
-    # R-INT-020 post-processing: hybrid/ICE research
-    try:
-        _dig20 = json.loads((ROOT / "data/inventory/rosetta_r_int_020_digest.json").read_text(encoding="utf-8"))
-    except Exception:
-        _dig20 = None
-    if _dig20 is not None and _dig20.get("independent_of_submitter") is True:
-        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
-        for _patch in (_dig20.get("enrichments") or []):
-            _tcid = _patch.get("target_config_id")
-            if _tcid not in _by_id:
-                continue
-            _cfg = _by_id[_tcid]
-            _specs = _cfg.setdefault("specs", {})
-            _prov = _cfg.setdefault("spec_provenance", {})
-            _src = _patch.get("source_id") or "ROSETTA-R-INT-020"
-            _sa = _cfg.setdefault("spec_assertions", [])
-            for _k, _v in (_patch.get("specs_fill") or {}).items():
-                if _v is None:
-                    continue
-                if _k not in _specs or _specs.get(_k) is None:
-                    _specs[_k] = _v
-                    _prov[_k] = _src
-                try:
-                    _num = float(_v)
-                except (TypeError, ValueError):
-                    _num = None
-                if _num is not None:
-                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
-                    if _a not in _sa:
-                        _sa.append(_a)
-            for _af, _av in (_patch.get("assertions") or {}).items():
-                if _af == "fuel_type":
-                    _specs[_af] = _av
-                    _prov[_af] = _src
-                    continue
-                try:
-                    _num = float(_av)
-                except (TypeError, ValueError):
-                    continue
-                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
-                if _a not in _sa:
-                    _sa.append(_a)
-            _mos = _cfg.setdefault("market_observations", [])
-            for _mo in (_patch.get("market_observations") or []):
-                if not _mo or _mo.get("price_value") is None:
-                    continue
-                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
-                if not _dup:
-                    _mos.append(_mo)
-            for _fl in (_patch.get("flags") or []):
-                if _fl not in _cfg.setdefault("evidence_flags", []):
-                    _cfg["evidence_flags"].append(_fl)
-        for _rec in (_dig20.get("records") or []):
-            _tcid = _rec.get("target_config_id")
-            if _tcid not in _by_id:
-                continue
-            _cfg = _by_id[_tcid]
-            _specs = _cfg.setdefault("specs", {})
-            _prov = _cfg.setdefault("spec_provenance", {})
-            _src = _rec.get("source_id") or "ROSETTA-R-INT-020"
-            for _k, _v in (_rec.get("specs") or {}).items():
-                if _v is None:
-                    continue
-                if _k not in _specs or _specs.get(_k) is None:
-                    _specs[_k] = _v
-                    _prov[_k] = _src
-            for _mo in (_rec.get("market_observations") or []):
-                if not _mo or _mo.get("price_value") is None:
-                    continue
-                _mos = _cfg.setdefault("market_observations", [])
-                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
-                if not _dup:
-                    _mos.append(_mo)
-        for _exc in (_dig20.get("market_status_exceptions") or []):
-            _cid = _exc.get("config_id")
-            if _cid in _by_id:
-                _by_id[_cid]["market_status"] = "not_offered_in_AT"
-                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
     # R-INT-025: fill the ledger with best available data (pilot mode).
     _by_id = {c["config_id"]: c for c in inventory["configurations"]}
     import re as _re25
@@ -4813,12 +4755,14 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         _prov = _cfg.setdefault("spec_provenance", {})
         _conf = _cfg.setdefault("spec_confidence", {})
         _nr = _cfg.setdefault("needs_research_fields", [])
-        # at_own_weight_kg
+        # at_own_weight_kg (R-INT-030 rule, see _own_weight_from_curb: the derivation
+        # only fills a missing value, so verified own weights are never touched)
         if _specs.get("at_own_weight_kg") is None:
             if _specs.get("curb_weight_kg") is not None:
-                _specs["at_own_weight_kg"] = _specs.get("curb_weight_kg")
-                _prov["at_own_weight_kg"] = "derived:din_leergewicht_without_driver:curb_weight"
-                _conf["at_own_weight_kg"] = "derived"
+                _ow_val, _ow_prov, _ow_conf = _own_weight_from_curb(_specs.get("curb_weight_kg"), _prov.get("curb_weight_kg"))
+                _specs["at_own_weight_kg"] = _ow_val
+                _prov["at_own_weight_kg"] = _ow_prov
+                _conf["at_own_weight_kg"] = _ow_conf
                 if "at_own_weight_kg" not in _nr:
                     _nr.append("at_own_weight_kg")
             else:
@@ -5409,7 +5353,23 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 
     report_text = "\n".join(lines) + "\n"
     OUT_REPORT.write_text(report_text, encoding="utf-8")
-    print(f"Consolidated {len(configs_list)} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
+    # R-INT-030: report the FINAL configuration count (after the duplicate fold and every
+    # post-processing block), not the pre-fold configs_list snapshot (printed 1351 while
+    # the produced inventory had 1348). Also print the own-weight rule counts.
+    _own_rule = Counter()
+    for _c in inventory["configurations"]:
+        _p = (_c.get("spec_provenance") or {}).get("at_own_weight_kg") or ""
+        if _p == "derived:din_leergewicht_without_driver:curb_weight":
+            _own_rule["din"] += 1
+        elif _p == "derived:eu_running_order_minus_75:curb_weight":
+            _own_rule["minus75"] += 1
+            if (_c.get("spec_confidence") or {}).get("at_own_weight_kg") == "inferred":
+                _own_rule["minus75_inferred"] += 1
+    print(
+        f"R-INT-030 own-weight rule: {_own_rule['din']} din_equal / "
+        f"{_own_rule['minus75']} minus75 / {_own_rule['minus75_inferred']} inferred (unknown label)."
+    )
+    print(f"Consolidated {len(inventory['configurations'])} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
     return inventory, report_text
 
 

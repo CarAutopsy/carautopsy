@@ -13,12 +13,12 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 3 | `AT` | INTERNAL | Volkswagen ID.7 GTX 4MOTION 250 kW - 86 kWh (AT) | €70,890 | €0.00 | €2,893.20 | €4,200.00 | €7,344.00 | €14,437.20 | €240.62 | `wltp_combined` (`16.0`) | `AT@1.2.0-draft` |
 | 4 | `AT` | INTERNAL | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) (AT) | €75,902 | €0.00 | €3,526.20 | €5,617.50 | €7,344.00 | €16,487.70 | €274.80 | `wltp_combined` (`21.4`) | `AT@1.2.0-draft` |
 | 5 | `AT` | PUBLIC_ONLY | Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh (AT) | €33,790 | €0.00 | €794.40 | €3,491.25 | €7,344.00 | €11,629.65 | €193.83 | `wltp_combined` (`13.3`) | `AT@1.2.0-draft` |
-| 6 | `AT` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (AT) | €49,990 | €0.00 | €3,746.40 | €3,570.00 | €7,344.00 | €14,660.40 | €244.34 | `wltp_combined` (`13.6`) | `AT@1.2.0-draft` |
+| 6 | `AT` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (AT) | €49,990 | €0.00 | €3,611.40 | €3,570.00 | €7,344.00 | €14,525.40 | €242.09 | `wltp_combined` (`13.6`) | `AT@1.2.0-draft` |
 | 7 | `AT` | PUBLIC_ONLY | Tesla Model Y Long Range RWD (Maximum Range) (AT) | €49,990 | €0.00 | €2,738.40 | €3,806.25 | €7,344.00 | €13,888.65 | €231.48 | `wltp_combined` (`14.5`) | `AT@1.2.0-draft` |
 | 8 | `AT` | PUBLIC_ONLY | Renault 4 E-Tech Evolution (AT) | €29,560 | €0.00 | €963.00 | €3,911.25 | €7,344.00 | €12,218.25 | €203.64 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
 | 9 | `AT` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (AT) | €38,490 | €0.00 | €1,134.60 | €4,121.25 | €7,344.00 | €12,599.85 | €210.00 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
 | 10 | `AT` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (AT) | €29,690 | €0.00 | €963.00 | €3,858.75 | €7,344.00 | €12,165.75 | €202.76 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
-| 11 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech 5 E-Tech Electric 150 PS comfort range Techno (AT) | €32,690 | €0.00 | €1,168.20 | €3,727.50 | €7,344.00 | €12,239.70 | €204.00 | `wltp_combined` (`14.2`) | `AT@1.2.0-draft` |
+| 11 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech 5 E-Tech Electric 150 PS comfort range Techno (AT) | €32,690 | €0.00 | €1,033.20 | €3,727.50 | €7,344.00 | €12,104.70 | €201.75 | `wltp_combined` (`14.2`) | `AT@1.2.0-draft` |
 | 12 | `AT` | INTERNAL | Renault Scenic E-Tech Esprit Alpine E-Tech elektrisch 220 Long Range (AT) | €48,990 | €0.00 | €1,548.60 | €4,620.00 | €7,344.00 | €13,512.60 | €225.21 | `wltp_combined` (`17.6`) | `AT@1.2.0-draft` |
 | 13 | `AT` | PUBLIC_ONLY | Renault Twingo E-Tech Electric 80 Urban Range Standard (AT) | €19,990 | €0.00 | €420.00 | €3,333.75 | €7,344.00 | €11,097.75 | €184.96 | `wltp_combined` (`12.7`) | `AT@1.2.0-draft` |
 | 14 | `AT` | PUBLIC_ONLY | Skoda Elroq 50 (AT) | €43,980 | €0.00 | €1,813.20 | €4,147.50 | €7,344.00 | €13,304.70 | €221.75 | `wltp_combined` (`15.8`) | `AT@1.2.0-draft` |
