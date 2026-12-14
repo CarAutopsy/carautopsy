@@ -19,7 +19,7 @@ class RInt021Tests(unittest.TestCase):
 
     def test_used_market_only_count(self):
         um = [c for c in self.inv["configurations"] if c.get("market_status") == "used_market_only"]
-        self.assertEqual(len(um), 22)
+        self.assertEqual(len(um), 16)  # R-INT-033: 6 used-market-only rows became historical known facts
 
     def test_not_offered_in_at(self):
         for cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
