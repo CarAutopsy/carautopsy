@@ -164,7 +164,7 @@ class Master(Case):
 
 
 class NoInventedValues(Case):
-    """Absent ledger values get the schema's unknown marker and the label 'absent'."""
+    """Absent ledger values get the schema's unknown marker and no source_assertion."""
 
     @classmethod
     def setUpClass(cls):
@@ -187,16 +187,33 @@ class NoInventedValues(Case):
                 expected = {
                     "make": row["make_label"],
                     "model": row["model_label"],
-                    "generation": row["generation_label"] or "absent",
-                    "variant_slug": row["variant_label"] or "absent",
-                    "trim": row["trim_label"] or "absent",
-                    "powertrain": row["make_label"],
-                    "drivetrain": row["drivetrain_label"] or "absent",
+                    "generation": row["generation_label"],
+                    "variant_slug": row["variant_label"],
+                    "trim": row["trim_label"],
+                    "powertrain": "",  # the ledger states no label for powertrain
+                    "drivetrain": row["drivetrain_label"],
                 }[field.split(".", 1)[1]]
                 self.assertIn(f"inventory label {expected or loader.UNLABELLED};", limitation,
                               f"{ca_id} {field}")
                 seen += 1
             self.assertGreater(seen, 0)
+        finally:
+            conn.close()
+
+    def test_absent_identity_values_are_not_asserted(self):
+        conn, _ = self.load("absent.sqlite3")
+        try:
+            for ca_id, field in conn.execute(
+                    "SELECT ca_id, field_name FROM source_assertions"
+                    " WHERE field_name LIKE 'identity.%'"):
+                name = field.split(".", 1)[1]
+                if name == "powertrain":
+                    continue  # always stated: the selection requires BEV
+                row = self.loaded[ca_id]
+                stated = {"make": row["make"], "model": row["model"],
+                          "generation": row["generation"], "variant_slug": row["variant"],
+                          "trim": row["trim"], "drivetrain": row["drivetrain"]}[name]
+                self.assertTrue(stated, f"{ca_id} {field}: asserted although the ledger states no value")
         finally:
             conn.close()
 

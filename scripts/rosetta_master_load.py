@@ -52,7 +52,6 @@ _PRICE_REJECT = ("promo", "superseded", "used", "gebraucht", "leasing", "netto",
 _PRICE_ACCEPT = ("uvp", "upe", "list", "richtpreis", "listenpreis", "ab werk", "ab_werk", "starting")
 
 UNLABELLED = "unlabelled"  # the ledger states the value but no label for it
-ABSENT = "absent"  # the ledger states no value at all for this field
 
 MEASURED = (
     ("battery_usable_kwh", "battery_usable_kwh"),
@@ -345,17 +344,20 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                      round(float(row["max_mass_kg"])) if row["max_mass_kg"] else None,
                      round(float(row["wltp_kwh_100km"]) * 10, 3) if row["wltp_kwh_100km"] else None,
                      row["own_weight_schema_basis"]))
-                # Every assertion carries the label of its own field; a field the ledger
-                # does not state is labelled "absent", never with a borrowed label.
+                # An assertion is a value the ledger states, with the label of its own
+                # field. A substituted unknown marker is not stated, so it gets no
+                # assertion; powertrain has no label of its own in the ledger, so it
+                # is asserted unlabelled instead of borrowing the make label.
                 for name, value, label in (
                         ("make", row["make"], row["make_label"]),
                         ("model", row["model"], row["model_label"]),
-                        ("generation", generation, row["generation_label"] or ABSENT),
-                        ("variant_slug", variant_slug, row["variant_label"] or ABSENT),
-                        ("trim", trim, row["trim_label"] or ABSENT),
-                        ("powertrain", "bev", row["make_label"]),
-                        ("drivetrain", row["drivetrain"], row["drivetrain_label"] or ABSENT)):
-                    _assert(conn, row, f"identity.{name}", value, label)
+                        ("generation", row["generation"], row["generation_label"]),
+                        ("variant_slug", variant_slug if row["variant"] else "", row["variant_label"]),
+                        ("trim", row["trim"], row["trim_label"]),
+                        ("powertrain", "bev", ""),
+                        ("drivetrain", row["drivetrain"], row["drivetrain_label"])):
+                    if value:
+                        _assert(conn, row, f"identity.{name}", value, label)
                 for column, field, factor in TECHNICAL:
                     if row[column]:
                         value = round(float(row[column]) * factor)
