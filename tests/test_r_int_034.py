@@ -1,0 +1,266 @@
+"""Regression tests for R-INT-034 (round-11/12/13 AT prices + current Enyaq/G9 configs).
+
+The digest (scripts/r_int_034_round11.py) consumes only the Accept tables of the
+four vetting files. It carries every accepted price, the observed-only and DE-only
+values, the two current-generation families (Skoda Enyaq / Enyaq Coupe facelift,
+XPeng G9 MY2026) and the vetted not-sold-new statuses. A marketplace, dealer or
+stock-car URL may never become a price, and the old Enyaq/G9 generations keep no
+current price.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INV = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
+DB = ROOT / "data/inventory/carautopsy.db"
+DIGEST = ROOT / "data/inventory/rosetta_r_int_034_digest.json"
+
+BAD_MARKERS = ("marktplatz.", "gebrauchtwagen.", "/inventory", "/shop/")
+
+NEW_ENYAQ_60 = "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev"
+NEW_ENYAQ_85 = "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev"
+NEW_ENYAQ_85X = "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev"
+NEW_ENYAQ_RS = "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev"
+NEW_COUPE_85 = "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev"
+NEW_COUPE_85X = "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev"
+NEW_COUPE_RS = "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev"
+NEW_G9_RWD = "xpeng.g9.current-my2026.rwd-long-range.bev"
+NEW_G9_AWD = "xpeng.g9.current-my2026.awd-performance.bev"
+
+NEW_IDS = (NEW_ENYAQ_60, NEW_ENYAQ_85, NEW_ENYAQ_85X, NEW_ENYAQ_RS,
+           NEW_COUPE_85, NEW_COUPE_85X, NEW_COUPE_RS, NEW_G9_RWD, NEW_G9_AWD)
+
+NOT_SOLD = (
+    "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+    "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+    "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
+    "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
+    "bmw.i4.m50-xdrive-gran-coup-400-kw-544-ps-techdaten-block-nicht-in-aktueller-at-preisliste.awd.my2025.bev",
+)
+
+OLD_ENYAQ_G9 = (
+    "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+    "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
+    "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
+    "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
+    "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
+    "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
+    "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
+    "xpeng.g9.oct-2025-historical.awd-performance.bev",
+    "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
+    "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
+)
+
+PROMOTABLE = ("uvp", "upe", "list", "ab", "starting_from", "richtpreis",
+              "listenpreis", "kaufpreis", "configurator_gross")
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def promotable(basis) -> bool:
+    b = str(basis or "").lower()
+    if any(t in b for t in ("superseded", "observed", "historical", "promo", "netto",
+                            "leasing", "lager", "dealer")):
+        return False
+    return any(t in b for t in PROMOTABLE)
+
+
+class RInt034(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inv = load(INV)
+        cls.digest = load(DIGEST)
+        cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.new = {c["config_id"]: c for c in cls.digest["new_configs"]}
+
+    def at(self, cid):
+        return [o for o in (self.by_id[cid].get("market_observations") or [])
+                if o.get("market") == "AT"
+                and not str(o.get("price_basis") or "").startswith("superseded")]
+
+    def r034(self, cid):
+        return [m for m in (self.by_id[cid].get("market_observations") or [])
+                if m.get("source_id") == "R-INT-034"
+                or "R-INT-034" in (m.get("source_ids") or [])]
+
+    # -- digest coverage -------------------------------------------------------------
+
+    def test_digest_work_order_and_counts(self):
+        self.assertEqual(self.digest["work_order"], "R-INT-034")
+        self.assertTrue(self.digest.get("independent_of_submitter"))
+        s = self.digest["summary"]
+        self.assertEqual(s["accept_rows"], 48)
+        self.assertEqual(s["accepted_targets"], 51)
+        self.assertEqual(s["new_configs"], 9)
+        self.assertEqual(s["not_sold_new"], 8)
+        self.assertEqual(len(self.digest["unmatched"]), 5)
+        for u in self.digest["unmatched"]:
+            self.assertTrue(u.get("reason"), u)
+
+    def test_every_accepted_price_is_in_the_ledger(self):
+        checked = 0
+        for c in self.digest["configs"] + self.digest["new_configs"]:
+            for o in c.get("observations") or []:
+                if o["kind"] != "accepted":
+                    continue
+                cid = c["config_id"]
+                self.assertIn(cid, self.by_id, cid)
+                at = self.at(cid)
+                self.assertTrue(
+                    any(abs(float(m.get("price_value") or 0) - o["gross_eur"]) <= 0.005
+                        for m in at),
+                    f"{cid}: accepted {o['gross_eur']} ({o['basis']}) missing")
+                checked += 1
+        self.assertEqual(checked, self.digest["summary"]["accepted_targets"])
+
+    def test_every_observed_de_promo_and_historical_value_is_recorded(self):
+        for c in self.digest["configs"]:
+            for o in c.get("observations") or []:
+                if o["kind"] == "accepted":
+                    continue
+                market = o.get("market") or "AT"
+                found = [m for m in (self.by_id[c["config_id"]].get("market_observations") or [])
+                         if m.get("market") == market
+                         and abs(float(m.get("price_value") or 0) - o["gross_eur"]) <= 0.005]
+                self.assertTrue(found, f"{c['config_id']}: {market} {o['gross_eur']} missing")
+
+    # -- no marketplace / dealer price -------------------------------------------------
+
+    def test_no_marketplace_url_is_used_as_a_price(self):
+        for c in self.digest["configs"] + self.digest["new_configs"]:
+            for o in c.get("observations") or []:
+                blob = (str(o.get("source") or "") + " " + str(o.get("source_url") or "")).lower()
+                for marker in BAD_MARKERS:
+                    self.assertNotIn(marker, blob, (c["config_id"], o.get("gross_eur")))
+        for cid in NEW_IDS:
+            for m in self.r034(cid):
+                blob = (str(m.get("source_url") or "") + " " + str(m.get("note") or "")).lower()
+                for marker in BAD_MARKERS:
+                    self.assertNotIn(marker, blob, (cid, m.get("price_value")))
+
+    def test_rejected_marketplace_values_never_became_list_prices(self):
+        applied = {round(float(m.get("price_value") or 0), 2)
+                   for c in self.inv["configurations"]
+                   for m in (c.get("market_observations") or [])
+                   if (m.get("source_id") == "R-INT-034"
+                       or "R-INT-034" in (m.get("source_ids") or []))
+                   and m.get("market") == "AT" and promotable(m.get("price_basis"))}
+        rejects = [r for r in self.digest["rejected"]
+                   if any(t in str(r.get("source") or "").lower()
+                          for t in ("marktplatz", "gebrauchtwagen"))]
+        self.assertGreaterEqual(len(rejects), 7)
+        for r in rejects:
+            self.assertNotIn(round(float(r["value"]), 2), applied, r)
+
+    # -- new current-generation configs ------------------------------------------------
+
+    def test_new_configs_exist(self):
+        for cid in NEW_IDS:
+            self.assertIn(cid, self.by_id, cid)
+            self.assertEqual(self.by_id[cid].get("identity_status"), "RESOLVED_CONFIGURATION")
+
+    def test_new_config_prices(self):
+        expected = {
+            NEW_ENYAQ_60: (44780.0, "ab"), NEW_ENYAQ_RS: (60390.0, "ab"),
+            NEW_COUPE_85: (57890.0, "list"), NEW_COUPE_85X: (60690.0, "list"),
+            NEW_COUPE_RS: (63090.0, "ab"), NEW_G9_AWD: (72600.0, "list"),
+            NEW_G9_RWD: (59600.0, "ab"),
+        }
+        for cid, (value, basis) in expected.items():
+            at = self.at(cid)
+            self.assertTrue(at, f"{cid}: no AT price")
+            self.assertEqual(at[0]["price_value"], value, cid)
+            self.assertEqual(at[0]["price_basis"], basis, cid)
+        # no current price was invented for the two trims without a vetted value
+        self.assertEqual(self.at(NEW_ENYAQ_85), [])
+        self.assertEqual(self.at(NEW_ENYAQ_85X), [])
+        for cid in (NEW_ENYAQ_85, NEW_ENYAQ_85X):
+            self.assertTrue(self.by_id[cid].get("needs_research_fields"), cid)
+
+    def test_new_config_hardware_is_labelled_copies(self):
+        for cid in NEW_IDS:
+            row = self.by_id[cid]
+            prov = row.get("spec_provenance") or {}
+            self.assertTrue(prov, cid)
+            for field, p in prov.items():
+                self.assertTrue(str(p).startswith("copied:same_hardware:"), (cid, field, p))
+                self.assertIn(field, row.get("needs_research_fields") or [], (cid, field))
+
+    def test_needs_research_flags_on_new_prices(self):
+        for cid in (NEW_G9_AWD, NEW_G9_RWD):
+            entry = next(o for o in self.digest["new_configs"]
+                         if o["config_id"] == cid)["observations"]
+            self.assertTrue(all(o["needs_research"] for o in entry), cid)
+
+    # -- old Enyaq/G9 generations keep no current price --------------------------------
+
+    def test_old_enyaq_and_g9_have_no_current_prefill(self):
+        for cid in OLD_ENYAQ_G9:
+            self.assertIn(cid, self.by_id, cid)
+            self.assertEqual(self.r034(cid), [], f"{cid}: R-INT-034 wrote a price")
+            self.assertEqual([m for m in self.at(cid) if promotable(m.get("price_basis"))],
+                             [], f"{cid}: current prefill price")
+
+    # -- statuses and technical data ---------------------------------------------------
+
+    def test_not_sold_new_statuses(self):
+        for cid in NOT_SOLD:
+            self.assertEqual(self.by_id[cid].get("market_status"), "not_sold_new", cid)
+            self.assertTrue(self.by_id[cid].get("market_status_reason"), cid)
+
+    def test_e408_is_historical_with_historical_price(self):
+        cid = next(c for c in self.by_id if c.startswith("peugeot.408.e-58-kwh"))
+        row = self.by_id[cid]
+        self.assertEqual(row.get("market_status"), "historical")
+        hist = [m for m in row.get("market_observations") or []
+                if m.get("price_basis") == "historical_list_price"]
+        self.assertTrue(hist)
+        self.assertEqual(hist[0]["price_value"], 47070.0)
+
+    def test_e208_technical_data(self):
+        style136 = "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev"
+        row = self.by_id[style136]
+        self.assertEqual(row["specs"]["at_own_weight_kg"], 1455.0)
+        self.assertEqual(row["specs"]["gross_vehicle_weight_kg"], 1910.0)
+        gt156 = "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev"
+        row = self.by_id[gt156]
+        self.assertEqual(row["specs"]["at_own_weight_kg"], 1510.0)
+        self.assertEqual(row["specs"]["gross_vehicle_weight_kg"], 1910.0)
+        self.assertEqual(row["spec_confidence"]["at_own_weight_kg"], "secondary")
+
+    # -- safety ------------------------------------------------------------------------
+
+    def test_summary_block_and_no_id_lost(self):
+        s = self.inv["summary"].get("r_int_034")
+        self.assertIsNotNone(s)
+        self.assertTrue(s.get("present"))
+        self.assertEqual(s.get("created"), 9)
+        self.assertEqual(s.get("not_sold_new"), 8)
+        self.assertEqual(s.get("pre_existing_ids_lost"), 0)
+        self.assertEqual(len(self.inv["configurations"]), 1805)
+
+    def test_json_and_sqlite_agree_and_tesla_baseline_intact(self):
+        conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
+        try:
+            db_ids = {r[0] for r in conn.execute("SELECT config_id FROM configurations")}
+        finally:
+            conn.close()
+        self.assertEqual(db_ids, set(self.by_id))
+        self.assertEqual(sum(1 for c in self.inv["configurations"]
+                             if c["make"] == "Tesla"), 26)
+
+
+if __name__ == "__main__":
+    unittest.main()

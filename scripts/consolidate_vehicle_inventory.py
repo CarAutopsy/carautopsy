@@ -3569,6 +3569,7 @@ def r_int_031_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 
 ROSETTA_R_INT_032_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_032_digest.json"
 ROSETTA_R_INT_033_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_033_digest.json"
+ROSETTA_R_INT_034_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_034_digest.json"
 
 
 def r_int_032_apply_spec(row: dict[str, Any], field: str, meta: dict[str, Any],
@@ -4150,6 +4151,238 @@ def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     )
     inventory["summary"]["r_int_033"] = dict(stats)
     print("R-INT-033 consensus fills:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
+                          stats: dict[str, Any]) -> str:
+    """Apply one R-INT-034 observation; return a short label for the evidence flag.
+
+    An accepted list/from price follows the R-INT-033 rule: an equal active price
+    is kept, a new list price supersedes older AT list/from observations. Observed,
+    promo, DE-only and historical values are appended (never promoted) and stay
+    out of the prefill through shadow_pack.PROMO_OR_OBSERVED.
+    """
+    mos = row.setdefault("market_observations", [])
+    value = float(obs["gross_eur"])
+    market = obs.get("market") or "AT"
+    basis = str(obs.get("basis") or "observed_gross")
+    kind = obs.get("kind") or "accepted"
+    tier = r_int_033_promotable(basis)
+    label = f"{market} {basis} {value:,.2f}"
+    if kind == "accepted" and tier:
+        active = [m for m in mos
+                  if m.get("market") == market
+                  and not str(m.get("price_basis") or "").startswith("superseded")
+                  and m.get("kind") != "historical"
+                  and m.get("price_basis") != "historical_list_price"
+                  and r_int_033_promotable(m.get("price_basis"))]
+        if any(abs(float(m.get("price_value") or 0) - value) <= 0.005 for m in active):
+            stats["prices_kept"] += 1
+            return label + " kept (equal existing price)"
+        if basis == "list":
+            for m in active:
+                m["superseded_by"] = "R-INT-034"
+                if not str(m.get("price_basis") or "").startswith("superseded:"):
+                    m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+                stats["prices_superseded"] += 1
+        mos.append({
+            "market": market,
+            "currency": "EUR",
+            "price_value": value,
+            "price_basis": basis,
+            "price_date": obs.get("price_date"),
+            "vat_status": "brutto_incl_vat" if market == "AT" else "unknown",
+            "source_url": obs.get("source_url") or "",
+            "source_id": "R-INT-034",
+            "source_ids": ["R-INT-034"],
+            "note": obs.get("note") or "",
+            "kind": "list_price_observation",
+            "confidence": obs.get("confidence") or "secondary-official",
+        })
+        stats["prices_added"] += 1
+        return label + " added"
+    # never-prefill values: observed / promo / DE-only / historical
+    if any(m.get("market") == market
+           and abs(float(m.get("price_value") or 0) - value) <= 0.005
+           and str(m.get("price_basis") or "") == basis for m in mos):
+        stats["observations_kept"] += 1
+        return label + " kept (equal observation)"
+    mos.append({
+        "market": market,
+        "currency": "EUR",
+        "price_value": value,
+        "price_basis": basis,
+        "price_date": obs.get("price_date"),
+        "vat_status": "brutto_incl_vat" if market == "AT" else "unknown",
+        "source_url": obs.get("source_url") or "",
+        "source_id": "R-INT-034",
+        "source_ids": ["R-INT-034"],
+        "note": obs.get("note") or "",
+        "kind": ("historical_price" if kind == "historical"
+                 else "promo_price" if kind == "promo" else "observed_price"),
+        "confidence": obs.get("confidence") or "secondary",
+    })
+    key = {"promo": "promo_added", "de": "de_added",
+           "historical": "historical_prices"}.get(kind, "observed_added")
+    stats[key] += 1
+    return label + " recorded" + (" (historical)" if kind == "historical" else "")
+
+
+def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
+
+    The digest (scripts/r_int_034_round11.py) carries every accepted vetting row
+    (basis list for exact list rows, ab for from rows, needs_research as vetted),
+    observed-only and DE-only values, the two new current-generation families
+    (Skoda Enyaq / Enyaq Coupe facelift and XPeng G9 MY2026) and the vetted
+    not-sold-new statuses. Existing values are never overwritten: an equal price
+    is kept, a new list price supersedes the older AT list/from observation.
+    """
+    stats: dict[str, Any] = {"present": False, "created": 0, "prices_added": 0,
+                             "prices_kept": 0, "prices_superseded": 0,
+                             "observed_added": 0, "promo_added": 0, "de_added": 0,
+                             "historical_prices": 0, "observations_kept": 0,
+                             "specs_applied": 0, "spec_conflicts": 0,
+                             "consensus_upgrades": 0, "not_sold_new": 0,
+                             "not_sold_new_already_marked": 0, "historical": 0,
+                             "pre_existing_ids_lost": 0}
+    dig_path = ROSETTA_R_INT_034_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-034":
+        return stats
+    stats["present"] = True
+    pre_ids = [c["config_id"] for c in inventory["configurations"]]
+    tesla_before = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- fail loud: every existing digest config must be in the ledger -------------------
+    missing = [e["config_id"] for e in (dig.get("configs") or [])
+               if e["config_id"] not in by_id]
+    for n in (dig.get("not_sold_new") or []):
+        if n["config_id"] not in by_id:
+            missing.append(n["config_id"])
+    if missing:
+        raise ValueError("R-INT-034: digest configs missing from the ledger: "
+                         + ", ".join(missing[:10]))
+
+    # -- 1. create the new current-generation configurations ------------------------------
+    for nc in (dig.get("new_configs") or []):
+        cid = nc["config_id"]
+        if cid in by_id:
+            raise ValueError("R-INT-034: new config already exists: " + cid)
+        row = {
+            "config_id": cid,
+            "identity_status": "RESOLVED_CONFIGURATION",
+            "make": nc["make"],
+            "make_slug": nc["make_slug"],
+            "model": nc["model"],
+            "model_slug": nc["model_slug"],
+            "generation": nc.get("generation"),
+            "variant": nc["variant"],
+            "trim": nc.get("trim"),
+            "model_year": nc.get("model_year"),
+            "powertrain": nc["powertrain"],
+            "drivetrain": nc["drivetrain"],
+            "gearbox": None,
+            "body_style": nc.get("body_style"),
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_confidence": {},
+            "spec_basis": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": ["R-INT-034: new current-generation config (owner decision "
+                               "2026-12-14); hardware copied from " + nc["hardware_from"]],
+            "needs_research_fields": [],
+            "confidence": "research",
+            "research_visibility": "INTERNAL_PREVIEW",
+            "hidden_shell": False,
+            "merged_from": [],
+        }
+        inventory["configurations"].append(row)
+        by_id[cid] = row
+        stats["created"] += 1
+
+    # -- 2. specs and observations of the new configs -------------------------------------
+    for nc in (dig.get("new_configs") or []):
+        row = by_id[nc["config_id"]]
+        for field, meta in (nc.get("specs") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                stats["specs_applied"] += 1
+        for field in (nc.get("needs_research_fields") or []):
+            if (row.get("specs") or {}).get(field) is None \
+                    and field not in row["needs_research_fields"]:
+                row["needs_research_fields"].append(field)
+        for obs in (nc.get("observations") or []):
+            r_int_034_observation(row, obs, stats)
+
+    # -- 3. existing configs: specs, observations, market status --------------------------
+    for e in (dig.get("configs") or []):
+        row = by_id[e["config_id"]]
+        applied: list[str] = []
+        for field, meta in (e.get("specs") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                applied.append(field)
+                stats["specs_applied"] += 1
+        for obs in (e.get("observations") or []):
+            applied.append(r_int_034_observation(row, obs, stats))
+        ms = e.get("market_status")
+        if ms:
+            row["market_status"] = ms["status"]
+            row["market_status_reason"] = ms["reason"]
+            stats["historical"] += 1
+            applied.append("market_status " + ms["status"])
+        if applied:
+            flag = ("R-INT-034: " + str(row.get("make")) + " " + str(row.get("model"))
+                    + " " + str(row.get("variant"))[:60] + "; " + ", ".join(applied))
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+
+    # -- 4. not sold new: only when no status is set (never overwrite one) ----------------
+    for n in (dig.get("not_sold_new") or []):
+        row = by_id[n["config_id"]]
+        if row.get("market_status") is None:
+            row["market_status"] = "not_sold_new"
+            row["market_status_reason"] = n["reason"]
+            stats["not_sold_new"] += 1
+            flag = "R-INT-034: market_status not_sold_new - " + n["reason"]
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+        else:
+            stats["not_sold_new_already_marked"] += 1
+
+    # -- 5. safety: no pre-existing config_id may be lost --------------------------------
+    now_ids = {c["config_id"] for c in inventory["configurations"]}
+    lost = [cid for cid in pre_ids if cid not in now_ids]
+    stats["pre_existing_ids_lost"] = len(lost)
+    if lost:
+        raise ValueError("R-INT-034: config ids lost: " + ", ".join(sorted(lost)[:20]))
+    tesla_after = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    if tesla_before != tesla_after or tesla_after != 26:
+        raise ValueError(f"R-INT-034: Tesla baseline changed: {tesla_before} -> {tesla_after}")
+
+    touched = {e["config_id"] for e in (dig.get("configs") or [])}
+    touched |= {nc["config_id"] for nc in (dig.get("new_configs") or [])}
+    touched |= {n["config_id"] for n in (dig.get("not_sold_new") or [])}
+    for cid in touched:
+        row = by_id.get(cid)
+        if row is not None:
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
+    inventory["summary"]["r_int_034"] = dict(stats)
+    print("R-INT-034 round-11/12/13 prices:", {k: v for k, v in stats.items() if k != "present"})
     return stats
 
 
@@ -6023,6 +6256,11 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # (tech consensus, AT list/ab prices, sibling fallbacks, historical known facts);
     # existing values are never overwritten, differing ones recorded as conflicts.
     r_int_033_integrate(inventory)
+
+    # R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations
+    # (accepted list/from prices, observed-only and DE-only values, not-sold-new
+    # statuses); existing values are never overwritten.
+    r_int_034_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as
