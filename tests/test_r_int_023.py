@@ -29,7 +29,14 @@ ELROQ_MERGED = [
     "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
 ]
 # The only allowed fold is the Elroq 85 trio (3 rows -> 1 survivor, on Skoda).
-EXPECTED_PER_MAKE_DELTA = {"skoda": -2, "volkswagen": -1}  # R-INT-025: exact-duplicate VW Passat fold
+# R-INT-025 folded an exact-duplicate VW Passat (-1); R-INT-028 added top-200 batch configs
+# per make (Porsche and Volvo are new makes absent from the base snapshot, so not listed).
+EXPECTED_PER_MAKE_DELTA = {
+    "skoda": -2, "volkswagen": 25, "audi": 35, "bmw": 52, "citroen": 6, "cupra": 8,
+    "dacia": 1, "fiat": 3, "ford": 17, "hyundai": 21, "jeep": 2, "kia": 9, "mg": 1,
+    "mini": 8, "mazda": 9, "mercedes-benz": 59, "mitsubishi": 5, "nissan": 7, "opel": 1,
+    "peugeot": 2, "seat": 4, "suzuki": 8, "toyota": 1,
+}
 
 
 class RInt023Tests(unittest.TestCase):

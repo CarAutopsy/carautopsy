@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible NEXUS observations ingested (PUBLIC_ONLY; 61 contributing / 201 eligible issues) | 706 |
-| **Unique consolidated vehicle configurations** | **1351** |
-| Distinct manufacturers | 52 |
-| Configurations with market price observation(s) | 727 |
-| Configurations with power data | 981 |
-| Configurations with battery data | 405 |
-| Configurations with AT statutory Eigengewicht | 39 |
+| **Unique consolidated vehicle configurations** | **1673** |
+| Distinct manufacturers | 54 |
+| Configurations with market price observation(s) | 969 |
+| Configurations with power data | 1302 |
+| Configurations with battery data | 514 |
+| Configurations with AT statutory Eigengewicht | 290 |
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
-| Average configuration completeness score | 48.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1348 configs · 4478 assertions · 1005 prices |
+| Average configuration completeness score | 54.7 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1670 configs · 6786 assertions · 1334 prices |
 
 ## 2. Safeguards Preserved
 
@@ -68,50 +68,52 @@ Total consolidated Tesla configurations: **26**
 | Manufacturer | Configurations |
 |---|---:|
 | Skoda | 242 |
-| Volkswagen | 124 |
-| BMW | 62 |
-| Mercedes-Benz | 58 |
+| Volkswagen | 150 |
+| Mercedes-Benz | 117 |
+| BMW | 114 |
+| Audi | 92 |
+| Ford | 67 |
 | Renault | 58 |
-| Audi | 57 |
-| Peugeot | 55 |
-| Ford | 50 |
-| Opel | 46 |
-| Fiat | 44 |
+| Peugeot | 57 |
+| Fiat | 47 |
+| Opel | 47 |
 | XPeng | 44 |
-| Dacia | 37 |
-| Citroen | 34 |
+| Hyundai | 43 |
+| Citroen | 40 |
+| Dacia | 38 |
+| Kia | 38 |
 | BYD | 32 |
-| Kia | 29 |
+| SEAT | 32 |
+| Cupra | 28 |
 | Honda | 28 |
-| SEAT | 28 |
+| Toyota | 27 |
+| Mazda | 26 |
 | Tesla | 26 |
-| Toyota | 26 |
-| Hyundai | 22 |
+| Nissan | 23 |
+| Porsche | 23 |
 | KGM | 21 |
-| Cupra | 20 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |
 | Forthing | 17 |
-| Mazda | 17 |
-| Nissan | 16 |
-| MG | 12 |
+| Mitsubishi | 14 |
+| Volvo | 14 |
+| MG | 13 |
+| Suzuki | 13 |
 | EXEED | 11 |
+| Jeep | 11 |
 | Leapmotor | 10 |
-| Jeep | 9 |
-| Mitsubishi | 9 |
+| MINI | 10 |
 | smart | 9 |
 | Chery | 8 |
 | JAECOO | 8 |
 | Abarth | 6 |
 | NIO | 6 |
 | Geely | 5 |
-| Suzuki | 5 |
 | OMODA | 4 |
 | Forthing (DFM) | 3 |
 | Lancia | 3 |
 | Lotus | 3 |
 | GAC | 2 |
-| MINI | 2 |
 | Rimac | 2 |
 | Rolls-Royce | 2 |
 | Alpine | 1 |

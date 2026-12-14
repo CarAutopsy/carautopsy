@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T00:28:21Z",
+  "generated_at": "2026-12-14T01:50:11Z",
   "scope": "PUBLIC_ONLY",
   "clean": true,
   "exit_code": 0,
@@ -29,9 +29,10 @@
       "status": "PASS",
       "summary": "Currency counts across all market observations",
       "details": [
-        "EUR: 976",
+        "EUR: 1317",
         "CNY: 10",
         "SEK: 3",
+        "CHF: 2",
         "NOK: 2"
       ]
     },
@@ -48,7 +49,7 @@
       "title": "Duplicate identity & slug checks",
       "severity": "critical",
       "status": "PASS",
-      "summary": "0 duplicate config_ids across 1348 configurations",
+      "summary": "0 duplicate config_ids across 1670 configurations",
       "details": []
     },
     {
@@ -155,10 +156,10 @@
       "status": "PASS",
       "summary": "All 9 parity tables match JSON counts strictly",
       "details": [
-        "manufacturers: 52",
-        "models: 293",
-        "configurations: 1348",
-        "market_observations: 991",
+        "manufacturers: 54",
+        "models: 347",
+        "configurations: 1670",
+        "market_observations: 1334",
         "conflicts: 118",
         "quarantine_notices: 630",
         "family_gaps: 1",

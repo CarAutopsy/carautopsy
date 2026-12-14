@@ -18,7 +18,11 @@ STAGED_DIGEST = REPO / "data/inventory/rosetta_r_int_018_digest.json"
 MARKER = ".commissioning-shadow-workspace"
 INDEXED_TABLES = ("vehicle_config", "source_assertions", "market_offer", "snapshot_refs", "vehicle_identifiers", "production_interval")
 AS_OF = date(2026, 12, 11)
-MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO", "RENAULT", "SKODA", "VOLKSWAGEN", "BMW", "MERCEDES-BENZ")
+MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO", "RENAULT", "SKODA", "VOLKSWAGEN", "BMW", "MERCEDES-BENZ",
+         # R-INT-028: top-200 research batches 1-5 added configs for these makes
+         "AUDI", "CITROEN", "CUPRA", "DACIA", "FIAT", "FORD", "HYUNDAI", "JEEP", "KIA", "MAZDA",
+         "MINI", "MITSUBISHI", "MG", "NISSAN", "OPEL", "PEUGEOT", "PORSCHE", "SEAT", "SUZUKI",
+         "TOYOTA", "VOLVO")
 # One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
 # JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}

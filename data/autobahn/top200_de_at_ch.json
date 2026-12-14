@@ -1,0 +1,5440 @@
+{
+ "title": "TOP-200 best-selling new car model families – Germany, Austria, Switzerland",
+ "generated": "2026-12-13",
+ "ranking_basis": "combined new registrations DE+AT+CH, full year 2025 (newest full year)",
+ "ytd_2026": "DE and CH: Jan–Nov 2026 (de_2026_ytd / ch_2026_ytd); AT model-level 2026 YTD not publicly available (at_2026_ytd=null)",
+ "methodology": [
+  "DE: KBA FZ10 Modellreihen (full series list, incl. fuel-type columns). KBA series-level families kept: BMW i4/i5/i7/iX1/iX2/iX3 count in 4/5/7 Series/X1/X2/X3; Mercedes EQA/EQB/EQE/EQS/EQC count in GLA/GLB/E-Class/S-Class/GLC; VW ID.4+ID.5 combined; Toyota Yaris incl. Yaris Cross, Corolla incl. Corolla Cross; MINI one series; VW Transporter incl. Multivan/Caravelle (AT 'VW BUS', CH T6/T7/Caravelle); Mercedes V-Class/Vito incl. AT 'MERCEDES BUS', CH T-Class/EQT counted with Citan.",
+  "AT: Statistik Austria publishes only Top-50 model tables for free (Tabelle 7 all powertrains, Tabelle 8 BEV). at=0 with at_reported=false means 'not in published top tables', not zero sales. For families appearing only in the BEV top-50 table, 'at' is the BEV count only (total AT volume higher). AT 2026 YTD model data is behind a paid publication; brand-level only.",
+  "CH: auto-schweiz full model list (ASTRA/MOFIS). 'Diverse' (371 units 2025) excluded as unattributable. auto-schweiz total 233,737 differs slightly from BFS 232,602 (different counting basis).",
+  "Powertrains derived from KBA fuel columns (threshold >=10 units to suppress import noise) plus AT BEV table; non-plug hybrids labelled HEV/MHEV by model knowledge (KBA does not split HEV vs MHEV). 'petrol' is the residual after diesel/hybrid/BEV (includes LPG/CNG).",
+  "in_inventory: yes = family present and all sold powertrains covered by configurations; partly = family present but some powertrains missing; no = family absent. EREV mapped to PHEV, plain ICE to petrol.",
+  "Heavy trucks (Actros, FH, TGS, etc.) and 'Sonstige' residual rows excluded; van-based M1 passenger vehicles (Ducato, Transit, Sprinter, ...) kept as they are Pkw in official statistics."
+ ],
+ "totals_2025": {
+  "de_pkw": 2845106,
+  "at_pkw": 284978,
+  "ch_pw": 233737
+ },
+ "models": [
+  {
+   "rank": 1,
+   "make": "Volkswagen",
+   "family": "Golf",
+   "de": 85023,
+   "at": 6744,
+   "ch": 3985,
+   "total": 95752,
+   "de_rank": 1,
+   "at_rank": 2,
+   "ch_rank": 6,
+   "de_2026_ytd": 82916,
+   "ch_2026_ytd": 4319,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|Golf",
+    "Volkswagen|Golf VIII Facelift 1.5 TSI 85 kW (116 PS) 6-Gang Life Plus (MY2026)",
+    "Volkswagen|Golf VIII Facelift Life 1.5 TSI ACT 110 kW (150 PS, 6-Gang, Motorcode DXD, HSN/TSN 0603/CNW)"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "MHEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 2,
+   "make": "Volkswagen",
+   "family": "T-Roc",
+   "de": 78264,
+   "at": 2674,
+   "ch": 1775,
+   "total": 82713,
+   "de_rank": 2,
+   "at_rank": 26,
+   "ch_rank": 37,
+   "de_2026_ytd": 58618,
+   "ch_2026_ytd": 1983,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Volkswagen|T-Roc"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 3,
+   "make": "Volkswagen",
+   "family": "Tiguan",
+   "de": 63316,
+   "at": 4492,
+   "ch": 5181,
+   "total": 72989,
+   "de_rank": 3,
+   "at_rank": 7,
+   "ch_rank": 2,
+   "de_2026_ytd": 56739,
+   "ch_2026_ytd": 4019,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Volkswagen|Tiguan",
+    "Volkswagen|Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 4,
+   "make": "BMW",
+   "family": "X1 (incl. iX1)",
+   "de": 47143,
+   "at": 5218,
+   "ch": 5059,
+   "total": 57420,
+   "de_rank": 5,
+   "at_rank": 4,
+   "ch_rank": 4,
+   "de_2026_ytd": 48954,
+   "ch_2026_ytd": 4203,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|X1",
+    "BMW|X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
+    "BMW|iX1"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 5,
+   "make": "Škoda",
+   "family": "Octavia",
+   "de": 44890,
+   "at": 7892,
+   "ch": 3088,
+   "total": 55870,
+   "de_rank": 6,
+   "at_rank": 1,
+   "ch_rank": 12,
+   "de_2026_ytd": 40232,
+   "ch_2026_ytd": 2998,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Octavia",
+    "Skoda|Octavia Combi",
+    "Skoda|Octavia Combi 1.5 TSI ACT mHEV 110 kW (150 PS) Selection DSG (MY2026)"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "MHEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 6,
+   "make": "Opel",
+   "family": "Corsa",
+   "de": 48581,
+   "at": 2142,
+   "ch": 1252,
+   "total": 51975,
+   "de_rank": 4,
+   "at_rank": 35,
+   "ch_rank": 59,
+   "de_2026_ytd": 41233,
+   "ch_2026_ytd": 1550,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Opel|Corsa"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 7,
+   "make": "SEAT / Cupra",
+   "family": "Leon",
+   "de": 38425,
+   "at": 6043,
+   "ch": 1390,
+   "total": 45858,
+   "de_rank": 8,
+   "at_rank": 3,
+   "ch_rank": 52,
+   "de_2026_ytd": 27897,
+   "ch_2026_ytd": 1553,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "SEAT|Leon",
+    "SEAT|Leon Sportstourer"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 8,
+   "make": "Volkswagen",
+   "family": "Passat",
+   "de": 44609,
+   "at": 0,
+   "ch": 1180,
+   "total": 45789,
+   "de_rank": 7,
+   "at_rank": null,
+   "ch_rank": 68,
+   "de_2026_ytd": 34411,
+   "ch_2026_ytd": 882,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Volkswagen|Passat"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 9,
+   "make": "Mercedes-Benz",
+   "family": "GLC",
+   "de": 37146,
+   "at": 2527,
+   "ch": 4308,
+   "total": 43981,
+   "de_rank": 11,
+   "at_rank": 27,
+   "ch_rank": 5,
+   "de_2026_ytd": 49684,
+   "ch_2026_ytd": 4701,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+    "Mercedes-Benz|GLC elektrisch"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 10,
+   "make": "Audi",
+   "family": "A6",
+   "de": 37505,
+   "at": 2215,
+   "ch": 1442,
+   "total": 41162,
+   "de_rank": 10,
+   "at_rank": 33,
+   "ch_rank": 50,
+   "de_2026_ytd": 38864,
+   "ch_2026_ytd": 834,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|A6",
+    "Audi|A6 Avant"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 11,
+   "make": "Volkswagen",
+   "family": "Transporter/Multivan",
+   "de": 34548,
+   "at": 3970,
+   "ch": 2291,
+   "total": 40809,
+   "de_rank": 15,
+   "at_rank": 13,
+   "ch_rank": 22,
+   "de_2026_ytd": 28608,
+   "ch_2026_ytd": 2387,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 12,
+   "make": "BMW",
+   "family": "5 Series (incl. i5)",
+   "de": 37643,
+   "at": 981,
+   "ch": 1527,
+   "total": 40151,
+   "de_rank": 9,
+   "at_rank": 57,
+   "ch_rank": 46,
+   "de_2026_ytd": 27976,
+   "ch_2026_ytd": 908,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|5 Series",
+    "BMW|i5"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 13,
+   "make": "MINI",
+   "family": "Cooper/Countryman/Aceman",
+   "de": 34647,
+   "at": 1856,
+   "ch": 3624,
+   "total": 40127,
+   "de_rank": 13,
+   "at_rank": 48,
+   "ch_rank": 8,
+   "de_2026_ytd": 40821,
+   "ch_2026_ytd": 3022,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "MINI|Cooper",
+    "MINI|Countryman Electric (U25): Countryman E / Countryman SE ALL4"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 14,
+   "make": "Toyota",
+   "family": "Yaris (incl. Yaris Cross)",
+   "de": 29985,
+   "at": 4521,
+   "ch": 5220,
+   "total": 39726,
+   "de_rank": 22,
+   "at_rank": 6,
+   "ch_rank": 1,
+   "de_2026_ytd": 20691,
+   "ch_2026_ytd": 5641,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Toyota|Yaris",
+    "Toyota|Yaris 1.5 Hybrid 130 (96 kW system / 68 kW ICE, MY2026)",
+    "Toyota|Yaris Cross",
+    "Toyota|Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
+    "Toyota|Yaris Hybrid 116 Active (MY2026)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV"
+   ]
+  },
+  {
+   "rank": 15,
+   "make": "Audi",
+   "family": "A3",
+   "de": 34046,
+   "at": 2400,
+   "ch": 2524,
+   "total": 38970,
+   "de_rank": 16,
+   "at_rank": 28,
+   "ch_rank": 19,
+   "de_2026_ytd": 28371,
+   "ch_2026_ytd": 2381,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|A3",
+    "Audi|A3 Sportback"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 16,
+   "make": "Volkswagen",
+   "family": "ID.7",
+   "de": 34563,
+   "at": 2099,
+   "ch": 664,
+   "total": 37326,
+   "de_rank": 14,
+   "at_rank": 37,
+   "ch_rank": 111,
+   "de_2026_ytd": 29527,
+   "ch_2026_ytd": 452,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|ID.7"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 17,
+   "make": "Volkswagen",
+   "family": "Polo",
+   "de": 29838,
+   "at": 4137,
+   "ch": 2338,
+   "total": 36313,
+   "de_rank": 24,
+   "at_rank": 12,
+   "ch_rank": 20,
+   "de_2026_ytd": 29290,
+   "ch_2026_ytd": 1638,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|Polo",
+    "Volkswagen|Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 18,
+   "make": "Škoda",
+   "family": "Kodiaq",
+   "de": 29905,
+   "at": 2285,
+   "ch": 3895,
+   "total": 36085,
+   "de_rank": 23,
+   "at_rank": 30,
+   "ch_rank": 7,
+   "de_2026_ytd": 28368,
+   "ch_2026_ytd": 3559,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Kodiaq"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 19,
+   "make": "Škoda",
+   "family": "Karoq",
+   "de": 28083,
+   "at": 4332,
+   "ch": 3452,
+   "total": 35867,
+   "de_rank": 26,
+   "at_rank": 9,
+   "ch_rank": 9,
+   "de_2026_ytd": 26754,
+   "ch_2026_ytd": 2846,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Karoq"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 20,
+   "make": "Volkswagen",
+   "family": "ID.3",
+   "de": 31938,
+   "at": 1967,
+   "ch": 1619,
+   "total": 35524,
+   "de_rank": 18,
+   "at_rank": 42,
+   "ch_rank": 42,
+   "de_2026_ytd": 30218,
+   "ch_2026_ytd": 1311,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|ID.3"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 21,
+   "make": "Opel",
+   "family": "Astra",
+   "de": 34928,
+   "at": 0,
+   "ch": 457,
+   "total": 35385,
+   "de_rank": 12,
+   "at_rank": null,
+   "ch_rank": 138,
+   "de_2026_ytd": 23593,
+   "ch_2026_ytd": 314,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Opel|Astra"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 22,
+   "make": "Volkswagen",
+   "family": "T-Cross",
+   "de": 31353,
+   "at": 2754,
+   "ch": 958,
+   "total": 35065,
+   "de_rank": 21,
+   "at_rank": 24,
+   "ch_rank": 84,
+   "de_2026_ytd": 29093,
+   "ch_2026_ytd": 987,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|T-Cross",
+    "Volkswagen|T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 23,
+   "make": "Mercedes-Benz",
+   "family": "E-Class",
+   "de": 32138,
+   "at": 566,
+   "ch": 1275,
+   "total": 33979,
+   "de_rank": 17,
+   "at_rank": 68,
+   "ch_rank": 56,
+   "de_2026_ytd": 26405,
+   "ch_2026_ytd": 905,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|E-Klasse Limousine"
+   ],
+   "inventory_powertrains": [
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 24,
+   "make": "Dacia",
+   "family": "Sandero",
+   "de": 26438,
+   "at": 4220,
+   "ch": 3066,
+   "total": 33724,
+   "de_rank": 30,
+   "at_rank": 11,
+   "ch_rank": 13,
+   "de_2026_ytd": 22217,
+   "ch_2026_ytd": 1924,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Dacia|Sandero",
+    "Dacia|Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
+    "Dacia|Sandero Essential TCe 100 6-Gang (74 kW / 101 PS, H4D timing chain, MY2026)",
+    "Dacia|Sandero Stepway",
+    "Dacia|Sandero TCe 100 Expression (MY2026)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 25,
+   "make": "BMW",
+   "family": "3 Series",
+   "de": 31766,
+   "at": 0,
+   "ch": 1775,
+   "total": 33541,
+   "de_rank": 19,
+   "at_rank": null,
+   "ch_rank": 38,
+   "de_2026_ytd": 27826,
+   "ch_2026_ytd": 1247,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|3 Series",
+    "BMW|318 Limousine (31JM, EU7, 115 kW / 156 PS, 8-Gang Steptronic)"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 26,
+   "make": "Mercedes-Benz",
+   "family": "V-Class/Vito",
+   "de": 29067,
+   "at": 2010,
+   "ch": 2315,
+   "total": 33392,
+   "de_rank": 25,
+   "at_rank": 40,
+   "ch_rank": 21,
+   "de_2026_ytd": 22666,
+   "ch_2026_ytd": 2077,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 27,
+   "make": "Škoda",
+   "family": "Fabia",
+   "de": 25220,
+   "at": 4266,
+   "ch": 3025,
+   "total": 32511,
+   "de_rank": 36,
+   "at_rank": 10,
+   "ch_rank": 14,
+   "de_2026_ytd": 20177,
+   "ch_2026_ytd": 2185,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Fabia",
+    "Skoda|Fabia Combi"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 28,
+   "make": "Škoda",
+   "family": "Elroq",
+   "de": 25426,
+   "at": 3179,
+   "ch": 3448,
+   "total": 32053,
+   "de_rank": 33,
+   "at_rank": 17,
+   "ch_rank": 10,
+   "de_2026_ytd": 35358,
+   "ch_2026_ytd": 3013,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Elroq",
+    "Skoda|Elroq 50 (52 kWh net, 125 kW max / 70 kW 30-min, MY2026)",
+    "Skoda|Elroq 50 (52 kWh net, 125 kW peak / 70 kW 30-min, MY2026)",
+    "Skoda|Elroq 50 (52 kWh net, 125 kW peak, production 10/2024 - 01/2026)",
+    "Skoda|Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026)"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 29,
+   "make": "Fiat",
+   "family": "Ducato",
+   "de": 31445,
+   "at": 0,
+   "ch": 4,
+   "total": 31449,
+   "de_rank": 20,
+   "at_rank": null,
+   "ch_rank": 363,
+   "de_2026_ytd": 26559,
+   "ch_2026_ytd": 1,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 30,
+   "make": "Škoda",
+   "family": "Enyaq",
+   "de": 25383,
+   "at": 2990,
+   "ch": 2859,
+   "total": 31232,
+   "de_rank": 34,
+   "at_rank": 20,
+   "ch_rank": 17,
+   "de_2026_ytd": 28258,
+   "ch_2026_ytd": 3286,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Enyaq",
+    "Skoda|Enyaq Coupe"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 31,
+   "make": "BMW",
+   "family": "X3 (incl. iX3)",
+   "de": 25286,
+   "at": 2689,
+   "ch": 3015,
+   "total": 30990,
+   "de_rank": 35,
+   "at_rank": 25,
+   "ch_rank": 15,
+   "de_2026_ytd": 40891,
+   "ch_2026_ytd": 2386,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|X3",
+    "BMW|iX3 40 sDrive (Neue Klasse NA5, MY2026)",
+    "BMW|iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
+    "BMW|iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 32,
+   "make": "Volkswagen",
+   "family": "ID.4/ID.5",
+   "de": 26550,
+   "at": 1783,
+   "ch": 737,
+   "total": 29070,
+   "de_rank": 29,
+   "at_rank": 51,
+   "ch_rank": 103,
+   "de_2026_ytd": 25064,
+   "ch_2026_ytd": 445,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|ID.4",
+    "Volkswagen|ID.4 / ID. Tiguan"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 33,
+   "make": "Cupra",
+   "family": "Formentor",
+   "de": 25574,
+   "at": 2010,
+   "ch": 1336,
+   "total": 28920,
+   "de_rank": 32,
+   "at_rank": 41,
+   "ch_rank": 54,
+   "de_2026_ytd": 18024,
+   "ch_2026_ytd": 1519,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Cupra|Formentor"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 34,
+   "make": "Audi",
+   "family": "A5",
+   "de": 27188,
+   "at": 0,
+   "ch": 1242,
+   "total": 28430,
+   "de_rank": 27,
+   "at_rank": null,
+   "ch_rank": 62,
+   "de_2026_ytd": 28449,
+   "ch_2026_ytd": 1290,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|A5",
+    "Audi|A5 Avant"
+   ],
+   "inventory_powertrains": [
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 35,
+   "make": "Volkswagen",
+   "family": "Tayron",
+   "de": 27126,
+   "at": 0,
+   "ch": 1266,
+   "total": 28392,
+   "de_rank": 28,
+   "at_rank": null,
+   "ch_rank": 57,
+   "de_2026_ytd": 27843,
+   "ch_2026_ytd": 1363,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Volkswagen|Tayron"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 36,
+   "make": "BMW",
+   "family": "1 Series",
+   "de": 26293,
+   "at": 0,
+   "ch": 1954,
+   "total": 28247,
+   "de_rank": 31,
+   "at_rank": null,
+   "ch_rank": 31,
+   "de_2026_ytd": 20136,
+   "ch_2026_ytd": 1359,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|1er"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 37,
+   "make": "Mercedes-Benz",
+   "family": "GLA",
+   "de": 23533,
+   "at": 582,
+   "ch": 2908,
+   "total": 27023,
+   "de_rank": 38,
+   "at_rank": 67,
+   "ch_rank": 16,
+   "de_2026_ytd": 19201,
+   "ch_2026_ytd": 1963,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|GLA",
+    "Mercedes-Benz|GLA elektrisch"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV"
+   ]
+  },
+  {
+   "rank": 38,
+   "make": "Hyundai",
+   "family": "Tucson",
+   "de": 20907,
+   "at": 3003,
+   "ch": 2111,
+   "total": 26021,
+   "de_rank": 44,
+   "at_rank": 19,
+   "ch_rank": 27,
+   "de_2026_ytd": 25361,
+   "ch_2026_ytd": 1603,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Hyundai|Tucson"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 39,
+   "make": "Škoda",
+   "family": "Kamiq",
+   "de": 22531,
+   "at": 2372,
+   "ch": 1104,
+   "total": 26007,
+   "de_rank": 40,
+   "at_rank": 29,
+   "ch_rank": 72,
+   "de_2026_ytd": 18031,
+   "ch_2026_ytd": 707,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Kamiq"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 40,
+   "make": "Volvo",
+   "family": "XC60",
+   "de": 23326,
+   "at": 0,
+   "ch": 2619,
+   "total": 25945,
+   "de_rank": 39,
+   "at_rank": null,
+   "ch_rank": 18,
+   "de_2026_ytd": 16029,
+   "ch_2026_ytd": 2312,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 41,
+   "make": "Mercedes-Benz",
+   "family": "C-Class",
+   "de": 24679,
+   "at": 0,
+   "ch": 1091,
+   "total": 25770,
+   "de_rank": 37,
+   "at_rank": null,
+   "ch_rank": 73,
+   "de_2026_ytd": 21262,
+   "ch_2026_ytd": 1002,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|C-Klasse Limousine"
+   ],
+   "inventory_powertrains": [
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 42,
+   "make": "BMW",
+   "family": "4 Series (incl. i4)",
+   "de": 22222,
+   "at": 1580,
+   "ch": 1049,
+   "total": 24851,
+   "de_rank": 42,
+   "at_rank": 52,
+   "ch_rank": 75,
+   "de_2026_ytd": 20877,
+   "ch_2026_ytd": 796,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 43,
+   "make": "SEAT",
+   "family": "Ibiza",
+   "de": 17688,
+   "at": 5137,
+   "ch": 1540,
+   "total": 24365,
+   "de_rank": 55,
+   "at_rank": 5,
+   "ch_rank": 44,
+   "de_2026_ytd": 16951,
+   "ch_2026_ytd": 1018,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "SEAT|Ibiza",
+    "SEAT|Ibiza entry (AT promo page located; unbundled list-price PDF pending)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 44,
+   "make": "Volkswagen",
+   "family": "Caddy",
+   "de": 19481,
+   "at": 2881,
+   "ch": 1239,
+   "total": 23601,
+   "de_rank": 49,
+   "at_rank": 23,
+   "ch_rank": 63,
+   "de_2026_ytd": 15737,
+   "ch_2026_ytd": 941,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 45,
+   "make": "Ford",
+   "family": "Transit/Tourneo Custom",
+   "de": 22329,
+   "at": 0,
+   "ch": 995,
+   "total": 23324,
+   "de_rank": 41,
+   "at_rank": null,
+   "ch_rank": 80,
+   "de_2026_ytd": 19246,
+   "ch_2026_ytd": 940,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Ford|E-Tourneo Custom (V710, M1 Passenger up to 9 seats)"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 46,
+   "make": "Cupra",
+   "family": "Terramar",
+   "de": 17353,
+   "at": 2989,
+   "ch": 2115,
+   "total": 22457,
+   "de_rank": 56,
+   "at_rank": 21,
+   "ch_rank": 26,
+   "de_2026_ytd": 13573,
+   "ch_2026_ytd": 1389,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 47,
+   "make": "Tesla",
+   "family": "Model Y",
+   "de": 12303,
+   "at": 4342,
+   "ch": 5080,
+   "total": 21725,
+   "de_rank": 83,
+   "at_rank": 8,
+   "ch_rank": 3,
+   "de_2026_ytd": 36581,
+   "ch_2026_ytd": 4485,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Tesla|Model Y"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 48,
+   "make": "Mercedes-Benz",
+   "family": "CLA",
+   "de": 20951,
+   "at": 0,
+   "ch": 653,
+   "total": 21604,
+   "de_rank": 43,
+   "at_rank": null,
+   "ch_rank": 113,
+   "de_2026_ytd": 34903,
+   "ch_2026_ytd": 1516,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|CLA 200 elektrisch (MMA, 800V)",
+    "Mercedes-Benz|CLA 250 elektrisch (MMA, 800V)",
+    "Mercedes-Benz|CLA 350 4MATIC elektrisch (MMA, 800V)",
+    "Mercedes-Benz|CLA Limousine",
+    "Mercedes-Benz|CLA elektrisch"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV"
+   ]
+  },
+  {
+   "rank": 49,
+   "make": "Dacia",
+   "family": "Duster",
+   "de": 15260,
+   "at": 3693,
+   "ch": 2264,
+   "total": 21217,
+   "de_rank": 64,
+   "at_rank": 14,
+   "ch_rank": 23,
+   "de_2026_ytd": 10989,
+   "ch_2026_ytd": 1771,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Dacia|Duster",
+    "Dacia|Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 50,
+   "make": "Toyota",
+   "family": "Aygo",
+   "de": 20291,
+   "at": 0,
+   "ch": 900,
+   "total": 21191,
+   "de_rank": 47,
+   "at_rank": null,
+   "ch_rank": 86,
+   "de_2026_ytd": 12567,
+   "ch_2026_ytd": 1083,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 51,
+   "make": "BMW",
+   "family": "2 Series",
+   "de": 19708,
+   "at": 0,
+   "ch": 1453,
+   "total": 21161,
+   "de_rank": 48,
+   "at_rank": null,
+   "ch_rank": 49,
+   "de_2026_ytd": 16572,
+   "ch_2026_ytd": 1106,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 52,
+   "make": "Opel",
+   "family": "Mokka",
+   "de": 20740,
+   "at": 0,
+   "ch": 365,
+   "total": 21105,
+   "de_rank": 45,
+   "at_rank": null,
+   "ch_rank": 161,
+   "de_2026_ytd": 18237,
+   "ch_2026_ytd": 297,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Opel|Mokka"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 53,
+   "make": "Cupra",
+   "family": "Born",
+   "de": 18847,
+   "at": 1427,
+   "ch": 772,
+   "total": 21046,
+   "de_rank": 51,
+   "at_rank": 53,
+   "ch_rank": 100,
+   "de_2026_ytd": 15666,
+   "ch_2026_ytd": 570,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Cupra|Born"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 54,
+   "make": "Audi",
+   "family": "Q5",
+   "de": 19159,
+   "at": 0,
+   "ch": 1845,
+   "total": 21004,
+   "de_rank": 50,
+   "at_rank": null,
+   "ch_rank": 34,
+   "de_2026_ytd": 15990,
+   "ch_2026_ytd": 1975,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|Q5"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 55,
+   "make": "Volkswagen",
+   "family": "Taigo",
+   "de": 20471,
+   "at": 0,
+   "ch": 270,
+   "total": 20741,
+   "de_rank": 46,
+   "at_rank": null,
+   "ch_rank": 178,
+   "de_2026_ytd": 16879,
+   "ch_2026_ytd": 166,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|Taigo"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 56,
+   "make": "Mercedes-Benz",
+   "family": "A-Class",
+   "de": 18480,
+   "at": 0,
+   "ch": 2096,
+   "total": 20576,
+   "de_rank": 53,
+   "at_rank": null,
+   "ch_rank": 29,
+   "de_2026_ytd": 11665,
+   "ch_2026_ytd": 1489,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|A-Klasse"
+   ],
+   "inventory_powertrains": [
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 57,
+   "make": "Audi",
+   "family": "Q3",
+   "de": 16923,
+   "at": 0,
+   "ch": 3416,
+   "total": 20339,
+   "de_rank": 60,
+   "at_rank": null,
+   "ch_rank": 11,
+   "de_2026_ytd": 15508,
+   "ch_2026_ytd": 2716,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|Q3"
+   ],
+   "inventory_powertrains": [
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 58,
+   "make": "Citroën",
+   "family": "C3 (incl. Aircross)",
+   "de": 16473,
+   "at": 1945,
+   "ch": 1805,
+   "total": 20223,
+   "de_rank": 61,
+   "at_rank": 43,
+   "ch_rank": 35,
+   "de_2026_ytd": 25166,
+   "ch_2026_ytd": 1890,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Citroen|C3 / e-C3",
+    "Citroen|C3 Aircross"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 59,
+   "make": "Kia",
+   "family": "Ceed (incl. XCeed/ProCeed)",
+   "de": 17170,
+   "at": 2235,
+   "ch": 779,
+   "total": 20184,
+   "de_rank": 57,
+   "at_rank": 31,
+   "ch_rank": 96,
+   "de_2026_ytd": 5896,
+   "ch_2026_ytd": 163,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 60,
+   "make": "Škoda",
+   "family": "Superb",
+   "de": 18030,
+   "at": 0,
+   "ch": 972,
+   "total": 19002,
+   "de_rank": 54,
+   "at_rank": null,
+   "ch_rank": 82,
+   "de_2026_ytd": 16871,
+   "ch_2026_ytd": 448,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Superb",
+    "Skoda|Superb Combi"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 61,
+   "make": "Opel",
+   "family": "Grandland",
+   "de": 18557,
+   "at": 0,
+   "ch": 434,
+   "total": 18991,
+   "de_rank": 52,
+   "at_rank": null,
+   "ch_rank": 143,
+   "de_2026_ytd": 22185,
+   "ch_2026_ytd": 322,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Opel|Grandland"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 62,
+   "make": "BYD",
+   "family": "Seal (incl. Seal U/Seal 6)",
+   "de": 14966,
+   "at": 3277,
+   "ch": 600,
+   "total": 18843,
+   "de_rank": 66,
+   "at_rank": 15,
+   "ch_rank": 117,
+   "de_2026_ytd": 27511,
+   "ch_2026_ytd": 3102,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "BYD|Seal",
+    "BYD|Seal 6 DM-i Touring",
+    "BYD|Seal U DM-i",
+    "BYD|Seal U DM-i (Boost / Comfort / Design AWD)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "PHEV"
+   ]
+  },
+  {
+   "rank": 63,
+   "make": "Dacia",
+   "family": "Bigster",
+   "de": 13767,
+   "at": 3244,
+   "ch": 1776,
+   "total": 18787,
+   "de_rank": 76,
+   "at_rank": 16,
+   "ch_rank": 36,
+   "de_2026_ytd": 13992,
+   "ch_2026_ytd": 1629,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Dacia|Bigster"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 64,
+   "make": "SEAT",
+   "family": "Arona",
+   "de": 16244,
+   "at": 2213,
+   "ch": 260,
+   "total": 18717,
+   "de_rank": 62,
+   "at_rank": 34,
+   "ch_rank": 183,
+   "de_2026_ytd": 12539,
+   "ch_2026_ytd": 281,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "SEAT|Arona"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 65,
+   "make": "Ford",
+   "family": "Puma (incl. Gen-E)",
+   "de": 17085,
+   "at": 344,
+   "ch": 1260,
+   "total": 18689,
+   "de_rank": 59,
+   "at_rank": 80,
+   "ch_rank": 58,
+   "de_2026_ytd": 18067,
+   "ch_2026_ytd": 926,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Ford|Puma",
+    "Ford|Puma Gen-E",
+    "Ford|Puma Gen-E (BX726)"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "MHEV"
+   ]
+  },
+  {
+   "rank": 66,
+   "make": "Ford",
+   "family": "Focus",
+   "de": 17099,
+   "at": 0,
+   "ch": 776,
+   "total": 17875,
+   "de_rank": 58,
+   "at_rank": null,
+   "ch_rank": 98,
+   "de_2026_ytd": 2823,
+   "ch_2026_ytd": 211,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Ford|Focus"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 67,
+   "make": "Hyundai",
+   "family": "Kona",
+   "de": 14155,
+   "at": 2057,
+   "ch": 1437,
+   "total": 17649,
+   "de_rank": 72,
+   "at_rank": 38,
+   "ch_rank": 51,
+   "de_2026_ytd": 14007,
+   "ch_2026_ytd": 1042,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Hyundai|Kona"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 68,
+   "make": "Volvo",
+   "family": "XC40/EX40",
+   "de": 15157,
+   "at": 403,
+   "ch": 1877,
+   "total": 17437,
+   "de_rank": 65,
+   "at_rank": 75,
+   "ch_rank": 33,
+   "de_2026_ytd": 10466,
+   "ch_2026_ytd": 1551,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 69,
+   "make": "SEAT",
+   "family": "Ateca",
+   "de": 14262,
+   "at": 1902,
+   "ch": 1248,
+   "total": 17412,
+   "de_rank": 70,
+   "at_rank": 47,
+   "ch_rank": 60,
+   "de_2026_ytd": 14643,
+   "ch_2026_ytd": 500,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 70,
+   "make": "Audi",
+   "family": "Q6 e-tron",
+   "de": 13571,
+   "at": 1931,
+   "ch": 1485,
+   "total": 16987,
+   "de_rank": 77,
+   "at_rank": 44,
+   "ch_rank": 47,
+   "de_2026_ytd": 17469,
+   "ch_2026_ytd": 839,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Audi|Q6 e-tron"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 71,
+   "make": "Ford",
+   "family": "Kuga",
+   "de": 15947,
+   "at": 0,
+   "ch": 1018,
+   "total": 16965,
+   "de_rank": 63,
+   "at_rank": null,
+   "ch_rank": 78,
+   "de_2026_ytd": 13164,
+   "ch_2026_ytd": 730,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Ford|Kuga",
+    "Ford|Kuga 2.5 Duratec PHEV 243 PS FWD (MY27.25)",
+    "Ford|Kuga ST-Line X 2.5l Duratec Plug-in-Hybrid 178 kW (243 PS, CVT FWD, MY27.25)"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "PHEV"
+   ]
+  },
+  {
+   "rank": 72,
+   "make": "Mazda",
+   "family": "CX-30",
+   "de": 13271,
+   "at": 2902,
+   "ch": 598,
+   "total": 16771,
+   "de_rank": 79,
+   "at_rank": 22,
+   "ch_rank": 119,
+   "de_2026_ytd": 11919,
+   "ch_2026_ytd": 639,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mazda|CX-30"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 73,
+   "make": "Cupra",
+   "family": "Tavascan",
+   "de": 14036,
+   "at": 1271,
+   "ch": 1243,
+   "total": 16550,
+   "de_rank": 75,
+   "at_rank": 55,
+   "ch_rank": 61,
+   "de_2026_ytd": 15692,
+   "ch_2026_ytd": 758,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Cupra|Tavascan"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 74,
+   "make": "Peugeot",
+   "family": "208",
+   "de": 14726,
+   "at": 0,
+   "ch": 1685,
+   "total": 16411,
+   "de_rank": 68,
+   "at_rank": null,
+   "ch_rank": 39,
+   "de_2026_ytd": 11736,
+   "ch_2026_ytd": 1507,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Peugeot|208 / E-208"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 75,
+   "make": "BMW",
+   "family": "X5",
+   "de": 14072,
+   "at": 0,
+   "ch": 1985,
+   "total": 16057,
+   "de_rank": 74,
+   "at_rank": null,
+   "ch_rank": 30,
+   "de_2026_ytd": 12637,
+   "ch_2026_ytd": 1391,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 76,
+   "make": "Hyundai",
+   "family": "i10",
+   "de": 14772,
+   "at": 0,
+   "ch": 1202,
+   "total": 15974,
+   "de_rank": 67,
+   "at_rank": null,
+   "ch_rank": 67,
+   "de_2026_ytd": 1628,
+   "ch_2026_ytd": 508,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Hyundai|i10"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 77,
+   "make": "Nissan",
+   "family": "Qashqai",
+   "de": 14722,
+   "at": 0,
+   "ch": 826,
+   "total": 15548,
+   "de_rank": 69,
+   "at_rank": null,
+   "ch_rank": 92,
+   "de_2026_ytd": 13042,
+   "ch_2026_ytd": 366,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 78,
+   "make": "Mercedes-Benz",
+   "family": "GLB",
+   "de": 14124,
+   "at": 493,
+   "ch": 861,
+   "total": 15478,
+   "de_rank": 73,
+   "at_rank": 72,
+   "ch_rank": 90,
+   "de_2026_ytd": 17273,
+   "ch_2026_ytd": 1054,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB)"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 79,
+   "make": "Toyota",
+   "family": "Corolla (incl. Cross)",
+   "de": 13118,
+   "at": 0,
+   "ch": 2248,
+   "total": 15366,
+   "de_rank": 80,
+   "at_rank": null,
+   "ch_rank": 24,
+   "de_2026_ytd": 9088,
+   "ch_2026_ytd": 1486,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Toyota|Corolla",
+    "Toyota|Corolla 1.8 Hybrid Active Hatchback (MY2026)",
+    "Toyota|Corolla Cross",
+    "Toyota|Corolla Hybrid",
+    "Toyota|Corolla Touring Sports 1.8 Hybrid 140 PS Teamplayer (MY2026)"
+   ],
+   "inventory_powertrains": [
+    "HEV"
+   ]
+  },
+  {
+   "rank": 80,
+   "make": "Suzuki",
+   "family": "Swift",
+   "de": 11621,
+   "at": 1914,
+   "ch": 1671,
+   "total": 15206,
+   "de_rank": 86,
+   "at_rank": 45,
+   "ch_rank": 40,
+   "de_2026_ytd": 9927,
+   "ch_2026_ytd": 1512,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Suzuki|Swift"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 81,
+   "make": "Volkswagen",
+   "family": "Touran",
+   "de": 14236,
+   "at": 0,
+   "ch": 905,
+   "total": 15141,
+   "de_rank": 71,
+   "at_rank": null,
+   "ch_rank": 85,
+   "de_2026_ytd": 9518,
+   "ch_2026_ytd": 715,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 82,
+   "make": "Audi",
+   "family": "A1",
+   "de": 13556,
+   "at": 0,
+   "ch": 1474,
+   "total": 15030,
+   "de_rank": 78,
+   "at_rank": null,
+   "ch_rank": 48,
+   "de_2026_ytd": 6923,
+   "ch_2026_ytd": 1437,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 83,
+   "make": "Audi",
+   "family": "Q4 e-tron",
+   "de": 11776,
+   "at": 907,
+   "ch": 1912,
+   "total": 14595,
+   "de_rank": 85,
+   "at_rank": 58,
+   "ch_rank": 32,
+   "de_2026_ytd": 14019,
+   "ch_2026_ytd": 1682,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Audi|Q4 e-tron"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 84,
+   "make": "Dacia",
+   "family": "Jogger",
+   "de": 12817,
+   "at": 0,
+   "ch": 1308,
+   "total": 14125,
+   "de_rank": 81,
+   "at_rank": null,
+   "ch_rank": 55,
+   "de_2026_ytd": 8382,
+   "ch_2026_ytd": 1312,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Dacia|Jogger"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 85,
+   "make": "Kia",
+   "family": "Sportage",
+   "de": 11979,
+   "at": 0,
+   "ch": 2104,
+   "total": 14083,
+   "de_rank": 84,
+   "at_rank": null,
+   "ch_rank": 28,
+   "de_2026_ytd": 10157,
+   "ch_2026_ytd": 1278,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Kia|Sportage"
+   ],
+   "inventory_powertrains": [
+    "HEV"
+   ]
+  },
+  {
+   "rank": 86,
+   "make": "Peugeot",
+   "family": "2008",
+   "de": 12376,
+   "at": 0,
+   "ch": 875,
+   "total": 13251,
+   "de_rank": 82,
+   "at_rank": null,
+   "ch_rank": 89,
+   "de_2026_ytd": 11930,
+   "ch_2026_ytd": 844,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Peugeot|2008 / E-2008"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 87,
+   "make": "Mercedes-Benz",
+   "family": "GLE",
+   "de": 11575,
+   "at": 0,
+   "ch": 1574,
+   "total": 13149,
+   "de_rank": 87,
+   "at_rank": null,
+   "ch_rank": 43,
+   "de_2026_ytd": 10521,
+   "ch_2026_ytd": 1270,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 88,
+   "make": "Ford",
+   "family": "Explorer (EV)",
+   "de": 10935,
+   "at": 1394,
+   "ch": 514,
+   "total": 12843,
+   "de_rank": 90,
+   "at_rank": 54,
+   "ch_rank": 128,
+   "de_2026_ytd": 11055,
+   "ch_2026_ytd": 272,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Ford|Explorer EV"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 89,
+   "make": "Hyundai",
+   "family": "i20",
+   "de": 9847,
+   "at": 1905,
+   "ch": 992,
+   "total": 12744,
+   "de_rank": 98,
+   "at_rank": 46,
+   "ch_rank": 81,
+   "de_2026_ytd": 11184,
+   "ch_2026_ytd": 937,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Hyundai|i20"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 90,
+   "make": "Renault",
+   "family": "Clio",
+   "de": 11236,
+   "at": 0,
+   "ch": 1225,
+   "total": 12461,
+   "de_rank": 88,
+   "at_rank": null,
+   "ch_rank": 66,
+   "de_2026_ytd": 9862,
+   "ch_2026_ytd": 1456,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Renault|Clio"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 91,
+   "make": "Audi",
+   "family": "Q8",
+   "de": 9271,
+   "at": 2229,
+   "ch": 453,
+   "total": 11953,
+   "de_rank": 101,
+   "at_rank": 32,
+   "ch_rank": 139,
+   "de_2026_ytd": 5993,
+   "ch_2026_ytd": 244,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 92,
+   "make": "Audi",
+   "family": "Q2",
+   "de": 10973,
+   "at": 0,
+   "ch": 971,
+   "total": 11944,
+   "de_rank": 89,
+   "at_rank": null,
+   "ch_rank": 83,
+   "de_2026_ytd": 9329,
+   "ch_2026_ytd": 595,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 93,
+   "make": "Opel",
+   "family": "Frontera",
+   "de": 10757,
+   "at": 387,
+   "ch": 542,
+   "total": 11686,
+   "de_rank": 91,
+   "at_rank": 77,
+   "ch_rank": 124,
+   "de_2026_ytd": 12989,
+   "ch_2026_ytd": 561,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Opel|Frontera"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 94,
+   "make": "Hyundai",
+   "family": "Inster",
+   "de": 10064,
+   "at": 785,
+   "ch": 722,
+   "total": 11571,
+   "de_rank": 94,
+   "at_rank": 59,
+   "ch_rank": 104,
+   "de_2026_ytd": 12732,
+   "ch_2026_ytd": 645,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 95,
+   "make": "Renault",
+   "family": "Renault 5",
+   "de": 7884,
+   "at": 2017,
+   "ch": 1629,
+   "total": 11530,
+   "de_rank": 112,
+   "at_rank": 39,
+   "ch_rank": 41,
+   "de_2026_ytd": 9116,
+   "ch_2026_ytd": 1318,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Renault|Renault 5 E-Tech"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 96,
+   "make": "Porsche",
+   "family": "911",
+   "de": 9851,
+   "at": 0,
+   "ch": 1539,
+   "total": 11390,
+   "de_rank": 97,
+   "at_rank": null,
+   "ch_rank": 45,
+   "de_2026_ytd": 8689,
+   "ch_2026_ytd": 1448,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 97,
+   "make": "Fiat",
+   "family": "500",
+   "de": 10576,
+   "at": 0,
+   "ch": 395,
+   "total": 10971,
+   "de_rank": 92,
+   "at_rank": null,
+   "ch_rank": 156,
+   "de_2026_ytd": 15151,
+   "ch_2026_ytd": 598,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Fiat|500 / 500e"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 98,
+   "make": "Peugeot",
+   "family": "3008",
+   "de": 9550,
+   "at": 366,
+   "ch": 777,
+   "total": 10693,
+   "de_rank": 100,
+   "at_rank": 78,
+   "ch_rank": 97,
+   "de_2026_ytd": 13070,
+   "ch_2026_ytd": 720,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Peugeot|3008 / E-3008"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 99,
+   "make": "Toyota",
+   "family": "C-HR",
+   "de": 9890,
+   "at": 0,
+   "ch": 801,
+   "total": 10691,
+   "de_rank": 96,
+   "at_rank": null,
+   "ch_rank": 94,
+   "de_2026_ytd": 8118,
+   "ch_2026_ytd": 1152,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Toyota|C-HR"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "PHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 100,
+   "make": "Renault",
+   "family": "Austral",
+   "de": 9934,
+   "at": 0,
+   "ch": 707,
+   "total": 10641,
+   "de_rank": 95,
+   "at_rank": null,
+   "ch_rank": 107,
+   "de_2026_ytd": 7372,
+   "ch_2026_ytd": 445,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Renault|Austral"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 101,
+   "make": "Mercedes-Benz",
+   "family": "CLE",
+   "de": 9805,
+   "at": 0,
+   "ch": 644,
+   "total": 10449,
+   "de_rank": 99,
+   "at_rank": null,
+   "ch_rank": 114,
+   "de_2026_ytd": 8053,
+   "ch_2026_ytd": 554,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 102,
+   "make": "MG",
+   "family": "ZS",
+   "de": 6059,
+   "at": 3113,
+   "ch": 1234,
+   "total": 10406,
+   "de_rank": 131,
+   "at_rank": 18,
+   "ch_rank": 65,
+   "de_2026_ytd": 9471,
+   "ch_2026_ytd": 1392,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "MG|ZS Hybrid+ (Select / Comfort / Luxury)"
+   ],
+   "inventory_powertrains": [
+    "HEV"
+   ]
+  },
+  {
+   "rank": 103,
+   "make": "Mercedes-Benz",
+   "family": "Sprinter",
+   "de": 10091,
+   "at": 0,
+   "ch": 138,
+   "total": 10229,
+   "de_rank": 93,
+   "at_rank": null,
+   "ch_rank": 223,
+   "de_2026_ytd": 8554,
+   "ch_2026_ytd": 129,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 104,
+   "make": "Peugeot",
+   "family": "308",
+   "de": 7462,
+   "at": 1829,
+   "ch": 750,
+   "total": 10041,
+   "de_rank": 116,
+   "at_rank": 49,
+   "ch_rank": 102,
+   "de_2026_ytd": 5659,
+   "ch_2026_ytd": 415,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Peugeot|308 / E-308",
+    "Peugeot|308 SW"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV",
+    "PHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 105,
+   "make": "Volkswagen",
+   "family": "ID.Buzz",
+   "de": 8565,
+   "at": 622,
+   "ch": 848,
+   "total": 10035,
+   "de_rank": 109,
+   "at_rank": 64,
+   "ch_rank": 91,
+   "de_2026_ytd": 10814,
+   "ch_2026_ytd": 507,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Volkswagen|ID.Buzz"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 106,
+   "make": "Volvo",
+   "family": "XC90",
+   "de": 8954,
+   "at": 0,
+   "ch": 1035,
+   "total": 9989,
+   "de_rank": 106,
+   "at_rank": null,
+   "ch_rank": 77,
+   "de_2026_ytd": 6281,
+   "ch_2026_ytd": 988,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 107,
+   "make": "Tesla",
+   "family": "Model 3",
+   "de": 6855,
+   "at": 1811,
+   "ch": 1237,
+   "total": 9903,
+   "de_rank": 122,
+   "at_rank": 50,
+   "ch_rank": 64,
+   "de_2026_ytd": 17175,
+   "ch_2026_ytd": 984,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Tesla|Model 3"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 108,
+   "make": "BMW",
+   "family": "X2 (incl. iX2)",
+   "de": 8178,
+   "at": 604,
+   "ch": 887,
+   "total": 9669,
+   "de_rank": 111,
+   "at_rank": 65,
+   "ch_rank": 87,
+   "de_2026_ytd": 5128,
+   "ch_2026_ytd": 407,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 109,
+   "make": "Kia",
+   "family": "Picanto",
+   "de": 8957,
+   "at": 0,
+   "ch": 594,
+   "total": 9551,
+   "de_rank": 105,
+   "at_rank": null,
+   "ch_rank": 120,
+   "de_2026_ytd": 7284,
+   "ch_2026_ytd": 447,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 110,
+   "make": "Mercedes-Benz",
+   "family": "B-Class",
+   "de": 9060,
+   "at": 0,
+   "ch": 244,
+   "total": 9304,
+   "de_rank": 103,
+   "at_rank": null,
+   "ch_rank": 185,
+   "de_2026_ytd": 2579,
+   "ch_2026_ytd": 41,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 111,
+   "make": "Mazda",
+   "family": "CX-60",
+   "de": 8921,
+   "at": 0,
+   "ch": 341,
+   "total": 9262,
+   "de_rank": 107,
+   "at_rank": null,
+   "ch_rank": 166,
+   "de_2026_ytd": 5912,
+   "ch_2026_ytd": 339,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 112,
+   "make": "Kia",
+   "family": "Ev3",
+   "de": 9205,
+   "at": 0,
+   "ch": 0,
+   "total": 9205,
+   "de_rank": 102,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 9305,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Kia|EV3"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 113,
+   "make": "Citroën",
+   "family": "C5 (incl. Aircross/C5 X)",
+   "de": 8907,
+   "at": 0,
+   "ch": 271,
+   "total": 9178,
+   "de_rank": 108,
+   "at_rank": null,
+   "ch_rank": 177,
+   "de_2026_ytd": 6637,
+   "ch_2026_ytd": 401,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Citroen|C5 Aircross"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 114,
+   "make": "Ford",
+   "family": "Transit/Tourneo",
+   "de": 9023,
+   "at": 0,
+   "ch": 0,
+   "total": 9023,
+   "de_rank": 104,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 9139,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 115,
+   "make": "Renault",
+   "family": "Captur",
+   "de": 7837,
+   "at": 0,
+   "ch": 1122,
+   "total": 8959,
+   "de_rank": 113,
+   "at_rank": null,
+   "ch_rank": 70,
+   "de_2026_ytd": 5518,
+   "ch_2026_ytd": 826,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Renault|Captur"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 116,
+   "make": "Citroën",
+   "family": "C4 (incl. C4 X)",
+   "de": 8512,
+   "at": 0,
+   "ch": 225,
+   "total": 8737,
+   "de_rank": 110,
+   "at_rank": null,
+   "ch_rank": 192,
+   "de_2026_ytd": 3352,
+   "ch_2026_ytd": 88,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Citroen|C4 / e-C4"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 117,
+   "make": "Hyundai",
+   "family": "Ioniq 5",
+   "de": 6608,
+   "at": 666,
+   "ch": 1070,
+   "total": 8344,
+   "de_rank": 124,
+   "at_rank": 61,
+   "ch_rank": 74,
+   "de_2026_ytd": 5412,
+   "ch_2026_ytd": 517,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 118,
+   "make": "Porsche",
+   "family": "Cayenne",
+   "de": 7144,
+   "at": 0,
+   "ch": 1046,
+   "total": 8190,
+   "de_rank": 117,
+   "at_rank": null,
+   "ch_rank": 76,
+   "de_2026_ytd": 8620,
+   "ch_2026_ytd": 1219,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 119,
+   "make": "Hyundai",
+   "family": "i30",
+   "de": 7511,
+   "at": 0,
+   "ch": 619,
+   "total": 8130,
+   "de_rank": 115,
+   "at_rank": null,
+   "ch_rank": 116,
+   "de_2026_ytd": 5538,
+   "ch_2026_ytd": 332,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Hyundai|i30"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 120,
+   "make": "Suzuki",
+   "family": "Vitara (incl. e Vitara)",
+   "de": 7062,
+   "at": 0,
+   "ch": 1015,
+   "total": 8077,
+   "de_rank": 118,
+   "at_rank": null,
+   "ch_rank": 79,
+   "de_2026_ytd": 6996,
+   "ch_2026_ytd": 1166,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Suzuki|Vitara / e Vitara"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 121,
+   "make": "Porsche",
+   "family": "Macan",
+   "de": 6265,
+   "at": 431,
+   "ch": 1111,
+   "total": 7807,
+   "de_rank": 127,
+   "at_rank": 74,
+   "ch_rank": 71,
+   "de_2026_ytd": 5415,
+   "ch_2026_ytd": 810,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 122,
+   "make": "Fiat",
+   "family": "600",
+   "de": 6972,
+   "at": 308,
+   "ch": 468,
+   "total": 7748,
+   "de_rank": 120,
+   "at_rank": 82,
+   "ch_rank": 136,
+   "de_2026_ytd": 5513,
+   "ch_2026_ytd": 372,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Fiat|600",
+    "Fiat|600e"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 123,
+   "make": "Citroën",
+   "family": "Jumper",
+   "de": 7690,
+   "at": 0,
+   "ch": 1,
+   "total": 7691,
+   "de_rank": 114,
+   "at_rank": null,
+   "ch_rank": 396,
+   "de_2026_ytd": 8290,
+   "ch_2026_ytd": 1,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 124,
+   "make": "Jeep",
+   "family": "Avenger",
+   "de": 6905,
+   "at": 0,
+   "ch": 718,
+   "total": 7623,
+   "de_rank": 121,
+   "at_rank": null,
+   "ch_rank": 105,
+   "de_2026_ytd": 6473,
+   "ch_2026_ytd": 664,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Jeep|Avenger"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 125,
+   "make": "Volvo",
+   "family": "EX30",
+   "de": 4749,
+   "at": 561,
+   "ch": 2123,
+   "total": 7433,
+   "de_rank": 142,
+   "at_rank": 70,
+   "ch_rank": 25,
+   "de_2026_ytd": 7714,
+   "ch_2026_ytd": 2098,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 126,
+   "make": "Škoda",
+   "family": "Scala",
+   "de": 6975,
+   "at": 0,
+   "ch": 447,
+   "total": 7422,
+   "de_rank": 119,
+   "at_rank": null,
+   "ch_rank": 141,
+   "de_2026_ytd": 4998,
+   "ch_2026_ytd": 290,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Skoda|Scala"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 127,
+   "make": "Mercedes-Benz",
+   "family": "G-Class",
+   "de": 6559,
+   "at": 0,
+   "ch": 392,
+   "total": 6951,
+   "de_rank": 125,
+   "at_rank": null,
+   "ch_rank": 157,
+   "de_2026_ytd": 5185,
+   "ch_2026_ytd": 279,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 128,
+   "make": "Nissan",
+   "family": "Juke",
+   "de": 6297,
+   "at": 0,
+   "ch": 347,
+   "total": 6644,
+   "de_rank": 126,
+   "at_rank": null,
+   "ch_rank": 165,
+   "de_2026_ytd": 3186,
+   "ch_2026_ytd": 179,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 129,
+   "make": "MG",
+   "family": "MG3",
+   "de": 5977,
+   "at": 0,
+   "ch": 666,
+   "total": 6643,
+   "de_rank": 132,
+   "at_rank": null,
+   "ch_rank": 110,
+   "de_2026_ytd": 5708,
+   "ch_2026_ytd": 616,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "MG|MG3",
+    "MG|MG3 Hybrid+"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 130,
+   "make": "Mitsubishi",
+   "family": "Space Star/Mirage",
+   "de": 6636,
+   "at": 0,
+   "ch": 0,
+   "total": 6636,
+   "de_rank": 123,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 1,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 131,
+   "make": "Mitsubishi",
+   "family": "Colt",
+   "de": 6074,
+   "at": 0,
+   "ch": 430,
+   "total": 6504,
+   "de_rank": 130,
+   "at_rank": null,
+   "ch_rank": 144,
+   "de_2026_ytd": 444,
+   "ch_2026_ytd": 209,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 132,
+   "make": "Volkswagen",
+   "family": "Touareg",
+   "de": 6174,
+   "at": 0,
+   "ch": 279,
+   "total": 6453,
+   "de_rank": 128,
+   "at_rank": null,
+   "ch_rank": 174,
+   "de_2026_ytd": 3704,
+   "ch_2026_ytd": 150,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 133,
+   "make": "Ford",
+   "family": "Transit Connect",
+   "de": 5911,
+   "at": 0,
+   "ch": 407,
+   "total": 6318,
+   "de_rank": 133,
+   "at_rank": null,
+   "ch_rank": 154,
+   "de_2026_ytd": 6666,
+   "ch_2026_ytd": 387,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 134,
+   "make": "Dacia",
+   "family": "Spring",
+   "de": 5316,
+   "at": 562,
+   "ch": 419,
+   "total": 6297,
+   "de_rank": 138,
+   "at_rank": 69,
+   "ch_rank": 151,
+   "de_2026_ytd": 10810,
+   "ch_2026_ytd": 237,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Dacia|Spring"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 135,
+   "make": "MG",
+   "family": "RX6",
+   "de": 6078,
+   "at": 0,
+   "ch": 0,
+   "total": 6078,
+   "de_rank": 129,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 5674,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 136,
+   "make": "Audi",
+   "family": "Q7",
+   "de": 5731,
+   "at": 0,
+   "ch": 321,
+   "total": 6052,
+   "de_rank": 134,
+   "at_rank": null,
+   "ch_rank": 167,
+   "de_2026_ytd": 4244,
+   "ch_2026_ytd": 183,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Audi|Q7"
+   ],
+   "inventory_powertrains": [
+    "diesel"
+   ]
+  },
+  {
+   "rank": 137,
+   "make": "Toyota",
+   "family": "RAV4",
+   "de": 4614,
+   "at": 0,
+   "ch": 1337,
+   "total": 5951,
+   "de_rank": 143,
+   "at_rank": null,
+   "ch_rank": 53,
+   "de_2026_ytd": 2140,
+   "ch_2026_ytd": 750,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 138,
+   "make": "MG",
+   "family": "MG4",
+   "de": 5567,
+   "at": 0,
+   "ch": 354,
+   "total": 5921,
+   "de_rank": 136,
+   "at_rank": null,
+   "ch_rank": 164,
+   "de_2026_ytd": 6810,
+   "ch_2026_ytd": 410,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "MG|MG4 EV Urban"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 139,
+   "make": "Mercedes-Benz",
+   "family": "Citan",
+   "de": 5709,
+   "at": 0,
+   "ch": 106,
+   "total": 5815,
+   "de_rank": 135,
+   "at_rank": null,
+   "ch_rank": 244,
+   "de_2026_ytd": 3809,
+   "ch_2026_ytd": 80,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 140,
+   "make": "Mazda",
+   "family": "3",
+   "de": 5537,
+   "at": 0,
+   "ch": 211,
+   "total": 5748,
+   "de_rank": 137,
+   "at_rank": null,
+   "ch_rank": 195,
+   "de_2026_ytd": 5844,
+   "ch_2026_ytd": 230,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Mazda|3"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 141,
+   "make": "Leapmotor",
+   "family": "T03",
+   "de": 4962,
+   "at": 285,
+   "ch": 486,
+   "total": 5733,
+   "de_rank": 140,
+   "at_rank": 84,
+   "ch_rank": 130,
+   "de_2026_ytd": 9700,
+   "ch_2026_ytd": 408,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Leapmotor|T03"
+   ],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 142,
+   "make": "Toyota",
+   "family": "bZ4X",
+   "de": 5005,
+   "at": 298,
+   "ch": 390,
+   "total": 5693,
+   "de_rank": 139,
+   "at_rank": 83,
+   "ch_rank": 158,
+   "de_2026_ytd": 4455,
+   "ch_2026_ytd": 899,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 143,
+   "make": "Peugeot",
+   "family": "5008",
+   "de": 4760,
+   "at": 346,
+   "ch": 521,
+   "total": 5627,
+   "de_rank": 141,
+   "at_rank": 79,
+   "ch_rank": 127,
+   "de_2026_ytd": 5975,
+   "ch_2026_ytd": 732,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Peugeot|5008 / E-5008"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 144,
+   "make": "BMW",
+   "family": "iX",
+   "de": 4337,
+   "at": 487,
+   "ch": 469,
+   "total": 5293,
+   "de_rank": 146,
+   "at_rank": 73,
+   "ch_rank": 135,
+   "de_2026_ytd": 3852,
+   "ch_2026_ytd": 361,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 145,
+   "make": "Mazda",
+   "family": "2",
+   "de": 4442,
+   "at": 0,
+   "ch": 799,
+   "total": 5241,
+   "de_rank": 145,
+   "at_rank": null,
+   "ch_rank": 95,
+   "de_2026_ytd": 2877,
+   "ch_2026_ytd": 654,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 146,
+   "make": "Nissan",
+   "family": "X-Trail",
+   "de": 4316,
+   "at": 0,
+   "ch": 632,
+   "total": 4948,
+   "de_rank": 147,
+   "at_rank": null,
+   "ch_rank": 115,
+   "de_2026_ytd": 3678,
+   "ch_2026_ytd": 159,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Nissan|X-Trail"
+   ],
+   "inventory_powertrains": [
+    "HEV"
+   ]
+  },
+  {
+   "rank": 147,
+   "make": "Fiat",
+   "family": "Panda (incl. Grande Panda)",
+   "de": 4140,
+   "at": 0,
+   "ch": 657,
+   "total": 4797,
+   "de_rank": 149,
+   "at_rank": null,
+   "ch_rank": 112,
+   "de_2026_ytd": 10392,
+   "ch_2026_ytd": 1014,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Fiat|Grande Panda",
+    "Fiat|Pandina"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 148,
+   "make": "Ford",
+   "family": "Capri (EV)",
+   "de": 3949,
+   "at": 631,
+   "ch": 181,
+   "total": 4761,
+   "de_rank": 151,
+   "at_rank": 63,
+   "ch_rank": 206,
+   "de_2026_ytd": 4658,
+   "ch_2026_ytd": 126,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 149,
+   "make": "Alfa Romeo",
+   "family": "Junior",
+   "de": 3999,
+   "at": 0,
+   "ch": 704,
+   "total": 4703,
+   "de_rank": 150,
+   "at_rank": null,
+   "ch_rank": 108,
+   "de_2026_ytd": 2488,
+   "ch_2026_ytd": 539,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Alfa Romeo|Junior"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 150,
+   "make": "Citroën",
+   "family": "Jumpy/SpaceTourer",
+   "de": 4518,
+   "at": 0,
+   "ch": 147,
+   "total": 4665,
+   "de_rank": 144,
+   "at_rank": null,
+   "ch_rank": 215,
+   "de_2026_ytd": 3782,
+   "ch_2026_ytd": 100,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 151,
+   "make": "Volvo",
+   "family": "60 Series (S60/V60)",
+   "de": 4211,
+   "at": 0,
+   "ch": 308,
+   "total": 4519,
+   "de_rank": 148,
+   "at_rank": null,
+   "ch_rank": 169,
+   "de_2026_ytd": 2695,
+   "ch_2026_ytd": 279,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 152,
+   "make": "Renault",
+   "family": "Symbioz",
+   "de": 3622,
+   "at": 0,
+   "ch": 815,
+   "total": 4437,
+   "de_rank": 158,
+   "at_rank": null,
+   "ch_rank": 93,
+   "de_2026_ytd": 4300,
+   "ch_2026_ytd": 465,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Renault|Symbioz"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 153,
+   "make": "Renault",
+   "family": "Kangoo",
+   "de": 3910,
+   "at": 0,
+   "ch": 449,
+   "total": 4359,
+   "de_rank": 152,
+   "at_rank": null,
+   "ch_rank": 140,
+   "de_2026_ytd": 2977,
+   "ch_2026_ytd": 368,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Renault|Kangoo E-Tech Electric Equilibre (M1 Passenger)"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 154,
+   "make": "Renault",
+   "family": "Rafale",
+   "de": 3468,
+   "at": 0,
+   "ch": 881,
+   "total": 4349,
+   "de_rank": 161,
+   "at_rank": null,
+   "ch_rank": 88,
+   "de_2026_ytd": 1846,
+   "ch_2026_ytd": 668,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Renault|Rafale"
+   ],
+   "inventory_powertrains": [
+    "petrol"
+   ]
+  },
+  {
+   "rank": 155,
+   "make": "BYD",
+   "family": "Sealion 7",
+   "de": 1983,
+   "at": 2105,
+   "ch": 223,
+   "total": 4311,
+   "de_rank": 188,
+   "at_rank": 36,
+   "ch_rank": 193,
+   "de_2026_ytd": 2768,
+   "ch_2026_ytd": 967,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "BYD|Sealion 7"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 156,
+   "make": "Toyota",
+   "family": "Proace",
+   "de": 3743,
+   "at": 0,
+   "ch": 525,
+   "total": 4268,
+   "de_rank": 156,
+   "at_rank": null,
+   "ch_rank": 126,
+   "de_2026_ytd": 3684,
+   "ch_2026_ytd": 323,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 157,
+   "make": "Land Rover",
+   "family": "Defender",
+   "de": 3793,
+   "at": 0,
+   "ch": 417,
+   "total": 4210,
+   "de_rank": 155,
+   "at_rank": null,
+   "ch_rank": 152,
+   "de_2026_ytd": 4787,
+   "ch_2026_ytd": 499,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 158,
+   "make": "Mitsubishi",
+   "family": "ASX",
+   "de": 3819,
+   "at": 0,
+   "ch": 364,
+   "total": 4183,
+   "de_rank": 154,
+   "at_rank": null,
+   "ch_rank": 162,
+   "de_2026_ytd": 2836,
+   "ch_2026_ytd": 244,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Mitsubishi|ASX"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "MHEV",
+    "PHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 159,
+   "make": "Mercedes-Benz",
+   "family": "S-Class",
+   "de": 3887,
+   "at": 0,
+   "ch": 174,
+   "total": 4061,
+   "de_rank": 153,
+   "at_rank": null,
+   "ch_rank": 209,
+   "de_2026_ytd": 4452,
+   "ch_2026_ytd": 217,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mercedes-Benz|EQS Limousine"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 160,
+   "make": "Ford",
+   "family": "Transit/Tourneo Courier",
+   "de": 3683,
+   "at": 0,
+   "ch": 301,
+   "total": 3984,
+   "de_rank": 157,
+   "at_rank": null,
+   "ch_rank": 171,
+   "de_2026_ytd": 3585,
+   "ch_2026_ytd": 284,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Ford|Courier",
+    "Ford|E-Tourneo Courier",
+    "Ford|E-Tourneo Courier (V769, M1 Passenger)",
+    "Ford|Tourneo Courier"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 161,
+   "make": "Polestar",
+   "family": "4",
+   "de": 2869,
+   "at": 511,
+   "ch": 543,
+   "total": 3923,
+   "de_rank": 170,
+   "at_rank": 71,
+   "ch_rank": 123,
+   "de_2026_ytd": 2833,
+   "ch_2026_ytd": 557,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 162,
+   "make": "Kia",
+   "family": "Stonic",
+   "de": 3445,
+   "at": 0,
+   "ch": 474,
+   "total": 3919,
+   "de_rank": 162,
+   "at_rank": null,
+   "ch_rank": 131,
+   "de_2026_ytd": 2202,
+   "ch_2026_ytd": 294,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 163,
+   "make": "Hyundai",
+   "family": "Bayon",
+   "de": 3358,
+   "at": 0,
+   "ch": 213,
+   "total": 3571,
+   "de_rank": 163,
+   "at_rank": null,
+   "ch_rank": 194,
+   "de_2026_ytd": 2509,
+   "ch_2026_ytd": 158,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 164,
+   "make": "Volkswagen",
+   "family": "Crafter",
+   "de": 3495,
+   "at": 0,
+   "ch": 27,
+   "total": 3522,
+   "de_rank": 160,
+   "at_rank": null,
+   "ch_rank": 308,
+   "de_2026_ytd": 2655,
+   "ch_2026_ytd": 11,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 165,
+   "make": "Jeep",
+   "family": "Compass",
+   "de": 3320,
+   "at": 0,
+   "ch": 201,
+   "total": 3521,
+   "de_rank": 165,
+   "at_rank": null,
+   "ch_rank": 200,
+   "de_2026_ytd": 3038,
+   "ch_2026_ytd": 256,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Jeep|Compass"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 166,
+   "make": "Peugeot",
+   "family": "408",
+   "de": 3500,
+   "at": 0,
+   "ch": 14,
+   "total": 3514,
+   "de_rank": 159,
+   "at_rank": null,
+   "ch_rank": 331,
+   "de_2026_ytd": 1358,
+   "ch_2026_ytd": 36,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 167,
+   "make": "BMW",
+   "family": "X7",
+   "de": 3058,
+   "at": 0,
+   "ch": 429,
+   "total": 3487,
+   "de_rank": 167,
+   "at_rank": null,
+   "ch_rank": 145,
+   "de_2026_ytd": 2693,
+   "ch_2026_ytd": 307,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 168,
+   "make": "Hyundai",
+   "family": "Santa Fe",
+   "de": 2839,
+   "at": 0,
+   "ch": 600,
+   "total": 3439,
+   "de_rank": 172,
+   "at_rank": null,
+   "ch_rank": 118,
+   "de_2026_ytd": 1608,
+   "ch_2026_ytd": 366,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 169,
+   "make": "Kia",
+   "family": "Ev6",
+   "de": 3326,
+   "at": 0,
+   "ch": 0,
+   "total": 3326,
+   "de_rank": 164,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 1759,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Kia|EV6"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 170,
+   "make": "Land Rover",
+   "family": "Range Rover Sport",
+   "de": 2556,
+   "at": 0,
+   "ch": 711,
+   "total": 3267,
+   "de_rank": 179,
+   "at_rank": null,
+   "ch_rank": 106,
+   "de_2026_ytd": 3266,
+   "ch_2026_ytd": 494,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 171,
+   "make": "BMW",
+   "family": "Z4",
+   "de": 3087,
+   "at": 0,
+   "ch": 132,
+   "total": 3219,
+   "de_rank": 166,
+   "at_rank": null,
+   "ch_rank": 226,
+   "de_2026_ytd": 1490,
+   "ch_2026_ytd": 80,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 172,
+   "make": "Mazda",
+   "family": "CX-80",
+   "de": 2947,
+   "at": 0,
+   "ch": 170,
+   "total": 3117,
+   "de_rank": 168,
+   "at_rank": null,
+   "ch_rank": 211,
+   "de_2026_ytd": 1881,
+   "ch_2026_ytd": 163,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 173,
+   "make": "BMW",
+   "family": "X6",
+   "de": 2818,
+   "at": 0,
+   "ch": 267,
+   "total": 3085,
+   "de_rank": 173,
+   "at_rank": null,
+   "ch_rank": 180,
+   "de_2026_ytd": 2295,
+   "ch_2026_ytd": 201,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 174,
+   "make": "Citroën",
+   "family": "Berlingo",
+   "de": 2749,
+   "at": 0,
+   "ch": 297,
+   "total": 3046,
+   "de_rank": 175,
+   "at_rank": null,
+   "ch_rank": 173,
+   "de_2026_ytd": 2872,
+   "ch_2026_ytd": 279,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 175,
+   "make": "BMW",
+   "family": "X4",
+   "de": 2907,
+   "at": 0,
+   "ch": 134,
+   "total": 3041,
+   "de_rank": 169,
+   "at_rank": null,
+   "ch_rank": 224,
+   "de_2026_ytd": 303,
+   "ch_2026_ytd": 16,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 176,
+   "make": "Porsche",
+   "family": "Taycan",
+   "de": 2800,
+   "at": 0,
+   "ch": 209,
+   "total": 3009,
+   "de_rank": 174,
+   "at_rank": null,
+   "ch_rank": 196,
+   "de_2026_ytd": 1955,
+   "ch_2026_ytd": 172,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 177,
+   "make": "Nissan",
+   "family": "Townstar",
+   "de": 2865,
+   "at": 0,
+   "ch": 120,
+   "total": 2985,
+   "de_rank": 171,
+   "at_rank": null,
+   "ch_rank": 235,
+   "de_2026_ytd": 1920,
+   "ch_2026_ytd": 81,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 178,
+   "make": "Renault",
+   "family": "Espace",
+   "de": 2425,
+   "at": 0,
+   "ch": 558,
+   "total": 2983,
+   "de_rank": 180,
+   "at_rank": null,
+   "ch_rank": 121,
+   "de_2026_ytd": 1764,
+   "ch_2026_ytd": 393,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 179,
+   "make": "Renault",
+   "family": "Scenic E-Tech",
+   "de": 1919,
+   "at": 590,
+   "ch": 426,
+   "total": 2935,
+   "de_rank": 194,
+   "at_rank": 66,
+   "ch_rank": 148,
+   "de_2026_ytd": 2861,
+   "ch_2026_ytd": 272,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Renault|Scenic E-Tech"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 180,
+   "make": "Renault",
+   "family": "Arkana",
+   "de": 2657,
+   "at": 0,
+   "ch": 115,
+   "total": 2772,
+   "de_rank": 177,
+   "at_rank": null,
+   "ch_rank": 238,
+   "de_2026_ytd": 242,
+   "ch_2026_ytd": 1,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 181,
+   "make": "Mitsubishi",
+   "family": "Outlander",
+   "de": 2400,
+   "at": 0,
+   "ch": 370,
+   "total": 2770,
+   "de_rank": 181,
+   "at_rank": null,
+   "ch_rank": 160,
+   "de_2026_ytd": 4091,
+   "ch_2026_ytd": 245,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 182,
+   "make": "Renault",
+   "family": "Renault 4",
+   "de": 1870,
+   "at": 398,
+   "ch": 474,
+   "total": 2742,
+   "de_rank": 198,
+   "at_rank": 76,
+   "ch_rank": 132,
+   "de_2026_ytd": 5028,
+   "ch_2026_ytd": 522,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Renault|4 E-Tech",
+    "Renault|Renault 4 E-Tech"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 183,
+   "make": "Suzuki",
+   "family": "S-Cross",
+   "de": 2180,
+   "at": 0,
+   "ch": 549,
+   "total": 2729,
+   "de_rank": 184,
+   "at_rank": null,
+   "ch_rank": 122,
+   "de_2026_ytd": 1329,
+   "ch_2026_ytd": 611,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV",
+    "MHEV"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 184,
+   "make": "BYD",
+   "family": "Dolphin Surf",
+   "de": 2718,
+   "at": 0,
+   "ch": 0,
+   "total": 2718,
+   "de_rank": 176,
+   "at_rank": null,
+   "ch_rank": null,
+   "de_2026_ytd": 6415,
+   "ch_2026_ytd": 399,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "BYD|Dolphin Surf"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 185,
+   "make": "BMW",
+   "family": "7 Series (incl. i7)",
+   "de": 2586,
+   "at": 0,
+   "ch": 112,
+   "total": 2698,
+   "de_rank": 178,
+   "at_rank": null,
+   "ch_rank": 239,
+   "de_2026_ytd": 2358,
+   "ch_2026_ytd": 64,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "MHEV",
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "BMW|7 Series",
+    "BMW|i7"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "PHEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 186,
+   "make": "Land Rover",
+   "family": "Evoque",
+   "de": 2399,
+   "at": 0,
+   "ch": 208,
+   "total": 2607,
+   "de_rank": 182,
+   "at_rank": null,
+   "ch_rank": 197,
+   "de_2026_ytd": 2215,
+   "ch_2026_ytd": 330,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 187,
+   "make": "Peugeot",
+   "family": "Expert/Traveller",
+   "de": 2372,
+   "at": 0,
+   "ch": 172,
+   "total": 2544,
+   "de_rank": 183,
+   "at_rank": null,
+   "ch_rank": 210,
+   "de_2026_ytd": 3708,
+   "ch_2026_ytd": 144,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 188,
+   "make": "Mazda",
+   "family": "6 (incl. 6e)",
+   "de": 1933,
+   "at": 312,
+   "ch": 202,
+   "total": 2447,
+   "de_rank": 192,
+   "at_rank": 81,
+   "ch_rank": 199,
+   "de_2026_ytd": 4199,
+   "ch_2026_ytd": 131,
+   "at_2026_ytd": null,
+   "at_reported": true,
+   "powertrains": [
+    "BEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 189,
+   "make": "Honda",
+   "family": "Jazz",
+   "de": 1700,
+   "at": 0,
+   "ch": 677,
+   "total": 2377,
+   "de_rank": 203,
+   "at_rank": null,
+   "ch_rank": 109,
+   "de_2026_ytd": 1867,
+   "ch_2026_ytd": 722,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Honda|Jazz"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 190,
+   "make": "Kia",
+   "family": "Niro",
+   "de": 1893,
+   "at": 0,
+   "ch": 473,
+   "total": 2366,
+   "de_rank": 195,
+   "at_rank": null,
+   "ch_rank": 133,
+   "de_2026_ytd": 613,
+   "ch_2026_ytd": 255,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Kia|Niro"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "HEV",
+    "PHEV"
+   ]
+  },
+  {
+   "rank": 191,
+   "make": "Kia",
+   "family": "Sorento",
+   "de": 1922,
+   "at": 0,
+   "ch": 425,
+   "total": 2347,
+   "de_rank": 193,
+   "at_rank": null,
+   "ch_rank": 149,
+   "de_2026_ytd": 1128,
+   "ch_2026_ytd": 354,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV",
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 192,
+   "make": "Honda",
+   "family": "CR-V",
+   "de": 1802,
+   "at": 0,
+   "ch": 527,
+   "total": 2329,
+   "de_rank": 200,
+   "at_rank": null,
+   "ch_rank": 125,
+   "de_2026_ytd": 1525,
+   "ch_2026_ytd": 474,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Honda|CR-V"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "PHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 193,
+   "make": "Mazda",
+   "family": "CX-5",
+   "de": 1892,
+   "at": 0,
+   "ch": 420,
+   "total": 2312,
+   "de_rank": 196,
+   "at_rank": null,
+   "ch_rank": 150,
+   "de_2026_ytd": 6990,
+   "ch_2026_ytd": 713,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Mazda|CX-5"
+   ],
+   "inventory_powertrains": [
+    "MHEV",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 194,
+   "make": "Leapmotor",
+   "family": "C10",
+   "de": 1889,
+   "at": 0,
+   "ch": 361,
+   "total": 2250,
+   "de_rank": 197,
+   "at_rank": null,
+   "ch_rank": 163,
+   "de_2026_ytd": 4447,
+   "ch_2026_ytd": 659,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV",
+    "PHEV"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "Leapmotor|C10"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 195,
+   "make": "Porsche",
+   "family": "Panamera",
+   "de": 2001,
+   "at": 0,
+   "ch": 179,
+   "total": 2180,
+   "de_rank": 187,
+   "at_rank": null,
+   "ch_rank": 207,
+   "de_2026_ytd": 1652,
+   "ch_2026_ytd": 138,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "petrol"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 196,
+   "make": "smart",
+   "family": "#1",
+   "de": 1983,
+   "at": 0,
+   "ch": 189,
+   "total": 2172,
+   "de_rank": 189,
+   "at_rank": null,
+   "ch_rank": 203,
+   "de_2026_ytd": 2519,
+   "ch_2026_ytd": 144,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "BEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "smart|#1"
+   ],
+   "inventory_powertrains": [
+    "BEV"
+   ]
+  },
+  {
+   "rank": 197,
+   "make": "DS Automobiles",
+   "family": "DS 7",
+   "de": 2017,
+   "at": 0,
+   "ch": 116,
+   "total": 2133,
+   "de_rank": 186,
+   "at_rank": null,
+   "ch_rank": 237,
+   "de_2026_ytd": 1467,
+   "ch_2026_ytd": 89,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "PHEV",
+    "diesel"
+   ],
+   "in_inventory": "partly",
+   "inventory_models": [
+    "DS Automobiles|DS 7",
+    "DS Automobiles|DS N°7"
+   ],
+   "inventory_powertrains": [
+    "BEV",
+    "diesel",
+    "petrol"
+   ]
+  },
+  {
+   "rank": 198,
+   "make": "Peugeot",
+   "family": "Boxer",
+   "de": 2128,
+   "at": 0,
+   "ch": 1,
+   "total": 2129,
+   "de_rank": 185,
+   "at_rank": null,
+   "ch_rank": 397,
+   "de_2026_ytd": 1779,
+   "ch_2026_ytd": 0,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "petrol",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 199,
+   "make": "Mercedes-Benz",
+   "family": "GLS",
+   "de": 1968,
+   "at": 0,
+   "ch": 146,
+   "total": 2114,
+   "de_rank": 190,
+   "at_rank": null,
+   "ch_rank": 217,
+   "de_2026_ytd": 1838,
+   "ch_2026_ytd": 104,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "MHEV",
+    "diesel"
+   ],
+   "in_inventory": "no",
+   "inventory_models": [],
+   "inventory_powertrains": []
+  },
+  {
+   "rank": 200,
+   "make": "Honda",
+   "family": "HR-V",
+   "de": 1589,
+   "at": 0,
+   "ch": 511,
+   "total": 2100,
+   "de_rank": 206,
+   "at_rank": null,
+   "ch_rank": 129,
+   "de_2026_ytd": 1958,
+   "ch_2026_ytd": 579,
+   "at_2026_ytd": null,
+   "at_reported": false,
+   "powertrains": [
+    "HEV"
+   ],
+   "in_inventory": "yes",
+   "inventory_models": [
+    "Honda|HR-V"
+   ],
+   "inventory_powertrains": [
+    "HEV",
+    "petrol"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2025_12.xlsx?__blob=publicationFile&v=5",
+   "title": "KBA FZ 10: Neuzulassungen von Personenkraftwagen nach Marken und Modellreihen, Dezember 2025 (Jahresergebnis 2025)",
+   "period": "2025-01-01/2025-12-31",
+   "country": "DE",
+   "publisher": "Kraftfahrt-Bundesamt",
+   "published": "2026-01-08"
+  },
+  {
+   "url": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ10/fz10_2026_11.xlsx?__blob=publicationFile&v=2",
+   "title": "KBA FZ 10: Neuzulassungen von Personenkraftwagen nach Marken und Modellreihen, November 2026 (Jan.–Nov. 2026)",
+   "period": "2026-01-01/2026-11-30",
+   "country": "DE",
+   "publisher": "Kraftfahrt-Bundesamt"
+  },
+  {
+   "url": "https://www.kba.de/DE/Statistik/Fahrzeuge/Marken_Hersteller/markenHersteller_node.html",
+   "title": "KBA Fahrzeugzulassungen – Marken und Hersteller (FZ-Downloadportal)",
+   "period": "2025/2026",
+   "country": "DE",
+   "publisher": "Kraftfahrt-Bundesamt"
+  },
+  {
+   "url": "https://www.statistik.at/fileadmin/pages/77/Pressemappe_2025.pdf",
+   "title": "STATISTIK AUSTRIA Pressemappe Kfz-Neuzulassungen 2025, Tabelle 7 (Top 50 Typen) und Tabelle 8 (Top 50 Typen Elektroantrieb)",
+   "period": "2025-01-01/2025-12-31",
+   "country": "AT",
+   "publisher": "Statistik Austria",
+   "published": "2026-01-14"
+  },
+  {
+   "url": "https://www.statistik.at/statistiken/tourismus-und-verkehr/fahrzeuge/kfz-neuzulassungen",
+   "title": "STATISTIK AUSTRIA Kfz-Neuzulassungen (2026 nur Marken-Ebene frei verfügbar; Modell-Details im kostenpflichtigen Jahresheft)",
+   "period": "2025/2026",
+   "country": "AT",
+   "publisher": "Statistik Austria"
+  },
+  {
+   "url": "https://www.motorprofis.at/top10",
+   "title": "PKW-Neuzulassungen in Österreich, Auto-Hitparade 2025 (Top-5-Plausibilisierung)",
+   "period": "2025-01-01/2025-12-31",
+   "country": "AT",
+   "publisher": "motorprofis.at",
+   "published": "2026-01-15"
+  },
+  {
+   "url": "https://www.auto.swiss/wp-content/uploads/2026/01/ModellePW2025.xlsx",
+   "title": "auto-schweiz: Immatrikulationen neuer Personenwagen nach Modellen, Januar–Dezember 2025 (Blatt 'Dez', Alle Modelle)",
+   "period": "2025-01-01/2025-12-31",
+   "country": "CH",
+   "publisher": "auto-schweiz / ASTRA-MOFIS",
+   "published": "2026-01"
+  },
+  {
+   "url": "https://www.auto.swiss/wp-content/uploads/2026/12/ModellePW2026.xlsx",
+   "title": "auto-schweiz: Immatrikulationen neuer Personenwagen nach Modellen, Januar–November 2026 (Blatt 'Nov', Alle Modelle)",
+   "period": "2026-01-01/2026-11-30",
+   "country": "CH",
+   "publisher": "auto-schweiz / ASTRA-MOFIS",
+   "published": "2026-12"
+  },
+  {
+   "url": "https://www.auto.swiss/",
+   "title": "auto-schweiz Startseite (Modell-Statistiken, Top 15 Modelle laufendes Jahr)",
+   "period": "2026",
+   "country": "CH",
+   "publisher": "auto-schweiz"
+  }
+ ]
+}

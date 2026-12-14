@@ -74,8 +74,9 @@ class T(unittest.TestCase):
         # Every round-8 config_id still resolves (own row or the row it was folded into).
         for e in self.digest["configs"]:
             self.assertIsNotNone(self._resolve(e["config_id"]), e["config_id"])
-        # The ingest adds and removes no configuration; JSON and SQLite agree; Tesla baseline intact.
-        self.assertEqual(len(self.inv["configurations"]), 1348)
+        # JSON and SQLite agree; Tesla baseline intact. R-INT-026 itself added/removed no
+        # configuration; the ledger total reflects the later R-INT-028 top-200 ingest (1670 rows).
+        self.assertEqual(len(self.inv["configurations"]), 1670)
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
         try:
             db_ids = {r[0] for r in conn.execute("SELECT config_id FROM configurations")}

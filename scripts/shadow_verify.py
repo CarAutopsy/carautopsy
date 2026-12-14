@@ -22,7 +22,11 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # #375 R-INT-022 BYD round-5 into the stack): sha256 of the committed
 # data/inventory/carautopsy.db after the consolidator rebuild (DB bytes change on every
 # consolidator run via ingestion_runs.run_id).
-INVENTORY = "c0a7f7154997ed32726e5af0d986ef4d9bdfdaa41455457613fc77c233767cc3"  # R-INT-027
+# Re-pinned 2026-12-14 for R-INT-028 (top-200 research batches 1-5, pilot mode): 322 configs
+# added + 478 spec fills / 77 displacement assertions / 73 price observations across 25 makes;
+# no config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
+# every consolidator run via ingestion_runs.run_id.
+INVENTORY = "d8d07a2c793491e5321b0402cd4445cbe47a7ca855901a00ec4a82aa543ff67e"  # R-INT-028
 
 
 def get(url):
