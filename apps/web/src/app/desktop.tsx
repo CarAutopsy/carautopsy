@@ -1,6 +1,6 @@
 "use client";
 // Desktop chrome for the calculator: menu bar, windows with working traffic lights, and a dock.
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
 const Wins = createContext<WinState>({ min: {}, max: null, setMin: () => {}, setMax: () => {} });
@@ -21,20 +21,91 @@ export const THEMES = [
 
 export function ThemePicker() {
   const [theme, setTheme] = useState<string>("dark");
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => setTheme(document.documentElement.dataset.theme ?? "dark"), []);
   const pick = (next: string) => {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("ca-theme", next); } catch { /* private mode: theme just isn't remembered */ }
     setTheme(next);
+    setOpen(false);
+  };
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggleRef.current?.focus(); }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    // move focus into the menu when it opens
+    const idx = Math.max(0, THEMES.findIndex((t) => t.id === theme));
+    itemRefs.current[idx]?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open, theme]);
+  const current = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  const moveFocus = (from: number, delta: number) => {
+    const next = (from + delta + THEMES.length) % THEMES.length;
+    itemRefs.current[next]?.focus();
   };
   return (
-    <fieldset className="theme-picker" aria-label="Theme">
-      {THEMES.map((t) => (
-        <button key={t.id} type="button" aria-pressed={theme === t.id} onClick={() => pick(t.id)} title={t.label}>
-          <span className={`sw sw-${t.id}`} aria-hidden /><span className="label">{t.label}</span>
-        </button>
-      ))}
-    </fieldset>
+    <div className="theme-picker" ref={rootRef} data-testid="theme-picker">
+      <button
+        ref={toggleRef}
+        type="button"
+        className="theme-toggle"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`Theme: ${current.label}`}
+        data-testid="theme-toggle"
+        onClick={() => setOpen((v) => !v)}
+        title={current.label}
+      >
+        <span className={`sw sw-${current.id}`} aria-hidden="true" />
+        <span className="label">{current.label}</span>
+        <span aria-hidden="true" className="theme-caret">▾</span>
+      </button>
+      {open && (
+        <ul
+          className="theme-menu"
+          data-testid="theme-menu"
+          role="menu"
+          aria-label="Theme"
+          onKeyDown={(e) => {
+            const idx = itemRefs.current.findIndex((el) => el === document.activeElement);
+            if (e.key === "ArrowDown") { e.preventDefault(); moveFocus(idx < 0 ? 0 : idx, 1); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); moveFocus(idx < 0 ? 0 : idx, -1); }
+            else if (e.key === "Home") { e.preventDefault(); itemRefs.current[0]?.focus(); }
+            else if (e.key === "End") { e.preventDefault(); itemRefs.current[THEMES.length - 1]?.focus(); }
+          }}
+        >
+          {THEMES.map((t, i) => (
+            <li key={t.id} role="none">
+              <button
+                ref={(el) => { itemRefs.current[i] = el; }}
+                type="button"
+                role="menuitem"
+                aria-pressed={theme === t.id}
+                data-testid="theme-option"
+                data-theme-id={t.id}
+                className={theme === t.id ? "theme-option active" : "theme-option"}
+                onClick={() => pick(t.id)}
+              >
+                <span className={`sw sw-${t.id}`} aria-hidden="true" />
+                <span>{t.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
