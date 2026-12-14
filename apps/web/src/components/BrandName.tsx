@@ -16,6 +16,8 @@ const logoSlugs: Record<string, string> = {
   EXEED: "exeed",
   Fiat: "fiat",
   Firefly: "firefly",
+  Forthing: "forthing",
+  "Forthing (DFM)": "forthing-dfm",
   Ford: "ford",
   GAC: "gac",
   Geely: "geely",
