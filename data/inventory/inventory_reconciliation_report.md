@@ -11,16 +11,16 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Canonical catalogue records ingested (excl. 2 incomplete identity) | 122 |
 | Owner-approved approximate candidates ingested | 10 |
 | Eligible NEXUS observations ingested (PUBLIC_ONLY; 61 contributing / 201 eligible issues) | 706 |
-| **Unique consolidated vehicle configurations** | **1673** |
-| Distinct manufacturers | 54 |
-| Configurations with market price observation(s) | 969 |
-| Configurations with power data | 1302 |
-| Configurations with battery data | 514 |
-| Configurations with AT statutory Eigengewicht | 290 |
+| **Unique consolidated vehicle configurations** | **1798** |
+| Distinct manufacturers | 55 |
+| Configurations with market price observation(s) | 1070 |
+| Configurations with power data | 1427 |
+| Configurations with battery data | 568 |
+| Configurations with AT statutory Eigengewicht | 398 |
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
-| Average configuration completeness score | 54.7 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1670 configs · 6786 assertions · 1334 prices |
+| Average configuration completeness score | 56.8 / 100 |
+| SQLite database (`data/inventory/carautopsy.db`) | 1795 configs · 7641 assertions · 1462 prices |
 
 ## 2. Safeguards Preserved
 
@@ -68,37 +68,38 @@ Total consolidated Tesla configurations: **26**
 | Manufacturer | Configurations |
 |---|---:|
 | Skoda | 242 |
-| Volkswagen | 150 |
-| Mercedes-Benz | 117 |
-| BMW | 114 |
-| Audi | 92 |
-| Ford | 67 |
-| Renault | 58 |
-| Peugeot | 57 |
+| Volkswagen | 153 |
+| BMW | 135 |
+| Mercedes-Benz | 133 |
+| Audi | 94 |
+| Ford | 70 |
+| Renault | 66 |
+| Peugeot | 60 |
+| Citroen | 51 |
 | Fiat | 47 |
+| Hyundai | 47 |
 | Opel | 47 |
 | XPeng | 44 |
-| Hyundai | 43 |
-| Citroen | 40 |
+| Toyota | 43 |
+| Kia | 40 |
 | Dacia | 38 |
-| Kia | 38 |
 | BYD | 32 |
 | SEAT | 32 |
+| Mazda | 30 |
 | Cupra | 28 |
 | Honda | 28 |
-| Toyota | 27 |
-| Mazda | 26 |
+| Porsche | 28 |
 | Tesla | 26 |
-| Nissan | 23 |
-| Porsche | 23 |
+| Nissan | 25 |
 | KGM | 21 |
 | Alfa Romeo | 17 |
 | DS Automobiles | 17 |
 | Forthing | 17 |
-| Mitsubishi | 14 |
-| Volvo | 14 |
-| MG | 13 |
-| Suzuki | 13 |
+| Volvo | 17 |
+| Land Rover | 15 |
+| MG | 15 |
+| Mitsubishi | 15 |
+| Suzuki | 15 |
 | EXEED | 11 |
 | Jeep | 11 |
 | Leapmotor | 10 |
@@ -113,6 +114,7 @@ Total consolidated Tesla configurations: **26**
 | Forthing (DFM) | 3 |
 | Lancia | 3 |
 | Lotus | 3 |
+| Polestar | 3 |
 | GAC | 2 |
 | Rimac | 2 |
 | Rolls-Royce | 2 |
@@ -120,7 +122,6 @@ Total consolidated Tesla configurations: **26**
 | Dongfeng | 1 |
 | Firefly | 1 |
 | Maxus | 1 |
-| Polestar | 1 |
 
 ## 5. P1 Research Gaps: FIRST100 Families with 0 Concrete Configurations (1 of 152)
 

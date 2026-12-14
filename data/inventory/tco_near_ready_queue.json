@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 429,
+    "total_entries": 458,
     "by_market": {
-      "AT": 157,
-      "DE": 272
+      "AT": 173,
+      "DE": 285
     },
     "by_missing_count": {
-      "1": 260,
-      "2": 169
+      "1": 283,
+      "2": 175
     },
-    "one_field_away": 260,
-    "two_fields_away": 169
+    "one_field_away": 283,
+    "two_fields_away": 175
   },
   "at_near_ready": [
     {
@@ -1275,6 +1275,106 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix.m70-xdrive-485-kw-659-ps-bev-108-9-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -1450,6 +1550,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "fiat.600e.laprima.bev",
       "make": "Fiat",
       "model": "600e",
@@ -1597,6 +1747,81 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-210-kw-286-ps-bev-79-kwh-nutzbar-nmc-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-awd-250-kw-340-ps-bev-77-kwh-nutzbar-nmc-dual-e-motor-awd-1-gang.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-lfp-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
       "research_priority": "P1"
     },
     {
@@ -2347,6 +2572,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 31,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -3150,6 +3400,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
+      "make": "Peugeot",
+      "model": "408",
+      "variant": "E- 58 kWh (MY26, BEV 157 kW/213 PS, FWD — Run-out: DE bestellbar 05–12/2026, nicht mehr ko",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 8,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "EQE",
@@ -3275,6 +3589,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 8,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-elektromotor-136-standard-range-100-kw-136-ps-bev-50-kwh-fwd-automatik-l.bev",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën ë- Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Lä",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
     {
@@ -3499,6 +3845,102 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.city-electric-100-kw-136-ps-bev-50-kwh-stufenlose-automatik-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
       "research_priority": "P2"
     },
     {
@@ -7157,6 +7599,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
@@ -7779,6 +8271,156 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev",
+      "make": "Nissan",
+      "model": "Townstar",
+      "variant": "Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
       "research_priority": "P1"
     },
     {
@@ -8628,6 +9270,131 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.4s-340-kw-perf-380-kw-plus-lc-400-440-kw-awd-82-3-97-kwh-netto-1-gang-va-2-gang-h.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "4S (340 kW Perf / 380 kW Plus, LC 400/440 kW, AWD, 82,3/97 kWh netto, 1-Gang VA + 2-Gang H",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-300-kw-408-ps-rwd-82-3-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie, 300 kW/408 PS, RWD, 82,3 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.turbo-gt-580-kw-789-ps-lc-760-kw-1034-ps-awd-97-kwh-netto-weissach-paket-gleiche-leis.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo GT (580 kW/789 PS, LC 760 kW/1034 PS, AWD, 97 kWh netto; Weissach-Paket gleiche Leis",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.turbo-s-570-kw-775-ps-lc-700-kw-952-ps-awd-97-kwh-netto-1-gang-va-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo S (570 kW/775 PS, LC 700 kW/952 PS, AWD, 97 kWh netto, 1-Gang VA + 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
@@ -13187,6 +13954,106 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix.m70-xdrive-485-kw-659-ps-bev-108-9-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -13362,6 +14229,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "fiat.600e.laprima.bev",
       "make": "Fiat",
       "model": "600e",
@@ -13509,6 +14426,81 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-210-kw-286-ps-bev-79-kwh-nutzbar-nmc-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-awd-250-kw-340-ps-bev-77-kwh-nutzbar-nmc-dual-e-motor-awd-1-gang.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-lfp-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
       "research_priority": "P1"
     },
     {
@@ -14259,6 +15251,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 31,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -16987,6 +18004,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
       "make": "Opel",
       "model": "Corsa",
@@ -17609,6 +18676,156 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev",
+      "make": "Nissan",
+      "model": "Townstar",
+      "variant": "Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
       "research_priority": "P1"
     },
     {
@@ -18462,6 +19679,131 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "porsche.taycan.4s-340-kw-perf-380-kw-plus-lc-400-440-kw-awd-82-3-97-kwh-netto-1-gang-va-2-gang-h.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "4S (340 kW Perf / 380 kW Plus, LC 400/440 kW, AWD, 82,3/97 kWh netto, 1-Gang VA + 2-Gang H",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-300-kw-408-ps-rwd-82-3-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie, 300 kW/408 PS, RWD, 82,3 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.turbo-gt-580-kw-789-ps-lc-760-kw-1034-ps-awd-97-kwh-netto-weissach-paket-gleiche-leis.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo GT (580 kW/789 PS, LC 760 kW/1034 PS, AWD, 97 kWh netto; Weissach-Paket gleiche Leis",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "porsche.taycan.turbo-s-570-kw-775-ps-lc-700-kw-952-ps-awd-97-kwh-netto-1-gang-va-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo S (570 kW/775 PS, LC 700 kW/952 PS, AWD, 97 kWh netto, 1-Gang VA + 2-Gang HA)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
@@ -19262,6 +20604,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
+      "make": "Peugeot",
+      "model": "408",
+      "variant": "E- 58 kWh (MY26, BEV 157 kW/213 PS, FWD — Run-out: DE bestellbar 05–12/2026, nicht mehr ko",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 8,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "EQE",
@@ -19387,6 +20793,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 8,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-elektromotor-136-standard-range-100-kw-136-ps-bev-50-kwh-fwd-automatik-l.bev",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën ë- Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Lä",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 12,
       "research_priority": "P2"
     },
     {
@@ -19611,6 +21049,102 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 14,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.city-electric-100-kw-136-ps-bev-50-kwh-stufenlose-automatik-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 16,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 16,
       "research_priority": "P2"
     },
     {

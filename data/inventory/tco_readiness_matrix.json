@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1670,
+  "total_configurations": 1795,
   "counts_by_segment": {
-    "European commercial": 1476,
+    "European commercial": 1601,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1165,
-    "TCO_READY_AT": 74,
-    "TCO_READY_AT_AND_DE": 28,
-    "TCO_READY_DE": 209
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1230,
+    "TCO_READY_AT": 82,
+    "TCO_READY_AT_AND_DE": 30,
+    "TCO_READY_DE": 259
   },
   "tco_ready_by_powertrain": {
-    "BEV": 192,
-    "HEV": 14,
+    "BEV": 213,
+    "HEV": 22,
     "ICE": 2,
-    "ICE Diesel": 23,
-    "ICE Petrol": 80
+    "ICE Diesel": 39,
+    "ICE Petrol": 95
   },
   "entries": [
     {
@@ -284,13 +284,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm"
+        "at_eur_price"
       ],
       "missing_de_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
     },
@@ -352,15 +348,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
-        "combustion_power_kw",
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
     },
@@ -2294,27 +2284,62 @@
       ]
     },
     {
-      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.awd.ice-diesel",
+      "config_id": "audi.q7.55-tfsi-e-quattro-tiptronic-290-kw-394-ps-system-old-gen-4m-facelift-run-out-vorg-ngermo.awd.phev",
       "make": "Audi",
       "model": "Q7",
-      "variant": "Diesel (mild) Hybrid 180 kW (245 PS) Automatik quattro",
-      "powertrain": "ICE Diesel",
+      "variant": "55 TFSI e quattro tiptronic 290 kW/394 PS System (old gen 4M facelift, run-out/Vorgängermo",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm"
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "co2_wltp_gpkm"
       ]
+    },
+    {
+      "config_id": "audi.q7.60-tfsi-e-quattro-tiptronic-s-line-360-kw-490-ps-system-old-gen-4m-facelift-run-out-vorg.awd.phev",
+      "make": "Audi",
+      "model": "Q7",
+      "variant": "60 TFSI e quattro tiptronic S line 360 kW/490 PS System (old gen 4M facelift, run-out/Vorg",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.awd.ice-diesel",
+      "make": "Audi",
+      "model": "Q7",
+      "variant": "Diesel (mild) Hybrid 180 kW (245 PS) Automatik quattro",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.awd.ice-diesel",
@@ -2323,21 +2348,14 @@
       "variant": "Diesel (mild) Hybrid 220 kW (299 PS) Automatik quattro",
       "powertrain": "ICE Diesel",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q8.e-hybrid-quattro-290-kw-tiptronic-phev-290-kw-394-ps-system-250-kw-verbrenner-3-0-v6.awd.phev",
@@ -4292,6 +4310,141 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "bmw.x4.m40d-240-kw-322-hp-3-0-r6-b57-diesel-awd-8-gang-zf-8hp-run-out.ice-diesel",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "M40d (240 kW/322 hp, 3.0 R6 B57 Diesel, AWD, 8-Gang ZF 8HP — Run-out)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "bmw.x4.m40i-285-kw-382-hp-3-0-r6-b58b30o1-benzin-awd-8-gang-zf-8hp-2020-2025.ice-petrol",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "M40i (285 kW/382 hp, 3.0 R6 B58B30O1 Benzin, AWD, 8-Gang ZF 8HP — 2020–2025)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "bmw.x4.xdrive20d-140-kw-188-hp-2-0-r4-b47-diesel-48v-mhev-ab-fr-hjahr-2020-awd-8-gang-zf-8hp.mhev",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "xDrive20d (140 kW/188 hp, 2.0 R4 B47 Diesel, 48V MHEV ab Frühjahr 2020, AWD, 8-Gang ZF 8HP",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x4.xdrive20i-135-kw-181-hp-2-0-r4-b48-benzin-awd-8-gang-zf-8hp-run-out-bis-11-2025.ice-petrol",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "xDrive20i (135 kW/181 hp, 2.0 R4 B48 Benzin, AWD, 8-Gang ZF 8HP — Run-out bis 11/2025)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "bmw.x4.xdrive30d-195-kw-261-hp-3-0-r6-b57-diesel-awd-8-gang-zf-8hp-run-out.ice-diesel",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "xDrive30d (195 kW/261 hp, 3.0 R6 B57 Diesel, AWD, 8-Gang ZF 8HP — Run-out)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "bmw.x4.xdrive30i-185-kw-248-hp-2-0-r4-b48-benzin-awd-8-gang-zf-8hp-run-out-bis-11-2025.ice-petrol",
+      "make": "BMW",
+      "model": "X4",
+      "variant": "xDrive30i (185 kW/248 hp, 2.0 R4 B48 Benzin, AWD, 8-Gang ZF 8HP — Run-out bis 11/2025)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "bmw.x5.50e-xdrive-g65-phev.awd.my2027.phev",
       "make": "BMW",
       "model": "X5",
@@ -4388,6 +4541,209 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x6.m-competition-460-kw-625-ps-benzin-48v-mhev-4-4-v8-s68-awd-8-gang-m-steptronic-sport.mhev",
+      "make": "BMW",
+      "model": "X6",
+      "variant": "M Competition (460 kW/625 PS, Benzin 48V MHEV, 4.4 V8 S68, AWD, 8-Gang M Steptronic Sport)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x6.m60i-xdrive-390-kw-530-ps-benzin-48v-mhev-4-4-v8-awd.mhev",
+      "make": "BMW",
+      "model": "X6",
+      "variant": "M60i xDrive (390 kW/530 PS, Benzin 48V MHEV, 4.4 V8, AWD)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x6.xdrive30d-219-kw-298-ps-gesamt-2-nennleistung-210-kw-diesel-48v-mhev-3-0-r6-awd.mhev",
+      "make": "BMW",
+      "model": "X6",
+      "variant": "xDrive30d (219 kW/298 PS gesamt [2], Nennleistung 210 kW, Diesel 48V MHEV, 3.0 R6, AWD)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x6.xdrive40d-259-kw-352-ps-gesamt-2-nennleistung-250-kw-diesel-48v-mhev-3-0-r6-awd.mhev",
+      "make": "BMW",
+      "model": "X6",
+      "variant": "xDrive40d (259 kW/352 PS gesamt [2], Nennleistung 250 kW, Diesel 48V MHEV, 3.0 R6, AWD)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x6.xdrive40i-280-kw-381-ps-benzin-48v-mhev-3-0-r6-awd-8-gang-steptronic-sport.mhev",
+      "make": "BMW",
+      "model": "X6",
+      "variant": "xDrive40i (280 kW/381 PS, Benzin 48V MHEV, 3.0 R6, AWD, 8-Gang Steptronic Sport)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x7.m60i-xdrive-390-kw-530-ps-benzin-48v-mhev-4-4-v8-awd.mhev",
+      "make": "BMW",
+      "model": "X7",
+      "variant": "M60i xDrive (390 kW/530 PS, Benzin 48V MHEV, 4.4 V8, AWD)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x7.xdrive40d-259-kw-352-ps-gesamt-2-nennleistung-250-kw-diesel-48v-mhev-3-0-r6-awd.mhev",
+      "make": "BMW",
+      "model": "X7",
+      "variant": "xDrive40d (259 kW/352 PS gesamt [2], Nennleistung 250 kW, Diesel 48V MHEV, 3.0 R6, AWD)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.x7.xdrive40i-280-kw-381-ps-benzin-48v-mhev-3-0-r6-awd-8-gang-steptronic-sport.mhev",
+      "make": "BMW",
+      "model": "X7",
+      "variant": "xDrive40i (280 kW/381 PS, Benzin 48V MHEV, 3.0 R6, AWD, 8-Gang Steptronic Sport)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "bmw.z4.m40i-250-kw-340-ps-3-0-r6-benzin-rwd-8-gang-steptronic-sport.ice-petrol",
+      "make": "BMW",
+      "model": "Z4",
+      "variant": "M40i (250 kW/340 PS, 3.0 R6 Benzin, RWD, 8-Gang Steptronic Sport)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "bmw.z4.sdrive20i-145-kw-197-ps-2-0-r4-benzin-rwd-6-gang-manuell-8-gang-steptronic-sport.ice-petrol",
+      "make": "BMW",
+      "model": "Z4",
+      "variant": "sDrive20i (145 kW/197 PS, 2.0 R4 Benzin, RWD, 6-Gang manuell [8-Gang Steptronic Sport])",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "bmw.z4.sdrive30i-190-kw-258-ps-2-0-r4-benzin-rwd-8-gang-steptronic-sport.ice-petrol",
+      "make": "BMW",
+      "model": "Z4",
+      "variant": "sDrive30i (190 kW/258 PS, 2.0 R4 Benzin, RWD, 8-Gang Steptronic Sport)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
       ]
     },
     {
@@ -4567,6 +4923,70 @@
       "missing_de_fields": [
         "de_eur_price"
       ]
+    },
+    {
+      "config_id": "bmw.ix.m70-xdrive-485-kw-659-ps-bev-108-9-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.ix1.u11.edrive20.bev",
@@ -5482,6 +5902,87 @@
       ]
     },
     {
+      "config_id": "citroen.berlingo.citro-n-elektromotor-136-standard-range-100-kw-136-ps-bev-50-kwh-fwd-automatik-l.bev",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën ë- Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Lä",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-bluehdi-100-75-kw-diesel-1-5-4-zyl-fwd-6-gang-manuell-l-nge-m.ice-diesel",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën BlueHDi 100 (75 kW, Diesel, 1.5 4-Zyl., FWD, 6-Gang manuell; Länge M)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-bluehdi-130-96-kw-130-ps-diesel-1-5-4-zyl-fwd-6-gang-manuell-l-nge-m-xl.ice-diesel",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën BlueHDi 130 (96 kW/130 PS, Diesel, 1.5 4-Zyl., FWD, 6-Gang manuell; Länge M/XL)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-bluehdi-130-eat8-96-kw-130-ps-diesel-1-5-4-zyl-fwd-8-gang-automatik-l-nge.ice-diesel",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën BlueHDi 130 EAT8 (96 kW/130 PS, Diesel, 1.5 4-Zyl., FWD, 8-Gang Automatik; Länge",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.berlingo.citro-n-puretech-110-81-kw-110-ps-benzin-1-2-3-zyl-fwd-6-gang-manuell-l-nge-m.ice-petrol",
+      "make": "Citroen",
+      "model": "Berlingo",
+      "variant": "Citroën PureTech 110 (81 kW/110 PS, Benzin, 1.2 3-Zyl., FWD, 6-Gang manuell; Länge M)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -6242,6 +6743,106 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.jumpy.citro-n-2-2-bluehdi-150-110-kw-150-ps-diesel-6-gang-manuell-fwd.ice-diesel",
+      "make": "Citroen",
+      "model": "Jumpy",
+      "variant": "Citroën 2.2 BlueHDi 150 110 kW/150 PS (Diesel, 6-Gang Manuell, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.jumpy.citro-n-2-2-bluehdi-150-110-kw-150-ps-diesel-8-gang-automatik-eat8-fwd.ice-diesel",
+      "make": "Citroen",
+      "model": "Jumpy",
+      "variant": "Citroën 2.2 BlueHDi 150 110 kW/150 PS (Diesel, 8-Gang Automatik EAT8, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km"
+      ]
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km"
+      ]
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-1-5-bluehdi-120-88-kw-120-ps-diesel-6-gang-manuell-fwd-kasten-kombi-har.ice-diesel",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën Jumpy 1.5 BlueHDi 120 88 kW/120 PS (Diesel, 6-Gang Manuell, FWD; Kasten/Kombi/ Har",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "citroen.spacetourer.citro-n-jumpy-2-2-bluehdi-180-132-kw-180-ps-diesel-8-gang-automatik-eat8-fwd-at-130.ice-diesel",
+      "make": "Citroen",
+      "model": "SpaceTourer",
+      "variant": "Citroën Jumpy/ 2.2 BlueHDi 180 132 kW/180 PS (Diesel, 8-Gang Automatik EAT8, FWD; AT : 130",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": []
     },
@@ -8790,14 +9391,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
     },
@@ -9219,6 +9815,54 @@
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-210-kw-286-ps-bev-79-kwh-nutzbar-nmc-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "ford.capri-ev.capri-extended-range-awd-250-kw-340-ps-bev-77-kwh-nutzbar-nmc-dual-e-motor-awd-1-gang.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-lfp-rwd-1-gang-automatik-my27-2.bev",
+      "make": "Ford",
+      "model": "Capri (EV)",
+      "variant": "Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.2",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "ford.courier.standard.mpv-van.unknown",
@@ -11759,6 +12403,22 @@
       ]
     },
     {
+      "config_id": "hyundai.bayon.1-0-t-gdi-66-kw-90-ps-benzin-fwd-6-gang-m-t-7-gang-dct.ice-petrol",
+      "make": "Hyundai",
+      "model": "Bayon",
+      "variant": "1.0 T-GDI (66 kW/90 PS, Benzin, FWD, 6-Gang-M/T / 7-Gang-DCT)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
       "make": "Hyundai",
       "model": "Inster",
@@ -12053,6 +12713,60 @@
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "hyundai.santa-fe.1-6-t-gdi-plug-in-hybrid-212-kw-288-ps-system-phev-awd-6-gang-a-t-13-8-kwh.phev",
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "variant": "1.6 T-GDI Plug-in-Hybrid (212 kW/288 PS System, PHEV, AWD, 6-Gang-A/T, 13,8 kWh)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "hyundai.santa-fe.1-6-t-gdi-hybrid-176-kw-239-ps-system-hev-awd-6-gang-a-t-1-49-kwh.hev",
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "variant": "1.6 T-GDI Hybrid (176 kW/239 PS System, HEV, AWD, 6-Gang-A/T, 1,49 kWh)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "hyundai.santa-fe.1-6-t-gdi-hybrid-176-kw-239-ps-system-hev-fwd-6-gang-a-t-1-49-kwh.hev",
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "variant": "1.6 T-GDI Hybrid (176 kW/239 PS System, HEV, FWD, 6-Gang-A/T, 1,49 kWh)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "hyundai.tucson.1-6-t-gdi-110-kw-150-ps-6-gang-mt-frontantrieb-nx4-facelift-select-ab-36-490.fwd.my2026.ice-petrol",
@@ -12868,21 +13582,14 @@
       "variant": "1.2 e-Hybrid 107 (145)",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "jeep.compass.1-6-plug-in-hybrid-165-kw-225-ps.fwd.my2026.ice-petrol",
@@ -12896,13 +13603,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
@@ -14053,6 +14757,41 @@
       ]
     },
     {
+      "config_id": "kia.stonic.1-0-t-gdi-100-74-kw-100-ps-benzin-fwd-6-gang-manuell-7-stufen-dct.my2026.ice-petrol",
+      "make": "Kia",
+      "model": "Stonic",
+      "variant": "1.0 T-GDI 100 (74 kW/100 PS, Benzin, FWD, 6-Gang manuell / 7-Stufen-DCT)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.stonic.1-0-t-gdi-115-48v-84-6-kw-115-ps-mhev-48v-fwd-6-gang-manuell-7-stufen-dct.my2026.mhev",
+      "make": "Kia",
+      "model": "Stonic",
+      "variant": "1.0 T-GDI 115 48V (84,6 kW/115 PS, MHEV 48V, FWD, 6-Gang manuell / 7-Stufen-DCT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "kia.xceed.1-0-t-gdi-115-6-gang-my2027.fwd.my2027.ice-petrol",
       "make": "Kia",
       "model": "XCeed",
@@ -14187,6 +14926,287 @@
       "missing_de_fields": [
         "de_eur_price",
         "consumption_kwh_100km"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.110-p300e-awd-221-kw-300-ps-phev-2-0-4-zylinder-turbobenziner-e-motor-8at-awd-eaer.phev",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "110 P300e AWD 221 kW/300 PS (PHEV, 2.0 4-Zylinder-Turbobenziner + E-Motor, 8AT, AWD; EAER",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.110-octa-p635-awd-467-kw-635-ps-4-4-v8-mhev-twin-turbo-benzin-8at-awd-edition-one-206.mhev",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "110 OCTA P635 AWD 467 kW/635 PS (4.4 V8 MHEV Twin-Turbo Benzin, 8AT, AWD; Edition One 206.",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.d200-awd-147-kw-200-ps-3-0-i6-mhev-diesel-8at-awd-90-110.mhev",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "D200 AWD 147 kW/200 PS (3.0 I6 MHEV Diesel, 8AT, AWD; 90/110)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.d250-awd-183-kw-249-ps-3-0-i6-mhev-diesel-8at-awd-90-110-130.mhev",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "D250 AWD 183 kW/249 PS (3.0 I6 MHEV Diesel, 8AT, AWD; 90/110/130)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.d300-awd-221-kw-300-ps-3-0-i6-mhev-diesel-8at-awd-90-110-130.mhev",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "D300 AWD 221 kW/300 PS (3.0 I6 MHEV Diesel, 8AT, AWD; 90/110/130)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.defender.p425-awd-313-kw-425-ps-5-0-v8-kompressor-benzin-8at-awd-90-110-130-preisliste-nennt-3.ice-petrol",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "P425 AWD 313 kW/425 PS (5.0 V8 Kompressor Benzin, 8AT, AWD; 90/110/130; Preisliste nennt 3",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "land-rover.defender.v8-p525-awd-386-kw-525-ps-5-0-v8-kompressor-benzin-8at-awd-90.ice-petrol",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "V8 P525 AWD 386 kW/525 PS (5.0 V8 Kompressor Benzin, 8AT, AWD; 90)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "land-rover.defender.130-p500-awd-368-kw-500-ps-5-0-v8-kompressor-benzin-8at-awd-130.ice-petrol",
+      "make": "Land Rover",
+      "model": "Defender",
+      "variant": "130 P500 AWD 368 kW/500 PS (5.0 V8 Kompressor Benzin, 8AT, AWD; 130)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.p460e-awd-338-kw-460-ps-3-0-r6-phev-31-8-kwh-nutzbar-8-gang-at.my2026.phev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "P460e AWD (338 kW/460 PS, 3.0 R6 PHEV, 31,8 kWh nutzbar, 8-Gang-AT)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.p550e-awd-405-kw-550-ps-3-0-r6-phev-31-8-kwh-nutzbar-8-gang-at.my2026.phev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "P550e AWD (405 kW/550 PS, 3.0 R6 PHEV, 31,8 kWh nutzbar, 8-Gang-AT)",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.d250-awd-183-kw-249-ps-3-0-r6-mhev-diesel-8-gang-at.my2026.mhev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "D250 AWD (183 kW/249 PS, 3.0 R6 MHEV Diesel, 8-Gang-AT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.d300-awd-221-kw-300-ps-3-0-r6-mhev-diesel-8-gang-at.my2026.mhev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "D300 AWD (221 kW/300 PS, 3.0 R6 MHEV Diesel, 8-Gang-AT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.d350-awd-258-kw-350-ps-3-0-r6-mhev-diesel-8-gang-at.my2026.mhev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "D350 AWD (258 kW/350 PS, 3.0 R6 MHEV Diesel, 8-Gang-AT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.p530-awd-390-kw-530-ps-4-4-v8-mhev-benzin-8-gang-at.my2026.mhev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "P530 AWD (390 kW/530 PS, 4.4 V8 MHEV Benzin, 8-Gang-AT)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "land-rover.range-rover-sport.sv-p635-awd-467-kw-635-ps-4-4-v8-mhev-benzin-8-gang-at-sv-black-gleiche-hardware.my2026.mhev",
+      "make": "Land Rover",
+      "model": "Range Rover Sport",
+      "variant": "SV P635 AWD (467 kW/635 PS, 4.4 V8 MHEV Benzin, 8-Gang-AT; SV Black gleiche Hardware)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
       ]
     },
     {
@@ -14401,11 +15421,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -14478,6 +15496,41 @@
       ]
     },
     {
+      "config_id": "mg.hs.hybrid-165-kw-224-ps-system-1-5t-105-kw-146-kw-e-motor-1-83-kwh-2-gang-hybridautomat.fwd.hev",
+      "make": "MG",
+      "model": "HS",
+      "variant": "Hybrid+ 165 kW/224 PS System (1.5T 105 kW + 146 kW E-Motor, 1,83 kWh, 2-Gang-Hybridautomat",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mg.hs.1-5t-125-kw-170-ps-benziner-6-gang-schaltgetriebe-fwd-7-gang-dkg-optional.ice-petrol",
+      "make": "MG",
+      "model": "HS",
+      "variant": "1.5T 125 kW/170 PS (Benziner, 6-Gang-Schaltgetriebe, FWD; 7-Gang-DKG optional)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
       "make": "MG",
       "model": "HS PHEV (Comfort / Luxury)",
@@ -14490,15 +15543,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "fuel_consumption_l_100km",
         "combustion_power_kw",
         "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "co2_wltp_gpkm"
       ]
     },
     {
@@ -14934,6 +15983,42 @@
         "de_eur_price",
         "supported_powertrain"
       ]
+    },
+    {
+      "config_id": "mazda.2.1-5-e-skyactiv-g-115-m-hybrid-85-kw-115-ps-mhev-6-gang-schaltgetriebe-fwd-run-out-bau.mhev",
+      "make": "Mazda",
+      "model": "2",
+      "variant": "1.5 e-SKYACTIV G 115 M Hybrid 85 kW/115 PS (MHEV, 6-Gang-Schaltgetriebe, FWD; Run-out, Bau",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.2.hybrid-1-5-vvt-i-85-kw-116-ps-system-hev-vollhybrid-benzin-68-kw-e-motor-59-kw-stufen.fwd.hev",
+      "make": "Mazda",
+      "model": "2",
+      "variant": "Hybrid 1.5 VVT-i 85 kW/116 PS System (HEV/Vollhybrid, Benzin 68 kW + E-Motor 59 kW, stufen",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6at.fwd.my2026.mhev",
@@ -15447,6 +16532,45 @@
       "make": "Mazda",
       "model": "CX-60",
       "variant": "e-SKYACTIV D 254 187 kW/254 PS (3.3 Diesel, 44,4-V-M-Hybrid 0,33 kWh, 8-Gang-Automatik, AW",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-80.2-5-e-skyactiv-phev-awd-241-kw-327-ps-system-141-kw-verbrenner-129-kw-e-motor-17-8-kw.phev",
+      "make": "Mazda",
+      "model": "CX-80",
+      "variant": "2.5 e-SKYACTIV PHEV AWD (241 kW/327 PS System, 141 kW Verbrenner + 129 kW E-Motor, 17,8 kW",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mazda.cx-80.3-3-e-skyactiv-d-mhev-awd-187-kw-254-ps-48v-0-3-kwh-12-4-kw-e-motor-8-gang-at.mhev",
+      "make": "Mazda",
+      "model": "CX-80",
+      "variant": "3.3 e-SKYACTIV D MHEV AWD (187 kW/254 PS, 48V 0,3 kWh, 12,4 kW E-Motor, 8-Gang-AT)",
       "powertrain": "MHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -16233,6 +17357,153 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.113-t-180-1-3-turbo-96-kw-131-ps-benzin-7-stufen-doppelkupplungsgetriebe-7g-dct-fwd.ice-petrol",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "113 / T 180 1.3 Turbo 96 kW/131 PS (Benzin, 7-Stufen-Doppelkupplungsgetriebe 7G-DCT, FWD;",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.110-t-160-1-3-turbo-75-kw-102-ps-benzin-6-gang-schaltgetriebe-fwd-auslauf-05-2026.ice-petrol",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "110 / T 160 1.3 Turbo 75 kW/102 PS (Benzin, 6-Gang-Schaltgetriebe, FWD; Auslauf 05/2026)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.110-cdi-t-160-d-1-5-diesel-70-kw-95-ps-6-gang-schaltgetriebe-fwd-auslauf-05-2026.ice-diesel",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "110 CDI / T 160 d 1.5 Diesel 70 kW/95 PS (6-Gang-Schaltgetriebe, FWD; Auslauf 05/2026)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.110-cdi-t-160-d-1-5-diesel-70-kw-95-ps-7-stufen-doppelkupplungsgetriebe-fwd-automatik.ice-diesel",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "110 CDI / T 160 d 1.5 Diesel 70 kW/95 PS (7-Stufen-Doppelkupplungsgetriebe, FWD; Automatik",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.112-cdi-t-180-d-1-5-diesel-85-kw-116-ps-6-gang-schaltgetriebe-fwd-auslauf-05-2026.ice-diesel",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "112 CDI / T 180 d 1.5 Diesel 85 kW/116 PS (6-Gang-Schaltgetriebe, FWD; Auslauf 05/2026)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.112-cdi-t-180-d-1-5-diesel-85-kw-116-ps-7-stufen-doppelkupplungsgetriebe-fwd-auslauf.ice-diesel",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "112 CDI / T 180 d 1.5 Diesel 85 kW/116 PS (7-Stufen-Doppelkupplungsgetriebe, FWD; Auslauf",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.113-t-180-1-3-turbo-96-kw-131-ps-benzin-6-gang-schaltgetriebe-fwd-auslauf-05-2026.ice-petrol",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "113 / T 180 1.3 Turbo 96 kW/131 PS (Benzin, 6-Gang-Schaltgetriebe, FWD; Auslauf 05/2026)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "mercedes-benz.citan.108-cdi-1-5-diesel-55-kw-75-ps-6-gang-schaltgetriebe-fwd-auslauf-05-2026-nur-kastenwag.ice-diesel",
+      "make": "Mercedes-Benz",
+      "model": "Citan",
+      "variant": "108 CDI 1.5 Diesel 55 kW/75 PS (6-Gang-Schaltgetriebe, FWD; Auslauf 05/2026; nur Kastenwag",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
       ]
     },
     {
@@ -17464,6 +18735,148 @@
       ]
     },
     {
+      "config_id": "mercedes-benz.s-class.s-450-e-320-kw-435-ps-system-phev-3-0-i6-2999-ccm-240-kw-120-kw-e-motor-21-96-kwh-nut.rwd.phev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 450 e 320 kW/435 PS System (PHEV, 3.0 I6 2999 ccm 240 kW + 120 kW E-Motor, 21,96 kWh nut",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-580-e-4matic-430-kw-585-ps-system-phev-3-0-i6-2998-ccm-330-kw-120-kw-e-motor-21-96.awd.phev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 580 e 4MATIC 430 kW/585 PS System (PHEV, 3.0 I6 2998 ccm 330 kW + 120 kW E-Motor, 21,96",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-350-d-4matic-230-kw-313-ps-17-kw-boost-mhev-diesel-3-0-i6-9g-tronic-awd-facelift-2.mhev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 350 d 4MATIC 230 kW/313 PS + 17 kW Boost (MHEV Diesel 3.0 I6, 9G-TRONIC, AWD; Facelift 2",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-450-4matic-280-kw-381-ps-17-kw-boost-mhev-benzin-3-0-i6-9g-tronic-awd-facelift-202.mhev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 450 4MATIC 280 kW/381 PS + 17 kW Boost (MHEV Benzin 3.0 I6, 9G-TRONIC, AWD; Facelift 202",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-450-d-4matic-270-kw-367-ps-17-kw-boost-mhev-diesel-3-0-i6-9g-tronic-awd-facelift-2.mhev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 450 d 4MATIC 270 kW/367 PS + 17 kW Boost (MHEV Diesel 3.0 I6, 9G-TRONIC, AWD; Facelift 2",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-500-4matic-330-kw-449-ps-17-kw-boost-mhev-benzin-3-0-i6-9g-tronic-awd-facelift-202.mhev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 500 4MATIC 330 kW/449 PS + 17 kW Boost (MHEV Benzin 3.0 I6, 9G-TRONIC, AWD; Facelift 202",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.s-class.s-580-4matic-395-kw-537-ps-17-kw-boost-mhev-benzin-4-0-v8-9g-tronic-awd-facelift-202.mhev",
+      "make": "Mercedes-Benz",
+      "model": "S-Class",
+      "variant": "S 580 4MATIC 395 kW/537 PS + 17 kW Boost (MHEV Benzin 4.0 V8, 9G-TRONIC, AWD; Facelift 202",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev",
       "make": "Mercedes-Benz",
       "model": "Sprinter",
@@ -17935,6 +19348,26 @@
       "missing_de_fields": []
     },
     {
+      "config_id": "mitsubishi.outlander.plug-in-hybrid-2-4-4wd-225-kw-306-ps-system-100-kw-verbrenner-85-100-kw-e-motoren-22.awd.phev",
+      "make": "Mitsubishi",
+      "model": "Outlander",
+      "variant": "Plug-in Hybrid 2.4 4WD (225 kW/306 PS System, 100 kW Verbrenner + 85/100 kW E-Motoren, 22",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
       "config_id": "mitsubishi.space-star-mirage.space-star-1-2-mivec-52-kw-71-ps-5-gang-schaltgetriebe-fwd-auslaufmodell.ice-petrol",
       "make": "Mitsubishi",
       "model": "Space Star/Mirage",
@@ -18317,6 +19750,40 @@
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev",
+      "make": "Nissan",
+      "model": "Townstar",
+      "variant": "Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "nissan.townstar.kombi-evalia-1-3-dig-t-130-96-kw-130-ps-benzin-fwd-6-gang-manuell-7-stufen-dct.ice-petrol",
+      "make": "Nissan",
+      "model": "Townstar",
+      "variant": "Kombi/Evalia 1.3 DIG-T 130 (96 kW/130 PS, Benzin, FWD, 6-Gang manuell / 7-Stufen-DCT)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
     },
     {
       "config_id": "nissan.x-trail.t33.acenta-e-power.fwd.my2026.hev",
@@ -20645,6 +22112,62 @@
       ]
     },
     {
+      "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
+      "make": "Peugeot",
+      "model": "408",
+      "variant": "E- 58 kWh (MY26, BEV 157 kW/213 PS, FWD — Run-out: DE bestellbar 05–12/2026, nicht mehr ko",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "peugeot.408.plug-in-hybrid-240-e-dsc7-phev-system-177-kw-241-ps-1-6-132-kw-92-kw-e-motor-17-2-kw.phev",
+      "make": "Peugeot",
+      "model": "408",
+      "variant": "Plug-In Hybrid 240 e-DSC7 (PHEV, System 177 kW/241 PS, 1.6 132 kW + 92 kW E-Motor, 17,2 kW",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "peugeot.408.hybrid-145-e-dsc6-mhev-48v-system-107-kw-145-ps-1-2-100-kw-15-6-kw-e-motor.mhev",
+      "make": "Peugeot",
+      "model": "408",
+      "variant": "Hybrid 145 e-DSC6 (MHEV 48V, System 107 kW/145 PS, 1.2 100 kW + 15,6 kW E-Motor)",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
       "make": "Peugeot",
       "model": "5008 / E-5008",
@@ -20703,14 +22226,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "fuel_consumption_l_100km",
         "combustion_power_kw",
         "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "co2_wltp_gpkm"
       ]
     },
     {
@@ -20720,21 +22240,14 @@
       "variant": "STYLE HYBRID 145 e-DSC6",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "combustion_power_kw",
-        "co2_wltp_gpkm"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
@@ -20780,6 +22293,34 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
+    },
+    {
+      "config_id": "polestar.4.long-range-dual-motor-00-kw-5-ps-awd-9-kwh-nutzbar-performance-paket-ohne-eigene-antri.bev",
+      "make": "Polestar",
+      "model": "4",
+      "variant": "Long Range Dual Motor (00 kW/5 PS, AWD, 9 kWh nutzbar; Performance-Paket ohne eigene Antri",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "polestar.4.long-range-single-motor-rear-motor-200-kw-272-ps-rwd-9-kwh-nutzbar.bev",
+      "make": "Polestar",
+      "model": "4",
+      "variant": "Long Range Single Motor ('Rear Motor', 200 kW/272 PS, RWD, 9 kWh nutzbar)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "polestar.coup.live-page-undated.bev",
@@ -21225,6 +22766,88 @@
       ]
     },
     {
+      "config_id": "porsche.taycan.4s-340-kw-perf-380-kw-plus-lc-400-440-kw-awd-82-3-97-kwh-netto-1-gang-va-2-gang-h.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "4S (340 kW Perf / 380 kW Plus, LC 400/440 kW, AWD, 82,3/97 kWh netto, 1-Gang VA + 2-Gang H",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-300-kw-408-ps-rwd-82-3-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie, 300 kW/408 PS, RWD, 82,3 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "porsche.taycan.turbo-gt-580-kw-789-ps-lc-760-kw-1034-ps-awd-97-kwh-netto-weissach-paket-gleiche-leis.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo GT (580 kW/789 PS, LC 760 kW/1034 PS, AWD, 97 kWh netto; Weissach-Paket gleiche Leis",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "porsche.taycan.turbo-s-570-kw-775-ps-lc-700-kw-952-ps-awd-97-kwh-netto-1-gang-va-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Turbo S (570 kW/775 PS, LC 700 kW/952 PS, AWD, 97 kWh netto, 1-Gang VA + 2-Gang HA)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "make": "Porsche",
+      "model": "Taycan",
+      "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "renault.4-e-tech.evolution.fwd.bev",
       "make": "Renault",
       "model": "4 E-Tech",
@@ -21255,6 +22878,23 @@
       "missing_de_fields": [
         "de_eur_price"
       ]
+    },
+    {
+      "config_id": "renault.arkana.e-tech-full-hybrid-145-105-kw-143-ps-system-hev-1-6-69-kw-36-kw-e-motor-1-2-kwh-fwd.hev",
+      "make": "Renault",
+      "model": "Arkana",
+      "variant": "E-Tech Full Hybrid 145 (105 kW/143 PS System, HEV, 1.6 69 kW + 36 kW E-Motor, 1,2 kWh, FWD",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.austral.i-seit-2022.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
@@ -21698,6 +23338,131 @@
       ]
     },
     {
+      "config_id": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
+      "make": "Renault",
+      "model": "Espace",
+      "variant": "E-Tech Full Hybrid 200 (147 kW/200 PS System, HEV, 1.2 96 kW + 51 kW E-Motor, 2 kWh brutto",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.kangoo.blue-dci-115-85-kw-115-ps-diesel-1-5-6-gang-manuell-fwd.ice-diesel",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "Blue dCi 115 85 kW/115 PS (Diesel 1.5, 6-Gang-manuell, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo.blue-dci-115-edc-85-kw-115-ps-diesel-1-5-7-gang-automatik-edc-fwd.ice-diesel",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "Blue dCi 115 EDC 85 kW/115 PS (Diesel 1.5, 7-Gang-Automatik EDC, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo.blue-dci-95-70-kw-95-ps-diesel-1-5-6-gang-manuell-fwd.ice-diesel",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "Blue dCi 95 70 kW/95 PS (Diesel 1.5, 6-Gang-manuell, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo.tce-100-75-kw-100-ps-benzin-1-3-turbo-6-gang-manuell-fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "TCe 100 75 kW/100 PS (Benzin 1.3 Turbo, 6-Gang-manuell, FWD)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo.tce-130-96-kw-130-ps-benzin-1-3-turbo-6-gang-manuell-fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "TCe 130 96 kW/130 PS (Benzin 1.3 Turbo, 6-Gang-manuell, FWD)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo.tce-130-edc-96-kw-130-ps-benzin-1-3-turbo-7-gang-automatik-edc-fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "TCe 130 EDC 96 kW/130 PS (Benzin 1.3 Turbo, 7-Gang-Automatik EDC, FWD)",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
       "make": "Renault",
       "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
@@ -21758,15 +23523,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "co2_wltp_gpkm"
       ]
     },
     {
@@ -21776,21 +23537,14 @@
       "variant": "Esprit Alpine Full Hybrid E-Tech 200",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.rafale.i-seit-2024.hyper-hybrid-e-tech-4x4-300-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
@@ -22243,21 +23997,14 @@
       "variant": "Evolution Full Hybrid 160",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.symbioz.i.evolution-mild-hybrid-140.fwd.my2026.ice-petrol",
@@ -22266,18 +24013,14 @@
       "variant": "Evolution Mild Hybrid 140",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
-      "missing_de_fields": [
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.symbioz.i.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
@@ -22286,18 +24029,14 @@
       "variant": "Evolution Mild Hybrid 140 EDC",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "co2_wltp_gpkm"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
@@ -28148,6 +29887,44 @@
       ]
     },
     {
+      "config_id": "suzuki.s-cross.1-4-boosterjet-hybrid-81-kw-110-ps-mhev-48v-fwd-6-gang-schaltgetriebe-6-stufen-autom.mhev",
+      "make": "Suzuki",
+      "model": "S-Cross",
+      "variant": "1.4 BOOSTERJET HYBRID (81 kW/110 PS, MHEV 48V, FWD, 6-Gang-Schaltgetriebe / 6-Stufen-Autom",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "suzuki.s-cross.1-4-boosterjet-hybrid-allgrip-81-kw-110-ps-mhev-48v-awd-6-gang-schaltgetriebe-6-stuf.mhev",
+      "make": "Suzuki",
+      "model": "S-Cross",
+      "variant": "1.4 BOOSTERJET HYBRID ALLGRIP (81 kW/110 PS, MHEV 48V, AWD, 6-Gang-Schaltgetriebe / 6-Stuf",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "suzuki.swift.1-2-dualjet-hybrid-81-5mt-mhev.fwd.my2026.mhev",
       "make": "Suzuki",
       "model": "Swift",
@@ -29242,6 +31019,239 @@
       ]
     },
     {
+      "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "toyota.proace.city-1-2-turbo-81-kw-110-ps-benzin-6-gang-schaltgetriebe-fwd-kba-z-hlt-city-unter.ice-petrol",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City 1.2 Turbo 81 kW/110 PS (Benzin, 6-Gang-Schaltgetriebe, FWD; KBA zählt City unter )",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.proace.city-1-5-d-4d-75-kw-102-ps-diesel-6-gang-schaltgetriebe-fwd.ice-diesel",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City 1.5 D-4D 75 kW/102 PS (Diesel, 6-Gang-Schaltgetriebe, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.proace.city-1-5-d-4d-96-kw-130-ps-diesel-6-gang-schaltgetriebe-fwd.ice-diesel",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City 1.5 D-4D 96 kW/130 PS (Diesel, 6-Gang-Schaltgetriebe, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.proace.city-1-5-d-4d-96-kw-130-ps-diesel-8-stufen-automatikgetriebe-fwd.ice-diesel",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City 1.5 D-4D 96 kW/130 PS (Diesel, 8-Stufen-Automatikgetriebe, FWD)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.proace.city-electric-100-kw-136-ps-bev-50-kwh-stufenlose-automatik-fwd.bev",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.proace.2-0-d-4d-150-110-kw-150-ps-diesel-6mt-8at-fwd-run-out-10-2020-09-2025.ice-diesel",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "2.0 D-4D 150 110 kW/150 PS (Diesel, 6MT/8AT, FWD; Run-out 10/2020-09/2025)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.proace.2-2-d-4d-179-132-kw-179-ps-diesel-8-stufen-automatik-fwd-seit-09-2025-facelift.ice-diesel",
+      "make": "Toyota",
+      "model": "Proace",
+      "variant": "2.2 D-4D 179 132 kW/179 PS (Diesel, 8-Stufen-Automatik, FWD; seit 09/2025, Facelift)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.rav4.2-5-plug-in-hybrid-200-kw-272-ps-fwd-stufenlose-cvt-automatik-22-7-kwh-brutto-eaer-137.phev",
+      "make": "Toyota",
+      "model": "RAV4",
+      "variant": "2.5 Plug-in Hybrid 200 kW/272 PS (FWD, stufenlose CVT-Automatik, 22,7 kWh brutto, EAER 137",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.rav4.2-5-plug-in-hybrid-227-kw-309-ps-awd-i-awd-stufenlose-cvt-automatik-22-7-kwh-brutto-ea.phev",
+      "make": "Toyota",
+      "model": "RAV4",
+      "variant": "2.5 Plug-in Hybrid 227 kW/309 PS AWD-i (AWD, stufenlose CVT-Automatik, 22,7 kWh brutto, EA",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "toyota.rav4.2-5-hybrid-136-kw-185-ps-fwd-stufenlose-cvt-automatik-1-1-kwh-brutto-ab-06-2026.hev",
+      "make": "Toyota",
+      "model": "RAV4",
+      "variant": "2.5 Hybrid 136 kW/185 PS (FWD, stufenlose CVT-Automatik, 1,1 kWh brutto, ab 06/2026)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "toyota.rav4.2-5-hybrid-143-kw-194-ps-awd-i-awd-stufenlose-cvt-automatik-1-1-kwh-brutto-ab-06-2026.hev",
+      "make": "Toyota",
+      "model": "RAV4",
+      "variant": "2.5 Hybrid 143 kW/194 PS AWD-i (AWD, stufenlose CVT-Automatik, 1,1 kWh brutto, ab 06/2026)",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "toyota.yaris.yaris-iv-facelift-xp21-stand-oct-2026.active-1-5l-hybrid-e-cvt.unknown",
       "make": "Toyota",
       "model": "Yaris",
@@ -29384,6 +31394,54 @@
       ]
     },
     {
+      "config_id": "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
+      "make": "Toyota",
+      "model": "bZ4X",
+      "variant": "252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
       "config_id": "volkswagen.caddy.vw-ehybrid-110-kw-150-ps-6-gang-dsg-maxi-cargo-life-style-ab-09-2024.my2025.phev",
       "make": "Volkswagen",
       "model": "Caddy",
@@ -29456,6 +31514,60 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "volkswagen.crafter.vw-2-0-tdi-103-kw-140-ps-fwd-6-gang-8-gang-automatik-kasten-l3h2.ice-diesel",
+      "make": "Volkswagen",
+      "model": "Crafter",
+      "variant": "VW 2.0 TDI 103 kW/140 PS (FWD, 6-Gang / 8-Gang-Automatik, Kasten L3H2)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "volkswagen.crafter.vw-2-0-tdi-120-kw-163-ps-heckantrieb-single-zwilling-6-gang-8-gang-automatik-kasten.rwd.ice-diesel",
+      "make": "Volkswagen",
+      "model": "Crafter",
+      "variant": "VW 2.0 TDI 120 kW/163 PS (Heckantrieb Single/Zwilling, 6-Gang / 8-Gang-Automatik, Kasten",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "volkswagen.crafter.vw-2-0-tdi-130-kw-177-ps-fwd-6-gang-8-gang-4motion-8-gang-kasten-l3h2.awd.ice-diesel",
+      "make": "Volkswagen",
+      "model": "Crafter",
+      "variant": "VW 2.0 TDI 130 kW/177 PS (FWD 6-Gang/8-Gang + 4MOTION 8-Gang, Kasten L3H2)",
+      "powertrain": "ICE Diesel",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
       ]
     },
     {
@@ -32447,6 +34559,65 @@
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "volvo.60-series-s60-v60.v60-t6-awd-plug-in-hybrid-257-kw-350-ps-system-1969-cm3-benziner-186-kw-107-kw-e-motor.phev",
+      "make": "Volvo",
+      "model": "60 Series (S60/V60)",
+      "variant": "V60 T6 AWD Plug-in Hybrid 257 kW/350 PS System (1969 cm3 Benziner 186 kW + 107 kW E-Motor",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "volvo.60-series-s60-v60.v60-t8-awd-plug-in-hybrid-335-kw-455-ps-system-1969-cm3-benziner-228-kw-107-kw-e-motor.phev",
+      "make": "Volvo",
+      "model": "60 Series (S60/V60)",
+      "variant": "V60 T8 AWD Plug-in Hybrid 335 kW/455 PS System (1969 cm3 Benziner 228 kW + 107 kW E-Motor",
+      "powertrain": "PHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "volvo.60-series-s60-v60.v60-b4-145-kw-197-ps-mhev-48v-benzin-2-0-1969-cm3-fwd-mild-hybrid-essential-ab-47-990.mhev",
+      "make": "Volvo",
+      "model": "60 Series (S60/V60)",
+      "variant": "V60 B4 145 kW/197 PS (MHEV 48V Benzin, 2.0 1969 cm3, FWD; Mild-Hybrid; Essential ab 47.990",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
     },
     {
       "config_id": "volvo.ex30.p3-electric-110-kw-150-ps-51-kwh-nominal-rwd.my2027.bev",
