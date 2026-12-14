@@ -193,6 +193,10 @@ details { margin-top: 14px; }
 summary { cursor: pointer; font-weight: 600; }
 a { color: var(--accent); }
 :root[data-theme="light"] a, :root[data-theme="office"] a { color: var(--accent-d); }
+.brand-name { display: inline-flex; align-items: center; gap: 5px; }
+.brand-logo { width: 20px; height: 20px; object-fit: contain; flex: 0 0 20px; vertical-align: middle; box-sizing: border-box; padding: 2px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.make-picker { display: flex; align-items: center; gap: 7px; }
+.make-picker select { flex: 1; }
 
 /* ── dock ────────────────────────────────────────────── */
 .dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; display: flex; gap: 8px; padding: 7px 9px;
