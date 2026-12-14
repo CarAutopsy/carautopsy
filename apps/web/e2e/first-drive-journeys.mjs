@@ -12,7 +12,8 @@ const DOLPHIN = "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev";
 const G6 = "xpeng.g6.oct-2026-facelift.rwd-standard-range.bev";
 const P7 = "xpeng.p7-plus.oct-2026.rwd-long-range.bev";
 const OMODA = "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev";
-const JAECOO = "jaecoo.5.bev.bev";
+// any config the gateway blocks for a missing drivetrain (was jaecoo.5.bev.bev, folded by R-INT-037)
+let JAECOO = "jaecoo.5.bev.bev";
 const results = [];
 let failures = 0;
 
@@ -24,6 +25,7 @@ const page = await ctx.newPage();
 const api = [];
 page.on("response", (r) => { if (r.url().includes("/api/shadow/")) api.push(`${r.request().method()} ${new URL(r.url()).pathname.replace(/[0-9a-f]{64}/, "<sha>")} ${r.status()}`); });
 const configs = await (await ctx.request.get(base + "/api/shadow/configs")).json();
+JAECOO = ((configs.items || configs).find((i) => i.blocker && /drivetrain/.test(i.blocker)) || {}).inventory_config_id || JAECOO;
 const catalogue = configs.items, latestYear = Number(String(configs.as_of ?? "2026").slice(0, 4));
 const byId = Object.fromEntries(catalogue.map((i) => [i.inventory_config_id, i]));
 // Years a configuration is offered in, newest first (mirrors src/app/vehicle-selection.ts: merged rows carry a span).
@@ -101,7 +103,7 @@ await step("14-xpeng-g6-AT-operator-values", figures, async () => { await choose
 await step("15-xpeng-p7-DE-operator-values", figures, async () => { await choose(P7, "DE"); await set("own_weight_kg", 2100); await set("continuous_power_kw", 110); return calculate(); });
 await step("16-omoda5-DE-derived-power-calculates", (r) => figures(r) && /^derived: .*unverified/.test(r.label), async () => { await choose(OMODA, "DE"); return { label: byId[OMODA].derived?.electric_continuous_power_kw ?? "", ...(await calculate()) }; });
 await step("17-omoda5-DE-operator-values", figures, async () => { await choose(OMODA, "DE"); await set("own_weight_kg", 1785); await set("continuous_power_kw", 67); return calculate(); });
-await step("18-jaecoo5-blocker-visible", (r) => /drivetrain/.test(r.blocker) && r.noForm, async () => { await choose(JAECOO, "DE"); return { blocker: await page.locator("[data-testid=blocker]").innerText(), noForm: (await page.locator("[data-testid=inputs]").count()) === 0 }; });
+await step("18-blocked-config-blocker-visible", (r) => /drivetrain/.test(r.blocker) && r.noForm, async () => { await choose(JAECOO, "DE"); return { blocker: await page.locator("[data-testid=blocker]").innerText(), noForm: (await page.locator("[data-testid=inputs]").count()) === 0 }; });
 await step("19-report-a4-matches-page", (r) => r.pages === 1 && r.match.every(Boolean) && r.a4, async () => {
   await choose(MY); const r = await calculate(); const rp = await ctx.newPage(); await rp.goto(base + r.report);
   const text = await rp.innerText("body"); const file = path.join(out, "report-modely-AT.pdf");
