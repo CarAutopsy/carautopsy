@@ -479,6 +479,11 @@
       "atto2_fwd_to_rwd": 1,
       "powertrain_corrected": 3
     },
+    "r_int_040": {
+      "present": true,
+      "drivetrain_filled": 1,
+      "powertrain_corrected": 1
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
@@ -56575,7 +56580,7 @@
       "variant": "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
       "trim": null,
       "model_year": 2026,
-      "powertrain": "BEV",
+      "powertrain": "MHEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
@@ -56610,7 +56615,9 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-040: powertrain corrected BEV->MHEV (Mild Hybrid 140, 1,199 ccm)"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "HIDDEN_SHELL",
       "completeness_score": 10,
@@ -61158,7 +61165,7 @@
       "trim": "alle Trims (POP, ICON, LA PRIMA, SPORT)",
       "model_year": null,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -61274,7 +61281,10 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "drivetrain_provenance": "derived:R-INT-040:fiat.600e siblings state FWD",
+      "drivetrain_confidence": "derived",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.600.street-limitierte-sonderedition-1-2-turbo-100.ice-petrol",
