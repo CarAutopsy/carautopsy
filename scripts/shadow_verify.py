@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Verify a running shadow demo from the owner's machine (Windows, Linux, macOS): exact engine pin, inventory digest, Tesla catalogue,
 and one live calculation that must reproduce the recorded FIRST FOUR figure. Exit code 0 only if every check passes. Standard library only."""
 import argparse, json, sys, urllib.error, urllib.request
@@ -44,7 +44,14 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # trim; no config_id lost (old ids in merged_from), no verified value changed outside the
 # R5 consolidation, Tesla baseline intact (26). DB bytes change on every consolidator run
 # via ingestion_runs.run_id.
-INVENTORY = "2a9d4d16a1a8313f07077223105755e8f00e131faacf9bd68633b1eff0b3b4a6"  # R-INT-031
+INVENTORY = "9f2a3e50eb1d23e52d0d1cc5476e18623328886ee393edb49dc7ed6bc01e84e5"  # R-INT-032
+# Re-pinned 2026-12-14 for R-INT-032 (Renault line-up AT from the official price lists,
+# round 9): 14 overlapping Renault rows folded into canonical price-list configs, 23 created,
+# 10 unmatched rows kept as market_status historical, 34 AT list-price observations across 12
+# models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
+# config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
+# every consolidator run via ingestion_runs.run_id.
+INVENTORY = "9f2a3e50eb1d23e52d0d1cc5476e18623328886ee393edb49dc7ed6bc01e84e5"  # R-INT-032
 
 
 def get(url):

@@ -156,7 +156,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.scenic.etech.220-long-range-iconic.json"
+        "catalog:renault.scenic.etech.220-long-range-iconic.json",
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

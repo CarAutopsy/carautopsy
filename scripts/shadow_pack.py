@@ -31,7 +31,7 @@ GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canoni
 # Pilot mode (owner 2026-12-13/14): every gross LIST price basis the ledger uses is promoted, not only the four
 # canonical names above; promotions, dealer observations and net prices stay raw. A month-only date counts as the
 # first of that month and an undated list price as the snapshot date AS_OF; both are labelled in offer_label.
-PROMO_OR_OBSERVED = ("historical", "promo", "observed", "netto", "net_", "leasing", "lager", "dealer", "haendler", "händler")
+PROMO_OR_OBSERVED = ("superseded", "historical", "promo", "observed", "netto", "net_", "leasing", "lager", "dealer", "haendler", "händler")
 
 
 def list_price_basis(basis):
