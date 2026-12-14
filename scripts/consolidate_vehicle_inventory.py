@@ -4606,6 +4606,84 @@ def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     print("R-INT-038 agent fills:", stats)
     return stats
 
+
+# -- R-INT-039: derived drivetrains, BYD Atto 2 correction, powertrain fixes (owner 2026-12-14) --
+# (1) Drivetrain for configs with none (gap only, never overwrite): the e Vitara ALLGRIP-e
+# token is AWD; the single-motor Opel/Peugeot EV rows follow their FWD siblings.
+# (2) The BYD Atto 2 BEV is rear-driven; R-INT-038 rejected the agent's FWD fill, and an
+# existing FWD value is corrected to RWD with the old value recorded in evidence_flags.
+# (3) Powertrain corrections so mislabelled rows leave the BEV lists: the Yaris Cross
+# Teamplayer 1.5L Hybrid is HEV, the Sandero MY26 AT-lineup row is ICE, and any XPeng
+# config tagged EREV in its id/variant is EREV.
+R_INT_039_DRIVETRAIN = {
+    "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026."
+    "e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev": ("AWD", "allgrip-e-token"),
+    "opel.corsa.electric-long-range.bev": ("FWD", "siblings-state-fwd"),
+    "opel.astra.electric-gs.bev": ("FWD", "siblings-state-fwd"),
+    "opel.grandland.electric-long-range-97-kwh-gs.bev": ("FWD", "siblings-state-fwd"),
+    "peugeot.3008.e-210-gt.bev": ("FWD", "siblings-state-fwd"),
+    "peugeot.5008.e-230-long-range-gt-exclusive.bev": ("FWD", "siblings-state-fwd"),
+}
+
+R_INT_039_POWERTRAIN = {
+    "toyota.yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev."
+    "yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev.bev":
+        ("HEV", "id-and-variant-state-1-5l-hybrid"),
+    "dacia.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net."
+    "sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.bev":
+        ("ICE", "at-lineup-row-is-tce-ice"),
+}
+
+
+def _r_int_039_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
+
+def r_int_039_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"drivetrain_filled": 0, "atto2_fwd_to_rwd": 0, "powertrain_corrected": 0}
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for cid, (dt, ev) in R_INT_039_DRIVETRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("drivetrain"):
+            continue  # gap only: an existing value is never overwritten
+        c["drivetrain"] = dt
+        c["drivetrain_provenance"] = "derived:R-INT-039:" + ev
+        c["drivetrain_confidence"] = "derived"
+        c["drivetrain_needs_research"] = True
+        stats["drivetrain_filled"] += 1
+    for c in inventory["configurations"]:
+        if c["config_id"].startswith("byd.atto-2.") and c.get("drivetrain") == "FWD":
+            c["drivetrain"] = "RWD"
+            c["drivetrain_provenance"] = "derived:R-INT-039:byd-atto-2-rear-driven"
+            c["drivetrain_confidence"] = "derived"
+            c["drivetrain_needs_research"] = True
+            _r_int_039_flag(c, "R-INT-039: drivetrain corrected FWD->RWD "
+                               "(BYD Atto 2 is rear-driven; R-INT-038 rejected the agent FWD)")
+            stats["atto2_fwd_to_rwd"] += 1
+    for cid, (pt, ev) in R_INT_039_POWERTRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_039_flag(c, "R-INT-039: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
+    for c in inventory["configurations"]:
+        if c.get("make_slug") != "xpeng" or c.get("powertrain") == "EREV":
+            continue
+        if "erev" not in c["config_id"].lower() and "erev" not in str(c.get("variant") or "").lower():
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = "EREV"
+        _r_int_039_flag(c, "R-INT-039: powertrain corrected %s->EREV (tagged EREV in id/variant)" % old)
+        stats["powertrain_corrected"] += 1
+    inventory["summary"]["r_int_039"] = {"present": True, **stats}
+    print("R-INT-039 drivetrains/powertrains:", stats)
+    return stats
+
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6652,6 +6730,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 
     # R-INT-038: one-pass gap fill from vetted agent research (labelled, needs_research).
     r_int_038_integrate(inventory)
+
+    # R-INT-039: derived drivetrains for gap configs, BYD Atto 2 FWD->RWD correction and
+    # powertrain fixes (HEV/ICE/EREV) so mislabelled rows leave the BEV lists.
+    r_int_039_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

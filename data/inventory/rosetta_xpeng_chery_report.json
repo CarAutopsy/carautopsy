@@ -2896,7 +2896,7 @@
       "model": "L03 (D03V)",
       "generation": null,
       "variant": "PowerX Long Range (EREV)",
-      "powertrain": "BEV",
+      "powertrain": "EREV",
       "completeness_score": 45,
       "specs": {
         "battery_gross_kwh": 37.2
@@ -2915,7 +2915,9 @@
         }
       ],
       "conflicts": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-039: powertrain corrected BEV->EREV (tagged EREV in id/variant)"
+      ],
       "identifiers_count": 0
     },
     {
