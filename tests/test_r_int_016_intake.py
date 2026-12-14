@@ -27,12 +27,24 @@ class RInt016IntakeTests(unittest.TestCase):
         cls.staged = json.loads(STAGED_PATH.read_text(encoding="utf-8"))
         cls.is_public = cls.inv.get("nexus_scope") == "PUBLIC_ONLY"
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.merged = {}
+        for c in cls.inv["configurations"]:
+            for m in (c.get("merged_from") or []):
+                cls.merged[m] = c["config_id"]
         cls.conn = sqlite3.connect(str(DB_PATH))
 
     @classmethod
     def tearDownClass(cls) -> None:
         if hasattr(cls, "conn"):
             cls.conn.close()
+
+    def _resolve(self, cid: str):
+        # R-INT-031 folded the overlapping Renault 5 rows into canonical trims; the old
+        # ids stay resolvable via merged_from.
+        if cid in self.by_id:
+            return self.by_id[cid]
+        surv = self.merged.get(cid)
+        return self.by_id.get(surv) if surv else None
 
     def test_p1_austrian_hard_boundary_fields_remain_null(self) -> None:
         for cid in (
@@ -93,7 +105,9 @@ class RInt016IntakeTests(unittest.TestCase):
             expected_gvw["nissan.leaf-gen-3-ze2a-ab-03-2026-current-vs-gen-2-ze1-discontinued.leaf-gen-3-ze2a-engage-52-kwh-at-2026.bev"] = 2305.0
 
         for cid, gvw in expected_gvw.items():
-            self.assertEqual(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), gvw, cid)
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
+            self.assertEqual(cfg["specs"].get("gross_vehicle_weight_kg"), gvw, cid)
 
         expected_de_uvp = {
             "volkswagen.id-3.id-3-neo-trend.rwd.bev": 33995.0,
@@ -114,7 +128,9 @@ class RInt016IntakeTests(unittest.TestCase):
             "citroen.c3-aircross.elektro-113ps-extended-range.bev": 30840.0,
         }
         for cid, price in expected_de_uvp.items():
-            de_prices = [m["price_value"] for m in self.by_id[cid]["market_observations"] if m.get("market") == "DE"]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
+            de_prices = [m["price_value"] for m in cfg["market_observations"] if m.get("market") == "DE"]
             self.assertIn(price, de_prices, cid)
 
         tiers = self.matrix.get("counts_by_tier") or {}

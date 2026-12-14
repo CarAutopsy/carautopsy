@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 458,
+    "total_entries": 450,
     "by_market": {
-      "AT": 173,
-      "DE": 285
+      "AT": 169,
+      "DE": 281
     },
     "by_missing_count": {
-      "1": 283,
-      "2": 175
+      "1": 276,
+      "2": 174
     },
-    "one_field_away": 283,
-    "two_fields_away": 175
+    "one_field_away": 276,
+    "two_fields_away": 174
   },
   "at_near_ready": [
     {
@@ -304,81 +304,6 @@
       "make": "Renault",
       "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
       "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.standard.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -2852,38 +2777,6 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
@@ -5474,10 +5367,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+      "config_id": "renault.r5.iconic-five-150-ps-comfort-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "5 E-Tech Electric 150 PS comfort range Techno",
+      "variant": "Iconic Five 150 PS comfort range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -5499,10 +5392,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+      "config_id": "renault.r5.roland-garros-150-ps-comfort-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Electric 150 Comfort Range (52 kWh) Techno",
+      "variant": "Roland Garros 150 PS comfort range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -5524,110 +5417,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "config_id": "renault.r5.techno-120-ps-urban-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Roland Garros E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.standard.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
+      "variant": "Techno 120 PS urban range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -13004,81 +12797,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.standard.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
       "make": "Renault",
       "model": "Scenic E-Tech",
@@ -15879,10 +15597,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+      "config_id": "renault.r5.iconic-five-150-ps-comfort-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "5 E-Tech Electric 150 PS comfort range Techno",
+      "variant": "Iconic Five 150 PS comfort range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -15904,10 +15622,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+      "config_id": "renault.r5.roland-garros-150-ps-comfort-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Electric 150 Comfort Range (52 kWh) Techno",
+      "variant": "Roland Garros 150 PS comfort range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -15929,110 +15647,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "config_id": "renault.r5.techno-120-ps-urban-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Roland Garros E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.standard.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
+      "variant": "Techno 120 PS urban range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -20056,38 +19674,6 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P2"
     },

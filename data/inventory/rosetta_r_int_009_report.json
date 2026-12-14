@@ -20,21 +20,21 @@
     "OpenCode": 12
   },
   "tco_readiness_summary": {
-    "total": 1795,
+    "total": 1787,
     "counts_by_segment": {
-      "European commercial": 1601,
+      "European commercial": 1593,
       "Historical research": 183,
       "Non-European research": 11
     },
     "counts_by_tier": {
       "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-      "PARTIAL_MISSING_STATUTORY_FIELDS": 1230,
-      "TCO_READY_AT": 82,
-      "TCO_READY_AT_AND_DE": 30,
-      "TCO_READY_DE": 259
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 1225,
+      "TCO_READY_AT": 80,
+      "TCO_READY_AT_AND_DE": 31,
+      "TCO_READY_DE": 257
     },
     "tco_ready_by_powertrain": {
-      "BEV": 213,
+      "BEV": 210,
       "HEV": 22,
       "ICE": 2,
       "ICE Diesel": 39,
@@ -48,7 +48,7 @@
       "DE": 3
     },
     "config_ids": [
-      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
       "kia.ev3.sv.air-standard-range.suv.my2027.bev",
       "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
       "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",

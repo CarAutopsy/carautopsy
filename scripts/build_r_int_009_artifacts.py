@@ -87,7 +87,9 @@ GEMINI_ASIA_EU_TARGETS = frozenset({
 })
 
 EV_TCO_SCENARIO_TARGETS: list[tuple[str, str, str]] = [
-    ("renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev", "AT", "Renault 5 E-Tech Techno (AT)"),
+    # R-INT-031: the Renault 5 rows folded into canonical trims; the Techno 150 scenario
+    # target follows the surviving canonical row (same hardware, same AT list price).
+    ("renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev", "AT", "Renault 5 E-Tech Techno (AT)"),
     ("kia.ev3.sv.air-standard-range.suv.my2027.bev", "AT", "Kia EV3 Air Standard Range (AT)"),
     ("volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev", "AT", "VW ID.3 Style 79 kWh (AT)"),
     ("renault.scenic.i.iconic-220-long-range.suv.my2026.bev", "AT", "Renault Scenic E-Tech Iconic 220 (AT)"),

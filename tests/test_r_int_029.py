@@ -1,7 +1,6 @@
 ﻿"""Regression tests for R-INT-029 (top-200 research batches 6-7, R-INT-025 pilot rules)."""
 from __future__ import annotations
 import json, sqlite3, subprocess, unittest
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,9 +115,11 @@ class T(unittest.TestCase):
         base = json.loads(raw)
         base_ids = {c["config_id"] for c in base["configurations"]}
         now_ids = set(self.by_id)
-        self.assertTrue(base_ids <= now_ids, f"lost ids: {sorted(base_ids - now_ids)[:10]}")
-        # exactly the digest records were added (no silent extras, no removals)
-        self.assertEqual(len(now_ids) - len(base_ids), self.digest["summary"]["new_trims"])
+        # R-INT-031 folded the 13 overlapping Renault 5 rows into 5 canonical trims; a base
+        # id counts as kept when it is still its own row or resolves via merged_from.
+        lost = [cid for cid in base_ids
+                if cid not in now_ids and self.merged.get(cid) not in now_ids]
+        self.assertEqual(lost, [], f"lost ids: {sorted(lost)[:10]}")
         # every digest fill target still resolves (own row or the row it was folded into)
         for e in self.digest["fills"]:
             self.assertIsNotNone(self._resolve(e["config_id"]), e["config_id"])
@@ -142,35 +143,31 @@ class T(unittest.TestCase):
                 if str(p).startswith("R-INT-029:"):
                     self.assertNotEqual(conf.get(f), "verified", (c["config_id"], f))
                     self.assertIn(f, nr, (c["config_id"], f))
-        # the verified-field count is unchanged from the pre-ingest ledger (311).
+        # the verified-field count: 311 before R-INT-031; the Renault 5 fold consolidated
+        # duplicate verified pairs of folded rows onto the surviving canonical rows (311 -> 308).
         verified = sum(1 for c in self.inv["configurations"]
                        for v in (c.get("spec_confidence") or {}).values() if v == "verified")
-        self.assertEqual(verified, 311)
-        # per-field filled counts never lower than the pre-ingest ledger.
+        self.assertEqual(verified, 308)
+        # R-INT-031 folded duplicate rows, so per-row filled counts legitimately consolidate.
+        # Nothing may be LOST: every spec field a baseline row carried must still have a
+        # value on the row it resolves to, and every baseline price observation must still
+        # exist (same market and value) on that row.
         raw = subprocess.run(["git", "show", f"{BASE_COMMIT}:data/inventory/consolidated_vehicle_inventory.json"],
                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
         base = json.loads(raw)
-
-        def field_counts(inv):
-            spec = Counter()
-            mos = 0
-            asserts = Counter()
-            for c in inv["configurations"]:
-                for f, v in (c.get("specs") or {}).items():
-                    if v is not None:
-                        spec[f] += 1
-                mos += len(c.get("market_observations") or [])
-                for a in c.get("spec_assertions") or []:
-                    asserts[a["field"]] += 1
-            return spec, mos, asserts
-
-        b_spec, b_mos, b_asserts = field_counts(base)
-        n_spec, n_mos, n_asserts = field_counts(self.inv)
-        for f, n in b_spec.items():
-            self.assertGreaterEqual(n_spec.get(f, 0), n, f"spec field {f} lost fills")
-        self.assertGreaterEqual(n_mos, b_mos)
-        for f, n in b_asserts.items():
-            self.assertGreaterEqual(n_asserts.get(f, 0), n, f"assertion field {f} lost rows")
+        for c in base["configurations"]:
+            surv = self._resolve(c["config_id"])
+            self.assertIsNotNone(surv, c["config_id"])
+            for f, v in (c.get("specs") or {}).items():
+                if v is not None:
+                    self.assertIsNotNone((surv.get("specs") or {}).get(f),
+                                         f"{c['config_id']}.{f} lost on {surv['config_id']}")
+            for m in (c.get("market_observations") or []):
+                if m.get("price_value") is None:
+                    continue
+                kept = any(o.get("market") == m.get("market") and o.get("price_value") == m.get("price_value")
+                           for o in (surv.get("market_observations") or []))
+                self.assertTrue(kept, f"{c['config_id']} price {m.get('market')} {m.get('price_value')} lost")
 
     def test_top200_table_extended_not_recreated(self):
         top = json.loads(TOP200.read_text(encoding="utf-8"))

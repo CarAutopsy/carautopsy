@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1795,
+  "total_configurations": 1787,
   "counts_by_segment": {
-    "European commercial": 1601,
+    "European commercial": 1593,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1230,
-    "TCO_READY_AT": 82,
-    "TCO_READY_AT_AND_DE": 30,
-    "TCO_READY_DE": 259
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1225,
+    "TCO_READY_AT": 80,
+    "TCO_READY_AT_AND_DE": 31,
+    "TCO_READY_DE": 257
   },
   "tco_ready_by_powertrain": {
-    "BEV": 213,
+    "BEV": 210,
     "HEV": 22,
     "ICE": 2,
     "ICE Diesel": 39,
@@ -23687,26 +23687,10 @@
       ]
     },
     {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "config_id": "renault.r5.evolution-120-ps-urban-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": true,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "variant": "Evolution 120 PS urban range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "TCO_READY_AT_AND_DE",
@@ -23717,194 +23701,66 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
+      "config_id": "renault.r5.iconic-five-150-ps-comfort-range.fwd.my2026.bev",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "variant": "Iconic Five 150 PS comfort range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r5.roland-garros-150-ps-comfort-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Roland Garros 150 PS comfort range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r5.techno-120-ps-urban-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Techno 120 PS urban range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Techno 150 PS comfort range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
+      "scenario_verified": true,
+      "missing_at_fields": [],
       "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Roland Garros E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "5 E-Tech Electric 150 PS comfort range Techno",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.standard.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Electric 150 Comfort Range (52 kWh) Techno",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.r5.evolution-120-ps-urban-range-my26.unknown",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Evolution 120 PS urban range (MY26)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.r5.techno-120-ps-urban-range-my26.unknown",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno 120 PS urban range (MY26)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown",
-      "make": "Renault",
-      "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 PS comfort range (MY26, 52 kWh)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
     },
     {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",

@@ -75,8 +75,10 @@ class T(unittest.TestCase):
         for e in self.digest["configs"]:
             self.assertIsNotNone(self._resolve(e["config_id"]), e["config_id"])
         # JSON and SQLite agree; Tesla baseline intact. R-INT-026 itself added/removed no
-        # configuration; the ledger total reflects the later R-INT-028/029 top-200 ingests (1795 rows).
-        self.assertEqual(len(self.inv["configurations"]), 1795)
+        # configuration; the ledger total reflects the later R-INT-028/029 top-200 ingests
+        # and the R-INT-031 Renault 5 fold (13 overlapping R5 rows -> 5 canonical trims,
+        # 1795 -> 1787).
+        self.assertEqual(len(self.inv["configurations"]), 1787)
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
         try:
             db_ids = {r[0] for r in conn.execute("SELECT config_id FROM configurations")}

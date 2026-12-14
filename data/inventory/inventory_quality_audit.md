@@ -1,6 +1,6 @@
 # CarAutopsy Inventory & SQLite Quality Audit
 
-- Generated: `2026-12-14T02:51:09Z`
+- Generated: `2026-12-14T05:07:00Z`
 - Scope: `PUBLIC_ONLY`
 - Clean: **True**
 - Critical failures: **0**
@@ -11,8 +11,8 @@
 | Zero null-to-zero coercions | critical | ✅ PASS | All audited spec fields and price values are strictly positive or null |
 | Currency distribution | report | ✅ PASS | Currency counts across all market observations |
 | Multi-currency consistency | critical | ✅ PASS | CN domestic observations are CNY and no EXEED / Chery MSRP value is mislabeled EUR |
-| Duplicate identity & slug checks | critical | ✅ PASS | 0 duplicate config_ids across 1795 configurations |
-| Coexisting (5-tuple) records | report | ℹ️ INFO | 9 intentional coexisting 5-tuple group(s) reported |
+| Duplicate identity & slug checks | critical | ✅ PASS | 0 duplicate config_ids across 1787 configurations |
+| Coexisting (5-tuple) records | report | ℹ️ INFO | 7 intentional coexisting 5-tuple group(s) reported |
 | Tesla Model 3 Highland vs Pre-Highland | critical | ✅ PASS | Highland and Pre-Highland remain distinct records |
 | XPeng P7 (Original) vs P7+ | critical | ✅ PASS | P7 (Original) and P7+ remain distinct model records |
 | XPeng L03 EREV vs BEV | critical | ✅ PASS | L03 EREV and BEV remain distinct powertrain records |
@@ -26,7 +26,7 @@
 
 ### Currency distribution — `PASS`
 
-- EUR: 1445
+- EUR: 1449
 - CNY: 10
 - SEK: 3
 - CHF: 2
@@ -43,12 +43,6 @@
 - ('renault', 'austral', 'Evolution Mild Hybrid 150 Automatik', 'I (seit 2022)', 'ICE Petrol') (2 records):
 -   - renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.fwd.ice-petrol -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': None, 'trim': 'Evolution'}
 -   - renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.ice-petrol -> {'drivetrain': None, 'body_style': None, 'model_year': None, 'trim': 'Evolution'}
-- ('renault', 'r5', 'Evolution E-Tech elektrisch 120 Urban Range', 'I (E-Tech elektrisch, seit 2024)', 'BEV') (2 records):
--   - renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': None, 'trim': 'Evolution'}
--   - renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': 2026, 'trim': 'Evolution'}
-- ('renault', 'r5', 'Techno E-Tech elektrisch 150 Comfort Range', 'I (E-Tech elektrisch, seit 2024)', 'BEV') (2 records):
--   - renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': None, 'trim': 'Techno'}
--   - renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': 2026, 'trim': 'Techno'}
 - ('renault', 'rafale', 'Techno Full Hybrid E-Tech 200', 'I (seit 2024)', 'ICE Petrol') (2 records):
 -   - renault.rafale.i-seit-2024.techno-full-hybrid-e-tech-200.fwd.ice-petrol -> {'drivetrain': 'FWD', 'body_style': None, 'model_year': None, 'trim': 'Techno'}
 -   - renault.rafale.i-seit-2024.techno-full-hybrid-e-tech-200.ice-petrol -> {'drivetrain': None, 'body_style': None, 'model_year': None, 'trim': 'Techno'}
@@ -87,8 +81,8 @@
 
 - manufacturers: 55
 - models: 380
-- configurations: 1795
-- market_observations: 1462
+- configurations: 1787
+- market_observations: 1466
 - conflicts: 118
 - quarantine_notices: 630
 - family_gaps: 1

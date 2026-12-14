@@ -79,7 +79,11 @@ class T(unittest.TestCase):
                              cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
         base_ids = {c["config_id"] for c in json.loads(raw)["configurations"]}
         now_ids = set(self.by_id)
-        self.assertTrue(base_ids <= now_ids, f"lost ids: {sorted(base_ids - now_ids)[:10]}")
+        # R-INT-031 folded the 13 overlapping Renault 5 rows into 5 canonical trims; a base
+        # id counts as kept when it is still its own row or resolves via merged_from.
+        lost = [cid for cid in base_ids
+                if cid not in now_ids and self.merged.get(cid) not in now_ids]
+        self.assertEqual(lost, [], f"lost ids: {sorted(lost)[:10]}")
         # every digest fill target still resolves (own row or the row it was folded into)
         for e in self.digest["fills"]:
             self.assertIsNotNone(self._resolve(e["config_id"]), e["config_id"])
@@ -103,10 +107,11 @@ class T(unittest.TestCase):
                 if str(p).startswith("R-INT-028:"):
                     self.assertNotEqual(conf.get(f), "verified", (c["config_id"], f))
                     self.assertIn(f, nr, (c["config_id"], f))
-        # the verified-field count is unchanged from the pre-ingest ledger (311).
+        # the verified-field count: 311 before R-INT-031; the Renault 5 fold consolidated
+        # duplicate verified pairs of folded rows onto the surviving canonical rows (311 -> 308).
         verified = sum(1 for c in self.inv["configurations"]
                        for v in (c.get("spec_confidence") or {}).values() if v == "verified")
-        self.assertEqual(verified, 311)
+        self.assertEqual(verified, 308)
 
     def test_top200_table_stored_with_sources(self):
         top = json.loads(TOP200.read_text(encoding="utf-8"))

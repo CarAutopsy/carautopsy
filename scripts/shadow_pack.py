@@ -28,6 +28,39 @@ MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO", "RENAULT", "SKODA", "VOLKSW
 # One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
 # JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
+# Pilot mode (owner 2026-12-13/14): every gross LIST price basis the ledger uses is promoted, not only the four
+# canonical names above; promotions, dealer observations and net prices stay raw. A month-only date counts as the
+# first of that month and an undated list price as the snapshot date AS_OF; both are labelled in offer_label.
+PROMO_OR_OBSERVED = ("promo", "observed", "netto", "net_", "leasing", "lager", "dealer", "haendler", "händler")
+
+
+def list_price_basis(basis):
+    """Return a label for a promotable gross list-price basis, or None to keep it raw."""
+    if not basis:
+        return None
+    b = str(basis).strip()
+    lb = b.lower()
+    if b in GROSS_LIST:
+        return b
+    if any(t in lb for t in PROMO_OR_OBSERVED):
+        return None
+    if lb in ("ab", "starting_from") or lb.startswith("ab "):
+        return "from_price"
+    if lb == "list" or any(t in lb for t in ("uvp", "upe", "richtpreis", "listenpreis", "list_price", "listprice", "kaufpreis")):
+        return b
+    return None
+
+
+def offer_day(d):
+    """(ISO day, date label) for an observation date: exact day, month -> first of month, missing -> AS_OF."""
+    if exact_day(d):
+        return d, "day"
+    if d and len(str(d)) == 7:
+        try:
+            return date.fromisoformat(f"{d}-01").isoformat(), "month"
+        except ValueError:
+            pass
+    return AS_OF.isoformat(), "undated"
 FIELDS = (("at_own_weight_kg", "dimensions.own_weight_kg", 1, "kg"),
           ("gross_vehicle_weight_kg", "dimensions.max_permissible_mass_kg", 1, "kg"),
           ("electric_continuous_power_kw", "performance.electric_motor_continuous_power_w", 1000, "W"),
@@ -142,12 +175,15 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
             n_assert += 1
         for o in src.execute("SELECT * FROM market_observations WHERE config_id = ?", (cid,)):
             # Promote only a recognised gross list basis in EUR with an exact calendar day. Everything else stays raw (sidecar).
-            if o["market"] in ("AT", "DE") and o["currency"] == "EUR" and o["price_basis"] in GROSS_LIST and exact_day(o["price_date"]):
+            basis = list_price_basis(o["price_basis"])
+            if o["market"] in ("AT", "DE") and o["currency"] == "EUR" and basis and o["price_value"]:
+                day, day_kind = offer_day(o["price_date"])
+                label = f"obs{o['id']}:{basis}" + ("" if day_kind == "day" else f":date_{day_kind}")
                 conn.execute("INSERT OR IGNORE INTO market_offer (ca_id, market, offer_label, availability, currency, list_price_gross_minor,"
                              " price_tier, valid_from, rights_status, tco_ready, offer_kind, valid_from_basis, observed_at)"
                              " VALUES (?,?,?,?,?,?,?,?,?,0,'list_cash','observation_date',?)",
-                             (ca[cid], o["market"], f"obs{o['id']}:{o['price_basis']}", "unknown", "EUR",
-                              round(o["price_value"] * 100), "approximate", o["price_date"], "unknown", o["price_date"]))
+                             (ca[cid], o["market"], label, "unknown", "EUR",
+                              round(o["price_value"] * 100), "approximate", day, "unknown", day))
                 n_offer += 1
     conn.close()
     selector = work / "selector.sqlite3"

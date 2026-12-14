@@ -8,12 +8,12 @@
   },
   "scenarios": [
     {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "config_id": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
       "label": "Renault 5 E-Tech Techno (AT)",
       "market": "AT",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
+      "variant": "Techno 150 PS comfort range",
       "consumption_kwh_100km": 17.3,
       "consumption_basis": "real_world",
       "list_price_eur": 32690.0,
@@ -40,7 +40,11 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.5.etech.52kwh-150.json"
+        "catalog:renault.5.etech.52kwh-150.json",
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
+        "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
+        "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

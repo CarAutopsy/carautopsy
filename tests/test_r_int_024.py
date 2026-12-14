@@ -11,8 +11,22 @@ class T(unittest.TestCase):
         cls.inv = json.loads(INV.read_text(encoding="utf-8"))
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
         cls.digest = json.loads(DIGEST.read_text(encoding="utf-8"))
+        cls.merged = {}
+        for c in cls.inv["configurations"]:
+            for m in (c.get("merged_from") or []):
+                cls.merged[m] = c["config_id"]
+
+    def _resolve(self, cid):
+        # R-INT-031 folded the overlapping Renault 5 rows into canonical trims; the old
+        # ids stay resolvable via merged_from.
+        if cid in self.by_id:
+            return self.by_id[cid]
+        surv = self.merged.get(cid)
+        return self.by_id.get(surv) if surv else None
+
     def test_prices(self):
-        c = self.by_id["renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev"]
+        c = self._resolve("renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev")
+        self.assertIsNotNone(c)
         prices = [m["price_value"] for m in c["market_observations"] if m["market"]=="AT"]
         self.assertIn(27590.0, prices)
         c = self.by_id["skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev"]
