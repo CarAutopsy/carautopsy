@@ -277,7 +277,7 @@ class T(unittest.TestCase):
             conn.close()
         self.assertEqual(db_ids, set(self.by_id))
         self.assertEqual(db_mo, 35)
-        self.assertEqual(db_hist, 10)
+        self.assertEqual(db_hist, 20)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300)
         self.assertEqual(sum(1 for c in self.inv["configurations"] if c["make"] == "Tesla"), 26)
         self.assertEqual(len(self.inv["configurations"]), 1796)
 

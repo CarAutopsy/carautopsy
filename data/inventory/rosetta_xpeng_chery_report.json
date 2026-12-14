@@ -52,7 +52,7 @@
   "after_r_int_008": {
     "XPeng": {
       "configurations": 44,
-      "avg_completeness": 74.3,
+      "avg_completeness": 76.5,
       "with_power": 25,
       "with_battery": 41,
       "with_price": 42
@@ -2140,13 +2140,18 @@
       "generation": null,
       "variant": "RWD Long Range (AUTONOMIE ETENDUE)",
       "powertrain": "BEV",
-      "completeness_score": 35,
+      "completeness_score": 50,
       "specs": {
-        "battery_gross_kwh": 98.0
+        "battery_gross_kwh": 98.0,
+        "wltp_consumption_kwh_100km": 20.1,
+        "at_own_weight_kg": 2320.0,
+        "gross_vehicle_weight_kg": 2910.0
       },
       "market_observations": [],
       "conflicts": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-033: XPeng G9 first generation (pre-facelift) RWD Long Range (AUTONOMIE ETENDUE); at_own_weight_kg, gross_vehicle_weight_kg, wltp_consumption_kwh_100km"
+      ],
       "identifiers_count": 0
     },
     {
@@ -2329,7 +2334,7 @@
       "generation": null,
       "variant": "Standard",
       "powertrain": "BEV",
-      "completeness_score": 60,
+      "completeness_score": 75,
       "specs": {
         "wltp_consumption_kwh_100km": 22.5,
         "wltp_range_km": 553.0,
@@ -2360,7 +2365,7 @@
       "generation": null,
       "variant": "Long Range 2WD 7-seat Ultra",
       "powertrain": "BEV",
-      "completeness_score": 20,
+      "completeness_score": 60,
       "specs": {
         "wltp_consumption_kwh_100km": 21.1,
         "at_own_weight_kg": 2625.0,
@@ -2917,8 +2922,9 @@
       "generation": "Original (2023-2024)",
       "variant": "P7 Wing Edition",
       "powertrain": "BEV",
-      "completeness_score": 35,
+      "completeness_score": 60,
       "specs": {
+        "wltp_consumption_kwh_100km": 19.2,
         "at_own_weight_kg": 2105.0,
         "curb_weight_kg": 2180.0,
         "gross_vehicle_weight_kg": 2600.0
@@ -2940,7 +2946,8 @@
       "evidence_flags": [
         "XPENG_B002_PRIMARY_BROCHURE",
         "ROSETTA_R_INT_018",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "R-INT-033: XPeng P7 P7 Wing Edition; wltp_consumption_kwh_100km"
       ],
       "identifiers_count": 0
     },

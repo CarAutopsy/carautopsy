@@ -126,8 +126,20 @@ class RInt017IntakeTests(unittest.TestCase):
             _gvw = cfg["specs"].get("gross_vehicle_weight_kg")
             if _gvw is not None:
                 self.assertNotEqual(cfg.get("spec_confidence", {}).get("gross_vehicle_weight_kg"), "verified", f"Ford DE GVW verified value must stay NULL for {cid}")
-                self.assertIn("gross_vehicle_weight_kg", cfg.get("needs_research_fields") or [], f"Ford DE GVW filled value must need research for {cid}")
-            self.assertIsNone(cfg["specs"].get("wltp_consumption_kwh_100km"), f"Ford DE WLTP (range-only) must stay NULL for {cid}")
+                # R-INT-033 consensus fills (>=2 sources within 2 %) are settled; every
+                # other fill must keep needing research.
+                if (cfg.get("spec_confidence") or {}).get("gross_vehicle_weight_kg") != "secondary":
+                    self.assertIn("gross_vehicle_weight_kg", cfg.get("needs_research_fields") or [], f"Ford DE GVW filled value must need research for {cid}")
+            # R-INT-033 filled the AT WLTP from the round-10 research (EU specs,
+            # flagged needs_research); the DE range-only source must still never fill it.
+            w_val = cfg["specs"].get("wltp_consumption_kwh_100km")
+            if w_val is not None:
+                w_prov = str((cfg.get("spec_provenance") or {}).get("wltp_consumption_kwh_100km") or "")
+                self.assertIn("R-INT-033", w_prov, f"Ford WLTP filled from an unexpected source for {cid}: {w_prov}")
+                w_conf = (cfg.get("spec_confidence") or {}).get("wltp_consumption_kwh_100km")
+                if w_conf != "secondary":   # consensus fills are settled (needs_research=false)
+                    self.assertIn("wltp_consumption_kwh_100km", cfg.get("needs_research_fields") or [],
+                                  f"single-source WLTP fill must need research for {cid}")
         # C8: no DE price cross-bound onto AT20250901 / MY27.25 editions
         for cid in (
             "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
