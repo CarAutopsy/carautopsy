@@ -42,11 +42,11 @@
       "DE": 228
     },
     "by_missing_count": {
-      "1": 315,
-      "2": 103
+      "1": 317,
+      "2": 101
     },
-    "one_field_away": 315,
-    "two_fields_away": 103
+    "one_field_away": 317,
+    "two_fields_away": 101
   },
   "at_near_ready": [
     {
@@ -71,6 +71,31 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
+      "make": "Volkswagen",
+      "model": "e-Transporter",
+      "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -2650,6 +2675,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "leapmotor.b10.life-56-2-kwh.bev",
+      "make": "Leapmotor",
+      "model": "B10",
+      "variant": "Life 56.2 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 29,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
@@ -3473,38 +3523,6 @@
       "other_market_ready": true,
       "brand_popularity_rank": 900,
       "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
-      "make": "Volkswagen",
-      "model": "e-Transporter",
-      "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
     },
     {
       "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
@@ -4983,38 +5001,6 @@
       "make": "Leapmotor",
       "model": "B10",
       "variant": "Design / Long Range 67.1 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 29,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "leapmotor.b10.life-56-2-kwh.bev",
-      "make": "Leapmotor",
-      "model": "B10",
-      "variant": "Life 56.2 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -11250,6 +11236,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
+      "make": "Volkswagen",
+      "model": "e-Transporter",
+      "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -13822,6 +13833,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "leapmotor.b10.life-56-2-kwh.bev",
+      "make": "Leapmotor",
+      "model": "B10",
+      "variant": "Life 56.2 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 29,
       "research_priority": "P1"
     },
     {
@@ -19100,38 +19136,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
-      "make": "Volkswagen",
-      "model": "e-Transporter",
-      "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
       "make": "Volkswagen",
       "model": "e-Transporter",
@@ -20608,38 +20612,6 @@
       "make": "Leapmotor",
       "model": "B10",
       "variant": "Design / Long Range 67.1 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 29,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "leapmotor.b10.life-56-2-kwh.bev",
-      "make": "Leapmotor",
-      "model": "B10",
-      "variant": "Life 56.2 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

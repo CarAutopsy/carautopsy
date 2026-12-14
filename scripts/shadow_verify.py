@@ -47,7 +47,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Re-pinned 2026-12-14 for R-INT-039 (derived drivetrains for 6 gap configs, BYD Atto 2
 # FWD->RWD correction with the old value in evidence_flags, 3 powertrain fixes HEV/ICE/EREV
 # so mislabelled rows leave the BEV lists); no config_id lost, Tesla baseline intact (26).
-INVENTORY = "5183bfa0cca0d7500db87a15eb54439a70886138e36bc284fc611ba5c4ee9ab0"  # R-INT-041
+INVENTORY = "1f674994d1f38c90691b9bf0562dc431c5bd626e2135ec4212da092f7d55b847"  # R-INT-042
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -67,7 +67,7 @@ INVENTORY = "5183bfa0cca0d7500db87a15eb54439a70886138e36bc284fc611ba5c4ee9ab0"  
 # models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "5183bfa0cca0d7500db87a15eb54439a70886138e36bc284fc611ba5c4ee9ab0"  # R-INT-041
+INVENTORY = "1f674994d1f38c90691b9bf0562dc431c5bd626e2135ec4212da092f7d55b847"  # R-INT-042
 
 
 def get(url):
