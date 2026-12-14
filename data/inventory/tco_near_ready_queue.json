@@ -36,19 +36,44 @@
     }
   ],
   "counts": {
-    "total_entries": 419,
+    "total_entries": 421,
     "by_market": {
-      "AT": 182,
-      "DE": 237
+      "AT": 183,
+      "DE": 238
     },
     "by_missing_count": {
-      "1": 297,
+      "1": 299,
       "2": 122
     },
-    "one_field_away": 297,
+    "one_field_away": 299,
     "two_fields_away": 122
   },
   "at_near_ready": [
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
     {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
@@ -5328,6 +5353,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -11383,6 +11433,31 @@
   ],
   "entries": [
     {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -14579,6 +14654,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },

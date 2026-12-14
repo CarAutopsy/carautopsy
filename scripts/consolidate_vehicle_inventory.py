@@ -4371,7 +4371,7 @@ def r_int_036_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 # Candidate groups from a Qwen scan, vetted by Claude against make/model, battery, power,
 # drivetrain, generation and price. Only same-car groups in the same generation are
 # folded; cross-generation or price-conflicting groups (Skoda Enyaq/Elroq, Tesla spans,
-# GLC 250 Oesterreich-Edition, ID.7, ID. Polo GTI, XPeng L03, G9 previous edition, G9L
+# GLC 250 Oesterreich-Edition, ID.7, ID. Polo (drivetrain conflict FWD/RWD), XPeng L03, G9 previous edition, G9L
 # standard, e-C3 Urban) stay separate. A folded row's live AT price that differs from
 # the survivor's own live price is superseded (the survivor carries the dated price).
 R_INT_037_FOLDS = (
@@ -4409,7 +4409,6 @@ R_INT_037_FOLDS = (
     ("peugeot.208.ii-seit-2019.style-elektro-136.bev", ["peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev"]),
     ("volkswagen.id-3.neo-50-kwh-life.bev",
      ["volkswagen.id-3.id-3-neo-50-kwh-life.bev", "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"]),
-    ("volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev", ["volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev"]),
     ("xpeng.g6.oct-2026-facelift.rwd-standard-range.bev", ["xpeng.g6-facelift.rwd-standard-range.bev"]),
     ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", ["xpeng.g6-facelift.rwd-long-range.bev"]),
     ("xpeng.g6.oct-2026-facelift.awd-performance.bev", ["xpeng.g6-facelift.awd-performance.bev"]),

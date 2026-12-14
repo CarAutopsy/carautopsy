@@ -265,7 +265,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(counts.get("quarantined"), 1)
         self.assertEqual(counts.get("not_sold_new"), 8)  # R-INT-034
         self.assertEqual(counts.get("historical"), 29)  # R-INT-037 working-tree data
-        self.assertEqual(counts.get(None), 1701)  # R-INT-037 working-tree data
+        self.assertEqual(counts.get(None), 1702)  # R-INT-037 working-tree data
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -392,7 +392,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(rows.get("quarantined"), 1)
         self.assertEqual(rows.get("not_sold_new"), 8)  # R-INT-034
         self.assertEqual(rows.get("historical"), 29)  # R-INT-037 working-tree data
-        self.assertEqual(rows.get(None), 1701)  # R-INT-037 working-tree data
+        self.assertEqual(rows.get(None), 1702)  # R-INT-037 working-tree data
         for cid in NOT_OFFERED_IN_AT:
             db_cid = self._resolve_db(cid)
             row = self.conn.execute(

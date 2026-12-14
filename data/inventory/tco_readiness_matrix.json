@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1763,
+  "total_configurations": 1764,
   "counts_by_segment": {
-    "European commercial": 1569,
+    "European commercial": 1570,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1162,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1163,
     "TCO_READY_AT": 88,
     "TCO_READY_AT_AND_DE": 68,
     "TCO_READY_DE": 251
@@ -32016,6 +32016,24 @@
       "missing_de_fields": [
         "de_eur_price",
         "co2_wltp_gpkm"
+      ]
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
       ]
     },
     {

@@ -45,7 +45,7 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1763,
+    "unique_configurations": 1764,
     "distinct_manufacturers": 55,
     "configs_with_price": 1070,
     "configs_with_battery": 568,
@@ -451,8 +451,8 @@
     },
     "r_int_037": {
       "present": true,
-      "groups": 32,
-      "folded": 38,
+      "groups": 31,
+      "folded": 37,
       "prices_superseded": 1,
       "skipped_missing": 0,
       "model_year_currently_offered": 21,
@@ -462,7 +462,7 @@
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
-      "configurations": 1763,
+      "configurations": 1764,
       "spec_assertions": 7634,
       "market_observations": 1641,
       "quarantine_notices": 629,
@@ -212300,14 +212300,14 @@
       "model_slug": "id-polo",
       "generation": "gen1-2026",
       "variant": "Trend 37 kWh",
-      "trim": "ID. Polo Trend 85 kW (115 PS) 37 kWh",
+      "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 45.0,
-        "electric_peak_power_kw": 85.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 37.0,
@@ -212331,8 +212331,7 @@
         "at_own_weight_kg": "derived:eu_running_order_minus_75:VW newsroom DE (EU-Leergewicht mit Fahrer)",
         "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
         "electric_continuous_power_kw": "R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/trend",
-        "wltp_consumption_kwh_100km": "R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/trend",
-        "electric_peak_power_kw": "derived:name:volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev"
+        "wltp_consumption_kwh_100km": "R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/trend"
       },
       "spec_assertions": [
         {
@@ -212377,26 +212376,13 @@
           "source_ids": [
             "NEXUS-320:row-28"
           ]
-        },
-        {
-          "market": "AT",
-          "price_value": 25490.0,
-          "currency": "EUR",
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12",
-          "source_id": "NEXUS #151",
-          "source_ids": [
-            "NEXUS #151"
-          ]
         }
       ],
       "provenance": [
-        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:Trend 37 kWh",
-        "151:NX-151-20"
+        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:Trend 37 kWh"
       ],
       "source_kinds": [
-        "RESEARCH PACKET PUBLIC_ONLY",
-        "NEXUS PUBLIC_ONLY"
+        "RESEARCH PACKET PUBLIC_ONLY"
       ],
       "quarantine_notices": [
         {
@@ -212408,8 +212394,7 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "PRE_LAUNCH_PRE_SALE_SEPARATED",
-        "R-INT-033: Volkswagen Polo ID. Trend 85 kW (115 PS) 37 kWh; at_own_weight_kg, gross_vehicle_weight_kg, wltp_consumption_kwh_100km"
+        "PRE_LAUNCH_PRE_SALE_SEPARATED"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -212429,9 +212414,7 @@
         "battery_usable_kwh",
         "at_own_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km",
-        "electric_peak_power_kw",
-        "model_year"
+        "wltp_consumption_kwh_100km"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -212453,10 +212436,7 @@
           "market": "AT",
           "date": "2026-12"
         }
-      },
-      "merged_from": [
-        "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev"
-      ]
+      }
     },
     {
       "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
@@ -217294,6 +217274,113 @@
           "date": "2026-12"
         }
       }
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "make": "Volkswagen",
+      "make_slug": "volkswagen",
+      "model": "Polo",
+      "model_slug": "polo",
+      "generation": null,
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "trim": "ID. Polo Trend 85 kW (115 PS) 37 kWh",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 85.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 37.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.2,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1494.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 1974.0,
+        "wltp_co2_g_km": null,
+        "wltp_co2_weighted_g_km": null,
+        "fuel_type": null,
+        "phev_discharged_l_100km": null
+      },
+      "spec_provenance": {
+        "battery_usable_kwh": "derived:name:volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+        "electric_peak_power_kw": "derived:name:volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+        "at_own_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev:range_lower_end)",
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev (origin: R-INT-026:primary:https://www.volkswagen.at/id-polo/id-polo/technische-daten/gti)"
+      },
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 25490.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #151",
+          "source_ids": [
+            "NEXUS #151"
+          ]
+        }
+      ],
+      "provenance": [
+        "151:NX-151-20"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "R-INT-033: Volkswagen Polo ID. Trend 85 kW (115 PS) 37 kWh; at_own_weight_kg, gross_vehicle_weight_kg, wltp_consumption_kwh_100km"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": [],
+      "drivetrain_confidence": "inferred",
+      "drivetrain_basis": "inferred:name:meb_rwd",
+      "drivetrain_needs_research": true,
+      "spec_confidence": {
+        "at_own_weight_kg": "inferred",
+        "gross_vehicle_weight_kg": "inferred",
+        "wltp_consumption_kwh_100km": "inferred"
+      },
+      "needs_research_fields": [
+        "electric_peak_power_kw",
+        "battery_usable_kwh",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "model_year"
+      ],
+      "spec_basis": {
+        "at_own_weight_kg": {
+          "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "market": "AT",
+          "date": null
+        },
+        "gross_vehicle_weight_kg": {
+          "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "market": "AT",
+          "date": null
+        },
+        "wltp_consumption_kwh_100km": {
+          "label": "sibling:volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+          "market": "AT",
+          "date": null
+        }
+      },
+      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "volkswagen.polo.basis-59-kw.fwd.ice-petrol",
