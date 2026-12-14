@@ -52,6 +52,7 @@ _PRICE_REJECT = ("promo", "superseded", "used", "gebraucht", "leasing", "netto",
 _PRICE_ACCEPT = ("uvp", "upe", "list", "richtpreis", "listenpreis", "ab werk", "ab_werk", "starting")
 
 UNLABELLED = "unlabelled"  # the ledger states the value but no label for it
+ABSENT = "absent"  # the ledger states no value at all for this field
 
 MEASURED = (
     ("battery_usable_kwh", "battery_usable_kwh"),
@@ -144,9 +145,8 @@ def price_day(value) -> tuple[str | None, str]:
     text = str(value or "").strip()
     if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
         return text, "stated"
-    if re.fullmatch(r"\d{4}-\d{2}", text):
-        return text + "-01", "stated"  # month precision, stated as the first of the month
-    return None, "observation_date"  # year-only or free text: the observation date, not a start
+    # Month precision, year-only or free text: no day is stated, so none is invented.
+    return None, "observation_date"
 
 
 def newest_price(observations, market: str):
@@ -168,7 +168,11 @@ def newest_price(observations, market: str):
         if not math.isfinite(value) or value <= 0:
             continue
         day, basis = price_day(observation.get("price_date"))
-        candidates.append((day or "", str(observation.get("source_id") or ""), value, day, basis, observation))
+        # Recency ranks on the stated precision (a stated month sorts before its days);
+        # anything coarser or free-text ranks last. No day is invented for the ordering.
+        stated = str(observation.get("price_date") or "").strip()
+        rank = stated if re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", stated) else ""
+        candidates.append((rank, str(observation.get("source_id") or ""), value, day, basis, observation))
     if not candidates:
         return None
     _, _, value, day, basis, observation = max(candidates, key=lambda item: item[:3])
@@ -194,7 +198,6 @@ def selection(record) -> bool:
 # ------------------------------------------------------------------ rows
 def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
     """One deterministic row per selected configuration, sorted by ca_id."""
-    as_of = str(inventory.get("generated_at") or "")[:10]
     rows = []
     for record in sorted(inventory.get("configurations") or [], key=lambda item: item["config_id"]):
         if not selection(record):
@@ -225,7 +228,6 @@ def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
             "market_status": record.get("market_status") or "",
             "market_status_reason": record.get("market_status_reason") or "",
             "inventory_snapshot_sha256": snapshot_sha256,
-            "as_of": as_of,
         }
         for column, field in MEASURED:
             row[column] = number(specs.get(field))
@@ -282,10 +284,15 @@ def _assert(conn, row, field: str, value, label: str, source: str = "") -> None:
          f"config_id {row['config_id']}; snapshot {row['inventory_snapshot_sha256'][:16]}"))
 
 
-def _offer(conn, row, market: str, price: dict) -> None:
+def _offer(conn, row, market: str, price: dict) -> bool:
+    """One market offer. ``valid_from`` is NOT NULL and day-precise in the schema, so an
+    offer whose date states no day is not loaded; neither ``as_of`` nor a month start is
+    ever substituted. The price itself stays visible in the CSV with its stated date."""
+    valid_from = price["valid_from"]
+    if not valid_from:
+        return False
     label = price["label"]
     tier = "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
-    valid_from = price["valid_from"] or row["as_of"]
     conn.execute(
         "INSERT INTO market_offer (ca_id, market, offer_label, availability, currency,"
         " list_price_gross_minor, price_tier, valid_from, valid_from_basis, observed_at,"
@@ -293,6 +300,7 @@ def _offer(conn, row, market: str, price: dict) -> None:
         " ?, ?, ?, ?, ?, ?, 'research_only', 0, 'list_cash')",
         (row["ca_id"], market, round(price["value"] * 100), tier, valid_from,
          price["valid_from_basis"], valid_from, price["source_url"]))
+    return True
 
 
 def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
@@ -300,7 +308,7 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
     master = Path(master)
     index_db.migrate(master)
     conn = index_db.connect(master)
-    loaded = skipped = blocked = 0
+    loaded = skipped = blocked = offers_without_day = 0
     high_water = index_db.high_water(conn)
     try:
         existing = {item[0] for item in conn.execute("SELECT ca_id FROM vehicle_config")}
@@ -311,9 +319,11 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
             if row["blocked_reason"]:
                 blocked += 1
                 continue
+            # Fields the ledger does not state get the schema's explicit unknown marker,
+            # never an invented or borrowed value ("unknown" as shadow_pack does).
             generation = row["generation"] or "unknown"
-            variant_slug = slug(".".join(row["config_id"].split(".")[2:]) or "base")
-            trim = row["trim"] or row["variant"] or row["config_id"]
+            variant_slug = slug(".".join(row["config_id"].split(".")[2:]))
+            trim = row["trim"] or "unknown"
             with index_db.transaction(conn):
                 high_water += 1
                 conn.execute("INSERT INTO ca_issuance (seq, ca_id, origin) VALUES (?, ?, 'minted')",
@@ -324,7 +334,7 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                     " battery_usable_wh, electric_motor_continuous_power_w,"
                     " electric_motor_peak_power_w, own_weight_kg, max_permissible_mass_kg, wltp_wh_km,"
                     " prod_from, prod_span_status, record_status, own_weight_basis)"
-                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'M1', 'bev', ?, ?, ?, ?, ?, ?, ?, NULL,"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 'bev', ?, ?, ?, ?, ?, ?, ?, NULL,"
                     " 'unknown', 'research', ?)",
                     (row["ca_id"], row["make"], slug(row["make"]), row["model"], slug(row["model"]),
                      generation, slug(generation), variant_slug, trim, row["drivetrain"],
@@ -335,11 +345,17 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                      round(float(row["max_mass_kg"])) if row["max_mass_kg"] else None,
                      round(float(row["wltp_kwh_100km"]) * 10, 3) if row["wltp_kwh_100km"] else None,
                      row["own_weight_schema_basis"]))
-                for name, value in (("make", row["make"]), ("model", row["model"]),
-                                    ("generation", generation), ("variant_slug", variant_slug),
-                                    ("trim", trim), ("powertrain", "bev"),
-                                    ("drivetrain", row["drivetrain"])):
-                    _assert(conn, row, f"identity.{name}", value, row["make_label"])
+                # Every assertion carries the label of its own field; a field the ledger
+                # does not state is labelled "absent", never with a borrowed label.
+                for name, value, label in (
+                        ("make", row["make"], row["make_label"]),
+                        ("model", row["model"], row["model_label"]),
+                        ("generation", generation, row["generation_label"] or ABSENT),
+                        ("variant_slug", variant_slug, row["variant_label"] or ABSENT),
+                        ("trim", trim, row["trim_label"] or ABSENT),
+                        ("powertrain", "bev", row["make_label"]),
+                        ("drivetrain", row["drivetrain"], row["drivetrain_label"] or ABSENT)):
+                    _assert(conn, row, f"identity.{name}", value, label)
                 for column, field, factor in TECHNICAL:
                     if row[column]:
                         value = round(float(row[column]) * factor)
@@ -353,16 +369,17 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                     (row["ca_id"], f"inventory:{row['config_id']}"))
                 for market in ("AT", "DE"):
                     price = row[f"{market.lower()}_price"]
-                    if price is not None:
-                        _offer(conn, row, market, price)
+                    if price is not None and not _offer(conn, row, market, price):
+                        offers_without_day += 1
             loaded += 1
     finally:
         conn.close()
-    if high_water:
+    if high_water > index_db._logged_high_water(master):
         # The sidecar log must cover every issued number, or a later mint could reuse one.
+        # An unchanged mark is not appended again.
         index_db._log_high_water(master, high_water)
     return {"rows": len(rows), "loaded": loaded, "already_loaded": skipped, "blocked": blocked,
-            "high_water": high_water}
+            "offers_without_stated_day": offers_without_day, "high_water": high_water}
 
 
 # ------------------------------------------------------------------ report
@@ -371,7 +388,8 @@ def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
     lines = [f"rows: {len(rows)}"]
     if stats:
         lines += [f"master loaded: {stats['loaded']}", f"already in master: {stats['already_loaded']}",
-                  f"refused by master schema: {stats['blocked']}"]
+                  f"refused by master schema: {stats['blocked']}",
+                  f"offers without stated day: {stats['offers_without_stated_day']}"]
     for column in REPORTED_EMPTY:
         empty = sum(1 for row in rows if not row.get(column))
         lines.append(f"empty {column}: {empty}")

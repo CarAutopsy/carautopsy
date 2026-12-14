@@ -163,5 +163,131 @@ class Master(Case):
             index_db.connect(loader.INVENTORY.parent / "carautopsy.db")
 
 
+class NoInventedValues(Case):
+    """Absent ledger values get the schema's unknown marker and the label 'absent'."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.loaded = {row["ca_id"]: row for row in cls.rows if not row["blocked_reason"]}
+
+    def load(self, name="master.sqlite3"):
+        path = self.tmp / name
+        loader.load_master(self.rows, path)
+        return index_db.connect(path, readonly=True), path
+
+    def test_identity_assertions_carry_their_own_label(self):
+        conn, _ = self.load("labels.sqlite3")
+        try:
+            seen = 0
+            for ca_id, field, limitation in conn.execute(
+                    "SELECT ca_id, field_name, limitation FROM source_assertions"
+                    " WHERE field_name LIKE 'identity.%'"):
+                row = self.loaded[ca_id]
+                expected = {
+                    "make": row["make_label"],
+                    "model": row["model_label"],
+                    "generation": row["generation_label"] or "absent",
+                    "variant_slug": row["variant_label"] or "absent",
+                    "trim": row["trim_label"] or "absent",
+                    "powertrain": row["make_label"],
+                    "drivetrain": row["drivetrain_label"] or "absent",
+                }[field.split(".", 1)[1]]
+                self.assertIn(f"inventory label {expected or loader.UNLABELLED};", limitation,
+                              f"{ca_id} {field}")
+                seen += 1
+            self.assertGreater(seen, 0)
+        finally:
+            conn.close()
+
+    def test_absent_fields_are_marked_unknown_not_borrowed(self):
+        conn, _ = self.load("unknown.sqlite3")
+        try:
+            for ca_id, generation, trim_label, variant_slug, vehicle_class in conn.execute(
+                    "SELECT ca_id, generation, trim_label, variant_slug, vehicle_class"
+                    " FROM vehicle_config"):
+                row = self.loaded[ca_id]
+                self.assertEqual(generation, row["generation"] or "unknown")
+                self.assertEqual(trim_label, row["trim"] or "unknown")
+                self.assertNotEqual(trim_label, row["config_id"])
+                self.assertEqual(variant_slug, loader.slug(".".join(row["config_id"].split(".")[2:])))
+                self.assertNotEqual(variant_slug, "base")
+                self.assertEqual(vehicle_class, "unknown")  # never stated by the ledger
+        finally:
+            conn.close()
+
+
+class StatedPrecisionOnly(Case):
+    """A price date keeps its stated precision; as_of is never substituted."""
+
+    INVENTORY = {
+        "generated_at": "2026-12-01T00:00:00Z",
+        "configurations": [{
+            "config_id": "at.bev.test-car.1.rwd",
+            "make": "Test", "model": "Car", "powertrain": "BEV", "drivetrain": "RWD",
+            "confidence": "verified",
+            "market_observations": [{
+                "market": "AT", "currency": "EUR", "price_basis": "uvp", "price_value": 30000,
+                "price_date": None, "source_id": "src-1", "confidence": "verified",
+            }],
+        }],
+    }
+
+    def load(self, price_date, name):
+        inventory = json.loads(json.dumps(self.INVENTORY))
+        inventory["configurations"][0]["market_observations"][0]["price_date"] = price_date
+        rows = loader.build_rows(inventory, "ab" * 32)
+        path = self.tmp / name
+        stats = loader.load_master(rows, path)
+        conn = index_db.connect(path, readonly=True)
+        offers = [tuple(item) for item in
+                  conn.execute("SELECT valid_from, valid_from_basis FROM market_offer")]
+        conn.close()
+        return rows[0], stats, offers
+
+    def test_month_precision_date_is_not_turned_into_a_day(self):
+        row, stats, offers = self.load("2026-03", "month.sqlite3")
+        self.assertEqual(row["at_price_date"], "2026-03")
+        self.assertIsNone(row["at_price"]["valid_from"])
+        self.assertEqual(offers, [])  # the schema stores no day, so no offer is invented
+        self.assertEqual(stats["offers_without_stated_day"], 1)
+
+    def test_missing_date_never_falls_back_to_as_of(self):
+        for index, price_date in enumerate((None, "", "2026", "spring 2026")):
+            row, stats, offers = self.load(price_date, f"missing{index}.sqlite3")
+            self.assertEqual(offers, [])
+            self.assertEqual(stats["offers_without_stated_day"], 1)
+
+    def test_stated_day_is_kept_verbatim(self):
+        row, stats, offers = self.load("2026-03-15", "day.sqlite3")
+        self.assertEqual(row["at_price_date"], "2026-03-15")
+        self.assertEqual(offers, [("2026-03-15", "stated")])
+        self.assertEqual(stats["offers_without_stated_day"], 0)
+
+
+class ReloadIsInert(Case):
+    def test_reload_leaves_every_table_and_the_issuance_log_unchanged(self):
+        path = self.tmp / "master.sqlite3"
+        loader.load_master(self.rows, path)
+        log = path.with_name(path.name + ".issuance")
+
+        def table_counts():
+            conn = index_db.connect(path, readonly=True)
+            try:
+                tables = [item[0] for item in conn.execute(
+                    "SELECT name FROM sqlite_master WHERE type = 'table'"
+                    " AND name NOT LIKE 'sqlite_%'")]
+                return {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                        for table in tables}
+            finally:
+                conn.close()
+
+        before, log_before = table_counts(), log.read_bytes()
+        stats = loader.load_master(self.rows, path)
+        self.assertEqual(stats["loaded"], 0)
+        self.assertEqual(table_counts(), before)
+        self.assertEqual(log.read_bytes(), log_before)  # no unchanged high-water line appended
+
+
 if __name__ == "__main__":
     unittest.main()
