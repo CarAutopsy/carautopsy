@@ -38,7 +38,8 @@ ELROQ_MERGED = [
 # R-INT-034 added 7 current-generation Skoda Enyaq / Enyaq Coupe configs -> Skoda -2 + 7 = 5,
 # The current XPeng G9 already exists (oct-2026-facelift rows), so XPeng is unchanged.
 EXPECTED_PER_MAKE_DELTA = {
-    "skoda": 5, "volkswagen": 26, "audi": 37, "bmw": 71, "citroen": 9, "cupra": 8,
+    # skoda 5 minus the one R-INT-041 fold of the old Enyaq 85 SUV row
+    "skoda": 4, "volkswagen": 26, "audi": 37, "bmw": 71, "citroen": 9, "cupra": 8,
     "dacia": 1, "fiat": 1, "ford": 20, "hyundai": 25, "jeep": 2, "kia": 10, "mg": 3,
     "mini": 8, "mazda": 13, "mercedes-benz": 70, "mitsubishi": 6, "nissan": 9, "opel": 1,
     "peugeot": 2, "polestar": 2, "renault": 9, "seat": 4, "suzuki": 10, "toyota": 17,

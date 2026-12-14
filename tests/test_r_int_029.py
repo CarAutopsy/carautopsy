@@ -159,9 +159,16 @@ class T(unittest.TestCase):
             surv = self._resolve(c["config_id"])
             self.assertIsNotNone(surv, c["config_id"])
             for f, v in (c.get("specs") or {}).items():
-                if v is not None:
-                    self.assertIsNotNone((surv.get("specs") or {}).get(f),
-                                         f"{c['config_id']}.{f} lost on {surv['config_id']}")
+                if v is None:
+                    continue
+                # R-INT-041 clears the 338 kW peak power on these two rows: it is the
+                # Performance value, not a Long Range one, so it is not a lost datum.
+                if f == "electric_peak_power_kw" and c["config_id"] in (
+                        "tesla.model-3.pre-highland.long-range-awd.bev",
+                        "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev"):
+                    continue
+                self.assertIsNotNone((surv.get("specs") or {}).get(f),
+                                     f"{c['config_id']}.{f} lost on {surv['config_id']}")
             for m in (c.get("market_observations") or []):
                 if m.get("price_value") is None:
                     continue

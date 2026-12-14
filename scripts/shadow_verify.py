@@ -47,20 +47,27 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Re-pinned 2026-12-14 for R-INT-039 (derived drivetrains for 6 gap configs, BYD Atto 2
 # FWD->RWD correction with the old value in evidence_flags, 3 powertrain fixes HEV/ICE/EREV
 # so mislabelled rows leave the BEV lists); no config_id lost, Tesla baseline intact (26).
-INVENTORY = "dbd1e9bf200e9e3d491a206b689d4adc164371acf3181c465de87d75a5f68472"  # R-INT-040
+INVENTORY = "5183bfa0cca0d7500db87a15eb54439a70886138e36bc284fc611ba5c4ee9ab0"  # R-INT-041
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
 # powertrain corrected BEV->MHEV with the correction in evidence_flags; no other drivetrain
 # changed, no config_id lost, Tesla baseline intact (26)). DB bytes change on every consolidator run via
 # ingestion_runs.run_id.
+# Re-pinned 2026-12-14 for R-INT-041 (one true Skoda duplicate folded: the old Strom
+# Enyaq 85 SUV row into skoda.enyaq.85-suv.bev, old id in merged_from; 9 candidate pairs
+# refused, printed with the reason: price > 3 %, Selection trim, SUV vs Coupe body, and the
+# R-INT-034 current-generation rows that must keep their price-free / copied-hardware
+# state; the copied Performance peak power (338 kW) cleared on the 2 pre-facelift Tesla
+# Long Range AWD rows). 1764 -> 1763 configurations, no config_id lost, Tesla rows stay
+# at 26.
 # Re-pinned 2026-12-14 for R-INT-032 (Renault line-up AT from the official price lists,
 # round 9): 14 overlapping Renault rows folded into canonical price-list configs, 23 created,
 # 10 unmatched rows kept as market_status historical, 34 AT list-price observations across 12
 # models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "dbd1e9bf200e9e3d491a206b689d4adc164371acf3181c465de87d75a5f68472"  # R-INT-040
+INVENTORY = "5183bfa0cca0d7500db87a15eb54439a70886138e36bc284fc611ba5c4ee9ab0"  # R-INT-041
 
 
 def get(url):
