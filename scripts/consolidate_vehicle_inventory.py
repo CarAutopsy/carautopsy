@@ -4271,13 +4271,13 @@ def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
 # current AT price list (2026-11) the config's live price comes from. Every filled value
 # is derived, never official, and is flagged needs_research. Existing values are kept.
 R_INT_035_GENERATION = (
-    ("bmw.i4.", "G26 facelift"),
+    ("bmw.i4.", "G26"),
     ("bmw.i5.", "G60"),
     ("bmw.i7.", "G70"),
     ("bmw.ix.", "I20"),
     ("bmw.ix1.", "U11"),
     ("bmw.ix2.", "U10"),
-    ("bmw.ix3-", "NA5 Neue Klasse"),
+    ("bmw.ix3-", "NA5"),
     ("bmw.x5.i-60", "G65"),
 )
 R_INT_035_FOLDS = (
@@ -4315,10 +4315,13 @@ def r_int_035_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
                     nrf.append("generation")
                 stats["generation_filled"] += 1
         if not c.get("model_year"):
+            # live = what the calculator would prefill (production rule, shadow_pack)
+            from shadow_pack import list_price_basis as _lpb
             live = [m for m in c.get("market_observations") or []
                     if m.get("market") == "AT" and m.get("price_value")
                     and str(m.get("price_date") or "").startswith("2026")
-                    and not str(m.get("price_basis") or "").startswith(("superseded", "observed"))]
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
             if live:
                 c["model_year"] = 2026
                 c["model_year_provenance"] = "derived:R-INT-035:current_at_price_list_2026"

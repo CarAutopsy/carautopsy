@@ -27,7 +27,8 @@ class RInt035(unittest.TestCase):
         self.assertGreaterEqual(filled, 30)
 
     def test_chassis_codes(self):
-        expect = {"bmw.i5.": "G60", "bmw.i7.": "G70", "bmw.ix2.": "U10", "bmw.ix1.": "U11"}
+        expect = {"bmw.i5.": "G60", "bmw.i7.": "G70", "bmw.ix2.": "U10", "bmw.ix1.": "U11",
+                  "bmw.i4.": "G26", "bmw.ix3-": "NA5", "bmw.ix.": "I20", "bmw.x5.i-60": "G65"}
         for c in self.inv["configurations"]:
             for pre, gen in expect.items():
                 if c["config_id"].startswith(pre) and c.get("powertrain") == "BEV":
