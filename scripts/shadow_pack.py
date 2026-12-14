@@ -31,7 +31,7 @@ GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canoni
 # Pilot mode (owner 2026-12-13/14): every gross LIST price basis the ledger uses is promoted, not only the four
 # canonical names above; promotions, dealer observations and net prices stay raw. A month-only date counts as the
 # first of that month and an undated list price as the snapshot date AS_OF; both are labelled in offer_label.
-PROMO_OR_OBSERVED = ("superseded", "promo", "observed", "netto", "net_", "leasing", "lager", "dealer", "haendler", "händler")
+PROMO_OR_OBSERVED = ("superseded", "historical", "promo", "observed", "netto", "net_", "leasing", "lager", "dealer", "haendler", "händler")
 
 
 def list_price_basis(basis):
@@ -44,9 +44,13 @@ def list_price_basis(basis):
         return b
     if any(t in lb for t in PROMO_OR_OBSERVED):
         return None
-    if lb in ("ab", "starting_from") or lb.startswith("ab "):
+    # "ab Werk" / "ex works" means ex factory, not a starting-from price; any other ab/from/starting word makes it a from price,
+    # even when the label also names a list price (e.g. "UPE brutto ab", "list price (Preis ab)", "de_uvp_from_...").
+    words = re.sub(r"\b(ab werk|ex works)\b", " ", lb.replace("_", " "))
+    if re.search(r"\b(ab|from|starting)\b", words):
         return "from_price"
-    if lb == "list" or any(t in lb for t in ("uvp", "upe", "richtpreis", "listenpreis", "list_price", "listprice", "kaufpreis")):
+    if lb == "list" or any(t in lb for t in ("uvp", "upe", "richtpreis", "listenpreis", "list_price", "list price", "listprice",
+                                             "kaufpreis")):
         return b
     return None
 
@@ -174,9 +178,10 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
                           f"inventory observation {cid} @ {inv_sha[:12]}; unaccepted, no statutory basis or artifact"))
             n_assert += 1
         for o in src.execute("SELECT * FROM market_observations WHERE config_id = ?", (cid,)):
-            # Promote only a recognised gross list basis in EUR with an exact calendar day. Everything else stays raw (sidecar).
+            # Promote a gross list basis in EUR as a list_cash offer; a month-only or missing date is normalised by offer_day and
+            # labelled. "From" prices are not a trim's list price: they stay raw in the sidecar (the gateway's "from" tier).
             basis = list_price_basis(o["price_basis"])
-            if o["market"] in ("AT", "DE") and o["currency"] == "EUR" and basis and o["price_value"]:
+            if o["market"] in ("AT", "DE") and o["currency"] == "EUR" and basis and basis != "from_price" and o["price_value"]:
                 day, day_kind = offer_day(o["price_date"])
                 label = f"obs{o['id']}:{basis}" + ("" if day_kind == "day" else f":date_{day_kind}")
                 conn.execute("INSERT OR IGNORE INTO market_offer (ca_id, market, offer_label, availability, currency, list_price_gross_minor,"
