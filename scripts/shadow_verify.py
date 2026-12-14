@@ -44,14 +44,17 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # trim; no config_id lost (old ids in merged_from), no verified value changed outside the
 # R5 consolidation, Tesla baseline intact (26). DB bytes change on every consolidator run
 # via ingestion_runs.run_id.
-INVENTORY = "f2ffb4b8a713eebceaac0b73f5825e6a62c523a05e1c1400a87da532b04a0cfd"  # R-INT-038
+# Re-pinned 2026-12-14 for R-INT-039 (derived drivetrains for 6 gap configs, BYD Atto 2
+# FWD->RWD correction with the old value in evidence_flags, 3 powertrain fixes HEV/ICE/EREV
+# so mislabelled rows leave the BEV lists); no config_id lost, Tesla baseline intact (26).
+INVENTORY = "7a2a15962e3693865abe272d2fc9dac58ecd74bdc839acd77cb0f3f1cebb7b56"  # R-INT-039
 # Re-pinned 2026-12-14 for R-INT-032 (Renault line-up AT from the official price lists,
 # round 9): 14 overlapping Renault rows folded into canonical price-list configs, 23 created,
 # 10 unmatched rows kept as market_status historical, 34 AT list-price observations across 12
 # models; hybrids are HEV/MHEV/PHEV, the R-INT-031 Renault 5 rows stay verified/untouched; no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
 # every consolidator run via ingestion_runs.run_id.
-INVENTORY = "f2ffb4b8a713eebceaac0b73f5825e6a62c523a05e1c1400a87da532b04a0cfd"  # R-INT-038
+INVENTORY = "7a2a15962e3693865abe272d2fc9dac58ecd74bdc839acd77cb0f3f1cebb7b56"  # R-INT-039
 
 
 def get(url):

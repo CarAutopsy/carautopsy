@@ -7772,7 +7772,7 @@
       "make": "Dacia",
       "model": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
       "variant": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -7780,15 +7780,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -30348,7 +30348,7 @@
       "make": "Toyota",
       "model": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
       "variant": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
-      "powertrain": "BEV",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -30356,15 +30356,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -34300,22 +34300,18 @@
       "make": "XPeng",
       "model": "L03 (D03V)",
       "variant": "PowerX Long Range (EREV)",
-      "powertrain": "BEV",
+      "powertrain": "EREV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ]
     },
     {
