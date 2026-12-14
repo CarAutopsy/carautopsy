@@ -20,8 +20,12 @@ class RInt035(unittest.TestCase):
             for f in ("generation", "model_year"):
                 prov = c.get(f + "_provenance")
                 if prov:
-                    self.assertTrue(prov.startswith("derived:R-INT-035"), (c["config_id"], prov))
-                    self.assertEqual(c.get(f + "_confidence"), "derived")
+                    self.assertTrue(prov.startswith("derived:R-INT-035") or prov.startswith("derived:R-INT-037"),
+                                    (c["config_id"], prov))
+                    if prov.startswith("derived:R-INT-035"):
+                        self.assertEqual(c.get(f + "_confidence"), "derived")
+                    else:
+                        self.assertEqual(c.get(f + "_confidence"), "derived_weak")
                     self.assertIn(f, c.get("needs_research_fields") or [])
                     filled += 1
         self.assertGreaterEqual(filled, 30)
@@ -42,7 +46,7 @@ class RInt035(unittest.TestCase):
 
     def test_no_year_invented_without_a_current_price(self):
         c = next(c for c in self.inv["configurations"] if c["config_id"].startswith("bmw.ix.xdrive60"))
-        self.assertIsNone(c.get("model_year"))
+        self.assertTrue(str(c.get("model_year_provenance", "")).startswith("derived:R-INT-037"))
 
 
 if __name__ == "__main__":

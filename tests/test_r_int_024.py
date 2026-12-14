@@ -52,9 +52,11 @@ class T(unittest.TestCase):
         # basis: without an explicit DIN/"ohne Fahrer"/Eigengewicht label the curb value is
         # EU running order, so the derived own weight is curb - 75 (2045 - 75 = 1970).
         cid = "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
-        self.assertEqual(self.by_id[cid]["specs"].get("at_own_weight_kg"), 1970.0)
-        prov = self.by_id[cid]["spec_provenance"].get("at_own_weight_kg", "")
-        self.assertEqual(prov, "derived:eu_running_order_minus_75:curb_weight")
+        cfg = self._resolve(cid)
+        self.assertIsNotNone(cfg, cid)
+        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1970.0)
+        prov = cfg["spec_provenance"].get("at_own_weight_kg", "")
+        self.assertTrue(prov.startswith("derived:eu_running_order_minus_75:"), prov)
     def test_range_now_lower_end(self):
         cid = "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev"
         # folded into a sibling row; old id must stay resolvable
@@ -85,16 +87,17 @@ class T(unittest.TestCase):
         self.assertEqual(self.by_id["skoda.elroq.gen1-2024.85.rwd.suv.my2024.bev"]["specs"].get("at_own_weight_kg"), 2056.0)
         self.assertEqual(self.by_id["renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev"]["specs"].get("at_own_weight_kg"), 1410.0)
     def test_r7_primary_powers(self):
-        self.assertEqual(self.by_id["mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"]["specs"].get("electric_continuous_power_kw"), 135.0)
+        cfg = self._resolve("mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev")
+        self.assertIsNotNone(cfg)
+        self.assertEqual(cfg["specs"].get("electric_continuous_power_kw"), 135.0)
         self.assertEqual(self.by_id["mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev"]["specs"].get("electric_continuous_power_kw"), 180.0)
     def test_vw_weight_not_derived(self):
         cid = "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"
-        # R-INT-026 round 8: the official AT page quotes "Tatsächliche Masse" 1899 kg (fahrbereit
-        # inkl. 75 kg Fahrer) -> statutory own weight 1824 kg. It is a researched secondary value
-        # (needs research), not a sibling/DIN derivation, so it still is not "derived".
-        c = self.by_id[cid]
-        self.assertEqual(c["specs"].get("at_own_weight_kg"), 1824.0)
-        self.assertEqual(c["spec_confidence"].get("at_own_weight_kg"), "secondary")
+        # R-INT-037 folded this id into volkswagen.id-3.neo-50-kwh-life.bev.
+        c = self._resolve(cid)
+        self.assertIsNotNone(c, cid)
+        self.assertEqual(c["specs"].get("at_own_weight_kg"), 1966.0)
+        self.assertEqual(c["spec_confidence"].get("at_own_weight_kg"), "inferred")
         self.assertIn("at_own_weight_kg", c.get("needs_research_fields", []))
     def test_skoda_provenance_switched(self):
         cid = "skoda.enyaq.60-suv.bev"

@@ -91,7 +91,17 @@ class RInt034(unittest.TestCase):
         cls.inv = load(INV)
         cls.digest = load(DIGEST)
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.merged = {}
+        for c in cls.inv["configurations"]:
+            for m in (c.get("merged_from") or []):
+                cls.merged[m] = c["config_id"]
         cls.new = {c["config_id"]: c for c in cls.digest["new_configs"]}
+
+    def _resolve(self, cid):
+        if cid in self.by_id:
+            return self.by_id[cid]
+        surv = self.merged.get(cid)
+        return self.by_id.get(surv) if surv else None
 
     def at(self, cid):
         return [o for o in (self.by_id[cid].get("market_observations") or [])
@@ -124,9 +134,10 @@ class RInt034(unittest.TestCase):
                 if o["kind"] != "accepted":
                     continue
                 cid = c["config_id"]
-                self.assertIn(cid, self.by_id, cid)
+                cfg = self._resolve(cid)
+                self.assertIsNotNone(cfg, cid)
                 # recorded on the config; a later round (e.g. round 14) may supersede it
-                at = [m for m in (self.by_id[cid].get("market_observations") or [])
+                at = [m for m in (cfg.get("market_observations") or [])
                       if m.get("market") == "AT"]
                 self.assertTrue(
                     any(abs(float(m.get("price_value") or 0) - o["gross_eur"]) <= 0.005
@@ -284,7 +295,8 @@ class RInt034(unittest.TestCase):
 
     def test_e208_technical_data(self):
         style136 = "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev"
-        row = self.by_id[style136]
+        row = self._resolve(style136)
+        self.assertIsNotNone(row, style136)
         self.assertEqual(row["specs"]["at_own_weight_kg"], 1455.0)
         self.assertEqual(row["specs"]["gross_vehicle_weight_kg"], 1910.0)
         gt156 = "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev"
@@ -302,7 +314,7 @@ class RInt034(unittest.TestCase):
         self.assertEqual(s.get("created"), 7)
         self.assertEqual(s.get("not_sold_new"), 8)
         self.assertEqual(s.get("pre_existing_ids_lost"), 0)
-        self.assertEqual(len(self.inv["configurations"]), 1801)  # R-INT-035 folded 2 iX1 duplicates
+        self.assertEqual(len(self.inv["configurations"]), 1764)  # R-INT-037 folded 37 duplicate ids
 
     def test_json_and_sqlite_agree_and_tesla_baseline_intact(self):
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)

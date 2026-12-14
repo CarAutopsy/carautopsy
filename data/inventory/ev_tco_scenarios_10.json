@@ -82,7 +82,9 @@
       },
       "source_ids": [
         "catalog:kia.ev3.standard-range-air.json",
-        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
+        "147:NX-147-5",
+        "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -398,7 +400,8 @@
       "source_ids": [
         "193:NX-193-3",
         "NEXUS-301:g6-de-2026-10",
-        "CARAUTOPSY-PR323:b004a-dc-charging"
+        "CARAUTOPSY-PR323:b004a-dc-charging",
+        "301:NX-301-1"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     }

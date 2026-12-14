@@ -4366,6 +4366,143 @@ def r_int_036_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     print("R-INT-036 model years:", filled)
     return {"model_year_filled": filled}
 
+
+# -- R-INT-037: fold vetted duplicate BEV configurations (owner 2026-12-14) -------------
+# Candidate groups from a Qwen scan, vetted by Claude against make/model, battery, power,
+# drivetrain, generation and price. Only same-car groups in the same generation are
+# folded; cross-generation or price-conflicting groups (Skoda Enyaq/Elroq, Tesla spans,
+# GLC 250 Oesterreich-Edition, ID.7, ID. Polo (drivetrain conflict FWD/RWD), XPeng L03, G9 previous edition, G9L
+# standard, e-C3 Urban) stay separate. A folded row's live AT price that differs from
+# the survivor's own live price is superseded (the survivor carries the dated price).
+R_INT_037_FOLDS = (
+    ("alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev", ["alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.bev"]),
+    ("alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev", ["alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.bev"]),
+    ("byd.atto-3.design.fwd.bev", ["byd.atto-3.ev-design.bev"]),
+    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev", ["byd.seal.design-rwd.sedan.bev"]),
+    ("byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev", ["byd.seal.excellence-awd.sedan.bev"]),
+    ("byd.sealion-7.eu-2026.comfort-rwd.bev", ["byd.sealion-7.comfort.suv-coupe.bev"]),
+    ("byd.sealion-7.eu-2026.design-awd.bev", ["byd.sealion-7.design.suv-coupe.bev"]),
+    ("byd.sealion-7.eu-2026.excellence-awd.bev", ["byd.sealion-7.excellence.suv-coupe.bev"]),
+    ("citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
+     ["citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
+      "citroen.c3-aircross.elektro-113ps-extended-range.bev"]),
+    ("citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
+     ["citroen.c3-aircross.elektro-113ps-standard-range.bev"]),
+    ("citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+     ["citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
+      "citroen.c3.citro-n-standard-range-you.bev", "citroen.c3.standard-range-you.bev"]),
+    ("citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
+     ["citroen.c5-aircross.elektro-210-standard-range.bev"]),
+    ("citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+     ["citroen.c5-aircross.elektro-230-long-range.bev"]),
+    ("fiat.grande-panda.elektro.my2026.bev",
+     ["fiat.grande-panda.elektro-pop.bev", "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev"]),
+    ("jaecoo.5.bev-comfort-line.fwd.bev", ["jaecoo.5.bev.bev"]),
+    ("kia.ev3.sv.air-standard-range.suv.my2027.bev", ["kia.ev3.58-3-kwh-air.bev"]),
+    ("mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev", ["mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"]),
+    ("mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev", ["mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev"]),
+    ("mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev", ["mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev"]),
+    ("mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev", ["mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev"]),
+    ("mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev", ["mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev"]),
+    ("peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+     ["peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev", "peugeot.2008.elektro-156-51-kwh.bev"]),
+    ("peugeot.208.ii-seit-2019.style-elektro-136.bev", ["peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev"]),
+    ("volkswagen.id-3.neo-50-kwh-life.bev",
+     ["volkswagen.id-3.id-3-neo-50-kwh-life.bev", "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"]),
+    ("xpeng.g6.oct-2026-facelift.rwd-standard-range.bev", ["xpeng.g6-facelift.rwd-standard-range.bev"]),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", ["xpeng.g6-facelift.rwd-long-range.bev"]),
+    ("xpeng.g6.oct-2026-facelift.awd-performance.bev", ["xpeng.g6-facelift.awd-performance.bev"]),
+    ("xpeng.g9.oct-2026-facelift.rwd-standard-range.bev", ["xpeng.g9-new-generation.rwd-standard-range.bev"]),
+    ("xpeng.g9.oct-2026-facelift.rwd-long-range.bev", ["xpeng.g9-new-generation.rwd-long-range.bev"]),
+    ("xpeng.g9.oct-2026-facelift.awd-performance.bev", ["xpeng.g9-new-generation.awd-performance.bev"]),
+    ("xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev", ["xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev"]),
+)
+
+
+def r_int_037_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"groups": 0, "folded": 0, "prices_superseded": 0, "skipped_missing": 0}
+    for keep_id, merged in R_INT_037_FOLDS:
+        by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        present = [m for m in merged if m in by_id]
+        if keep_id not in by_id or not present:
+            stats["skipped_missing"] += 1
+            continue
+        keep = by_id[keep_id]
+        own_ids = {id(m) for m in keep.get("market_observations") or []}
+        own_live = {round(float(m["price_value"]), 2) for m in keep.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and not str(m.get("price_basis") or "").startswith(("superseded", "observed"))}
+        r_int_031_fold(inventory, keep_id, present)
+        keep = next(c for c in inventory["configurations"] if c["config_id"] == keep_id)
+        if own_live:
+            for m in keep.get("market_observations") or []:
+                if id(m) in own_ids or m.get("market") != "AT" or not m.get("price_value"):
+                    continue
+                basis = str(m.get("price_basis") or "")
+                if basis.startswith(("superseded", "observed")):
+                    continue
+                if round(float(m["price_value"]), 2) not in own_live:
+                    m["superseded_by"] = "R-INT-037"
+                    m["price_basis"] = "superseded:" + (basis or "unknown")
+                    stats["prices_superseded"] += 1
+        stats["groups"] += 1
+        stats["folded"] += len(present)
+    # owner 2026-12-14 ("Cupra: no year"): after the folds, a BEV that is offered new now
+    # (not historical / not_sold_new / used-only, no year or span) and carries a live AT
+    # prefill price of any date gets model_year 2026, labelled "currently offered" with
+    # a weaker confidence than R-INT-036's dated rule.
+    from shadow_pack import list_price_basis as _lpb
+    yr = 0
+    for c in inventory["configurations"]:
+        if c.get("powertrain") != "BEV" or c.get("model_year"):
+            continue
+        if c.get("model_year_from") or c.get("model_year_to"):
+            continue
+        if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
+            continue
+        if any(m.get("market") == "AT" and m.get("price_value")
+               and not str(m.get("price_basis") or "").startswith("superseded")
+               and _lpb(m.get("price_basis")) is not None
+               for m in c.get("market_observations") or []):
+            c["model_year"] = 2026
+            c["model_year_provenance"] = "derived:R-INT-037:currently_offered_at"
+            c["model_year_confidence"] = "derived_weak"
+            nrf = c.setdefault("needs_research_fields", [])
+            if "model_year" not in nrf:
+                nrf.append("model_year")
+            yr += 1
+    stats["model_year_currently_offered"] = yr
+
+    # Remaining no-year BEVs: agent research (Qwen, 2026-12-14), vetted by Claude.
+    # YEAR -> model_year (derived_weak, needs_research); HIST -> historical status.
+    # DUP suggestions are NOT applied (several were wrong, e.g. Born e-Boost vs VZ).
+    cls_path = ROOT / "data/inventory/r_int_037_no_year_classification.md"
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    stats["research_year"] = stats["research_hist"] = 0
+    for line in cls_path.read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) < 3 or parts[0] not in by_id:
+            continue
+        c, verdict = by_id[parts[0]], parts[1]
+        if c.get("model_year") or c.get("model_year_from") or c.get("model_year_to"):
+            continue
+        m = re.fullmatch(r"YEAR (20\d\d)", verdict)
+        if m:
+            c["model_year"] = int(m.group(1))
+            c["model_year_provenance"] = "derived:R-INT-037:agent_research"
+            c["model_year_confidence"] = "derived_weak"
+            nrf = c.setdefault("needs_research_fields", [])
+            if "model_year" not in nrf:
+                nrf.append("model_year")
+            stats["research_year"] += 1
+        elif verdict == "HIST" and c.get("market_status") is None:
+            c["market_status"] = "historical"
+            c["market_status_reason"] = "R-INT-037 agent research: " + parts[2]
+            stats["research_hist"] += 1
+    inventory["summary"]["r_int_037"] = {"present": True, **stats}
+    print("R-INT-037 duplicate folds:", stats)
+    return stats
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6406,6 +6543,9 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-036: model_year 2026 (derived, labelled) for every BEV whose live AT price
     # comes from a 2026 price list, so the calculator's year filter shows them.
     r_int_036_integrate(inventory)
+
+    # R-INT-037: fold vetted same-car duplicate BEV configurations (ids kept in merged_from).
+    r_int_037_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as
