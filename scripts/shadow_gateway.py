@@ -5,7 +5,7 @@ Every estimate is a USER_ASSUMPTION. Nothing here sets or implies verified statu
 Fail closed: any change to the master, selector or sidecar since the build (409), a selector row that is not current
 (409), an engine that is down (503) or an engine answer that disagrees with the request (502) yields no figures.
 """
-import argparse, collections, hashlib, html, json, math, re, sqlite3, sys, threading, urllib.request, urllib.error
+import argparse, collections, csv, hashlib, html, json, math, os, re, sqlite3, sys, threading, urllib.request, urllib.error
 from datetime import date
 from fractions import Fraction
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,6 +25,8 @@ REFERENCE_PROFILES = {
     "tesla.model-y.juniper.standard-rwd.bev": {"case":"FIRST-03","gross_price_eur":39990,"own_weight_kg":1906,"maximum_mass_kg":2416,"continuous_power_kw":114,"consumption_kwh_100km":13.1},
     "tesla.model-y.juniper.long-range-rwd.bev": {"case":"FIRST-04","gross_price_eur":49990,"own_weight_kg":1891,"maximum_mass_kg":2445,"continuous_power_kw":114,"consumption_kwh_100km":14.5},
 }
+# Opt-in car list source. The default stays the shadow pack, so nothing changes unless it is asked for.
+SELECTOR_SOURCE_ENV = "CARAUTOPSY_SELECTOR_SOURCE"
 MAX_BODY = 64 * 1024
 MAX_REPORTS = 200
 LOOPBACK = ("127.0.0.1", "::1", "localhost")
@@ -39,6 +41,9 @@ class Refused(Exception):
 
 
 class Gateway:
+    blocker_text = ("not in the shadow MASTER: the inventory states no drivetrain and MASTER requires one; "
+                    "none was invented")
+
     def __init__(self, work: Path, engine_url: str, chronos_root: Path | None = None, expected_commit: str | None = None):
         self.work, self.engine_url, self.chronos_root = Path(work), engine_url.rstrip("/"), chronos_root
         if not expected_commit:
@@ -262,7 +267,7 @@ class Gateway:
                "conflict_count": side["conflict_count"], "quarantine_count": side["quarantine_count"], "in_master": in_master, "markets": {},
                 "market_status": side.get("market_status")}
         if not in_master:
-            out["blocker"] = "not in the shadow MASTER: the inventory states no drivetrain and MASTER requires one; none was invented"
+            out["blocker"] = self.blocker_text
         for m in ("AT", "DE"):
             p = self.price_refs(side, m)
             out["markets"][m] = {"selector": rows.get(m), "price": p,
@@ -680,13 +685,180 @@ class Gateway:
         return ThreadingHTTPServer((host, port), self.handler())
 
 
+def _number(text):
+    """A CSV number or None. The CSV holds only text; nothing is guessed."""
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def _day(text):
+    """An ISO day for a stated month or day; None for anything else (no guessed days)."""
+    text = str(text or "").strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return text
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        return text + "-01"
+    return None
+
+
+class RosettaGateway(Gateway):
+    """The same gateway over the ROSETTA master files (opt-in, CARAUTOPSY_SELECTOR_SOURCE=rosetta).
+
+    The list is read from data/master/rosetta_cars.csv; the disposable selector is built from
+    data/master/carautopsy_master.sqlite3 with the same exporter and the same as-of date, so an
+    estimate uses exactly the engine inputs a shadow estimate uses. One item per accepted row; a row
+    the master refused (no stated drivetrain) is listed with a blocker. The shadow path is untouched.
+    """
+
+    DEFAULT_CSV = Path(__file__).resolve().parents[1] / "data" / "master" / "rosetta_cars.csv"
+    DEFAULT_MASTER = Path(__file__).resolve().parents[1] / "data" / "master" / "carautopsy_master.sqlite3"
+    blocker_text = ("not in the ROSETTA master: the inventory states no drivetrain and the master requires "
+                    "one; none was invented")
+
+    def __init__(self, engine_url, *, csv_path=None, master=None, selector=None,
+                 chronos_root: Path | None = None, expected_commit: str | None = None):
+        if not expected_commit:
+            raise SystemExit("a declared engine commit is mandatory: the gateway will not run against an unpinned engine")
+        self.engine_url, self.chronos_root, self.expected_commit = engine_url.rstrip("/"), chronos_root, expected_commit
+        self.csv_path = Path(csv_path or self.DEFAULT_CSV)
+        self.master = Path(master or self.DEFAULT_MASTER)
+        self.selector = Path(selector or self.master.with_name("rosetta_selector.sqlite3"))
+        if not self.csv_path.is_file():
+            raise SystemExit(f"the ROSETTA master list is missing: {self.csv_path}; run scripts/rosetta_master_load.py")
+        if not self.master.is_file():
+            raise SystemExit(f"the ROSETTA master database is missing: {self.master}; run scripts/rosetta_master_load.py")
+        rows = list(csv.DictReader(self.csv_path.read_text(encoding="utf-8").splitlines()))
+        days = [_day(row.get(f"{m}_price_date")) for row in rows for m in ("at", "de")]
+        # The newest stated price day: a selector built earlier would hide the newest offers.
+        self.as_of = date.fromisoformat(max([d for d in days if d] or ["2026-12-11"]))
+        self.side = {"inventory_sha256": hashlib.sha256(self.csv_path.read_bytes()).hexdigest(),
+                     "as_of": self.as_of.isoformat(), "configs": {}, "omitted_no_drivetrain": []}
+        for row in rows:
+            side = self._side(row)
+            if side["ca_id"]:
+                self.side["configs"][side["ca_id"]] = side
+            else:
+                self.side["omitted_no_drivetrain"].append(side)
+        self._build_selector()
+        self.digests = {"rosetta_cars_sha256": hashlib.sha256(self.csv_path.read_bytes()).hexdigest(),
+                        "master_sha256": hashlib.sha256(self.master.read_bytes()).hexdigest(),
+                        "selector_sha256": hashlib.sha256(self.selector.read_bytes()).hexdigest()}
+        self.folded, self.reports, self.lock = {}, collections.OrderedDict(), threading.Lock()
+
+    def _side(self, row):
+        """The shadow sidecar shape, built from one CSV row only."""
+        weight_basis = row.get("own_weight_basis") or "at_own_weight_kg"
+        own = _number(row.get("own_weight_kg"))
+        values = {key: None for key in (
+            "at_own_weight_kg", "curb_weight_kg", "gross_vehicle_weight_kg", "electric_continuous_power_kw",
+            "electric_peak_power_kw", "wltp_consumption_kwh_100km", "battery_usable_kwh", "wltp_range_km",
+            "battery_gross_kwh", "battery_unspecified_kwh", "measured_consumption_kwh_100km")}
+        values.update({"gross_vehicle_weight_kg": _number(row.get("max_mass_kg")),
+                       "electric_continuous_power_kw": _number(row.get("continuous_power_kw")),
+                       "electric_peak_power_kw": _number(row.get("peak_power_kw")),
+                       "wltp_consumption_kwh_100km": _number(row.get("wltp_kwh_100km")),
+                       "battery_usable_kwh": _number(row.get("battery_usable_kwh"))})
+        if weight_basis in ("at_own_weight_kg", "curb_weight_kg"):
+            values[weight_basis] = own
+        observations = []
+        for market in ("AT", "DE"):
+            price = _number(row.get(f"{market.lower()}_price_eur"))
+            if price is None:
+                continue
+            source = row.get(f"{market.lower()}_price_source") or ""
+            observations.append({"id": f"rosetta:{market}:{row['ca_id']}", "market": market, "price_value": price,
+                                 "currency": "EUR", "price_basis": row.get(f"{market.lower()}_price_basis") or "",
+                                 "price_date": row.get(f"{market.lower()}_price_date") or "", "vat_status": None,
+                                 "kind": "list_price_observation", "source_ids_json": json.dumps([source] if source else [])})
+        missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
+        return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
+                "inventory_config_id": row.get("config_id"), "make": row.get("make") or "", "model": row.get("model") or "",
+                "variant": row.get("variant") or row.get("trim") or None,
+                "model_year": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,
+                "model_year_from": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,
+                "model_year_to": None, "drivetrain": row.get("drivetrain") or None,
+                "generation": row.get("generation") or None, "values": values, "absent": missing,
+                "unaccepted_present": [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is not None],
+                "strict_absent": (["real-world consumption"] if values["measured_consumption_kwh_100km"] is None else []) + ["CO2"],
+                "conflict_count": 0, "quarantine_count": 0, "conflicts": [], "observations": observations,
+                "market_status": row.get("market_status") or None, "staged": {}}
+
+    def _build_selector(self):
+        """The same disposable projection the shadow pack builds, from the ROSETTA master."""
+        try:
+            exporter.build_selector_index(self.master, self.selector, as_of=self.as_of, mode="internal",
+                                          allow_internal=True, allow_local_only=True)
+        except Exception as e:  # noqa: BLE001  a master that cannot be projected is not served
+            raise SystemExit(f"cannot build the ROSETTA selector from {self.master}: {e}")
+
+    def integrity(self):
+        have = {"rosetta_cars_sha256": hashlib.sha256(self.csv_path.read_bytes()).hexdigest(),
+                "master_sha256": hashlib.sha256(self.master.read_bytes()).hexdigest(),
+                "selector_sha256": hashlib.sha256(self.selector.read_bytes()).hexdigest()}
+        bad = [key for key, value in have.items() if value != self.digests[key]]
+        if bad:
+            raise Refused(409, "ROSETTA files changed since the gateway was built: " + ", ".join(bad)
+                          + "; rebuild before use")
+
+    @staticmethod
+    def _key(item):
+        return (item.get("make", ""), item.get("model", ""), item.get("model_year_from"),
+                (item.get("variant") or "").strip().lower(), (item.get("drivetrain") or "").upper())
+
+    def listing(self):
+        self.integrity()
+        rows = self.selector_rows()
+        items = [self.view(side, rows.get(side["ca_id"], {})) for side in self.side["configs"].values()]
+        items += [self.view(side, {}) for side in self.side["omitted_no_drivetrain"]]
+        for item in items:
+            item.pop("_legacy_name", None)
+        # One item per car: two ledger rows can describe the same car (the same make, model, year, variant and drive).
+        # Keep the one the master accepted, then one with a price, then more stated values; the other is recorded as folded.
+        groups = {}
+        for item in sorted(items, key=lambda i: i["inventory_config_id"]):
+            groups.setdefault(self._key(item), []).append(item)
+        self.folded = {}
+        out = []
+        for group in groups.values():
+            def score(item):
+                price = item["markets"]["AT"]["price"]["prefill"]
+                return (bool(item.get("in_master")), price is not None,
+                        sum(1 for v in (item.get("values") or {}).values() if v is not None))
+            keep = max(group, key=score)
+            out.append(keep)
+            for item in group:
+                if item is not keep:
+                    self.folded[item["inventory_config_id"]] = keep["inventory_config_id"]
+        return sorted(out, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
+
+    def health(self):
+        body = super().health()
+        body["kind"] = "ROSETTA GATEWAY"
+        return body
+
+
+def gateway_for(work: Path, engine_url: str, chronos_root: Path | None = None,
+                expected_commit: str | None = None, source: str | None = None):
+    """The gateway for the requested car list source; the shadow pack unless rosetta is asked for."""
+    choice = (source if source is not None else os.environ.get(SELECTOR_SOURCE_ENV) or "shadow").strip().lower()
+    if choice == "shadow":
+        return Gateway(work, engine_url, chronos_root, expected_commit)
+    if choice == "rosetta":
+        return RosettaGateway(engine_url, chronos_root=chronos_root, expected_commit=expected_commit)
+    raise SystemExit(f"unknown selector source {choice!r}: use shadow or rosetta")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("workspace", type=Path); ap.add_argument("engine_url"); ap.add_argument("port", type=int)
     ap.add_argument("--chronos-root", type=Path, default=None)
+    ap.add_argument("--selector-source", choices=("shadow", "rosetta"), default=None)
     ap.add_argument("--expected-commit", required=True, help="the engine commit the responding service must report")
     a = ap.parse_args(argv)
-    Gateway(a.workspace, a.engine_url, a.chronos_root, a.expected_commit).serve(a.port).serve_forever()
+    gateway_for(a.workspace, a.engine_url, a.chronos_root, a.expected_commit, a.selector_source).serve(a.port).serve_forever()
 
 
 if __name__ == "__main__":
