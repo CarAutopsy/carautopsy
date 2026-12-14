@@ -1,0 +1,686 @@
+{
+  "schema_version": "carautopsy.r_int_020_digest.v1",
+  "work_order": "R-INT-020",
+  "independent_of_submitter": true,
+  "summary": {
+    "rows_ingested": 97,
+    "primary_values": 93,
+    "secondary_values": 4,
+    "configs_touched": 14,
+    "enrichments": 14,
+    "records": 0,
+    "staged_items": 4,
+    "rejected_count": 4,
+    "not_sold_count": 2,
+    "duplicate_count": 2,
+    "still_missing_count": 5
+  },
+  "enrichments": [
+    {
+      "target_config_id": "chery.tiggo-4.hybrid-comfort-unique.hev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 70.0,
+        "wltp_co2_g_km": 120.0,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 70,
+        "wltp_co2_g_km": 120,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 23490 EUR (document_date 2026-07)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-4.hybrid-csh.hev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 70.0,
+        "wltp_co2_g_km": 120.0,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 70,
+        "wltp_co2_g_km": 120,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 23490 EUR (document_date 2026-07)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-7.tiggo-7-benzin-awd.ice",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 108.0,
+        "wltp_consumption_l_100km": 7.9,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 108,
+        "wltp_consumption_l_100km": 7.9,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/models/tiggo-7-ice-awd/",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 37900 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-7.tiggo-7-hev.hev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_consumption_l_100km": 5.7,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_consumption_l_100km": 5.7,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-07-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.gaberszik.at/fileadmin/pdf/Die_Modellrange.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 28990 EUR (document_date 2026-07)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-7.tiggo-7-phev.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_co2_weighted_g_km": 54.0,
+        "wltp_consumption_l_100km": 2.4,
+        "wltp_range_km": 90.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_co2_weighted_g_km": 54,
+        "wltp_consumption_l_100km": 2.4,
+        "wltp_range_km": 90,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/models/tiggo-7-phev/",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 34990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-8.phev-7-seater.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "wltp_co2_weighted_g_km": 56.0,
+        "wltp_consumption_l_100km": 2.5,
+        "wltp_consumption_kwh_100km": 15.5,
+        "wltp_range_km": 90.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 105,
+        "wltp_co2_weighted_g_km": 56,
+        "wltp_consumption_l_100km": 2.5,
+        "wltp_consumption_kwh_100km": 15.5,
+        "wltp_range_km": 90,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-8-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 37990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-9.phev-awd-csh-7-seater.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "wltp_co2_weighted_g_km": 39.72,
+        "wltp_consumption_l_100km": 1.68,
+        "phev_discharged_l_100km": 6.88,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_range_km": 144.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 105,
+        "wltp_co2_weighted_g_km": 39.72,
+        "wltp_consumption_l_100km": 1.68,
+        "phev_discharged_l_100km": 6.88,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_range_km": 144,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-9-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 47990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "chery.tiggo-9.phev-awd-unique.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "wltp_co2_weighted_g_km": 39.72,
+        "wltp_consumption_l_100km": 1.68,
+        "phev_discharged_l_100km": 6.88,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_range_km": 144.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 105,
+        "wltp_co2_weighted_g_km": 39.72,
+        "wltp_consumption_l_100km": 1.68,
+        "phev_discharged_l_100km": 6.88,
+        "wltp_consumption_kwh_100km": 25.3,
+        "wltp_range_km": 144,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://chery.at/wp-content/uploads/2026/10/Tiggo-9-Preisliste-2026-10.pdf",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 47990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "jaecoo.5.hev.hev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_co2_g_km": 120.0,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_co2_g_km": 120,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/jaecoo5",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 27990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "jaecoo.7.phev-4x2.fwd.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "wltp_co2_weighted_g_km": 54.0,
+        "wltp_consumption_l_100km": 2.4,
+        "wltp_consumption_kwh_100km": 15.1,
+        "wltp_range_km": 90.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 105,
+        "wltp_co2_weighted_g_km": 54,
+        "wltp_consumption_l_100km": 2.4,
+        "wltp_consumption_kwh_100km": 15.1,
+        "wltp_range_km": 90,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-05-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/unsere-preise",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 35990 EUR (document_date 2026-05)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "jaecoo.8.phev.awd.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_co2_weighted_g_km": 47.0,
+        "wltp_consumption_l_100km": 2.1,
+        "wltp_consumption_kwh_100km": 21.2,
+        "wltp_range_km": 134.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_co2_weighted_g_km": 47,
+        "wltp_consumption_l_100km": 2.1,
+        "wltp_consumption_kwh_100km": 21.2,
+        "wltp_range_km": 134,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 51990 EUR (document_date 2026-10)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_co2_g_km": 120.0,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_co2_g_km": 120,
+        "wltp_consumption_l_100km": 5.3,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-05-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/unsere-preise",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 26990 EUR (document_date 2026-05)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "omoda.7.phev-4x2.fwd.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "combustion_power_kw": 105.0,
+        "wltp_co2_weighted_g_km": 53.0,
+        "wltp_consumption_l_100km": 2.3,
+        "wltp_consumption_kwh_100km": 15.2,
+        "wltp_range_km": 90.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "combustion_power_kw": 105,
+        "wltp_co2_weighted_g_km": 53,
+        "wltp_consumption_l_100km": 2.3,
+        "wltp_consumption_kwh_100km": 15.2,
+        "wltp_range_km": 90,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/omoda7",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 41990 EUR (document_date 2026-09)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "omoda.9.phev.awd.phev",
+      "source_id": "ROSETTA-R-INT-020",
+      "specs_fill": {
+        "wltp_co2_weighted_g_km": 38.0,
+        "wltp_consumption_l_100km": 1.6,
+        "wltp_consumption_kwh_100km": 19.5,
+        "wltp_range_km": 145.0,
+        "fuel_type": "petrol",
+        "model_year": 2026
+      },
+      "assertions": {
+        "wltp_co2_weighted_g_km": 38,
+        "wltp_consumption_l_100km": 1.6,
+        "wltp_consumption_kwh_100km": 19.5,
+        "wltp_range_km": 145,
+        "fuel_type": "petrol"
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-03-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/modell/omoda9",
+          "source_id": "R-INT-020",
+          "source_ids": [
+            "R-INT-020"
+          ],
+          "note": "manufacturer AT price list: 48990 EUR (document_date 2026-03)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_020",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    }
+  ],
+  "records": [],
+  "staged": [
+    {
+      "config_id": "chery.tiggo-7.tiggo-7-hev.hev",
+      "field": "wltp_co2_g_km",
+      "ledger_field": "wltp_co2_g_km",
+      "value": 129,
+      "source_type": "secondary",
+      "url": "https://www.flotte.at/",
+      "quote": "CO₂ 129 g/km"
+    },
+    {
+      "config_id": "chery.tiggo-7.tiggo-7-phev.phev",
+      "field": "wltp_consumption_kwh_100km",
+      "ledger_field": "wltp_consumption_kwh_100km",
+      "value": 15.1,
+      "source_type": "secondary",
+      "url": "https://www.auto-ferstl.at/",
+      "quote": "2,40 l/100km + 15,10 kWh/100km"
+    },
+    {
+      "config_id": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "field": "combustion_power_kw",
+      "ledger_field": "combustion_power_kw",
+      "value": 105,
+      "source_type": "secondary",
+      "url": "https://www.omodajaecoo.es/",
+      "quote": "1.5 TGDI de 105 kW"
+    },
+    {
+      "config_id": "omoda.9.phev.awd.phev",
+      "field": "combustion_power_kw",
+      "ledger_field": "combustion_power_kw",
+      "value": 105,
+      "source_type": "secondary",
+      "url": "https://www.sn.at/",
+      "quote": "1,5-Liter-Benziner (105 kW)"
+    }
+  ],
+  "staged_by_config": {
+    "chery.tiggo-7.tiggo-7-hev.hev": {
+      "wltp_co2_g_km": {
+        "value": 129,
+        "source_type": "secondary",
+        "url": "https://www.flotte.at/",
+        "quote": "CO₂ 129 g/km"
+      }
+    },
+    "chery.tiggo-7.tiggo-7-phev.phev": {
+      "wltp_consumption_kwh_100km": {
+        "value": 15.1,
+        "source_type": "secondary",
+        "url": "https://www.auto-ferstl.at/",
+        "quote": "2,40 l/100km + 15,10 kWh/100km"
+      }
+    },
+    "omoda.5-hybrid-shs-comfort-premium.standard.hev": {
+      "combustion_power_kw": {
+        "value": 105,
+        "source_type": "secondary",
+        "url": "https://www.omodajaecoo.es/",
+        "quote": "1.5 TGDI de 105 kW"
+      }
+    },
+    "omoda.9.phev.awd.phev": {
+      "combustion_power_kw": {
+        "value": 105,
+        "source_type": "secondary",
+        "url": "https://www.sn.at/",
+        "quote": "1,5-Liter-Benziner (105 kW)"
+      }
+    }
+  },
+  "market_status_exceptions": [
+    {
+      "config_id": "jaecoo.7.hev.hev",
+      "status": "not_offered_in_AT",
+      "reason": "HEV not offered in AT"
+    },
+    {
+      "config_id": "jaecoo.7.phev-4x4.awd.phev",
+      "status": "not_offered_in_AT",
+      "reason": "AT AWD J7 is petrol-only (108 kW, 8.0 l, 182 g/km, EUR 36,490): not in ledger, candidate new config"
+    }
+  ],
+  "rejected": [
+    "combustion kW from used-car listings (autouncle, autoscout24, gebrauchtwagen.at) for Tiggo 7 HEV/PHEV, JAECOO 5 HEV, Chery Tiggo 9 (replaced by price-list PDF)",
+    "Tiggo 8 CO2 56 / 2.4 l from autoscout24.es (replaced by AT PDF)",
+    "JAECOO 7 PHEV CO2 23 / 0.7 l (minimum of a range)",
+    "JAECOO 7 PHEV 4x4 range 90 km (municipal site; model not sold in AT)"
+  ],
+  "not_sold_in_AT": {
+    "jaecoo.7.hev.hev": "HEV not offered in AT",
+    "jaecoo.7.phev-4x4.awd.phev": "AT AWD J7 is petrol-only (108 kW, 8.0 l, 182 g/km, EUR 36,490): not in ledger, candidate new config"
+  },
+  "duplicates": {
+    "chery.tiggo-9.phev-awd-csh-7-seater.phev": "same car as chery.tiggo-9.phev-awd-unique.phev (only trim in the Oct 2026 list): fold later",
+    "chery.tiggo-4.hybrid-csh.hev": "same powertrain as chery.tiggo-4.hybrid-comfort-unique.hev"
+  },
+  "still_missing": {
+    "chery.tiggo-7.tiggo-7-benzin-awd.ice": [
+      "wltp_co2_g_km"
+    ],
+    "chery.tiggo-7.tiggo-7-hev.hev": [
+      "combustion_power_kw"
+    ],
+    "chery.tiggo-7.tiggo-7-phev.phev": [
+      "combustion_power_kw"
+    ],
+    "jaecoo.5.hev.hev": [
+      "combustion_power_kw"
+    ],
+    "jaecoo.8.phev.awd.phev": [
+      "combustion_power_kw"
+    ]
+  }
+}
