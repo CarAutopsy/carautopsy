@@ -231,7 +231,7 @@ class T(unittest.TestCase):
         self.assertEqual(folded, 14)
         self.assertEqual(self.inv["summary"]["r_int_032"]["folded"], 14)
         self.assertEqual(self.inv["summary"]["r_int_032"]["created"], 23)
-        self.assertEqual(self.inv["summary"]["r_int_032"]["prices_added"], 34)
+        self.assertEqual(self.inv["summary"]["r_int_032"]["prices_added"], 35)
 
     def test_unmatched_rows_are_historical_and_kept(self):
         for h in self.digest["historical"]:
@@ -276,7 +276,7 @@ class T(unittest.TestCase):
         finally:
             conn.close()
         self.assertEqual(db_ids, set(self.by_id))
-        self.assertEqual(db_mo, 34)
+        self.assertEqual(db_mo, 35)
         self.assertEqual(db_hist, 10)
         self.assertEqual(sum(1 for c in self.inv["configurations"] if c["make"] == "Tesla"), 26)
         self.assertEqual(len(self.inv["configurations"]), 1796)
@@ -308,3 +308,22 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SupersededNeverPrefilled(unittest.TestCase):
+    """A superseded AT price keeps its value as a reference but its basis says so, so no list-price rule picks it."""
+
+    def test_superseded_basis_and_renault4_prices(self):
+        import sqlite3
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import shadow_pack
+        db = sqlite3.connect(Path(__file__).resolve().parents[1] / "data/inventory/carautopsy.db")
+        bases = [r[0] for r in db.execute("SELECT price_basis FROM market_observations WHERE price_basis LIKE 'superseded:%'")]
+        self.assertTrue(bases)
+        self.assertTrue(all(shadow_pack.list_price_basis(b) is None for b in bases))
+        want = {"techno-e-tech-elektrisch-150-comfort-range": 34790.0, "evolution-e-tech-elektrisch-120-urban-range": 29690.0}
+        for tail, price in want.items():
+            rows = db.execute("SELECT m.price_value FROM market_observations m JOIN configurations c ON c.config_id = m.config_id"
+                              " WHERE c.config_id LIKE ? AND m.market = 'AT' AND m.price_basis = 'list'", (f"renault.r4.%{tail}%",)).fetchall()
+            self.assertEqual([r[0] for r in rows], [price], tail)

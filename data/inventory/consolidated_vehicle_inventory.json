@@ -162528,7 +162528,7 @@
           "source_ids": [
             "R-INT-032"
           ],
-          "note": "R-INT-032: DeepSeek round 9 (Renault AT business page, 2026-01), not in the Gemini price-list extract; check against renault4-e-tech-electric-preisliste.pdf",
+          "note": "R-INT-032: DeepSeek round 9 (Renault AT business page, 2026-01), not in the Gemini price-list extract; confidence secondary, needs_research=true: check against renault4-e-tech-electric-preisliste.pdf",
           "kind": "list_price_observation",
           "confidence": "secondary"
         }

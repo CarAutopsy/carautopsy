@@ -1998,7 +1998,7 @@
         "source_url": "https://business.renault.at/elektrofahrzeuge/r4-e-tech-electric-geschaeftskunden.html",
         "confidence": "secondary",
         "needs_research": true,
-        "note": "R-INT-032: DeepSeek round 9 (Renault AT business page, 2026-01), not in the Gemini price-list extract; check against renault4-e-tech-electric-preisliste.pdf"
+        "note": "R-INT-032: DeepSeek round 9 (Renault AT business page, 2026-01), not in the Gemini price-list extract; confidence secondary, needs_research=true: check against renault4-e-tech-electric-preisliste.pdf"
       },
       "price_skip_reason": null
     }
