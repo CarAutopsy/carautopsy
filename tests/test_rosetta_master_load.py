@@ -55,8 +55,8 @@ class Selection(Case):
         self.assertGreater(sum(1 for row in self.rows if row["section"] == "new"), 0)
 
     def test_no_used_row_has_a_current_at_list_price(self):
-        """A used car's AT price is a historical price: it keeps its stated date and is
-        never loaded as an offer without one, so it can never pass for a current list price."""
+        """A used car's AT price is a historical price: it keeps its stated date and is never
+        loaded as an offer, so it can never pass for a current list price."""
         for row in self.rows:
             if row["section"] != "used" or not row["at_price_eur"]:
                 continue
@@ -65,14 +65,9 @@ class Selection(Case):
         loader.load_master(self.rows, path)
         conn = index_db.connect(path, readonly=True)
         try:
-            used_ids = {row["ca_id"] for row in self.rows
-                        if row["section"] == "used" and not row["blocked_reason"]}
-            for ca_id, valid_from in conn.execute(
-                    "SELECT ca_id, valid_from FROM market_offer WHERE market = 'AT'"):
-                if ca_id in used_ids:
-                    row = next(r for r in self.rows if r["ca_id"] == ca_id)
-                    self.assertEqual(valid_from, row["at_price"]["valid_from"])
-                    self.assertTrue(row["at_price_date"])
+            used_ids = {row["ca_id"] for row in self.rows if row["section"] == "used"}
+            loaded = {ca_id for ca_id, in conn.execute("SELECT ca_id FROM market_offer")}
+            self.assertFalse(used_ids & loaded)
         finally:
             conn.close()
 
@@ -303,6 +298,56 @@ class StatedPrecisionOnly(Case):
         row, stats, offers = self.load("2026-03-15", "day.sqlite3")
         self.assertEqual(row["at_price_date"], "2026-03-15")
         self.assertEqual(offers, [("2026-03-15", "stated")])
+        self.assertEqual(stats["offers_without_stated_day"], 0)
+
+
+class UsedRowIsNeverAnOffer(Case):
+    """A used-section price stays a dated reference: even a day-precise one is no offer."""
+
+    INVENTORY = {
+        "generated_at": "2026-12-01T00:00:00Z",
+        "configurations": [{
+            "config_id": "at.bev.test-car.1.rwd",
+            "make": "Test", "model": "Car", "powertrain": "BEV", "drivetrain": "RWD",
+            "confidence": "verified", "market_status": "historical",
+            "market_observations": [{
+                "market": "AT", "currency": "EUR", "price_basis": "uvp", "price_value": 30000,
+                "price_date": "2019-03-01", "source_id": "src-1", "confidence": "verified",
+            }],
+        }],
+    }
+
+    def load(self, inventory, name):
+        rows = loader.build_rows(inventory, "ab" * 32)
+        path = self.tmp / name
+        stats = loader.load_master(rows, path)
+        conn = index_db.connect(path, readonly=True)
+        offers = [tuple(item) for item in
+                  conn.execute("SELECT offer_kind, valid_from FROM market_offer")]
+        conn.close()
+        return rows[0], stats, offers
+
+    def test_day_precise_used_price_loads_no_list_cash_offer(self):
+        row, stats, offers = self.load(self.INVENTORY, "used.sqlite3")
+        self.assertEqual(row["section"], "used")
+        self.assertEqual(row["at_price"]["valid_from"], "2019-03-01")  # the day is stated
+        self.assertEqual(offers, [])
+        # Not counted as a missing day either: the price is a reference, not an offer.
+        self.assertEqual(stats["offers_without_stated_day"], 0)
+        self.assertEqual(stats["loaded"], 1)
+
+    def test_used_price_stays_visible_with_its_date(self):
+        row, _, _ = self.load(self.INVENTORY, "used-csv.sqlite3")
+        parsed = list(csv.DictReader(io.StringIO(loader.csv_text([row]))))[0]
+        self.assertEqual(parsed["section"], "used")
+        self.assertEqual((parsed["at_price_eur"], parsed["at_price_date"]), ("30000", "2019-03-01"))
+
+    def test_the_same_day_precise_price_on_a_new_row_is_an_offer(self):
+        inventory = json.loads(json.dumps(self.INVENTORY))
+        del inventory["configurations"][0]["market_status"]
+        row, stats, offers = self.load(inventory, "new.sqlite3")
+        self.assertEqual(row["section"], "new")
+        self.assertEqual(offers, [("list_cash", "2019-03-01")])
         self.assertEqual(stats["offers_without_stated_day"], 0)
 
 

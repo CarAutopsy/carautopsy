@@ -295,11 +295,14 @@ def _assert(conn, row, field: str, value, label: str, source: str = "") -> None:
 
 
 def _offer(conn, row, market: str, price: dict) -> bool:
-    """One market offer. ``valid_from`` is NOT NULL and day-precise in the schema, so an
-    offer whose date states no day is not loaded; neither ``as_of`` nor a month start is
-    ever substituted. The price itself stays visible in the CSV with its stated date."""
+    """One market offer. A used-section row never gets one, however precise its date is: its
+    price is a historical reference, and a loaded ``list_cash`` offer would make it eligible
+    for the selector and pass for a current price. ``valid_from`` is NOT NULL and day-precise
+    in the schema, so an offer whose date states no day is not loaded; neither ``as_of`` nor a
+    month start is ever substituted. The price itself stays visible in the CSV with its
+    stated date."""
     valid_from = price["valid_from"]
-    if not valid_from:
+    if row["section"] == "used" or not valid_from:
         return False
     label = price["label"]
     tier = "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
@@ -380,10 +383,13 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
                     "INSERT INTO production_interval (ca_id, from_state, to_state, evidence_ref,"
                     " rights_status) VALUES (?, 'unknown', 'unknown', ?, 'research_only')",
                     (row["ca_id"], f"inventory:{row['config_id']}"))
-                for market in ("AT", "DE"):
-                    price = row[f"{market.lower()}_price"]
-                    if price is not None and not _offer(conn, row, market, price):
-                        offers_without_day += 1
+                # A used row's price is a dated reference, not a missing day, so it is
+                # neither loaded nor counted as an offer without a stated day.
+                if row["section"] != "used":
+                    for market in ("AT", "DE"):
+                        price = row[f"{market.lower()}_price"]
+                        if price is not None and not _offer(conn, row, market, price):
+                            offers_without_day += 1
             loaded += 1
     finally:
         conn.close()
