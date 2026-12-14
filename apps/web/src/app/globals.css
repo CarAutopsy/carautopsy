@@ -195,8 +195,35 @@ a { color: var(--accent); }
 :root[data-theme="light"] a, :root[data-theme="office"] a { color: var(--accent-d); }
 .brand-name { display: inline-flex; align-items: center; gap: 5px; }
 .brand-logo { width: 20px; height: 20px; object-fit: contain; flex: 0 0 20px; vertical-align: middle; box-sizing: border-box; padding: 2px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
-.make-picker { display: flex; align-items: center; gap: 7px; }
-.make-picker select { flex: 1; }
+/* 30px variant (50% bigger than the 20px default): same white tile, scaled up */
+.brand-logo.brand-logo-30 { width: 30px; height: 30px; flex: 0 0 30px; padding: 3px; border-radius: 6px; }
+
+/* manufacturer combobox: the closed control shows the brand logo, every option shows its own.
+   Built only from theme variables, so it follows all four themes. */
+.make-picker { position: relative; display: flex; align-items: center; gap: 7px; }
+.make-combobox {
+  flex: 1; display: inline-flex; align-items: center; gap: 8px; min-width: 0; min-height: 44px;
+  font: inherit; font-size: 14px; color: var(--text); text-align: left; cursor: pointer;
+  padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--field);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.make-combobox:hover { background: var(--field-hover); }
+.make-combobox:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+.make-value { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.make-caret { flex: 0 0 auto; width: 7px; height: 7px; margin-right: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.make-picker[data-open] .make-caret { transform: rotate(225deg) translateY(-1px); }
+/* the window clips its content; let the open list overflow it and sit above the next window */
+.win:has(.make-picker[data-open]) { overflow: visible; position: relative; z-index: 50; }
+.make-listbox {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 40; min-width: 100%; margin: 0; padding: 4px; list-style: none;
+  max-height: 300px; overflow: auto; overscroll-behavior: contain; border-radius: 10px;
+  background: var(--win-solid); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.make-option { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 7px; cursor: pointer; font-size: 14px; }
+.make-option-label { white-space: nowrap; }
+.make-option.active, .make-option:hover { background: var(--field-hover); }
+.make-option[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); font-weight: 600; }
+.make-option[aria-selected="true"].active, .make-option[aria-selected="true"]:hover { background: color-mix(in srgb, var(--accent) 26%, transparent); }
 
 /* ── dock ────────────────────────────────────────────── */
 .dock { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; display: flex; gap: 8px; padding: 7px 9px;

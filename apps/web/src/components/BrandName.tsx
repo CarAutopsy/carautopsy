@@ -58,17 +58,17 @@ const logoSlugs: Record<string, string> = {
   XPeng: "xpeng",
 };
 
-export function BrandLogo({ make }: { make: string | null | undefined }) {
+export function BrandLogo({ make, size = 20, className }: { make: string | null | undefined; size?: 20 | 30; className?: string }) {
   const slug = make ? logoSlugs[make] : undefined;
   if (!slug) return null;
 
   return (
     <img
-      className="brand-logo"
+      className={`brand-logo${size === 30 ? " brand-logo-30" : ""}${className ? ` ${className}` : ""}`}
       src={`/brand-logos/${slug}.png`}
       alt=""
-      width={20}
-      height={20}
+      width={size}
+      height={size}
       loading="lazy"
       onError={(event) => event.currentTarget.remove()}
     />
