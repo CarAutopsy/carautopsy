@@ -1,4 +1,4 @@
-"""R-INT-042: vetted research fills (22 drivetrains, 7 AT list prices), gap only."""
+"""R-INT-042: vetted research fills (20 drivetrains, 7 AT list prices), gap only."""
 import json
 import sys
 import unittest
@@ -30,7 +30,7 @@ class RInt042Artifact(unittest.TestCase):
     def test_summary(self):
         s = self.inv["summary"]["r_int_042"]
         self.assertTrue(s["present"])
-        self.assertEqual(s["drivetrain"], 22)
+        self.assertEqual(s["drivetrain"], 20)
         self.assertEqual(s["at_price"], 7)
         self.assertNotIn("unknown_config", s)
         self.assertNotIn("skipped_old_generation", s)

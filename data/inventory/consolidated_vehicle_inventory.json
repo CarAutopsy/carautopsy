@@ -494,7 +494,7 @@
     },
     "r_int_042": {
       "present": true,
-      "drivetrain": 22,
+      "drivetrain": 20,
       "at_price": 7
     },
     "sqlite_table_counts": {
@@ -812,7 +812,7 @@
       "trim": "500e TURISMO (Cabrio)",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": "FWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 47.0,
@@ -934,15 +934,11 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year",
-        "drivetrain"
+        "model_year"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived",
-      "drivetrain_provenance": "research:R-INT-042:https://ev-database.org/car/1904/Abarth-500e-Convertible",
-      "drivetrain_confidence": "database",
-      "drivetrain_needs_research": true
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev",
@@ -956,7 +952,7 @@
       "trim": "500e TURISMO (Hatchback)",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": "FWD",
+      "drivetrain": null,
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 47.0,
@@ -1078,15 +1074,11 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year",
-        "drivetrain"
+        "model_year"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived",
-      "drivetrain_provenance": "research:R-INT-042:https://ev-database.org/uk/car/1903/Abarth-500e-Hatchback",
-      "drivetrain_confidence": "database",
-      "drivetrain_needs_research": true
+      "model_year_confidence": "derived"
     },
     {
       "config_id": "abarth.600e.competizione-elettrica-54-kwh.bev",

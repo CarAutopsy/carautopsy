@@ -144,22 +144,6 @@
   "quote": "It offers sharper, tighter cornering thanks to the new generation All-Wheel Torque Vectoring (R-AWTV) system ... 2,107 hp output, delivered through four individual motors"
  },
  {
-  "config_id": "abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev",
-  "field": "drivetrain",
-  "value": "FWD",
-  "source_url": "https://ev-database.org/uk/car/1903/Abarth-500e-Hatchback",
-  "source_type": "database",
-  "quote": "The Abarth 500e Hatchback is front wheel drive — Turismo is a trim of the same 113.7 kW single-front-motor hatchback line (2023-2026)"
- },
- {
-  "config_id": "abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev",
-  "field": "drivetrain",
-  "value": "FWD",
-  "source_url": "https://ev-database.org/car/1904/Abarth-500e-Convertible",
-  "source_type": "database",
-  "quote": "Abarth 500e Convertible (2023-2026) ... Total Torque 235 Nm Drive Front — Turismo is a trim of the same single-front-motor convertible line"
- },
- {
   "config_id": "leapmotor.b10.design-long-range-67-1-kwh.bev",
   "field": "drivetrain",
   "value": "RWD",

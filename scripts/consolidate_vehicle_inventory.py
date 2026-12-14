@@ -4886,7 +4886,7 @@ def r_int_041_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 
 
 # -- R-INT-042: vetted research fills (owner 2026-12-14) --------------------------------
-# 29 vetted research values (22 drivetrains, 7 AT list prices) with source_url and quote,
+# 27 vetted research values (20 drivetrains, 7 AT list prices) with source_url and quote,
 # researched by the owner's agents. Values only fill gaps (never overwrite); historical /
 # not_sold_new / used_market_only configs are skipped. Drivetrain provenance is
 # "research:R-INT-042:<source_url>" with drivetrain_confidence from source_type (official
@@ -7011,7 +7011,7 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # Tesla Long Range AWD rows. Runs after R-INT-040.
     r_int_041_integrate(inventory)
 
-    # R-INT-042: vetted research fills (22 drivetrains, 7 AT list prices), gap only,
+    # R-INT-042: vetted research fills (20 drivetrains, 7 AT list prices), gap only,
     # labelled research with needs_research. Runs after R-INT-041.
     r_int_042_integrate(inventory)
 
