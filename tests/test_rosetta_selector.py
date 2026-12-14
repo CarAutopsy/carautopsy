@@ -163,6 +163,46 @@ class Listing(unittest.TestCase):
                 self.assertIn("unverified", label)
 
 
+class YearFields(unittest.TestCase):
+    """A model year or evidenced span the inventory states reaches the /configs item
+    with exactly the year fields shadow mode carries (model_year, model_year_from,
+    model_year_to) — no 'Year not stated' for a car the ledger dates."""
+
+    FIELDS = ("model_year", "model_year_from", "model_year_to")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.records = {item["config_id"]: item
+                       for item in json.loads(loader.INVENTORY.read_bytes())["configurations"]}
+        cls.shadow = {item["inventory_config_id"]: item for item in SHADOW.listing()}
+        cls.items = ROSETTA.listing()
+
+    def test_stated_years_match_the_shadow_item(self):
+        stated = 0
+        for item in self.items:
+            record = self.records[item["inventory_config_id"]]
+            if not any(record.get(field) is not None for field in self.FIELDS):
+                continue
+            stated += 1
+            shadow_item = self.shadow.get(item["inventory_config_id"])
+            for field in self.FIELDS:
+                if shadow_item is not None:
+                    self.assertEqual(item[field], shadow_item[field],
+                                     f"{item['inventory_config_id']}: {field} differs from shadow mode")
+                else:
+                    self.assertEqual(item[field], record.get(field),
+                                     f"{item['inventory_config_id']}: {field} lost from the inventory")
+        self.assertGreater(stated, 0)
+
+    def test_tesla_model_3_highland_span_is_carried(self):
+        item = next(item for item in self.items
+                    if item["inventory_config_id"] == "tesla.model-3.highland.long-range-awd.bev")
+        self.assertEqual(item["model_year_from"], 2023)
+        shadow_item = self.shadow["tesla.model-3.highland.long-range-awd.bev"]
+        for field in self.FIELDS:
+            self.assertEqual(item[field], shadow_item[field], field)
+
+
 class Estimate(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

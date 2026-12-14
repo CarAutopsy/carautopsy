@@ -78,7 +78,8 @@ TECHNICAL = (
 HEADER = [
     "config_id", "ca_id",
     "make", "make_label", "model", "model_label", "generation", "generation_label",
-    "model_year", "model_year_label", "variant", "variant_label", "trim", "trim_label",
+    "model_year", "model_year_label", "model_year_from", "model_year_to",
+    "variant", "variant_label", "trim", "trim_label",
     "drivetrain", "drivetrain_label", "section", "market_status", "market_status_reason",
     "battery_usable_kwh", "battery_usable_kwh_label", "battery_usable_kwh_source",
     "peak_power_kw", "peak_power_kw_label", "peak_power_kw_source",
@@ -224,6 +225,9 @@ def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
             "model_year": number(record.get("model_year")),
             "model_year_label": (str(record.get("model_year_confidence") or UNLABELLED)
                                  if record.get("model_year") else ""),
+            # Evidenced span written by the consolidator; carried verbatim like the shadow sidecar.
+            "model_year_from": number(record.get("model_year_from")),
+            "model_year_to": number(record.get("model_year_to")),
             "variant": record.get("variant") or "",
             "variant_label": identity_label if record.get("variant") else "",
             "trim": record.get("trim") or "",
