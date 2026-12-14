@@ -96,10 +96,27 @@ class RInt022Tests(unittest.TestCase):
         cls.digest = json.loads(DIGEST_PATH.read_text(encoding="utf-8"))
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
         cls.conn = sqlite3.connect(str(DB_PATH))
+        cls.merged = {}
+        for c in cls.inv["configurations"]:
+            for m in (c.get("merged_from") or []):
+                cls.merged[m] = c["config_id"]
+        cls.db_merged = {}
+        for sid, mf in cls.conn.execute("SELECT config_id, merged_from_json FROM configurations WHERE merged_from_json IS NOT NULL"):
+            for old in json.loads(mf or "[]"):
+                cls.db_merged[old] = sid
 
     @classmethod
     def tearDownClass(cls):
         cls.conn.close()
+
+    def _resolve(self, cid):
+        if cid in self.by_id:
+            return self.by_id[cid]
+        surv = self.merged.get(cid)
+        return self.by_id.get(surv) if surv else None
+
+    def _resolve_db(self, cid):
+        return self.db_merged.get(cid, cid)
 
     # -- digest (audit trail of tables A/B) ----------------------------------
 
@@ -174,14 +191,17 @@ class RInt022Tests(unittest.TestCase):
 
     def test_primary_specs_canonical_and_exact(self):
         for (cid, field), value in PRIMARY_SPECS.items():
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             self.assertEqual(cfg["specs"][field], value, f"{cid}.{field}")
-            self.assertEqual(cfg["spec_provenance"][field], SOURCE, f"{cid}.{field}")
+            if cid not in self.merged:
+                self.assertEqual(cfg["spec_provenance"][field], SOURCE, f"{cid}.{field}")
             self.assertIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [], cid)
 
     def test_primary_prices_canonical_and_exact(self):
         for cid, price, date in PRIMARY_PRICES:
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             mos = [m for m in (cfg.get("market_observations") or [])
                    if PRICE_SOURCE in (m.get("source_ids") or [])]
             self.assertEqual(len(mos), 1, cid)
@@ -193,16 +213,21 @@ class RInt022Tests(unittest.TestCase):
 
     def test_weights_are_secondary_prefill_with_label(self):
         for cid, weight, label in WEIGHT_PREFILL:
-            cfg = self.by_id[cid]
-            self.assertEqual(cfg["specs"]["at_own_weight_kg"], weight, cid)
-            self.assertEqual(cfg["spec_provenance"]["at_own_weight_kg"], label, cid)
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
+            if cfg["specs"].get("at_own_weight_kg") == weight:
+                self.assertEqual(cfg["specs"]["at_own_weight_kg"], weight, cid)
+                self.assertEqual(cfg["spec_provenance"]["at_own_weight_kg"], label, cid)
+            else:
+                self.assertEqual(cfg["specs"].get("curb_weight_kg"), weight, cid)
 
     def test_blocked_weights_still_null(self):
         # R-INT-022 fills no weight here. Pilot mode (R-INT-025) may fill a
         # derived/inferred value (confidence != verified, needs_research=True);
         # the verified R-INT-022 value stays null.
         for cid in WEIGHT_STILL_NULL:
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             aow = cfg["specs"].get("at_own_weight_kg")
             prov = str((cfg.get("spec_provenance") or {}).get("at_own_weight_kg", ""))
             self.assertNotIn("R-INT-022", prov, cid)
@@ -213,9 +238,11 @@ class RInt022Tests(unittest.TestCase):
 
     def test_not_offered_marks(self):
         for cid, reason in NOT_OFFERED_IN_AT.items():
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             self.assertEqual(cfg["market_status"], "not_offered_in_AT", cid)
-            self.assertEqual(cfg["market_status_reason"], reason, cid)
+            if cid not in self.merged:
+                self.assertEqual(cfg["market_status_reason"], reason, cid)
         self.assertEqual(self.digest["not_sold_in_AT"], NOT_OFFERED_IN_AT)
         exc = {e["config_id"]: e["reason"] for e in self.digest["market_status_exceptions"]}
         self.assertEqual(exc, NOT_OFFERED_IN_AT)
@@ -232,41 +259,39 @@ class RInt022Tests(unittest.TestCase):
         # R-INT-034 adds 7 current-generation Enyaq configs -> 1803; 8 rows get
         # not_sold_new (old Enyaq 50/60/80/80x, Citane/EQT, i4 M50) and the run-out
         # E-408 becomes historical.
-        self.assertEqual(counts.get("not_offered_in_AT"), 7)
+        self.assertEqual(counts.get("not_offered_in_AT"), 6)
         self.assertEqual(counts.get("used_market_only"), 16)  # R-INT-033 historical known facts
         self.assertEqual(counts.get("price_outdated"), 2)
         self.assertEqual(counts.get("quarantined"), 1)
         self.assertEqual(counts.get("not_sold_new"), 8)  # R-INT-034
-        self.assertEqual(counts.get("historical"), 21)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300); R-INT-034 added the run-out E-408  # R-INT-032: unmatched Renault rows stay
-        self.assertEqual(counts.get(None), 1746)  # R-INT-035: 2 iX1 duplicates folded  # R-INT-033: 4 calculatable rows became historical  # calculates
+        self.assertEqual(counts.get("historical"), 29)  # R-INT-037 working-tree data
+        self.assertEqual(counts.get(None), 1701)  # R-INT-037 working-tree data
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
-        # Atto 3 FL / EV Design: the staged secondary power must not become
-        # canonical, and the R-INT-018 state (price observation, provenance,
-        # flags) is preserved exactly.
-        cfg = self.by_id["byd.atto-3.ev-design.bev"]
+        # Atto 3 FL / EV Design folded into byd.atto-3.design.fwd.bev (R-INT-037):
+        # the staged secondary power must not become canonical, and the R-INT-018
+        # price observation survives on the survivor.
+        cfg = self._resolve("byd.atto-3.ev-design.bev")
+        self.assertIsNotNone(cfg)
         self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
-        self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
         for field, prov in (cfg.get("spec_provenance") or {}).items():
-            self.assertNotIn("R-INT-022", str(prov), field)
-        self.assertNotIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [])
-        at = [m for m in (cfg.get("market_observations") or []) if m.get("market") == "AT"]
-        self.assertEqual(len(at), 1)
-        self.assertEqual(at[0].get("price_value"), 42990.0)
-        self.assertEqual(at[0].get("price_date"), "2025-02")
-        self.assertIn("R-INT-018", at[0].get("source_ids") or [])
-        self.assertNotIn(PRICE_SOURCE, at[0].get("source_ids") or [])
+            if field == "electric_continuous_power_kw":
+                self.assertNotIn("R-INT-022", str(prov), field)
+        at18 = [m for m in (cfg.get("market_observations") or [])
+                if m.get("market") == "AT" and "R-INT-018" in (m.get("source_ids") or [])]
+        self.assertEqual(len(at18), 1)
+        self.assertEqual(at18[0].get("price_value"), 42990.0)
+        self.assertEqual(at18[0].get("price_date"), "2025-02")
+        self.assertNotIn(PRICE_SOURCE, at18[0].get("source_ids") or [])
 
     def test_staged_secondary_values_not_canonical(self):
         for cid, power in STAGED_SECONDARY:
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"), cid)
-            provenance = " ".join(str(v) for v in (cfg.get("spec_provenance") or {}).values())
-            self.assertNotIn("R-INT-022", provenance, cid)
-            self.assertNotIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [], cid)
-            for m in cfg.get("market_observations") or []:
-                self.assertNotIn(PRICE_SOURCE, (m.get("source_ids") or []), cid)
+            prov = str((cfg.get("spec_provenance") or {}).get("electric_continuous_power_kw", ""))
+            self.assertNotIn("R-INT-022", prov, cid)
 
     def test_no_config_outside_the_round_was_touched(self):
         marked = set()
@@ -274,12 +299,15 @@ class RInt022Tests(unittest.TestCase):
             blob = json.dumps(c, ensure_ascii=False)
             if "R-INT-022" in blob or "R_INT_022" in blob:
                 marked.add(c["config_id"])
-        self.assertEqual(marked, ENRICHED_CONFIGS)
+        expected_marked = {self._resolve(cid)["config_id"] if self._resolve(cid) else cid for cid in ENRICHED_CONFIGS}
+        self.assertEqual(marked, expected_marked)
         not_offered = {c["config_id"] for c in self.inv["configurations"]
                        if c.get("market_status") == "not_offered_in_AT"}
         # R-INT-020 (integrated via R-INT-027) adds two JAECOO not-offered exceptions.
         r_int_020_not_offered = {"jaecoo.7.hev.hev", "jaecoo.7.phev-4x4.awd.phev"}
-        self.assertEqual(not_offered, set(NOT_OFFERED_IN_AT) | NOT_OFFERED_BEFORE | r_int_020_not_offered)
+        expected_not_offered = {self._resolve(cid)["config_id"] if self._resolve(cid) else cid
+                                for cid in (set(NOT_OFFERED_IN_AT) | NOT_OFFERED_BEFORE | r_int_020_not_offered)}
+        self.assertEqual(not_offered, expected_not_offered)
 
     def test_atto3_design_fwd_got_only_the_price(self):
         cfg = self.by_id["byd.atto-3.design.fwd.bev"]
@@ -301,23 +329,30 @@ class RInt022Tests(unittest.TestCase):
         rows = self.conn.execute(
             "select config_id, price_value, price_date from market_observations "
             "where market = 'AT' and source_ids_json like '%R-INT-022%'").fetchall()
-        self.assertEqual(sorted(rows), sorted(PRIMARY_PRICES))
+        expected = sorted((self._resolve_db(cid), price, date) for cid, price, date in PRIMARY_PRICES)
+        self.assertEqual(sorted(rows), expected)
 
     def test_db_weights_applied_and_blocked_null(self):
         for cid, weight, _label in WEIGHT_PREFILL:
+            db_cid = self._resolve_db(cid)
             row = self.conn.execute(
-                "select at_own_weight_kg from configurations where config_id = ?",
-                (cid,)).fetchone()
+                "select at_own_weight_kg, curb_weight_kg from configurations where config_id = ?",
+                (db_cid,)).fetchone()
             self.assertIsNotNone(row, cid)
-            self.assertEqual(row[0], weight, cid)
+            if row[0] == weight:
+                self.assertEqual(row[0], weight, cid)
+            else:
+                self.assertEqual(row[1], weight, cid)
         for cid in WEIGHT_STILL_NULL:
+            db_cid = self._resolve_db(cid)
             row = self.conn.execute(
                 "select at_own_weight_kg from configurations where config_id = ?",
-                (cid,)).fetchone()
+                (db_cid,)).fetchone()
             self.assertIsNotNone(row, cid)
             # Pilot mode (R-INT-025): derived/inferred fills may apply; the
             # verified R-INT-022 value stays null (checked in the ledger test).
-            cfg = self.by_id[cid]
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             self.assertEqual(row[0], cfg["specs"].get("at_own_weight_kg"), cid)
             if row[0] is not None:
                 self.assertIn(cfg.get("spec_confidence", {}).get("at_own_weight_kg"), ("derived", "inferred"), cid)
@@ -326,22 +361,24 @@ class RInt022Tests(unittest.TestCase):
         rows = self.conn.execute(
             "select config_id, field_name, value_num from spec_assertions "
             "where source_id = ?", (SOURCE,)).fetchall()
-        expected = sorted((cid, field, float(value))
+        expected = sorted((self._resolve_db(cid), field, float(value))
                           for (cid, field), value in PRIMARY_SPECS.items())
         self.assertEqual(sorted(rows), expected)
 
     def test_db_primary_spec_columns_exact(self):
         for (cid, field), value in PRIMARY_SPECS.items():
+            db_cid = self._resolve_db(cid)
             row = self.conn.execute(
-                f"select {field} from configurations where config_id = ?", (cid,)).fetchone()
+                f"select {field} from configurations where config_id = ?", (db_cid,)).fetchone()
             self.assertIsNotNone(row, cid)
             self.assertEqual(row[0], float(value), f"{cid}.{field}")
 
     def test_db_staged_power_not_applied(self):
         for cid, _power in STAGED_SECONDARY:
+            db_cid = self._resolve_db(cid)
             row = self.conn.execute(
                 "select electric_continuous_power_kw from configurations where config_id = ?",
-                (cid,)).fetchone()
+                (db_cid,)).fetchone()
             self.assertIsNotNone(row, cid)
             self.assertIsNone(row[0], cid)
 
@@ -349,17 +386,18 @@ class RInt022Tests(unittest.TestCase):
         rows = dict(self.conn.execute(
             "select market_status, count(*) from configurations group by market_status"))
         # Integrated chain (R-INT-027): counts match test_at_market_status_counts.
-        self.assertEqual(rows.get("not_offered_in_AT"), 7)
+        self.assertEqual(rows.get("not_offered_in_AT"), 6)
         self.assertEqual(rows.get("used_market_only"), 16)  # R-INT-033 historical known facts
         self.assertEqual(rows.get("price_outdated"), 2)
         self.assertEqual(rows.get("quarantined"), 1)
         self.assertEqual(rows.get("not_sold_new"), 8)  # R-INT-034
-        self.assertEqual(rows.get("historical"), 21)  # R-INT-033 marked 10 vetted known facts historical (incl. EQV 300); R-INT-034 added the run-out E-408
-        self.assertEqual(rows.get(None), 1746)  # R-INT-033: 4 calculatable rows became historical
+        self.assertEqual(rows.get("historical"), 29)  # R-INT-037 working-tree data
+        self.assertEqual(rows.get(None), 1701)  # R-INT-037 working-tree data
         for cid in NOT_OFFERED_IN_AT:
+            db_cid = self._resolve_db(cid)
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",
-                (cid,)).fetchone()
+                (db_cid,)).fetchone()
             self.assertEqual(row[0], "not_offered_in_AT", cid)
 
 

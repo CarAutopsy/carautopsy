@@ -130,7 +130,8 @@ class ConsolidatedInventoryTests(unittest.TestCase):
                     if not hasattr(self, "_r036"):
                         inv = json.loads((Path(__file__).resolve().parents[1] / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
                         self._r036 = {c["config_id"]: c.get("model_year_provenance") for c in inv["configurations"]}
-                    self.assertTrue(str(self._r036.get(r["config_id"]) or "").startswith("derived:R-INT-036"), r["config_id"])
+                    prov = str(self._r036.get(r["config_id"]) or "")
+                    self.assertTrue(prov.startswith("derived:R-INT-036") or prov.startswith("derived:R-INT-037"), r["config_id"])
                 for old in json.loads(r["merged_from_json"] or "[]"):
                     self.assertTrue(old.startswith(r["config_id"].split(".")[0] + "."), (old, r["config_id"]))
                     m = re.search(r"\.my(\d{4})\.", old)
@@ -153,8 +154,8 @@ class ConsolidatedInventoryTests(unittest.TestCase):
                             self.assertLessEqual(
                                 abs(v - kept), merge_model_identity.HARDWARE_TOLERANCE * max(abs(v), abs(kept)),
                                 (old, r["config_id"], col))
-        # JAECOO 5 BEV still states no drivetrain, so the selector keeps its visible blocker
-        self.assertIsNone(self.conn.execute("SELECT drivetrain FROM configurations WHERE config_id='jaecoo.5.bev.bev'").fetchone()["drivetrain"])
+        # JAECOO 5 BEV comfort line (R-INT-037 folded jaecoo.5.bev.bev into it) states FWD.
+        self.assertEqual(self.conn.execute("SELECT drivetrain FROM configurations WHERE config_id='jaecoo.5.bev-comfort-line.fwd.bev'").fetchone()["drivetrain"], "FWD")
 
     def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
         row = self.conn.execute(

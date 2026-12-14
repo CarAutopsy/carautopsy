@@ -27,7 +27,17 @@ class RInt017IntakeTests(unittest.TestCase):
         cls.staged = json.loads(STAGED_PATH.read_text(encoding="utf-8"))
         cls.is_public = cls.inv.get("nexus_scope") == "PUBLIC_ONLY"
         cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.merged = {}
+        for c in cls.inv["configurations"]:
+            for m in (c.get("merged_from") or []):
+                cls.merged[m] = c["config_id"]
         cls.conn = sqlite3.connect(str(DB_PATH))
+
+    def _resolve_id(self, cid):
+        return self.merged.get(cid, cid)
+
+    def _resolve(self, cid):
+        return self.by_id.get(self._resolve_id(cid))
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -73,7 +83,9 @@ class RInt017IntakeTests(unittest.TestCase):
             "kia.ev3.81-4-kwh-air.bev": 2355.0,
         }
         for cid, gvw in expected_gvw.items():
-            self.assertEqual(self.by_id[cid]["specs"].get("gross_vehicle_weight_kg"), gvw, cid)
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
+            self.assertEqual(cfg["specs"].get("gross_vehicle_weight_kg"), gvw, cid)
 
     def test_de_uvp_promotions(self) -> None:
         expected_de_uvp = {
@@ -94,7 +106,8 @@ class RInt017IntakeTests(unittest.TestCase):
             "kia.ev3.81-4-kwh-air.bev": 41590.0,
         }
         for cid, price in expected_de_uvp.items():
-            self.assertIn(price, self._de_prices(cid), cid)
+            rid = self._resolve_id(cid)
+            self.assertIn(price, self._de_prices(rid), cid)
 
     def test_hygiene_spec_fills(self) -> None:
         expected = {
@@ -104,8 +117,10 @@ class RInt017IntakeTests(unittest.TestCase):
             "citroen.c5-aircross.elektro-230-long-range.bev": {"battery_usable_kwh": 97.0, "battery_gross_kwh": 104.0},
         }
         for cid, fills in expected.items():
+            cfg = self._resolve(cid)
+            self.assertIsNotNone(cfg, cid)
             for k, v in fills.items():
-                self.assertEqual(self.by_id[cid]["specs"].get(k), v, f"{cid}.{k}")
+                self.assertEqual(cfg["specs"].get(k), v, f"{cid}.{k}")
 
     def test_ford_explorer_de_my27_75_ladder(self) -> None:
         ladder = {
