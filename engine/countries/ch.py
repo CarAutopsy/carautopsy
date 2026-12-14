@@ -14,8 +14,19 @@ registrations, missing displacement or price, total weight above 3,500 kg,
 unknown powertrains. There is no zero-tax fallback except the published
 BEV/FCEV exemption.
 
-Cost keys in the pack keep the engine core's legacy ``_eur`` suffix; all
-values are CHF (``currency = "CHF"``).
+Automobilsteuer and the purchase price (``included_in_list_prices``): Swiss
+gross list prices already contain the 4% Automobilsteuer (paid by the importer
+at import) and the MWST. The purchase cost is therefore the list price only;
+the Automobilsteuer is never added on top of it. It is reported informationally
+as ``automobilsteuer_included_chf`` (see ``purchase_cost_components``). Only an
+explicit net import value without taxes (``purchase_price_excl_vat_chf``, e.g.
+a private import) makes the Automobilsteuer an added one-off, on top of that
+net price. See ``automobilsteuer.included_in_list_prices`` in taxes.yaml.
+
+Cost keys: keys the engine core reads by exact name keep its legacy ``_eur``
+suffix (``scripts/tco_engine.py``); every mapping holding them declares an
+explicit ``currency: CHF`` next to them, asserted by ``validate_config``. Keys
+the core does not read carry the true suffix (``reinspection_cost_chf``).
 """
 from datetime import date
 import math
@@ -35,7 +46,7 @@ DEFAULTS_PROVENANCE_PATHS = (
     "electricity.default_tariff_eur_kwh", "fuel.petrol_eur_l", "fuel.diesel_eur_l",
 )
 INSPECTIONS_PROVENANCE_PATHS = (
-    "rules.intervals_years", "defaults.average_cost_eur", "defaults.reinspection_cost_eur",
+    "rules.intervals_years", "defaults.average_cost_eur", "defaults.reinspection_cost_chf",
 )
 _TAXED_POWERTRAINS = ("ice_petrol", "ice_diesel", "hev", "phev")
 
@@ -89,7 +100,7 @@ def validate_config(d, i):
             raise ValueError(f"Switzerland TCO config must be greater than zero: {path}")
     if not float(d["horizon_years_default"]).is_integer():
         raise ValueError("Switzerland TCO config must be a whole number of years: horizon_years_default")
-    for field in ("average_cost_eur", "reinspection_cost_eur"):
+    for field in ("average_cost_eur", "reinspection_cost_chf"):
         cost = (i.get("defaults") or {}).get(field)
         if not isinstance(cost, (int, float)) or isinstance(cost, bool) or not s.is_finite_number(cost) or cost < 0:
             raise ValueError(f"Invalid or missing Switzerland inspection config: defaults.{field}")
@@ -97,6 +108,15 @@ def validate_config(d, i):
     if (not isinstance(intervals, list) or not intervals
             or any(isinstance(n, bool) or not isinstance(n, int) or n <= 0 for n in intervals)):
         raise ValueError("Invalid or missing Switzerland inspection config: rules.intervals_years")
+    # Currency markers (R-CH-001 review fix 2): keys the engine core reads by
+    # its legacy "_eur" name hold CHF, so every mapping carrying them must
+    # declare "currency: CHF" next to them; the adapter refuses a pack that
+    # loses the declaration. Keys the core does not read are renamed (_chf).
+    for section in ("tyres", "maintenance", "insurance_proxy", "electricity", "fuel"):
+        if (d.get(section) or {}).get("currency") != "CHF":
+            raise ValueError(f"Switzerland TCO config: {section}.currency must be CHF (legacy _eur key names hold CHF)")
+    if (i.get("defaults") or {}).get("currency") != "CHF":
+        raise ValueError("Switzerland inspection config: defaults.currency must be CHF (legacy _eur key names hold CHF)")
     source_ids = lambda doc: [src.get("id") for src in doc.get("sources") or [] if isinstance(src, dict)]  # noqa: E731
     prov.validate_entries(d, DEFAULTS_PROVENANCE_PATHS, "Switzerland defaults", source_ids(d))
     prov.validate_entries(i, INSPECTIONS_PROVENANCE_PATHS, "Switzerland inspections", source_ids(i))
@@ -117,13 +137,24 @@ def select_ch_offer(v, *, required=False):
     return matches[0] if matches else None
 
 
-def automobilsteuer(v, t):
-    """One-off 4% Automobilsteuer on the net import value (draft base model).
+def automobilsteuer_added_on_top(offer):
+    """True only for an explicit net import value without taxes (private import).
 
-    An explicit ``purchase_price_excl_vat_chf`` offer value is the base; without
-    it the base is derived from the gross CHF list price by removing the pack's
-    MWST rate (labelled draft assumption in taxes.yaml). Fail closed without a
-    CH/CHF offer or a positive price.
+    Swiss gross CHF list prices already include the Automobilsteuer (the
+    importer paid it) and the MWST, so the tax is never added on top of them.
+    An explicit ``purchase_price_excl_vat_chf`` is a net import value without
+    taxes, so the Automobilsteuer is added on top of it.
+    """
+    return _optional(offer, "purchase_price_excl_vat_chf") is not None
+
+
+def _automobilsteuer_base(v, t):
+    """Validate the vehicle/offer and return ``(rules, offer, net_value_chf)``.
+
+    The net import value is the explicit ``purchase_price_excl_vat_chf`` offer
+    value when present; otherwise it is derived from the gross CHF list price
+    by removing the pack's MWST rate (labelled draft assumption in taxes.yaml).
+    Fail closed without a CH/CHF offer or a positive price.
     """
     rules = t.get("automobilsteuer")
     if not isinstance(rules, dict):
@@ -151,6 +182,18 @@ def automobilsteuer(v, t):
         mwst = t.get("mwst") or {}
         rate = float(mwst["rate_percent"]) / 100.0
         net = gross_minor / 100.0 / (1.0 + rate)
+    return rules, offer, net
+
+
+def automobilsteuer(v, t):
+    """Amount of the one-off 4% Automobilsteuer in CHF (draft base model).
+
+    The amount exists in both pricing cases; whether it is added on top of the
+    purchase price or already included in it depends on the offer (see
+    ``purchase_costs`` and ``automobilsteuer.included_in_list_prices`` in
+    taxes.yaml). Fail closed without a CH/CHF offer or a positive price.
+    """
+    rules, _offer, net = _automobilsteuer_base(v, t)
     return round(net * float(rules["rate_percent"]) / 100.0, 2)
 
 
@@ -251,12 +294,46 @@ class SwitzerlandAdapter(CountryAdapter):
         validate_config(defaults, inspections)
 
     def one_off_taxes(self, vehicle, taxes):
+        """Amount of the Automobilsteuer in CHF.
+
+        The statutory amount exists in both pricing cases. It is added on top
+        of the purchase price only for an explicit net import value without
+        taxes (``purchase_price_excl_vat_chf``); for a gross CHF list price it
+        is already inside the price and ``purchase_costs`` adds nothing (the
+        amount is reported by ``purchase_cost_components`` instead).
+        """
         return automobilsteuer(vehicle, taxes)
 
     def purchase_costs(self, vehicle, taxes):
-        tax = automobilsteuer(vehicle, taxes)
-        offer = select_ch_offer(vehicle, required=True)
-        return tax, offer.get("list_price_minor")
+        """Return (one-off added on top, purchase price in minor units).
+
+        The purchase cost is the list price only: Swiss gross list prices
+        already include the 4% Automobilsteuer (paid by the importer at import)
+        and the MWST, so the tax is never added on top of them; it is reported
+        informationally by :meth:`purchase_cost_components` instead. Only an
+        explicit net import value without taxes (``purchase_price_excl_vat_chf``,
+        e.g. a private import) makes the Automobilsteuer an added one-off; the
+        purchase price is then that net value.
+        """
+        rules, offer, net = _automobilsteuer_base(vehicle, taxes)
+        if not automobilsteuer_added_on_top(offer):
+            return 0.0, offer.get("list_price_minor")
+        tax = round(net * float(rules["rate_percent"]) / 100.0, 2)
+        return tax, round(net * 100)
+
+    def purchase_cost_components(self, vehicle, taxes):
+        """One-off amounts already inside the purchase price (informational).
+
+        ``automobilsteuer_included_chf`` is the Automobilsteuer contained in a
+        gross CHF list price; the engine core reports it but never adds it to
+        the total. Empty when the offer states an explicit net import value:
+        nothing is included there and the tax is added on top instead.
+        """
+        rules, offer, net = _automobilsteuer_base(vehicle, taxes)
+        if not automobilsteuer_added_on_top(offer):
+            included = round(net * float(rules["rate_percent"]) / 100.0, 2)
+            return {"automobilsteuer_included_chf": included}
+        return {}
 
     def recurring_tax_monthly(self, vehicle, taxes):
         """Steady-state monthly amount, i.e. after the four-year bonus window."""

@@ -13,6 +13,7 @@ test_vehicles:
   - tests/test_bev_example.yaml
   - tests/test_ice_example.yaml
   - tests/test_phev_ledger_example.yaml
+  - tests/test_private_import_bev.yaml
 # DRAFT for the owner's decision (R-CH-001). Every rule is draft_unverified;
 # this pack must never be presented as verified tax law. Publication stays
 # refused while status is draft. Canton default: Zürich (user may change);

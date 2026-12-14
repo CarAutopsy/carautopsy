@@ -1,9 +1,10 @@
 # Switzerland (CH) planning defaults. DRAFT (R-CH-001): nothing here is verified.
 #
-# IMPORTANT: cost keys keep the engine core's legacy "_eur" suffix because the
-# core reads those exact paths (scripts/tco_engine.py). ALL VALUES IN THIS PACK
-# ARE CHF (currency: CHF); the suffix is a legacy key name, not a currency.
-# Making the core currency-neutral is an owner decision (see PR R-CH-001).
+# IMPORTANT: the mappings below keep the engine core's legacy "_eur" key names
+# because the core reads those exact paths (scripts/tco_engine.py). Each
+# mapping declares an explicit "currency: CHF" next to the keys it holds; the
+# CH adapter refuses the pack if a declaration is lost. Making the core
+# currency-neutral is an owner decision (see PR R-CH-001).
 #
 # Sourced (MARKET_ESTIMATE): household electricity, ElCom 2026 median total
 # tariff 27.7 Rp/kWh (Grundversorgung, profile H4, 4500 kWh/a, all levies incl.).
@@ -15,20 +16,25 @@ currency: CHF
 horizon_years_default: 5
 annual_km_default: 15000
 tyres:
+  currency: CHF  # legacy _eur key name below holds CHF
   replacement_interval_km: 30000
   average_cost_eur: 800
 maintenance:
+  currency: CHF  # legacy _eur key names below hold CHF
   bev_annual_eur: 150
   ice_annual_eur: 450
 insurance_proxy:
+  currency: CHF  # legacy _eur key names below hold CHF
   bev_annual_eur: 900
   ice_annual_eur: 1100
 electricity:
+  currency: CHF  # legacy _eur key name below holds CHF
   # CHF/kWh. ElCom median total tariff 2026: 27.7 Rp/kWh. Labelled assumption:
   # a household Grundversorgung median is a proxy for a charging tariff; no
   # verified Swiss charging tariff exists in this pack.
   default_tariff_eur_kwh: 0.277
 fuel:
+  currency: CHF  # legacy _eur key names below hold CHF
   petrol_eur_l: 1.85
   diesel_eur_l: 1.95
 

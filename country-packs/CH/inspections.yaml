@@ -11,7 +11,10 @@
 # Strassenverkehrsamt published intervals and TCS. Retain the VTS text before
 # any verification (owner decision).
 #
-# Cost keys keep the engine's legacy "_eur" suffix; all values are CHF.
+# Cost keys: `defaults.average_cost_eur` keeps the engine core's legacy "_eur"
+# name (scripts/tco_engine.py reads that exact path); its value is CHF, and the
+# mapping declares "currency: CHF" next to it (asserted by the CH adapter).
+# Keys the core does not read carry the true suffix: reinspection_cost_chf.
 country: CH
 name: "Motorfahrzeugkontrolle (MFK), Art. 33 VTS"
 version: "0.1.0-draft"
@@ -28,12 +31,15 @@ rules:
     - "keeper-change and out-of-cycle inspections (Art. 34 VTS)"
 
 defaults:
+  # currency: CHF marks that the legacy "_eur" key name below holds CHF; the
+  # CH adapter refuses the pack if the declaration is lost.
+  currency: CHF
   # PLACEHOLDER assumption (UNSOURCED_DEFAULT), not a retrieved fee. The
   # official Zürich fee schedule exists (zh.ch Gebührenübersicht) but was not
   # retrieved within this draft's research budget. Value in CHF.
   average_cost_eur: 100.00
   # PLACEHOLDER copied from the AT/DE packs; no Swiss source. Value in CHF.
-  reinspection_cost_eur: 15.00
+  reinspection_cost_chf: 15.00
 
 sources:
   - id: ch-vts-33
@@ -60,4 +66,4 @@ sources:
 provenance:
   rules.intervals_years: {class: STATUTORY, source_id: ch-vts-33, observed: "2026-12-14"}
   defaults.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
-  defaults.reinspection_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.reinspection_cost_chf: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}

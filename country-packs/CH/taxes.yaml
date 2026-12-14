@@ -21,12 +21,22 @@ automobilsteuer:
   applies_to: "Personenwagen (M1) regardless of weight; Kleinbusse/Lieferwagen <= 1600 kg (not modelled)"
   bev_included_since: "2024-01-01"
   exemptions: []  # no M1 BEV exemption since 2024-01-01
+  # Swiss gross list prices already contain the Automobilsteuer: the importer
+  # paid the 4% at import and prices it into the list price, together with the
+  # MWST. The engine therefore never adds the tax on top of a gross list price
+  # (the purchase cost is the list price only); it reports the included amount
+  # informationally (automobilsteuer_included_chf) instead. Only an explicit
+  # net import value without taxes (purchase_price_excl_vat_chf, e.g. a
+  # private import) makes the Automobilsteuer an added one-off.
+  included_in_list_prices: true
   base:
     # BAZG: MWST base includes the Automobilsteuer, so MWST is not part of the
     # Automobilsteuer base. Modelling assumption (draft): the net import value
     # is approximated from the CHF gross list price as gross / (1 + mwst rate);
     # transport costs and fees are not modelled. An explicit net offer value
-    # (purchase_price_excl_vat_chf) overrides the derivation.
+    # (purchase_price_excl_vat_chf) overrides the derivation. The derivation
+    # sizes the INCLUDED component shown informationally; it is not an extra
+    # cost on top of the list price.
     import_value_excl_mwst: true
     derive_net_from_gross_list_price: true
     transport_and_fees_modelled: false

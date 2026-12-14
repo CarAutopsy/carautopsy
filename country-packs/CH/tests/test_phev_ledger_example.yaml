@@ -27,9 +27,15 @@ inputs:
     # source https://www.carplanet.ch/fileadmin/user_upload/uploads/Opel_Astra_Preisliste_2026.pdf
     list_price_chf_gross: 41930.00
 expected_outputs:
-  # Hand computation from the cited draft formulas (taxes.yaml):
+  # Hand computation from the cited draft formulas (taxes.yaml). Swiss gross
+  # list prices already include the Automobilsteuer (paid by the importer) and
+  # the MWST, so the purchase cost is the list price only and the 4% tax is
+  # NOT added on top; it is shown as the included component:
   # net = 41930.00 / 1.081 = 38788.159112 CHF; 4% = 1551.526364 -> 1551.53 CHF
+  purchase_cost_chf: 41930.00
   automobilsteuer_chf: 1551.53
+  automobilsteuer_included_chf: 1551.53
+  automobilsteuer_added_chf: 0.00
   # Zürich Hubraum 1598 cm3 -> band 1401-1600 -> CHF 108.00
   # Zürich Gesamtgewicht 2120 kg -> band 2001-2200 -> CHF 190.00
   # annual = 108 + 190 = CHF 298.00; monthly = 298/12 -> 24.83
@@ -38,4 +44,4 @@ expected_outputs:
   # Hybrids pay the full Verkehrsabgabe; no energy label -> no bonus.
   horizon_verkehrsabgabe_chf: 1490.00  # 5 x 298.00
   inspection_interval_years: [5, 3, 2]
-  notes: "Real R-INT-028 CHF market observation (Opel Astra EDITION PHEV 196). PHEV taxed like ICE for Zürich; Automobilsteuer on derived net import value. Zürich canton default."
+  notes: "Real R-INT-028 CHF market observation (Opel Astra EDITION PHEV 196). PHEV taxed like ICE for Zürich; Automobilsteuer included in the gross list price (never added on top). Zürich canton default."
