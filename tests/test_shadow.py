@@ -204,6 +204,20 @@ class PriceTierTests(unittest.TestCase):
     def refs(self, *obs, market="AT"):
         return self.G.price_refs({"observations": list(obs)}, market)
 
+    def test_review_385_basis_mapping(self):
+        lpb = shadow_gateway.pack.list_price_basis
+        # "ab Werk" is ex factory: still a list price
+        self.assertNotIn(lpb("Richtpreis ab Werk (inkl. NoVA 2026 + 20% MwSt., Frachtkosten)"), (None, "from_price"))
+        self.assertNotIn(lpb("UVP (Unverbindliche Preisempfehlung des Herstellers ab Werk, incl. 19% MwSt.)"), (None, "from_price"))
+        for b in ("UPE (Unverbindliche Preisempfehlung, brutto ab)", "de_uvp_from_incl_19pct_mwst",
+                  "at_uvp_from_incl_20pct_mwst_model_from_price", "official Austrian list price (Preis ab), incl. VAT and NoVA"):
+            self.assertEqual(lpb(b), "from_price", b)
+        self.assertIsNone(lpb("historical_list_price"))
+
+    def test_preis_ab_is_from_tier_not_list(self):
+        r = self.refs(self.obs(36600, "official Austrian list price (Preis ab), incl. VAT and NoVA"))
+        self.assertEqual((r["prefill"], r["tier"]), (36600, "from"))
+
     def test_list_price_beats_observed_and_historical(self):
         r = self.refs(self.obs(50000, "observed_gross"), self.obs(49990, "uvp_gross"), self.obs(45000, "historical_list_price"))
         self.assertEqual((r["prefill"], r["tier"]), (49990, "list"))
