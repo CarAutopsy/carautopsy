@@ -17,6 +17,11 @@ a reload of the same input issues the same ids. This is a deliberate deviation
 from the purely sequential issuance documented in docs/index/BOUNDARIES.md; the
 inventory id is the only key the ledger itself guarantees to be permanent.
 
+A reload is not a skip. An id already in the master is compared with the ledger:
+a changed value becomes a new selected assertion (the old one stays as history)
+and the projection row is corrected; a car that left the selection is retired,
+never deleted; a car that did not change writes nothing.
+
 Nothing is invented. A value the ledger does not state stays empty. The v2.1
 schema requires a drivetrain on every configuration, so a selected car without a
 stated drivetrain (record field or an rwd/fwd/awd token in its own config_id) is
@@ -291,14 +296,35 @@ def csv_text(rows: list[dict]) -> str:
 
 
 # ------------------------------------------------------------------ master
-def _assert(conn, row, field: str, value, label: str, source: str = "") -> None:
-    """One selected research assertion; the inventory label is kept verbatim in the limitation."""
-    conn.execute(
+def _limitation(row, label, source: str = "") -> str:
+    """The inventory label kept verbatim, with the id and snapshot it came from."""
+    return (f"inventory label {label or UNLABELLED}; source {source or 'not stated'}; "
+            f"config_id {row['config_id']}; snapshot {row['inventory_snapshot_sha256'][:16]}")
+
+
+def _stated_label(limitation):
+    """The label of an assertion this loader wrote, or None for any other limitation text."""
+    match = re.match(r"inventory label ([^;]*);", str(limitation or ""))
+    return match.group(1) if match else None
+
+
+def _assert(conn, row, field: str, value, label: str, source: str = "",
+            *, selected: bool = True) -> int:
+    """One research assertion; the inventory label is kept verbatim in the limitation.
+
+    A new observation of a field is written unselected (``selected=False``), then the old
+    selection is cleared and the new assertion selected: the schema keeps every assertion
+    and allows only one selection per field.
+    """
+    return conn.execute(
         "INSERT INTO source_assertions (ca_id, field_name, value_text, status, confidence, limitation,"
-        " rights_status, is_selected) VALUES (?, ?, ?, 'approximate', 'estimated', ?, 'research_only', 1)",
-        (row["ca_id"], field, str(value),
-         f"inventory label {label or UNLABELLED}; source {source or 'not stated'}; "
-         f"config_id {row['config_id']}; snapshot {row['inventory_snapshot_sha256'][:16]}"))
+        " rights_status, is_selected) VALUES (?, ?, ?, 'approximate', 'estimated', ?, 'research_only', ?)",
+        (row["ca_id"], field, str(value), _limitation(row, label, source),
+         1 if selected else 0)).lastrowid
+
+
+def _tier(label: str) -> str:
+    return "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
 
 
 def _offer(conn, row, market: str, price: dict) -> bool:
@@ -311,103 +337,327 @@ def _offer(conn, row, market: str, price: dict) -> bool:
     valid_from = price["valid_from"]
     if row["section"] == "used" or not valid_from:
         return False
-    label = price["label"]
-    tier = "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
     conn.execute(
         "INSERT INTO market_offer (ca_id, market, offer_label, availability, currency,"
         " list_price_gross_minor, price_tier, valid_from, valid_from_basis, observed_at,"
         " source_url, rights_status, tco_ready, offer_kind) VALUES (?, ?, 'list', 'unknown', 'EUR',"
         " ?, ?, ?, ?, ?, ?, 'research_only', 0, 'list_cash')",
-        (row["ca_id"], market, round(price["value"] * 100), tier, valid_from,
+        (row["ca_id"], market, round(price["value"] * 100), _tier(price["label"]), valid_from,
          price["valid_from_basis"], valid_from, price["source_url"]))
     return True
 
 
+# A master column and the CSV column that carries the same value.
+PROJECTION_COLUMNS = {
+    "make": "make", "model": "model", "generation": "generation", "trim_label": "trim",
+    "drivetrain": "drivetrain", "battery_usable_wh": "battery_usable_kwh",
+    "electric_motor_continuous_power_w": "continuous_power_kw",
+    "electric_motor_peak_power_w": "peak_power_kw", "own_weight_kg": "own_weight_kg",
+    "max_permissible_mass_kg": "max_mass_kg", "wltp_wh_km": "wltp_kwh_100km",
+    "own_weight_basis": "own_weight_kg",
+}
+# An assertion field and the CSV column it exports.
+ASSERTION_COLUMNS = {
+    "identity.make": "make", "identity.model": "model", "identity.generation": "generation",
+    "identity.variant_slug": "variant", "identity.trim": "trim",
+    "identity.powertrain": "powertrain", "identity.drivetrain": "drivetrain",
+    "energy.battery_usable_wh": "battery_usable_kwh",
+    "performance.electric_motor_peak_power_w": "peak_power_kw",
+    "performance.electric_motor_continuous_power_w": "continuous_power_kw",
+    "dimensions.max_permissible_mass_kg": "max_mass_kg",
+    "energy.consumption_wh_km.wltp_combined": "wltp_kwh_100km",
+    "dimensions.own_weight_kg": "own_weight_kg",
+}
+
+
+def _scaled(value, factor: int, digits: int = 0):
+    """Schema units from an exported number; ``None`` for a value the ledger does not state."""
+    if not value:
+        return None
+    scaled = float(value) * factor
+    return round(scaled, digits) if digits else round(scaled)
+
+
+def _projection(row) -> dict:
+    """The v2.1 projection row in schema units; the schema's unknown marker for absent text."""
+    return {
+        "make": row["make"],
+        "model": row["model"],
+        "generation": row["generation"] or "unknown",
+        "trim_label": row["trim"] or "unknown",
+        "drivetrain": row["drivetrain"],
+        "battery_usable_wh": _scaled(row["battery_usable_kwh"], 1000),
+        "electric_motor_continuous_power_w": _scaled(row["continuous_power_kw"], 1000),
+        "electric_motor_peak_power_w": _scaled(row["peak_power_kw"], 1000),
+        "own_weight_kg": _scaled(row["own_weight_kg"], 1),
+        "max_permissible_mass_kg": _scaled(row["max_mass_kg"], 1),
+        "wltp_wh_km": _scaled(row["wltp_kwh_100km"], 10, 3),
+        "own_weight_basis": row["own_weight_schema_basis"],
+    }
+
+
+def _assertion_items(row) -> list[tuple[str, str, str, str]]:
+    """Every value the ledger states for this car, with the label of its own field.
+
+    A substituted unknown marker is not stated, so it gets no assertion; powertrain has no
+    label of its own in the ledger, so it is asserted unlabelled instead of borrowing one.
+    """
+    variant_slug = slug(".".join(row["config_id"].split(".")[2:]))
+    items = [
+        ("identity.make", row["make"], row["make_label"], ""),
+        ("identity.model", row["model"], row["model_label"], ""),
+        ("identity.generation", row["generation"], row["generation_label"], ""),
+        ("identity.variant_slug", variant_slug if row["variant"] else "", row["variant_label"], ""),
+        ("identity.trim", row["trim"], row["trim_label"], ""),
+        ("identity.powertrain", "bev", "", ""),
+        ("identity.drivetrain", row["drivetrain"], row["drivetrain_label"], ""),
+    ]
+    for column, field, factor in TECHNICAL:
+        if row[column]:
+            items.append((field, str(round(float(row[column]) * factor)), row[f"{column}_label"],
+                          row[f"{column}_source"]))
+    if row["own_weight_kg"]:
+        items.append(("dimensions.own_weight_kg", str(round(float(row["own_weight_kg"]))),
+                      row["own_weight_kg_label"], row["own_weight_kg_source"]))
+    return [item for item in items if item[1]]
+
+
+def _same(left, right) -> bool:
+    """Equal values, with a small tolerance for the schema's REAL column."""
+    if isinstance(left, float) or isinstance(right, float):
+        return left is not None and right is not None and abs(float(left) - float(right)) < 1e-9
+    return left == right
+
+
+def _master_state(conn) -> dict[str, dict]:
+    """What the master holds for every issued id: the projection, the selection, the offers."""
+    state: dict[str, dict] = {}
+    for row in conn.execute(
+            "SELECT ca_id, lifecycle_status, make, model, generation, trim_label, drivetrain,"
+            " battery_usable_wh, electric_motor_continuous_power_w, electric_motor_peak_power_w,"
+            " own_weight_kg, max_permissible_mass_kg, wltp_wh_km, own_weight_basis,"
+            " make_slug, model_slug, generation_slug, variant_slug FROM vehicle_config"):
+        state[row["ca_id"]] = {"config": dict(row), "assertions": {}, "offers": {}, "ours": False}
+    for row in conn.execute(
+            "SELECT ca_id, field_name, value_text, limitation FROM source_assertions"
+            " WHERE is_selected = 1 AND market IS NULL"):
+        item = state.get(row["ca_id"])
+        if item is not None:
+            item["assertions"][row["field_name"]] = (row["value_text"], row["limitation"])
+    for row in conn.execute(
+            "SELECT offer_id, ca_id, market, offer_kind, availability, list_price_gross_minor,"
+            " price_tier, valid_from FROM market_offer ORDER BY valid_from"):
+        item = state.get(row["ca_id"])
+        if item is not None:
+            item["offers"].setdefault(row["market"], []).append(dict(row))
+    # The interval this loader writes is its mark: a configuration without one belongs to
+    # another writer and is not this loader's to retire.
+    for (ca_id,) in conn.execute(
+            "SELECT DISTINCT ca_id FROM production_interval WHERE evidence_ref GLOB 'inventory:*'"):
+        if ca_id in state:
+            state[ca_id]["ours"] = True
+    return state
+
+
+def _insert_row(conn, row, high_water: int) -> tuple[int, int]:
+    """Issue the id and write the projection, the assertions and the offers."""
+    high_water += 1
+    conn.execute("INSERT INTO ca_issuance (seq, ca_id, origin) VALUES (?, ?, 'minted')",
+                 (high_water, row["ca_id"]))
+    projection = _projection(row)
+    # Fields the ledger does not state get the schema's explicit unknown marker,
+    # never an invented or borrowed value.
+    conn.execute(
+        "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation,"
+        " generation_slug, variant_slug, trim_label, vehicle_class, powertrain, drivetrain,"
+        " battery_usable_wh, electric_motor_continuous_power_w, electric_motor_peak_power_w,"
+        " own_weight_kg, max_permissible_mass_kg, wltp_wh_km, prod_from, prod_span_status,"
+        " record_status, own_weight_basis)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 'bev', ?, ?, ?, ?, ?, ?, ?, NULL,"
+        " 'unknown', 'research', ?)",
+        (row["ca_id"], projection["make"], slug(row["make"]), projection["model"],
+         slug(row["model"]), projection["generation"], slug(projection["generation"]),
+         slug(".".join(row["config_id"].split(".")[2:])), projection["trim_label"],
+         projection["drivetrain"], projection["battery_usable_wh"],
+         projection["electric_motor_continuous_power_w"], projection["electric_motor_peak_power_w"],
+         projection["own_weight_kg"], projection["max_permissible_mass_kg"],
+         projection["wltp_wh_km"], projection["own_weight_basis"]))
+    for field, value, label, source in _assertion_items(row):
+        _assert(conn, row, field, value, label, source)
+    conn.execute(
+        "INSERT INTO production_interval (ca_id, from_state, to_state, evidence_ref,"
+        " rights_status) VALUES (?, 'unknown', 'unknown', ?, 'research_only')",
+        (row["ca_id"], f"inventory:{row['config_id']}"))
+    # A used row's price is a dated reference, not a missing day, so it is
+    # neither loaded nor counted as an offer without a stated day.
+    offers_without_day = 0
+    if row["section"] != "used":
+        for market in ("AT", "DE"):
+            price = row[f"{market.lower()}_price"]
+            if price is not None and not _offer(conn, row, market, price):
+                offers_without_day += 1
+    return high_water, offers_without_day
+
+
+def _sync_offers(conn, row, known: dict[str, list[dict]]) -> list[str]:
+    """Write the price observations that changed; an earlier offer stays as history.
+
+    A price on a new stated day is a new ``market_offer`` row, so the old price keeps its
+    row. A price on the same stated day re-read with another value corrects that row in
+    place: the schema holds no supersession for offers.
+    """
+    changed = []
+    for market in ("AT", "DE"):
+        prefix = market.lower()
+        price = row[f"{prefix}_price"]
+        offers = known.get(market, [])
+        if row["section"] == "used":
+            # A used car's price stays a historical reference. The row is kept, but it stops
+            # being a current list offer: the schema allows that through kind and availability.
+            for offer in offers:
+                if offer["offer_kind"] == "list_cash":
+                    conn.execute("UPDATE market_offer SET offer_kind = 'used_asking',"
+                                 " availability = 'used_only' WHERE offer_id = ?",
+                                 (offer["offer_id"],))
+                    changed.append(f"{prefix}_price_eur")
+            continue
+        if price is None or not price["valid_from"]:
+            continue
+        amount, tier = round(price["value"] * 100), _tier(price["label"])
+        same_day = [offer for offer in offers if offer["valid_from"] == price["valid_from"]]
+        if not same_day:
+            if _offer(conn, row, market, price):
+                changed.append(f"{prefix}_price_eur")
+            continue
+        offer = same_day[0]
+        if (offer["list_price_gross_minor"] != amount or offer["price_tier"] != tier
+                or offer["offer_kind"] != "list_cash" or offer["availability"] != "unknown"):
+            conn.execute("UPDATE market_offer SET list_price_gross_minor = ?, price_tier = ?,"
+                         " availability = 'unknown', offer_kind = 'list_cash' WHERE offer_id = ?",
+                         (amount, tier, offer["offer_id"]))
+            changed.append(f"{prefix}_price_eur")
+    return changed
+
+
+def _apply_row(conn, row, item) -> list[str] | None:
+    """Write what the master does not hold yet; ``None`` when the schema forbids the change.
+
+    The ca_id is never touched. A changed value becomes a new selected assertion, with the old
+    one kept unselected as history, and the projection row is corrected to match. A row that
+    matches the master writes nothing.
+    """
+    config = item["config"]
+    projection = _projection(row)
+    # ca_id and slugs are immutable: a rename is an alias or a new configuration that
+    # supersedes this one (docs/index/BOUNDARIES.md), so a changed slug is reported, not written.
+    if (slug(row["make"]) != config["make_slug"] or slug(row["model"]) != config["model_slug"]
+            or slug(projection["generation"]) != config["generation_slug"]
+            or slug(".".join(row["config_id"].split(".")[2:])) != config["variant_slug"]):
+        return None
+    changed = []
+    updates = {column: value for column, value in projection.items()
+               if not _same(config[column], value)}
+    if updates:
+        conn.execute("UPDATE vehicle_config SET "
+                     + ", ".join(f"{column} = ?" for column in updates)
+                     + " WHERE ca_id = ?", (*updates.values(), row["ca_id"]))
+        changed += [PROJECTION_COLUMNS[column] for column in updates]
+    stated = set()
+    for field, value, label, source in _assertion_items(row):
+        stated.add(field)
+        held = item["assertions"].get(field)
+        # The limitation stores an empty label as the schema's unlabelled marker, so compare
+        # against that; a limitation any other writer made is compared on the value alone.
+        if (held is not None and held[0] == value
+                and _stated_label(held[1]) in (None, label or UNLABELLED)):
+            continue
+        assertion_id = _assert(conn, row, field, value, label, source, selected=False)
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = ?"
+                     " AND market IS NULL AND is_selected = 1", (row["ca_id"], field))
+        conn.execute("UPDATE source_assertions SET is_selected = 1 WHERE assertion_id = ?",
+                     (assertion_id,))
+        changed.append(ASSERTION_COLUMNS[field])
+    for field in ASSERTION_COLUMNS:
+        # A value the ledger no longer states loses its selection; the assertion stays as history.
+        if field in stated or field not in item["assertions"]:
+            continue
+        conn.execute("UPDATE source_assertions SET is_selected = 0 WHERE ca_id = ? AND field_name = ?"
+                     " AND market IS NULL AND is_selected = 1", (row["ca_id"], field))
+        changed.append(ASSERTION_COLUMNS[field])
+    changed += _sync_offers(conn, row, item["offers"])
+    return sorted(set(changed))
+
+
+def _retire_left_selection(conn, state: dict[str, dict], current: set[str]) -> int:
+    """Retire every active car of this loader that is no longer in the selection.
+
+    A car that became historical, folded or not BEV keeps its ca_id, its assertions and its
+    offers: the schema only marks it inactive. Retired ids are never reactivated.
+    """
+    retired = 0
+    for ca_id, item in state.items():
+        if ca_id in current or not item["ours"]:
+            continue
+        if item["config"]["lifecycle_status"] != "active":
+            continue
+        with index_db.transaction(conn):
+            index_db.retire(conn, ca_id)
+        retired += 1
+    return retired
+
+
 def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
-    """Load every schema-valid row into the v2.1 master; skip ids already issued."""
+    """Load the selection into the v2.1 master: new ids, changed values, retired cars.
+
+    An id already in the master is never reissued and never renumbered. Its values are
+    compared with the ledger; a difference is written as a new selected assertion plus the
+    projection row, and a car that left the selection is retired, never deleted.
+    """
     master = Path(master)
     index_db.migrate(master)
     conn = index_db.connect(master)
-    loaded = skipped = blocked = offers_without_day = 0
+    stats = {"rows": len(rows), "loaded": 0, "already_loaded": 0, "blocked": 0,
+             "unchanged": 0, "updated": 0, "updated_fields": {}, "retired": 0,
+             "inactive": 0, "identity_locked": 0, "offers_without_stated_day": 0}
     high_water = index_db.high_water(conn)
     try:
-        existing = {item[0] for item in conn.execute("SELECT ca_id FROM vehicle_config")}
+        state = _master_state(conn)
         for row in rows:
-            if row["ca_id"] in existing:
-                skipped += 1
-                continue
+            # The v2.1 schema needs a drivetrain on every configuration; never invent one.
             if row["blocked_reason"]:
-                blocked += 1
+                stats["blocked"] += 1
                 continue
-            # Fields the ledger does not state get the schema's explicit unknown marker,
-            # never an invented or borrowed value ("unknown" as shadow_pack does).
-            generation = row["generation"] or "unknown"
-            variant_slug = slug(".".join(row["config_id"].split(".")[2:]))
-            trim = row["trim"] or "unknown"
+            item = state.get(row["ca_id"])
+            if item is None:
+                with index_db.transaction(conn):
+                    high_water, without_day = _insert_row(conn, row, high_water)
+                stats["loaded"] += 1
+                stats["offers_without_stated_day"] += without_day
+                continue
+            stats["already_loaded"] += 1
+            if item["config"]["lifecycle_status"] != "active":
+                stats["inactive"] += 1
+                continue
             with index_db.transaction(conn):
-                high_water += 1
-                conn.execute("INSERT INTO ca_issuance (seq, ca_id, origin) VALUES (?, ?, 'minted')",
-                             (high_water, row["ca_id"]))
-                conn.execute(
-                    "INSERT INTO vehicle_config (ca_id, make, make_slug, model, model_slug, generation,"
-                    " generation_slug, variant_slug, trim_label, vehicle_class, powertrain, drivetrain,"
-                    " battery_usable_wh, electric_motor_continuous_power_w,"
-                    " electric_motor_peak_power_w, own_weight_kg, max_permissible_mass_kg, wltp_wh_km,"
-                    " prod_from, prod_span_status, record_status, own_weight_basis)"
-                    " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 'bev', ?, ?, ?, ?, ?, ?, ?, NULL,"
-                    " 'unknown', 'research', ?)",
-                    (row["ca_id"], row["make"], slug(row["make"]), row["model"], slug(row["model"]),
-                     generation, slug(generation), variant_slug, trim, row["drivetrain"],
-                     round(float(row["battery_usable_kwh"]) * 1000) if row["battery_usable_kwh"] else None,
-                     round(float(row["continuous_power_kw"]) * 1000) if row["continuous_power_kw"] else None,
-                     round(float(row["peak_power_kw"]) * 1000) if row["peak_power_kw"] else None,
-                     round(float(row["own_weight_kg"])) if row["own_weight_kg"] else None,
-                     round(float(row["max_mass_kg"])) if row["max_mass_kg"] else None,
-                     round(float(row["wltp_kwh_100km"]) * 10, 3) if row["wltp_kwh_100km"] else None,
-                     row["own_weight_schema_basis"]))
-                # An assertion is a value the ledger states, with the label of its own
-                # field. A substituted unknown marker is not stated, so it gets no
-                # assertion; powertrain has no label of its own in the ledger, so it
-                # is asserted unlabelled instead of borrowing the make label.
-                for name, value, label in (
-                        ("make", row["make"], row["make_label"]),
-                        ("model", row["model"], row["model_label"]),
-                        ("generation", row["generation"], row["generation_label"]),
-                        ("variant_slug", variant_slug if row["variant"] else "", row["variant_label"]),
-                        ("trim", row["trim"], row["trim_label"]),
-                        ("powertrain", "bev", ""),
-                        ("drivetrain", row["drivetrain"], row["drivetrain_label"])):
-                    if value:
-                        _assert(conn, row, f"identity.{name}", value, label)
-                for column, field, factor in TECHNICAL:
-                    if row[column]:
-                        value = round(float(row[column]) * factor)
-                        _assert(conn, row, field, value, row[f"{column}_label"], row[f"{column}_source"])
-                if row["own_weight_kg"]:
-                    _assert(conn, row, "dimensions.own_weight_kg", round(float(row["own_weight_kg"])),
-                            row["own_weight_kg_label"], row["own_weight_kg_source"])
-                conn.execute(
-                    "INSERT INTO production_interval (ca_id, from_state, to_state, evidence_ref,"
-                    " rights_status) VALUES (?, 'unknown', 'unknown', ?, 'research_only')",
-                    (row["ca_id"], f"inventory:{row['config_id']}"))
-                # A used row's price is a dated reference, not a missing day, so it is
-                # neither loaded nor counted as an offer without a stated day.
-                if row["section"] != "used":
-                    for market in ("AT", "DE"):
-                        price = row[f"{market.lower()}_price"]
-                        if price is not None and not _offer(conn, row, market, price):
-                            offers_without_day += 1
-            loaded += 1
+                changed = _apply_row(conn, row, item)
+            if changed is None:
+                stats["identity_locked"] += 1
+                continue
+            if not changed:
+                stats["unchanged"] += 1
+                continue
+            stats["updated"] += 1
+            for column in changed:
+                stats["updated_fields"][column] = stats["updated_fields"].get(column, 0) + 1
+        stats["retired"] = _retire_left_selection(conn, state, {row["ca_id"] for row in rows})
     finally:
         conn.close()
     if high_water > index_db._logged_high_water(master):
         # The sidecar log must cover every issued number, or a later mint could reuse one.
         # An unchanged mark is not appended again.
         index_db._log_high_water(master, high_water)
-    return {"rows": len(rows), "loaded": loaded, "already_loaded": skipped, "blocked": blocked,
-            "offers_without_stated_day": offers_without_day, "high_water": high_water}
-
-
+    stats["high_water"] = high_water
+    return stats
 # ------------------------------------------------------------------ report
 def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
     """Text lines: row counts, empty fields, and values the ledger leaves unlabelled."""
@@ -418,6 +668,17 @@ def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
         lines += [f"master loaded: {stats['loaded']}", f"already in master: {stats['already_loaded']}",
                   f"refused by master schema: {stats['blocked']}",
                   f"offers without stated day: {stats['offers_without_stated_day']}"]
+        # Reload summary: what the master already held, what changed, what left the selection.
+        lines.append(f"reload unchanged: {stats['unchanged']}")
+        lines.append(f"reload updated: {stats['updated']}")
+        for column, count in sorted(stats["updated_fields"].items()):
+            lines.append(f"reload updated {column}: {count}")
+        lines.append(f"reload retired: {stats['retired']}")
+        lines.append(f"reload new: {stats['loaded']}")
+        if stats["inactive"]:
+            lines.append(f"reload inactive, not reactivated: {stats['inactive']}")
+        if stats["identity_locked"]:
+            lines.append(f"reload refused, identity change: {stats['identity_locked']}")
     for column in REPORTED_EMPTY:
         empty = sum(1 for row in rows if not row.get(column))
         lines.append(f"empty {column}: {empty}")

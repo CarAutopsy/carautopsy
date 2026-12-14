@@ -14,6 +14,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -352,6 +353,171 @@ class UsedRowIsNeverAnOffer(Case):
         self.assertEqual(row["section"], "new")
         self.assertEqual(offers, [("list_cash", "2019-03-01")])
         self.assertEqual(stats["offers_without_stated_day"], 0)
+
+
+class ReloadWritesOnlyWhatChanged(Case):
+    """A reload keeps every ca_id, writes only what the ledger now states, and retires exits."""
+
+    def setUp(self):
+        super().setUp()
+        self.path = self.tmp / "master.sqlite3"
+        loader.load_master(self.rows, self.path)
+
+    def table_counts(self):
+        conn = index_db.connect(self.path, readonly=True)
+        try:
+            tables = [item[0] for item in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")]
+            return {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                    for table in tables}
+        finally:
+            conn.close()
+
+    def pick(self):
+        """A new-section car with a stated drivetrain and one dated AT list price."""
+        by_id = {record["config_id"]: record for record in self.inventory["configurations"]}
+        for row in self.rows:
+            price = row["at_price"]
+            if not (row["section"] == "new" and row["drivetrain"] and price and price["valid_from"]):
+                continue
+            observations = [item for item in by_id[row["config_id"]].get("market_observations") or []
+                            if item.get("market") == "AT" and not item.get("superseded_by")
+                            and loader.is_list_price(item.get("price_basis"))]
+            if len(observations) == 1:
+                return row, observations[0]
+        self.skipTest("no new-section car with one dated AT list price")
+
+    def reload(self, mutate):
+        """Write a changed copy of the inventory and its CSV, then reload the same master."""
+        inventory = json.loads(json.dumps(self.inventory))
+        mutate(inventory)
+        source = self.tmp / "inventory.json"
+        source.write_text(json.dumps(inventory), encoding="utf-8")
+        raw = source.read_bytes()
+        rows = loader.build_rows(json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest())
+        (self.tmp / "rosetta_cars.csv").write_text(loader.csv_text(rows), encoding="utf-8")
+        return rows, loader.load_master(rows, self.path)
+
+    def test_a_changed_price_and_drivetrain_update_the_same_car_and_keep_history(self):
+        row, observation = self.pick()
+        later = (date.fromisoformat(observation["price_date"]) + timedelta(days=1)).isoformat()
+        amount = float(row["at_price_eur"])
+        new_amount = amount + 1000
+        new_drive = "AWD" if row["drivetrain"] != "AWD" else "RWD"
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            record["drivetrain"] = new_drive
+            for item in record["market_observations"]:
+                if item.get("market") == "AT" and item.get("price_date") == observation["price_date"]:
+                    item["price_value"], item["price_date"] = new_amount, later
+
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["loaded"], 0)  # no id reissued
+        self.assertEqual(stats["retired"], 0)
+        self.assertEqual(stats["updated"], 1)
+        self.assertEqual(set(stats["updated_fields"]), {"drivetrain", "at_price_eur"})
+        self.assertEqual(stats["unchanged"],
+                         sum(1 for item in self.rows if not item["blocked_reason"]) - 1)
+        conn = index_db.connect(self.path, readonly=True)
+        try:
+            drivetrain, = conn.execute("SELECT drivetrain FROM vehicle_config WHERE ca_id = ?",
+                                       (row["ca_id"],)).fetchone()
+            self.assertEqual(drivetrain, new_drive)  # the new value is visible
+            history = [tuple(item) for item in conn.execute(
+                "SELECT value_text, is_selected FROM source_assertions"
+                " WHERE ca_id = ? AND field_name = 'identity.drivetrain' ORDER BY assertion_id",
+                (row["ca_id"],))]
+            self.assertEqual(history, [(row["drivetrain"], 0), (new_drive, 1)])
+            offers = [tuple(item) for item in conn.execute(
+                "SELECT list_price_gross_minor, valid_from FROM market_offer"
+                " WHERE ca_id = ? AND market = 'AT' ORDER BY valid_from", (row["ca_id"],))]
+            self.assertEqual(offers, [(round(amount * 100), observation["price_date"]),
+                                      (round(new_amount * 100), later)])  # the old price stays
+        finally:
+            conn.close()
+
+    def test_a_second_reload_of_the_change_writes_nothing(self):
+        row, observation = self.pick()
+        later = (date.fromisoformat(observation["price_date"]) + timedelta(days=1)).isoformat()
+        new_amount = float(row["at_price_eur"]) + 1000
+        new_drive = "AWD" if row["drivetrain"] != "AWD" else "RWD"
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            record["drivetrain"] = new_drive
+            for item in record["market_observations"]:
+                if item.get("market") == "AT" and item.get("price_date") == observation["price_date"]:
+                    item["price_value"], item["price_date"] = new_amount, later
+
+        self.reload(mutate)
+        before = self.table_counts()
+        log = self.path.with_name(self.path.name + ".issuance")
+        log_before = log.read_bytes()
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["updated"], 0)
+        self.assertEqual(stats["loaded"], 0)
+        self.assertEqual(stats["retired"], 0)
+        self.assertEqual(self.table_counts(), before)
+        self.assertEqual(log.read_bytes(), log_before)
+
+    def test_a_car_that_left_the_selection_is_retired_not_deleted(self):
+        current = [row for row in self.rows if row["section"] == "new" and not row["blocked_reason"]]
+        dropped, folded = current[0], current[1]
+
+        def mutate(inventory):
+            kept = []
+            for record in inventory["configurations"]:
+                if record["config_id"] == dropped["config_id"]:
+                    continue  # folded into another row
+                if record["config_id"] == folded["config_id"]:
+                    record["powertrain"] = "PHEV"  # no longer a BEV
+                kept.append(record)
+            inventory["configurations"] = kept
+
+        rows, stats = self.reload(mutate)
+        self.assertEqual(stats["retired"], 2)
+        self.assertEqual(stats["loaded"], 0)
+        conn = index_db.connect(self.path, readonly=True)
+        try:
+            for ca_id in (dropped["ca_id"], folded["ca_id"]):
+                lifecycle, retired_utc = conn.execute(
+                    "SELECT lifecycle_status, retired_utc FROM vehicle_config WHERE ca_id = ?",
+                    (ca_id,)).fetchone()
+                self.assertEqual(lifecycle, "retired")
+                self.assertTrue(retired_utc)
+                self.assertEqual(conn.execute("SELECT COUNT(*) FROM source_assertions"
+                                              " WHERE ca_id = ?", (ca_id,)).fetchone()[0] > 0, True)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM vehicle_config").fetchone()[0],
+                             sum(1 for row in self.rows if not row["blocked_reason"]))
+        finally:
+            conn.close()
+        # A retired car is never reactivated, and the next reload writes nothing for it.
+        _, again = self.reload(mutate)
+        self.assertEqual(again["retired"], 0)
+
+    def test_a_car_that_became_historical_keeps_its_price_as_history(self):
+        row, _ = self.pick()
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            record["market_status"] = "historical"
+
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["retired"], 0)  # still selected, only in the used section
+        self.assertEqual(stats["updated"], 1)
+        self.assertIn("at_price_eur", stats["updated_fields"])
+        conn = index_db.connect(self.path, readonly=True)
+        try:
+            kind, availability = conn.execute(
+                "SELECT offer_kind, availability FROM market_offer WHERE ca_id = ? AND market = 'AT'",
+                (row["ca_id"],)).fetchone()
+            self.assertEqual((kind, availability), ("used_asking", "used_only"))
+        finally:
+            conn.close()
 
 
 class ReloadIsInert(Case):
