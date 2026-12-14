@@ -1,6 +1,6 @@
 # Expanded European EV TCO Scenarios (R-INT-010 Wave 2)
 
-Scenarios: **20** · Markets: `{'AT': 20}` · Visibility: `{'INTERNAL': 8, 'PUBLIC_ONLY': 12}` · Distinct make+model families: **20**
+Scenarios: **20** · Markets: `{'AT': 20}` · Visibility: `{'INTERNAL': 7, 'PUBLIC_ONLY': 13}` · Distinct make+model families: **20**
 
 Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow_draft=True, country=market, scenario_registration_date="2026-01-15")` from evidenced inventory specs and offers only (zero fabrication).
 
@@ -26,5 +26,5 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 16 | `AT` | PUBLIC_ONLY | Skoda Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026) Standard (AT) | €53,850 | €0.00 | €2,491.20 | €3,990.00 | €7,344.00 | €13,825.20 | €230.42 | `wltp_combined` (`15.2`) | `AT@1.2.0-draft` |
 | 17 | `AT` | PUBLIC_ONLY | Skoda Enyaq 60 (AT) | €44,780 | €0.00 | €2,557.20 | €4,068.75 | €7,344.00 | €13,969.95 | €232.83 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
 | 18 | `AT` | PUBLIC_ONLY | Skoda Enyaq Coupe 60 (AT) | €47,480 | €0.00 | €1,896.00 | €3,963.75 | €7,344.00 | €13,203.75 | €220.06 | `wltp_combined` (`15.1`) | `AT@1.2.0-draft` |
-| 19 | `AT` | INTERNAL | Kia EV3 Air Standard Range (AT) | €37,490 | €0.00 | €1,237.20 | €4,488.75 | €7,344.00 | €13,069.95 | €217.83 | `real_world` (`17.1`) | `AT@1.2.0-draft` |
-| 20 | `AT` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (AT) | €34,500 | €0.00 | €619.20 | €4,016.25 | €7,344.00 | €11,979.45 | €199.66 | `wltp_combined` (`15.3`) | `AT@1.2.0-draft` |
+| 19 | `AT` | PUBLIC_ONLY | Kia EV3 Air Standard Range (AT) | €37,490 | €0.00 | €1,237.20 | €4,488.75 | €7,344.00 | €13,069.95 | €217.83 | `real_world` (`17.1`) | `AT@1.2.0-draft` |
+| 20 | `AT` | PUBLIC_ONLY | Peugeot 2008 / E-2008 STYLE ELEKTRO 156 (AT) | €34,500 | €0.00 | €619.20 | €4,016.25 | €7,344.00 | €11,979.45 | €199.66 | `wltp_combined` (`15.3`) | `AT@1.2.0-draft` |

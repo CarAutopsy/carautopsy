@@ -14,8 +14,8 @@
     "AT": 20
   },
   "visibility_counts": {
-    "INTERNAL": 8,
-    "PUBLIC_ONLY": 12
+    "INTERNAL": 7,
+    "PUBLIC_ONLY": 13
   },
   "distinct_make_model_families": 20,
   "distinct_make_model_family_list": [
@@ -800,7 +800,7 @@
       "model": "EV3",
       "variant": "Air Standard Range",
       "powertrain": "BEV",
-      "visibility": "INTERNAL",
+      "visibility": "PUBLIC_ONLY",
       "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 17.1,
       "consumption_basis": "real_world",
@@ -830,17 +830,19 @@
       },
       "source_ids": [
         "catalog:kia.ev3.standard-range-air.json",
-        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
+        "147:NX-147-5",
+        "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
       "market": "AT",
-      "label": "Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (AT)",
+      "label": "Peugeot 2008 / E-2008 STYLE ELEKTRO 156 (AT)",
       "make": "Peugeot",
       "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
+      "variant": "STYLE ELEKTRO 156",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
       "readiness_tier": "TCO_READY_AT_AND_DE",
@@ -871,6 +873,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
+        "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-2008-at-electromotor-156-style",
+        "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-2008-de-electromotor-156-style",
         "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
         "NEXUS-334:peugeot.2008.elektro-156-51-kwh.bev:de_uvp"
       ],

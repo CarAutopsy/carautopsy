@@ -36,69 +36,19 @@
     }
   ],
   "counts": {
-    "total_entries": 468,
+    "total_entries": 419,
     "by_market": {
-      "AT": 206,
-      "DE": 262
+      "AT": 182,
+      "DE": 237
     },
     "by_missing_count": {
-      "1": 325,
-      "2": 143
+      "1": 297,
+      "2": 122
     },
-    "one_field_away": 325,
-    "two_fields_away": 143
+    "one_field_away": 297,
+    "two_fields_away": 122
   },
   "at_near_ready": [
-    {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
     {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
@@ -656,31 +606,6 @@
       "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "STYLE Elektromotor 136",
-      "powertrain": "BEV",
-      "market": "AT",
       "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
@@ -743,56 +668,6 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         }
       ],
       "other_market_ready": false,
@@ -1225,6 +1100,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "YOU Elektro 113 Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -1250,110 +1150,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektromotor 113 Extended-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-extended-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Extended Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
-      "variant": "ë- Elektro 210 Standard Range",
+      "variant": "PLUS Elektromotor 230 Long-Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -1375,10 +1175,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c5-aircross.elektro-230-long-range.bev",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
-      "variant": "ë- Elektro 230 Long Range",
+      "variant": "YOU Elektromotor 210 Komfort-Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -1575,31 +1375,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro POP",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -1629,31 +1404,6 @@
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "LA PRIMA Elektro 44 kWh LFP",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "POP Elektro 44 kWh LFP",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -2400,56 +2150,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.seal.design-rwd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.excellence-awd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
@@ -2621,31 +2321,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Long Range 2WD 7-seat Ultra",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 30,
       "research_priority": "P1"
     },
@@ -3460,38 +3135,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "kia.ev3.58-3-kwh-air.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Air",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "kia.ev3.58-3-kwh-earth.bev",
       "make": "Kia",
       "model": "EV3",
@@ -3841,38 +3484,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -4260,106 +3871,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektro 113 Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektro 113 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektro 113 Extended Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -4509,70 +4024,6 @@
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "PLUS Elektromotor 230 Long-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "YOU Elektromotor 210 Komfort-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
       "other_market_ready": true,
@@ -4801,38 +4252,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 13,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.grande-panda.elektro.my2026.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
       "research_priority": "P2"
     },
     {
@@ -5444,70 +4863,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "leapmotor.b10.design-long-range-67-1-kwh.bev",
       "make": "Leapmotor",
       "model": "B10",
@@ -5636,38 +4991,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "jaecoo.5.bev.bev",
-      "make": "JAECOO",
-      "model": "5",
-      "variant": "BEV",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 34,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
       "make": "Rolls-Royce",
       "model": "Spectre Black Badge (RR25, ab 11/26)",
@@ -5734,60 +5057,10 @@
   ],
   "de_near_ready": [
     {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
       "variant": "Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo 125 kW - 50 kWh",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -6055,31 +5328,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -7309,31 +6557,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -7363,31 +6586,6 @@
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "GT EXCLUSIVE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -7506,31 +6704,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA elektrisch",
-      "variant": "CLA 200 elektrisch",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
     {
@@ -7780,56 +6953,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
@@ -9009,13 +8132,13 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
       "make": "Fiat",
       "model": "Grande Panda",
-      "variant": "Elektro POP",
+      "variant": "Elektro",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -9029,7 +8152,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 14,
       "research_priority": "P1"
     },
@@ -10109,135 +9232,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.seal.design-rwd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.excellence-awd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
-      "variant": "Comfort",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
+      "variant": "Design (AWD)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -10359,31 +9357,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Long Range 2WD 7-seat Ultra",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
@@ -10406,31 +9379,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
-      "make": "JAECOO",
-      "model": "5",
-      "variant": "BEV Comfort-Line",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 34,
       "research_priority": "P1"
     },
     {
@@ -10638,38 +9586,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -10993,70 +9909,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "Citroën ë- Standard Range You",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektro 113 Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -11114,70 +9966,6 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "ë- Standard Range You",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektro 113 Extended Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -11313,38 +10101,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "fiat.grande-panda.elektro.my2026.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -11381,38 +10137,6 @@
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "LA PRIMA Elektro 44 kWh LFP",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "POP Elektro 44 kWh LFP",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -11854,102 +10578,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 25,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.atto-3.ev-design.bev",
-      "make": "BYD",
-      "model": "Atto 3",
-      "variant": "EV Design",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.design.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
       "research_priority": "P2"
     },
     {
@@ -12755,56 +11383,6 @@
   ],
   "entries": [
     {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -13361,31 +11939,6 @@
       "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "STYLE Elektromotor 136",
-      "powertrain": "BEV",
-      "market": "AT",
       "tier": "TCO_READY_DE",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
@@ -13448,56 +12001,6 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         }
       ],
       "other_market_ready": false,
@@ -13930,6 +12433,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "YOU Elektro 113 Standard Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -13955,110 +12483,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektromotor 113 Extended-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-extended-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Extended Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
-      "variant": "ë- Elektro 210 Standard Range",
+      "variant": "PLUS Elektromotor 230 Long-Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -14080,10 +12508,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "citroen.c5-aircross.elektro-230-long-range.bev",
+      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
       "make": "Citroen",
       "model": "C5 Aircross",
-      "variant": "ë- Elektro 230 Long Range",
+      "variant": "YOU Elektromotor 210 Komfort-Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -14280,31 +12708,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro POP",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -14334,31 +12737,6 @@
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "LA PRIMA Elektro 44 kWh LFP",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "POP Elektro 44 kWh LFP",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -15105,56 +13483,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.seal.design-rwd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.excellence-awd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.bev",
       "make": "XPeng",
       "model": "G6",
@@ -15326,31 +13654,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Long Range 2WD 7-seat Ultra",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 30,
       "research_priority": "P1"
     },
@@ -16005,60 +14308,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
       "variant": "Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo 125 kW - 50 kWh",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -16326,31 +14579,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -17580,31 +15808,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -17634,31 +15837,6 @@
       "make": "Peugeot",
       "model": "208 / E-208",
       "variant": "GT EXCLUSIVE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -17777,31 +15955,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA elektrisch",
-      "variant": "CLA 200 elektrisch",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
     {
@@ -18051,56 +16204,6 @@
         }
       ],
       "other_market_ready": true,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
@@ -19280,13 +17383,13 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
       "make": "Fiat",
       "model": "Grande Panda",
-      "variant": "Elektro POP",
+      "variant": "Elektro",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -19300,7 +17403,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 14,
       "research_priority": "P1"
     },
@@ -20380,135 +18483,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.seal.design-rwd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.excellence-awd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
       "make": "BYD",
       "model": "Sealion 7",
-      "variant": "Comfort",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
+      "variant": "Design (AWD)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -20630,31 +18608,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Long Range 2WD 7-seat Ultra",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g9l.standard.rwd.bev",
       "make": "XPeng",
       "model": "G9L",
@@ -20677,31 +18630,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 30,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "jaecoo.5.bev-comfort-line.fwd.bev",
-      "make": "JAECOO",
-      "model": "5",
-      "variant": "BEV Comfort-Line",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 34,
       "research_priority": "P1"
     },
     {
@@ -21037,38 +18965,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-air.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Air",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {
@@ -21421,38 +19317,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -21840,106 +19704,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektro 113 Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
       "variant": "YOU Elektro 113 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektro 113 Extended Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -22089,70 +19857,6 @@
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "PLUS Elektromotor 230 Long-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "YOU Elektromotor 210 Komfort-Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
       "other_market_ready": true,
@@ -22381,38 +20085,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 13,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.grande-panda.elektro.my2026.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
       "research_priority": "P2"
     },
     {
@@ -23024,70 +20696,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "leapmotor.b10.design-long-range-67-1-kwh.bev",
       "make": "Leapmotor",
       "model": "B10",
@@ -23216,38 +20824,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "jaecoo.5.bev.bev",
-      "make": "JAECOO",
-      "model": "5",
-      "variant": "BEV",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 34,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
       "make": "Rolls-Royce",
       "model": "Spectre Black Badge (RR25, ab 11/26)",
@@ -23341,38 +20917,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE ELEKTRO 156",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -23696,70 +21240,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "Citroën ë- Standard Range You",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektro 113 Standard Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -23817,70 +21297,6 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3.standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "ë- Standard Range You",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 12,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektro 113 Extended Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -24016,38 +21432,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "fiat.grande-panda.elektro.my2026.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -24084,38 +21468,6 @@
       "make": "Fiat",
       "model": "Grande Panda",
       "variant": "LA PRIMA Elektro 44 kWh LFP",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "POP Elektro 44 kWh LFP",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -24557,102 +21909,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 25,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.atto-3.ev-design.bev",
-      "make": "BYD",
-      "model": "Atto 3",
-      "variant": "EV Design",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.design.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
       "research_priority": "P2"
     },
     {

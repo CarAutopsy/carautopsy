@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1801,
+  "total_configurations": 1763,
   "counts_by_segment": {
-    "European commercial": 1607,
+    "European commercial": 1569,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1191,
-    "TCO_READY_AT": 92,
-    "TCO_READY_AT_AND_DE": 65,
-    "TCO_READY_DE": 259
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1162,
+    "TCO_READY_AT": 88,
+    "TCO_READY_AT_AND_DE": 68,
+    "TCO_READY_DE": 251
   },
   "tco_ready_by_powertrain": {
-    "BEV": 261,
+    "BEV": 252,
     "HEV": 26,
     "ICE": 2,
     "ICE Diesel": 39,
@@ -192,7 +192,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -215,59 +214,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.bev",
-      "make": "Alfa Romeo",
-      "model": "Junior",
-      "variant": "Elettrica 54 kWh 115 kW (156 PS)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.bev",
-      "make": "Alfa Romeo",
-      "model": "Junior",
-      "variant": "Elettrica Veloce 207 kW (280 PS)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
@@ -5121,27 +5073,6 @@
       ]
     },
     {
-      "config_id": "byd.atto-3.ev-design.bev",
-      "make": "BYD",
-      "model": "Atto 3",
-      "variant": "EV Design",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
       "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
       "make": "BYD",
       "model": "Dolphin",
@@ -5367,42 +5298,6 @@
       ]
     },
     {
-      "config_id": "byd.seal.design-rwd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "byd.seal.excellence-awd.sedan.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
       "config_id": "byd.seal-6-dm-i-touring.standard.phev",
       "make": "BYD",
       "model": "Seal 6 DM-i Touring",
@@ -5481,17 +5376,12 @@
       "variant": "Comfort (RWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
@@ -5507,13 +5397,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -5523,70 +5410,12 @@
       "variant": "Excellence (AWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
-    },
-    {
-      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "byd.sealion-7.design.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
-    },
-    {
-      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.sealion-7.standard.suv-coupe-5-door.unknown",
@@ -5901,18 +5730,14 @@
       "variant": "YOU Elektro 113 Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev",
@@ -5981,23 +5806,6 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "purchase_price_excl_vat_eur"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "YOU Elektromotor 113 Standard-Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
     },
@@ -6101,28 +5909,6 @@
       ]
     },
     {
-      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "Citroën ë- Standard Range You",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
       "config_id": "citroen.c3.iii-seit-2024.outdoor-turbo-100.fwd.ice-petrol",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -6145,61 +5931,17 @@
       ]
     },
     {
-      "config_id": "citroen.c3.standard-range-you.bev",
-      "make": "Citroen",
-      "model": "C3 / e-C3",
-      "variant": "ë- Standard Range You",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
       "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
       "make": "Citroen",
       "model": "C3 Aircross",
       "variant": "MAX Elektro 113 Extended Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
-    },
-    {
-      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "MAX Elektromotor 113 Extended-Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -6225,45 +5967,11 @@
       "variant": "YOU Elektromotor 113 Standard-Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-extended-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Extended Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c3-aircross.elektro-113ps-standard-range.bev",
-      "make": "Citroen",
-      "model": "C3 Aircross",
-      "variant": "ë- Elektro 113PS Standard Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -6420,8 +6128,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -6430,39 +6137,6 @@
       "make": "Citroen",
       "model": "C5 Aircross",
       "variant": "YOU Elektromotor 210 Komfort-Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "ë- Elektro 210 Standard Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "citroen.c5-aircross.elektro-230-long-range.bev",
-      "make": "Citroen",
-      "model": "C5 Aircross",
-      "variant": "ë- Elektro 230 Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "TCO_READY_DE",
@@ -9202,25 +8876,6 @@
       ]
     },
     {
-      "config_id": "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "POP Elektro 44 kWh LFP",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
-    },
-    {
       "config_id": "fiat.grande-panda.icon-hybrid-t-gen3-48v.ice-petrol",
       "make": "Fiat",
       "model": "Grande Panda",
@@ -9282,24 +8937,6 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
-      ]
-    },
-    {
-      "config_id": "fiat.grande-panda.elektro-pop.bev",
-      "make": "Fiat",
-      "model": "Grande Panda",
-      "variant": "Elektro POP",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
       ]
     },
     {
@@ -9378,17 +9015,13 @@
       "variant": "Elektro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -13012,14 +12645,12 @@
       "variant": "BEV Comfort-Line",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "jaecoo.5.bev-premium-line.fwd.bev",
@@ -13036,23 +12667,6 @@
       "missing_de_fields": [
         "de_eur_price"
       ]
-    },
-    {
-      "config_id": "jaecoo.5.bev.bev",
-      "make": "JAECOO",
-      "model": "5",
-      "variant": "BEV",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": []
     },
     {
       "config_id": "jaecoo.5.hev.hev",
@@ -13818,23 +13432,6 @@
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-air.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Air",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
@@ -16908,50 +16505,6 @@
       ]
     },
     {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA elektrisch",
-      "variant": "CLA 200 elektrisch",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA elektrisch",
-      "variant": "CLA 250 elektrisch",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA elektrisch",
-      "variant": "CLA 350 4MATIC elektrisch",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "mercedes-benz.cle.180-coup-9g-tronic-mhev-125-kw-170-ps-17-kw-e-boost-2-0-r4-rwd.mhev",
       "make": "Mercedes-Benz",
       "model": "CLE",
@@ -18162,42 +17715,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -20703,40 +20220,6 @@
       ]
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE Elektromotor 156",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
-    },
-    {
       "config_id": "peugeot.2008.ii-seit-2020.style-turbo-100.fwd.ice-petrol",
       "make": "Peugeot",
       "model": "2008 / E-2008",
@@ -20779,18 +20262,12 @@
       "variant": "STYLE ELEKTRO 156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.turbo-100.fwd.ice-petrol",
@@ -20936,22 +20413,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "STYLE Elektromotor 136",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -20976,16 +20437,14 @@
       "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-allure-plus-156-ps-115-kw-51-kwh.unknown",
@@ -32059,40 +31518,6 @@
       ]
     },
     {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo 125 kW - 50 kWh",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
       "config_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev",
       "make": "Volkswagen",
       "model": "ID.3",
@@ -32591,24 +32016,6 @@
       "missing_de_fields": [
         "de_eur_price",
         "co2_wltp_gpkm"
-      ]
-    },
-    {
-      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
       ]
     },
     {
@@ -34613,75 +34020,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "xpeng.g6-facelift.awd-performance.bev",
-      "make": "XPeng",
-      "model": "G6 (facelift)",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "xpeng.g6-facelift.rwd-long-range.bev",
-      "make": "XPeng",
-      "model": "G6 (facelift)",
-      "variant": "RWD Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "xpeng.g6-facelift.rwd-standard-range.bev",
-      "make": "XPeng",
-      "model": "G6 (facelift)",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
       "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
       "make": "XPeng",
       "model": "G9",
@@ -34779,75 +34117,6 @@
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
-    },
-    {
-      "config_id": "xpeng.g9-new-generation.awd-performance.bev",
-      "make": "XPeng",
-      "model": "G9 (new generation)",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "xpeng.g9-new-generation.rwd-long-range.bev",
-      "make": "XPeng",
-      "model": "G9 (new generation)",
-      "variant": "RWD Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "xpeng.g9-new-generation.rwd-standard-range.bev",
-      "make": "XPeng",
-      "model": "G9 (new generation)",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
     },
     {
       "config_id": "xpeng.g9-previous-edition.awd-performance.bev",
@@ -35015,24 +34284,6 @@
       "make": "XPeng",
       "model": "G9L",
       "variant": "Standard",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "variant": "Long Range 2WD 7-seat Ultra",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

@@ -837,6 +837,7 @@
         "electric_peak_power_kw": 155.0,
         "battery_usable_kwh": 58.9,
         "battery_gross_kwh": 61.0,
+        "battery_unspecified_kwh": 61.0,
         "wltp_consumption_kwh_100km": 16.5,
         "wltp_range_km": 402.0,
         "at_own_weight_kg": 1785.0,
@@ -853,10 +854,59 @@
           "source_ids": [
             "NEXUS #336"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-select",
+          "note": "JAECOO 5 EV Select DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-ev-select"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 35400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://omodajaecoo-auto.de/modelle/jaecoo-5/ev-technische-daten",
+          "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive",
+          "note": "JAECOO 5 EV Exclusive DE UVP",
+          "source_ids": [
+            "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 30990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-10-02",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.omodajaecoo.at/post/omoda-jaecoo-modelloffensive-im-herbst",
+          "source_id": "R-INT-018",
+          "source_ids": [
+            "R-INT-018"
+          ],
+          "note": "BYD/manufacturer AT price list: 30990 EUR (document_date 2026-10-02)"
         }
       ],
       "conflicts": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
+        "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
+        "ROSETTA_R_INT_013",
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_018",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
       "identifiers_count": 0
     },
     {
@@ -1429,6 +1479,17 @@
             "R-INT-019"
           ],
           "note": "XPeng locked AT price list: 51600 EUR (document_date 2026-11-06)"
+        },
+        {
+          "market": "AT",
+          "price_value": 51600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
         }
       ],
       "conflicts": [],
@@ -1486,6 +1547,17 @@
             "R-INT-019"
           ],
           "note": "XPeng locked AT price list: 47600 EUR (document_date 2026-11-06)"
+        },
+        {
+          "market": "AT",
+          "price_value": 47600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
         }
       ],
       "conflicts": [],
@@ -1551,6 +1623,17 @@
           "source_id": "NEXUS-301:g6-de-2026-10",
           "source_ids": [
             "NEXUS-301:g6-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 43600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
           ]
         }
       ],
@@ -1737,6 +1820,17 @@
             "R-INT-019"
           ],
           "note": "XPeng locked AT price list: 72600 EUR (document_date 2026-11-06)"
+        },
+        {
+          "market": "AT",
+          "price_value": 72600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
         }
       ],
       "conflicts": [],
@@ -1833,6 +1927,17 @@
             "R-INT-019"
           ],
           "note": "XPeng locked AT price list: 63600 EUR (document_date 2026-11-06)"
+        },
+        {
+          "market": "AT",
+          "price_value": 63600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
+          ]
         }
       ],
       "conflicts": [],
@@ -1936,6 +2041,17 @@
           "source_id": "NEXUS-301:g9-de-2026-10",
           "source_ids": [
             "NEXUS-301:g9-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "price_value": 59600.0,
+          "currency": "EUR",
+          "price_basis": "observed_gross",
+          "price_date": null,
+          "source_id": "NEXUS #301",
+          "source_ids": [
+            "NEXUS #301"
           ]
         }
       ],
@@ -2314,6 +2430,17 @@
             "R-INT-018"
           ],
           "note": "BYD/manufacturer AT price list: 75600 EUR (document_date 2026-12-12)"
+        },
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json",
+          "source_ids": [
+            "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json"
+          ]
         }
       ],
       "conflicts": [],
