@@ -57,7 +57,11 @@ class RInt018IntakeTests(unittest.TestCase):
         # atto-2: all engine specs are secondary (adac) -> must NOT be in canonical? 
         # They may be pre-existing; but at_own_weight_kg must stay NULL (F06 safeguard).
         cfg = self.by_id["byd.atto-2.active.bev"]
-        self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
+        # Pilot mode (R-INT-025) + R-INT-030: derived from curb as the EU running order
+        # (curb - 75, confidence inferred - the curb label does not say DIN).
+        self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1495.0)
+        self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "inferred")
+        self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [])
 
     def test_at_own_weight_null_preserved(self) -> None:
         # spot check several configs
@@ -66,7 +70,10 @@ class RInt018IntakeTests(unittest.TestCase):
             # at_own_weight_kg should remain None where it was None before (F06)
             # (we only assert it is None for atto-2 which had no primary own-weight)
             if cid == "byd.atto-2.active.bev":
-                self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
+                # Pilot mode (R-INT-025) + R-INT-030: derived EU running order (curb - 75).
+                self.assertEqual(cfg["specs"].get("at_own_weight_kg"), 1495.0)
+                self.assertEqual(cfg["spec_confidence"].get("at_own_weight_kg"), "inferred")
+                self.assertIn("at_own_weight_kg", cfg.get("needs_research_fields") or [])
 
     def test_staged_count(self) -> None:
         self.assertEqual(self.digest["summary"]["staged_items_count"], 58)
@@ -77,7 +84,7 @@ class RInt018IntakeTests(unittest.TestCase):
         row = self.conn.execute(
             "SELECT at_own_weight_kg FROM configurations WHERE config_id='byd.atto-2.active.bev'"
         ).fetchone()
-        self.assertIsNone(row[0])
+        self.assertEqual(row[0], 1495.0)
 
     def test_secondary_provenance(self) -> None:
         # How the consolidator writes source_id on spec_assertions for an ingest (R-INT-017 / #330

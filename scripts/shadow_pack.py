@@ -18,7 +18,13 @@ STAGED_DIGEST = REPO / "data/inventory/rosetta_r_int_018_digest.json"
 MARKER = ".commissioning-shadow-workspace"
 INDEXED_TABLES = ("vehicle_config", "source_assertions", "market_offer", "snapshot_refs", "vehicle_identifiers", "production_interval")
 AS_OF = date(2026, 12, 11)
-MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO")
+MAKES = ("TESLA", "BYD", "XPENG", "OMODA", "JAECOO", "RENAULT", "SKODA", "VOLKSWAGEN", "BMW", "MERCEDES-BENZ",
+         # R-INT-028: top-200 research batches 1-5 added configs for these makes
+         "AUDI", "CITROEN", "CUPRA", "DACIA", "FIAT", "FORD", "HYUNDAI", "JEEP", "KIA", "MAZDA",
+         "MINI", "MITSUBISHI", "MG", "NISSAN", "OPEL", "PEUGEOT", "PORSCHE", "SEAT", "SUZUKI",
+         "TOYOTA", "VOLVO",
+         # R-INT-029: top-200 research batches 6-7 added configs for these makes
+         "LAND ROVER", "POLESTAR")
 # One car, one ID is applied to a copy of the inventory inside the workspace; the committed ledger and its
 # JSON/artifact parity stay untouched (the consolidator regenerates them). Makes listed here are merged.
 GROSS_LIST = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur", "canonical_list_price"}
@@ -95,6 +101,12 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     src = sqlite3.connect(f"file:{inv.as_posix()}?mode=ro", uri=True); src.row_factory = sqlite3.Row
     allrows = src.execute("SELECT * FROM configurations").fetchall()
     bev = [r for r in allrows if r["make"].upper() in MAKES and r["powertrain"] == "BEV"]
+    # R-INT-025: hide empty shells (no battery, no power, no weight, no source) from the selector
+    def _is_shell(r):
+        return (r["battery_usable_kwh"] is None and r["battery_gross_kwh"] is None and r["battery_unspecified_kwh"] is None
+                and r["electric_continuous_power_kw"] is None and r["electric_peak_power_kw"] is None
+                and r["at_own_weight_kg"] is None and r["curb_weight_kg"] is None and r["gross_vehicle_weight_kg"] is None)
+    bev = [r for r in bev if not _is_shell(r)]
     scope = [r for r in bev if drive(r)]
     omitted = [r for r in bev if not drive(r)]
     master = work / "shadow_master.sqlite3"

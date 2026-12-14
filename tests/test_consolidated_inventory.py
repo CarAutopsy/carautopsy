@@ -155,7 +155,9 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        self.assertIsNone(row["at_own_weight_kg"])
+        # R-INT-030: the derived own weight is the EU running order (curb - 75), never the
+        # unverified Eigengewicht; the ADAC curb value itself stays untouched.
+        self.assertEqual(row["at_own_weight_kg"], 1772.0)
         self.assertEqual(row["curb_weight_kg"], 1847.0)
 
     def test_f06_atto2_active_leergewicht_stays_curb_not_eigengewicht(self) -> None:
@@ -165,7 +167,10 @@ class ConsolidatedInventoryTests(unittest.TestCase):
             "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='byd.atto-2.active.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        self.assertIsNone(row["at_own_weight_kg"])
+        # Pilot mode (R-INT-025) + R-INT-030: derived from curb as the EU running order
+        # (curb - 75, confidence inferred - the curb label does not say DIN); the
+        # ÖAMTC/EU Leergewicht itself is never promoted into the AT statutory own weight.
+        self.assertEqual(row["at_own_weight_kg"], 1495.0)
         self.assertEqual(row["curb_weight_kg"], 1570.0)
         import fetch_public_nexus_observations as fpn
         rec = {"make": "BYD", "model": "Atto 2", "variant": "Active", "powertrain": "BEV", "eigengewicht_kg": 1570}
@@ -571,7 +576,12 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         for c in self.inv["configurations"]:
             if c["make_slug"] == "xpeng" and any(str(p).startswith("NEXUS-301:") for p in c["provenance"]):
                 self.assertIsNone(c["specs"]["electric_continuous_power_kw"], c["config_id"])
-                self.assertIsNone(c["specs"]["at_own_weight_kg"], c["config_id"])
+                # Pilot mode (R-INT-025): AT own weight may be filled from curb as a derived
+                # value (confidence != verified, needs_research=True); verified value stays null.
+                _aow = c["specs"].get("at_own_weight_kg")
+                if _aow is not None:
+                    self.assertNotEqual(c.get("spec_confidence", {}).get("at_own_weight_kg"), "verified", c["config_id"])
+                    self.assertIn("at_own_weight_kg", c.get("needs_research_fields") or [], c["config_id"])
 
         # No Swiss TAS max_net_power_kw or running-order mass promoted into canonical Chery/OMODA/JAECOO specs
         swiss_promoted_cnt = self.conn.execute(
@@ -869,10 +879,12 @@ class PublicOnlySanitizedBranchTests(ConsolidatedInventoryTests):
 
     def test_f02_tesla_model3_eigengewicht_not_conflated_with_adac_curb(self) -> None:
         row = self.conn.execute(
-            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.my2023.bev'"
+            "SELECT at_own_weight_kg, curb_weight_kg FROM configurations WHERE config_id='tesla.model-3.highland.standard-rwd.bev'"
         ).fetchone()
         self.assertIsNotNone(row)
-        self.assertIsNone(row["at_own_weight_kg"])
+        # R-INT-030: the derived own weight is the EU running order (curb - 75), never the
+        # unverified Eigengewicht; the ADAC curb value itself stays untouched.
+        self.assertEqual(row["at_own_weight_kg"], 1772.0)
         self.assertEqual(row["curb_weight_kg"], 1847.0)
 
 

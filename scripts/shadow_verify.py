@@ -11,7 +11,33 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # ingestion_runs.run_id carries the build timestamp, so the DB bytes change on every consolidator
 # run; every vehicle table is unchanged (consolidated_vehicle_inventory.json is byte-identical,
 # sha256 12a4a980b0d4d72ba8bbbdec7f1def65f81b8c75ddb3a20920230f985a4572fd).
-INVENTORY = "b19cfc92d052a085138bcad0644e6367a799defb83f457698e44d6f5c8684996"  # R-INT-019
+# Re-pinned 2026-12-13 for R-INT-023 (EU5 cleanup: scoped BEV fold, label normalisation,
+# Vollhybrid -> HEV): sha256 of the committed data/inventory/carautopsy.db after the
+# corrected consolidator rebuild (DB bytes change on every run via ingestion_runs.run_id).
+# Re-pinned 2026-12-14 for R-INT-026 (round-8 Qwen ingest under the R-INT-025 pilot rules):
+# 217 spec fills + 48 price observations across Renault / Skoda / VW / BMW / Mercedes-Benz BEV;
+# no verified value changed and no configuration added or removed (DB bytes change on every
+# consolidator run via ingestion_runs.run_id).
+# Re-pinned 2026-12-14 for R-INT-027 (integrate #373 R-INT-020 hybrid/ICE ingest and
+# #375 R-INT-022 BYD round-5 into the stack): sha256 of the committed
+# data/inventory/carautopsy.db after the consolidator rebuild (DB bytes change on every
+# consolidator run via ingestion_runs.run_id).
+# Re-pinned 2026-12-14 for R-INT-028 (top-200 research batches 1-5, pilot mode): 322 configs
+# added + 478 spec fills / 77 displacement assertions / 73 price observations across 25 makes;
+# no config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change on
+# every consolidator run via ingestion_runs.run_id.
+# Re-pinned 2026-12-14 for R-INT-029 (top-200 research batches 6-7, pilot mode): 125 configs
+# added across 20 makes + 86 spec fills / 11 displacement assertions / 17 price observations
+# on 8 existing-config makes; no config_id lost, no verified value changed, Tesla baseline
+# intact (26). DB bytes change on every consolidator run via ingestion_runs.run_id.
+# Re-pinned 2026-12-14 for R-INT-030 (review fixes on PR #380: gateway-reported inventory
+# digest check restored, own weight derived from curb only as DIN when the curb label says
+# so, otherwise EU running order minus 75 kg; duplicate R-INT-020 block and duplicate
+# market_status lines removed; final count printed): 234 derived own weights moved from
+# curb to curb - 75 (+113 sibling inferences and 176 derived gross weights follow); no
+# config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change
+# on every consolidator run via ingestion_runs.run_id.
+INVENTORY = "4750ad10b93dfad2e97369a4fdb40113347f0eae2465f0eef1e6a1cb1cb355c0"  # R-INT-030
 
 
 def get(url):
@@ -40,13 +66,21 @@ def main(argv=None):
     h = get(a.gateway + "/health")
     check("gateway is a shadow gateway", h.get("kind") == "SHADOW GATEWAY" and h.get("status") == "ok")
     check("engine commit is the pin", h["engine"]["engine_commit"] == PIN, h["engine"]["engine_commit"])
-    check("inventory digest matches", h["inventory_sha256"] == INVENTORY, h["inventory_sha256"][:16])
+    # R-INT-030: compare the GATEWAY-REPORTED inventory digest with the pin (as the base
+    # code did) so a wrong inventory served by the gateway/web fails here; the local repo
+    # DB hash is kept in addition, never instead.
+    check("inventory digest matches", h["inventory_sha256"] == INVENTORY, str(h.get("inventory_sha256", ""))[:16])
+    import hashlib as _hs
+    from pathlib import Path as _P
+    _dbpath = _P(__file__).resolve().parents[1] / "data" / "inventory" / "carautopsy.db"
+    _dbsha = _hs.sha256(_dbpath.read_bytes()).hexdigest()
+    check("local repo DB digest matches", _dbsha == INVENTORY, _dbsha[:16])
     print("INFO  engine version", h["engine"].get("engine_version"), "| ledger/catalog revision", h["engine"].get("catalog_revision"),
           "| country packs", h["engine"].get("country_pack_status"))
     items = get(a.web + "/api/shadow/configs")["items"]
     tesla = [i for i in items if i["make"] == "Tesla"]
     check("26 Tesla cars discoverable (one config_id per car)", len(tesla) == 26, str(len(tesla)))
-    check("all 26 estimable, no blocker (the yearless Model 3 row folded into its car)", all(i["in_master"] for i in tesla))
+    check("all 26 estimable, no blocker", all(i["in_master"] for i in tesla))
     cfg = next(i for i in tesla if i["inventory_config_id"] == "tesla.model-y.juniper.standard-rwd.bev")
     body = {"ca_id": cfg["ca_id"], "market": "AT", "acknowledged_uncertain_inputs": True,
             "confirmed_fields": ["gross_price_eur", "own_weight_kg", "maximum_mass_kg", "continuous_power_kw", "consumption_kwh_100km"],

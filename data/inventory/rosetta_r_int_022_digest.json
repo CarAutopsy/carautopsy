@@ -1,0 +1,390 @@
+{
+  "schema_version": "carautopsy.r_int_022_digest.v1",
+  "work_order": "R-INT-022",
+  "independent_of_submitter": true,
+  "summary": {
+    "rows_ingested": 19,
+    "primary_values": 13,
+    "secondary_values": 6,
+    "configs_touched": 8,
+    "enrichments": 6,
+    "records": 0,
+    "staged_items": 6,
+    "at_own_weight_prefill_count": 4,
+    "rejected_count": 0,
+    "not_sold_count": 3,
+    "duplicate_count": 0,
+    "still_missing_count": 0
+  },
+  "enrichments": [
+    {
+      "target_config_id": "byd.atto-2.standard.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {
+        "electric_continuous_power_kw": 65.0,
+        "wltp_consumption_kwh_100km": 16.0
+      },
+      "assertions": {
+        "electric_continuous_power_kw": 65,
+        "wltp_consumption_kwh_100km": 16.0
+      },
+      "market_observations": [],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "byd.atto-3.design.fwd.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {},
+      "assertions": {},
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2025-01-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.prod.website-files.com/...6772786c..._BYD_Folder_ATTO%203%20FL_010125.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 42990 EUR (document_date 2025-01)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "byd.seal.design-rwd.sedan.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {
+        "wltp_consumption_kwh_100km": 16.6
+      },
+      "assertions": {
+        "wltp_consumption_kwh_100km": 16.6
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_seal_my26_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 50990 EUR (document_date 2026-09)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "byd.seal.excellence-awd.sedan.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {
+        "wltp_consumption_kwh_100km": 18.2
+      },
+      "assertions": {
+        "wltp_consumption_kwh_100km": 18.2
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_seal_my26_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 53990 EUR (document_date 2026-09)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {
+        "electric_continuous_power_kw": 70.0,
+        "wltp_consumption_kwh_100km": 19.9
+      },
+      "assertions": {
+        "electric_continuous_power_kw": 70,
+        "wltp_consumption_kwh_100km": 19.9
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_sealion-7_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 49990 EUR (document_date 2026-09)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    },
+    {
+      "target_config_id": "byd.sealion-7.excellence.suv-coupe.bev",
+      "source_id": "ROSETTA-R-INT-022",
+      "specs_fill": {
+        "electric_continuous_power_kw": 145.0,
+        "wltp_consumption_kwh_100km": 21.9
+      },
+      "assertions": {
+        "electric_continuous_power_kw": 145,
+        "wltp_consumption_kwh_100km": 21.9
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-09-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.denzel.at/.../byd_preisliste_sealion-7_1026.pdf",
+          "source_id": "R-INT-022",
+          "source_ids": [
+            "R-INT-022"
+          ],
+          "note": "manufacturer AT price list: 56490 EUR (document_date 2026-09)"
+        }
+      ],
+      "flags": [
+        "ROSETTA_R_INT_022",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "notices": []
+    }
+  ],
+  "records": [],
+  "staged": [
+    {
+      "config_id": "byd.atto-2.standard.bev",
+      "field": "at_own_weight_kg",
+      "ledger_field": "at_own_weight_kg",
+      "value": 1570,
+      "source_type": "secondary",
+      "url": "https://www.oeamtc.at/tests/autotest/byd-atto-2-boost-im-test-...87962851",
+      "quote": "AT price list weight, called Eigengewicht by ÖAMTC test",
+      "label": "AT price list weight, called Eigengewicht by ÖAMTC test"
+    },
+    {
+      "config_id": "byd.seal.excellence-awd.sedan.bev",
+      "field": "at_own_weight_kg",
+      "ledger_field": "at_own_weight_kg",
+      "value": 2185,
+      "source_type": "secondary",
+      "url": "https://www.dasweltauto.at/vehicle/538609851",
+      "quote": "AT price list weight, called Eigengewicht by Das WeltAuto listing",
+      "label": "AT price list weight, called Eigengewicht by Das WeltAuto listing"
+    },
+    {
+      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "field": "at_own_weight_kg",
+      "ledger_field": "at_own_weight_kg",
+      "value": 2225,
+      "source_type": "secondary",
+      "url": "https://www.raiffeisen-leasing.at/.../steuerpflicht-elektrofahrzeuge-2025.html",
+      "quote": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at",
+      "label": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at"
+    },
+    {
+      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
+      "field": "at_own_weight_kg",
+      "ledger_field": "at_own_weight_kg",
+      "value": 2435,
+      "source_type": "secondary",
+      "url": "https://www.motorprofis.at/byd/test-byd-sealion-7",
+      "quote": "AT price list weight, called Eigengewicht by motorprofis.at (Krone says 2450)",
+      "label": "AT price list weight, called Eigengewicht by motorprofis.at"
+    },
+    {
+      "config_id": "byd.atto-3.ev-design.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 65,
+      "source_type": "secondary",
+      "url": "https://www.carwow.de/...",
+      "quote": "unconfirmed, one source",
+      "label": "unconfirmed, one source"
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 110,
+      "source_type": "secondary",
+      "url": "https://www.3ve-blog.de/...",
+      "quote": "unconfirmed, one source",
+      "label": "unconfirmed, one source"
+    }
+  ],
+  "staged_by_config": {
+    "byd.atto-2.standard.bev": {
+      "at_own_weight_kg": {
+        "value": 1570,
+        "source_type": "secondary",
+        "url": "https://www.oeamtc.at/tests/autotest/byd-atto-2-boost-im-test-...87962851",
+        "quote": "AT price list weight, called Eigengewicht by ÖAMTC test",
+        "label": "AT price list weight, called Eigengewicht by ÖAMTC test"
+      }
+    },
+    "byd.seal.excellence-awd.sedan.bev": {
+      "at_own_weight_kg": {
+        "value": 2185,
+        "source_type": "secondary",
+        "url": "https://www.dasweltauto.at/vehicle/538609851",
+        "quote": "AT price list weight, called Eigengewicht by Das WeltAuto listing",
+        "label": "AT price list weight, called Eigengewicht by Das WeltAuto listing"
+      }
+    },
+    "byd.sealion-7.comfort.suv-coupe.bev": {
+      "at_own_weight_kg": {
+        "value": 2225,
+        "source_type": "secondary",
+        "url": "https://www.raiffeisen-leasing.at/.../steuerpflicht-elektrofahrzeuge-2025.html",
+        "quote": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at",
+        "label": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at"
+      }
+    },
+    "byd.sealion-7.excellence.suv-coupe.bev": {
+      "at_own_weight_kg": {
+        "value": 2435,
+        "source_type": "secondary",
+        "url": "https://www.motorprofis.at/byd/test-byd-sealion-7",
+        "quote": "AT price list weight, called Eigengewicht by motorprofis.at (Krone says 2450)",
+        "label": "AT price list weight, called Eigengewicht by motorprofis.at"
+      }
+    },
+    "byd.atto-3.ev-design.bev": {
+      "electric_continuous_power_kw": {
+        "value": 65,
+        "source_type": "secondary",
+        "url": "https://www.carwow.de/...",
+        "quote": "unconfirmed, one source",
+        "label": "unconfirmed, one source"
+      }
+    },
+    "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 110,
+        "source_type": "secondary",
+        "url": "https://www.3ve-blog.de/...",
+        "quote": "unconfirmed, one source",
+        "label": "unconfirmed, one source"
+      }
+    }
+  },
+  "at_own_weight_prefill": [
+    {
+      "config_id": "byd.atto-2.standard.bev",
+      "value": 1570,
+      "label": "AT price list weight, called Eigengewicht by ÖAMTC test",
+      "source_url": "https://www.oeamtc.at/tests/autotest/byd-atto-2-boost-im-test-...87962851",
+      "source_id": "ROSETTA-R-INT-022"
+    },
+    {
+      "config_id": "byd.seal.excellence-awd.sedan.bev",
+      "value": 2185,
+      "label": "AT price list weight, called Eigengewicht by Das WeltAuto listing",
+      "source_url": "https://www.dasweltauto.at/vehicle/538609851",
+      "source_id": "ROSETTA-R-INT-022"
+    },
+    {
+      "config_id": "byd.sealion-7.comfort.suv-coupe.bev",
+      "value": 2225,
+      "label": "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at",
+      "source_url": "https://www.raiffeisen-leasing.at/.../steuerpflicht-elektrofahrzeuge-2025.html",
+      "source_id": "ROSETTA-R-INT-022"
+    },
+    {
+      "config_id": "byd.sealion-7.excellence.suv-coupe.bev",
+      "value": 2435,
+      "label": "AT price list weight, called Eigengewicht by motorprofis.at",
+      "source_url": "https://www.motorprofis.at/byd/test-byd-sealion-7",
+      "source_id": "ROSETTA-R-INT-022"
+    }
+  ],
+  "staged_secondary_c": [
+    {
+      "config_id": "byd.atto-3.ev-design.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 65,
+      "source_type": "secondary",
+      "url": "https://www.carwow.de/...",
+      "quote": "unconfirmed, one source",
+      "label": "unconfirmed, one source"
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "field": "electric_continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 110,
+      "source_type": "secondary",
+      "url": "https://www.3ve-blog.de/...",
+      "quote": "unconfirmed, one source",
+      "label": "unconfirmed, one source"
+    }
+  ],
+  "market_status_exceptions": [
+    {
+      "config_id": "byd.sealion-7.design.suv-coupe.bev",
+      "status": "not_offered_in_AT",
+      "reason": "BYD AT list: only Comfort RWD / Excellence AWD"
+    },
+    {
+      "config_id": "xpeng.g9l.standard.rwd.bev",
+      "status": "not_offered_in_AT",
+      "reason": "not in the EU lineup"
+    },
+    {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
+      "status": "not_offered_in_AT",
+      "reason": "omodajaecoo.at: OMODA 5 in AT = Hybrid SHS only"
+    }
+  ],
+  "rejected": [],
+  "not_sold_in_AT": {
+    "byd.sealion-7.design.suv-coupe.bev": "BYD AT list: only Comfort RWD / Excellence AWD",
+    "xpeng.g9l.standard.rwd.bev": "not in the EU lineup",
+    "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev": "omodajaecoo.at: OMODA 5 in AT = Hybrid SHS only"
+  },
+  "duplicates": {},
+  "still_missing": {}
+}

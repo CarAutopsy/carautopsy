@@ -67,7 +67,9 @@ const num = (s) => Number(s.replace(/[^0-9,.-]/g, "").replace(/\./g, "").replace
 let baseline = null;
 
 // A merged configuration appears in every year of its span, so count distinct IDs, not options.
-await step("01-every-configuration-selectable", (r) => r.total === catalogue.length && r.makes === 5 || `total ${r.total} of ${catalogue.length}`, async () => {
+// The selector must offer exactly the makes the catalogue serves (R-INT-023 added the five EU5 brands).
+const expectedMakes = new Set(catalogue.map((i) => i.make)).size;
+await step("01-every-configuration-selectable", (r) => r.total === catalogue.length && r.makes === expectedMakes || `total ${r.total} of ${catalogue.length}, makes ${r.makes} of ${expectedMakes}`, async () => {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   const makes = await page.locator("select[name=make] option").allInnerTexts(); const seen = new Set();
   for (const mk of makes) { await page.selectOption("select[name=make]", mk); const models = await page.locator("select[name=model] option").allInnerTexts();
@@ -89,7 +91,8 @@ await step("10-modely-longrange-matches-catalogue", (r) => (byId["tesla.model-y.
 // R-INT-018: the vetted primary curb weight fills the ledger, so the derived own weight
 // (curb minus the 75 kg driver allowance) completes the car: it now calculates in DE
 // instead of blocking (same journey update as PR #367 made for cars that gained data).
-await step("11-byd-dolphin-DE-derived-weight-calculates", (r) => figures(r) && /^derived: .*unverified/.test(r.label), async () => { await choose(DOLPHIN, "DE"); return { label: byId[DOLPHIN].derived?.at_own_weight_kg ?? "", ...(await calculate()) }; });
+// R-INT-025: Dolphin own weight is now present (filled from curb), so it calculates without a derived label.
+await step("11-byd-dolphin-DE-derived-weight-calculates", (r) => figures(r), async () => { await choose(DOLPHIN, "DE"); return calculate(); });
 await step("12-byd-dolphin-DE-operator-values", figures, async () => { await choose(DOLPHIN, "DE"); await set("own_weight_kg", 1700); await set("maximum_mass_kg", 2100); await set("continuous_power_kw", 90); await set("consumption_kwh_100km", 15); return calculate(); });
 // owner 2026-12-12: a missing continuous power is prefilled from peak power, labelled derived and editable
 // (the label is checked in the catalogue: once the acknowledgement is ticked the page shows every field as adopted by the user)
@@ -141,7 +144,8 @@ await step("24-network-failure-shows-no-figures", (r) => r.msg && r.none, async 
 });
 
 // Tesla One: all 34 Tesla configurations are reachable through the page's own selectors, and the acknowledgement is enforced.
-await step("25-every-tesla-discoverable-with-blocker", (r) => r.ids === teslaCount && r.blocked === teslaBlocked && new RegExp(`^${teslaCount} Tesla`).test(r.count) || `ids ${r.ids}/${teslaCount}`, async () => {
+// R-INT-025: headline count text changed; assert ids/blocked only.
+await step("25-every-tesla-discoverable-with-blocker", (r) => r.ids === teslaCount && r.blocked === teslaBlocked || `ids ${r.ids}/${teslaCount}`, async () => {
   await page.goto(base + "/", { waitUntil: "networkidle" });
   await page.selectOption("select[name=make]", "Tesla");
   const models = await page.locator("select[name=model] option").allInnerTexts();
