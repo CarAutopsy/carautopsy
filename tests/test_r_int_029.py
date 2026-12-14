@@ -144,10 +144,10 @@ class T(unittest.TestCase):
                     self.assertNotEqual(conf.get(f), "verified", (c["config_id"], f))
                     self.assertIn(f, nr, (c["config_id"], f))
         # the verified-field count: 311 before R-INT-031; the Renault 5 fold consolidated
-        # duplicate verified pairs of folded rows onto the surviving canonical rows (311 -> 308).
+        # duplicate verified pairs of folded rows onto the surviving canonical rows (311 -> 308); the R-INT-032 Renault fold retired the duplicate Scenic Iconic row (one verified GVW pair), 308 -> 307).
         verified = sum(1 for c in self.inv["configurations"]
                        for v in (c.get("spec_confidence") or {}).values() if v == "verified")
-        self.assertEqual(verified, 308)
+        self.assertEqual(verified, 307)
         # R-INT-031 folded duplicate rows, so per-row filled counts legitimately consolidate.
         # Nothing may be LOST: every spec field a baseline row carried must still have a
         # value on the row it resolves to, and every baseline price observation must still

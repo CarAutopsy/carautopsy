@@ -1,0 +1,2126 @@
+{
+  "work_order": "R-INT-032",
+  "title": "Renault line-up Austria: canonical identities and official AT price-list prices (round 9)",
+  "generated_at": "2026-12-14",
+  "vetting": "derive-inputs/RESEARCH_ROUND9_RENAULT_VETTING_2026-12-14.md",
+  "inputs": {
+    "gemini": "derive-inputs/RESEARCH_PROMPT_9_RENAULT_AT-GEMINI.md (37 rows; official renault.at price-list PDFs, Datenstand Oct-Nov 2026, PRIMARY)",
+    "deepseek": "derive-inputs/RESEARCH_PROMPT_9_RENAULT_AT-DEEPSEEK.md (31 rows; Renault AT press/business/dealer pages, older, SECONDARY)"
+  },
+  "source": {
+    "name": "Round 9 Renault AT vetting (Gemini + DeepSeek)",
+    "policy": "Gemini price-list values win; DeepSeek fills only the rows the vetting lists, labelled secondary + needs_research with its date; merged multi-trim/multi-engine rows are rejected; EU running-order mass enters as own weight minus 75 kg; tech values stay needs_research unless printed in the AT price list",
+    "confidence_price_list": "secondary-official",
+    "confidence_deepseek": "secondary"
+  },
+  "renault5_protection": "the five Renault 5 E-Tech rows of R-INT-031 (owner-verified prices) are not touched",
+  "configs": [
+    {
+      "config_id": "renault.twingo.evolution-80-ps-urban-range.fwd.my2026.bev",
+      "model": "Twingo E-Tech",
+      "model_slug": "twingo",
+      "generation": null,
+      "trim": "Evolution",
+      "variant": "Evolution 80 PS urban range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [
+        "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 60.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/twingo-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 60 (80)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 27.5,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/twingo-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Batteriekapazitaet in kWh 27,5",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 12.2,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "homologierter Stromverbrauch (kWh/100 km) laut WLTP, gemischter Zyklus 12,2",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_range_km": {
+          "value": 262.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "homologierte Reichweite (km) laut WLTP, gemischter Zyklus 262",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "at_own_weight_kg": {
+          "value": 1125.0,
+          "provenance": "derived:eu_running_order_minus_75:renault.at technische Daten (Leergewicht fahrbereit 1200-1219)",
+          "confidence": "derived",
+          "needs_research": true
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 19990.0,
+        "net_eur": 16658.33,
+        "nova_percent": 0,
+        "price_date": "2026-11-17",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Twingo E-Tech electric (Datenstand 17.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA; Nettopreis 16.658,33 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.twingo.techno-80-ps-urban-range.fwd.my2026.bev",
+      "model": "Twingo E-Tech",
+      "model_slug": "twingo",
+      "generation": null,
+      "trim": "Techno",
+      "variant": "Techno 80 PS urban range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 60.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/twingo-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 60 (80)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 27.5,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/twingo-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Batteriekapazitaet in kWh 27,5",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 12.2,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "homologierter Stromverbrauch (kWh/100 km) laut WLTP, gemischter Zyklus 12,2",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_range_km": {
+          "value": 262.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "homologierte Reichweite (km) laut WLTP, gemischter Zyklus 262",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.twingo.evolution-80-ps-urban-range.fwd.my2026.bev",
+      "sibling_fields": [
+        "electric_continuous_power_kw",
+        "battery_unspecified_kwh",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 21790.0,
+        "net_eur": 18158.33,
+        "nova_percent": 0,
+        "price_date": "2026-11-17",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Twingo E-Tech electric (Datenstand 17.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA; Nettopreis 18.158,33 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.evolution-tce-115.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "variant": "Evolution TCe 115",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.clio.evolution-tce-115-my26.unknown",
+        "renault.clio.clio-my26-at-lineup.evolution-tce-115-my26-manual.unknown",
+        "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 19990.0,
+        "net_eur": 16272.0,
+        "nova_percent": 5,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 5 % NoVA; Nettopreis 16.272,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.evolution-tce-115-edc.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "variant": "Evolution TCe 115 EDC",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [
+        "renault.clio.evolution-tce-115-edc-my26.unknown"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.clio.vi-sechste-generation.evolution-tce-115.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km"
+      ],
+      "price": {
+        "gross_eur": 21990.0,
+        "net_eur": 17872.0,
+        "nova_percent": 5,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 5 % NoVA; Nettopreis 17.872,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Evolution",
+      "variant": "Evolution Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.clio.evolution-full-hybrid-e-tech-160-my26.unknown",
+        "renault.clio.clio-my26-at-lineup.evolution-full-hybrid-e-tech-160-my26-auto-116-kw-158-ps.unknown"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 / 109; E-Motor 36 / 49 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 24690.0,
+        "net_eur": 20575.0,
+        "nova_percent": 0,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA; Nettopreis 20.575,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.techno-tce-115.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Techno",
+      "variant": "Techno TCe 115",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.clio.vi-sechste-generation.evolution-tce-115.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km"
+      ],
+      "price": {
+        "gross_eur": 22190.0,
+        "net_eur": 18032.0,
+        "nova_percent": 5,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 5 % NoVA; Nettopreis 18.032,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.techno-tce-115-edc.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Techno",
+      "variant": "Techno TCe 115 EDC",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.clio.vi-sechste-generation.evolution-tce-115.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km"
+      ],
+      "price": {
+        "gross_eur": 23796.83,
+        "net_eur": 19317.46,
+        "nova_percent": 5,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 5 % NoVA; Nettopreis 19.317,46 EUR; odd-cent price, check list (may be a computed or business price); confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.techno-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Techno",
+      "variant": "Techno Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 / 109; E-Motor 36 / 49 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 26690.0,
+        "net_eur": 22241.67,
+        "nova_percent": 0,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA; Nettopreis 22.241,67 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.esprit-alpine-tce-115-edc.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine TCe 115 EDC",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.clio.vi-sechste-generation.evolution-tce-115.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km"
+      ],
+      "price": {
+        "gross_eur": 25780.95,
+        "net_eur": 20904.76,
+        "nova_percent": 5,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 5 % NoVA; Nettopreis 20.904,76 EUR; odd-cent price, check list (may be a computed or business price); confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.esprit-alpine-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Clio",
+      "model_slug": "clio",
+      "generation": "VI (sechste Generation)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 / 109; E-Motor 36 / 49 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 28690.0,
+        "net_eur": 23908.33,
+        "nova_percent": 0,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/clio-neu/neuer-clio-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Neuer Clio (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA; Nettopreis 23.908,33 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-tce-115.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "variant": "Evolution TCe 115",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.captur.captur-ii-facelift-my26.evolution-tce-115.unknown"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 24690.0,
+        "net_eur": 19562.5,
+        "nova_percent": 8,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 8 % NoVA; Nettopreis 19.562,50 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Evolution",
+      "variant": "Evolution Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 27690.0,
+        "net_eur": 22983.61,
+        "nova_percent": 2,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 2 % NoVA; Nettopreis 22.983,61 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-tce-115.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Techno",
+      "variant": "Techno TCe 115",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 84.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 84 / 114 (TCe 115)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-tce-115.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km"
+      ],
+      "price": {
+        "gross_eur": 27490.0,
+        "net_eur": 21750.0,
+        "nova_percent": 8,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 8 % NoVA; Nettopreis 21.750,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Techno",
+      "variant": "Techno Mild Hybrid 140 EDC",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 104.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 104 (Mild Hybrid 140 EDC)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 29260.47,
+        "net_eur": 22953.85,
+        "nova_percent": 9,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 9 % NoVA; Nettopreis 22.953,85 EUR; odd-cent price, check list (may be a computed or business price); confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Techno",
+      "variant": "Techno Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "system_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km",
+        "wltp_co2_g_km"
+      ],
+      "price": {
+        "gross_eur": 30490.0,
+        "net_eur": 25278.69,
+        "nova_percent": 2,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 2 % NoVA; Nettopreis 25.278,69 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.esprit-alpine-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Captur",
+      "model_slug": "captur",
+      "generation": "II (aktuelle Baureihe; Generationsbezeichnung im Dokument nicht ausgewiesen)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "system_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km",
+        "wltp_co2_g_km"
+      ],
+      "price": {
+        "gross_eur": 32790.0,
+        "net_eur": 27163.93,
+        "nova_percent": 2,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/captur/captur-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Captur (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 2 % NoVA; Nettopreis 27.163,93 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "model": "Renault 4 E-Tech",
+      "model_slug": "r4",
+      "generation": "I (E-Tech elektrisch, seit 2025)",
+      "trim": "Evolution",
+      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.4-e-tech.evolution.fwd.bev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 90.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 90 (120)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_co2_g_km": {
+          "value": 0.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/angebote-und-sondermodelle.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "NoVA 0 % (BEV)",
+            "market": "AT",
+            "date": "2026-12"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 29690.0,
+        "net_eur": null,
+        "nova_percent": 0,
+        "price_date": "2026-10-16",
+        "source_url": "https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/versionen-preise.html",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault AT Konfigurator/Versionen & Preise Renault 4 E-Tech electric MY26 (Preisliste renault4-e-tech-electric-preisliste.pdf, Datenstand 16.10.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "model": "Renault 4 E-Tech",
+      "model_slug": "r4",
+      "generation": "I (E-Tech elektrisch, seit 2025)",
+      "trim": "Evolution",
+      "variant": "Evolution 150 PS comfort range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 110.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 110 (150)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_co2_g_km": {
+          "value": 0.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/angebote-und-sondermodelle.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "NoVA 0 % (BEV)",
+            "market": "AT",
+            "date": "2026-12"
+          }
+        }
+      },
+      "sibling": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "sibling_fields": [
+        "electric_continuous_power_kw",
+        "system_power_kw",
+        "battery_unspecified_kwh",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 32690.0,
+        "net_eur": null,
+        "nova_percent": 0,
+        "price_date": "2026-10-16",
+        "source_url": "https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/versionen-preise.html",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault AT Konfigurator/Versionen & Preise Renault 4 E-Tech electric MY26 (Preisliste renault4-e-tech-electric-preisliste.pdf, Datenstand 16.10.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "model": "Renault 4 E-Tech",
+      "model_slug": "r4",
+      "generation": "I (E-Tech elektrisch, seit 2025)",
+      "trim": "Iconic",
+      "variant": "Iconic 150 PS comfort range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [
+        "renault.4-e-tech.iconic.fwd.bev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 110.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 110 (150)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_co2_g_km": {
+          "value": 0.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/angebote-und-sondermodelle.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "NoVA 0 % (BEV)",
+            "market": "AT",
+            "date": "2026-12"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 36790.0,
+        "net_eur": null,
+        "nova_percent": 0,
+        "price_date": "2026-10-16",
+        "source_url": "https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/versionen-preise.html",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault AT Konfigurator/Versionen & Preise Renault 4 E-Tech electric MY26 (Preisliste renault4-e-tech-electric-preisliste.pdf, Datenstand 16.10.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-plein-sud-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "model": "Renault 4 E-Tech",
+      "model_slug": "r4",
+      "generation": "I (E-Tech elektrisch, seit 2025)",
+      "trim": "Iconic \"plein sud\"",
+      "variant": "Iconic \"plein sud\" 150 PS comfort range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 110.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/technische-daten.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "Leistung in KW (PS) 110 (150)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "wltp_co2_g_km": {
+          "value": 0.0,
+          "provenance": "R-INT-032:primary:https://www.renault.at/angebote-und-sondermodelle.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "NoVA 0 % (BEV)",
+            "market": "AT",
+            "date": "2026-12"
+          }
+        }
+      },
+      "sibling": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "sibling_fields": [
+        "electric_continuous_power_kw",
+        "system_power_kw",
+        "battery_unspecified_kwh",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 38590.0,
+        "net_eur": null,
+        "nova_percent": 0,
+        "price_date": "2026-10-16",
+        "source_url": "https://www.renault.at/elektrofahrzeuge/r4-e-tech-electric/versionen-preise.html",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault AT Konfigurator/Versionen & Preise Renault 4 E-Tech electric MY26 (Preisliste renault4-e-tech-electric-preisliste.pdf, Datenstand 16.10.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
+      "model": "Megane E-Tech",
+      "model_slug": "megane",
+      "generation": "I (E-Tech elektrisch, seit 2022)",
+      "trim": "Techno",
+      "variant": "Techno E-Tech elektrisch 220",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 38490.0,
+        "net_eur": 32075.0,
+        "nova_percent": 0,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Megane E-Tech (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); Nettopreis 32.075,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "model": "Megane E-Tech",
+      "model_slug": "megane",
+      "generation": "I (E-Tech elektrisch, seit 2022)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine E-Tech elektrisch 220",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1697.0,
+          "provenance": "derived:eu_running_order_minus_75:Megane-E-Tech_Preisliste.pdf (Leergewicht fahrbereit 1772-1814)",
+          "confidence": "derived",
+          "needs_research": true
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 41490.0,
+        "net_eur": 34575.0,
+        "nova_percent": 0,
+        "price_date": "2026-11-02",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Megane E-Tech (Datenstand 02.11.2026), Bruttopreis inkl. 20 % USt und 0 % NoVA (0 EUR); Nettopreis 34.575,00 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "model": "Scenic E-Tech",
+      "model_slug": "scenic",
+      "generation": "I (E-Tech elektrisch, seit 2024)",
+      "trim": "Techno",
+      "variant": "Techno E-Tech elektrisch 220 Comfort Range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Comfort Range / Long Range (rejected per vetting rule 2); DeepSeek per-trim values already present or superseded by the AT price-list values the ledger carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "model": "Scenic E-Tech",
+      "model_slug": "scenic",
+      "generation": "I (E-Tech elektrisch, seit 2024)",
+      "trim": "Techno",
+      "variant": "Techno E-Tech elektrisch 220 Long Range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Comfort Range / Long Range (rejected per vetting rule 2); DeepSeek per-trim values already present or superseded by the AT price-list values the ledger carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "model": "Scenic E-Tech",
+      "model_slug": "scenic",
+      "generation": "I (E-Tech elektrisch, seit 2024)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine E-Tech elektrisch 220 Long Range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Comfort Range / Long Range (rejected per vetting rule 2); DeepSeek per-trim values already present or superseded by the AT price-list values the ledger carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "model": "Scenic E-Tech",
+      "model_slug": "scenic",
+      "generation": "I",
+      "trim": "Iconic",
+      "variant": "Iconic 220 Long Range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": "SUV",
+      "existing": true,
+      "fold": [
+        "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Comfort Range / Long Range (rejected per vetting rule 2); DeepSeek per-trim values already present or superseded by the AT price-list values the ledger carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.symbioz.i.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Symbioz",
+      "model_slug": "symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "variant": "Evolution Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 31908.19,
+        "net_eur": null,
+        "nova_percent": 1,
+        "price_date": "2026-11",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault Oesterreich Preisliste Symbioz, Bruttopreis inkl. 20 % USt und 1 % NoVA; odd-cent price, check list (may be a computed or business price); confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.symbioz.i.evolution-mild-hybrid-140.fwd.my2026.ice-petrol",
+      "model": "Symbioz",
+      "model_slug": "symbioz",
+      "generation": "I",
+      "trim": "Evolution",
+      "variant": "Evolution Mild Hybrid 140",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "DeepSeek round-9 value 29,890 EUR (renault.at Konfigurator, 2026-01) equals the current atlas UPE observation (2026-12-01) already on the row; no new observation"
+    },
+    {
+      "config_id": "renault.symbioz.i.esprit-alpine-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Symbioz",
+      "model_slug": "symbioz",
+      "generation": "I",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.symbioz.i.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "system_power_kw",
+        "battery_usable_kwh",
+        "battery_unspecified_kwh",
+        "wltp_consumption_l_100km",
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_co2_g_km"
+      ],
+      "price": {
+        "gross_eur": 35890.0,
+        "net_eur": null,
+        "nova_percent": 2,
+        "price_date": "2026-11",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Symbioz, Bruttopreis inkl. 20 % USt und 2 % NoVA; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.symbioz.i.iconic-full-hybrid-160.fwd.my2026.ice-petrol",
+      "model": "Symbioz",
+      "model_slug": "symbioz",
+      "generation": "I",
+      "trim": "Iconic",
+      "variant": "Iconic Full Hybrid 160",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 80.0,
+          "provenance": "R-INT-032:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+          "confidence": "secondary-official",
+          "needs_research": false,
+          "basis": {
+            "label": "Verbrenner (kW / PS) 80 (Full Hybrid E-Tech 160)",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        }
+      },
+      "sibling": "renault.symbioz.i.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "sibling_fields": [
+        "system_power_kw",
+        "battery_usable_kwh",
+        "battery_unspecified_kwh",
+        "wltp_consumption_l_100km",
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_co2_g_km"
+      ],
+      "price": {
+        "gross_eur": 37890.0,
+        "net_eur": 31344.26,
+        "nova_percent": 2,
+        "price_date": "2026-11",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/symbioz/symbioz-preisliste.pdf",
+        "confidence": "secondary-official",
+        "needs_research": false,
+        "note": "Renault Oesterreich Preisliste Symbioz, Bruttopreis inkl. 20 % USt und 2 % NoVA; Nettopreis 31.344,26 EUR; confidence secondary-official, needs_research=false"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.arkana.esprit-alpine-e-tech-full-hybrid-145.fwd.hev",
+      "model": "Arkana",
+      "model_slug": "arkana",
+      "generation": null,
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine E-Tech Full Hybrid 145",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [
+        "renault.arkana.e-tech-full-hybrid-145-105-kw-143-ps-system-hev-1-6-69-kw-36-kw-e-motor-1-2-kwh-fwd.hev"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 38036.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-12",
+        "source_url": "https://www.renault.at/lagerfahrzeuge.html?model.code=JL1",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "renault.at Lagerfahrzeuge (run-out Arkana Phase 2, not in the current price list) via DeepSeek round 9 (https://www.renault.at/lagerfahrzeuge.html?model.code=JL1, 2026-12), Bruttopreis ab 38.036 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.arkana.equilibre-mild-hybrid-140-edc.fwd.mhev",
+      "model": "Arkana",
+      "model_slug": "arkana",
+      "generation": null,
+      "trim": "Equilibre",
+      "variant": "Equilibre Mild Hybrid 140 EDC",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 103.0,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-Mild-Hybrid-140-EDC-Equilibre-Aut-267081/druck.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "103 kW (140 PS) Mild Hybrid 140",
+            "market": "AT",
+            "date": "2026-01"
+          }
+        },
+        "wltp_consumption_l_100km": {
+          "value": 5.8,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-Mild-Hybrid-140-EDC-Equilibre-Aut-267081/druck.html",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_co2_g_km": {
+          "value": 132.0,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-Mild-Hybrid-140-EDC-Equilibre-Aut-267081/druck.html",
+          "confidence": "secondary",
+          "needs_research": true
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 32540.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-01",
+        "source_url": "https://new.automobile.at/neuwagen/renault/arkana/Arkana-Mild-Hybrid-140-EDC-Equilibre-Aut-267081/druck.html",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "automobile.at car listing (run-out Arkana, not in the current price list) via DeepSeek round 9 (https://new.automobile.at/neuwagen/renault/arkana/Arkana-Mild-Hybrid-140-EDC-Equilibre-Aut-267081/druck.html, 2026-01), Bruttopreis ab 32.540 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.arkana.r-s-line-tce-140-edc.fwd.ice-petrol",
+      "model": "Arkana",
+      "model_slug": "arkana",
+      "generation": null,
+      "trim": "R.S. Line",
+      "variant": "R.S. Line TCe 140 EDC",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (EDC)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 103.0,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-TCe-140-EDC-PF-R-S-Line-Aut-267078/druck.html",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "103 kW (140 PS) TCe 140",
+            "market": "AT",
+            "date": "2026-01"
+          }
+        },
+        "wltp_consumption_l_100km": {
+          "value": 5.8,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-TCe-140-EDC-PF-R-S-Line-Aut-267078/druck.html",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_co2_g_km": {
+          "value": 132.0,
+          "provenance": "R-INT-032:secondary:https://new.automobile.at/neuwagen/renault/arkana/Arkana-TCe-140-EDC-PF-R-S-Line-Aut-267078/druck.html",
+          "confidence": "secondary",
+          "needs_research": true
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 37150.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-01",
+        "source_url": "https://new.automobile.at/neuwagen/renault/arkana/Arkana-TCe-140-EDC-PF-R-S-Line-Aut-267078/druck.html",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "automobile.at car listing (run-out Arkana, not in the current price list) via DeepSeek round 9 (https://new.automobile.at/neuwagen/renault/arkana/Arkana-TCe-140-EDC-PF-R-S-Line-Aut-267078/druck.html, 2026-01), Bruttopreis ab 37.150 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.fwd.ice-petrol",
+      "model": "Austral",
+      "model_slug": "austral",
+      "generation": "I (seit 2022)",
+      "trim": "Evolution",
+      "variant": "Evolution Mild Hybrid 150 Automatik",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.ice-petrol"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Techno / Esprit Alpine (rejected per vetting rule 2); the ledger already carries the per-trim AT price-list values (atlas UPE, Datenstand 01.12.2026)"
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.techno-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "model": "Austral",
+      "model_slug": "austral",
+      "generation": "I (seit 2022)",
+      "trim": "Techno",
+      "variant": "Techno Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Techno / Esprit Alpine (rejected per vetting rule 2); the ledger already carries the per-trim AT price-list values (atlas UPE, Datenstand 01.12.2026)"
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "model": "Austral",
+      "model_slug": "austral",
+      "generation": "I (seit 2022)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Techno / Esprit Alpine (rejected per vetting rule 2); the ledger already carries the per-trim AT price-list values (atlas UPE, Datenstand 01.12.2026)"
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.techno-mild-hybrid-150-automatik.fwd.mhev",
+      "model": "Austral",
+      "model_slug": "austral",
+      "generation": "I (seit 2022)",
+      "trim": "Techno",
+      "variant": "Techno Mild Hybrid 150 Automatik",
+      "powertrain": "MHEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 110.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "110 kW (150 PS) Mild Hybrid 150",
+            "market": "AT",
+            "date": "2026-02"
+          }
+        }
+      },
+      "sibling": "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.fwd.ice-petrol",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_l_100km",
+        "wltp_co2_g_km"
+      ],
+      "price": {
+        "gross_eur": 38380.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-02",
+        "source_url": "https://media.renault.at/__/48203.67a4dedd.dl",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault AT press release via DeepSeek round 9 (https://media.renault.at/__/48203.67a4dedd.dl, 2026-02), Bruttopreis ab 38.380 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.iconic-full-hybrid-e-tech-200.fwd.hev",
+      "model": "Austral",
+      "model_slug": "austral",
+      "generation": "I (seit 2022)",
+      "trim": "Iconic",
+      "variant": "Iconic Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": "renault.austral.i-seit-2022.techno-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "sibling_fields": [
+        "system_power_kw",
+        "combustion_power_kw",
+        "battery_unspecified_kwh",
+        "wltp_consumption_l_100km",
+        "at_own_weight_kg",
+        "curb_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 49690.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-02",
+        "source_url": "https://media.renault.at/__/48203.67a4dedd.dl",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault AT press release (DeepSeek prints the engine as E-Tech Full Hybrid 160 118 kW; the AT lineup names the Austral full hybrid Full Hybrid E-Tech 200) via DeepSeek round 9 (https://media.renault.at/__/48203.67a4dedd.dl, 2026-02), Bruttopreis ab 49.690 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.techno-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "model": "Rafale",
+      "model_slug": "rafale",
+      "generation": "I (seit 2024)",
+      "trim": "Techno",
+      "variant": "Techno Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [
+        "renault.rafale.i-seit-2024.techno-full-hybrid-e-tech-200.ice-petrol"
+      ],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Atelier Alpine / Hypnotic (rejected per vetting rule 2) and the DeepSeek press values (2026-09) are older than the AT price-list values the ledger already carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "model": "Rafale",
+      "model_slug": "rafale",
+      "generation": "I (seit 2024)",
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Atelier Alpine / Hypnotic (rejected per vetting rule 2) and the DeepSeek press values (2026-09) are older than the AT price-list values the ledger already carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.atelier-alpine-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
+      "model": "Rafale",
+      "model_slug": "rafale",
+      "generation": "I (seit 2024)",
+      "trim": "Atelier Alpine",
+      "variant": "Atelier Alpine Hyper Hybrid E-Tech 4x4 300 Plug-in",
+      "powertrain": "PHEV",
+      "drivetrain": "AWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Atelier Alpine / Hypnotic (rejected per vetting rule 2) and the DeepSeek press values (2026-09) are older than the AT price-list values the ledger already carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.hypnotic-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
+      "model": "Rafale",
+      "model_slug": "rafale",
+      "generation": "I (seit 2024)",
+      "trim": "Hypnotic",
+      "variant": "Hypnotic Hyper Hybrid E-Tech 4x4 300 Plug-in",
+      "powertrain": "PHEV",
+      "drivetrain": "AWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": null,
+      "price_skip_reason": "round-9 Gemini row merged Atelier Alpine / Hypnotic (rejected per vetting rule 2) and the DeepSeek press values (2026-09) are older than the AT price-list values the ledger already carries (atlas UPE, Datenstand 02.11.2026)"
+    },
+    {
+      "config_id": "renault.espace.techno-full-hybrid-e-tech-200.fwd.hev",
+      "model": "Espace",
+      "model_slug": "espace",
+      "generation": null,
+      "trim": "Techno",
+      "variant": "Techno Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "system_power_kw": {
+          "value": 147.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "147 kW (200 PS) Full Hybrid E-Tech 200",
+            "market": "AT",
+            "date": "2026-02"
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 1.2,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_consumption_l_100km": {
+          "value": 4.7,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_co2_g_km": {
+          "value": 105.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        }
+      },
+      "sibling": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 43790.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-02",
+        "source_url": "https://media.renault.at/__/48203.67a4dedd.dl",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault AT press release via DeepSeek round 9 (https://media.renault.at/__/48203.67a4dedd.dl, 2026-02), Bruttopreis ab 43.790 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.espace.esprit-alpine-full-hybrid-e-tech-200.fwd.hev",
+      "model": "Espace",
+      "model_slug": "espace",
+      "generation": null,
+      "trim": "Esprit Alpine",
+      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "system_power_kw": {
+          "value": 147.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "147 kW (200 PS) Full Hybrid E-Tech 200",
+            "market": "AT",
+            "date": "2026-02"
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 1.2,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_consumption_l_100km": {
+          "value": 4.7,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_co2_g_km": {
+          "value": 105.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        }
+      },
+      "sibling": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 48890.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-02",
+        "source_url": "https://media.renault.at/__/48203.67a4dedd.dl",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault AT press release via DeepSeek round 9 (https://media.renault.at/__/48203.67a4dedd.dl, 2026-02), Bruttopreis ab 48.890 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.espace.iconic-full-hybrid-e-tech-200.fwd.hev",
+      "model": "Espace",
+      "model_slug": "espace",
+      "generation": null,
+      "trim": "Iconic",
+      "variant": "Iconic Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic (multi-mode)",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "system_power_kw": {
+          "value": 147.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "147 kW (200 PS) Full Hybrid E-Tech 200",
+            "market": "AT",
+            "date": "2026-02"
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 1.2,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_consumption_l_100km": {
+          "value": 4.7,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        },
+        "wltp_co2_g_km": {
+          "value": 105.0,
+          "provenance": "R-INT-032:secondary:https://media.renault.at/__/48203.67a4dedd.dl",
+          "confidence": "secondary",
+          "needs_research": true
+        }
+      },
+      "sibling": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
+      "sibling_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "price": {
+        "gross_eur": 49690.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-02",
+        "source_url": "https://media.renault.at/__/48203.67a4dedd.dl",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "Renault AT press release via DeepSeek round 9 (https://media.renault.at/__/48203.67a4dedd.dl, 2026-02), Bruttopreis ab 49.690 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.kangoo.techno-tce-130.fwd.ice-petrol",
+      "model": "Kangoo",
+      "model_slug": "kangoo",
+      "generation": null,
+      "trim": "Techno",
+      "variant": "Techno TCe 130",
+      "powertrain": "ICE Petrol",
+      "drivetrain": "FWD",
+      "gearbox": "manual",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": false,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {
+        "combustion_power_kw": {
+          "value": 96.0,
+          "provenance": "R-INT-032:secondary:https://www.renault.at/lagerfahrzeuge/car-details.html?productId=VEH_VF1RFK00977657316",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "label": "96 kW (130 PS) TCe 130",
+            "market": "AT",
+            "date": "2026-01"
+          }
+        }
+      },
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 31774.0,
+        "net_eur": null,
+        "nova_percent": null,
+        "price_date": "2026-01",
+        "source_url": "https://www.renault.at/lagerfahrzeuge/car-details.html?productId=VEH_VF1RFK00977657316",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "renault.at Lagerfahrzeuge stock listing (the MY26.2 Kangoo price-list row is rejected as merged per vetting rule 2) via DeepSeek round 9 (https://www.renault.at/lagerfahrzeuge/car-details.html?productId=VEH_VF1RFK00977657316, 2026-01), Bruttopreis ab 31.774 EUR; confidence secondary, needs_research=true"
+      },
+      "price_skip_reason": null
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "model": "Renault 4 E-Tech",
+      "model_slug": "r4",
+      "generation": "I (E-Tech elektrisch, seit 2025)",
+      "trim": "Techno",
+      "variant": "Techno 150 PS comfort range",
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "gearbox": "automatic",
+      "model_year": 2026,
+      "body_style": null,
+      "existing": true,
+      "fold": [],
+      "fold_spec_blocklist": {},
+      "specs": {},
+      "sibling": null,
+      "sibling_fields": [],
+      "price": {
+        "gross_eur": 34790.0,
+        "net_eur": null,
+        "nova_percent": 0,
+        "price_date": "2026-01",
+        "source_url": "https://business.renault.at/elektrofahrzeuge/r4-e-tech-electric-geschaeftskunden.html",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "R-INT-032: DeepSeek round 9 (Renault AT business page, 2026-01), not in the Gemini price-list extract; check against renault4-e-tech-electric-preisliste.pdf"
+      },
+      "price_skip_reason": null
+    }
+  ],
+  "historical": [
+    {
+      "config_id": "renault.clio.v-facelift.e-tech-hybrid-145.fwd.hatchback.my2024.hev",
+      "reason": "Clio V (Facelift) MY2024; not part of the MY2026 Clio AT price list (02.11.2026)"
+    },
+    {
+      "config_id": "renault.clio.v-facelift.tce-90.fwd.hatchback.my2024.ice",
+      "reason": "Clio V (Facelift) MY2024; not part of the MY2026 Clio AT price list (02.11.2026)"
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "reason": "not in the Captur AT price list (02.11.2026: Evolution TCe 115 / Evolution Full Hybrid 160 / Techno TCe 115 / Techno Mild Hybrid 140 EDC / Techno Full Hybrid 160 / Esprit Alpine Full Hybrid 160); DE-only ledger row"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "reason": "R4 MY26 AT lineup (configurator / price list) offers Evolution and Iconic grades; Techno is no longer listed"
+    },
+    {
+      "config_id": "renault.r4.standard.fwd.unknown",
+      "reason": "garbled Standard row without trim/engine; promo observation only, not a price-list row"
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.hyper-hybrid-e-tech-4x4-300-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
+      "reason": "engine label stored as trim (duplicate of the Hyper Hybrid 4x4 300 PHEV hardware); not a price-list trim (Atelier Alpine / Hypnotic are)"
+    },
+    {
+      "config_id": "renault.symbioz.i.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "reason": "no separate AT price for the EDC mild hybrid in the round-9 sources (the Mild Hybrid 140 row carries the AT price)"
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.evolution-full-hybrid-e-tech-200.ice-petrol",
+      "reason": "no AT price in the ledger or in the round-9 sources (DE-only ledger row); not matched to a current AT price-list row"
+    },
+    {
+      "config_id": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
+      "reason": "trim not resolvable (engine hardware stored as trim); superseded by the per-trim Techno / Esprit Alpine / Iconic rows created from the round-9 fills"
+    },
+    {
+      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "reason": "2022 DE price only; no current AT price for the Kangoo E-Tech Electric passenger variant"
+    }
+  ],
+  "renames": [
+    {
+      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "model": "Kangoo",
+      "model_slug": "kangoo",
+      "reason": "vetting rule 4: one model name per model (Kangoo)"
+    }
+  ],
+  "powertrain_fixes": [
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "powertrain": "MHEV"
+    },
+    {
+      "config_id": "renault.symbioz.i.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "powertrain": "MHEV"
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.evolution-full-hybrid-e-tech-200.ice-petrol",
+      "powertrain": "HEV"
+    },
+    {
+      "config_id": "renault.rafale.i-seit-2024.hyper-hybrid-e-tech-4x4-300-hyper-hybrid-e-tech-4x4-300-plug-in.awd.ice-petrol",
+      "powertrain": "PHEV"
+    }
+  ],
+  "model_year_fills": [
+    "renault.kangoo.blue-dci-115-85-kw-115-ps-diesel-1-5-6-gang-manuell-fwd.ice-diesel",
+    "renault.kangoo.blue-dci-115-edc-85-kw-115-ps-diesel-1-5-7-gang-automatik-edc-fwd.ice-diesel",
+    "renault.kangoo.blue-dci-95-70-kw-95-ps-diesel-1-5-6-gang-manuell-fwd.ice-diesel",
+    "renault.kangoo.tce-100-75-kw-100-ps-benzin-1-3-turbo-6-gang-manuell-fwd.ice-petrol",
+    "renault.kangoo.tce-130-96-kw-130-ps-benzin-1-3-turbo-6-gang-manuell-fwd.ice-petrol",
+    "renault.kangoo.tce-130-edc-96-kw-130-ps-benzin-1-3-turbo-7-gang-automatik-edc-fwd.ice-petrol"
+  ],
+  "rejected_gemini_rows": [
+    {
+      "model": "Scenic E-Tech electric",
+      "trim": "Comfort Range / Long Range",
+      "engine": "E-Tech Electric (67 kWh / 87 kWh)",
+      "gross_eur": 43490,
+      "reason": "merges two batteries/trims in one row; values cannot be mapped to one config (vetting rule 2)"
+    },
+    {
+      "model": "Austral",
+      "trim": "Techno / Esprit Alpine",
+      "engine": "Full Hybrid E-Tech 200",
+      "gross_eur": 44425.97,
+      "reason": "merges two trims in one row; values cannot be mapped to one config (vetting rule 2)"
+    },
+    {
+      "model": "Rafale",
+      "trim": "Atelier Alpine / Hypnotic",
+      "engine": "Hyper Hybrid E-Tech 4x4 300",
+      "gross_eur": 56290,
+      "reason": "merges two trims in one row; values cannot be mapped to one config (vetting rule 2)"
+    },
+    {
+      "model": "Espace",
+      "trim": "Techno / Esprit Alpine / Iconic",
+      "engine": "Full Hybrid E-Tech 200 (5-Sitzer / 7-Sitzer)",
+      "gross_eur": 51571.28,
+      "reason": "merges three trims and two body variants in one row (vetting rule 2)"
+    },
+    {
+      "model": "Kangoo passenger M1",
+      "trim": "Equilibre / Grand Equilibre / Techno / Grand Techno",
+      "engine": "TCe 100 / TCe 130 / dCi 95 / dCi 115 (MY26.2)",
+      "gross_eur": 30386.5,
+      "reason": "merges four trims and four engines in one row (vetting rule 2)"
+    },
+    {
+      "model": "Trafic Passenger & SpaceClass",
+      "trim": "Equilibre / Techno / SpaceClass / Grand SpaceClass",
+      "engine": "Blue dCi 110 / Blue dCi 150 / Blue dCi 170 Automatik (MY26.2)",
+      "gross_eur": 46495,
+      "reason": "merges four trims and three engines in one row (vetting rule 2)"
+    }
+  ]
+}

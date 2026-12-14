@@ -38,15 +38,15 @@
   "counts": {
     "total_entries": 450,
     "by_market": {
-      "AT": 169,
-      "DE": 281
+      "AT": 168,
+      "DE": 282
     },
     "by_missing_count": {
-      "1": 276,
-      "2": 174
+      "1": 277,
+      "2": 173
     },
-    "one_field_away": 276,
-    "two_fields_away": 174
+    "one_field_away": 277,
+    "two_fields_away": 173
   },
   "at_near_ready": [
     {
@@ -302,7 +302,7 @@
     {
       "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
       "make": "Renault",
-      "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
+      "model": "Kangoo",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
@@ -325,10 +325,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
       "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic E-Tech elektrisch 220 Long Range",
+      "model": "Megane E-Tech",
+      "variant": "Esprit Alpine E-Tech elektrisch 220",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -2746,38 +2746,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Esprit Alpine E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
     {
@@ -5267,56 +5235,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.4-e-tech.evolution.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Evolution",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.iconic.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Iconic",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
       "make": "Renault",
       "model": "Megane E-Tech",
@@ -5338,6 +5256,81 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Evolution 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-plein-sud-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic „plein sud®“ 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P1"
     },
@@ -5492,31 +5485,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
-      "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic E-Tech elektrisch 220 Long Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
       "make": "Renault",
       "model": "Scenic E-Tech",
@@ -5567,10 +5535,35 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
+      "config_id": "renault.twingo.evolution-80-ps-urban-range.fwd.my2026.bev",
       "make": "Renault",
-      "model": "Twingo E-Tech Electric 80 Urban Range",
-      "variant": "Standard",
+      "model": "Twingo E-Tech",
+      "variant": "Evolution 80 PS urban range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.twingo.techno-80-ps-urban-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Twingo E-Tech",
+      "variant": "Techno 80 PS urban range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -12774,7 +12767,7 @@
     {
       "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
       "make": "Renault",
-      "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
+      "model": "Kangoo",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
@@ -12797,10 +12790,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
       "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic E-Tech elektrisch 220 Long Range",
+      "model": "Megane E-Tech",
+      "variant": "Esprit Alpine E-Tech elektrisch 220",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -15497,56 +15490,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.4-e-tech.evolution.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Evolution",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.iconic.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Iconic",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
       "make": "Renault",
       "model": "Megane E-Tech",
@@ -15568,6 +15511,81 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Evolution 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-plein-sud-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic „plein sud®“ 150 PS comfort range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 3,
       "research_priority": "P1"
     },
@@ -15722,31 +15740,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
-      "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic E-Tech elektrisch 220 Long Range",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
       "make": "Renault",
       "model": "Scenic E-Tech",
@@ -15797,10 +15790,35 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
+      "config_id": "renault.twingo.evolution-80-ps-urban-range.fwd.my2026.bev",
       "make": "Renault",
-      "model": "Twingo E-Tech Electric 80 Urban Range",
-      "variant": "Standard",
+      "model": "Twingo E-Tech",
+      "variant": "Evolution 80 PS urban range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 3,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "renault.twingo.techno-80-ps-urban-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Twingo E-Tech",
+      "variant": "Techno 80 PS urban range",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -19643,38 +19661,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Esprit Alpine E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 3,
       "research_priority": "P2"
     },
     {

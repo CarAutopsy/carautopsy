@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1787,
+  "total_configurations": 1796,
   "counts_by_segment": {
-    "European commercial": 1593,
+    "European commercial": 1602,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1225,
-    "TCO_READY_AT": 80,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1235,
+    "TCO_READY_AT": 82,
     "TCO_READY_AT_AND_DE": 31,
-    "TCO_READY_DE": 257
+    "TCO_READY_DE": 254
   },
   "tco_ready_by_powertrain": {
-    "BEV": 210,
-    "HEV": 22,
+    "BEV": 212,
+    "HEV": 26,
     "ICE": 2,
     "ICE Diesel": 39,
-    "ICE Petrol": 95
+    "ICE Petrol": 88
   },
   "entries": [
     {
@@ -22848,42 +22848,10 @@
       ]
     },
     {
-      "config_id": "renault.4-e-tech.evolution.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Evolution",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.4-e-tech.iconic.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Iconic",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.arkana.e-tech-full-hybrid-145-105-kw-143-ps-system-hev-1-6-69-kw-36-kw-e-motor-1-2-kwh-fwd.hev",
+      "config_id": "renault.arkana.esprit-alpine-e-tech-full-hybrid-145.fwd.hev",
       "make": "Renault",
       "model": "Arkana",
-      "variant": "E-Tech Full Hybrid 145 (105 kW/143 PS System, HEV, 1.6 69 kW + 36 kW E-Motor, 1,2 kWh, FWD",
+      "variant": "Esprit Alpine E-Tech Full Hybrid 145",
       "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "TCO_READY_DE",
@@ -22891,48 +22859,35 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "combustion_power_kw"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.austral.i-seit-2022.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
-      "make": "Renault",
-      "model": "Austral",
-      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
-      "powertrain": "ICE Petrol",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
+        "combustion_power_kw",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": []
     },
     {
-      "config_id": "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.fwd.ice-petrol",
+      "config_id": "renault.arkana.equilibre-mild-hybrid-140-edc.fwd.mhev",
       "make": "Renault",
-      "model": "Austral",
-      "variant": "Evolution Mild Hybrid 150 Automatik",
-      "powertrain": "ICE Petrol",
+      "model": "Arkana",
+      "variant": "Equilibre Mild Hybrid 140 EDC",
+      "powertrain": "MHEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "supported_powertrain"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
     },
     {
-      "config_id": "renault.austral.i-seit-2022.techno-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "config_id": "renault.arkana.r-s-line-tce-140-edc.fwd.ice-petrol",
       "make": "Renault",
-      "model": "Austral",
-      "variant": "Techno Full Hybrid E-Tech 200",
+      "model": "Arkana",
+      "variant": "R.S. Line TCe 140 EDC",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -22950,11 +22905,106 @@
       ]
     },
     {
+      "config_id": "renault.austral.i-seit-2022.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Austral",
+      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Austral",
+      "variant": "Evolution Mild Hybrid 150 Automatik",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.iconic-full-hybrid-e-tech-200.fwd.hev",
+      "make": "Renault",
+      "model": "Austral",
+      "variant": "Iconic Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.techno-full-hybrid-e-tech-200.fwd.ice-petrol",
+      "make": "Renault",
+      "model": "Austral",
+      "variant": "Techno Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.austral.i-seit-2022.techno-mild-hybrid-150-automatik.fwd.mhev",
+      "make": "Renault",
+      "model": "Austral",
+      "variant": "Techno Mild Hybrid 150 Automatik",
+      "powertrain": "MHEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "supported_powertrain"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "supported_powertrain"
+      ]
+    },
+    {
       "config_id": "renault.austral.i-seit-2022.evolution-full-hybrid-e-tech-200.ice-petrol",
       "make": "Renault",
       "model": "Austral",
       "variant": "Evolution Full Hybrid E-Tech 200",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -22971,11 +23021,48 @@
       ]
     },
     {
-      "config_id": "renault.austral.i-seit-2022.evolution-mild-hybrid-150-automatik.ice-petrol",
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.esprit-alpine-full-hybrid-160.fwd.my2026.ice-petrol",
       "make": "Renault",
-      "model": "Austral",
-      "variant": "Evolution Mild Hybrid 150 Automatik",
-      "powertrain": "ICE Petrol",
+      "model": "Captur",
+      "variant": "Esprit Alpine Full Hybrid 160",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Captur",
+      "variant": "Evolution Full Hybrid 160",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Captur",
+      "variant": "Evolution Mild Hybrid 140 EDC",
+      "powertrain": "MHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -22983,11 +23070,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "co2_wltp_gpkm"
+        "supported_powertrain"
       ],
       "missing_de_fields": [
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "supported_powertrain"
       ]
     },
     {
@@ -23011,66 +23097,32 @@
       ]
     },
     {
-      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-full-hybrid-160.fwd.my2026.ice-petrol",
       "make": "Renault",
       "model": "Captur",
-      "variant": "Techno Mild Hybrid 140 EDC",
-      "powertrain": "ICE Petrol",
+      "variant": "Techno Full Hybrid 160",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
-      "make": "Renault",
-      "model": "Captur",
-      "variant": "Evolution Full Hybrid 160",
-      "powertrain": "ICE Petrol",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "combustion_power_kw",
-        "purchase_price_excl_vat_eur"
-      ],
-      "missing_de_fields": []
-    },
-    {
-      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
-      "make": "Renault",
-      "model": "Captur",
-      "variant": "Evolution Mild Hybrid 140 EDC",
-      "powertrain": "ICE Petrol",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "co2_wltp_gpkm"
-      ],
-      "missing_de_fields": [
+        "de_eur_price",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "renault.captur.captur-ii-facelift-my26.evolution-tce-115.unknown",
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
       "make": "Renault",
       "model": "Captur",
-      "variant": "Evolution TCe 115",
-      "powertrain": null,
+      "variant": "Techno Mild Hybrid 140 EDC",
+      "powertrain": "MHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23082,6 +23134,68 @@
       "missing_de_fields": [
         "de_eur_price",
         "supported_powertrain"
+      ]
+    },
+    {
+      "config_id": "renault.captur.ii-aktuelle-baureihe-generationsbezeichnung-im-dokument-nicht-ausgewiesen.techno-tce-115.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Captur",
+      "variant": "Techno TCe 115",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.esprit-alpine-tce-115-edc.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Clio",
+      "variant": "Esprit Alpine TCe 115 EDC",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Clio",
+      "variant": "Evolution Full Hybrid 160",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -23105,10 +23219,10 @@
       ]
     },
     {
-      "config_id": "renault.clio.vi-sechste-generation.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
+      "config_id": "renault.clio.vi-sechste-generation.evolution-tce-115-edc.fwd.my2026.ice-petrol",
       "make": "Renault",
       "model": "Clio",
-      "variant": "Evolution Full Hybrid 160",
+      "variant": "Evolution TCe 115 EDC",
       "powertrain": "ICE Petrol",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -23116,11 +23230,53 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "combustion_power_kw",
-        "co2_wltp_gpkm"
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.techno-tce-115.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Clio",
+      "variant": "Techno TCe 115",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.clio.vi-sechste-generation.techno-tce-115-edc.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Clio",
+      "variant": "Techno TCe 115 EDC",
+      "powertrain": "ICE Petrol",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
@@ -23154,7 +23310,7 @@
       "make": "Renault",
       "model": "Clio",
       "variant": "Esprit Alpine Full Hybrid 160",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23177,7 +23333,7 @@
       "make": "Renault",
       "model": "Clio",
       "variant": "Techno Full Hybrid 160",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23219,125 +23375,6 @@
       ]
     },
     {
-      "config_id": "renault.clio.evolution-full-hybrid-e-tech-160-my26.unknown",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution Full Hybrid E-Tech 160 (MY26)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.clio.clio-my26-at-lineup.evolution-full-hybrid-e-tech-160-my26-auto-116-kw-158-ps.unknown",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution Full Hybrid E-Tech 160 (MY26) Auto (116 kW / 158 PS)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.clio.evolution-tce-115-my26.unknown",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution TCe 115 (MY26)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.clio.clio-my26-at-lineup.evolution-tce-115-my26-manual.unknown",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution TCe 115 (MY26) Manual",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
-      "powertrain": "ICE Petrol",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "fuel_consumption_l_100km",
-        "combustion_power_kw",
-        "co2_wltp_gpkm"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
-      ]
-    },
-    {
-      "config_id": "renault.clio.evolution-tce-115-edc-my26.unknown",
-      "make": "Renault",
-      "model": "Clio",
-      "variant": "Evolution TCe 115 EDC (MY26)",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
       "config_id": "renault.espace.e-tech-full-hybrid-200-147-kw-200-ps-system-hev-1-2-96-kw-51-kw-e-motor-2-kwh-brutto.fwd.hev",
       "make": "Renault",
       "model": "Espace",
@@ -23351,6 +23388,88 @@
       "missing_at_fields": [
         "at_eur_price",
         "combustion_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.espace.esprit-alpine-full-hybrid-e-tech-200.fwd.hev",
+      "make": "Renault",
+      "model": "Espace",
+      "variant": "Esprit Alpine Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.espace.iconic-full-hybrid-e-tech-200.fwd.hev",
+      "make": "Renault",
+      "model": "Espace",
+      "variant": "Iconic Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.espace.techno-full-hybrid-e-tech-200.fwd.hev",
+      "make": "Renault",
+      "model": "Espace",
+      "variant": "Techno Full Hybrid E-Tech 200",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "combustion_power_kw",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "make": "Renault",
+      "model": "Kangoo",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -23463,20 +23582,27 @@
       ]
     },
     {
-      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "config_id": "renault.kangoo.techno-tce-130.fwd.ice-petrol",
       "make": "Renault",
-      "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
-      "variant": "Standard",
-      "powertrain": "BEV",
+      "model": "Kangoo",
+      "variant": "Techno TCe 130",
+      "powertrain": "ICE Petrol",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "de_eur_price",
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
     },
     {
       "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
@@ -23490,8 +23616,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
         "de_eur_price"
@@ -23516,7 +23641,7 @@
       "make": "Renault",
       "model": "Rafale",
       "variant": "Atelier Alpine Hyper Hybrid E-Tech 4x4 300 Plug-in",
-      "powertrain": "ICE Petrol",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23535,7 +23660,7 @@
       "make": "Renault",
       "model": "Rafale",
       "variant": "Esprit Alpine Full Hybrid E-Tech 200",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "TCO_READY_DE",
       "at_ready": false,
@@ -23551,7 +23676,7 @@
       "make": "Renault",
       "model": "Rafale",
       "variant": "Hyper Hybrid E-Tech 4x4 300 Hyper Hybrid E-Tech 4x4 300 Plug-in",
-      "powertrain": "ICE Petrol",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23574,7 +23699,7 @@
       "make": "Renault",
       "model": "Rafale",
       "variant": "Hypnotic Hyper Hybrid E-Tech 4x4 300 Plug-in",
-      "powertrain": "ICE Petrol",
+      "powertrain": "PHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -23597,43 +23722,35 @@
       "make": "Renault",
       "model": "Rafale",
       "variant": "Techno Full Hybrid E-Tech 200",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
       ]
     },
     {
-      "config_id": "renault.rafale.i-seit-2024.techno-full-hybrid-e-tech-200.ice-petrol",
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-150-comfort-range.fwd.bev",
       "make": "Renault",
-      "model": "Rafale",
-      "variant": "Techno Full Hybrid E-Tech 200",
-      "powertrain": "ICE Petrol",
+      "model": "Renault 4 E-Tech",
+      "variant": "Evolution 150 PS comfort range",
+      "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "combustion_power_kw",
-        "co2_wltp_gpkm"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "co2_wltp_gpkm",
-        "engine_displacement_cm3"
+        "de_eur_price"
       ]
     },
     {
@@ -23649,6 +23766,38 @@
       "scenario_verified": false,
       "missing_at_fields": [],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic 150 PS comfort range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.iconic-plein-sud-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Iconic „plein sud®“ 150 PS comfort range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
     },
     {
       "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
@@ -23795,24 +23944,6 @@
       ]
     },
     {
-      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
-      "make": "Renault",
-      "model": "Scenic E-Tech",
-      "variant": "Iconic E-Tech elektrisch 220 Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
       "make": "Renault",
       "model": "Scenic E-Tech",
@@ -23847,11 +23978,32 @@
       ]
     },
     {
+      "config_id": "renault.symbioz.i.esprit-alpine-full-hybrid-160.fwd.my2026.ice-petrol",
+      "make": "Renault",
+      "model": "Symbioz",
+      "variant": "Esprit Alpine Full Hybrid 160",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
       "config_id": "renault.symbioz.i.evolution-full-hybrid-160.fwd.my2026.ice-petrol",
       "make": "Renault",
       "model": "Symbioz",
       "variant": "Evolution Full Hybrid 160",
-      "powertrain": "ICE Petrol",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "TCO_READY_DE",
       "at_ready": false,
@@ -23867,38 +24019,80 @@
       "make": "Renault",
       "model": "Symbioz",
       "variant": "Evolution Mild Hybrid 140",
-      "powertrain": "ICE Petrol",
+      "powertrain": "MHEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "supported_powertrain"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
     },
     {
       "config_id": "renault.symbioz.i.evolution-mild-hybrid-140-edc.fwd.my2026.ice-petrol",
       "make": "Renault",
       "model": "Symbioz",
       "variant": "Evolution Mild Hybrid 140 EDC",
-      "powertrain": "ICE Petrol",
+      "powertrain": "MHEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "supported_powertrain"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "supported_powertrain"
+      ]
     },
     {
-      "config_id": "renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev",
+      "config_id": "renault.symbioz.i.iconic-full-hybrid-160.fwd.my2026.ice-petrol",
       "make": "Renault",
-      "model": "Twingo E-Tech Electric 80 Urban Range",
-      "variant": "Standard",
+      "model": "Symbioz",
+      "variant": "Iconic Full Hybrid 160",
+      "powertrain": "HEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "co2_wltp_gpkm",
+        "purchase_price_excl_vat_eur"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
+      ]
+    },
+    {
+      "config_id": "renault.twingo.evolution-80-ps-urban-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Twingo E-Tech",
+      "variant": "Evolution 80 PS urban range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.twingo.techno-80-ps-urban-range.fwd.my2026.bev",
+      "make": "Renault",
+      "model": "Twingo E-Tech",
+      "variant": "Techno 80 PS urban range",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "TCO_READY_AT",
