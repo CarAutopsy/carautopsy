@@ -66,15 +66,29 @@ export function HeroAutopsy() {
     }
     let raf = 0;
     let last = performance.now();
-    let acc = 0; // scene clock in ms; paused while the tab is hidden
+    let acc = 0; // scene clock in ms
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (!document.hidden) acc += Math.min(now - last, 64); // clamped so a wake-up never jumps
+      acc += Math.min(now - last, 64); // clamped so a wake-up never jumps
       last = now;
       apply((acc % (LOOP * 1000)) / 1000);
     };
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const start = () => {
+      if (raf !== 0) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    };
+    const onVisibility = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVisibility);
+    start();
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   return (

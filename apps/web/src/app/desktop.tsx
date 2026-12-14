@@ -31,6 +31,7 @@ export function ThemePicker() {
     try { localStorage.setItem("ca-theme", next); } catch { /* private mode: theme just isn't remembered */ }
     setTheme(next);
     setOpen(false);
+    toggleRef.current?.focus();
   };
   useEffect(() => {
     if (!open) return;
@@ -91,8 +92,9 @@ export function ThemePicker() {
               <button
                 ref={(el) => { itemRefs.current[i] = el; }}
                 type="button"
-                role="menuitem"
-                aria-pressed={theme === t.id}
+                role="menuitemradio"
+                aria-checked={theme === t.id}
+                tabIndex={theme === t.id ? 0 : -1}
                 data-testid="theme-option"
                 data-theme-id={t.id}
                 className={theme === t.id ? "theme-option active" : "theme-option"}
