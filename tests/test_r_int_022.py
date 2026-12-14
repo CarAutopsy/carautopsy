@@ -225,12 +225,12 @@ class RInt022Tests(unittest.TestCase):
         for c in self.inv["configurations"]:
             counts[c.get("market_status")] = counts.get(c.get("market_status"), 0) + 1
         # Integrated chain (R-INT-027): 2 before + 3 new + 2 R-INT-020 JAECOO
-        # exceptions; the None bucket grows with the R-INT-028/029 top-200 ingests (1795 rows).
+        # exceptions; the None bucket grows with the R-INT-028/029 top-200 ingests and shrinks by 8 with the R-INT-031 Renault 5 fold (13 overlapping R5 rows -> 5 canonical trims, 1787 rows).
         self.assertEqual(counts.get("not_offered_in_AT"), 7)
         self.assertEqual(counts.get("used_market_only"), 22)
         self.assertEqual(counts.get("price_outdated"), 2)
         self.assertEqual(counts.get("quarantined"), 1)
-        self.assertEqual(counts.get(None), 1763)  # calculates
+        self.assertEqual(counts.get(None), 1755)  # calculates
         self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
 
     def test_atto3_evo_config_untouched(self):
@@ -345,7 +345,7 @@ class RInt022Tests(unittest.TestCase):
         self.assertEqual(rows.get("used_market_only"), 22)
         self.assertEqual(rows.get("price_outdated"), 2)
         self.assertEqual(rows.get("quarantined"), 1)
-        self.assertEqual(rows.get(None), 1763)
+        self.assertEqual(rows.get(None), 1755)
         for cid in NOT_OFFERED_IN_AT:
             row = self.conn.execute(
                 "select market_status from configurations where config_id = ?",

@@ -23,7 +23,7 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
-const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
+const r5 = scenarios.find(s => s.config_id === "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev");
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.bev");
 const ev3 = scenarios.find(s => s.config_id === "kia.ev3.sv.air-standard-range.suv.my2027.bev");
 const id3 = scenarios.find(s => s.config_id === "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev");

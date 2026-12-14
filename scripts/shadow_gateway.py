@@ -86,7 +86,11 @@ class Gateway:
 
     # Price tiers, best first. Every EUR observation in the ledger is offered to the customer, labelled with its basis and date, as an
     # unverified research reference; a weaker tier is used only when no stronger one exists. Nothing here is a quotation or availability.
-    PRICE_TIERS = (("list", GROSS_LIST, "gross list price"), ("observed", {"observed_gross"}, "observed gross price, not a list price"))
+    # Pilot mode (owner 2026-12-14): every gross list-price basis the ledger uses counts as a list price (shadow_pack.list_price_basis);
+    # "ab"/starting-from prices form their own lower tier; promotions and dealer observations are never a list price.
+    PRICE_TIERS = (("list", lambda b: (pack.list_price_basis(b) or "from_price") != "from_price", "gross list price"),
+                   ("from", lambda b: pack.list_price_basis(b) == "from_price", "gross 'from' price (base version), not the exact trim price"),
+                   ("observed", lambda b: b == "observed_gross", "observed gross price, not a list price"))
     HISTORICAL_BASES = {"historical_list_price"}
 
     # R-UI-020a: legacy XPeng model names -> (display name, model year of the generation they duplicate). Display only:
@@ -132,7 +136,7 @@ class Gateway:
         references = [{"id": o.get("id"), "value": o["price_value"], "basis": o.get("price_basis"),
                        "date": o.get("price_date"), "vat_status": o.get("vat_status")} for o in obs]
         for tier, bases, label in Gateway.PRICE_TIERS:
-            picked = [o for o in prefill_obs if o["price_basis"] in bases]
+            picked = [o for o in prefill_obs if bases(o["price_basis"])]
             values = sorted({o["price_value"] for o in picked})
             if not values:
                 continue

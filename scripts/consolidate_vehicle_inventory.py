@@ -57,6 +57,7 @@ ROSETTA_R_INT_017_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_017_digest.
 ROSETTA_R_INT_018_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_018_digest.json"
 ROSETTA_R_INT_028_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_028_digest.json"
 ROSETTA_R_INT_029_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_029_digest.json"
+ROSETTA_R_INT_031_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_031_digest.json"
 ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
 ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
 ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
@@ -3284,6 +3285,289 @@ def integrate_r_int_028(
     return [], stats
 
 
+def r_int_031_fold(inventory: dict[str, Any], keep_id: str, merged_ids: list[str]) -> None:
+    """R-INT-031: fold `merged_ids` into the canonical Renault 5 row `keep_id`.
+
+    Same contract as r_int_023_fold (list fields unioned survivor-first, NULL specs filled
+    from the folded rows, every folded id recorded in merged_from, fail loud on missing
+    rows) plus the research bookkeeping the late fold must keep: spec_confidence,
+    spec_basis and needs_research_fields are carried over from the folded rows when the
+    survivor has no entry of its own.
+    """
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    if keep_id not in by_id:
+        raise ValueError(f"R-INT-031 fold: survivor missing: {keep_id}")
+    missing = [m for m in merged_ids if m not in by_id]
+    if missing:
+        raise ValueError(f"R-INT-031 fold: rows to fold missing: {missing}")
+    keep = by_id[keep_id]
+    rows = [by_id[m] for m in merged_ids]
+    for lk in ("spec_assertions", "conflicts", "market_observations", "quarantine_notices",
+               "evidence_flags", "provenance", "source_kinds"):
+        acc: list[Any] = []
+        for c in [keep] + rows:
+            for x in (c.get(lk) or []):
+                if x not in acc:
+                    acc.append(x)
+        keep[lk] = acc
+    for c in rows:
+        for sk, sv in (c.get("specs") or {}).items():
+            if sv is not None and keep["specs"].get(sk) is None:
+                keep["specs"][sk] = sv
+                prov = c.get("spec_provenance") or {}
+                keep.setdefault("spec_provenance", {})[sk] = prov.get(sk) or f"folded:{c['config_id']}"
+                conf = c.get("spec_confidence") or {}
+                if conf.get(sk):
+                    keep.setdefault("spec_confidence", {})[sk] = conf[sk]
+                basis = c.get("spec_basis") or {}
+                if basis.get(sk):
+                    keep.setdefault("spec_basis", {})[sk] = basis[sk]
+        for tk in ("generation", "trim", "drivetrain", "body_style"):
+            if keep.get(tk) is None and c.get(tk):
+                keep[tk] = c[tk]
+        if keep.get("confidence") != "canonical" and c.get("confidence") == "canonical":
+            keep["confidence"] = "canonical"
+        for f in (c.get("needs_research_fields") or []):
+            if f not in keep.setdefault("needs_research_fields", []):
+                keep["needs_research_fields"].append(f)
+    lineage = set(merged_ids)
+    for c in rows:
+        lineage.update(c.get("merged_from") or [])
+    lineage.discard(keep_id)
+    keep["merged_from"] = sorted(set(keep.get("merged_from") or []) | lineage)
+    keep.pop("_spec_ranks", None)
+    gone = set(merged_ids)
+    inventory["configurations"] = [c for c in inventory["configurations"] if c["config_id"] not in gone]
+
+
+def r_int_031_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-031: Renault 5 E-Tech - canonical trims and official AT prices.
+
+    The owner supplied the official AT price list (Renault Österreich Preisliste Renault 5
+    E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14;
+    confidence verified, needs_research=false; brutto inkl. 20 % USt, NoVA-Satz 0 %; zzgl.
+    EUR 350 netto Auslieferungspauschale, not included). The ledger held 13 overlapping R5
+    rows (garbled trim names, duplicate hardware). They fold into exactly five canonical
+    MY2026 BEV FWD trims named "<Trim> 120 PS urban range" / "<Trim> 150 PS comfort range";
+    Iconic Five and Roland Garros are created with the Techno 150 hardware values (marked
+    inferred_from_sibling). Specs per hardware (own weight, GVW, WLTP, continuous power) are
+    shared across the trims of the same hardware. One AT list-price observation per trim
+    replaces the older/weaker R5 AT prices (history kept, older AT observations marked
+    superseded_by R-INT-031). Every old config_id stays resolvable via merged_from.
+    """
+    stats: dict[str, Any] = {"present": False, "folded": 0, "created": 0, "prices_added": 0,
+                             "prices_superseded": 0, "spec_conflicts": 0}
+    dig_path = ROSETTA_R_INT_031_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-031":
+        return stats
+    stats["present"] = True
+    model = dig["model"]
+    trims = dig.get("trims") or []
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # Fail loud: the digest must describe exactly the R5 rows the ledger holds.
+    problems: list[str] = []
+    seen_old: set[str] = set()
+    for t in trims:
+        cid = t["config_id"]
+        if cid in by_id:
+            problems.append(f"canonical row already exists: {cid}")
+        for old in (t.get("fold") or []):
+            if old in seen_old:
+                problems.append(f"fold source listed twice: {old}")
+            seen_old.add(old)
+            if old not in by_id:
+                problems.append(f"fold source missing: {old}")
+            elif not str(old).startswith("renault.r5."):
+                problems.append(f"fold source is not a Renault 5 row: {old}")
+    held_r5 = sorted(cid for cid in by_id if str(cid).startswith("renault.r5."))
+    if held_r5 != sorted(seen_old):
+        problems.append(f"digest fold map does not cover every R5 row; uncovered: {sorted(set(held_r5) - seen_old)}")
+    if problems:
+        raise ValueError("R-INT-031: " + "; ".join(problems))
+
+    # 1. Create the canonical rows (empty specs; data flows in through the fold).
+    for t in trims:
+        inventory["configurations"].append({
+            "config_id": t["config_id"],
+            "identity_status": "RESOLVED_CONFIGURATION",
+            "make": model["make"],
+            "make_slug": model["make_slug"],
+            "model": model["model"],
+            "model_slug": model["model_slug"],
+            "generation": model["generation"],
+            "variant": t["trim"],
+            "trim": t["trim"],
+            "model_year": model["model_year"],
+            "powertrain": model["powertrain"],
+            "drivetrain": model["drivetrain"],
+            "body_style": model["body_style"],
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_confidence": {},
+            "spec_basis": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": [],
+            "needs_research_fields": [],
+            "confidence": "research",
+            "research_visibility": "INTERNAL_PREVIEW",
+            "hidden_shell": False,
+            "merged_from": [],
+        })
+        stats["created"] += 1
+
+    # 2. Fold the old rows in (union keeps every observation/assertion; NULL specs,
+    #    confidence, basis and needs_research flags fill from the folded rows).
+    for t in trims:
+        if t.get("fold"):
+            r_int_031_fold(inventory, t["config_id"], list(t["fold"]))
+            stats["folded"] += len(t["fold"])
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # 3. Canonical identity + shared per-hardware specs on every trim of the same hardware.
+    hardware = dig.get("hardware") or {}
+    for t in trims:
+        row = by_id[t["config_id"]]
+        row["make"] = model["make"]
+        row["make_slug"] = model["make_slug"]
+        row["model"] = model["model"]
+        row["model_slug"] = model["model_slug"]
+        row["generation"] = model["generation"]
+        row["variant"] = t["trim"]
+        row["trim"] = t["trim"]
+        row["model_year"] = model["model_year"]
+        row["powertrain"] = model["powertrain"]
+        row["drivetrain"] = model["drivetrain"]
+        row["body_style"] = model["body_style"]
+        row["identity_status"] = "RESOLVED_CONFIGURATION"
+        row["research_visibility"] = "INTERNAL_PREVIEW"
+        row["hidden_shell"] = False
+        hw = hardware[t["hardware"]]
+        sib = t.get("created_from_sibling")
+        flag = ("R-INT-031: Renault 5 E-Tech MY2026 BEV FWD, " + hw["label"]
+                + ", Ladeleistung " + hw["charger"]
+                + "; AT Preise: " + dig["source"]["name"] + ", supplied by the owner "
+                + dig["source"]["supplied_date"] + " (verified)")
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+        for field, meta in (hw.get("shared_specs") or {}).items():
+            dv = meta.get("value")
+            prov = row.setdefault("spec_provenance", {})
+            conf = row.setdefault("spec_confidence", {})
+            nr = row.setdefault("needs_research_fields", [])
+            cur = row["specs"].get(field)
+            differs = cur is None or (dv is not None and abs(float(cur) - float(dv)) > 0.05)
+            use_sibling = bool(sib) and differs
+            if differs:
+                if cur is not None and prov.get(field):
+                    row.setdefault("conflicts", []).append({
+                        "field": field,
+                        "kept_value": dv,
+                        "kept_source": "R-INT-031",
+                        "conflicting_value": cur,
+                        "conflicting_source": prov.get(field),
+                    })
+                    stats["spec_conflicts"] += 1
+                row["specs"][field] = dv
+                if use_sibling:
+                    prov[field] = "inferred:sibling_hardware:" + str(sib)
+                    conf[field] = "inferred"
+                else:
+                    prov[field] = meta.get("provenance")
+                    if meta.get("confidence"):
+                        conf[field] = meta["confidence"]
+                    else:
+                        conf.pop(field, None)
+                    if meta.get("basis"):
+                        row.setdefault("spec_basis", {})[field] = meta["basis"]
+                if meta.get("needs_research") or use_sibling:
+                    if field not in nr:
+                        nr.append(field)
+                elif field in nr:
+                    nr.remove(field)
+            else:
+                # equal value: keep the row's own provenance, restore the shared confidence
+                if meta.get("confidence") and not conf.get(field):
+                    conf[field] = meta["confidence"]
+                if meta.get("needs_research") and field not in nr:
+                    nr.append(field)
+                elif not meta.get("needs_research"):
+                    # a value the shared source states verified (or the canonical catalogue /
+                    # atlas states directly) is no longer a research gap
+                    p = str(prov.get(field) or "")
+                    if conf.get(field) == "verified" or p.startswith(("catalog:", "atlas:")):
+                        if field in nr:
+                            nr.remove(field)
+        # sibling-inferred hardware values are never "verified"
+        if sib:
+            for field in (hw.get("shared_specs") or {}):
+                if str(prov.get(field, "")).startswith("inferred:sibling_hardware:"):
+                    conf[field] = "inferred"
+
+    # 4. One AT list-price observation per trim; older AT observations are marked
+    #    superseded_by R-INT-031 (history kept in the ledger and in the SQLite table).
+    src = dig["source"]
+    note = (src["name"] + ", supplied by the owner " + src["supplied_date"]
+            + " (" + src["gross_basis"] + "; " + src["not_included"]
+            + "; confidence verified, needs_research=false)")
+    for t in trims:
+        row = by_id[t["config_id"]]
+        mos = row.setdefault("market_observations", [])
+        for m in mos:
+            if m.get("market") != "AT":
+                continue
+            m["superseded_by"] = "R-INT-031"
+            stats["prices_superseded"] += 1
+        mos.append({
+            "market": "AT",
+            "currency": "EUR",
+            "price_value": float(t["brutto_eur"]),
+            "price_basis": "list",
+            "price_date": "2026-12",
+            "vat_status": "brutto_incl_vat",
+            "source_url": "",
+            "source_id": "R-INT-031",
+            "source_ids": ["R-INT-031"],
+            "note": note,
+            "kind": "list_price_observation",
+            "confidence": "verified",
+        })
+        stats["prices_added"] += 1
+
+    # 5. Remap provenance pointers that name a folded id, recompute completeness, restore order.
+    old_to_new = {}
+    for t in trims:
+        for old in (t.get("fold") or []):
+            old_to_new[old] = t["config_id"]
+    for t in trims:
+        row = by_id[t["config_id"]]
+        for f, p in list((row.get("spec_provenance") or {}).items()):
+            np = p
+            for old, new in old_to_new.items():
+                if old in np:
+                    np = np.replace(old, new)
+            if np != p:
+                row["spec_provenance"][f] = np
+    for row in inventory["configurations"]:
+        if str(row.get("config_id", "")).startswith("renault.r5."):
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"])
+    )
+    inventory["summary"]["r_int_031"] = dict(stats)
+    print("R-INT-031 Renault 5 E-Tech:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+
 def write_sqlite_db(
     db_path: Path,
     inventory: dict[str, Any],
@@ -5139,6 +5423,16 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
                 _cfg["hidden_shell"] = False
         inventory["summary"][_dig_name] = dict(_rxx)
         print(_src, "top-200 fills:", dict(_rxx))
+
+    # R-INT-031: Renault 5 E-Tech - the owner supplied the official AT price list; the 13
+    # overlapping R5 rows fold into exactly five canonical MY2026 BEV FWD trims with one AT
+    # list-price observation each (older AT prices marked superseded, history kept).
+    r_int_031_integrate(inventory)
+
+    # The summary snapshot was taken before every post-processing fold; report the FINAL
+    # configuration count so the JSON summary matches the produced artifact (same rule as
+    # the R-INT-030 console summary fix).
+    inventory["summary"]["unique_configurations"] = len(inventory["configurations"])
 
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts

@@ -1,16 +1,16 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1795**
-- **By segment:** `{'European commercial': 1601, 'Historical research': 183, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 194, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1230, 'TCO_READY_AT': 82, 'TCO_READY_AT_AND_DE': 30, 'TCO_READY_DE': 259}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 213, 'HEV': 22, 'ICE': 2, 'ICE Diesel': 39, 'ICE Petrol': 95}`
+Total configurations evaluated: **1787**
+- **By segment:** `{'European commercial': 1593, 'Historical research': 183, 'Non-European research': 11}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 194, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1225, 'TCO_READY_AT': 80, 'TCO_READY_AT_AND_DE': 31, 'TCO_READY_DE': 257}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 210, 'HEV': 22, 'ICE': 2, 'ICE Diesel': 39, 'ICE Petrol': 95}`
 
 ## Sample Ready & Blocked Configurations
 
 | Config ID | Segment | Tier | AT Ready | DE Ready | Missing AT | Missing DE |
 |---|---|---|---|---|---|---|
 | `kia.ev3.sv.air-standard-range.suv.my2027.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `skoda.elroq.60.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.85.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |

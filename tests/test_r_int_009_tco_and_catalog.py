@@ -53,7 +53,7 @@ class RosettaRInt009Tests(unittest.TestCase):
         # Active European commercial models
         self.assertEqual(by_id["tesla.model-y.juniper.long-range-awd.bev"]["segment"], "European commercial")
         self.assertEqual(by_id["xpeng.g6.oct-2026-facelift.rwd-long-range.bev"]["segment"], "European commercial")
-        self.assertEqual(by_id["renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev"]["segment"], "European commercial")
+        self.assertEqual(by_id["renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev"]["segment"], "European commercial")
 
         # Ready checks never pass with missing statutory inputs
         for ent in self.mat["entries"]:

@@ -1,0 +1,211 @@
+{
+  "work_order": "R-INT-031",
+  "title": "Renault 5 E-Tech: canonical trims (MY2026, BEV, FWD) and official AT prices",
+  "generated_at": "2026-12-14",
+  "source": {
+    "name": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis",
+    "supplied_by": "owner",
+    "supplied_date": "2026-12-14",
+    "confidence": "verified",
+    "needs_research": false,
+    "gross_basis": "Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %",
+    "not_included": "zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten)"
+  },
+  "model": {
+    "make": "Renault",
+    "make_slug": "renault",
+    "model": "Renault 5 E-Tech",
+    "model_slug": "r5",
+    "generation": "I",
+    "model_year": 2026,
+    "powertrain": "BEV",
+    "drivetrain": "FWD",
+    "body_style": "hatchback"
+  },
+  "hardware": {
+    "urban-40": {
+      "label": "120 PS urban range (40 kWh)",
+      "charger": "AC 11 kW / DC 80 kW",
+      "shared_specs": {
+        "electric_continuous_power_kw": {
+          "value": 78.0,
+          "provenance": "R-INT-026:primary:https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "confidence": "secondary",
+          "needs_research": true,
+          "basis": {
+            "class": "primary",
+            "source_rank": "official",
+            "url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+            "quote": "Dauerleistung kW (PS) 78 (106) 78 (106)",
+            "label": "Dauerleistung kW (PS) - 120 PS urban range",
+            "market": "AT",
+            "date": "2026-11"
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 90.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": null,
+          "needs_research": false
+        },
+        "system_power_kw": {
+          "value": 90.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": null,
+          "needs_research": false
+        },
+        "battery_usable_kwh": {
+          "value": 40.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": null,
+          "needs_research": false
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.1,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": null,
+          "needs_research": false
+        },
+        "wltp_range_km": {
+          "value": 315.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": null,
+          "needs_research": false
+        },
+        "at_own_weight_kg": {
+          "value": 1381.0,
+          "provenance": "derived:eu_running_order_minus_75:renault.at (Leergewicht fahrbereit)",
+          "confidence": "derived",
+          "needs_research": true
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1865.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+          "confidence": "verified",
+          "needs_research": false
+        }
+      }
+    },
+    "comfort-52": {
+      "label": "150 PS comfort range (52 kWh)",
+      "charger": "AC 11 kW / DC 100 kW",
+      "shared_specs": {
+        "electric_continuous_power_kw": {
+          "value": 78.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "electric_peak_power_kw": {
+          "value": 110.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "system_power_kw": {
+          "value": 110.0,
+          "provenance": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+          "confidence": null,
+          "needs_research": false
+        },
+        "battery_usable_kwh": {
+          "value": 52.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "battery_gross_kwh": {
+          "value": 55.2,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.2,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "wltp_range_km": {
+          "value": 430.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": null,
+          "needs_research": false
+        },
+        "at_own_weight_kg": {
+          "value": 1524.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": "verified",
+          "needs_research": false
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1920.0,
+          "provenance": "catalog:renault.5.etech.52kwh-150.json",
+          "confidence": "verified",
+          "needs_research": false
+        }
+      }
+    }
+  },
+  "trims": [
+    {
+      "config_id": "renault.r5.evolution-120-ps-urban-range.fwd.my2026.bev",
+      "trim": "Evolution 120 PS urban range",
+      "hardware": "urban-40",
+      "netto_eur": 22991.67,
+      "brutto_eur": 27590.00,
+      "fold": [
+        "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+        "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
+        "renault.r5.standard.fwd.bev",
+        "renault.r5.evolution-120-ps-urban-range-my26.unknown"
+      ]
+    },
+    {
+      "config_id": "renault.r5.techno-120-ps-urban-range.fwd.my2026.bev",
+      "trim": "Techno 120 PS urban range",
+      "hardware": "urban-40",
+      "netto_eur": 24741.67,
+      "brutto_eur": 29690.00,
+      "fold": [
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+        "renault.r5.techno-120-ps-urban-range-my26.unknown"
+      ]
+    },
+    {
+      "config_id": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
+      "trim": "Techno 150 PS comfort range",
+      "hardware": "comfort-52",
+      "netto_eur": 27241.67,
+      "brutto_eur": 32690.00,
+      "fold": [
+        "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+        "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+        "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
+        "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
+        "renault.r5.techno-150-ps-comfort-range-my26-52-kwh.unknown"
+      ]
+    },
+    {
+      "config_id": "renault.r5.iconic-five-150-ps-comfort-range.fwd.my2026.bev",
+      "trim": "Iconic Five 150 PS comfort range",
+      "hardware": "comfort-52",
+      "netto_eur": 29075.00,
+      "brutto_eur": 34890.00,
+      "fold": [],
+      "created_from_sibling": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev"
+    },
+    {
+      "config_id": "renault.r5.roland-garros-150-ps-comfort-range.fwd.my2026.bev",
+      "trim": "Roland Garros 150 PS comfort range",
+      "hardware": "comfort-52",
+      "netto_eur": 30491.67,
+      "brutto_eur": 36590.00,
+      "fold": [
+        "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev"
+      ],
+      "created_from_sibling": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev"
+    }
+  ]
+}

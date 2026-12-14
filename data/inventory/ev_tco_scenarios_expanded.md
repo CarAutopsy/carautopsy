@@ -18,7 +18,7 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 8 | `AT` | PUBLIC_ONLY | Renault 4 E-Tech Evolution (AT) | €29,560 | €0.00 | €963.00 | €3,911.25 | €7,344.00 | €12,218.25 | €203.64 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
 | 9 | `AT` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (AT) | €38,490 | €0.00 | €1,134.60 | €4,121.25 | €7,344.00 | €12,599.85 | €210.00 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
 | 10 | `AT` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (AT) | €29,690 | €0.00 | €963.00 | €3,858.75 | €7,344.00 | €12,165.75 | €202.76 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
-| 11 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech 5 E-Tech Electric 150 PS comfort range Techno (AT) | €32,690 | €0.00 | €1,033.20 | €3,727.50 | €7,344.00 | €12,104.70 | €201.75 | `wltp_combined` (`14.2`) | `AT@1.2.0-draft` |
+| 11 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech Evolution 120 PS urban range (AT) | €27,590 | €0.00 | €927.60 | €3,701.25 | €7,344.00 | €11,972.85 | €199.55 | `wltp_combined` (`14.1`) | `AT@1.2.0-draft` |
 | 12 | `AT` | INTERNAL | Renault Scenic E-Tech Esprit Alpine E-Tech elektrisch 220 Long Range (AT) | €48,990 | €0.00 | €1,548.60 | €4,620.00 | €7,344.00 | €13,512.60 | €225.21 | `wltp_combined` (`17.6`) | `AT@1.2.0-draft` |
 | 13 | `AT` | PUBLIC_ONLY | Renault Twingo E-Tech Electric 80 Urban Range Standard (AT) | €19,990 | €0.00 | €420.00 | €3,333.75 | €7,344.00 | €11,097.75 | €184.96 | `wltp_combined` (`12.7`) | `AT@1.2.0-draft` |
 | 14 | `AT` | PUBLIC_ONLY | Skoda Elroq 50 (AT) | €43,980 | €0.00 | €1,813.20 | €4,147.50 | €7,344.00 | €13,304.70 | €221.75 | `wltp_combined` (`15.8`) | `AT@1.2.0-draft` |

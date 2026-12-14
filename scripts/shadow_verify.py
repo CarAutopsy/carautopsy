@@ -37,7 +37,14 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # curb to curb - 75 (+113 sibling inferences and 176 derived gross weights follow); no
 # config_id lost, no verified value changed, Tesla baseline intact (26). DB bytes change
 # on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "4750ad10b93dfad2e97369a4fdb40113347f0eae2465f0eef1e6a1cb1cb355c0"  # R-INT-030
+# Re-pinned 2026-12-14 for R-INT-031 (Renault 5 E-Tech canonical trims + official AT prices
+# from the owner-supplied Renault Österreich Preisliste): the 13 overlapping R5 rows folded
+# into 5 canonical MY2026 BEV FWD trims (Iconic Five and Roland Garros created from the
+# Techno 150 hardware, marked inferred_from_sibling), one AT list-price observation per
+# trim; no config_id lost (old ids in merged_from), no verified value changed outside the
+# R5 consolidation, Tesla baseline intact (26). DB bytes change on every consolidator run
+# via ingestion_runs.run_id.
+INVENTORY = "2a9d4d16a1a8313f07077223105755e8f00e131faacf9bd68633b1eff0b3b4a6"  # R-INT-031
 
 
 def get(url):
