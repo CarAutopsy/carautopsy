@@ -45,6 +45,8 @@ MARKETPLACE_MARKERS = ("marktplatz", "gebrauchtwagen", "autoscout", "autouncle",
 
 # --------------------------------------------------------------------------------------
 # new current-generation configurations (owner decision 2026-12-14)
+# The current XPeng G9 already exists as the xpeng.g9.oct-2026-facelift.* rows (locked
+# official prices SR 59,600 / LR 63,600 / AWD 72,600), so no G9 config is created.
 # --------------------------------------------------------------------------------------
 # Only fields of the SAME hardware (battery kWh, kW) are copied from the closest
 # existing config; every copied field is labelled with its provenance. Everything
@@ -56,8 +58,9 @@ NEW_CONFIGS: dict[str, dict[str, Any]] = {
         "generation": "gen2-facelift-2025", "variant": "60", "trim": None,
         "model_year": 2026, "powertrain": "BEV", "drivetrain": "RWD", "body_style": "SUV",
         "hardware_from": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-        "copy_fields": ["battery_usable_kwh", "battery_gross_kwh",
-                        "electric_peak_power_kw", "electric_continuous_power_kw"],
+        "copy_fields": ["electric_peak_power_kw", "electric_continuous_power_kw"],
+        # round 12 vets 58 kWh usable / 61 kWh gross for the priced MY2026 Enyaq 60
+        "set_fields": {"battery_usable_kwh": 58.0, "battery_gross_kwh": 61.0},
     },
     "enyaq-85": {
         "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
@@ -116,22 +119,6 @@ NEW_CONFIGS: dict[str, dict[str, Any]] = {
         "copy_fields": ["battery_usable_kwh", "battery_gross_kwh",
                         "electric_peak_power_kw", "electric_continuous_power_kw"],
     },
-    "g9-rwd-lr": {
-        "config_id": "xpeng.g9.current-my2026.rwd-long-range.bev",
-        "make": "XPeng", "make_slug": "xpeng", "model": "G9", "model_slug": "g9",
-        "generation": "current-my2026", "variant": "RWD Long Range", "trim": "Long Range",
-        "model_year": None, "powertrain": "BEV", "drivetrain": "RWD", "body_style": "SUV",
-        "hardware_from": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-        "copy_fields": ["battery_usable_kwh", "battery_gross_kwh", "electric_peak_power_kw"],
-    },
-    "g9-awd": {
-        "config_id": "xpeng.g9.current-my2026.awd-performance.bev",
-        "make": "XPeng", "make_slug": "xpeng", "model": "G9", "model_slug": "g9",
-        "generation": "current-my2026", "variant": "AWD Performance", "trim": None,
-        "model_year": None, "powertrain": "BEV", "drivetrain": "AWD", "body_style": "SUV",
-        "hardware_from": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
-        "copy_fields": ["battery_usable_kwh", "battery_gross_kwh", "electric_peak_power_kw"],
-    },
 }
 NEEDS_FIELDS = ["at_own_weight_kg", "gross_vehicle_weight_kg",
                 "wltp_consumption_kwh_100km", "wltp_range_km"]
@@ -150,9 +137,12 @@ ROW_OVERRIDES: dict[tuple[str, str, float], dict[str, Any]] = {
     ("r11p2", "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev", 67410.0): {
         "needs": True},
     ("r11p2", "mercedes-benz.eqs-limousine.eqs-450.rwd.bev", 115090.0): {
-        "needs": True},
+        "needs": True, "date": "2026-12"},
     ("r11p2", "porsche.macan.gts-electric-\u2026my2027.bev", 108873.12): {
         "needs": True},
+    ("r11p2", "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev", 46620.0): {
+        "kind": "observed",
+        "note": "model period ended 04/2026; the current price already sits on the MY2026 Elroq 85 config"},
     # part 2 addendum: current Enyaq prices belong to the NEW configs, not gen1-2021
     ("r12", "NEW Enyaq facelift 60", 44780.0): {"targets": ["NEW:enyaq-60"]},
     ("r12", "NEW Enyaq facelift RS", 60390.0): {"targets": ["NEW:enyaq-rs"]},
@@ -286,13 +276,17 @@ def eur(value: Any) -> float | None:
     if not s:
         return None
     if "," in s and "." in s:
-        s = s.replace(".", "").replace(",", ".")
+        if s.rfind(",") > s.rfind("."):      # 169.058,33
+            s = s.replace(".", "").replace(",", ".")
+        else:                                # 169,058.33
+            s = s.replace(",", "")
     elif "," in s:
         frac = s.split(",")[-1]
-        if len(frac) in (1, 2):
-            s = s.replace(".", "").replace(",", ".")
-        else:
-            s = s.replace(",", "")
+        s = s.replace(",", ".") if len(frac) in (1, 2) else s.replace(",", "")
+    elif "." in s:
+        frac = s.split(".")[-1]
+        if len(frac) == 3 and s.count(".") >= 1:  # 44.780 = thousands
+            s = s.replace(".", "")
     try:
         return float(s)
     except ValueError:
@@ -413,6 +407,10 @@ def build() -> dict[str, Any]:
             source = (row.get("source") or "").strip()
             note = (row.get("note") or "").strip()
             row_key = f"{fkey}:{cell}"
+            if any(m in source.lower() for m in MARKETPLACE_MARKERS) or "haendler" in source.lower() or "dealer" in source.lower():
+                REJECTED.append({"row_key": row_key, "cell": cell, "value": price,
+                                 "reason": "marketplace/dealer source is never a price source"})
+                continue
             ov = ROW_OVERRIDES.get((fkey, cell, price), {})
             targets = ov.get("targets") or resolve_existing(cell, ids)
             kind = ov.get("kind", "accepted")
@@ -421,6 +419,8 @@ def build() -> dict[str, Any]:
                 needs = bool(ov["needs"])
             if ov.get("note"):
                 note = (note + "; " if note else "") + ov["note"]
+            if ov.get("date"):
+                date = ov["date"]
             if not targets:
                 unmatched.append({"row_key": row_key, "cell": cell, "value": price,
                                   "reason": "no ledger config matches this id"})
@@ -577,12 +577,6 @@ def build() -> dict[str, Any]:
          "Enyaq Coupe 85 current price (round 11 part 2 addendum)", False),
         ("coupe-85x", 60690.0, "list", "skoda.at/enyaq-coupe",
          "Enyaq Coupe 85x current price (round 11 part 2 addendum)", False),
-        ("g9-awd", 72600.0, "list", "Die Presse 12/2026",
-         "G9 AWD Performance: observed only in round 11; the owner decision places it "
-         "on the current config", True),
-        ("g9-rwd-lr", 59600.0, "ab", "Die Presse 12/2026",
-         "G9 RWD Long Range: observed only in round 11; the owner decision places it "
-         "on the current config", True),
     ]
     for key, value, basis, source, note, needs in NEW_CONFIG_PRICES:
         if any(abs(o["gross_eur"] - value) <= 0.005 and o["basis"] == basis
@@ -606,6 +600,10 @@ def build() -> dict[str, Any]:
                 value, "copied:same_hardware:" + nc["hardware_from"],
                 "same hardware as " + nc["hardware_from"],
                 confidence="inferred", needs=True)
+        for field, value in (nc.get("set_fields") or {}).items():
+            specs[field] = spec_meta(
+                value, "R-INT-034:r12-vetting", "round 12 vetted value for the MY2026 config",
+                confidence="secondary", needs=False)
         new_configs.append({
             "key": key, "config_id": nc["config_id"], "make": nc["make"],
             "make_slug": nc["make_slug"], "model": nc["model"],

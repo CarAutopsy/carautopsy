@@ -27,4 +27,4 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 17 | `AT` | PUBLIC_ONLY | Skoda Enyaq 60 (AT) | €44,780 | €0.00 | €2,557.20 | €4,068.75 | €7,344.00 | €13,969.95 | €232.83 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
 | 18 | `AT` | PUBLIC_ONLY | Skoda Enyaq Coupe 60 (AT) | €47,480 | €0.00 | €1,896.00 | €3,963.75 | €7,344.00 | €13,203.75 | €220.06 | `wltp_combined` (`15.1`) | `AT@1.2.0-draft` |
 | 19 | `AT` | INTERNAL | Kia EV3 Air Standard Range (AT) | €37,490 | €0.00 | €1,237.20 | €4,488.75 | €7,344.00 | €13,069.95 | €217.83 | `real_world` (`17.1`) | `AT@1.2.0-draft` |
-| 20 | `AT` | PUBLIC_ONLY | Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard (AT) | €46,635 | €0.00 | €3,336.00 | €3,228.75 | €7,344.00 | €13,908.75 | €231.81 | `wltp_combined` (`12.3`) | `AT@1.2.0-draft` |
+| 20 | `AT` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (AT) | €34,500 | €0.00 | €619.20 | €4,016.25 | €7,344.00 | €11,979.45 | €199.66 | `wltp_combined` (`15.3`) | `AT@1.2.0-draft` |

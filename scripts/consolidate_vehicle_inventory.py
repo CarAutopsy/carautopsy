@@ -4180,8 +4180,22 @@ def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
         if any(abs(float(m.get("price_value") or 0) - value) <= 0.005 for m in active):
             stats["prices_kept"] += 1
             return label + " kept (equal existing price)"
-        if basis == "list":
-            for m in active:
+        # newest vetted source wins (owner 2026-12-12): a list price replaces every active
+        # price; an older-dated active price is replaced by any newer accepted price
+        new_date = str(obs.get("price_date") or "")
+        to_supersede = active if basis == "list" else [
+            m for m in active
+            if new_date and str(m.get("price_date") or "") and str(m.get("price_date"))[:7] < new_date[:7]]
+        # price-age rule (owner 2026-12): AT/DE prices dated before 2024-12 are older than
+        # two years and never outrank a fresh vetted AT price on the same config
+        to_supersede = list(to_supersede) + [
+            m for m in mos
+            if m.get("market") in ("AT", "DE") and m not in to_supersede
+            and not str(m.get("price_basis") or "").startswith("superseded")
+            and r_int_033_promotable(m.get("price_basis"))
+            and str(m.get("price_date") or "9999")[:7] < "2024-12"]
+        if to_supersede:
+            for m in to_supersede:
                 m["superseded_by"] = "R-INT-034"
                 if not str(m.get("price_basis") or "").startswith("superseded:"):
                     m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")

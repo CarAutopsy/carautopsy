@@ -36,13 +36,12 @@ ELROQ_MERGED = [
 # R-INT-032 folded 14 overlapping Renault line-up rows into canonical price-list configs and
 # created 23 (Twingo/Clio/Captur/R4/Symbioz/Arkana/Austral/Espace/Kangoo) -> +9 on Renault.
 # R-INT-034 added 7 current-generation Skoda Enyaq / Enyaq Coupe configs -> Skoda -2 + 7 = 5,
-# and 2 current XPeng G9 configs -> XPeng +2.
+# The current XPeng G9 already exists (oct-2026-facelift rows), so XPeng is unchanged.
 EXPECTED_PER_MAKE_DELTA = {
     "skoda": 5, "volkswagen": 28, "audi": 37, "bmw": 73, "citroen": 17, "cupra": 8,
     "dacia": 1, "fiat": 3, "ford": 20, "hyundai": 25, "jeep": 2, "kia": 11, "mg": 3,
     "mini": 8, "mazda": 13, "mercedes-benz": 75, "mitsubishi": 6, "nissan": 9, "opel": 1,
     "peugeot": 5, "polestar": 2, "renault": 9, "seat": 4, "suzuki": 10, "toyota": 17,
-    "xpeng": 2,
 }
 
 

@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 470,
+    "total_entries": 472,
     "by_market": {
-      "AT": 206,
+      "AT": 208,
       "DE": 264
     },
     "by_missing_count": {
-      "1": 330,
-      "2": 140
+      "1": 329,
+      "2": 143
     },
-    "one_field_away": 330,
-    "two_fields_away": 140
+    "one_field_away": 329,
+    "two_fields_away": 143
   },
   "at_near_ready": [
     {
@@ -622,31 +622,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 6,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
       "research_priority": "P1"
     },
     {
@@ -4034,6 +4009,102 @@
           "blocks_market": "AT",
           "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "ALLURE Plus Elektromotor 230 Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "STYLE Elektromotor 210",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "electric_continuous_power_kw",
@@ -13359,31 +13430,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -21693,6 +21739,102 @@
           "blocks_market": "AT",
           "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "ALLURE Plus Elektromotor 230 Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "STYLE Elektromotor 210",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "electric_continuous_power_kw",

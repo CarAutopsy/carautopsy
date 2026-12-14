@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1805,
+  "total_configurations": 1803,
   "counts_by_segment": {
-    "European commercial": 1611,
+    "European commercial": 1609,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1195,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1193,
     "TCO_READY_AT": 92,
-    "TCO_READY_AT_AND_DE": 64,
-    "TCO_READY_DE": 260
+    "TCO_READY_AT_AND_DE": 65,
+    "TCO_READY_DE": 259
   },
   "tco_ready_by_powertrain": {
     "BEV": 261,
@@ -20739,6 +20739,20 @@
       ]
     },
     {
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "make": "Peugeot",
+      "model": "2008 / E-2008",
+      "variant": "ë- ELEKTRO 156 (51 kWh)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
       "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
       "make": "Peugeot",
       "model": "2008 / E-2008",
@@ -20750,7 +20764,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
@@ -20780,22 +20793,6 @@
       ]
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
-      "de_ready": true,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "peugeot.2008.ii-seit-2020.hybrid-145-automatik.fwd.ice-petrol",
       "make": "Peugeot",
       "model": "2008 / E-2008",
@@ -20810,6 +20807,26 @@
         "purchase_price_excl_vat_eur"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+      "make": "Peugeot",
+      "model": "2008 / E-2008",
+      "variant": "STYLE ELEKTRO 156",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ]
     },
     {
       "config_id": "peugeot.2008.ii-seit-2020.turbo-100.fwd.ice-petrol",
@@ -20855,26 +20872,6 @@
         "fuel_consumption_l_100km",
         "co2_wltp_gpkm",
         "engine_displacement_cm3"
-      ]
-    },
-    {
-      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "STYLE ELEKTRO 156",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
       ]
     },
     {
@@ -21187,7 +21184,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -21207,7 +21203,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -21246,7 +21241,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -21319,6 +21313,27 @@
       ]
     },
     {
+      "config_id": "peugeot.3008.e-210-gt.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "e- 210 GT",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
       "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
       "make": "Peugeot",
       "model": "3008 / E-3008",
@@ -21363,28 +21378,6 @@
       "missing_de_fields": [
         "de_eur_price",
         "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -21484,7 +21477,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -21806,7 +21798,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -21829,7 +21820,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -21888,7 +21878,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -21910,7 +21899,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -34827,52 +34815,6 @@
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
-    },
-    {
-      "config_id": "xpeng.g9.current-my2026.awd-performance.bev",
-      "make": "XPeng",
-      "model": "G9",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "xpeng.g9.current-my2026.rwd-long-range.bev",
-      "make": "XPeng",
-      "model": "G9",
-      "variant": "RWD Long Range",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
     },
     {
       "config_id": "xpeng.g9-new-generation.awd-performance.bev",

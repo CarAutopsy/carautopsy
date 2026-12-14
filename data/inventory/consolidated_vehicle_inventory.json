@@ -45,7 +45,7 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1805,
+    "unique_configurations": 1803,
     "distinct_manufacturers": 55,
     "configs_with_price": 1070,
     "configs_with_battery": 568,
@@ -421,16 +421,16 @@
     },
     "r_int_034": {
       "present": true,
-      "created": 9,
-      "prices_added": 58,
+      "created": 7,
+      "prices_added": 55,
       "prices_kept": 5,
-      "prices_superseded": 0,
-      "observed_added": 3,
+      "prices_superseded": 2,
+      "observed_added": 4,
       "promo_added": 2,
       "de_added": 3,
       "historical_prices": 2,
       "observations_kept": 0,
-      "specs_applied": 63,
+      "specs_applied": 57,
       "spec_conflicts": 2,
       "consensus_upgrades": 1,
       "not_sold_new": 8,
@@ -441,9 +441,9 @@
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 378,
-      "configurations": 1805,
+      "configurations": 1803,
       "spec_assertions": 7639,
-      "market_observations": 1641,
+      "market_observations": 1639,
       "quarantine_notices": 630,
       "conflicts": 152,
       "family_gaps": 1,
@@ -120999,7 +120999,7 @@
           "market": "DE",
           "currency": "EUR",
           "price_value": 111931.0,
-          "price_basis": "uvp_gross",
+          "price_basis": "superseded:uvp_gross",
           "price_date": "2024-07",
           "vat_status": "brutto_incl_vat",
           "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6569-mercedes-benz-eqs-450plus-amg-line/mercedes-benz-eqs-450plus-amg-line.pdf",
@@ -121008,7 +121008,8 @@
             "R-INT-026"
           ],
           "note": "Basispreis EQS 450+ AMG Line (Markt DE, Fallback; Preis zum Testzeitpunkt EZ 07/2024)",
-          "kind": "list_price_observation"
+          "kind": "list_price_observation",
+          "superseded_by": "R-INT-034"
         },
         {
           "market": "AT",
@@ -121031,7 +121032,7 @@
           "currency": "EUR",
           "price_value": 115090.0,
           "price_basis": "ab",
-          "price_date": null,
+          "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
           "source_id": "R-INT-034",
@@ -155351,7 +155352,7 @@
         {
           "market": "AT",
           "currency": "EUR",
-          "price_value": 169.06,
+          "price_value": 169058.33,
           "price_basis": "list",
           "price_date": "2026-04",
           "vat_status": "brutto_incl_vat",
@@ -155373,7 +155374,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-034: Porsche Cayenne Turbo Electric 850 kW/1.156 PS (Overboost; 630 kW/857 PS ohn; AT list 169.06 added"
+        "R-INT-034: Porsche Cayenne Turbo Electric 850 kW/1.156 PS (Overboost; 630 kW/857 PS ohn; AT list 169,058.33 added"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -157314,7 +157315,7 @@
         {
           "market": "AT",
           "currency": "EUR",
-          "price_value": 108.87,
+          "price_value": 108873.12,
           "price_basis": "list",
           "price_date": "2026-11",
           "vat_status": "brutto_incl_vat",
@@ -157337,7 +157338,7 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "R-INT-033: Porsche Macan GTS Electric 420 kW/571 PS (Overboost, AWD); battery_usable_kwh, at_own_weight_kg, gross_vehicle_weight_kg",
-        "R-INT-034: Porsche Macan GTS Electric 420 kW/571 PS (Overboost, AWD); AT list 108.87 added"
+        "R-INT-034: Porsche Macan GTS Electric 420 kW/571 PS (Overboost, AWD); AT list 108,873.12 added"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -173311,7 +173312,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 46620.0,
-          "price_basis": "list",
+          "price_basis": "observed_gross",
           "price_date": null,
           "vat_status": "brutto_incl_vat",
           "source_url": "",
@@ -173319,8 +173320,8 @@
           "source_ids": [
             "R-INT-034"
           ],
-          "note": "needs_research: the config's model period ends 04/2026",
-          "kind": "list_price_observation",
+          "note": "needs_research: the config's model period ends 04/2026; model period ended 04/2026; the current price already sits on the MY2026 Elroq 85 config",
+          "kind": "observed_price",
           "confidence": "secondary-official"
         }
       ],
@@ -173333,7 +173334,7 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "R-INT-033: Skoda Elroq 85 (210 kW); wltp_range_km; R-INT-033: older generation (model-period-01-2025-04-2026): no from (ab) price",
-        "R-INT-034: Skoda Elroq 85 (210 kW); AT list 46,620.00 added"
+        "R-INT-034: Skoda Elroq 85 (210 kW); AT observed_gross 46,620.00 recorded"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -179986,8 +179987,8 @@
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": 59.0,
-        "battery_gross_kwh": 63.0,
+        "battery_usable_kwh": 58.0,
+        "battery_gross_kwh": 61.0,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
@@ -180003,28 +180004,18 @@
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "battery_usable_kwh": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-        "battery_gross_kwh": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
         "electric_peak_power_kw": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-        "electric_continuous_power_kw": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev"
+        "electric_continuous_power_kw": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        "battery_usable_kwh": "R-INT-034:r12-vetting",
+        "battery_gross_kwh": "R-INT-034:r12-vetting"
       },
       "spec_confidence": {
-        "battery_usable_kwh": "inferred",
-        "battery_gross_kwh": "inferred",
         "electric_peak_power_kw": "inferred",
-        "electric_continuous_power_kw": "inferred"
+        "electric_continuous_power_kw": "inferred",
+        "battery_usable_kwh": "secondary",
+        "battery_gross_kwh": "secondary"
       },
       "spec_basis": {
-        "battery_usable_kwh": {
-          "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-          "market": "AT",
-          "date": null
-        },
-        "battery_gross_kwh": {
-          "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-          "market": "AT",
-          "date": null
-        },
         "electric_peak_power_kw": {
           "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
           "market": "AT",
@@ -180032,6 +180023,16 @@
         },
         "electric_continuous_power_kw": {
           "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+          "market": "AT",
+          "date": null
+        },
+        "battery_usable_kwh": {
+          "label": "round 12 vetted value for the MY2026 config",
+          "market": "AT",
+          "date": null
+        },
+        "battery_gross_kwh": {
+          "label": "round 12 vetted value for the MY2026 config",
           "market": "AT",
           "date": null
         }
@@ -180063,8 +180064,6 @@
         "R-INT-034: new current-generation config (owner decision 2026-12-14); hardware copied from skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev"
       ],
       "needs_research_fields": [
-        "battery_usable_kwh",
-        "battery_gross_kwh",
         "electric_peak_power_kw",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
@@ -214830,7 +214829,7 @@
           "market": "DE",
           "currency": "EUR",
           "price_value": 58820.0,
-          "price_basis": "uvp_gross",
+          "price_basis": "superseded:uvp_gross",
           "price_date": "2024-10",
           "vat_status": "brutto_incl_vat",
           "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/vw-id-4/",
@@ -214839,7 +214838,8 @@
             "R-INT-026"
           ],
           "note": "Testwagenpreis Pro Performance Max (Editionsmodell bis 05/21; Markt DE, ADAC-Test 10/2024)",
-          "kind": "list_price_observation"
+          "kind": "list_price_observation",
+          "superseded_by": "R-INT-034"
         },
         {
           "market": "AT",
@@ -232923,214 +232923,6 @@
         "at_own_weight_kg"
       ],
       "hidden_shell": false
-    },
-    {
-      "config_id": "xpeng.g9.current-my2026.awd-performance.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "XPeng",
-      "make_slug": "xpeng",
-      "model": "G9",
-      "model_slug": "g9",
-      "generation": "current-my2026",
-      "variant": "AWD Performance",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "AWD",
-      "gearbox": null,
-      "body_style": "SUV",
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 423.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 92.2,
-        "battery_gross_kwh": 93.1,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "battery_usable_kwh": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev",
-        "battery_gross_kwh": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev",
-        "electric_peak_power_kw": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev"
-      },
-      "spec_confidence": {
-        "battery_usable_kwh": "inferred",
-        "battery_gross_kwh": "inferred",
-        "electric_peak_power_kw": "inferred"
-      },
-      "spec_basis": {
-        "battery_usable_kwh": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "market": "AT",
-          "date": null
-        },
-        "battery_gross_kwh": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "market": "AT",
-          "date": null
-        },
-        "electric_peak_power_kw": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "market": "AT",
-          "date": null
-        }
-      },
-      "spec_assertions": [],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 72600.0,
-          "price_basis": "list",
-          "price_date": null,
-          "vat_status": "brutto_incl_vat",
-          "source_url": "",
-          "source_id": "R-INT-034",
-          "source_ids": [
-            "R-INT-034"
-          ],
-          "note": "G9 AWD Performance: observed only in round 11; the owner decision places it on the current config",
-          "kind": "list_price_observation",
-          "confidence": "secondary-official"
-        }
-      ],
-      "provenance": [],
-      "source_kinds": [],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "R-INT-034: new current-generation config (owner decision 2026-12-14); hardware copied from xpeng.g9.oct-2026-facelift.awd-performance.bev"
-      ],
-      "needs_research_fields": [
-        "battery_usable_kwh",
-        "battery_gross_kwh",
-        "electric_peak_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "wltp_range_km"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "hidden_shell": false,
-      "merged_from": [],
-      "completeness_score": 70
-    },
-    {
-      "config_id": "xpeng.g9.current-my2026.rwd-long-range.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "XPeng",
-      "make_slug": "xpeng",
-      "model": "G9",
-      "model_slug": "g9",
-      "generation": "current-my2026",
-      "variant": "RWD Long Range",
-      "trim": "Long Range",
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "RWD",
-      "gearbox": null,
-      "body_style": "SUV",
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 258.0,
-        "system_power_kw": null,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 92.2,
-        "battery_gross_kwh": 93.1,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "battery_usable_kwh": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-        "battery_gross_kwh": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-        "electric_peak_power_kw": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev"
-      },
-      "spec_confidence": {
-        "battery_usable_kwh": "inferred",
-        "battery_gross_kwh": "inferred",
-        "electric_peak_power_kw": "inferred"
-      },
-      "spec_basis": {
-        "battery_usable_kwh": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "market": "AT",
-          "date": null
-        },
-        "battery_gross_kwh": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "market": "AT",
-          "date": null
-        },
-        "electric_peak_power_kw": {
-          "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "market": "AT",
-          "date": null
-        }
-      },
-      "spec_assertions": [],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 59600.0,
-          "price_basis": "ab",
-          "price_date": null,
-          "vat_status": "brutto_incl_vat",
-          "source_url": "",
-          "source_id": "R-INT-034",
-          "source_ids": [
-            "R-INT-034"
-          ],
-          "note": "G9 RWD Long Range: observed only in round 11; the owner decision places it on the current config",
-          "kind": "list_price_observation",
-          "confidence": "secondary-official"
-        }
-      ],
-      "provenance": [],
-      "source_kinds": [],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "R-INT-034: new current-generation config (owner decision 2026-12-14); hardware copied from xpeng.g9.oct-2026-facelift.rwd-long-range.bev"
-      ],
-      "needs_research_fields": [
-        "battery_usable_kwh",
-        "battery_gross_kwh",
-        "electric_peak_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "wltp_range_km"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "hidden_shell": false,
-      "merged_from": [],
-      "completeness_score": 70
     },
     {
       "config_id": "xpeng.g9-new-generation.awd-performance.bev",

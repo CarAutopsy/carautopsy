@@ -20,7 +20,7 @@
   "distinct_make_model_families": 20,
   "distinct_make_model_family_list": [
     "Kia EV3",
-    "Mercedes-Benz CLA 200 elektrisch (MMA, 800V)",
+    "Peugeot 2008 / E-2008",
     "Renault Megane E-Tech",
     "Renault Renault 4 E-Tech",
     "Renault Renault 5 E-Tech",
@@ -835,30 +835,30 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
       "market": "AT",
-      "label": "Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard (AT)",
-      "make": "Mercedes-Benz",
-      "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
+      "label": "Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (AT)",
+      "make": "Peugeot",
+      "model": "2008 / E-2008",
+      "variant": "ë- ELEKTRO 156 (51 kWh)",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
       "readiness_tier": "TCO_READY_AT_AND_DE",
-      "consumption_kwh_100km": 12.3,
+      "consumption_kwh_100km": 15.3,
       "consumption_basis": "wltp_combined",
-      "list_price_eur": 46634.81,
+      "list_price_eur": 34500.0,
       "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 55.6,
-      "motor_tax_horizon_eur": 3336.0,
-      "energy_5y_eur": 3228.75,
+      "motor_tax_monthly_eur": 10.32,
+      "motor_tax_horizon_eur": 619.2,
+      "energy_5y_eur": 4016.25,
       "maintenance_5y_eur": 750,
       "insurance_5y_eur": 4500,
       "tyres_5y_eur": 2000.0,
       "inspection_5y_eur": 94.0,
-      "total_5y_eur": 13908.75,
+      "total_5y_eur": 11979.45,
       "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 231.81,
-      "operating_5y_excl_list_eur": 13908.75,
+      "monthly_eur": 199.66,
+      "operating_5y_excl_list_eur": 11979.45,
       "country_pack": "AT@1.2.0-draft",
       "country_pack_status": "draft",
       "cost_provenance": {
@@ -871,8 +871,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "215:G22-MB-001",
-        "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev"
+        "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
+        "NEXUS-334:peugeot.2008.elektro-156-51-kwh.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

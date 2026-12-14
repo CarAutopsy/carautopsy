@@ -1,7 +1,7 @@
 {
   "work_order": "R-INT-034",
   "title": "Round-11/12/13 AT prices and the current Enyaq/G9 configurations",
-  "generated_at": "2026-12-14T12:33:08Z",
+  "generated_at": "2026-12-14T12:46:30Z",
   "independent_of_submitter": true,
   "inputs": [
     "RESEARCH_ROUND11_PART1_VETTING_2026-12-14.md",
@@ -11,19 +11,19 @@
   ],
   "at_missing_gross": {
     "before": 1190,
-    "after": 1143
+    "after": 1144
   },
   "summary": {
     "accept_rows": 60,
-    "accepted_targets": 63,
-    "at_missing_gross_after": 1143,
+    "accepted_targets": 60,
+    "at_missing_gross_after": 1144,
     "at_missing_gross_before": 1190,
     "de_targets": 3,
     "e208_technical_rows": 8,
     "historical_targets": 2,
-    "new_configs": 9,
+    "new_configs": 7,
     "not_sold_new": 8,
-    "observed_targets": 3,
+    "observed_targets": 4,
     "promo_targets": 2,
     "unmatched": 5
   },
@@ -44,28 +44,6 @@
       "body_style": "SUV",
       "hardware_from": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
       "specs": {
-        "battery_usable_kwh": {
-          "value": 59.0,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-          "basis": {
-            "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
-        "battery_gross_kwh": {
-          "value": 63.0,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-          "basis": {
-            "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
         "electric_peak_power_kw": {
           "value": 150.0,
           "confidence": "inferred",
@@ -84,6 +62,28 @@
           "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
           "basis": {
             "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 58.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:r12-vetting",
+          "basis": {
+            "label": "round 12 vetted value for the MY2026 config",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 61.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:r12-vetting",
+          "basis": {
+            "label": "round 12 vetted value for the MY2026 config",
             "market": "AT",
             "date": null
           }
@@ -580,150 +580,6 @@
           "row_key": "r12:NEW Enyaq Coupé facelift RS"
         }
       ]
-    },
-    {
-      "key": "g9-rwd-lr",
-      "config_id": "xpeng.g9.current-my2026.rwd-long-range.bev",
-      "make": "XPeng",
-      "make_slug": "xpeng",
-      "model": "G9",
-      "model_slug": "g9",
-      "generation": "current-my2026",
-      "variant": "RWD Long Range",
-      "trim": "Long Range",
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "RWD",
-      "body_style": "SUV",
-      "hardware_from": "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-      "specs": {
-        "battery_usable_kwh": {
-          "value": 92.2,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
-        "battery_gross_kwh": {
-          "value": 93.1,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
-        "electric_peak_power_kw": {
-          "value": 258.0,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
-            "market": "AT",
-            "date": null
-          }
-        }
-      },
-      "needs_research_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "wltp_range_km"
-      ],
-      "observations": [
-        {
-          "kind": "accepted",
-          "market": "AT",
-          "gross_eur": 59600.0,
-          "basis": "ab",
-          "price_date": null,
-          "source": "Die Presse 12/2026",
-          "source_url": "",
-          "note": "G9 RWD Long Range: observed only in round 11; the owner decision places it on the current config",
-          "needs_research": true,
-          "confidence": "secondary-official",
-          "row_key": "owner:g9-rwd-lr"
-        }
-      ]
-    },
-    {
-      "key": "g9-awd",
-      "config_id": "xpeng.g9.current-my2026.awd-performance.bev",
-      "make": "XPeng",
-      "make_slug": "xpeng",
-      "model": "G9",
-      "model_slug": "g9",
-      "generation": "current-my2026",
-      "variant": "AWD Performance",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "AWD",
-      "body_style": "SUV",
-      "hardware_from": "xpeng.g9.oct-2026-facelift.awd-performance.bev",
-      "specs": {
-        "battery_usable_kwh": {
-          "value": 92.2,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
-        "battery_gross_kwh": {
-          "value": 93.1,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-            "market": "AT",
-            "date": null
-          }
-        },
-        "electric_peak_power_kw": {
-          "value": 423.0,
-          "confidence": "inferred",
-          "needs_research": true,
-          "provenance": "copied:same_hardware:xpeng.g9.oct-2026-facelift.awd-performance.bev",
-          "basis": {
-            "label": "same hardware as xpeng.g9.oct-2026-facelift.awd-performance.bev",
-            "market": "AT",
-            "date": null
-          }
-        }
-      },
-      "needs_research_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "wltp_range_km"
-      ],
-      "observations": [
-        {
-          "kind": "accepted",
-          "market": "AT",
-          "gross_eur": 72600.0,
-          "basis": "list",
-          "price_date": null,
-          "source": "Die Presse 12/2026",
-          "source_url": "",
-          "note": "G9 AWD Performance: observed only in round 11; the owner decision places it on the current config",
-          "needs_research": true,
-          "confidence": "secondary-official",
-          "row_key": "owner:g9-awd"
-        }
-      ]
     }
   ],
   "configs": [
@@ -1107,7 +963,7 @@
           "market": "AT",
           "gross_eur": 115090.0,
           "basis": "ab",
-          "price_date": null,
+          "price_date": "2026-12",
           "source": "mercedes-benz.at configurator \"ab € 115.090,00 … Listenpreis inkl. NoVA und 20% MwSt.\"",
           "source_url": "",
           "note": "conflicts with DeepSeek's press 98,325 (2026-04); the official configurator wins, the press price is kept as observed; needs_research",
@@ -2268,7 +2124,7 @@
         {
           "kind": "accepted",
           "market": "AT",
-          "gross_eur": 169.06,
+          "gross_eur": 169058.33,
           "basis": "list",
           "price_date": "2026-04",
           "source": "porsche.at model page \"Ab € 169.058,33 inkl. MwSt.\"",
@@ -2291,13 +2147,13 @@
         {
           "kind": "accepted",
           "market": "AT",
-          "gross_eur": 108.87,
+          "gross_eur": 108873.12,
           "basis": "list",
           "price_date": "2026-11",
           "source": "porsche.at \"Ab EUR 108.873,12\"",
           "source_url": "",
           "note": "",
-          "needs_research": false,
+          "needs_research": true,
           "confidence": "secondary-official",
           "row_key": "r11p2:porsche.macan.gts-electric-…my2027.bev"
         }
@@ -2335,15 +2191,15 @@
       "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
       "observations": [
         {
-          "kind": "accepted",
+          "kind": "observed",
           "market": "AT",
           "gross_eur": 46620.0,
-          "basis": "list",
+          "basis": "observed_gross",
           "price_date": null,
           "source": "skoda.at \"Elroq Selection 85 … € 46.620,00\"",
           "source_url": "",
-          "note": "needs_research: the config's model period ends 04/2026",
-          "needs_research": true,
+          "note": "needs_research: the config's model period ends 04/2026; model period ended 04/2026; the current price already sits on the MY2026 Elroq 85 config",
+          "needs_research": false,
           "confidence": "secondary-official",
           "row_key": "r11p2:skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev"
         }

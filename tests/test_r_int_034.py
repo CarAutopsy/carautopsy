@@ -28,11 +28,14 @@ NEW_ENYAQ_RS = "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev"
 NEW_COUPE_85 = "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev"
 NEW_COUPE_85X = "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev"
 NEW_COUPE_RS = "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev"
-NEW_G9_RWD = "xpeng.g9.current-my2026.rwd-long-range.bev"
-NEW_G9_AWD = "xpeng.g9.current-my2026.awd-performance.bev"
+# The current G9 is the existing xpeng.g9.oct-2026-facelift.* family (locked prices);
+# R-INT-034 creates no duplicate G9 config.
+G9_CURRENT = {"xpeng.g9.oct-2026-facelift.rwd-standard-range.bev": 59600.0,
+              "xpeng.g9.oct-2026-facelift.rwd-long-range.bev": 63600.0,
+              "xpeng.g9.oct-2026-facelift.awd-performance.bev": 72600.0}
 
 NEW_IDS = (NEW_ENYAQ_60, NEW_ENYAQ_85, NEW_ENYAQ_85X, NEW_ENYAQ_RS,
-           NEW_COUPE_85, NEW_COUPE_85X, NEW_COUPE_RS, NEW_G9_RWD, NEW_G9_AWD)
+           NEW_COUPE_85, NEW_COUPE_85X, NEW_COUPE_RS)
 
 NOT_SOLD = (
     "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
@@ -60,6 +63,9 @@ OLD_ENYAQ_G9 = (
     "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
     "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
 )
+
+ACCEPT_ROWS = 60
+ACCEPTED_TARGETS = 60  # Elroq 85 old period now observed; no duplicate G9 configs
 
 PROMOTABLE = ("uvp", "upe", "list", "ab", "starting_from", "richtpreis",
               "listenpreis", "kaufpreis", "configurator_gross")
@@ -101,9 +107,9 @@ class RInt034(unittest.TestCase):
         self.assertEqual(self.digest["work_order"], "R-INT-034")
         self.assertTrue(self.digest.get("independent_of_submitter"))
         s = self.digest["summary"]
-        self.assertEqual(s["accept_rows"], 60)  # incl. 12 round-13 Peugeot rows
-        self.assertEqual(s["accepted_targets"], 63)
-        self.assertEqual(s["new_configs"], 9)
+        self.assertEqual(s["accept_rows"], ACCEPT_ROWS)  # incl. 12 round-13 Peugeot rows
+        self.assertEqual(s["accepted_targets"], ACCEPTED_TARGETS)
+        self.assertEqual(s["new_configs"], 7)
         self.assertEqual(s["not_sold_new"], 8)
         self.assertEqual(len(self.digest["unmatched"]), 5)
         for u in self.digest["unmatched"]:
@@ -175,8 +181,7 @@ class RInt034(unittest.TestCase):
         expected = {
             NEW_ENYAQ_60: (44780.0, "ab"), NEW_ENYAQ_RS: (60390.0, "ab"),
             NEW_COUPE_85: (57890.0, "list"), NEW_COUPE_85X: (60690.0, "list"),
-            NEW_COUPE_RS: (63090.0, "ab"), NEW_G9_AWD: (72600.0, "list"),
-            NEW_G9_RWD: (59600.0, "ab"),
+            NEW_COUPE_RS: (63090.0, "ab"),
         }
         for cid, (value, basis) in expected.items():
             at = self.at(cid)
@@ -195,14 +200,58 @@ class RInt034(unittest.TestCase):
             prov = row.get("spec_provenance") or {}
             self.assertTrue(prov, cid)
             for field, p in prov.items():
+                if str(p) == "R-INT-034:r12-vetting":
+                    continue
                 self.assertTrue(str(p).startswith("copied:same_hardware:"), (cid, field, p))
                 self.assertIn(field, row.get("needs_research_fields") or [], (cid, field))
+        # round 12 vets 58/61 kWh for the priced MY2026 Enyaq 60 (not the MY2025 59/63)
+        specs = self.by_id[NEW_ENYAQ_60]["specs"]
+        self.assertEqual((specs["battery_usable_kwh"], specs["battery_gross_kwh"]), (58.0, 61.0))
 
-    def test_needs_research_flags_on_new_prices(self):
-        for cid in (NEW_G9_AWD, NEW_G9_RWD):
-            entry = next(o for o in self.digest["new_configs"]
-                         if o["config_id"] == cid)["observations"]
-            self.assertTrue(all(o["needs_research"] for o in entry), cid)
+    def test_current_g9_keeps_its_locked_official_prices(self):
+        self.assertFalse([c for c in self.by_id if c.startswith("xpeng.g9.current")])
+        for cid, value in G9_CURRENT.items():
+            live = [m for m in self.at(cid) if promotable(m.get("price_basis"))]
+            self.assertTrue(live and all(m["price_value"] == value for m in live), (cid, live))
+
+    # -- price tier: what the calculator would prefill ---------------------------------
+
+    def test_exact_prefill_tiers(self):
+        """The live (non-superseded, promotable) AT price is the vetted one."""
+        expected = {
+            "porsche.macan.gts-electric-420-kw-571-ps-overboost-awd.my2027.bev": 108873.12,
+            "mercedes-benz.eqs-limousine.eqs-450.rwd.bev": 115090.0,
+            "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev": 42950.0,
+        }
+        turbo = next(c for c in self.by_id if c.startswith("porsche.cayenne.turbo-electric"))
+        expected[turbo] = 169058.33
+        for cid, value in expected.items():
+            live = [m["price_value"] for m in self.at(cid) if promotable(m.get("price_basis"))]
+            self.assertEqual(live, [value], cid)
+        # no stale (pre-2024-12) AT/DE price stays live next to a vetted R-INT-034 price
+        for c in self.inv["configurations"]:
+            if not self.r034(c["config_id"]):
+                continue
+            for m in c.get("market_observations") or []:
+                if m.get("market") in ("AT", "DE") and promotable(m.get("price_basis")):
+                    self.assertGreaterEqual(str(m.get("price_date") or "9999")[:7], "2024-12",
+                                            (c["config_id"], m.get("price_value")))
+
+    def test_non_accepted_values_never_prefill(self):
+        for c in self.digest["configs"]:
+            for o in c.get("observations") or []:
+                if o["kind"] == "accepted":
+                    continue
+                market = o.get("market") or "AT"
+                for m in self.by_id[c["config_id"]].get("market_observations") or []:
+                    if (m.get("market") == market and m.get("source_id") == "R-INT-034"
+                            and abs(float(m.get("price_value") or 0) - o["gross_eur"]) <= 0.005):
+                        self.assertFalse(promotable(m.get("price_basis")),
+                                         (c["config_id"], o["kind"], m.get("price_basis")))
+
+    def test_elroq_85_old_period_is_observed_only(self):
+        cid = "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev"
+        self.assertEqual([m for m in self.at(cid) if promotable(m.get("price_basis"))], [])
 
     # -- old Enyaq/G9 generations keep no current price --------------------------------
 
@@ -246,10 +295,10 @@ class RInt034(unittest.TestCase):
         s = self.inv["summary"].get("r_int_034")
         self.assertIsNotNone(s)
         self.assertTrue(s.get("present"))
-        self.assertEqual(s.get("created"), 9)
+        self.assertEqual(s.get("created"), 7)
         self.assertEqual(s.get("not_sold_new"), 8)
         self.assertEqual(s.get("pre_existing_ids_lost"), 0)
-        self.assertEqual(len(self.inv["configurations"]), 1805)
+        self.assertEqual(len(self.inv["configurations"]), 1803)
 
     def test_json_and_sqlite_agree_and_tesla_baseline_intact(self):
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)
