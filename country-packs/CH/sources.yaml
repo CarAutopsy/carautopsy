@@ -1,0 +1,52 @@
+# Switzerland (CH) source register. DRAFT (R-CH-001): every entry is
+# draft_unverified; retrieval date 2026-12-14 unless noted. Official sources
+# only (admin.ch / BAZG / fedlex.admin.ch / astra.admin.ch / Kanton Zürich);
+# the Graubünden entry is official-cantonal corroboration for the MFK numbers.
+country: CH
+version: "0.1.0-draft"
+sources:
+  - id: ch-bazg-automobilsteuer
+    name: "BAZG - Automobilsteuer"
+    url: "https://www.bazg.admin.ch/de/automobilsteuer-inland-abgaben"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-admin-bev-2024
+    name: "admin.ch - Aufhebung der Steuerbefreiung auf Elektrofahrzeugen (Bundesrat 08.11.2023)"
+    url: "https://www.admin.ch/de/nsb?id=98500"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-bazg-import
+    name: "BAZG - Fahrzeuge definitiv in die Schweiz einführen (MWST 8.1%)"
+    url: "https://www.bazg.admin.ch/de/fahrzeug-import-schweiz-zollanmeldung-steuern"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-zh-verkehrsabgabe
+    name: "Kanton Zürich Strassenverkehrsamt - Verkehrsabgabe für Auto & Kleinbus"
+    url: "https://www.zh.ch/de/mobilitaet/verkehrsabgaben/verkehrsabgabe-auto-kleinbus.html"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-zh-elektro
+    name: "Kanton Zürich Strassenverkehrsamt - Verkehrsabgabe für Elektro- & Spezialfahrzeuge"
+    url: "https://www.zh.ch/de/mobilitaet/verkehrsabgaben/verkehrsabgabe-elektrofahrzeuge.html"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-vts-33
+    name: "VTS Art. 33 (fedlex SR 741.41) - Prüfungsintervalle; Text nicht abrufbar (JavaScript), nicht retained"
+    url: "https://www.fedlex.admin.ch/eli/cc/1995/4425_4425_4425/de#art_33"
+    type: statutory
+    licence: "Official law text"
+  - id: ch-zh-mfk
+    name: "Kanton Zürich - Fahrzeugprüfung (MFK), verweist auf Art. 33 VTS"
+    url: "https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeugpruefungen.html"
+    type: statutory
+    licence: "Public / Official"
+  - id: ch-gr-mfk
+    name: "Kanton Graubünden Strassenverkehrsamt - Prüfungsintervalle (Korroboration 5/3/2)"
+    url: "https://www.gr.ch/DE/institutionen/verwaltung/djsg/stva/pruefungen/Seiten/Pruefungsintervalle.aspx"
+    type: corroboration
+    licence: "Public / Official"
+  - id: ch-elcom-2026
+    name: "ElCom/admin.ch - Strompreise 2026 (Median 27.7 Rp/kWh, H4)"
+    url: "https://www.admin.ch/de/newnsb/8nuE_fvwnfqCu8OHNOwKu"
+    type: market_estimate
+    licence: "Public / Official"

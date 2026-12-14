@@ -1,0 +1,19 @@
+country: CH
+name: Switzerland
+version: "0.1.0-draft"
+status: draft
+effective_from: "2024-01-01"
+currency: CHF
+components:
+  - taxes.yaml
+  - inspections.yaml
+  - defaults.yaml
+  - sources.yaml
+test_vehicles:
+  - tests/test_bev_example.yaml
+  - tests/test_ice_example.yaml
+  - tests/test_phev_ledger_example.yaml
+# DRAFT for the owner's decision (R-CH-001). Every rule is draft_unverified;
+# this pack must never be presented as verified tax law. Publication stays
+# refused while status is draft. Canton default: Zürich (user may change);
+# other cantons are not modelled.

@@ -1,0 +1,29 @@
+test_id: "CH-TEST-BEV-001"
+variant_id: "ch.example.bev.m1.114kw.2410kg"
+country: CH
+status: draft_unverified
+inputs:
+  first_registration_date: "2026-03-01"
+  vehicle_class: "M1"
+  powertrain: "bev"
+  electric_motor_continuous_power_kw: 114
+  own_weight_kg: 1906
+  max_permissible_mass_kg: 2410
+  annual_mileage_km: 15000
+  ownership_years: 5
+  offer:
+    market: "CH"
+    currency: "CHF"
+    # ILLUSTRATIVE price assumption (UNSOURCED_DEFAULT): the R-INT-028 ledger
+    # has no BEV CHF observation yet (only two Opel Astra ICE-family prices).
+    list_price_chf_gross: 50000.00
+expected_outputs:
+  # Hand computation from the cited draft formulas (taxes.yaml):
+  # net import value = 50000.00 / 1.081 = 46253.469010 CHF (MWST 8.1% removed)
+  # Automobilsteuer = 4% x 46253.469010 = 1850.138760 -> 1850.14 CHF
+  automobilsteuer_chf: 1850.14
+  # Zürich: reine Elektrofahrzeuge bezahlen keine Verkehrsabgabe (ch-zh-elektro).
+  annual_verkehrsabgabe_chf: 0.00
+  monthly_verkehrsabgabe_chf: 0.00
+  inspection_interval_years: [5, 3, 2]
+  notes: "Illustrative BEV M1. Automobilsteuer applies to BEVs since 2024-01-01 (ch-admin-bev-2024). Zürich canton default; user may change."
