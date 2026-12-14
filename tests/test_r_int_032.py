@@ -277,7 +277,7 @@ class T(unittest.TestCase):
             conn.close()
         self.assertEqual(db_ids, set(self.by_id))
         self.assertEqual(db_mo, 35)
-        self.assertEqual(db_hist, 29)  # R-INT-037 marked 8 configs historical
+        self.assertEqual(db_hist, 30)  # R-INT-037 marked 8, R-INT-038 1 more historical
         self.assertEqual(sum(1 for c in self.inv["configurations"] if c["make"] == "Tesla"), 26)
         self.assertEqual(len(self.inv["configurations"]), 1764)  # R-INT-037 folded 37 duplicate ids
 

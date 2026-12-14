@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1163,
-    "TCO_READY_AT": 88,
-    "TCO_READY_AT_AND_DE": 68,
-    "TCO_READY_DE": 251
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1137,
+    "TCO_READY_AT": 101,
+    "TCO_READY_AT_AND_DE": 75,
+    "TCO_READY_DE": 257
   },
   "tco_ready_by_powertrain": {
-    "BEV": 252,
+    "BEV": 278,
     "HEV": 26,
     "ICE": 2,
     "ICE Diesel": 39,
@@ -4879,13 +4879,11 @@
       "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -5272,8 +5270,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -5390,18 +5387,14 @@
       "variant": "Design (AWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
@@ -5730,13 +5723,11 @@
       "variant": "YOU Elektro 113 Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -5771,7 +5762,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -5788,7 +5778,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -5894,18 +5883,13 @@
       "variant": "ë- Elektromotor 113 Standard-Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -6123,13 +6107,11 @@
       "variant": "PLUS Elektromotor 230 Long-Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -6139,13 +6121,11 @@
       "variant": "YOU Elektromotor 210 Komfort-Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -6435,7 +6415,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
@@ -6454,7 +6433,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
@@ -6833,7 +6811,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
@@ -8358,7 +8335,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8378,7 +8354,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8398,7 +8373,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8418,7 +8392,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8438,7 +8411,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8458,7 +8430,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8540,7 +8511,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -8663,13 +8633,11 @@
       "variant": "LaPrima",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -9401,13 +9369,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -11880,7 +11846,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
@@ -13475,7 +13440,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -13525,18 +13489,13 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -15003,7 +14962,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
@@ -15022,7 +14980,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
@@ -15078,19 +15035,13 @@
       "variant": "E Classic Trim",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -15243,21 +15194,13 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -17758,13 +17701,11 @@
       "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -18081,13 +18022,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -18103,9 +18041,7 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
         "de_eur_price",
@@ -18786,7 +18722,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -18821,7 +18756,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
@@ -19313,7 +19247,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19422,18 +19355,14 @@
       "variant": "GSE GSE 281",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
@@ -19463,18 +19392,14 @@
       "variant": "START Electric e-156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev",
@@ -19504,19 +19429,14 @@
       "variant": "ULTIMATE Electric e-156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.corsa.f-seit-2019.ultimate-hybrid-110.fwd.ice-petrol",
@@ -19655,21 +19575,13 @@
       "variant": "Electric 156 PS / 115 kW",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -19725,7 +19637,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19758,7 +19669,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19873,7 +19783,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19890,7 +19799,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19923,7 +19831,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -19940,7 +19847,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -20067,19 +19973,14 @@
       "variant": "GSE GSE 281",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.mokka.b-seit-2020.start-1-2-di-turbo-136.fwd.ice-petrol",
@@ -20108,18 +20009,14 @@
       "variant": "START Electric 156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.mokka.b-seit-2020.ultimate-1-2-di-turbo-136.fwd.ice-petrol",
@@ -20148,18 +20045,14 @@
       "variant": "ULTIMATE Electric 156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.mokka.b-seit-2020.ultimate-hybrid-145.fwd.ice-petrol",
@@ -20419,13 +20312,11 @@
       "variant": "GT EXCLUSIVE ELEKTRO 156",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -20437,13 +20328,11 @@
       "variant": "STYLE ELEKTRO 136",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -20472,14 +20361,11 @@
       "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -20510,14 +20396,11 @@
       "variant": "e- 156 GT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -20602,17 +20485,12 @@
       "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
@@ -20621,17 +20499,14 @@
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev",
@@ -20659,17 +20534,14 @@
       "variant": "STYLE Elektromotor 210",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
@@ -20683,13 +20555,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -20768,16 +20637,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -20792,16 +20655,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -20895,19 +20752,12 @@
       "variant": "Style Elektro 156 (55.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.308.p5-facelift-2025-2026.allure-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
@@ -21216,20 +21066,14 @@
       "variant": "ALLURE Plus Elektromotor 230 Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
@@ -21238,20 +21082,14 @@
       "variant": "STYLE Elektromotor 210",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.5008.iii-seit-2024.allure-plus-plug-in-hybrid-225-e-dsc7.fwd.ice-petrol",
@@ -21317,19 +21155,13 @@
       "variant": "SW Elektro 156 (55.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -21367,20 +21199,13 @@
       "variant": "live page, undated",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -33758,7 +33583,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []

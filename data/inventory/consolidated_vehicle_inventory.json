@@ -459,12 +459,27 @@
       "research_year": 84,
       "research_hist": 8
     },
+    "r_int_038": {
+      "present": true,
+      "electric_continuous_power_kw": 15,
+      "at_price": 43,
+      "drivetrain": 31,
+      "gross_vehicle_weight_kg": 19,
+      "model_year": 11,
+      "at_own_weight_kg": 19,
+      "unknown_config": 3,
+      "wltp_consumption_kwh_100km": 15,
+      "historical": 1,
+      "skipped_old_generation": 13,
+      "skipped_curated_specs": 28,
+      "rejected_by_vetting": 2
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
       "configurations": 1764,
       "spec_assertions": 7634,
-      "market_observations": 1641,
+      "market_observations": 1684,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -35193,6 +35208,22 @@
           ],
           "note": "Grundpreis (ADAC)",
           "kind": "list_price_observation"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 99950.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. BMW iX AT price list, Preisstand 11/2026",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -35301,7 +35332,8 @@
         "wltp_co2_g_km",
         "wltp_range_km",
         "generation",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "completeness_score": 100,
       "identifiers": [],
@@ -38744,7 +38776,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -38768,7 +38800,8 @@
         "battery_unspecified_kwh": "NEXUS-333:byd.seal.comfort",
         "at_own_weight_kg": "inferred:sibling_hardware:byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev:range_lower_end",
         "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
-        "wltp_consumption_kwh_100km": "R-INT-033:B:https://www.byd.com/cz"
+        "wltp_consumption_kwh_100km": "R-INT-033:B:https://www.byd.com/cz",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf"
       },
       "spec_assertions": [
         {
@@ -38866,12 +38899,14 @@
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
         "gross_vehicle_weight_kg": "derived",
-        "wltp_consumption_kwh_100km": "secondary"
+        "wltp_consumption_kwh_100km": "secondary",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "electric_continuous_power_kw"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -39399,14 +39434,14 @@
       "drivetrain": "AWD",
       "body_style": "SUV-coupe",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 21.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 456.0,
@@ -39422,7 +39457,9 @@
       "spec_provenance": {
         "wltp_range_km": "NEXUS-333:byd.sealion-7.design",
         "at_own_weight_kg": "inferred:sibling_hardware:byd.sealion-7.comfort.suv-coupe.bev:range_lower_end",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg"
+        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_sealion-7_1026.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.preiswert-leasen.de/autos/byd/sealion-7"
       },
       "spec_assertions": [
         {
@@ -39492,11 +39529,15 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "derived"
+        "gross_vehicle_weight_kg": "derived",
+        "electric_continuous_power_kw": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km"
       ],
       "hidden_shell": false
     },
@@ -42183,7 +42224,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.0,
         "electric_peak_power_kw": 83.0,
         "system_power_kw": 83.0,
         "combustion_power_kw": null,
@@ -42215,7 +42256,8 @@
         "at_own_weight_kg": "derived:eu_running_order_minus_75:curb_weight",
         "wltp_consumption_kwh_100km": "R-INT-033:D:NOT_FOUND",
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
-        "measured_range_km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        "measured_range_km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf"
       },
       "spec_assertions": [
         {
@@ -42397,13 +42439,15 @@
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
         "gross_vehicle_weight_kg": "verified",
-        "wltp_consumption_kwh_100km": "low"
+        "wltp_consumption_kwh_100km": "low",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -42647,6 +42691,22 @@
           "source_ids": [
             "atlas:citroen-c3-de-electromotor-113-standard-max"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 30910.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MAX Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -42678,7 +42738,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -42780,6 +42841,22 @@
           "source_ids": [
             "atlas:citroen-c3-de-electromotor-113-standard-outdoor"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32410.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. OUTDOOR Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -42811,7 +42888,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -43519,9 +43597,9 @@
       "generation": null,
       "variant": "ë- Elektromotor 113 Standard-Range",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 53.0,
@@ -43536,9 +43614,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1451.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1910.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -43548,7 +43626,9 @@
         "electric_continuous_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
-        "measured_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW"
+        "measured_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf"
       },
       "spec_assertions": [
         {
@@ -43577,7 +43657,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26110.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Trim nicht spezifiziert; Basis-Trim YOU Elektro 113 Standard Range verwendet (YOU 26110, PLUS 29110, MAX 30910, OUTDOOR 32410)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW"
       ],
@@ -43590,9 +43687,22 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
       "identifiers": [],
-      "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
+      "needs_research_fields": [
+        "price",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "model_year",
+        "at_own_weight_kg"
+      ],
+      "hidden_shell": false,
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+      "drivetrain_confidence": "agent_research",
+      "model_year_provenance": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "citroen.c3.iii-seit-2024.outdoor-turbo-100.fwd.ice-petrol",
@@ -46086,6 +46196,22 @@
           "source_ids": [
             "R17:citroen.e-c5.de.pdf:230"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51520.0,
+          "price_basis": "ab",
+          "price_date": "2026-07",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/NEUER_C5_Aircross_Produktblatt_2026_07.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. PLUS Elektro 230PS Long Range; Trim PLUS in Dezember-2026-Liste entfallen (Nachfolger EMERAUDE 230 Long Range: 55020), daher letzte PLUS-Preisliste Juli 2026",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -46136,7 +46262,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -46327,6 +46454,22 @@
           "source_ids": [
             "R17:citroen.e-c5.de.pdf:210"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 44990.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/NEUER_C5_Aircross_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. YOU Elektro 210PS Automatik Standard Range (73 kWh), inkl. NoVA und 20% USt (Juli 2026: 43490)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -46376,7 +46519,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -49344,7 +49488,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Born PLUS 58/61 140 kW",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b012_20261204.json:born-de-bev-140"
       ],
@@ -49374,7 +49535,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -49464,7 +49626,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45500.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Born ENDURANCE 79/84 170 kW",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b012_20261204.json:born-de-bev-170"
       ],
@@ -49494,7 +49673,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -49605,7 +49785,9 @@
           "market": "AT",
           "date": "2024-01"
         }
-      }
+      },
+      "market_status": "historical",
+      "market_status_reason": "R-INT-038 agent research: e-Boost 58 not in current AT price list"
     },
     {
       "config_id": "cupra.born.60-63-204-ps-150-kw.unknown",
@@ -51999,7 +52181,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45400.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Tavascan Base 58 140 kW",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b012_20261204.json:tavascan-de-bev-140"
       ],
@@ -52029,7 +52228,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -59621,7 +59821,7 @@
       "trim": "3+1",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -59718,6 +59918,22 @@
           "source_ids": [
             "atlas:fiat-500e-238-de-3plus1"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 25400.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Trim nicht spezifiziert; Basis-Trim POP 3+1 Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 25400-29900",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -59741,11 +59957,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
@@ -59759,7 +59979,7 @@
       "trim": "3+1",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -59856,6 +60076,22 @@
           "source_ids": [
             "atlas:fiat-500e-42-de-3plus1"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27400.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. POP 3+1 Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 27400-31900",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -59879,11 +60115,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
@@ -59897,7 +60137,7 @@
       "trim": "Cabrio",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -59994,6 +60234,22 @@
           "source_ids": [
             "atlas:fiat-500e-238-de-cabrio"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 26900.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. POP Cabrio Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 26900-31400",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -60017,11 +60273,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
@@ -60035,7 +60295,7 @@
       "trim": "Cabrio",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -60132,6 +60392,22 @@
           "source_ids": [
             "atlas:fiat-500e-42-de-cabrio"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28900.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. POP Cabrio Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 28900-33400",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -60155,11 +60431,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
@@ -60173,7 +60453,7 @@
       "trim": "Limousine",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -60270,6 +60550,22 @@
           "source_ids": [
             "atlas:fiat-500e-238-de-limousine"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 23900.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. POP Hatchback ('Limousine') Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 23900-28400",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -60293,11 +60589,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
@@ -60311,7 +60611,7 @@
       "trim": "Limousine",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -60408,6 +60708,22 @@
           "source_ids": [
             "atlas:fiat-500e-42-de-limousine"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 25900.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. POP Hatchback ('Limousine') Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 25900-30400",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -60431,11 +60747,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.500.3-1-hybrid-1-0-firefly-48v.ice-petrol",
@@ -60913,6 +61233,22 @@
           "source_ids": [
             "atlas:fiat-600-de-elettrica-54"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33400.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. harvest: rosetta_r_int_017_audit.md: 'AT UVP promotions: Fiat 600e Pop 33,400 / Icon 34,900 (official AT Preisliste 2026-12-01, inkl. NoVA + 20% MwSt)'. 33,400 ",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -60936,7 +61272,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "price"
       ],
       "hidden_shell": false
     },
@@ -61542,7 +61879,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 62.0,
@@ -61718,11 +62055,14 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.600e.600-elektro-pop.bev",
@@ -61736,7 +62076,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 62.0,
@@ -61912,11 +62252,14 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.600e.laprima.bev",
@@ -61930,10 +62273,10 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -61957,7 +62300,8 @@
         "wltp_consumption_kwh_100km": "148:NX-148-6",
         "wltp_range_km": "148:NX-148-6",
         "at_own_weight_kg": "148:NX-148-6",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg"
+        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf"
       },
       "spec_assertions": [
         {
@@ -62007,15 +62351,20 @@
       "identifiers": [],
       "spec_confidence": {
         "at_own_weight_kg": "secondary",
-        "gross_vehicle_weight_kg": "derived"
+        "gross_vehicle_weight_kg": "derived",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
@@ -62029,7 +62378,7 @@
       "trim": "e-Doblo Kastenwagen L1",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 57.0,
@@ -62149,11 +62498,14 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:currently_offered_at",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/qubo-l/dec-26/Preisliste_Fiat_QUBO.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.doblo.kastenwagen-l1-6-gang-manuell-1-5-bluehdi-130-s-s.ice-diesel",
@@ -63007,7 +63359,7 @@
       "trim": "ICON",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 53.0,
@@ -63129,11 +63481,14 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
@@ -63147,7 +63502,7 @@
       "trim": "LA PRIMA",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 53.0,
@@ -63269,11 +63624,14 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.grande-panda.icon-hybrid-t-gen3-48v.ice-petrol",
@@ -63984,7 +64342,7 @@
       "trim": "POP",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 53.0,
@@ -64136,14 +64494,17 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "merged_from": [
         "fiat.grande-panda.elektro-pop.bev",
         "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev",
         "fiat.grande-panda.pop-elektro-44-kwh-lfp.elektrizitaet"
-      ]
+      ],
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "fiat.grande-panda.hybrid.my2026.hev",
@@ -66532,7 +66893,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 85.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -66557,7 +66918,8 @@
         "wltp_consumption_kwh_100km": "219:G24-FRD-005",
         "at_own_weight_kg": "derived:eu_running_order_minus_75 (2500 kg incl. 75 kg driver)",
         "gross_vehicle_weight_kg": "R-INT-033:D:NOT_FOUND",
-        "wltp_range_km": "R-INT-033:A:https://www.ford.at/pkw-modelle/e-tourneo-custom"
+        "wltp_range_km": "R-INT-033:A:https://www.ford.at/pkw-modelle/e-tourneo-custom",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/tourneo-custom/2generation/348715/"
       },
       "spec_assertions": [
         {
@@ -66625,13 +66987,15 @@
       "spec_confidence": {
         "at_own_weight_kg": "low",
         "gross_vehicle_weight_kg": "low",
-        "wltp_range_km": "secondary-official"
+        "wltp_range_km": "secondary-official",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -81265,6 +81629,22 @@
           ],
           "note": "UVP ab (inkl. MwSt.)",
           "kind": "list_price_observation"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32490.0,
+          "price_basis": "ab",
+          "price_date": "2026-07-09",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://hyundai.azureedge.net/media/mmubij4k/hyundai-kona-ev-my27-202607.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Smart Line 48.6 kWh (99 kW/135 PS) UVP €32,490; includes NoVA + 20% VAT",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -81369,7 +81749,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_l_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "price"
       ],
       "completeness_score": 100,
       "identifiers": [],
@@ -90768,7 +91149,7 @@
       "trim": null,
       "model_year": 2027,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -90905,11 +91286,14 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
@@ -90923,7 +91307,7 @@
       "trim": "Air",
       "model_year": 2027,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": "SUV",
       "specs": {
         "electric_continuous_power_kw": 50.0,
@@ -91127,11 +91511,15 @@
         "at_own_weight_kg": "verified",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
+      "needs_research_fields": [
+        "drivetrain"
+      ],
       "hidden_shell": false,
       "merged_from": [
         "kia.ev3.58-3-kwh-air.bev"
-      ]
+      ],
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "kia.ev3.58-3-kwh-earth.bev",
@@ -91145,7 +91533,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -91248,6 +91636,22 @@
           "source_ids": [
             "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46640.0,
+          "price_basis": "ab",
+          "price_date": "2026-10-29",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Earth Long Range (81.4 kWh) Listenpreis €46,640; config shows 58.3 kWh but AT price list only offers Earth with 81.4 kWh",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -91286,11 +91690,15 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.unknown",
@@ -91470,19 +91878,19 @@
       "generation": null,
       "variant": "Standard",
       "trim": null,
-      "model_year": null,
+      "model_year": 2027,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -91497,7 +91905,9 @@
       },
       "spec_provenance": {
         "at_own_weight_kg": "190:VEH-10",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg"
+        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf"
       },
       "spec_assertions": [
         {
@@ -91508,7 +91918,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37490.0,
+          "price_basis": "ab",
+          "price_date": "2026-10-29",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Air Standard Range (58.3 kWh) base price €37,490; 'Standard' config likely maps to Air trim",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "190:VEH-10"
       ],
@@ -91523,12 +91950,23 @@
       "identifiers": [],
       "spec_confidence": {
         "at_own_weight_kg": "secondary",
-        "gross_vehicle_weight_kg": "derived"
+        "gross_vehicle_weight_kg": "derived",
+        "electric_continuous_power_kw": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain",
+        "model_year",
+        "wltp_consumption_kwh_100km"
       ],
-      "hidden_shell": false
+      "hidden_shell": false,
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "drivetrain_confidence": "agent_research",
+      "model_year_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "kia.ev3.standard.unknown",
@@ -102391,7 +102829,7 @@
       "trim": "Luxury / Design Edition",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -102534,11 +102972,14 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/mg4_urban_design_edition_web.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
@@ -102736,7 +103177,7 @@
       "trim": "Comfort Standard Range",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -102866,11 +103307,14 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
@@ -102884,7 +103328,7 @@
       "trim": "Comfort Long Range",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -102973,7 +103417,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39280.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mgmotor.at/model/mgs5-ev",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. harvest: nexus_payload_cache.json G12-BEV-06 'at_list_price_eur': 39280 (Comfort Long Range 64 kWh); corroborated G12-CFG-008 gross_eur 39280 (NoVA 0). G13-COR-",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "195:NX-195-6",
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
@@ -103002,11 +103463,15 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "mg.mgs5-ev.luxury-long-range.bev",
@@ -103020,7 +103485,7 @@
       "trim": "Luxury Long Range",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -103109,7 +103574,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42130.0,
+          "price_basis": "ab",
+          "price_date": "2026-11",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mgmotor.at/model/mgs5-ev",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. harvest: nexus_payload_cache.json G12-BEV-06 'at_list_price_eur': 42130 (Luxury Long Range 64 kWh); corroborated G12-CFG-009 gross_eur 42130 (NoVA 0). G13-COR-0",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "195:NX-195-7",
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
@@ -103138,11 +103620,15 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "drivetrain",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "mg.zs.1-5-benzin-85-kw-116-ps-5-gang-handschaltung-fwd-standard-comfort.ice-petrol",
@@ -103385,10 +103871,10 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -103400,9 +103886,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": 235.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1540.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1990.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -103413,7 +103899,10 @@
         "battery_gross_kwh": "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
-        "measured_range_km": "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW"
+        "measured_range_km": "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/"
       },
       "spec_assertions": [
         {
@@ -103460,7 +103949,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 30200.0,
+          "price_basis": "ab",
+          "price_date": "2027-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mini.at/content/dam/MINI/marketDSM_AT/mini_at/preislisten/Models/J01_MINI_Cooper_0127_online.pdf.asset.1795013438118.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MINI Cooper AT price list, Preisstand 01/2027",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW",
         "136:FIRST100-QWEN-D-MINI-COOPER-E-CLASSIC-RW"
@@ -103474,13 +103980,24 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
       "identifiers": [],
-      "spec_confidence": {},
+      "spec_confidence": {
+        "electric_continuous_power_kw": "agent_research",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "mini.cooper-countryman-aceman.countryman-c-u25-1-5-turbo-125-kw-170-ps-system-mild-hybrid-steptronic-dkg-fwd.my2024.mhev",
@@ -104692,31 +105209,35 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 68.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 64.6,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1865.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2435.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "battery_usable_kwh": "215:G22-MIN-003"
+        "battery_usable_kwh": "215:G22-MIN-003",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/"
       },
       "spec_assertions": [
         {
@@ -104727,7 +105248,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "ab",
+          "price_date": "2025-07",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mini.at/content/dam/MINI/marketDSM_AT/mini_at/home/pdf/models/U25_MINI_Countryman_0725_online.pdf.asset.1753071963923.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MINI Countryman AT price list 07/2025: Countryman E",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "215:G22-MIN-003"
       ],
@@ -104740,13 +105278,26 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
       "identifiers": [],
-      "spec_confidence": {},
+      "spec_confidence": {
+        "electric_continuous_power_kw": "agent_research",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "maxus.mifa-9.standard.unknown",
@@ -125760,7 +126311,7 @@
       "generation": null,
       "variant": "GLC 250 elektrisch (Österreich-Edition)",
       "trim": "GLC 250 elektrisch (Österreich-Edition)",
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -125842,6 +126393,22 @@
           ],
           "note": "Diese Konfiguration um € 59.588,40 – GLC 250 elektrisch Österreich-Edition, Avantgarde (Konfigurator-Preis)",
           "kind": "list_price_observation"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63810.0,
+          "price_basis": "ab",
+          "price_date": "2025-10",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MB AT press release: GLC 250 elektrisch from 63.810 EUR",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -125867,7 +126434,9 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "battery_usable_kwh"
+        "battery_usable_kwh",
+        "price",
+        "model_year"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -125897,7 +126466,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "agent_research:R-INT-038:https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
@@ -126402,7 +126973,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72450.0,
+          "price_basis": "ab",
+          "price_date": "2025-10",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MB AT press release: GLC 400 4MATIC from 72.450 EUR",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
         "215:NX-215-6"
@@ -126433,7 +127021,8 @@
         "at_own_weight_kg",
         "battery_usable_kwh",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -129287,9 +129876,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2462.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 3500.0,
         "wltp_co2_g_km": 0.0,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": "Strom",
@@ -129301,7 +129890,9 @@
         "wltp_consumption_kwh_100km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
         "wltp_range_km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
         "wltp_co2_g_km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
-        "fuel_type": "R-INT-028:primary:https://www.mercedes-benz.de/vans/models/sprinter.html"
+        "fuel_type": "R-INT-028:primary:https://www.mercedes-benz.de/vans/models/sprinter.html",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332387/",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332387/"
       },
       "spec_assertions": [
         {
@@ -129353,7 +129944,9 @@
         "battery_usable_kwh": "secondary",
         "wltp_consumption_kwh_100km": "derived",
         "wltp_co2_g_km": "secondary-low",
-        "wltp_range_km": "secondary-low"
+        "wltp_range_km": "secondary-low",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
       },
       "spec_basis": {
         "electric_peak_power_kw": {
@@ -129418,7 +130011,9 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "completeness_score": 75,
       "identifiers": [],
@@ -129455,9 +130050,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 3078.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 4250.0,
         "wltp_co2_g_km": 0.0,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": "Strom",
@@ -129469,7 +130064,9 @@
         "wltp_consumption_kwh_100km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
         "wltp_range_km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
         "wltp_co2_g_km": "R-INT-028:secondary:https://van.kestenholzgruppe.com/van-de/kaufen/alle-modelle-entdecken/transporter/esprinter/",
-        "fuel_type": "R-INT-028:primary:https://www.mercedes-benz.de/vans/models/sprinter.html"
+        "fuel_type": "R-INT-028:primary:https://www.mercedes-benz.de/vans/models/sprinter.html",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332425/",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332425/"
       },
       "spec_assertions": [
         {
@@ -129521,7 +130118,9 @@
         "battery_usable_kwh": "secondary",
         "wltp_consumption_kwh_100km": "derived",
         "wltp_co2_g_km": "secondary-low",
-        "wltp_range_km": "secondary-low"
+        "wltp_range_km": "secondary-low",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
       },
       "spec_basis": {
         "electric_peak_power_kw": {
@@ -129586,7 +130185,9 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "completeness_score": 75,
       "identifiers": [],
@@ -134125,6 +134726,22 @@
           "note": "Leaf Engage+ 75 DE price; never an AT prefill",
           "kind": "observed_price",
           "confidence": "secondary-official"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45650.4,
+          "price_basis": "ab",
+          "price_date": "2026-07-03",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "http://www-europe.nissan-cdn.net/content/dam/Nissan/at/Pricelists-and-Brochures/neuer-leaf/preisliste-leaf.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Engage+ 75 kWh Preis inkl. NoVA und MwSt €45,650.40",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -134163,7 +134780,8 @@
         "wltp_range_km": "secondary"
       },
       "needs_research_fields": [
-        "wltp_range_km"
+        "wltp_range_km",
+        "price"
       ],
       "spec_basis": {
         "wltp_range_km": {
@@ -134321,7 +134939,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -134343,7 +134961,8 @@
       },
       "spec_provenance": {
         "gross_vehicle_weight_kg": "inferred:sibling_hardware:nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev (origin: NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh)"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev (origin: NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh)",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:http://www-europe.nissan-cdn.net/content/dam/Nissan/at/Pricelists-and-Brochures/neuer-leaf/preisliste-leaf.pdf"
       },
       "spec_assertions": [],
       "conflicts": [],
@@ -134385,11 +135004,13 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "gross_vehicle_weight_kg": "inferred",
-        "wltp_consumption_kwh_100km": "inferred"
+        "wltp_consumption_kwh_100km": "inferred",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "electric_continuous_power_kw"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -137921,6 +138542,22 @@
           "source_ids": [
             "atlas:opel-astra-sports-tourer-de-electric-156-ultimate"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46090.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_ASTRA_MCA_Preisliste_MYG0-02_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Astra 5-Türer Ultimate Electric 115 kW (156 PS), Gesamtpreis inkl. 0% NoVA + 20% USt (Sportstourer Ultimate Electric: 48090)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -137953,7 +138590,8 @@
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -138907,9 +139545,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1554.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1987.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -138921,7 +139559,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281",
-        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281"
+        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -139012,9 +139652,14 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -139165,9 +139810,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1394.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1920.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -139179,7 +139824,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-start",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -139266,11 +139913,15 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {
-        "wltp_consumption_kwh_100km": "inferred"
+        "wltp_consumption_kwh_100km": "inferred",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -139428,9 +140079,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1394.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1920.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -139442,7 +140093,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-electric-e-156-ultimate",
-        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)"
+        "wltp_consumption_kwh_100km": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev (origin: atlas:motor_atlas_mistral_b006_20261203.json:opel-corsa-de-gse-281)",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -139489,6 +140142,22 @@
           "source_ids": [
             "atlas:opel-corsa-de-electric-e-156-ultimate"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 38870.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Ultimate Electric 156 (115 kW, 54 kWh), Gesamtpreis inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -139512,11 +140181,16 @@
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
       "spec_confidence": {
-        "wltp_consumption_kwh_100km": "inferred"
+        "wltp_consumption_kwh_100km": "inferred",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
-        "model_year"
+        "model_year",
+        "price",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "spec_basis": {
         "wltp_consumption_kwh_100km": {
@@ -140086,33 +140760,37 @@
       "generation": null,
       "variant": "Electric 156 PS / 115 kW",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 51.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1394.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 1920.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "battery_usable_kwh": "93:B016-006:corsa-electric-156-ps-115-kw"
+        "battery_usable_kwh": "93:B016-006:corsa-electric-156-ps-115-kw",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -140123,7 +140801,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33570.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Trim nicht spezifiziert; günstigster Trim mit Electric 156 (115 kW, ZIF): EDITION 33570 (START nur mit 136 PS; YES 35670, GS 36670, Ultimate 38870)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "93:B016-006:corsa-electric-156-ps-115-kw"
       ],
@@ -140136,9 +140831,26 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
       "identifiers": [],
-      "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "spec_confidence": {
+        "electric_continuous_power_kw": "agent_research",
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
+      "needs_research_fields": [
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "model_year",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
+      ],
+      "hidden_shell": false,
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+      "drivetrain_confidence": "agent_research",
+      "model_year_provenance": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "opel.corsa.electric-long-range.bev",
@@ -140400,6 +141112,22 @@
           "source_ids": [
             "atlas:opel-frontera-de-electric-113-extended-edition"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34110.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-02_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. EDITION Electric 113 (83 kW) Extended Battery 54 kWh brutto/52,8 netto (ZLF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -140426,7 +141154,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak"
@@ -140714,6 +141443,22 @@
           "source_ids": [
             "atlas:opel-frontera-de-electric-113-ultimate"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36310.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-02_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. ULTIMATE Electric 113 (83 kW) Standard Battery 44 kWh brutto/43,7 netto (ZFF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -140740,7 +141485,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak"
@@ -141571,6 +142317,22 @@
           "source_ids": [
             "atlas:opel-grandland-de-electric-213-edition"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46360.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. EDITION Electric 157 kW (213 PS) 73 kWh (FAF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -141600,7 +142362,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141699,6 +142462,22 @@
           "source_ids": [
             "atlas:opel-grandland-de-electric-325-awd-edition"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50960.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. EDITION Electric 239 kW (325 PS) 73 kWh AWD Dual Motor (G1i), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -141728,7 +142507,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -141972,6 +142752,22 @@
           "source_ids": [
             "atlas:opel-grandland-de-electric-213-ultimate"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55760.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. ULTIMATE Electric 157 kW (213 PS) 73 kWh (FAF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -142001,7 +142797,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -142100,6 +142897,22 @@
           "source_ids": [
             "atlas:opel-grandland-de-electric-231-long-range-ultimate"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 60660.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. ULTIMATE Electric 170 kW (231 PS) 97 kWh Long Range (ZDF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -142129,7 +142942,8 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -143114,9 +143928,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1597.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2060.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -143128,7 +143942,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-gse-281",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-gse-281",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-gse-281",
-        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-gse-281"
+        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-gse-281",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -143181,6 +143997,22 @@
           "source_ids": [
             "atlas:opel-mokka-de-gse-281"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47820.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. GSE Electric 207 kW (281 PS, ZRF), inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -143201,9 +144033,15 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak"
@@ -143329,9 +144167,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1540.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2015.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -143343,7 +144181,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-start",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-start",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-start",
-        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-start"
+        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-start",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -143434,9 +144274,14 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -143562,9 +144407,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1540.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2015.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -143576,7 +144421,9 @@
         "battery_usable_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-ultimate",
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-ultimate",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-ultimate",
-        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-ultimate"
+        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b006_20261203.json:opel-mokka-de-electric-156-ultimate",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -143667,9 +144514,14 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -145269,10 +146121,10 @@
       "trim": "GT EXCLUSIVE",
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -145298,7 +146150,8 @@
         "at_own_weight_kg": "R-INT-034:round13:eu_mass_minus_75",
         "gross_vehicle_weight_kg": "R-INT-034:round13:permitted_total_mass",
         "wltp_consumption_kwh_100km": "R-INT-034:round13:wltp_upper_bound",
-        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound"
+        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/"
       },
       "spec_assertions": [
         {
@@ -145351,12 +146204,15 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "secondary",
         "wltp_consumption_kwh_100km": "secondary",
-        "wltp_range_km": "secondary"
+        "wltp_range_km": "secondary",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw",
+        "drivetrain"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -145382,7 +146238,9 @@
         }
       },
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
@@ -145399,7 +146257,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 57.0,
         "electric_peak_power_kw": 100.0,
         "system_power_kw": 100.0,
         "combustion_power_kw": null,
@@ -145427,7 +146285,8 @@
         "wltp_consumption_kwh_100km": "R-INT-034:round13:wltp_upper_bound",
         "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound",
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-208-de-electromotor-136-style",
-        "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-208-de-electromotor-136-style"
+        "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-208-de-electromotor-136-style",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf"
       },
       "spec_assertions": [
         {
@@ -145545,12 +146404,14 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "secondary",
         "wltp_consumption_kwh_100km": "secondary",
-        "wltp_range_km": "secondary"
+        "wltp_range_km": "secondary",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -145695,10 +146556,10 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -145722,11 +146583,29 @@
         "at_own_weight_kg": "R-INT-034:round13:eu_mass_minus_75",
         "gross_vehicle_weight_kg": "R-INT-034:round13:permitted_total_mass",
         "wltp_consumption_kwh_100km": "R-INT-034:round13:wltp_upper_bound",
-        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound"
+        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/"
       },
       "spec_assertions": [],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33260.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Günstigster Trim ELEKTRO 156 (51 kWh): STYLE 33.260 € brutto (ALLURE PLUS 35.060, ENVY 35.410, GT EXCLUSIVE 39.120)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "curated:137:7"
       ],
@@ -145745,12 +146624,16 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "secondary",
         "wltp_consumption_kwh_100km": "secondary",
-        "wltp_range_km": "secondary"
+        "wltp_range_km": "secondary",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
         "wltp_consumption_kwh_100km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain"
       ],
       "hidden_shell": true,
       "spec_basis": {
@@ -145776,7 +146659,9 @@
         }
       },
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-style-156-ps-115-kw-51-kwh.unknown",
@@ -145893,12 +146778,12 @@
       "generation": null,
       "variant": "e- 156 GT",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -145923,7 +146808,8 @@
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
         "at_own_weight_kg": "R-INT-034:round13:eu_mass_minus_75",
         "gross_vehicle_weight_kg": "R-INT-034:round13:permitted_total_mass",
-        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound"
+        "wltp_range_km": "R-INT-034:round13:wltp_range_lower_bound",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/"
       },
       "spec_assertions": [
         {
@@ -145952,7 +146838,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39120.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Trim 'GT' in AT-Liste 12/2026 als GT EXCLUSIVE geführt: ELEKTRO 156 (51 kWh) GT EXCLUSIVE 39.120 € brutto inkl. 0% NoVA + USt",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
         "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW"
@@ -145972,10 +146875,15 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "secondary",
         "wltp_consumption_kwh_100km": "secondary",
-        "wltp_range_km": "secondary"
+        "wltp_range_km": "secondary",
+        "electric_continuous_power_kw": "agent_research"
       },
       "needs_research_fields": [
-        "wltp_range_km"
+        "wltp_range_km",
+        "price",
+        "electric_continuous_power_kw",
+        "drivetrain",
+        "model_year"
       ],
       "hidden_shell": true,
       "spec_basis": {
@@ -145994,7 +146902,11 @@
           "market": "AT",
           "date": null
         }
-      }
+      },
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+      "drivetrain_confidence": "agent_research",
+      "model_year_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.allure-plus-hybrid-110-e-dsc6.fwd.ice-petrol",
@@ -146615,14 +147527,14 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 136.0,
         "electric_peak_power_kw": null,
         "system_power_kw": 239.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 73.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -146639,7 +147551,9 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-dual-electromotor-325-awd-allure-plus",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-dual-electromotor-325-awd-allure-plus",
         "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)"
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
+        "electric_continuous_power_kw": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -146709,12 +147623,16 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "inferred"
+        "gross_vehicle_weight_kg": "inferred",
+        "electric_continuous_power_kw": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "electric_continuous_power_kw",
+        "wltp_consumption_kwh_100km"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -146753,7 +147671,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 97.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -146771,7 +147689,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-electromotor-230-long-range-allure-plus",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-electromotor-230-long-range-allure-plus",
         "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg"
+        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -146846,12 +147765,14 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "derived"
+        "gross_vehicle_weight_kg": "derived",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "wltp_consumption_kwh_100km"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -147084,7 +148005,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 74.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -147102,7 +148023,8 @@
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-electromotor-210-style",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-3008-de-electromotor-210-style",
         "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg"
+        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -147177,12 +148099,14 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "derived"
+        "gross_vehicle_weight_kg": "derived",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
         "gross_vehicle_weight_kg",
-        "model_year"
+        "model_year",
+        "wltp_consumption_kwh_100km"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -147209,7 +148133,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -147225,7 +148149,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "93:B015-005:e-3008-dual-motor-320-awd",
         "at_own_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: inferred:sibling_hardware:peugeot.3008.hybrid-145-e-dsc6-107-kw-145-ps-system-1-2-turbo-100-kw-15-6-kw-e-motor-48v-fwd.mhev:range_lower_end)",
-        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)"
+        "gross_vehicle_weight_kg": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev (origin: derived:own_weight_plus_typical_payload_480kg)",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -147236,7 +148161,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47740.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. MY2024 'Dual Motor 320 AWD' in aktueller AT-Liste als ELEKTRO 325 (73 kWh) dual motor AWD; günstigster Trim ALLURE PLUS 47.740 € brutto (GT PLUS 51.930, GT EXCL",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "93:B015-005:e-3008-dual-motor-320-awd"
       ],
@@ -147256,11 +148198,14 @@
       "drivetrain_needs_research": true,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "inferred"
+        "gross_vehicle_weight_kg": "inferred",
+        "wltp_consumption_kwh_100km": "agent_research"
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "price",
+        "wltp_consumption_kwh_100km"
       ],
       "spec_basis": {
         "at_own_weight_kg": {
@@ -147729,7 +148674,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -147739,21 +148684,24 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2073.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2600.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "93:B015-003:e-3008-electric-210-allure-gt"
+        "electric_peak_power_kw": "93:B015-003:e-3008-electric-210-allure-gt",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -147764,7 +148712,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45240.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. ELEKTRO 210 (74 kWh) ALLURE PLUS 45.240 € brutto (GT PLUS 49.430; STYLE 42.950, GT EXCLUSIVE 52.890)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "93:B015-003:e-3008-electric-210-allure-gt"
       ],
@@ -147777,9 +148742,21 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
       "identifiers": [],
-      "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
+      "needs_research_fields": [
+        "price",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
+      ],
+      "hidden_shell": false,
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
@@ -147793,7 +148770,7 @@
       "trim": null,
       "model_year": 2024,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -147803,21 +148780,24 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2166.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2690.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "93:B015-004:e-3008-long-range-230"
+        "electric_peak_power_kw": "93:B015-004:e-3008-long-range-230",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf"
       },
       "spec_assertions": [
         {
@@ -147828,7 +148808,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50540.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Trim nicht spezifiziert; günstigster Trim STYLE ELEKTRO 230 (97 kWh) Long Range 50.540 € brutto (ALLURE PLUS 54.730, GT PLUS 58.190)",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "93:B015-004:e-3008-long-range-230"
       ],
@@ -147841,9 +148838,21 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
       "identifiers": [],
-      "spec_confidence": {},
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
+      "needs_research_fields": [
+        "price",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
+      ],
+      "hidden_shell": false,
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "peugeot.308.p5-facelift-2025-2026.allure-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
@@ -148335,14 +149344,14 @@
         "battery_usable_kwh": 55.4,
         "battery_gross_kwh": 58.4,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1674.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2190.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -148352,7 +149361,10 @@
         "electric_continuous_power_kw": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "electric_peak_power_kw": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "battery_usable_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
-        "battery_gross_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT"
+        "battery_gross_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf"
       },
       "spec_assertions": [
         {
@@ -148444,8 +149456,16 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
-      "needs_research_fields": []
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
+      "needs_research_fields": [
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
+      ]
     },
     {
       "config_id": "peugeot.308.p5-facelift-2025-2026.allure-hybrid-145-e-dsc6.fwd.hatchback.my2026.hev",
@@ -150636,14 +151656,14 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 97.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 19.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2241.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2940.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -150652,7 +151672,10 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-230-long-range-allure-plus",
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-230-long-range-allure-plus",
-        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-230-long-range-allure-plus"
+        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-230-long-range-allure-plus",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf"
       },
       "spec_assertions": [
         {
@@ -150725,9 +151748,16 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -150754,14 +151784,14 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 74.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2150.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2850.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -150770,7 +151800,10 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-210-style",
         "system_power_kw": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-210-style",
-        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-210-style"
+        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b004_20261203.json:peugeot-5008-de-electromotor-210-style",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf"
       },
       "spec_assertions": [
         {
@@ -150843,9 +151876,16 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
       ],
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived"
@@ -151434,14 +152474,14 @@
         "battery_usable_kwh": 55.4,
         "battery_gross_kwh": 58.4,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1708.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2200.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
@@ -151451,7 +152491,10 @@
         "electric_continuous_power_kw": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
         "electric_peak_power_kw": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
         "battery_usable_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
-        "battery_gross_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE"
+        "battery_gross_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf"
       },
       "spec_assertions": [
         {
@@ -151529,8 +152572,16 @@
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
       "drivetrain_needs_research": false,
-      "spec_confidence": {},
-      "needs_research_fields": []
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
+      "needs_research_fields": [
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
+      ]
     },
     {
       "config_id": "polestar.4.long-range-dual-motor-00-kw-5-ps-awd-9-kwh-nutzbar-performance-paket-ohne-eigene-antri.bev",
@@ -151986,7 +153037,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "RWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 75.0,
@@ -151996,21 +153047,24 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2155.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null,
+        "gross_vehicle_weight_kg": 2685.0,
         "wltp_co2_g_km": null,
         "wltp_co2_weighted_g_km": null,
         "fuel_type": null,
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "electric_continuous_power_kw": "250:S033-F-001"
+        "electric_continuous_power_kw": "250:S033-F-001",
+        "gross_vehicle_weight_kg": "agent_research:R-INT-038:https://www.ludego.com/polestar/polestar-4/",
+        "at_own_weight_kg": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
+        "wltp_consumption_kwh_100km": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/"
       },
       "spec_assertions": [
         {
@@ -152021,7 +153075,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 59990.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.polestar.com/at/configure/polestar-4-coupe",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Polestar AT configurator: Polestar 4 Coupé Long Range Single Motor",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
+        }
+      ],
       "provenance": [
         "250:S033-F-001"
       ],
@@ -152034,13 +153105,24 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
       "identifiers": [],
-      "spec_confidence": {},
+      "spec_confidence": {
+        "gross_vehicle_weight_kg": "agent_research",
+        "at_own_weight_kg": "agent_research",
+        "wltp_consumption_kwh_100km": "agent_research"
+      },
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price",
+        "drivetrain",
+        "gross_vehicle_weight_kg",
+        "at_own_weight_kg",
+        "wltp_consumption_kwh_100km"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
-      "model_year_confidence": "derived_weak"
+      "model_year_confidence": "derived_weak",
+      "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
+      "drivetrain_confidence": "agent_research"
     },
     {
       "config_id": "porsche.911.carrera-coup-pdk-290-kw-394-ps-3-0-boxer-rwd.my2027.ice-petrol",
@@ -171800,7 +172882,7 @@
       "generation": "Elroq I, model period 01/2025–04/2026",
       "variant": "85 (210 kW)",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -171933,7 +173015,8 @@
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
         "battery_usable_kwh",
-        "wltp_range_km"
+        "wltp_range_km",
+        "model_year"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -171950,7 +173033,9 @@
           "market": "AT",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/elroq/elroq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.elroq.85x.bev",
@@ -172964,7 +174049,7 @@
       "generation": null,
       "variant": "60",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -173124,8 +174209,12 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/elroq/elroq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.elroq.85.bev",
@@ -173137,7 +174226,7 @@
       "generation": null,
       "variant": "85",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -173328,8 +174417,12 @@
         "at_own_weight_kg": "secondary",
         "gross_vehicle_weight_kg": "verified"
       },
-      "needs_research_fields": [],
-      "hidden_shell": false
+      "needs_research_fields": [
+        "model_year"
+      ],
+      "hidden_shell": false,
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/elroq/elroq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.elroq.gen1-2024.85.rwd.suv.my2024.bev",
@@ -174095,7 +175188,7 @@
       "generation": null,
       "variant": "50",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -174196,7 +175289,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -174209,7 +175303,9 @@
           "market": "DE",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/elroq/elroq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.elroq.gen1-2024.50.rwd.suv.my2024.bev",
@@ -178941,7 +180037,7 @@
       "generation": null,
       "variant": "85 RWD",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "RWD",
       "body_style": null,
@@ -179043,7 +180139,8 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -179056,7 +180153,9 @@
           "market": "DE",
           "date": "2026-12"
         }
-      }
+      },
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/enyaq/enyaq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
@@ -179163,7 +180262,7 @@
       "generation": null,
       "variant": "85x AWD",
       "trim": null,
-      "model_year": null,
+      "model_year": 2026,
       "powertrain": "BEV",
       "drivetrain": "AWD",
       "body_style": null,
@@ -179272,7 +180371,8 @@
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "wltp_consumption_kwh_100km"
+        "wltp_consumption_kwh_100km",
+        "model_year"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -179294,7 +180394,9 @@
           "market": "EU",
           "date": "2025-05"
         }
-      }
+      },
+      "model_year_provenance": "agent_research:R-INT-038:https://www.skoda.at/enyaq/enyaq",
+      "model_year_confidence": "derived_weak"
     },
     {
       "config_id": "skoda.enyaq.85x-sportline.bev",
@@ -226786,6 +227888,22 @@
           ],
           "note": "UVP ab EUR",
           "kind": "list_price_observation"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36990.0,
+          "price_basis": "ab",
+          "price_date": "2026-04",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.volvocars.com/at/l/beratung-und-kauf/beratung/preislisten/",
+          "source_id": "R-INT-038",
+          "source_ids": [
+            "R-INT-038"
+          ],
+          "note": "agent research, official AT source; needs_research. Volvo EX30 P5 Essential; electrive 2026-04",
+          "kind": "list_price_observation",
+          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -226890,7 +228008,8 @@
         "gross_vehicle_weight_kg",
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
-        "wltp_range_km"
+        "wltp_range_km",
+        "price"
       ],
       "completeness_score": 100,
       "identifiers": [],

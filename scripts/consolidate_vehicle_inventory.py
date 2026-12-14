@@ -4503,6 +4503,104 @@ def r_int_037_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     print("R-INT-037 duplicate folds:", stats)
     return stats
 
+
+# -- R-INT-038: one-pass gap fill from agent research (owner 2026-12-14) ---------------
+# Qwen / OpenCode / Nemotron researched every missing calculator field; Claude vetted
+# the output (official AT manufacturer domains only for prices, dated 2025+, plausible
+# ranges, valid drivetrain/year). Input: data/inventory/r_int_038_agent_fills.json.
+# Values only fill gaps (never overwrite), every value is labelled agent_research and
+# flagged needs_research. A price fills only a config with no live AT prefill price.
+R_INT_038_SPEC = {"unladen_mass_kg": "at_own_weight_kg", "max_permissible_mass_kg": "gross_vehicle_weight_kg",
+                  "wltp_kwh_100km": "wltp_consumption_kwh_100km", "continuous_power_kw": "electric_continuous_power_kw"}
+
+R_INT_038_REJECT = {("byd.atto-2.standard.bev", "drivetrain")}
+
+
+def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    fills = json.loads((ROOT / "data/inventory/r_int_038_agent_fills.json").read_text(encoding="utf-8"))
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for c in inventory["configurations"]:
+        for old in c.get("merged_from") or []:
+            by_id.setdefault(old, c)
+    stats: dict[str, int] = {}
+
+    def bump(k):
+        stats[k] = stats.get(k, 0) + 1
+
+    def flag(c, f):
+        nrf = c.setdefault("needs_research_fields", [])
+        if f not in nrf:
+            nrf.append(f)
+
+    for r in fills:
+        c = by_id.get(r["config_id"])
+        if c is None:
+            bump("unknown_config")
+            continue
+        f, v = r["field"], r["value"]
+        cid = c["config_id"]
+        # old generations never take current prices/years/specs from a research pass
+        if (re.search(r"pre-facelift|previous|first-generation|vorfacelift|historical|gen1-20(1|20|21)", cid)
+                or c.get("market_status") in ("historical", "not_sold_new", "used_market_only")):
+            bump("skipped_old_generation")
+            continue
+        # configs with curated same-hardware copies keep their copies only
+        if f in R_INT_038_SPEC and any("R-INT-034: new current-generation config" in str(e)
+                                       for e in c.get("evidence_flags") or []):
+            bump("skipped_curated_specs")
+            continue
+        # vetting rejections (Claude, 2026-12-14): BYD Atto 2 is rear-wheel drive
+        if (cid, f) in R_INT_038_REJECT:
+            bump("rejected_by_vetting")
+            continue
+        prov = "agent_research:R-INT-038:" + (r.get("source_url") or "")
+        if f == "drivetrain":
+            if not c.get("drivetrain"):
+                c["drivetrain"] = v
+                c["drivetrain_provenance"] = prov
+                c["drivetrain_confidence"] = "agent_research"
+                flag(c, "drivetrain")
+                bump("drivetrain")
+        elif f == "model_year":
+            if v == "historical":
+                if c.get("market_status") is None:
+                    c["market_status"] = "historical"
+                    c["market_status_reason"] = "R-INT-038 agent research: " + (r.get("note") or "not sold new")
+                    bump("historical")
+            elif not (c.get("model_year") or c.get("model_year_from") or c.get("model_year_to")):
+                c["model_year"] = int(v)
+                c["model_year_provenance"] = prov
+                c["model_year_confidence"] = "derived_weak"
+                flag(c, "model_year")
+                bump("model_year")
+        elif f == "at_list_price_eur":
+            live = [m for m in c.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
+            if not live:
+                c.setdefault("market_observations", []).append({
+                    "market": "AT", "currency": "EUR", "price_value": float(v), "price_basis": "ab",
+                    "price_date": str(r.get("source_date") or "")[:10] or None, "vat_status": "brutto_incl_vat",
+                    "source_url": r.get("source_url") or "", "source_id": "R-INT-038", "source_ids": ["R-INT-038"],
+                    "note": "agent research, official AT source; needs_research. " + (r.get("note") or ""),
+                    "kind": "list_price_observation", "confidence": "agent_research"})
+                flag(c, "price")
+                bump("at_price")
+        elif f in R_INT_038_SPEC:
+            key = R_INT_038_SPEC[f]
+            specs = c.setdefault("specs", {})
+            if specs.get(key) is None:
+                specs[key] = float(v)
+                c.setdefault("spec_provenance", {})[key] = prov
+                c.setdefault("spec_confidence", {})[key] = "agent_research"
+                flag(c, key)
+                bump(key)
+    inventory["summary"]["r_int_038"] = {"present": True, **stats}
+    print("R-INT-038 agent fills:", stats)
+    return stats
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6546,6 +6644,9 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 
     # R-INT-037: fold vetted same-car duplicate BEV configurations (ids kept in merged_from).
     r_int_037_integrate(inventory)
+
+    # R-INT-038: one-pass gap fill from vetted agent research (labelled, needs_research).
+    r_int_038_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as
