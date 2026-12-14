@@ -84,7 +84,7 @@ export function HeroAutopsy() {
     };
     const onVisibility = () => (document.hidden ? stop() : start());
     document.addEventListener("visibilitychange", onVisibility);
-    start();
+    onVisibility(); // no rAF when mounted in an already-hidden tab
     return () => {
       stop();
       document.removeEventListener("visibilitychange", onVisibility);
