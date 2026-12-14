@@ -1,0 +1,218 @@
+[
+ {
+  "config_id": "alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://www.alfaromeo.co.uk/models/junior-elettrica",
+  "source_type": "official",
+  "quote": "Yes, the Alfa Romeo Junior Elettrica features front-wheel drive (FWD), ensuring efficient power delivery and balanced handling in everyday driving conditions."
+ },
+ {
+  "config_id": "leapmotor.b10.life-56-2-kwh.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/car/3232/Leapmotor-B10-562-kWh",
+  "source_type": "database",
+  "quote": "The Leapmotor B10 56.2 kWh is rear drive. Drive: Rear"
+ },
+ {
+  "config_id": "smart.1.pro.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/car/1667/Smart-1-Proplus",
+  "source_type": "database",
+  "quote": "Drive: Rear (Smart #1 Pro+, 66.0 kWh, single motor)"
+ },
+ {
+  "config_id": "abarth.600e.competizione-elettrica-54-kwh.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://www.abarth.com/new-abarth-600e",
+  "source_type": "official",
+  "quote": "Motor e-motor 207 kW Driveline Front wheel drive Power 207 kW / 280 HP"
+ },
+ {
+  "config_id": "abarth.500e.hatchback-elettrica-42-2-kwh.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://ev-database.org/uk/car/1903/Abarth-500e-Hatchback",
+  "source_type": "database",
+  "quote": "The Abarth 500e Hatchback is front wheel drive and can accelerate from 0 to 62 miles per hour in 7.0 seconds."
+ },
+ {
+  "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://ev-database.org/car/3212/Suzuki-e-VITARA-61-kWh-2WD",
+  "source_type": "database",
+  "quote": "Drive: Front (Suzuki e VITARA 61 kWh 2WD, 128 kW / 174 PS)"
+ },
+ {
+  "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://ev-database.org/car/1904/Abarth-500e-Convertible",
+  "source_type": "database",
+  "quote": "Total Torque 235 Nm Drive Front"
+ },
+ {
+  "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
+  "field": "drivetrain",
+  "value": "AWD",
+  "source_url": "https://www.leapmotor.net/models/c10",
+  "source_type": "official",
+  "quote": "Design - ProMax AWD"
+ },
+ {
+  "config_id": "leapmotor.c10.life-pro-69-9-kwh.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/car/3040/Leapmotor-C10-RWD-699-kWh",
+  "source_type": "database",
+  "quote": "Total Power 160 kW (218 PS) Total Torque 320 Nm Drive Rear"
+ },
+ {
+  "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://ev-database.org/car/3036/Dongfeng-Box-423-kWh",
+  "source_type": "database",
+  "quote": "Total Torque 160 Nm Drive Front"
+ },
+ {
+  "config_id": "smart.1.brabus.bev",
+  "field": "drivetrain",
+  "value": "AWD",
+  "source_url": "https://www.brabus.com/en-int/coops/brabus-x-smart/smart1.html",
+  "source_type": "official",
+  "quote": "smart #1 BRABUS accelerates to 100 km/h in just 3.9 seconds courtesy of its twin-motor all-wheel drive with 315 kW / 428 hp and 543 Nm of torque."
+ },
+ {
+  "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+  "field": "drivetrain",
+  "value": "AWD",
+  "source_url": "https://www.rimac-automobili.com/nevera/",
+  "source_type": "official",
+  "quote": "Four-wheel drive with software-controlled torque vectoring Front motors (2) 226 kW (307 hp) each ... Rear motors (2) 450 kW (612 hp) each"
+ },
+ {
+  "config_id": "leapmotor.c10.design-pro-69-9-kwh.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/car/3040/Leapmotor-C10-RWD-699-kWh",
+  "source_type": "database",
+  "quote": "Leapmotor C10 RWD 69.9 kWh ... Total Power 160 kW (218 PS) Drive Rear (the only 69.9 kWh BEV layout)"
+ },
+ {
+  "config_id": "alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://www.alfaromeo.com/models/junior-elettrica/features",
+  "source_type": "official",
+  "quote": "Junior Elettrica 280 HP. 206 kW (280 HP) Automatic - Front-wheel drive."
+ },
+ {
+  "config_id": "audi.a6.avant-e-tron-performance.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://media.audiusa.com/releases/614",
+  "source_type": "official",
+  "quote": "Audi A6 Avant e-tron performance*: 270 kW system output, rear-wheel drive, acceleration 0-100 km/h in 5.4 seconds"
+ },
+ {
+  "config_id": "smart.1.pure.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/car/2217/Smart-1-Pure",
+  "source_type": "database",
+  "quote": "Smart #1 Pure (MY24) ... Drive: Rear (49.0 kWh, single motor)"
+ },
+ {
+  "config_id": "smart.1.premium.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://ev-database.org/uk/car/2053/Smart-1-Premium",
+  "source_type": "database",
+  "quote": "The Smart #1 Premium is rear wheel drive and can accelerate from 0 to 62 miles per hour in 6.7 seconds."
+ },
+ {
+  "config_id": "rimac.nevera-nevera-r.nevera-r.bev",
+  "field": "drivetrain",
+  "value": "AWD",
+  "source_url": "https://www.rimac-newsroom.com/press-releases/rimac-nevera-r/rimac-introduces-nevera-r-a-new-2107-hp-hypercar",
+  "source_type": "official",
+  "quote": "It offers sharper, tighter cornering thanks to the new generation All-Wheel Torque Vectoring (R-AWTV) system ... 2,107 hp output, delivered through four individual motors"
+ },
+ {
+  "config_id": "leapmotor.b10.design-long-range-67-1-kwh.bev",
+  "field": "drivetrain",
+  "value": "RWD",
+  "source_url": "https://www.media.stellantis.com/uk-en/leapmotor/press/leapmotor-b10-uk-press-information",
+  "source_type": "official",
+  "quote": "B10 uses a state-of-the-art 67.1kWh battery ... and powers a highly efficient 218hp rear-mounted motor ... Weight distribution is 50:50, and the vehicle is rear wheel drive"
+ },
+ {
+  "config_id": "abarth.600e.turismo-elettrica-54-kwh.bev",
+  "field": "drivetrain",
+  "value": "FWD",
+  "source_url": "https://www.abarth.com/new-abarth-600e",
+  "source_type": "official",
+  "quote": "Driveline Front wheel drive (Abarth 600e Turismo spec block)"
+ },
+ {
+  "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+  "field": "at_list_price_eur",
+  "value": 108890.0,
+  "source_url": "https://www.lotuscars.com/de-AT/emeya",
+  "source_date": "2026-12-14",
+  "quote": "Erhältlich ab €108,890(1)"
+ },
+ {
+  "config_id": "leapmotor.b10.life-56-2-kwh.bev",
+  "field": "at_list_price_eur",
+  "value": 30490.0,
+  "source_url": "https://www.leapmotor.net/de-at/modelle/b10",
+  "source_date": "2026-12-01",
+  "quote": "Listenpreis: ab € 30.490,-"
+ },
+ {
+  "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
+  "field": "at_list_price_eur",
+  "value": 65699.0,
+  "source_url": "https://www.vw-nutzfahrzeuge.at/modelle/fahrzeugtypen/elektro-kastenwagen",
+  "source_date": "2026-12-14",
+  "quote": "Ab € 65.699,00 inkl. MwSt."
+ },
+ {
+  "config_id": "xpeng.l03-d03v.performance-ultra.awd.bev",
+  "field": "at_list_price_eur",
+  "value": 47600.0,
+  "source_url": "https://store.xpeng.com/at/configurator/L03",
+  "source_date": "2026-12-14",
+  "quote": "AWD Performance Ultra ... € 47.600"
+ },
+ {
+  "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev",
+  "field": "at_list_price_eur",
+  "value": 63400.0,
+  "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n08-franzoesische-eleganz-und-avantgarde-11082025",
+  "source_date": "2025-08-11",
+  "quote": "DS N°8 PALLAS FWD Long Range: ab 63.400 Euro inkl. MWSt."
+ },
+ {
+  "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
+  "field": "at_list_price_eur",
+  "value": 47490.0,
+  "source_url": "https://www.leapmotor.net/de-at/modelle/c10-promax-awd",
+  "source_date": "2026-12-01",
+  "quote": "Katalogpreis: ab € 47.490,-"
+ },
+ {
+  "config_id": "xpeng.l03-d03v.performance.awd.bev",
+  "field": "at_list_price_eur",
+  "value": 42600.0,
+  "source_url": "https://store.xpeng.com/at/configurator/L03",
+  "source_date": "2026-12-14",
+  "quote": "AWD Performance ... € 42.600"
+ }
+]
