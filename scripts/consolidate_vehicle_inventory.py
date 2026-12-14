@@ -4684,7 +4684,7 @@ def r_int_039_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     return stats
 
 
-# -- R-INT-040: derived drivetrain for the Fiat 600e aggregate row (owner 2026-12-14) --
+# -- R-INT-040: Fiat 600e derived drivetrain, Duster MHEV powertrain fix (owner 2026-12-14) --
 # The aggregate BEV row (POP / ICON / LA PRIMA / SPORT, 54 kWh) carries no drivetrain. The
 # three siblings of the same model state FWD in the R-INT-038 fills, so the row follows them;
 # the value is derived, labelled and flagged for research (gap only, never overwrite).
@@ -4692,9 +4692,23 @@ R_INT_040_DRIVETRAIN = {
     "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev": ("FWD", "fiat.600e siblings state FWD"),
 }
 
+# The Dacia Duster "Expression Mild Hybrid 140" row is tagged BEV, but id and variant state a
+# 1.2-litre mild hybrid petrol (103 kW / 140 PS, 1,199 ccm) with a 6-speed manual.
+R_INT_040_POWERTRAIN = {
+    "dacia.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd."
+    "duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.bev":
+        ("MHEV", "Mild Hybrid 140, 1,199 ccm"),
+}
+
+
+def _r_int_040_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
 
 def r_int_040_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
-    stats = {"drivetrain_filled": 0}
+    stats = {"drivetrain_filled": 0, "powertrain_corrected": 0}
     by_id = {c["config_id"]: c for c in inventory["configurations"]}
     for cid, (dt, ev) in R_INT_040_DRIVETRAIN.items():
         c = by_id.get(cid)
@@ -4705,8 +4719,16 @@ def r_int_040_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         c["drivetrain_confidence"] = "derived"
         c["drivetrain_needs_research"] = True
         stats["drivetrain_filled"] += 1
+    for cid, (pt, ev) in R_INT_040_POWERTRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_040_flag(c, "R-INT-040: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
     inventory["summary"]["r_int_040"] = {"present": True, **stats}
-    print("R-INT-040 drivetrains:", stats)
+    print("R-INT-040 drivetrains/powertrains:", stats)
     return stats
 
 
@@ -6761,7 +6783,8 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # powertrain fixes (HEV/ICE/EREV) so mislabelled rows leave the BEV lists.
     r_int_039_integrate(inventory)
 
-    # R-INT-040: derived drivetrain (FWD, gap only) for the Fiat 600e aggregate BEV row.
+    # R-INT-040: derived drivetrain (FWD, gap only) for the Fiat 600e aggregate BEV row, and the
+    # Duster Mild Hybrid 140 powertrain fix (BEV->MHEV).
     r_int_040_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
