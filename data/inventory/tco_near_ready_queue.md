@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **470** · By market: `{'AT': 206, 'DE': 264}` · 1 field away: **327** · 2 fields away: **143**
+Queue entries: **468** · By market: `{'AT': 206, 'DE': 262}` · 1 field away: **325** · 2 fields away: **143**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -317,169 +317,167 @@ Queue entries: **470** · By market: `{'AT': 206, 'DE': 264}` · 1 field away: *
 | 96 | 1 | `de_eur_price` | BMW i7 50 xDrive 335 kW (455 PS) AT | `bmw.i7.50-xdrive-335-kw-455-ps-at.awd.bev` | yes | P1 |
 | 97 | 1 | `de_eur_price` | BMW i7 60 xDrive 400 kW (544 PS) AT | `bmw.i7.60-xdrive-400-kw-544-ps-at.awd.bev` | yes | P1 |
 | 98 | 1 | `de_eur_price` | BMW i7 M70 xDrive 500 kW (680 PS) AT | `bmw.i7.m70-xdrive-500-kw-680-ps-at.awd.bev` | yes | P1 |
-| 99 | 1 | `de_eur_price` | BMW iX1 eDrive20 150 kW (204 PS) 1-Stufen Getriebe | `bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev` | yes | P1 |
-| 100 | 1 | `de_eur_price` | BMW iX1 xDrive30 225 kW (306 PS) 1-Stufen Getriebe | `bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev` | yes | P1 |
-| 101 | 1 | `de_eur_price` | BMW iX2 eDrive20 (BEV, 150 kW/204 PS, 65,2 kWh, 1-Gang, FWD) | `bmw.ix2.edrive20-bev-150-kw-204-ps-65-2-kwh-1-gang-fwd.bev` | yes | P1 |
-| 102 | 1 | `de_eur_price` | BMW iX2 xDrive30 (BEV, 225 kW/306 PS Nenn / 230 kW Boost, 65 kWh, 1-Gang, AWD) | `bmw.ix2.xdrive30-bev-225-kw-306-ps-nenn-230-kw-boost-65-kwh-1-gang-awd.bev` | yes | P1 |
-| 103 | 1 | `de_eur_price` | BMW iX3 40 sDrive (Neue Klasse NA5, MY2026) Standard | `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | yes | P1 |
-| 104 | 1 | `de_eur_price` | BMW iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026) Standard | `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | yes | P1 |
-| 105 | 1 | `de_eur_price` | BMW iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026) Standard | `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | yes | P1 |
-| 106 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 150 kW (204 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
-| 107 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 210 kW (286 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
-| 108 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.awd.bev` | no | P1 |
-| 109 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 250 kW (340 PS) Automatik quattro | `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.awd.bev` | no | P1 |
-| 110 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 185 kW (252 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
-| 111 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 225 kW (306 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
-| 112 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 315 kW (428 PS) Automatik quattro | `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev` | no | P1 |
-| 113 | 1 | `de_eur_price` | Audi e-tron GT Elektro 370 kW (503 PS) Automatik quattro | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev` | no | P1 |
-| 114 | 1 | `consumption_kwh_100km` | Citroen SpaceTourer Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G | `citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev` | no | P1 |
-| 115 | 1 | `consumption_kwh_100km` | Citroen SpaceTourer Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD | `citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev` | no | P1 |
-| 116 | 1 | `gross_vehicle_weight_kg` | Opel Corsa GSE GSE 281 | `opel.corsa.f-seit-2019.gse-gse-281.fwd.bev` | no | P1 |
-| 117 | 1 | `gross_vehicle_weight_kg` | Opel Corsa START Electric e-136 | `opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev` | no | P1 |
-| 118 | 1 | `gross_vehicle_weight_kg` | Opel Corsa START Electric e-156 | `opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev` | no | P1 |
-| 119 | 1 | `gross_vehicle_weight_kg` | Opel Corsa ULTIMATE Electric e-136 | `opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev` | no | P1 |
-| 120 | 1 | `gross_vehicle_weight_kg` | Opel Corsa ULTIMATE Electric e-156 | `opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev` | no | P1 |
-| 121 | 1 | `gross_vehicle_weight_kg` | Opel Mokka GSE GSE 281 | `opel.mokka.b-seit-2020.gse-gse-281.fwd.bev` | no | P1 |
-| 122 | 1 | `gross_vehicle_weight_kg` | Opel Mokka START Electric 156 | `opel.mokka.b-seit-2020.start-electric-156.fwd.bev` | no | P1 |
-| 123 | 1 | `gross_vehicle_weight_kg` | Opel Mokka ULTIMATE Electric 156 | `opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev` | no | P1 |
-| 124 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e 3+1 Elettrica 23,8 kWh | `fiat.500.3-1-elettrica-23-8-kwh.bev` | no | P1 |
-| 125 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e 3+1 Elettrica 42 kWh | `fiat.500.3-1-elettrica-42-kwh.bev` | no | P1 |
-| 126 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Cabrio Elettrica 23,8 kWh | `fiat.500.cabrio-elettrica-23-8-kwh.bev` | no | P1 |
-| 127 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Cabrio Elettrica 42 kWh | `fiat.500.cabrio-elettrica-42-kwh.bev` | no | P1 |
-| 128 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Limousine Elettrica 23,8 kWh | `fiat.500.limousine-elettrica-23-8-kwh.bev` | no | P1 |
-| 129 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Limousine Elettrica 42 kWh | `fiat.500.limousine-elettrica-42-kwh.bev` | no | P1 |
-| 130 | 1 | `consumption_kwh_100km` | Fiat 600 alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh | `fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev` | no | P1 |
-| 131 | 1 | `de_eur_price` | Fiat 600e 600 Elektro ICON | `fiat.600e.600-elektro-icon.bev` | yes | P1 |
-| 132 | 1 | `de_eur_price` | Fiat 600e 600 Elektro POP | `fiat.600e.600-elektro-pop.bev` | yes | P1 |
-| 133 | 1 | `de_eur_price` | Fiat 600e LaPrima | `fiat.600e.laprima.bev` | no | P1 |
-| 134 | 1 | `de_eur_price` | Fiat Grande Panda Elektro POP | `fiat.grande-panda.elektro-pop.bev` | no | P1 |
-| 135 | 1 | `de_eur_price` | Ford E-Tourneo Custom (V710, M1 Passenger up to 9 seats) Standard | `ford.e-tourneo-custom-v710-m1-passenger-up-to-9-seats.standard.rwd.bev` | no | P1 |
-| 136 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P1 |
-| 137 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P1 |
-| 138 | 1 | `de_eur_price` | Ford Explorer EV Style Standard Range 52 kWh RWD (125 kW) | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | no | P1 |
-| 139 | 1 | `de_eur_price` | Ford Explorer EV Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
-| 140 | 1 | `de_eur_price` | Ford Puma Gen-E Black Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
-| 141 | 1 | `de_eur_price` | Ford Puma Gen-E BlueCruise Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
-| 142 | 1 | `de_eur_price` | Ford Puma Gen-E Gen-E (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
-| 143 | 1 | `de_eur_price` | Ford Puma Gen-E Gen-E Premium (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
-| 144 | 1 | `de_eur_price` | Toyota Proace Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD) | `toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev` | no | P1 |
-| 145 | 1 | `de_eur_price` | Toyota Proace Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD) | `toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev` | no | P1 |
-| 146 | 1 | `de_eur_price` | Toyota bZ4X 123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active) | `toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev` | yes | P1 |
-| 147 | 1 | `de_eur_price` | Toyota bZ4X 165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge | `toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev` | yes | P1 |
-| 148 | 1 | `de_eur_price` | Toyota bZ4X 252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu | `toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev` | yes | P1 |
-| 149 | 1 | `de_eur_price` | Nissan Leaf Engage+ | `nissan.leaf.gen3-2026.engage.fwd.my2026.bev` | no | P1 |
-| 150 | 1 | `de_eur_price` | Nissan Townstar Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe) | `nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev` | yes | P1 |
-| 151 | 1 | `consumption_kwh_100km` | Volvo EX40 P5 Long Range (RWD, Facelift 2026) | `volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev` | no | P1 |
-| 152 | 1 | `consumption_kwh_100km` | Volvo EX40 P5 electric (RWD, Facelift 2026) | `volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev` | no | P1 |
-| 153 | 1 | `consumption_kwh_100km` | Volvo EX40 P8 Performance AWD (Facelift 2026) | `volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev` | no | P1 |
-| 154 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh | `cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev` | no | P1 |
-| 155 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh | `cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev` | no | P1 |
-| 156 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh | `cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev` | no | P1 |
-| 157 | 1 | `de_eur_price` | Cupra Born VZ | `cupra.born.vz.bev` | yes | P1 |
-| 158 | 1 | `de_eur_price` | Cupra Born e-Boost (58 kWh) | `cupra.born.e-boost-58-kwh.bev` | no | P1 |
-| 159 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh | `cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev` | no | P1 |
-| 160 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh | `cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev` | no | P1 |
-| 161 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh | `cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev` | no | P1 |
-| 162 | 1 | `de_eur_price` | MG MG4 EV Urban Luxury / Design Edition | `mg.mg4-ev-urban.luxury-design-edition.bev` | no | P1 |
-| 163 | 1 | `de_eur_price` | MG MGS5 EV Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | no | P1 |
-| 164 | 1 | `de_eur_price` | MG MGS5 EV Comfort Standard Range | `mg.mgs5-ev.comfort-standard-range.bev` | no | P1 |
-| 165 | 1 | `de_eur_price` | MG MGS5 EV Luxury Long Range | `mg.mgs5-ev.luxury-long-range.bev` | no | P1 |
-| 166 | 1 | `de_eur_price` | Jeep Avenger Elektro 54 kWh 115 kW (156 PS) | `jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.bev` | no | P1 |
-| 167 | 1 | `de_eur_price` | Jeep Compass Elektro 74 kWh 157 kW (213 PS) | `jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.bev` | no | P1 |
-| 168 | 1 | `de_eur_price` | Jeep Compass Elektro 96 kWh 170 kW (231 PS) FWD | `jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.bev` | no | P1 |
-| 169 | 1 | `de_eur_price` | Jeep Compass Elektro 96 kWh AWD 276 kW (375 PS) | `jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.bev` | no | P1 |
-| 170 | 1 | `de_eur_price` | BYD ATTO 3 Design | `byd.atto-3.design.fwd.bev` | no | P1 |
-| 171 | 1 | `de_eur_price` | BYD Atto 2 Active | `byd.atto-2.active.bev` | no | P1 |
-| 172 | 1 | `de_eur_price` | BYD Atto 2 Standard | `byd.atto-2.standard.bev` | yes | P1 |
-| 173 | 1 | `consumption_kwh_100km` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev` | no | P1 |
-| 174 | 1 | `de_eur_price` | BYD Dolphin Surf Active 30 kWh | `byd.dolphin-surf.active-30-kwh.fwd.bev` | yes | P1 |
-| 175 | 1 | `de_eur_price` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | yes | P1 |
-| 176 | 1 | `de_eur_price` | BYD Dolphin Surf Boost 43.2 kWh | `byd.dolphin-surf.boost-43-2-kwh.fwd.bev` | yes | P1 |
-| 177 | 1 | `de_eur_price` | BYD Dolphin Surf Comfort 43.2 kWh | `byd.dolphin-surf.comfort-43-2-kwh.fwd.bev` | yes | P1 |
-| 178 | 1 | `de_eur_price` | BYD Seal Design (RWD) | `byd.seal.design-rwd.sedan.bev` | no | P1 |
-| 179 | 1 | `de_eur_price` | BYD Seal Excellence (AWD) | `byd.seal.excellence-awd.sedan.bev` | no | P1 |
-| 180 | 1 | `de_eur_price` | BYD Sealion 7 Comfort | `byd.sealion-7.comfort.suv-coupe.bev` | yes | P1 |
-| 181 | 1 | `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.bev` | no | P1 |
-| 182 | 1 | `de_eur_price` | BYD Sealion 7 Excellence | `byd.sealion-7.excellence.suv-coupe.bev` | yes | P1 |
-| 183 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.bev` | no | P1 |
-| 184 | 1 | `de_eur_price` | BYD Tang Standard | `byd.tang.standard.bev` | yes | P1 |
-| 185 | 1 | `de_eur_price` | Leapmotor B10 Design / Long Range 67.1 kWh | `leapmotor.b10.design-long-range-67-1-kwh.bev` | no | P1 |
-| 186 | 1 | `de_eur_price` | Leapmotor B10 Life 56.2 kWh | `leapmotor.b10.life-56-2-kwh.bev` | no | P1 |
-| 187 | 1 | `de_eur_price` | XPeng G9 first generation (pre-facelift) RWD Long Range (AUTONOMIE ETENDUE) | `xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev` | no | P1 |
-| 188 | 1 | `de_eur_price` | XPeng G9L Long Range 2WD 7-seat Ultra | `xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev` | no | P1 |
-| 189 | 1 | `de_eur_price` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.bev` | no | P1 |
-| 190 | 1 | `de_eur_price` | JAECOO 5 BEV Comfort-Line | `jaecoo.5.bev-comfort-line.fwd.bev` | yes | P1 |
-| 191 | 1 | `de_eur_price` | JAECOO 5 BEV Premium-Line | `jaecoo.5.bev-premium-line.fwd.bev` | yes | P1 |
-| 192 | 1 | `de_eur_price` | Rolls-Royce Spectre Black Badge (RR25, ab 11/26) Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | no | P1 |
-| 193 | 1 | `de_eur_price` | Porsche Taycan 4S (340 kW Perf / 380 kW Plus, LC 400/440 kW, AWD, 82,3/97 kWh netto, 1-Gang VA + 2-Gang H | `porsche.taycan.4s-340-kw-perf-380-kw-plus-lc-400-440-kw-awd-82-3-97-kwh-netto-1-gang-va-2-gang-h.my2027.bev` | yes | P1 |
-| 194 | 1 | `de_eur_price` | Porsche Taycan Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA) | `porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev` | yes | P1 |
-| 195 | 1 | `de_eur_price` | Porsche Taycan Basis, Performancebatterie, 300 kW/408 PS, RWD, 82,3 kWh netto, 2-Gang HA) | `porsche.taycan.basis-performancebatterie-300-kw-408-ps-rwd-82-3-kwh-netto-2-gang-ha.my2027.bev` | yes | P1 |
-| 196 | 1 | `de_eur_price` | Porsche Taycan Turbo GT (580 kW/789 PS, LC 760 kW/1034 PS, AWD, 97 kWh netto; Weissach-Paket gleiche Leis | `porsche.taycan.turbo-gt-580-kw-789-ps-lc-760-kw-1034-ps-awd-97-kwh-netto-weissach-paket-gleiche-leis.my2027.bev` | yes | P1 |
-| 197 | 1 | `de_eur_price` | Porsche Taycan Turbo S (570 kW/775 PS, LC 700 kW/952 PS, AWD, 97 kWh netto, 1-Gang VA + 2-Gang HA) | `porsche.taycan.turbo-s-570-kw-775-ps-lc-700-kw-952-ps-awd-97-kwh-netto-1-gang-va-2-gang-ha.my2027.bev` | yes | P1 |
-| 198 | 2 | `de_eur_price`, `consumption_kwh_100km` | Kia EV3 Standard | `kia.ev3.standard.bev` | no | P2 |
-| 199 | 2 | `de_eur_price`, `consumption_kwh_100km` | Peugeot 2008 / E-2008 STYLE ELEKTRO 156 | `peugeot.2008.ii-seit-2020.style-elektro-156.bev` | no | P2 |
-| 200 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 3008 / E-3008 e- 210 GT | `peugeot.3008.e-210-gt.bev` | no | P2 |
-| 201 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) | `peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev` | no | P2 |
-| 202 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 ALLURE Plus Elektromotor 230 Long Range | `peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev` | no | P2 |
-| 203 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 STYLE Elektromotor 210 | `peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev` | no | P2 |
-| 204 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 e- 230 Long Range GT Exclusive | `peugeot.5008.e-230-long-range-gt-exclusive.bev` | no | P2 |
-| 205 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz Sprinter e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD | `mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev` | no | P2 |
-| 206 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz Sprinter e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD | `mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev` | no | P2 |
-| 207 | 2 | `de_eur_price`, `consumption_kwh_100km` | BMW X5 i 60 xDrive (G65, BEV) | `bmw.x5.i-60-xdrive-g65-bev.awd.my2027.bev` | no | P2 |
-| 208 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Audi A6 Avant e-tron performance | `audi.a6.avant-e-tron-performance.bev` | no | P2 |
-| 209 | 2 | `de_eur_price`, `consumption_kwh_100km` | Dacia Spring Expression Electric 45 | `dacia.spring.expression-electric-45.bev` | no | P2 |
-| 210 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | no | P2 |
-| 211 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 / e-C3 YOU Elektro 113 Standard Range | `citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev` | no | P2 |
-| 212 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 / e-C3 YOU Elektro 113 Urban Range | `citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev` | no | P2 |
-| 213 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | no | P2 |
-| 214 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 ë- Standard Range You | `citroen.c3.standard-range-you.bev` | no | P2 |
-| 215 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 Aircross MAX Elektro 113 Extended Range | `citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev` | no | P2 |
-| 216 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Astra Electric GS | `opel.astra.electric-gs.bev` | no | P2 |
-| 217 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Corsa Electric Long Range | `opel.corsa.electric-long-range.bev` | no | P2 |
-| 218 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Grandland Electric Long Range (97 kWh) GS | `opel.grandland.electric-long-range-97-kwh-gs.bev` | no | P2 |
-| 219 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Doblo e- Kastenwagen L1 E-Antrieb 100 kW (e- ) | `fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev` | no | P2 |
-| 220 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda Elektro | `fiat.grande-panda.elektro.my2026.bev` | no | P2 |
-| 221 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda ICON Elektro 44 kWh LFP | `fiat.grande-panda.icon-elektro-44-kwh-lfp.bev` | no | P2 |
-| 222 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda LA PRIMA Elektro 44 kWh LFP | `fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev` | no | P2 |
-| 223 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda POP Elektro 44 kWh LFP | `fiat.grande-panda.pop-elektro-44-kwh-lfp.bev` | no | P2 |
-| 224 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Nissan Leaf 40KWH Leaf 40KWH | `nissan.leaf-40kwh.leaf-40kwh.bev` | no | P2 |
-| 225 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Brabus | `smart.1.brabus.bev` | no | P2 |
-| 226 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Premium | `smart.1.premium.bev` | no | P2 |
-| 227 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Pro+ | `smart.1.pro.bev` | no | P2 |
-| 228 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Pure | `smart.1.pure.bev` | no | P2 |
-| 229 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #3 Pro | `smart.3.pro.rwd.my2026.bev` | no | P2 |
-| 230 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | no | P2 |
-| 231 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P2 |
-| 232 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P2 |
-| 233 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P2 |
-| 234 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | MINI Cooper E Classic Trim | `mini.cooper.e-classic-trim.bev` | no | P2 |
-| 235 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Suzuki Vitara / e Vitara e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | no | P2 |
-| 236 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Suzuki Vitara / e Vitara e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | no | P2 |
-| 237 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P2 |
-| 238 | 2 | `de_eur_price`, `consumption_kwh_100km` | BYD Sealion 7 Design | `byd.sealion-7.design.suv-coupe.bev` | no | P2 |
-| 239 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.bev` | no | P2 |
-| 240 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B05 Life | `leapmotor.b05.life.rwd.my2026.bev` | no | P2 |
-| 241 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P2 |
-| 242 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P2 |
-| 243 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e Cabrio Elettrica 42,2 kWh | `abarth.500e.cabrio-elettrica-42-2-kwh.bev` | no | P2 |
-| 244 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e Hatchback Elettrica 42,2 kWh | `abarth.500e.hatchback-elettrica-42-2-kwh.bev` | no | P2 |
-| 245 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e TURISMO (Cabrio) Elettrica 42,2 kWh | `abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev` | no | P2 |
-| 246 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e TURISMO (Hatchback) Elettrica 42,2 kWh | `abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev` | no | P2 |
-| 247 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 600e COMPETIZIONE Elettrica 54 kWh | `abarth.600e.competizione-elettrica-54-kwh.bev` | no | P2 |
-| 248 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 600e TURISMO Elettrica 54 kWh | `abarth.600e.turismo-elettrica-54-kwh.bev` | no | P2 |
-| 249 | 2 | `de_eur_price`, `consumption_kwh_100km` | Lancia Ypsilon Elettrica 156pk 54 kWh 115 kW (156 pk) | `lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.bev` | no | P2 |
-| 250 | 2 | `de_eur_price`, `consumption_kwh_100km` | Lancia Ypsilon HF Elettrica HF 280pk 54 kWh 207 kW (280 pk) | `lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.bev` | no | P2 |
-| 251 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | no | P2 |
-| 252 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | no | P2 |
-| 253 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rimac Nevera & Nevera R Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | no | P2 |
-| 254 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Alfa Romeo Junior Elettrica 115 kW (156 PS) | `alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev` | no | P2 |
-| 255 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Alfa Romeo Junior Elettrica 280 Veloce 207 kW (280 PS) | `alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev` | no | P2 |
-| 256 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS 3 E-TENSE 115 kW (156 PS) 54 kWh | `ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.bev` | no | P2 |
-| 257 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°4 E-TENSE (Motorleistung nicht ausgewiesen) | `ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.bev` | no | P2 |
-| 258 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE AWD LONG RANGE 257 kW (350 PS) | `ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev` | no | P2 |
-| 259 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE FWD 169 kW (230 PS) | `ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev` | no | P2 |
-| 260 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE FWD LONG RANGE 180 kW (245 PS) | `ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.bev` | no | P2 |
-| 261 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.bev` | no | P2 |
-| 262 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev` | no | P2 |
-| 263 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev` | no | P2 |
-| 264 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Forthing 5er 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | no | P2 |
+| 99 | 1 | `de_eur_price` | BMW iX2 eDrive20 (BEV, 150 kW/204 PS, 65,2 kWh, 1-Gang, FWD) | `bmw.ix2.edrive20-bev-150-kw-204-ps-65-2-kwh-1-gang-fwd.bev` | yes | P1 |
+| 100 | 1 | `de_eur_price` | BMW iX2 xDrive30 (BEV, 225 kW/306 PS Nenn / 230 kW Boost, 65 kWh, 1-Gang, AWD) | `bmw.ix2.xdrive30-bev-225-kw-306-ps-nenn-230-kw-boost-65-kwh-1-gang-awd.bev` | yes | P1 |
+| 101 | 1 | `de_eur_price` | BMW iX3 40 sDrive (Neue Klasse NA5, MY2026) Standard | `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | yes | P1 |
+| 102 | 1 | `de_eur_price` | BMW iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026) Standard | `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | yes | P1 |
+| 103 | 1 | `de_eur_price` | BMW iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026) Standard | `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | yes | P1 |
+| 104 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 150 kW (204 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
+| 105 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 210 kW (286 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
+| 106 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.awd.bev` | no | P1 |
+| 107 | 1 | `de_eur_price` | Audi Q4 e-tron Elektro 250 kW (340 PS) Automatik quattro | `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.awd.bev` | no | P1 |
+| 108 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 185 kW (252 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
+| 109 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 225 kW (306 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev` | no | P1 |
+| 110 | 1 | `de_eur_price` | Audi Q6 e-tron Elektro 315 kW (428 PS) Automatik quattro | `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev` | no | P1 |
+| 111 | 1 | `de_eur_price` | Audi e-tron GT Elektro 370 kW (503 PS) Automatik quattro | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev` | no | P1 |
+| 112 | 1 | `consumption_kwh_100km` | Citroen SpaceTourer Citroën ë-Jumpy/ë- 100 kW/136 PS Long Range (BEV, 69 kWh nutzbar / 75 kWh brutto, FWD, 1-G | `citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-long-range-bev-69-kwh-nutzbar-75-kwh-brutto-fwd-1-g.bev` | no | P1 |
+| 113 | 1 | `consumption_kwh_100km` | Citroen SpaceTourer Citroën ë-Jumpy/ë- 100 kW/136 PS Standard Range (BEV, 42 kWh nutzbar / 49 kWh brutto, FWD | `citroen.spacetourer.citro-n-jumpy-100-kw-136-ps-standard-range-bev-42-kwh-nutzbar-49-kwh-brutto-fwd.bev` | no | P1 |
+| 114 | 1 | `gross_vehicle_weight_kg` | Opel Corsa GSE GSE 281 | `opel.corsa.f-seit-2019.gse-gse-281.fwd.bev` | no | P1 |
+| 115 | 1 | `gross_vehicle_weight_kg` | Opel Corsa START Electric e-136 | `opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev` | no | P1 |
+| 116 | 1 | `gross_vehicle_weight_kg` | Opel Corsa START Electric e-156 | `opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev` | no | P1 |
+| 117 | 1 | `gross_vehicle_weight_kg` | Opel Corsa ULTIMATE Electric e-136 | `opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev` | no | P1 |
+| 118 | 1 | `gross_vehicle_weight_kg` | Opel Corsa ULTIMATE Electric e-156 | `opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev` | no | P1 |
+| 119 | 1 | `gross_vehicle_weight_kg` | Opel Mokka GSE GSE 281 | `opel.mokka.b-seit-2020.gse-gse-281.fwd.bev` | no | P1 |
+| 120 | 1 | `gross_vehicle_weight_kg` | Opel Mokka START Electric 156 | `opel.mokka.b-seit-2020.start-electric-156.fwd.bev` | no | P1 |
+| 121 | 1 | `gross_vehicle_weight_kg` | Opel Mokka ULTIMATE Electric 156 | `opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev` | no | P1 |
+| 122 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e 3+1 Elettrica 23,8 kWh | `fiat.500.3-1-elettrica-23-8-kwh.bev` | no | P1 |
+| 123 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e 3+1 Elettrica 42 kWh | `fiat.500.3-1-elettrica-42-kwh.bev` | no | P1 |
+| 124 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Cabrio Elettrica 23,8 kWh | `fiat.500.cabrio-elettrica-23-8-kwh.bev` | no | P1 |
+| 125 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Cabrio Elettrica 42 kWh | `fiat.500.cabrio-elettrica-42-kwh.bev` | no | P1 |
+| 126 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Limousine Elettrica 23,8 kWh | `fiat.500.limousine-elettrica-23-8-kwh.bev` | no | P1 |
+| 127 | 1 | `consumption_kwh_100km` | Fiat 500 / 500e Limousine Elettrica 42 kWh | `fiat.500.limousine-elettrica-42-kwh.bev` | no | P1 |
+| 128 | 1 | `consumption_kwh_100km` | Fiat 600 alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh | `fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev` | no | P1 |
+| 129 | 1 | `de_eur_price` | Fiat 600e 600 Elektro ICON | `fiat.600e.600-elektro-icon.bev` | yes | P1 |
+| 130 | 1 | `de_eur_price` | Fiat 600e 600 Elektro POP | `fiat.600e.600-elektro-pop.bev` | yes | P1 |
+| 131 | 1 | `de_eur_price` | Fiat 600e LaPrima | `fiat.600e.laprima.bev` | no | P1 |
+| 132 | 1 | `de_eur_price` | Fiat Grande Panda Elektro POP | `fiat.grande-panda.elektro-pop.bev` | no | P1 |
+| 133 | 1 | `de_eur_price` | Ford E-Tourneo Custom (V710, M1 Passenger up to 9 seats) Standard | `ford.e-tourneo-custom-v710-m1-passenger-up-to-9-seats.standard.rwd.bev` | no | P1 |
+| 134 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P1 |
+| 135 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P1 |
+| 136 | 1 | `de_eur_price` | Ford Explorer EV Style Standard Range 52 kWh RWD (125 kW) | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | no | P1 |
+| 137 | 1 | `de_eur_price` | Ford Explorer EV Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
+| 138 | 1 | `de_eur_price` | Ford Puma Gen-E Black Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
+| 139 | 1 | `de_eur_price` | Ford Puma Gen-E BlueCruise Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
+| 140 | 1 | `de_eur_price` | Ford Puma Gen-E Gen-E (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
+| 141 | 1 | `de_eur_price` | Ford Puma Gen-E Gen-E Premium (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev` | no | P1 |
+| 142 | 1 | `de_eur_price` | Toyota Proace Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD) | `toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev` | no | P1 |
+| 143 | 1 | `de_eur_price` | Toyota Proace Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD) | `toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev` | no | P1 |
+| 144 | 1 | `de_eur_price` | Toyota bZ4X 123 kW/167 PS (BEV, 58 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active) | `toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev` | yes | P1 |
+| 145 | 1 | `de_eur_price` | Toyota bZ4X 165 kW/224 PS (BEV, 73 kWh brutto, FWD, 1-stufiges Reduktionsgetriebe, Active Drive/Lounge | `toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev` | yes | P1 |
+| 146 | 1 | `de_eur_price` | Toyota bZ4X 252 kW/343 PS AWD (BEV, 73 kWh brutto, E-Motor vorn 165 kW + hinten 88 kW, 1-stufiges Redu | `toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev` | yes | P1 |
+| 147 | 1 | `de_eur_price` | Nissan Leaf Engage+ | `nissan.leaf.gen3-2026.engage.fwd.my2026.bev` | no | P1 |
+| 148 | 1 | `de_eur_price` | Nissan Townstar Kombi/Evalia EV 45 kWh (90 kW/122 PS, BEV, 44 kWh nutzbar, FWD, 1-Gang-Reduktionsgetriebe) | `nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev` | yes | P1 |
+| 149 | 1 | `consumption_kwh_100km` | Volvo EX40 P5 Long Range (RWD, Facelift 2026) | `volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev` | no | P1 |
+| 150 | 1 | `consumption_kwh_100km` | Volvo EX40 P5 electric (RWD, Facelift 2026) | `volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev` | no | P1 |
+| 151 | 1 | `consumption_kwh_100km` | Volvo EX40 P8 Performance AWD (Facelift 2026) | `volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev` | no | P1 |
+| 152 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh | `cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev` | no | P1 |
+| 153 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh | `cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev` | no | P1 |
+| 154 | 1 | `de_eur_price` | Cupra Born Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh | `cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev` | no | P1 |
+| 155 | 1 | `de_eur_price` | Cupra Born VZ | `cupra.born.vz.bev` | yes | P1 |
+| 156 | 1 | `de_eur_price` | Cupra Born e-Boost (58 kWh) | `cupra.born.e-boost-58-kwh.bev` | no | P1 |
+| 157 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh | `cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev` | no | P1 |
+| 158 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh | `cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev` | no | P1 |
+| 159 | 1 | `de_eur_price` | Cupra Tavascan Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh | `cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev` | no | P1 |
+| 160 | 1 | `de_eur_price` | MG MG4 EV Urban Luxury / Design Edition | `mg.mg4-ev-urban.luxury-design-edition.bev` | no | P1 |
+| 161 | 1 | `de_eur_price` | MG MGS5 EV Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | no | P1 |
+| 162 | 1 | `de_eur_price` | MG MGS5 EV Comfort Standard Range | `mg.mgs5-ev.comfort-standard-range.bev` | no | P1 |
+| 163 | 1 | `de_eur_price` | MG MGS5 EV Luxury Long Range | `mg.mgs5-ev.luxury-long-range.bev` | no | P1 |
+| 164 | 1 | `de_eur_price` | Jeep Avenger Elektro 54 kWh 115 kW (156 PS) | `jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.bev` | no | P1 |
+| 165 | 1 | `de_eur_price` | Jeep Compass Elektro 74 kWh 157 kW (213 PS) | `jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.bev` | no | P1 |
+| 166 | 1 | `de_eur_price` | Jeep Compass Elektro 96 kWh 170 kW (231 PS) FWD | `jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.bev` | no | P1 |
+| 167 | 1 | `de_eur_price` | Jeep Compass Elektro 96 kWh AWD 276 kW (375 PS) | `jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.bev` | no | P1 |
+| 168 | 1 | `de_eur_price` | BYD ATTO 3 Design | `byd.atto-3.design.fwd.bev` | no | P1 |
+| 169 | 1 | `de_eur_price` | BYD Atto 2 Active | `byd.atto-2.active.bev` | no | P1 |
+| 170 | 1 | `de_eur_price` | BYD Atto 2 Standard | `byd.atto-2.standard.bev` | yes | P1 |
+| 171 | 1 | `consumption_kwh_100km` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev` | no | P1 |
+| 172 | 1 | `de_eur_price` | BYD Dolphin Surf Active 30 kWh | `byd.dolphin-surf.active-30-kwh.fwd.bev` | yes | P1 |
+| 173 | 1 | `de_eur_price` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | yes | P1 |
+| 174 | 1 | `de_eur_price` | BYD Dolphin Surf Boost 43.2 kWh | `byd.dolphin-surf.boost-43-2-kwh.fwd.bev` | yes | P1 |
+| 175 | 1 | `de_eur_price` | BYD Dolphin Surf Comfort 43.2 kWh | `byd.dolphin-surf.comfort-43-2-kwh.fwd.bev` | yes | P1 |
+| 176 | 1 | `de_eur_price` | BYD Seal Design (RWD) | `byd.seal.design-rwd.sedan.bev` | no | P1 |
+| 177 | 1 | `de_eur_price` | BYD Seal Excellence (AWD) | `byd.seal.excellence-awd.sedan.bev` | no | P1 |
+| 178 | 1 | `de_eur_price` | BYD Sealion 7 Comfort | `byd.sealion-7.comfort.suv-coupe.bev` | yes | P1 |
+| 179 | 1 | `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.bev` | no | P1 |
+| 180 | 1 | `de_eur_price` | BYD Sealion 7 Excellence | `byd.sealion-7.excellence.suv-coupe.bev` | yes | P1 |
+| 181 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.bev` | no | P1 |
+| 182 | 1 | `de_eur_price` | BYD Tang Standard | `byd.tang.standard.bev` | yes | P1 |
+| 183 | 1 | `de_eur_price` | Leapmotor B10 Design / Long Range 67.1 kWh | `leapmotor.b10.design-long-range-67-1-kwh.bev` | no | P1 |
+| 184 | 1 | `de_eur_price` | Leapmotor B10 Life 56.2 kWh | `leapmotor.b10.life-56-2-kwh.bev` | no | P1 |
+| 185 | 1 | `de_eur_price` | XPeng G9 first generation (pre-facelift) RWD Long Range (AUTONOMIE ETENDUE) | `xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev` | no | P1 |
+| 186 | 1 | `de_eur_price` | XPeng G9L Long Range 2WD 7-seat Ultra | `xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev` | no | P1 |
+| 187 | 1 | `de_eur_price` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.bev` | no | P1 |
+| 188 | 1 | `de_eur_price` | JAECOO 5 BEV Comfort-Line | `jaecoo.5.bev-comfort-line.fwd.bev` | yes | P1 |
+| 189 | 1 | `de_eur_price` | JAECOO 5 BEV Premium-Line | `jaecoo.5.bev-premium-line.fwd.bev` | yes | P1 |
+| 190 | 1 | `de_eur_price` | Rolls-Royce Spectre Black Badge (RR25, ab 11/26) Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | no | P1 |
+| 191 | 1 | `de_eur_price` | Porsche Taycan 4S (340 kW Perf / 380 kW Plus, LC 400/440 kW, AWD, 82,3/97 kWh netto, 1-Gang VA + 2-Gang H | `porsche.taycan.4s-340-kw-perf-380-kw-plus-lc-400-440-kw-awd-82-3-97-kwh-netto-1-gang-va-2-gang-h.my2027.bev` | yes | P1 |
+| 192 | 1 | `de_eur_price` | Porsche Taycan Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA) | `porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev` | yes | P1 |
+| 193 | 1 | `de_eur_price` | Porsche Taycan Basis, Performancebatterie, 300 kW/408 PS, RWD, 82,3 kWh netto, 2-Gang HA) | `porsche.taycan.basis-performancebatterie-300-kw-408-ps-rwd-82-3-kwh-netto-2-gang-ha.my2027.bev` | yes | P1 |
+| 194 | 1 | `de_eur_price` | Porsche Taycan Turbo GT (580 kW/789 PS, LC 760 kW/1034 PS, AWD, 97 kWh netto; Weissach-Paket gleiche Leis | `porsche.taycan.turbo-gt-580-kw-789-ps-lc-760-kw-1034-ps-awd-97-kwh-netto-weissach-paket-gleiche-leis.my2027.bev` | yes | P1 |
+| 195 | 1 | `de_eur_price` | Porsche Taycan Turbo S (570 kW/775 PS, LC 700 kW/952 PS, AWD, 97 kWh netto, 1-Gang VA + 2-Gang HA) | `porsche.taycan.turbo-s-570-kw-775-ps-lc-700-kw-952-ps-awd-97-kwh-netto-1-gang-va-2-gang-ha.my2027.bev` | yes | P1 |
+| 196 | 2 | `de_eur_price`, `consumption_kwh_100km` | Kia EV3 Standard | `kia.ev3.standard.bev` | no | P2 |
+| 197 | 2 | `de_eur_price`, `consumption_kwh_100km` | Peugeot 2008 / E-2008 STYLE ELEKTRO 156 | `peugeot.2008.ii-seit-2020.style-elektro-156.bev` | no | P2 |
+| 198 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 3008 / E-3008 e- 210 GT | `peugeot.3008.e-210-gt.bev` | no | P2 |
+| 199 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) | `peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev` | no | P2 |
+| 200 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 ALLURE Plus Elektromotor 230 Long Range | `peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev` | no | P2 |
+| 201 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 STYLE Elektromotor 210 | `peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev` | no | P2 |
+| 202 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 e- 230 Long Range GT Exclusive | `peugeot.5008.e-230-long-range-gt-exclusive.bev` | no | P2 |
+| 203 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz Sprinter e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD | `mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev` | no | P2 |
+| 204 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz Sprinter e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD | `mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev` | no | P2 |
+| 205 | 2 | `de_eur_price`, `consumption_kwh_100km` | BMW X5 i 60 xDrive (G65, BEV) | `bmw.x5.i-60-xdrive-g65-bev.awd.my2027.bev` | no | P2 |
+| 206 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Audi A6 Avant e-tron performance | `audi.a6.avant-e-tron-performance.bev` | no | P2 |
+| 207 | 2 | `de_eur_price`, `consumption_kwh_100km` | Dacia Spring Expression Electric 45 | `dacia.spring.expression-electric-45.bev` | no | P2 |
+| 208 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | no | P2 |
+| 209 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 / e-C3 YOU Elektro 113 Standard Range | `citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev` | no | P2 |
+| 210 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 / e-C3 YOU Elektro 113 Urban Range | `citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev` | no | P2 |
+| 211 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | no | P2 |
+| 212 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Citroen C3 / e-C3 ë- Standard Range You | `citroen.c3.standard-range-you.bev` | no | P2 |
+| 213 | 2 | `de_eur_price`, `consumption_kwh_100km` | Citroen C3 Aircross MAX Elektro 113 Extended Range | `citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev` | no | P2 |
+| 214 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Astra Electric GS | `opel.astra.electric-gs.bev` | no | P2 |
+| 215 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Corsa Electric Long Range | `opel.corsa.electric-long-range.bev` | no | P2 |
+| 216 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Opel Grandland Electric Long Range (97 kWh) GS | `opel.grandland.electric-long-range-97-kwh-gs.bev` | no | P2 |
+| 217 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Doblo e- Kastenwagen L1 E-Antrieb 100 kW (e- ) | `fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev` | no | P2 |
+| 218 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda Elektro | `fiat.grande-panda.elektro.my2026.bev` | no | P2 |
+| 219 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda ICON Elektro 44 kWh LFP | `fiat.grande-panda.icon-elektro-44-kwh-lfp.bev` | no | P2 |
+| 220 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda LA PRIMA Elektro 44 kWh LFP | `fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev` | no | P2 |
+| 221 | 2 | `de_eur_price`, `consumption_kwh_100km` | Fiat Grande Panda POP Elektro 44 kWh LFP | `fiat.grande-panda.pop-elektro-44-kwh-lfp.bev` | no | P2 |
+| 222 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Nissan Leaf 40KWH Leaf 40KWH | `nissan.leaf-40kwh.leaf-40kwh.bev` | no | P2 |
+| 223 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Brabus | `smart.1.brabus.bev` | no | P2 |
+| 224 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Premium | `smart.1.premium.bev` | no | P2 |
+| 225 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Pro+ | `smart.1.pro.bev` | no | P2 |
+| 226 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #1 Pure | `smart.1.pure.bev` | no | P2 |
+| 227 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #3 Pro | `smart.3.pro.rwd.my2026.bev` | no | P2 |
+| 228 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | no | P2 |
+| 229 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P2 |
+| 230 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P2 |
+| 231 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P2 |
+| 232 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | MINI Cooper E Classic Trim | `mini.cooper.e-classic-trim.bev` | no | P2 |
+| 233 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Suzuki Vitara / e Vitara e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | no | P2 |
+| 234 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Suzuki Vitara / e Vitara e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | no | P2 |
+| 235 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P2 |
+| 236 | 2 | `de_eur_price`, `consumption_kwh_100km` | BYD Sealion 7 Design | `byd.sealion-7.design.suv-coupe.bev` | no | P2 |
+| 237 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.bev` | no | P2 |
+| 238 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B05 Life | `leapmotor.b05.life.rwd.my2026.bev` | no | P2 |
+| 239 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P2 |
+| 240 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P2 |
+| 241 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e Cabrio Elettrica 42,2 kWh | `abarth.500e.cabrio-elettrica-42-2-kwh.bev` | no | P2 |
+| 242 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e Hatchback Elettrica 42,2 kWh | `abarth.500e.hatchback-elettrica-42-2-kwh.bev` | no | P2 |
+| 243 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e TURISMO (Cabrio) Elettrica 42,2 kWh | `abarth.500e.turismo-cabrio-elettrica-42-2-kwh.bev` | no | P2 |
+| 244 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 500e TURISMO (Hatchback) Elettrica 42,2 kWh | `abarth.500e.turismo-hatchback-elettrica-42-2-kwh.bev` | no | P2 |
+| 245 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 600e COMPETIZIONE Elettrica 54 kWh | `abarth.600e.competizione-elettrica-54-kwh.bev` | no | P2 |
+| 246 | 2 | `de_eur_price`, `consumption_kwh_100km` | Abarth 600e TURISMO Elettrica 54 kWh | `abarth.600e.turismo-elettrica-54-kwh.bev` | no | P2 |
+| 247 | 2 | `de_eur_price`, `consumption_kwh_100km` | Lancia Ypsilon Elettrica 156pk 54 kWh 115 kW (156 pk) | `lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.bev` | no | P2 |
+| 248 | 2 | `de_eur_price`, `consumption_kwh_100km` | Lancia Ypsilon HF Elettrica HF 280pk 54 kWh 207 kW (280 pk) | `lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.bev` | no | P2 |
+| 249 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | no | P2 |
+| 250 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | no | P2 |
+| 251 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rimac Nevera & Nevera R Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | no | P2 |
+| 252 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Alfa Romeo Junior Elettrica 115 kW (156 PS) | `alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev` | no | P2 |
+| 253 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Alfa Romeo Junior Elettrica 280 Veloce 207 kW (280 PS) | `alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev` | no | P2 |
+| 254 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS 3 E-TENSE 115 kW (156 PS) 54 kWh | `ds-automobiles.ds-3.e-tense-115-kw-156-ps-54-kwh.fwd.bev` | no | P2 |
+| 255 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°4 E-TENSE (Motorleistung nicht ausgewiesen) | `ds-automobiles.ds-n-4.e-tense-motorleistung-nicht-ausgewiesen.fwd.bev` | no | P2 |
+| 256 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE AWD LONG RANGE 257 kW (350 PS) | `ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev` | no | P2 |
+| 257 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE FWD 169 kW (230 PS) | `ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev` | no | P2 |
+| 258 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°7 E-TENSE FWD LONG RANGE 180 kW (245 PS) | `ds-automobiles.ds-n-7.e-tense-fwd-long-range-180-kw-245-ps.bev` | no | P2 |
+| 259 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE AWD LONG RANGE 257 kW (350 PS) 97,2 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.bev` | no | P2 |
+| 260 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE FWD 169 kW (230 PS) 73,7 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev` | no | P2 |
+| 261 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | DS Automobiles DS N°8 E-TENSE FWD LONG RANGE 180 kW (245 PS) 97,2 kWh (netto) | `ds-automobiles.ds-n-8.e-tense-fwd-long-range-180-kw-245-ps-97-2-kwh-netto.bev` | no | P2 |
+| 262 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Forthing 5er 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | no | P2 |

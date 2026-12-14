@@ -302,7 +302,7 @@ class RInt034(unittest.TestCase):
         self.assertEqual(s.get("created"), 7)
         self.assertEqual(s.get("not_sold_new"), 8)
         self.assertEqual(s.get("pre_existing_ids_lost"), 0)
-        self.assertEqual(len(self.inv["configurations"]), 1803)
+        self.assertEqual(len(self.inv["configurations"]), 1801)  # R-INT-035 folded 2 iX1 duplicates
 
     def test_json_and_sqlite_agree_and_tesla_baseline_intact(self):
         conn = sqlite3.connect(f"file:{DB.as_posix()}?mode=ro", uri=True)

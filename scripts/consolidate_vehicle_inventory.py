@@ -4264,6 +4264,75 @@ def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
     return label + " recorded" + (" (historical)" if kind == "historical" else "")
 
 
+
+# -- R-INT-035: BMW BEV generation / model-year identity (owner 2026-12-14) ------------
+# Pilot rule: fill the best available value, labelled. Generations come from the BMW
+# chassis code (or the facelift note in the config id); model_year is the year of the
+# current AT price list (2026-11) the config's live price comes from. Every filled value
+# is derived, never official, and is flagged needs_research. Existing values are kept.
+R_INT_035_GENERATION = (
+    ("bmw.i4.", "G26"),
+    ("bmw.i5.", "G60"),
+    ("bmw.i7.", "G70"),
+    ("bmw.ix.", "I20"),
+    ("bmw.ix1.", "U11"),
+    ("bmw.ix2.", "U10"),
+    ("bmw.ix3-", "NA5"),
+    ("bmw.x5.i-60", "G65"),
+)
+R_INT_035_FOLDS = (
+    ("bmw.ix1.u11.edrive20.bev", ["bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev"]),
+    ("bmw.ix1.u11.xdrive30.bev", ["bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev"]),
+)
+R_INT_035_HISTORICAL = ("bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift",)
+
+
+def r_int_035_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"generation_filled": 0, "model_year_filled": 0, "folded": 0, "historical": 0}
+    for keep_id, merged in R_INT_035_FOLDS:
+        ids = {c["config_id"] for c in inventory["configurations"]}
+        if keep_id in ids and all(m in ids for m in merged):
+            r_int_031_fold(inventory, keep_id, merged)
+            stats["folded"] += len(merged)
+    for c in inventory["configurations"]:
+        cid = c["config_id"]
+        if c.get("make_slug") != "bmw" or c.get("powertrain") != "BEV":
+            continue
+        nrf = c.setdefault("needs_research_fields", [])
+        if any(cid.startswith(h) for h in R_INT_035_HISTORICAL):
+            if c.get("market_status") is None:
+                c["market_status"] = "historical"
+                c["market_status_reason"] = ("R-INT-035: pre-facelift iX (until 03/2025); "
+                                             "not in the current AT price list")
+                stats["historical"] += 1
+        if not c.get("generation"):
+            gen = next((g for pre, g in R_INT_035_GENERATION if cid.startswith(pre)), None)
+            if gen:
+                c["generation"] = gen
+                c["generation_provenance"] = "derived:R-INT-035:bmw_chassis_code"
+                c["generation_confidence"] = "derived"
+                if "generation" not in nrf:
+                    nrf.append("generation")
+                stats["generation_filled"] += 1
+        if not c.get("model_year"):
+            # live = what the calculator would prefill (production rule, shadow_pack)
+            from shadow_pack import list_price_basis as _lpb
+            live = [m for m in c.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and str(m.get("price_date") or "").startswith("2026")
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
+            if live:
+                c["model_year"] = 2026
+                c["model_year_provenance"] = "derived:R-INT-035:current_at_price_list_2026"
+                c["model_year_confidence"] = "derived"
+                if "model_year" not in nrf:
+                    nrf.append("model_year")
+                stats["model_year_filled"] += 1
+    inventory["summary"]["r_int_035"] = {"present": True, **stats}
+    print("R-INT-035 BMW identity:", stats)
+    return stats
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6296,6 +6365,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # (accepted list/from prices, observed-only and DE-only values, not-sold-new
     # statuses); existing values are never overwritten.
     r_int_034_integrate(inventory)
+
+    # R-INT-035: BMW BEV generation / model-year identity (derived, labelled) and the
+    # two duplicate iX1 rows folded into their U11 survivors.
+    r_int_035_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as
