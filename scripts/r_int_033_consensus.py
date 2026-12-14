@@ -21,6 +21,7 @@ import re
 import unicodedata
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parents[1]
 INPUTS = Path(r"C:\Users\Architekt\Documents\GitHub\Projects\_worktrees\carautopsy\derive-inputs")
@@ -44,8 +45,10 @@ CLASS_RANK = {"A": 0, "B": 1, "C": 2, "D": 3}
 # hidden/zero-width Unicode that breaks json parsing (work-order instruction)
 INVISIBLE = "\u200b\u200c\u200d\ufeff\u200e\u200f\u2060\u2061\u2062\u2063\u00ad"
 
+# stock/inventory, marketplace and dealer pages are never a price source (task fix 3)
 DEALER_MARKERS = ("autoscout", "autouncle", "gebrauchtwagen", "marktplatz",
-                  "bodner.", "laendleauto", "mobile.de", "willhaben", "kaernten")
+                  "bodner.", "laendleauto", "mobile.de", "willhaben", "kaernten",
+                  "/inventory", "/shop/details", "boerse", "b\u00f6rse", "/angebote/")
 OFFICIAL_AT = ("ford.at", "bmw.at", "volkswagen.at", "kia.com/at", "skoda.at",
                "jeep.at", "opel.at", "volvocars.com/at", "toyota.at",
                "mercedes-benz.at", "porsche.at", "porsche.com/de-at", "audi.at",
@@ -82,6 +85,27 @@ def url_is_offer_page(url: Any) -> bool:
         return False
     u = str(url).strip().lower()
     return ("/angebote" in u or "aktionen" in u or "/d/" in u)
+
+
+def real_url(url: Any) -> bool:
+    """A real http(s) source URL - not '', 'NOT_FOUND', null or a bare word."""
+    if not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not u or u.upper() == "NOT_FOUND":
+        return False
+    return u.lower().startswith(("http://", "https://"))
+
+
+def is_bare_domain(url: Any) -> bool:
+    """https://www.toyota.at (path '' or '/') can never carry a list price."""
+    if not real_url(url):
+        return False
+    try:
+        parts = urlsplit(str(url).strip())
+    except ValueError:
+        return False
+    return parts.path in ("", "/") and not parts.query
 
 
 def strip_invisible(text: str) -> str:
@@ -462,7 +486,16 @@ def extract_candidates(entry: dict[str, Any]) -> dict[str, list[dict[str, Any]]]
         cls = classify_url(url)
         cand = {"value": val, "cls": cls, "url": (url if isinstance(url, str) else None),
                 "date": value_date(v, row), "quote": v.get("quote"),
-                "label": v.get("label"), "row_key": entry["key"], "exact": True}
+                "label": v.get("label"), "row_key": entry["key"], "exact": True,
+                "bare_domain": is_bare_domain(url)}
+        if kind == "price":
+            cand["row_text"] = norm_text(
+                str(row.get("trim") or "") + " " + str(row.get("engine") or "") + " "
+                + str(row.get("model") or "") + " " + str(row.get("notes") or ""))
+            cand["line_text"] = norm_text(
+                str(v.get("quote") or "") + " " + str(v.get("label") or "") + " "
+                + ("" if is_lumped(str(row.get("trim") or ""))
+                   else str(row.get("trim") or "")))
         if isinstance(val, (int, float)):
             cand["value"] = float(val)
         out[kind].append(cand)
@@ -477,7 +510,16 @@ def _price_cand(value: float, entry: dict[str, Any], url: str | None, quote: str
     cls = classify_url(url)
     return {"value": float(value), "cls": cls, "url": url, "quote": quote,
             "label": None, "date": value_date({}, row), "row_key": entry["key"],
-            "trim": trim, "kw": kw, "kwh": kwh, "exact": exact}
+            "trim": trim, "kw": kw, "kwh": kwh, "exact": exact,
+            "bare_domain": is_bare_domain(url),
+            "row_text": norm_text(str(row.get("trim") or "") + " "
+                                  + str(row.get("engine") or "") + " "
+                                  + str(row.get("model") or "") + " "
+                                  + str(row.get("notes") or "")),
+            # what the price itself names: a lumped trim list names no single line
+            "line_text": norm_text(str(quote) + " " + str(trim or "") + " "
+                                   + ("" if is_lumped(str(row.get("trim") or ""))
+                                      else str(row.get("trim") or "")))}
 
 
 def _eur_in(text: str, pattern: str) -> float | None:
@@ -846,21 +888,30 @@ def pick_best(cands: list[dict[str, Any]], kind: str) -> tuple[dict[str, Any] | 
             vals.append((v, c, note))
     if not vals:
         return None, "", []
-    # consensus: any two candidates within 2 %
+    # consensus: two INDEPENDENT research rows (distinct row_key) within 2 %
     for i in range(len(vals)):
         for j in range(i + 1, len(vals)):
-            if within_2pct(vals[i][0], vals[j][0]):
-                best = min((vals[i], vals[j]), key=lambda t: (CLASS_RANK[t[1]["cls"]],))
-                v, c, note = best[0], best[1], best[2]
-                c = dict(c)
-                if note:
-                    c["quote"] = (str(c.get("quote") or "") + " | " + note).strip(" |")
-                return c, "secondary", []
+            if not within_2pct(vals[i][0], vals[j][0]):
+                continue
+            if vals[i][1]["row_key"] == vals[j][1]["row_key"]:
+                continue
+            pair = (vals[i], vals[j])
+            best = min(pair, key=lambda t: (CLASS_RANK[t[1]["cls"]],))
+            v, c, note = best[0], best[1], best[2]
+            c = dict(c)
+            # a settled value needs at least one real http(s) URL among the agreeing rows
+            c["consensus"] = True
+            c["pair_has_url"] = any(real_url(x[1].get("url")) for x in pair)
+            c["has_url"] = real_url(c.get("url"))
+            if note:
+                c["quote"] = (str(c.get("quote") or "") + " | " + note).strip(" |")
+            return c, "secondary", []
     # no consensus: best class wins (earlier file breaks class ties)
     vals.sort(key=lambda t: (CLASS_RANK[t[1]["cls"]], t[1]["row_key"]))
     v, c, note = vals[0]
+    c = dict(c)
+    c["has_url"] = real_url(c.get("url"))
     if note:
-        c = dict(c)
         c["quote"] = (str(c.get("quote") or "") + " | " + note).strip(" |")
     conflicts = [{"value": vv, "cls": cc["cls"], "row_key": cc["row_key"], "url": cc.get("url")}
                  for vv, cc, _ in vals[1:]]
@@ -1128,6 +1179,56 @@ HISTORICAL = {
 
 SIBLING_FIELDS = ("W", "G", "C")          # 30-min power gets no sibling fallback
 
+# fix 2: no from ("ab") price on old model years or ended generations
+OLD_GEN_MARKERS = ("gen1-2021", "model-period-01-2025-04-2026", "vorfacelift",
+                   "run-out", "auslau")          # 'auslau' covers the truncated 'auslauf'
+
+
+def old_generation(cfg: dict[str, Any]) -> str | None:
+    """Reason string when the config is an old model year / ended generation."""
+    my = cfg["row"].get("model_year")
+    try:
+        if my is not None and int(my) <= 2024:
+            return f"model year {int(my)}"
+    except (TypeError, ValueError):
+        pass
+    blob = (cfg["config_id"] + " " + str(cfg["variant"] or "")).lower()
+    for marker in OLD_GEN_MARKERS:
+        if marker in blob:
+            return marker
+    return None
+
+
+# fix 5: separate performance lines never inherit a base "ab" price
+PERF_WORDS = ("gti", "rs", "m70", "turbo", "gts", "amg", "vz")
+
+
+def perf_line(cfg: dict[str, Any]) -> str | None:
+    blob = " " + norm_text(str(cfg["variant"] or "") + " " + str(cfg["trim"] or "") + " "
+                          + cfg["config_id"].replace(".", " ").replace("-", " ")) + " "
+    for word in PERF_WORDS:
+        if re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", blob):
+            return word
+    if (cfg["make"] == "Hyundai" and "ioniq 5" in norm_text(str(cfg["model"]))
+            and re.search(r"(?<![a-z0-9])n(?![a-z0-9])", blob)):
+        return "n"
+    return None
+
+
+def names_line(text: Any, marker: str) -> bool:
+    t = norm_text(str(text or ""))
+    return bool(re.search(r"(?<![a-z0-9])" + re.escape(marker) + r"(?![a-z0-9])", t))
+
+
+def perf_price_ok(cand: dict[str, Any], basis: str, cfg: dict[str, Any]) -> bool:
+    """A base ab price may not land on a performance line the row does not name."""
+    if basis != "ab":
+        return True
+    marker = perf_line(cfg)
+    if not marker:
+        return True
+    return names_line(cand.get("line_text"), marker)
+
 
 
 
@@ -1140,7 +1241,14 @@ def _spec_meta(cand: dict[str, Any], conf: str, value: float) -> dict[str, Any]:
     label = str(cand.get("quote") or cand.get("label") or "").strip()
     if label.upper() in ("", "NOT_FOUND"):
         label = "EU type-approval specification (no quote in the research extract)"
-    return {"value": value, "confidence": conf, "needs_research": conf != "secondary",
+    # fix 1: needs_research=false only for a consensus of >=2 independent rows with a URL
+    has_url = bool(cand.get("has_url", real_url(cand.get("url"))))
+    # a derived value (EU running-order mass - 75) is never settled
+    settled = (conf != "derived" and bool(cand.get("consensus"))
+               and bool(cand.get("pair_has_url")))
+    if not settled and not has_url:
+        conf = "low"
+    return {"value": value, "confidence": conf, "needs_research": not settled,
             "provenance": prov,
             "basis": {"label": label[:300],
                       "market": "AT", "date": cand.get("date")},
@@ -1182,9 +1290,14 @@ def pick_price(cands: list[dict[str, Any]], cfg: dict[str, Any],
     if best_exact is not None and (best_non is None or
                                    CLASS_RANK[best_exact["cls"]]
                                    <= CLASS_RANK[best_non["cls"]]):
-        if best_exact.get("forced_basis"):
-            return best_exact, best_exact["forced_basis"]
-        return best_exact, ("list" if best_exact["cls"] == "A" else "ab")
+        basis = (best_exact["forced_basis"] if best_exact.get("forced_basis")
+                 else ("list" if best_exact["cls"] == "A" else "ab"))
+        # fix 4: a bare-domain URL can never be a list price
+        if basis == "list" and best_exact.get("bare_domain"):
+            basis = "ab"
+        if not perf_price_ok(best_exact, basis, cfg):
+            return None, ""
+        return best_exact, basis
     if best_non is None:
         return None, ""
     cls = best_non["cls"]
@@ -1200,6 +1313,10 @@ def pick_price(cands: list[dict[str, Any]], cfg: dict[str, Any],
             uniq = tie_uniqueness.get(_tie_key(best, cfg), 99) == 1
         if supported and len(values) == 1 and uniq:
             basis = "list"
+    if basis == "list" and best.get("bare_domain"):
+        basis = "ab"
+    if not perf_price_ok(best, basis, cfg):
+        return None, ""
     return best, basis
 
 
@@ -1299,6 +1416,12 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
         if not p:
             continue
         cand, basis = p
+        # fix 2: no from ("ab") price on an old model year / ended generation
+        old = old_generation(corpus[cid])
+        if basis == "ab" and old:
+            overlay[cid]["price_out"] = None
+            overlay[cid]["price_skip"] = f"older generation ({old}): no from (ab) price"
+            continue
         if corpus[cid]["have"]["P"]:
             overlay[cid]["price_out"] = None
             overlay[cid]["price_skip"] = (
@@ -1334,6 +1457,12 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
             continue
         if cid in HISTORICAL or corpus[cid]["have"]["P"]:
             continue
+        # fix 2: the fallback is a from price, never on an old generation
+        if old_generation(cfg):
+            continue
+        # fix 5: the model-wide fallback never names a separate performance line
+        if perf_line(cfg):
+            continue
         lowest = None
         existing_at = []
         for o in cfg["row"].get("market_observations") or []:
@@ -1355,12 +1484,16 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
                     continue
                 t = list_price_basis(o.get("price_basis"))
                 if t and t != "from_price" and not str(o.get("price_basis") or "").startswith("superseded"):
+                    # fix 3/4: no stock/dealer page and no missing URL as a price source
+                    if classify_url(o.get("source_url")) == "D":
+                        continue
                     v = float(o["price_value"])
                     if lowest is None or v < lowest[0]:
                         lowest = (v, oid, {"price_date": o.get("price_date"),
                                            "source_url": o.get("source_url") or ""})
             po = overlay[oid].get("price_out")
-            if po and po["basis"] == "list" and (lowest is None or po["gross_eur"] < lowest[0]):
+            if (po and po["basis"] == "list" and classify_url(po.get("source_url")) != "D"
+                    and (lowest is None or po["gross_eur"] < lowest[0])):
                 lowest = (po["gross_eur"], oid, po)
         if lowest is None:
             continue
@@ -1418,6 +1551,138 @@ def apply_prices_and_siblings(b: dict[str, Any], fin: dict[str, Any]) -> None:
         if cid in overlay:
             overlay[cid]["market_status"] = {"status": "historical",
                                              "reason": HISTORICAL[cid]}
+
+
+# fix 6: the accepted values of RESEARCH_ROUND10_PARTS4-5_VETTING_2026-12-14.md.
+# Match by make, model, kW and trim words; anything that matches no config is
+# recorded in unmatched. An existing value is never overwritten.
+ADDENDUM: list[dict[str, Any]] = [
+    {"label": "Audi Q6 SUV e-tron base", "make": "Audi", "model": "Q6 e-tron",
+     "kw": 185.0, "price": 59365.0, "basis": "ab", "needs_research": True, "cls": "A",
+     "url": "https://www.audi.at/q6-e-tron/q6-suv-e-tron/preisliste", "date": "2026-07"},
+    {"label": "Audi Q4 SUV e-tron 150 kW", "make": "Audi", "model": "Q4 e-tron",
+     "kw": 150.0, "price": 48676.0, "basis": "ab", "needs_research": True, "cls": "A",
+     "url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste", "date": "2026-04"},
+    {"label": "Audi Q4 Sportback e-tron base", "make": "Audi", "model": "Q4 e-tron",
+     "must": ["sportback"], "price": 50596.0, "basis": "ab", "needs_research": True,
+     "cls": "A", "url": "https://www.audi.at/q4-e-tron", "date": "2026-04"},
+    {"label": "VW ID.3 Neo Trend", "make": "Volkswagen", "model": "ID.3",
+     "must": ["trend"], "price": 34490.0, "basis": "list", "needs_research": True,
+     "cls": "A", "url": "https://www.volkswagen.at/id3-neo/id3-neo/preisliste",
+     "date": "2026-05"},
+    {"label": "Mercedes EQE 350 Limousine Oesterreich-Edition",
+     "make": "Mercedes-Benz", "model": "EQE", "must": ["350", "limousine"],
+     "not_": ["4matic"], "price": 59760.0, "basis": "ab", "needs_research": True,
+     "cls": "A", "url": "https://www.mercedes-benz.at", "date": "2026-09"},
+    {"label": "BMW iX xDrive45 base", "make": "BMW", "model": "iX",
+     "must": ["xdrive45"], "price": 82950.0, "basis": "ab", "needs_research": True,
+     "cls": "A", "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/"
+     "pricelists-brochures/pricelists/BMW_iX.pdf", "date": "2026-11"},
+    {"label": "BMW iX M70", "make": "BMW", "model": "iX", "must": ["m70"],
+     "price": 124950.0, "basis": "ab", "needs_research": True, "cls": "A",
+     "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/"
+     "pricelists-brochures/pricelists/BMW_iX.pdf", "date": "2026-11"},
+    {"label": "Cupra Born Plus", "make": "Cupra", "model": "Born", "must": ["plus"],
+     "price": 38400.0, "basis": "list", "needs_research": True, "cls": "C",
+     "url": "https://kurier.at", "date": "2026-04"},
+    {"label": "Cupra Born Endurance", "make": "Cupra", "model": "Born",
+     "must": ["endurance"], "price": 44500.0, "basis": "list",
+     "needs_research": True, "cls": "C", "url": "https://kurier.at", "date": "2026-04"},
+    {"label": "Cupra Born VZ", "make": "Cupra", "model": "Born", "must": ["vz"],
+     "price": 49500.0, "basis": "list", "needs_research": True, "cls": "C",
+     "url": "https://kurier.at", "date": "2026-04"},
+    {"label": "Tesla Model 3 RWD", "make": "Tesla", "model": "Model 3",
+     "must": ["standard"], "not_": ["pre-highland"], "price": 37970.0, "basis": "list",
+     "needs_research": True, "cls": "C", "url": "https://indexoto.com", "date": "2026-10"},
+    {"label": "Tesla Model Y RWD", "make": "Tesla", "model": "Model Y",
+     "must": ["standard"], "not_": ["pre-juniper", "2021-2023"], "price": 40990.0,
+     "basis": "ab", "needs_research": True, "cls": "C",
+     "url": "https://ev.guru/de-at/elektroautos/tesla/", "date": "2026-11"},
+]
+
+
+def addendum_match(corpus: dict[str, dict[str, Any]],
+                   e: dict[str, Any]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for cfg in corpus.values():
+        if cfg["make"] != e["make"]:
+            continue
+        if norm_text(str(cfg["model"])) != norm_text(e["model"]):
+            continue
+        if e.get("kw") is not None:
+            if cfg["kw"] is None or abs(cfg["kw"] - e["kw"]) > max(2.0, 0.02 * e["kw"]):
+                continue
+        blob = norm_text(str(cfg["trim"]) + " " + str(cfg["variant"]) + " "
+                         + cfg["config_id"])
+        if any(w not in blob for w in e.get("must", [])):
+            continue
+        if any(w in blob for w in e.get("not_", [])):
+            continue
+        out.append(cfg)
+    return out
+
+
+def apply_addendum(b: dict[str, Any], fin: dict[str, Any]) -> None:
+    overlay, stats = fin["overlay"], fin["stats"]
+    inventory = json.loads(INVENTORY_PATH.read_text(encoding="utf-8"))
+    inv_rows = inventory.get("configurations") or []
+    for e in ADDENDUM:
+        matches = addendum_match(b["corpus"], e)
+        if not matches:
+            # the named config may live outside the 224 gap set and already carry it
+            already = any(
+                c.get("make") == e["make"]
+                and norm_text(str(c.get("model"))) == norm_text(e["model"])
+                and any(o.get("market") == "AT"
+                        and abs(float(o.get("price_value") or 0) - e["price"]) <= 0.005
+                        for o in c.get("market_observations") or [])
+                for c in inv_rows)
+            if already:
+                stats["addendum_kept"] += 1
+            else:
+                b["unmatched"].append({
+                    "row_key": "addendum:" + e["label"], "kind": "addendum-price",
+                    "value": e["price"],
+                    "reason": "no config carries this make/model/kW/trim"})
+            continue
+        for cfg in matches:
+            cid = cfg["config_id"]
+            o = overlay[cid]
+            old = old_generation(cfg)
+            if e["basis"] == "ab" and old:
+                o["contradictions"].append({
+                    "field": "gross price",
+                    "note": (f"addendum {e['price']:g} ab not applied: older "
+                             f"generation ({old})")})
+                continue
+            marker = perf_line(cfg)
+            if e["basis"] == "ab" and marker and not names_line(e["label"], marker):
+                o["contradictions"].append({
+                    "field": "gross price",
+                    "note": (f"addendum {e['price']:g} ab not applied: performance "
+                             f"line {marker} not named by the source")})
+                continue
+            po = o.get("price_out")
+            if po and not str(po.get("row_key") or "").startswith("model-ab:"):
+                if abs(float(po["gross_eur"]) - e["price"]) <= 0.005:
+                    stats["addendum_kept"] += 1
+                else:
+                    o["contradictions"].append({
+                        "field": "gross price",
+                        "note": (f"addendum {e['price']:g} ({e['basis']}) differs "
+                                 f"from kept {po['gross_eur']:g} ({po['basis']})")})
+                    stats["addendum_conflicts"] += 1
+                continue
+            o["price_out"] = {
+                "gross_eur": round(float(e["price"]), 2), "basis": e["basis"],
+                "price_date": e.get("date"), "source_url": e["url"],
+                "confidence": "secondary-official" if e["cls"] == "A" else "secondary",
+                "needs_research": e["needs_research"],
+                "note": (f"R-INT-033 addendum: {e['label']} {e['price']:,.2f} EUR "
+                         f"({e['basis']}); needs_research="
+                         f"{str(e['needs_research']).lower()}"),
+                "row_key": "addendum:" + e["label"], "cls": e["cls"]}
+            stats[f"addendum_price_{e['basis']}"] += 1
 
 
 def emit_digest(b: dict[str, Any], fin: dict[str, Any]) -> dict[str, Any]:
@@ -1496,6 +1761,7 @@ def main() -> None:
     b = build()
     fin = finalize(b)
     apply_prices_and_siblings(b, fin)
+    apply_addendum(b, fin)
     digest = emit_digest(b, fin)
     print("R-INT-033 digest written:", OUT_PATH)
     print("summary:", json.dumps(digest["summary"], sort_keys=True))

@@ -12,6 +12,7 @@ never overwritten, and no config_id is lost (Tesla 26).
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import subprocess
 import unittest
@@ -168,6 +169,55 @@ class RInt033(unittest.TestCase):
                 self.assertTrue(meta.get("provenance"), f"{c['config_id']} {field} no provenance")
                 self.assertIsNotNone(meta.get("confidence"))
                 self.assertIsInstance(meta.get("needs_research"), bool)
+
+    # -- R-INT-033b fixes ---------------------------------------------------------------
+
+    def digest_price(self, cid):
+        row = next((c for c in self.digest["configs"] if c["config_id"] == cid), None)
+        return (row or {}).get("price")
+
+    def test_no_settled_fill_without_a_source_url(self):
+        # fix 1: needs_research=false only for >=2 independent agreeing rows, one with a URL
+        bad = []
+        for c in self.digest["configs"]:
+            for field, meta in (c.get("fills") or {}).items():
+                if meta.get("needs_research") is False and not re.search(
+                        r"https?://", str(meta.get("provenance") or "")):
+                    bad.append((c["config_id"], field, meta.get("provenance")))
+        self.assertEqual(bad, [])
+
+    def test_old_generation_and_performance_line_get_no_price(self):
+        # fix 2/5: an ab price never lands on an old generation or a performance line
+        for cid in (
+                "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
+                "hyundai.ioniq-5.n-84-kwh-448-kw-609-ps-n-grin-boost-478-kw-650-ps-awd.bev"):
+            self.assertIsNone(self.digest_price(cid), cid)
+
+    def test_no_rint033_price_from_a_stock_or_offer_page(self):
+        # fix 3: inventory, marketplace, dealer and /angebote/ pages are class D
+        markers = ("/inventory", "/shop/details", "marktplatz", "boerse",
+                   "gebrauchtwagen", "autoscout", "willhaben", "/angebote/")
+        bad = []
+        for c in self.digest["configs"]:
+            p = c.get("price")
+            if p and any(m in str(p.get("source_url") or "").lower() for m in markers):
+                bad.append((c["config_id"], p.get("source_url")))
+        self.assertEqual(bad, [])
+
+    def test_id3_neo_trend_list_and_q6_185_kw(self):
+        # fix 6 pins: ID.3 Neo Trend is the list price; Q6 185 kW keeps 59,365
+        id3 = self.at_prices("volkswagen.id-3.id-3-neo-trend.rwd.bev")
+        self.assertTrue(id3, "no AT price observation on the ID.3 Neo Trend")
+        self.assertEqual(id3[0]["price_value"], 34490.0)
+        self.assertIn("list", str(id3[0]["price_basis"]).lower())
+        self.assertEqual(self.at_prices(Q6_185)[0]["price_value"], 59365.0)
+
+    def test_gaps_after_by_field_pin(self):
+        # Re-pinned for R-INT-033b: the ab prices of old generations, stock/offer
+        # pages and performance lines were dropped, so P rose; W/G/C/K are the
+        # consensus/sibling fills of the 224 gap configs.
+        self.assertEqual(self.digest["gaps_after_by_field"],
+                         {"P": 122, "K": 8, "W": 16, "G": 16, "C": 11})
 
     def test_sibling_fills_are_inferred_and_flagged(self):
         checked = 0

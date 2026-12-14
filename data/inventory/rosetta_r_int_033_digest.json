@@ -1,7 +1,7 @@
 {
   "work_order": "R-INT-033",
   "title": "Round-10 consensus fills for the 224 app-gap configs (Austria)",
-  "generated_at": "2026-12-14T07:11:47Z",
+  "generated_at": "2026-12-14T08:03:35Z",
   "independent_of_submitter": true,
   "inputs": [
     "RESEARCH_PROMPT_10A_GAPS_AT_GEMINI_1.md",
@@ -20,16 +20,19 @@
     "missing_fields": 419
   },
   "gaps_after_by_field": {
-    "P": 91,
+    "P": 122,
     "K": 8,
     "W": 16,
     "G": 16,
     "C": 11
   },
   "summary": {
+    "addendum_kept": 5,
+    "addendum_price_ab": 1,
+    "addendum_price_list": 1,
     "configs_historical": 9,
-    "configs_priced": 105,
-    "configs_still_missing": 100,
+    "configs_priced": 74,
+    "configs_still_missing": 131,
     "configs_with_fills": 105,
     "configs_with_sibling": 17,
     "consensus_battery_usable_kwh": 14,
@@ -38,8 +41,8 @@
     "consensus_wltp_consumption_kwh_100km": 39,
     "consensus_wltp_range_km": 7,
     "own_weight_derived": 33,
-    "price_ab": 87,
-    "price_list": 19,
+    "price_ab": 55,
+    "price_list": 17,
     "sibling_fills": 32,
     "single_A_battery_usable_kwh": 7,
     "single_A_electric_continuous_power_kw": 1,
@@ -183,6 +186,18 @@
       "reason": "class D source (dealer/marketplace/no url) - not a list price"
     },
     {
+      "row_key": "DEEPSEEK_2#5",
+      "value": 46310.0,
+      "url": "https://www.volvocars.com/at/inventory/",
+      "reason": "class D source (dealer/marketplace/no url) - not a list price"
+    },
+    {
+      "row_key": "DEEPSEEK_2#6",
+      "value": 56870.0,
+      "url": "https://www.volvocars.com/at/shop/details/ex40/",
+      "reason": "class D source (dealer/marketplace/no url) - not a list price"
+    },
+    {
       "row_key": "DEEPSEEK_2#13",
       "value": 44190.0,
       "url": "https://www.gebrauchtwagen.at",
@@ -217,6 +232,12 @@
       "value": 46990.0,
       "url": "https://www.volkswagen.at/d/601-porsche-kaernten/angebote-und-aktionen/aktuelle-angebote/angebote-elektromodelle",
       "reason": "VW ID.7 46.990 is a Richtpreis after bonuses (Angebote page)"
+    },
+    {
+      "row_key": "QWEN_3#8",
+      "value": 29610.0,
+      "url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
+      "reason": "class D source (dealer/marketplace/no url) - not a list price"
     }
   ],
   "unmatched": [
@@ -385,6 +406,24 @@
       "value": 53190.0,
       "trim": "Black Edition Plus",
       "reason": "no config carries this trim/engine row"
+    },
+    {
+      "row_key": "addendum:Audi Q4 Sportback e-tron base",
+      "kind": "addendum-price",
+      "value": 50596.0,
+      "reason": "no config carries this make/model/kW/trim"
+    },
+    {
+      "row_key": "addendum:Cupra Born Plus",
+      "kind": "addendum-price",
+      "value": 38400.0,
+      "reason": "no config carries this make/model/kW/trim"
+    },
+    {
+      "row_key": "addendum:Cupra Born Endurance",
+      "kind": "addendum-price",
+      "value": 44500.0,
+      "reason": "no config carries this make/model/kW/trim"
     }
   ],
   "configs": [
@@ -398,7 +437,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2265.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2340 kg incl. 75 kg driver)",
           "basis": {
@@ -409,8 +448,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2830.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -420,8 +459,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 19.6,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -431,8 +470,8 @@
         },
         "battery_usable_kwh": {
           "value": 89.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -468,7 +507,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2040.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2115 kg incl. 75 kg driver)",
           "basis": {
@@ -479,8 +518,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2680.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -501,8 +540,8 @@
         },
         "battery_usable_kwh": {
           "value": 77.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -562,7 +601,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2060.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2135 kg incl. 75 kg driver)",
           "basis": {
@@ -573,8 +612,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2680.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -595,8 +634,8 @@
         },
         "battery_usable_kwh": {
           "value": 77.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -656,7 +695,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2150.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2225 kg incl. 75 kg driver)",
           "basis": {
@@ -667,8 +706,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2750.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -689,8 +728,8 @@
         },
         "battery_usable_kwh": {
           "value": 77.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -750,7 +789,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2160.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2235 kg incl. 75 kg driver)",
           "basis": {
@@ -761,8 +800,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2750.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1228,6 +1267,10 @@
         {
           "field": "battery_usable_kwh",
           "note": "field already present; research value 108.9 (GEMINI_3#27) not applied"
+        },
+        {
+          "field": "gross price",
+          "note": "addendum 124950 ab not applied: older generation (auslau)"
         }
       ]
     },
@@ -1240,7 +1283,7 @@
       "drivetrain": "AWD",
       "fills": {},
       "price": null,
-      "price_skip": "config is marked historical",
+      "price_skip": "older generation (vorfacelift): no from (ab) price",
       "market_status": {
         "status": "historical",
         "reason": "BMW iX xDrive40 pre-facelift run-out 07/2021-01/2025, no longer orderable (vetted known fact)"
@@ -1282,25 +1325,17 @@
       "trim": "BMW iX xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 82950.0,
-        "basis": "ab",
-        "price_date": "2026-11",
-        "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX.pdf",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 82,950.00 EUR (ab) from GEMINI_3#25 (class A): ab 82.950,00 €* ... * Fahrzeugpreise in EUR inkl. 20% MwSt.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_3#25",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (auslau): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_3#25",
         "QWEN_1#11"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -1321,6 +1356,10 @@
         {
           "field": "battery_usable_kwh",
           "note": "field already present; research value 94.8 (GEMINI_3#25) not applied"
+        },
+        {
+          "field": "gross price",
+          "note": "addendum 82950 ab not applied: older generation (auslau)"
         }
       ]
     },
@@ -1332,18 +1371,8 @@
       "trim": "BMW iX xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 82950.0,
-        "basis": "ab",
-        "price_date": "2026-11",
-        "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX.pdf",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 82,950.00 EUR (ab) from GEMINI_3#25 (class A): ab 82.950,00 €* ... * Fahrzeugpreise in EUR inkl. 20% MwSt.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_3#25",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (auslau): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
@@ -1351,7 +1380,9 @@
         "GEMINI_3#26",
         "QWEN_1#12"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -1390,7 +1421,7 @@
         "wltp_consumption_kwh_100km": {
           "value": 15.4,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:B:https://www.byd.com/cz",
           "basis": {
             "label": "Spotřeba - kombinovaná (kWh/100 km) | 15,4",
@@ -1490,8 +1521,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.8,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1539,8 +1570,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.8,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1588,8 +1619,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.2,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1638,8 +1669,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1688,8 +1719,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.2,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1743,8 +1774,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 14.2,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1798,8 +1829,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.1,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1856,8 +1887,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1919,8 +1950,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -1982,8 +2013,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2040,8 +2071,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 16.8,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2089,8 +2120,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 16.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2138,8 +2169,8 @@
       "fills": {
         "electric_continuous_power_kw": {
           "value": 70.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2149,8 +2180,8 @@
         },
         "battery_usable_kwh": {
           "value": 59.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2205,8 +2236,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2254,8 +2285,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 16.2,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2303,8 +2334,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 16.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2353,8 +2384,8 @@
       "fills": {
         "electric_continuous_power_kw": {
           "value": 70.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2364,8 +2395,8 @@
         },
         "battery_usable_kwh": {
           "value": 59.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2374,7 +2405,17 @@
           }
         }
       },
-      "price": null,
+      "price": {
+        "gross_eur": 49500.0,
+        "basis": "list",
+        "price_date": "2026-04",
+        "source_url": "https://kurier.at",
+        "confidence": "secondary",
+        "needs_research": true,
+        "note": "R-INT-033 addendum: Cupra Born VZ 49,500.00 EUR (list); needs_research=true",
+        "row_key": "addendum:Cupra Born VZ",
+        "cls": "C"
+      },
       "price_skip": null,
       "market_status": null,
       "sibling": null,
@@ -2384,9 +2425,7 @@
         "QWEN_2#2",
         "QWEN_2#3"
       ],
-      "still_missing": [
-        "P"
-      ],
+      "still_missing": [],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -2420,7 +2459,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2179.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2254 kg incl. 75 kg driver)",
           "basis": {
@@ -2431,8 +2470,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2710.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2442,8 +2481,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 17.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2483,7 +2522,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2013.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2088 kg incl. 75 kg driver)",
           "basis": {
@@ -2494,8 +2533,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2560.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2505,8 +2544,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 16.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2546,7 +2585,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2078.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2153 kg incl. 75 kg driver)",
           "basis": {
@@ -2557,8 +2596,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2630.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2568,8 +2607,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 17.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2767,7 +2806,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1675.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1750 kg incl. 75 kg driver)",
           "basis": {
@@ -2778,8 +2817,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2150.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2789,8 +2828,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 18.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2835,7 +2874,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1675.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1750 kg incl. 75 kg driver)",
           "basis": {
@@ -2846,8 +2885,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2150.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2857,8 +2896,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 18.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2902,7 +2941,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1675.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1750 kg incl. 75 kg driver)",
           "basis": {
@@ -2913,8 +2952,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2150.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2924,8 +2963,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 18.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -2969,7 +3008,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2425.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2500 kg incl. 75 kg driver)",
           "basis": {
@@ -2980,8 +3019,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 3225.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3044,7 +3083,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1975.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2050 kg incl. 75 kg driver)",
           "basis": {
@@ -3055,8 +3094,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2550.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3109,7 +3148,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2075.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2150 kg incl. 75 kg driver)",
           "basis": {
@@ -3120,8 +3159,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2650.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3181,7 +3220,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1825.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1900 kg incl. 75 kg driver)",
           "basis": {
@@ -3192,8 +3231,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2400.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3260,8 +3299,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3317,7 +3356,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2075.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2150 kg incl. 75 kg driver)",
           "basis": {
@@ -3328,8 +3367,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2650.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3339,8 +3378,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 17.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3388,7 +3427,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1975.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2050 kg incl. 75 kg driver)",
           "basis": {
@@ -3399,8 +3438,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2550.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3410,8 +3449,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 16.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3459,8 +3498,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3516,7 +3555,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 2075.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2150 kg incl. 75 kg driver)",
           "basis": {
@@ -3527,8 +3566,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2650.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3538,8 +3577,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 17.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3587,7 +3626,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1975.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (2050 kg incl. 75 kg driver)",
           "basis": {
@@ -3598,8 +3637,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2550.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3609,8 +3648,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 16.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3658,8 +3697,8 @@
       "fills": {
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3725,17 +3764,7 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 36890.0,
-        "basis": "ab",
-        "price_date": null,
-        "source_url": "",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 36,890.00 EUR - the model's lowest known AT list price (ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev) applied as the ab tier; needs_research=true",
-        "row_key": "model-ab:ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
@@ -3743,7 +3772,9 @@
         "GEMINI_3#18",
         "QWEN_2#25"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -3777,7 +3808,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1575.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1650 kg incl. 75 kg driver)",
           "basis": {
@@ -3788,8 +3819,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2050.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3839,7 +3870,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1575.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1650 kg incl. 75 kg driver)",
           "basis": {
@@ -3850,8 +3881,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2050.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3901,7 +3932,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1575.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1650 kg incl. 75 kg driver)",
           "basis": {
@@ -3912,8 +3943,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2050.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -3980,7 +4011,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1575.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1650 kg incl. 75 kg driver)",
           "basis": {
@@ -3991,8 +4022,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2050.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -4057,7 +4088,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1545.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1620 kg incl. 75 kg driver)",
           "basis": {
@@ -4068,8 +4099,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2020.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -4079,8 +4110,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 14.2,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -4089,24 +4120,16 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 36890.0,
-        "basis": "ab",
-        "price_date": null,
-        "source_url": "",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 36,890.00 EUR - the model's lowest known AT list price (ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev) applied as the ab tier; needs_research=true",
-        "row_key": "model-ab:ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "QWEN_2#25"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "electric_continuous_power_kw",
@@ -4128,7 +4151,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1545.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1620 kg incl. 75 kg driver)",
           "basis": {
@@ -4139,8 +4162,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2020.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -4160,17 +4183,7 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 36890.0,
-        "basis": "ab",
-        "price_date": null,
-        "source_url": "",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 36,890.00 EUR - the model's lowest known AT list price (ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev) applied as the ab tier; needs_research=true",
-        "row_key": "model-ab:ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
@@ -4178,7 +4191,9 @@
         "GEMINI_3#18",
         "QWEN_2#25"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -4436,17 +4451,7 @@
       "trim": "Hyundai IONIQ 5 N 84 kWh 448 kW/609 PS (N Grin Boost 478 kW/650 PS, AWD)",
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 49990.0,
-        "basis": "ab",
-        "price_date": "2026-09",
-        "source_url": "https://industriemagazin.at",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 49,990.00 EUR (ab) from DEEPSEEK_2#4 (class C): beginnt bei 49.990 Euro; confidence secondary, needs_research=True",
-        "row_key": "DEEPSEEK_2#4",
-        "cls": "C"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
@@ -4454,7 +4459,9 @@
         "DEEPSEEK_2#4",
         "QWEN_2#31"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -4858,7 +4865,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1737.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1812 kg incl. 75 kg driver)",
           "basis": {
@@ -4869,8 +4876,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2230.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -5173,14 +5180,22 @@
       "trim": "Mercedes-Benz EQE 350+ Limousine (BEV)",
       "drivetrain": "RWD",
       "fills": {},
-      "price": null,
+      "price": {
+        "gross_eur": 59760.0,
+        "basis": "ab",
+        "price_date": "2026-09",
+        "source_url": "https://www.mercedes-benz.at",
+        "confidence": "secondary-official",
+        "needs_research": true,
+        "note": "R-INT-033 addendum: Mercedes EQE 350 Limousine Oesterreich-Edition 59,760.00 EUR (ab); needs_research=true",
+        "row_key": "addendum:Mercedes EQE 350 Limousine Oesterreich-Edition",
+        "cls": "A"
+      },
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [],
-      "still_missing": [
-        "P"
-      ],
+      "still_missing": [],
       "contradictions": []
     },
     {
@@ -5565,7 +5580,7 @@
         "wltp_range_km": {
           "value": 624.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:C:https://www.adac.de",
           "basis": {
             "label": "Reichweite WLTP (elektrisch) | 624 km",
@@ -5574,24 +5589,16 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 40650.0,
-        "basis": "ab",
-        "price_date": null,
-        "source_url": "",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 40,650.00 EUR - the model's lowest known AT list price (nissan.leaf.gen3-2026.engage.fwd.my2026.bev) applied as the ab tier; needs_research=true",
-        "row_key": "model-ab:nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#13"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -5678,7 +5685,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1604.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1679 kg incl. 75 kg driver)",
           "basis": {
@@ -5689,8 +5696,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2080.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -5700,8 +5707,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -5741,7 +5748,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1604.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1679 kg incl. 75 kg driver)",
           "basis": {
@@ -5752,8 +5759,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2080.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -5763,8 +5770,8 @@
         },
         "wltp_consumption_kwh_100km": {
           "value": 15.5,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -5846,9 +5853,9 @@
           "value": 16.9,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
           "basis": {
-            "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+            "label": "sibling:opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -5858,7 +5865,7 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
+        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -5900,9 +5907,9 @@
           "value": 16.9,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
           "basis": {
-            "label": "sibling:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+            "label": "sibling:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -5912,7 +5919,7 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
+        "wltp_consumption_kwh_100km": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -5930,24 +5937,14 @@
       "trim": "EDITION",
       "drivetrain": "FWD",
       "fills": {},
-      "price": {
-        "gross_eur": 29610.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 29,610.00 EUR (ab) from QWEN_3#8 (class A): Listenpreis € 29.610; confidence secondary-official, needs_research=True",
-        "row_key": "QWEN_3#8",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
-      "mapped_rows": [
-        "QWEN_3#8"
+      "mapped_rows": [],
+      "still_missing": [
+        "P"
       ],
-      "still_missing": [],
       "contradictions": []
     },
     {
@@ -5958,24 +5955,16 @@
       "trim": "START",
       "drivetrain": "FWD",
       "fills": {},
-      "price": {
-        "gross_eur": 29610.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 29,610.00 EUR (ab) from QWEN_3#8 (class A): Listenpreis € 29.610; confidence secondary-official, needs_research=True",
-        "row_key": "QWEN_3#8",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "QWEN_3#8"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -6007,24 +5996,16 @@
       "trim": "ULTIMATE",
       "drivetrain": "FWD",
       "fills": {},
-      "price": {
-        "gross_eur": 29610.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.opel.at/angebote/angebote-privatkunden/opel-frontera-elektro.html",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 29,610.00 EUR (ab) from QWEN_3#8 (class A): Listenpreis € 29.610; confidence secondary-official, needs_research=True",
-        "row_key": "QWEN_3#8",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "QWEN_3#8"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "at_own_weight_kg",
@@ -6058,7 +6039,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1815.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1890 kg incl. 75 kg driver)",
           "basis": {
@@ -6069,8 +6050,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2310.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -6160,9 +6141,9 @@
           "value": 1815.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6171,9 +6152,9 @@
           "value": 2310.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6183,8 +6164,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
-        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
+        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6202,7 +6183,7 @@
       "fills": {
         "at_own_weight_kg": {
           "value": 1815.0,
-          "confidence": "derived",
+          "confidence": "low",
           "needs_research": true,
           "provenance": "derived:eu_running_order_minus_75 (1890 kg incl. 75 kg driver)",
           "basis": {
@@ -6213,8 +6194,8 @@
         },
         "gross_vehicle_weight_kg": {
           "value": 2310.0,
-          "confidence": "secondary",
-          "needs_research": false,
+          "confidence": "low",
+          "needs_research": true,
           "provenance": "R-INT-033:D:NOT_FOUND",
           "basis": {
             "label": "EU type-approval specification (no quote in the research extract)",
@@ -6260,9 +6241,9 @@
           "value": 1815.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6271,9 +6252,9 @@
           "value": 2310.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+          "provenance": "inferred:sibling_hardware:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
           "basis": {
-            "label": "sibling:opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+            "label": "sibling:opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
             "market": "AT",
             "date": null
           }
@@ -6283,8 +6264,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
-        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev"
+        "at_own_weight_kg": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+        "gross_vehicle_weight_kg": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6415,7 +6396,7 @@
         "wltp_range_km": {
           "value": 352.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:C:https://ev.guru/de-de/magazin/peugeot-elektroautos-2026-e-208-e-2008-e-308-e-3008-e-5008/",
           "basis": {
             "label": "E-208, 100 kW (136 PS) ... WLTP-Reichweite352–363 km. | range 352-363 (lower value used)",
@@ -6455,7 +6436,7 @@
         "wltp_range_km": {
           "value": 352.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:C:https://ev.guru/de-de/magazin/peugeot-elektroautos-2026-e-208-e-2008-e-308-e-3008-e-5008/",
           "basis": {
             "label": "E-208, 100 kW (136 PS) ... WLTP-Reichweite352–363 km. | range 352-363 (lower value used)",
@@ -6496,9 +6477,9 @@
           "value": 1547.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
           "basis": {
-            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
             "market": "AT",
             "date": null
           }
@@ -6507,9 +6488,9 @@
           "value": 2027.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+          "provenance": "inferred:sibling_hardware:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
           "basis": {
-            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+            "label": "sibling:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
             "market": "AT",
             "date": null
           }
@@ -6519,8 +6500,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
-        "gross_vehicle_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
+        "at_own_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+        "gross_vehicle_weight_kg": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
       },
       "mapped_rows": [],
       "still_missing": [
@@ -6797,24 +6778,16 @@
       "trim": "Porsche Cayenne Turbo Electric 850 kW/1.156 PS (Overboost; 630 kW/857 PS ohne, 107,9 kWh netto, AWD)",
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 108014.74,
-        "basis": "ab",
-        "price_date": "2026-11",
-        "source_url": "https://ev.guru/de-at/elektroautos/porsche/",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 108,014.74 EUR (ab) from DEEPSEEK_3#8 (class B): 108.014,74 €; confidence secondary, needs_research=True",
-        "row_key": "DEEPSEEK_3#8",
-        "cls": "B"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#8"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "battery_usable_kwh",
@@ -6837,7 +6810,7 @@
         "battery_usable_kwh": {
           "value": 95.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
           "basis": {
             "label": "95 kWh netto",
@@ -6849,9 +6822,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6860,9 +6833,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6882,8 +6855,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -6912,7 +6885,7 @@
         "battery_usable_kwh": {
           "value": 95.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
           "basis": {
             "label": "95 kWh netto",
@@ -6924,9 +6897,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6935,9 +6908,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -6957,8 +6930,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -7029,7 +7002,7 @@
         "battery_usable_kwh": {
           "value": 95.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
           "basis": {
             "label": "95 kWh netto",
@@ -7041,9 +7014,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7052,36 +7025,28 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
         }
       },
-      "price": {
-        "gross_eur": 84772.0,
-        "basis": "ab",
-        "price_date": "2026-11",
-        "source_url": "https://ev.guru/de-at/elektroautos/porsche/",
-        "confidence": "secondary",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 84,772.00 EUR (ab) from DEEPSEEK_3#7 (class B): 84.772,18 €; confidence secondary, needs_research=True",
-        "row_key": "DEEPSEEK_3#7",
-        "cls": "B"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
         "GEMINI_2#8"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -7104,7 +7069,7 @@
         "battery_usable_kwh": {
           "value": 95.0,
           "confidence": "secondary",
-          "needs_research": false,
+          "needs_research": true,
           "provenance": "R-INT-033:B:https://ev.guru/de-at/elektroautos/porsche/",
           "basis": {
             "label": "95 kWh netto",
@@ -7116,9 +7081,9 @@
           "value": 2295.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7127,9 +7092,9 @@
           "value": 2810.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+          "provenance": "inferred:sibling_hardware:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
           "basis": {
-            "label": "sibling:porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+            "label": "sibling:porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -7149,8 +7114,8 @@
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
-        "gross_vehicle_weight_kg": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev"
+        "at_own_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+        "gross_vehicle_weight_kg": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_3#7",
@@ -7445,25 +7410,17 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 37780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/elroq/elroq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 37,780.00 EUR (ab) from GEMINI_2#3 (class A): Škoda Elroq * Preis ab€ 37.780,00. ... Elroq Sportline. Preis ab. € 46.020,00. ... Elroq RS. Preis ab. € 55.460,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#3",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model-period-01-2025-04-2026): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#0",
         "GEMINI_2#3"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -7491,25 +7448,17 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 37780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/elroq/elroq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 37,780.00 EUR (ab) from GEMINI_2#3 (class A): Škoda Elroq * Preis ab€ 37.780,00. ... Elroq Sportline. Preis ab. € 46.020,00. ... Elroq RS. Preis ab. € 55.460,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#3",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2024): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#0",
         "GEMINI_2#3"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -7819,24 +7768,16 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2022): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -7868,24 +7809,16 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2022): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -7928,25 +7861,17 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2023): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#1",
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "battery_usable_kwh",
@@ -7985,25 +7910,17 @@
           }
         }
       },
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2023): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#1",
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "battery_usable_kwh",
@@ -8019,24 +7936,16 @@
       "trim": null,
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2022): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8632,24 +8541,16 @@
       "trim": null,
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2021): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8673,24 +8574,16 @@
       "trim": null,
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2021): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8714,24 +8607,16 @@
       "trim": null,
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2021): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8755,24 +8640,16 @@
       "trim": null,
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2021): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8796,25 +8673,17 @@
       "trim": null,
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2023): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#1",
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8838,25 +8707,17 @@
       "trim": null,
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2023): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_3#1",
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -8880,24 +8741,16 @@
       "trim": null,
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 44780.0,
-        "basis": "ab",
-        "price_date": "2026-12",
-        "source_url": "https://www.skoda.at/enyaq/enyaq",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-        "row_key": "GEMINI_2#4",
-        "cls": "A"
-      },
-      "price_skip": null,
+      "price": null,
+      "price_skip": "older generation (model year 2022): no from (ab) price",
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "GEMINI_2#4"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9225,12 +9078,12 @@
       "fills": {},
       "price": {
         "gross_eur": 48900.0,
-        "basis": "list",
+        "basis": "ab",
         "price_date": "2026-01",
         "source_url": "https://www.toyota.at",
         "confidence": "secondary-official",
-        "needs_research": false,
-        "note": "R-INT-033: AT gross list price 48,900.00 EUR (list) from DEEPSEEK_2#11 (class A): Proace Electric € 48.900,00; confidence secondary-official, needs_research=False",
+        "needs_research": true,
+        "note": "R-INT-033: AT gross ab price 48,900.00 EUR (ab) from DEEPSEEK_2#11 (class A): Proace Electric € 48.900,00; confidence secondary-official, needs_research=True",
         "row_key": "DEEPSEEK_2#11",
         "cls": "A"
       },
@@ -9253,12 +9106,12 @@
       "fills": {},
       "price": {
         "gross_eur": 48900.0,
-        "basis": "list",
+        "basis": "ab",
         "price_date": "2026-01",
         "source_url": "https://www.toyota.at",
         "confidence": "secondary-official",
-        "needs_research": false,
-        "note": "R-INT-033: AT gross list price 48,900.00 EUR (list) from DEEPSEEK_2#11 (class A): Proace Electric € 48.900,00; confidence secondary-official, needs_research=False",
+        "needs_research": true,
+        "note": "R-INT-033: AT gross ab price 48,900.00 EUR (ab) from DEEPSEEK_2#11 (class A): Proace Electric € 48.900,00; confidence secondary-official, needs_research=True",
         "row_key": "DEEPSEEK_2#11",
         "cls": "A"
       },
@@ -9579,24 +9432,16 @@
       "trim": "Volvo EX30 P3 Electric 110 kW/150 PS (51 kWh nominal, RWD)",
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 46310.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/inventory/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 46,310.00 EUR (ab) from DEEPSEEK_2#5 (class A): UVP € 46.310; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#5",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#5"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9616,24 +9461,16 @@
       "trim": "Volvo EX30 P5 Electric 200 kW/272 PS (51 kWh nominal, RWD)",
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 46310.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/inventory/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 46,310.00 EUR (ab) from DEEPSEEK_2#5 (class A): UVP € 46.310; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#5",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#5"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9653,24 +9490,16 @@
       "trim": "Volvo EX30 P5 Long Range Electric 200 kW/272 PS (69 kWh nominal, RWD)",
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 46310.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/inventory/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 46,310.00 EUR (ab) from DEEPSEEK_2#5 (class A): UVP € 46.310; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#5",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#5"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9690,24 +9519,16 @@
       "trim": "Volvo EX30 P8 AWD Electric 315 kW/428 PS (69 kWh nominal, AWD)",
       "drivetrain": "AWD",
       "fills": {},
-      "price": {
-        "gross_eur": 46310.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/inventory/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 46,310.00 EUR (ab) from DEEPSEEK_2#5 (class A): UVP € 46.310; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#5",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#5"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9727,24 +9548,16 @@
       "trim": "Volvo EX40 P5 electric (RWD, Facelift 2026)",
       "drivetrain": "RWD",
       "fills": {},
-      "price": {
-        "gross_eur": 56870.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/shop/details/ex40/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 56,870.00 EUR (ab) from DEEPSEEK_2#6 (class A): Fahrzeugpreis€ 56.870; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#6",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": null,
       "mapped_rows": [
         "DEEPSEEK_2#6"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9768,9 +9581,9 @@
           "value": 1965.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9779,35 +9592,27 @@
           "value": 2470.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
         }
       },
-      "price": {
-        "gross_eur": 56870.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/shop/details/ex40/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 56,870.00 EUR (ab) from DEEPSEEK_2#6 (class A): Fahrzeugpreis€ 56.870; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#6",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+        "gross_vehicle_weight_kg": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_2#6"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",
@@ -9831,9 +9636,9 @@
           "value": 1965.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
@@ -9842,35 +9647,27 @@
           "value": 2470.0,
           "confidence": "inferred",
           "needs_research": true,
-          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+          "provenance": "inferred:sibling_hardware:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
           "basis": {
-            "label": "sibling:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+            "label": "sibling:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
             "market": "AT",
             "date": null
           }
         }
       },
-      "price": {
-        "gross_eur": 56870.0,
-        "basis": "ab",
-        "price_date": "2026-01",
-        "source_url": "https://www.volvocars.com/at/shop/details/ex40/",
-        "confidence": "secondary-official",
-        "needs_research": true,
-        "note": "R-INT-033: AT gross ab price 56,870.00 EUR (ab) from DEEPSEEK_2#6 (class A): Fahrzeugpreis€ 56.870; confidence secondary-official, needs_research=True",
-        "row_key": "DEEPSEEK_2#6",
-        "cls": "A"
-      },
+      "price": null,
       "price_skip": null,
       "market_status": null,
       "sibling": {
-        "at_own_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
-        "gross_vehicle_weight_kg": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
+        "at_own_weight_kg": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+        "gross_vehicle_weight_kg": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev"
       },
       "mapped_rows": [
         "DEEPSEEK_2#6"
       ],
-      "still_missing": [],
+      "still_missing": [
+        "P"
+      ],
       "contradictions": [
         {
           "field": "wltp_consumption_kwh_100km",

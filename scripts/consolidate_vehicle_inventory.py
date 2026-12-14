@@ -4038,10 +4038,11 @@ def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
                     "kind": "list_price_observation",
                     "confidence": p.get("confidence"),
                 })
+                _nr = bool(p.get("needs_research", p["basis"] != "list"))
                 price_flag = ("R-INT-033: AT gross " + p["basis"] + " price "
                               + f"{gross:,.2f} EUR ({p['row_key']}, "
-                              + ("needs_research=false" if p["basis"] == "list"
-                                 else "needs_research=true") + ")")
+                              + ("needs_research=true" if _nr
+                                 else "needs_research=false") + ")")
                 stats["prices_added"] += 1
                 applied.append("gross price")
         elif p and row.get("market_status") == "historical":
