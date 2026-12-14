@@ -307,7 +307,7 @@ export function renderComparatorHtml(comparison) {
     return `${ambiguousNote}<p class="muted">Select up to ${TCO_MAX_COMPARE} EVs (checkboxes in the scenario table or on scenario-verified vehicle cards) to compare 5-year operating + statutory tax costs (${escapeHtml(COST_SCOPE_NOTE)}).</p>`;
   }
   const summary = comparison.summary;
-  const availableBrandLogos = new Set("abarth alfa-romeo alpine audi bmw byd chery citroen cupra dacia dongfeng ds-automobiles exeed fiat ford gac geely honda hyundai jaecoo jeep kgm kia lancia land-rover leapmotor lotus maxus mazda mercedes-benz mg mini mitsubishi nio nissan omoda opel peugeot polestar porsche renault rimac rolls-royce seat skoda smart suzuki tesla toyota volkswagen volvo xpeng".split(" "));
+  const availableBrandLogos = new Set("abarth alfa-romeo alpine audi bmw byd chery citroen cupra dacia dongfeng ds-automobiles exeed fiat firefly ford forthing forthing-dfm gac geely honda hyundai jaecoo jeep kgm kia lancia land-rover leapmotor lotus maxus mazda mercedes-benz mg mini mitsubishi nio nissan omoda opel peugeot polestar porsche renault rimac rolls-royce seat skoda smart suzuki tesla toyota volkswagen volvo xpeng".split(" "));
   const vehicleName = row => {
     const make = String(row.make ?? "");
     const slug = make.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
