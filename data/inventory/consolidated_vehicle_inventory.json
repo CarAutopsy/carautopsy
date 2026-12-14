@@ -497,12 +497,16 @@
       "drivetrain": 20,
       "at_price": 7
     },
+    "r_int_043": {
+      "present": true,
+      "at_price": 12
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
       "configurations": 1763,
       "spec_assertions": 7634,
-      "market_observations": 1687,
+      "market_observations": 1699,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -3008,6 +3012,22 @@
             "NEXUS #219",
             "NEXUS #220"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39200.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-14",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.alpinecars.at/",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -3028,7 +3048,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -53972,6 +53993,22 @@
           "source_ids": [
             "atlas:ds-n7-de-e-tense-awd-long-range"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 60000.0,
+          "price_basis": "ab",
+          "price_date": "2026-09-08",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n07-jetzt-in-oesterreich-reisen-erster-klasse",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -53994,7 +54031,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -54066,6 +54104,22 @@
           "source_ids": [
             "atlas:ds-n7-de-e-tense-fwd"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51500.0,
+          "price_basis": "ab",
+          "price_date": "2026-09-08",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n07-jetzt-in-oesterreich-reisen-erster-klasse",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -54088,7 +54142,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -54421,6 +54476,22 @@
           "source_ids": [
             "atlas:ds-n8-de-e-tense-awd-long-range"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 75200.0,
+          "price_basis": "ab",
+          "price_date": "2025-01-16",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n08-oesterreichpremiere-und-bestelloeffnung-die-einladung-zur-elektrischen-reise-16012025",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -54443,7 +54514,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -54522,6 +54594,22 @@
           "source_ids": [
             "atlas:ds-n8-de-e-tense-fwd"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 58000.0,
+          "price_basis": "ab",
+          "price_date": "2025-01-16",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n08-oesterreichpremiere-und-bestelloeffnung-die-einladung-zur-elektrischen-reise-16012025",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -54544,7 +54632,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -61320,6 +61409,22 @@
           "source_ids": [
             "atlas:fiat-600-de-elettrica-54"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32900.0,
+          "price_basis": "ab",
+          "price_date": "2026-11-13",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/nov-26/Preisliste_Fiat_600_2026-11-13.pdf",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -61343,7 +61448,8 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "gross_vehicle_weight_kg",
+        "price"
       ],
       "hidden_shell": false,
       "drivetrain_provenance": "derived:R-INT-040:fiat.600e siblings state FWD",
@@ -80537,6 +80643,22 @@
           ],
           "note": "UPE zzgl. Überführung, Select (ab)",
           "kind": "list_price_observation"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "ab",
+          "price_date": "2026-07-09",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -80642,7 +80764,8 @@
         "wltp_consumption_kwh_100km",
         "wltp_co2_g_km",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "completeness_score": 100,
       "identifiers": [],
@@ -100949,7 +101072,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47490.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-01",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/de-at/modelle/c10",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
+        }
+      ],
       "provenance": [
         "195:NX-195-14"
       ],
@@ -100967,7 +101107,8 @@
       "drivetrain_needs_research": true,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -141051,7 +141192,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 33570.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-14",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.opel.at/hub/datasheet/corsa-my26-at.html",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-OPEL-CORSA-ELECTRIC-LR-RW",
         "136:FIRST100-QWEN-B-OPEL-CORSA-ELECTRIC-LR-RW"
@@ -141066,7 +141224,9 @@
       "completeness_score": 35,
       "identifiers": [],
       "spec_confidence": {},
-      "needs_research_fields": [],
+      "needs_research_fields": [
+        "price"
+      ],
       "hidden_shell": true,
       "drivetrain_provenance": "derived:R-INT-039:siblings-state-fwd",
       "drivetrain_confidence": "derived",
@@ -175424,6 +175584,22 @@
           "source_ids": [
             "NEXUS #165"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35490.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-14",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda.at/dam/files/72b4940c7d41068627681b933f6569916526962d/bbd128ec2063eb047fbe0e482fb0c38f/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -175449,7 +175625,8 @@
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
         "electric_continuous_power_kw",
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "spec_basis": {
@@ -234686,6 +234863,22 @@
           "source_ids": [
             "NEXUS #301"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39600.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-14",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://store.xpeng.com/at/configurator/L03",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "provenance": [
@@ -234708,7 +234901,8 @@
       "drivetrain_needs_research": false,
       "spec_confidence": {},
       "needs_research_fields": [
-        "model_year"
+        "model_year",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
@@ -237505,7 +237699,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46200.0,
+          "price_basis": "ab",
+          "price_date": "2023-12-07",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media.smart.com/de-AT-AT/261276-verkaufsstart-in-osterreich-smart-bietet-mit-1-und-3-gleich-zwei-modelle-an/",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
+        }
+      ],
       "provenance": [
         "195:NX-195-19"
       ],
@@ -237521,7 +237732,8 @@
       "spec_confidence": {},
       "needs_research_fields": [
         "model_year",
-        "drivetrain"
+        "drivetrain",
+        "price"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",

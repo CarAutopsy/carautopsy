@@ -1,0 +1,98 @@
+[
+ {
+  "config_id": "opel.corsa.electric-long-range.bev",
+  "field": "at_list_price_eur",
+  "value": 33570.0,
+  "source_url": "https://www.opel.at/hub/datasheet/corsa-my26-at.html",
+  "source_date": "2026-12-14",
+  "quote": "Opel Corsa MY26 datasheet: Electric 156 PS (115 kW) Automatik | Edition 33.570 EUR (ab price, inkl. NoVA/USt)"
+ },
+ {
+  "config_id": "smart.1.premium.bev",
+  "field": "at_list_price_eur",
+  "value": 46200.0,
+  "source_url": "https://media.smart.com/de-AT-AT/261276-verkaufsstart-in-osterreich-smart-bietet-mit-1-und-3-gleich-zwei-modelle-an/",
+  "source_date": "2023-12-07",
+  "quote": "smart #1: Der Premium ... startet bei 46.200 Euro"
+ },
+ {
+  "config_id": "xpeng.l03-d03v.long-range.rwd.bev",
+  "field": "at_list_price_eur",
+  "value": 39600.0,
+  "source_url": "https://store.xpeng.com/at/configurator/L03",
+  "source_date": "2026-12-14",
+  "quote": "XPENG L03 configurator (AT): RWD Long Range ... EUR 39.600"
+ },
+ {
+  "config_id": "ds-automobiles.ds-n-8.e-tense-fwd-169-kw-230-ps-73-7-kwh-netto.bev",
+  "field": "at_list_price_eur",
+  "value": 58000.0,
+  "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n08-oesterreichpremiere-und-bestelloeffnung-die-einladung-zur-elektrischen-reise-16012025",
+  "source_date": "2025-01-16",
+  "quote": "DS N08 PALLAS FWD 169 kW (230 PS) Standard Range ab Listenpreis 58.000 Euro inkl. MwSt."
+ },
+ {
+  "config_id": "ds-automobiles.ds-n-8.e-tense-awd-long-range-257-kw-350-ps-97-2-kwh-netto.bev",
+  "field": "at_list_price_eur",
+  "value": 75200.0,
+  "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n08-oesterreichpremiere-und-bestelloeffnung-die-einladung-zur-elektrischen-reise-16012025",
+  "source_date": "2025-01-16",
+  "quote": "DS N08 ETOILE AWD 257 kW (350 PS) Long Range ab Listenpreis 75.200 Euro inkl. MwSt."
+ },
+ {
+  "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
+  "field": "at_list_price_eur",
+  "value": 32900.0,
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/nov-26/Preisliste_Fiat_600_2026-11-13.pdf",
+  "source_date": "2026-11-13",
+  "quote": "Fiat 600 price list: POP 365B2E3000 115 (156) 54 ... Listenpreis brutto EUR 32.900"
+ },
+ {
+  "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
+  "field": "at_list_price_eur",
+  "value": 39200.0,
+  "source_url": "https://www.alpinecars.at/",
+  "source_date": "2026-12-14",
+  "quote": "Alpine A290 ab EUR 39.200 * Listenpreis exkl. Aktionen"
+ },
+ {
+  "config_id": "ds-automobiles.ds-n-7.e-tense-awd-long-range-257-kw-350-ps.bev",
+  "field": "at_list_price_eur",
+  "value": 60000.0,
+  "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n07-jetzt-in-oesterreich-reisen-erster-klasse",
+  "source_date": "2026-09-08",
+  "quote": "DS N07 E-Tense AWD Long Range (257 kW/350 PS) Pallas ab 60.000 Euro inkl. NoVA und MwSt."
+ },
+ {
+  "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
+  "field": "at_list_price_eur",
+  "value": 28990.0,
+  "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+  "source_date": "2026-07-09",
+  "quote": "Hyundai INSTER price list (Juli 2026): 49 kWh 84,5/115 ... 5/4 28.990,- EUR"
+ },
+ {
+  "config_id": "ds-automobiles.ds-n-7.e-tense-fwd-169-kw-230-ps.bev",
+  "field": "at_list_price_eur",
+  "value": 51500.0,
+  "source_url": "https://www.media.stellantis.com/at-de/ds/press/der-neue-ds-n07-jetzt-in-oesterreich-reisen-erster-klasse",
+  "source_date": "2026-09-08",
+  "quote": "DS N07 E-Tense FWD (169 kW/230 PS) Pallas ab 51.500 Euro inkl. NoVA und MwSt."
+ },
+ {
+  "config_id": "leapmotor.c10.design-promax-awd-81-9-kwh.bev",
+  "field": "at_list_price_eur",
+  "value": 47490.0,
+  "source_url": "https://www.leapmotor.net/de-at/modelle/c10",
+  "source_date": "2026-12-01",
+  "quote": "Leapmotor C10 price list (stand 12/2026): C10 Design ProMax AWD 81,9 kWh Listenpreis brutto EUR 47.490,00"
+ },
+ {
+  "config_id": "skoda.elroq.50.bev",
+  "field": "at_list_price_eur",
+  "value": 35490.0,
+  "source_url": "https://www.skoda.at/dam/files/72b4940c7d41068627681b933f6569916526962d/bbd128ec2063eb047fbe0e482fb0c38f/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste",
+  "source_date": "2026-12-14",
+  "quote": "50 Heck 55/52 125/170 70/95 0 376 15,8 35.490,–"
+ }
+]

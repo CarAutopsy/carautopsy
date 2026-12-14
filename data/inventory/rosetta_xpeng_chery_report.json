@@ -2828,6 +2828,22 @@
           "source_ids": [
             "NEXUS #301"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39600.0,
+          "price_basis": "ab",
+          "price_date": "2026-12-14",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://store.xpeng.com/at/configurator/L03",
+          "source_id": "R-INT-043",
+          "source_ids": [
+            "R-INT-043"
+          ],
+          "note": "research fill, official AT source; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "research"
         }
       ],
       "conflicts": [],
