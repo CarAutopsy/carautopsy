@@ -422,9 +422,9 @@
     "r_int_034": {
       "present": true,
       "created": 7,
-      "prices_added": 55,
-      "prices_kept": 5,
-      "prices_superseded": 2,
+      "prices_added": 63,
+      "prices_kept": 6,
+      "prices_superseded": 8,
       "observed_added": 4,
       "promo_added": 2,
       "de_added": 3,
@@ -443,7 +443,7 @@
       "models": 378,
       "configurations": 1803,
       "spec_assertions": 7639,
-      "market_observations": 1639,
+      "market_observations": 1647,
       "quarantine_notices": 630,
       "conflicts": 152,
       "family_gaps": 1,
@@ -114328,7 +114328,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 49950.0,
-          "price_basis": "ab",
+          "price_basis": "superseded:ab",
           "price_date": "2026-11",
           "vat_status": "brutto_incl_vat",
           "source_url": "https://ev.guru/de-at/elektroautos/mercedes-benz/",
@@ -114338,7 +114338,24 @@
           ],
           "note": "R-INT-033: AT gross ab price 49,950.00 EUR (ab) from DEEPSEEK_3#2 (class B): Mercedes-Benz CLA (elektrisch) | 49.950 €; confidence secondary, needs_research=True",
           "kind": "list_price_observation",
-          "confidence": "secondary"
+          "confidence": "secondary",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50690.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "same car, second ledger row",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official"
         }
       ],
       "provenance": [
@@ -114360,7 +114377,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
-        "R-INT-033: Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard; gross price; R-INT-033: AT gross ab price 49,950.00 EUR (DEEPSEEK_3#2, needs_research=true)"
+        "R-INT-033: Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard; gross price; R-INT-033: AT gross ab price 49,950.00 EUR (DEEPSEEK_3#2, needs_research=true)",
+        "R-INT-034: Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard; AT ab 50,690.00 added"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -115787,7 +115805,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 49950.0,
-          "price_basis": "ab",
+          "price_basis": "superseded:ab",
           "price_date": "2026-11",
           "vat_status": "brutto_incl_vat",
           "source_url": "https://ev.guru/de-at/elektroautos/mercedes-benz/",
@@ -115797,7 +115815,24 @@
           ],
           "note": "R-INT-033: AT gross ab price 49,950.00 EUR (ab) from DEEPSEEK_3#2 (class B): Mercedes-Benz CLA (elektrisch) | 49.950 €; confidence secondary, needs_research=True",
           "kind": "list_price_observation",
-          "confidence": "secondary"
+          "confidence": "secondary",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50690.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "newer than 49,950 (2026-11)",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official"
         }
       ],
       "provenance": [
@@ -115808,7 +115843,8 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-033: Mercedes-Benz CLA elektrisch CLA 200 elektrisch; gross price; R-INT-033: AT gross ab price 49,950.00 EUR (DEEPSEEK_3#2, needs_research=true)"
+        "R-INT-033: Mercedes-Benz CLA elektrisch CLA 200 elektrisch; gross price; R-INT-033: AT gross ab price 49,950.00 EUR (DEEPSEEK_3#2, needs_research=true)",
+        "R-INT-034: Mercedes-Benz CLA elektrisch CLA 200 elektrisch; AT ab 50,690.00 added"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -121031,7 +121067,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 115090.0,
-          "price_basis": "ab",
+          "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
@@ -121039,7 +121075,7 @@
           "source_ids": [
             "R-INT-034"
           ],
-          "note": "conflicts with DeepSeek's press 98,325 (2026-04); the official configurator wins, the press price is kept as observed; needs_research",
+          "note": "conflicts with DeepSeek's press 98,325 (2026-04); the official configurator wins, the press price is kept as observed; needs_research; basis upgraded to list by R-INT-034",
           "kind": "list_price_observation",
           "confidence": "secondary-official"
         }
@@ -121052,7 +121088,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-034: Mercedes-Benz EQS Limousine EQS 450+; AT observed_gross 98,325.00 recorded, AT ab 115,090.00 added"
+        "R-INT-034: Mercedes-Benz EQS Limousine EQS 450+; AT observed_gross 98,325.00 recorded, AT ab 115,090.00 added, AT list 115,090.00 kept (equal existing price)"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -121200,7 +121236,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 130610.0,
+          "price_basis": "list",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "350 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-500-476-bev-xdrive"
       ],
@@ -121208,13 +121261,15 @@
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-034: Mercedes-Benz EQS Limousine EQS 500 4MATIC; AT list 130,610.00 added"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "merged_from": [
         "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.strom"
       ],
-      "completeness_score": 90,
+      "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
@@ -121355,7 +121410,24 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 142280.0,
+          "price_basis": "list",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "430 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official"
+        }
+      ],
       "provenance": [
         "atlas:motor_atlas_mistral_b015_20261204.json:eqs-at-580-585-bev-xdrive"
       ],
@@ -121363,13 +121435,15 @@
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-034: Mercedes-Benz EQS Limousine EQS 580 4MATIC; AT list 142,280.00 added"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "merged_from": [
         "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.strom"
       ],
-      "completeness_score": 90,
+      "completeness_score": 100,
       "identifiers": [],
       "drivetrain_confidence": "verified",
       "drivetrain_basis": "source:existing",
@@ -121523,7 +121597,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 147900.0,
-          "price_basis": "list",
+          "price_basis": "superseded:list",
           "price_date": "2026-11",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
@@ -121532,6 +121606,23 @@
             "R-INT-034"
           ],
           "note": "the launch press price of 146,990 is older",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 152480.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "the G 580 is the only electric G-Class, so the model \"ab\" is its base price; replaces 147,900 (2026-11)",
           "kind": "list_price_observation",
           "confidence": "secondary-official"
         }
@@ -121544,7 +121635,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-034: Mercedes-Benz G-Class G 580 mit EQ Technologie (BEV, 432 kW/587 PS, Nenndauerleist; AT list 147,900.00 added"
+        "R-INT-034: Mercedes-Benz G-Class G 580 mit EQ Technologie (BEV, 432 kW/587 PS, Nenndauerleist; AT list 147,900.00 added, AT ab 152,480.00 added"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -123606,7 +123697,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 47870.0,
-          "price_basis": "ab",
+          "price_basis": "superseded:ab",
           "price_date": "2026-07",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
@@ -123615,6 +123706,23 @@
             "R-INT-034"
           ],
           "note": "press, per-trim price; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48580.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "newer than 47,870 (2026-07), which becomes superseded",
           "kind": "list_price_observation",
           "confidence": "secondary-official"
         }
@@ -123627,7 +123735,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-034: Mercedes-Benz GLA elektrisch GLA 200 elektrisch; AT ab 47,870.00 added"
+        "R-INT-034: Mercedes-Benz GLA elektrisch GLA 200 elektrisch; AT ab 47,870.00 added, AT ab 48,580.00 added"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -125124,7 +125232,7 @@
           "market": "AT",
           "currency": "EUR",
           "price_value": 52250.0,
-          "price_basis": "ab",
+          "price_basis": "superseded:ab",
           "price_date": "2026-04",
           "vat_status": "brutto_incl_vat",
           "source_url": "",
@@ -125133,6 +125241,23 @@
             "R-INT-034"
           ],
           "note": "class C, needs_research",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53020.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "newer than 52,250 (2026-04)",
           "kind": "list_price_observation",
           "confidence": "secondary-official"
         }
@@ -125145,7 +125270,7 @@
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "R-INT-034: Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch; AT ab 52,250.00 added"
+        "R-INT-034: Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch; AT ab 52,250.00 added, AT ab 53,020.00 added"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -127318,6 +127443,180 @@
       }
     },
     {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mercedes-Benz",
+      "make_slug": "mercedes-benz",
+      "model": "GLC elektrisch",
+      "model_slug": "glc-elektrisch",
+      "generation": null,
+      "variant": "GLC 250 elektrisch (mit EQ Technologie)",
+      "trim": null,
+      "model_year": null,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": 180.0,
+        "electric_peak_power_kw": 260.0,
+        "system_power_kw": 260.0,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 85.0,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": 85.0,
+        "wltp_consumption_kwh_100km": 15.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 647.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 2295.0,
+        "curb_weight_kg": 2370.0,
+        "gross_vehicle_weight_kg": 2915.0,
+        "wltp_co2_g_km": null,
+        "wltp_co2_weighted_g_km": null,
+        "fuel_type": null,
+        "phev_discharged_l_100km": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "system_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
+        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-250",
+        "battery_usable_kwh": "R-INT-026:primary:https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 260.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 260.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "battery_unspecified_kwh",
+          "value": 85.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.1,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 647.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "curb_weight_kg",
+          "value": 2370.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2915.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 85.0,
+          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+          "source_id": "R-INT-026"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 59588.4,
+          "price_basis": "superseded:uvp_gross",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+          "source_id": "R-INT-026",
+          "source_ids": [
+            "R-INT-026"
+          ],
+          "note": "Diese Konfiguration um € 59.588,40 – GLC 250 elektrisch Österreich-Edition, Avantgarde (einziger verfügbarer AT-Preis für GLC 250)",
+          "kind": "list_price_observation",
+          "superseded_by": "R-INT-034"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 64770.0,
+          "price_basis": "ab",
+          "price_date": "2026-12",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "",
+          "source_id": "R-INT-034",
+          "source_ids": [
+            "R-INT-034"
+          ],
+          "note": "needs_research: conflicts with the ledger's 59,588.40 uvp_gross (2026-12); the configurator footnote is explicit, so 64,770 wins",
+          "kind": "list_price_observation",
+          "confidence": "secondary-official"
+        }
+      ],
+      "provenance": [
+        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+      ],
+      "source_kinds": [
+        "MOTOR ATLAS"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "R-INT-034: Mercedes-Benz GLC elektrisch GLC 250 elektrisch (mit EQ Technologie); AT ab 64,770.00 added"
+      ],
+      "confidence": "research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "merged_from": [
+        "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom"
+      ],
+      "completeness_score": 100,
+      "identifiers": [],
+      "drivetrain_confidence": "verified",
+      "drivetrain_basis": "source:existing",
+      "drivetrain_needs_research": false,
+      "spec_confidence": {
+        "at_own_weight_kg": "derived",
+        "gross_vehicle_weight_kg": "verified",
+        "battery_usable_kwh": "secondary"
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "battery_usable_kwh"
+      ],
+      "hidden_shell": false,
+      "spec_basis": {
+        "battery_usable_kwh": {
+          "class": "primary",
+          "source_rank": "official",
+          "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
+          "quote": "85 kWh",
+          "label": "Nutzbarer Energieinhalt Batterie – GLC 250 elektrisch",
+          "market": "AT",
+          "date": "2026-12"
+        }
+      }
+    },
+    {
       "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
       "identity_status": "RESOLVED_CONFIGURATION",
       "make": "Mercedes-Benz",
@@ -127485,161 +127784,6 @@
           "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
           "quote": "85 kWh",
           "label": "Nutzbarer Energieinhalt Batterie – GLC 300 4MATIC elektrisch",
-          "market": "AT",
-          "date": "2026-12"
-        }
-      }
-    },
-    {
-      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "Mercedes-Benz",
-      "make_slug": "mercedes-benz",
-      "model": "GLC elektrisch",
-      "model_slug": "glc-elektrisch",
-      "generation": null,
-      "variant": "GLC 250 elektrisch (mit EQ Technologie)",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "RWD",
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": 180.0,
-        "electric_peak_power_kw": 260.0,
-        "system_power_kw": 260.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 85.0,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": 85.0,
-        "wltp_consumption_kwh_100km": 15.1,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 647.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": 2295.0,
-        "curb_weight_kg": 2370.0,
-        "gross_vehicle_weight_kg": 2915.0,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "system_power_kw": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "at_own_weight_kg": "derived:eu_running_order_minus_75:mercedes-benz.at (Leergewicht (EU))",
-        "electric_continuous_power_kw": "R-INT-024:primary:mercedes-benz:glc-250",
-        "battery_usable_kwh": "R-INT-026:primary:https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 260.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "system_power_kw",
-          "value": 260.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "battery_unspecified_kwh",
-          "value": 85.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 15.1,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 647.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "curb_weight_kg",
-          "value": 2370.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2915.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-        },
-        {
-          "field": "battery_usable_kwh",
-          "value": 85.0,
-          "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
-          "source_id": "R-INT-026"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 59588.4,
-          "price_basis": "uvp_gross",
-          "price_date": "2026-12",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
-          "source_id": "R-INT-026",
-          "source_ids": [
-            "R-INT-026"
-          ],
-          "note": "Diese Konfiguration um € 59.588,40 – GLC 250 elektrisch Österreich-Edition, Avantgarde (einziger verfügbarer AT-Preis für GLC 250)",
-          "kind": "list_price_observation"
-        }
-      ],
-      "provenance": [
-        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
-      ],
-      "source_kinds": [
-        "MOTOR ATLAS"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "merged_from": [
-        "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.strom"
-      ],
-      "completeness_score": 90,
-      "identifiers": [],
-      "drivetrain_confidence": "verified",
-      "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false,
-      "spec_confidence": {
-        "at_own_weight_kg": "derived",
-        "gross_vehicle_weight_kg": "verified",
-        "battery_usable_kwh": "secondary"
-      },
-      "needs_research_fields": [
-        "at_own_weight_kg",
-        "battery_usable_kwh"
-      ],
-      "hidden_shell": false,
-      "spec_basis": {
-        "battery_usable_kwh": {
-          "class": "primary",
-          "source_rank": "official",
-          "url": "https://www.mercedes-benz.at/passengercars/models/suv/glc-electric/overview.html",
-          "quote": "85 kWh",
-          "label": "Nutzbarer Energieinhalt Batterie – GLC 250 elektrisch",
           "market": "AT",
           "date": "2026-12"
         }
@@ -145951,13 +146095,14 @@
           "market": "AT",
           "price_value": 34500.0,
           "currency": "EUR",
-          "price_basis": "UPE (brutto inkl. 20 % MwSt. und NoVA)",
+          "price_basis": "list",
           "price_date": "2026-12-01",
           "vat_status": "brutto (inkl. 20% MwSt und NoVA 0%, Oesterreich, BEV-Zeile)",
           "source_id": "atlas:peugeot-2008-at-electromotor-156-style",
           "source_ids": [
             "atlas:peugeot-2008-at-electromotor-156-style"
-          ]
+          ],
+          "note": "basis upgraded to list by R-INT-034"
         }
       ],
       "provenance": [
@@ -146873,13 +147018,14 @@
           "market": "AT",
           "price_value": 39120.0,
           "currency": "EUR",
-          "price_basis": "UPE (brutto inkl. 20 % MwSt. und NoVA)",
+          "price_basis": "list",
           "price_date": "2026-12-01",
           "vat_status": "brutto (inkl. 20% MwSt und NoVA 0%, Oesterreich, BEV-Zeile)",
           "source_id": "atlas:peugeot-208-at-electromotor-156-gt-exclusive",
           "source_ids": [
             "atlas:peugeot-208-at-electromotor-156-gt-exclusive"
-          ]
+          ],
+          "note": "basis upgraded to list by R-INT-034"
         }
       ],
       "provenance": [
@@ -146996,13 +147142,14 @@
           "market": "AT",
           "price_value": 32260.0,
           "currency": "EUR",
-          "price_basis": "UPE (brutto inkl. 20 % MwSt. und NoVA)",
+          "price_basis": "list",
           "price_date": "2026-12-01",
           "vat_status": "brutto (inkl. 20% MwSt und NoVA 0%, Oesterreich, BEV-Zeile)",
           "source_id": "atlas:peugeot-208-at-electromotor-136-style",
           "source_ids": [
             "atlas:peugeot-208-at-electromotor-136-style"
-          ]
+          ],
+          "note": "basis upgraded to list by R-INT-034"
         }
       ],
       "provenance": [
@@ -147104,12 +147251,13 @@
           "market": "AT",
           "price_value": 35060.0,
           "currency": "EUR",
-          "price_basis": "uvp_gross",
+          "price_basis": "list",
           "price_date": null,
           "source_id": "NEXUS #137",
           "source_ids": [
             "NEXUS #137"
-          ]
+          ],
+          "note": "basis upgraded to list by R-INT-034"
         }
       ],
       "provenance": [
@@ -147300,12 +147448,13 @@
           "market": "AT",
           "price_value": 33260.0,
           "currency": "EUR",
-          "price_basis": "uvp_gross",
+          "price_basis": "list",
           "price_date": null,
           "source_id": "NEXUS #137",
           "source_ids": [
             "NEXUS #137"
-          ]
+          ],
+          "note": "basis upgraded to list by R-INT-034"
         }
       ],
       "provenance": [

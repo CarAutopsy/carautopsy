@@ -64,8 +64,8 @@ OLD_ENYAQ_G9 = (
     "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
 )
 
-ACCEPT_ROWS = 60
-ACCEPTED_TARGETS = 60  # Elroq 85 old period now observed; no duplicate G9 configs
+ACCEPT_ROWS = 69  # + 9 round-14 Mercedes configurator rows
+ACCEPTED_TARGETS = 69  # + 9 round-14 Mercedes rows
 
 PROMOTABLE = ("uvp", "upe", "list", "ab", "starting_from", "richtpreis",
               "listenpreis", "kaufpreis", "configurator_gross")
@@ -125,7 +125,9 @@ class RInt034(unittest.TestCase):
                     continue
                 cid = c["config_id"]
                 self.assertIn(cid, self.by_id, cid)
-                at = self.at(cid)
+                # recorded on the config; a later round (e.g. round 14) may supersede it
+                at = [m for m in (self.by_id[cid].get("market_observations") or [])
+                      if m.get("market") == "AT"]
                 self.assertTrue(
                     any(abs(float(m.get("price_value") or 0) - o["gross_eur"]) <= 0.005
                         for m in at),
@@ -335,3 +337,32 @@ class RInt034Peugeot(unittest.TestCase):
         t = obs["peugeot.2008.elektro-156-51-kwh.bev"]
         self.assertEqual((t["gross_eur"], t["basis"], t["needs_research"]), (34500.0, "ab", True))
         self.assertFalse(any(k.startswith("peugeot.3008.e-") and "my2024" in k for k in obs))
+
+
+class RInt034Mercedes(unittest.TestCase):
+    """Round 14: Mercedes-Benz AT configurator prices (footnote: list price incl. NoVA + 20% VAT)."""
+
+    def test_live_mercedes_prices(self):
+        inv = load(INV)
+        by_id = {c["config_id"]: c for c in inv["configurations"]}
+        expected = {
+            "mercedes-benz.eqs-limousine.eqs-450.rwd.bev": (115090.0, "list"),
+            "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev": (130610.0, "list"),
+            "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev": (142280.0, "list"),
+            "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev": (48580.0, "ab"),
+            "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev": (64770.0, "ab"),
+        }
+        g580 = next(c for c in by_id if c.startswith("mercedes-benz.g-class.g-580"))
+        expected[g580] = (152480.0, "ab")
+        for cid, want in expected.items():
+            live = [(m["price_value"], m["price_basis"])
+                    for m in by_id[cid].get("market_observations") or []
+                    if m.get("market") == "AT" and promotable(m.get("price_basis"))]
+            self.assertEqual(live, [want], cid)
+
+    def test_eqe_stock_prices_never_applied(self):
+        d = load(DIGEST)
+        for c in d["configs"]:
+            if ".eqe." in c["config_id"]:
+                self.assertFalse([o for o in c.get("observations") or []
+                                  if str(o.get("row_key", "")).startswith("r14")], c["config_id"])

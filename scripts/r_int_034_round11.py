@@ -35,6 +35,8 @@ VETTING_FILES = {
     "r11p2": "RESEARCH_ROUND11_PART2_VETTING_2026-12-14.md",
     "r12": "RESEARCH_ROUND12_GEMINI_VETTING_2026-12-14.md",
     "r13": "RESEARCH_ROUND13_PDF_VETTING_2026-12-14.md",
+    # round 14: Mercedes-Benz AT configurator pages (owner's PDF prints, 2026-12-14)
+    "r14": "RESEARCH_ROUND14_MERCEDES_CONFIGURATOR_VETTING_2026-12-14.md",
 }
 
 # stock/inventory, marketplace and dealer pages are never a price source
@@ -434,6 +436,11 @@ def build() -> dict[str, Any]:
                 needs = False
             for target in targets:
                 obs = base_obs(price, basis, date, source, note, needs, row_key, kind)
+                if fkey == "r14" and kind == "accepted":
+                    # the configurator footnote defines these as the official list/ab
+                    # price; lower same-month configurator/Kaufpreis values on the
+                    # config are financing prices and must not stay live
+                    obs["authoritative"] = True
                 add_observation(target, obs, row_key)
                 stats["accepted_targets" if kind == "accepted" else "observed_targets"] += 1
 

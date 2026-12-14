@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 472,
+    "total_entries": 470,
     "by_market": {
-      "AT": 208,
+      "AT": 206,
       "DE": 264
     },
     "by_missing_count": {
-      "1": 329,
+      "1": 327,
       "2": 143
     },
-    "one_field_away": 329,
+    "one_field_away": 327,
     "two_fields_away": 143
   },
   "at_near_ready": [
@@ -743,56 +743,6 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "EQS Limousine",
-      "variant": "EQS 500 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "EQS Limousine",
-      "variant": "EQS 580 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         }
       ],
       "other_market_ready": false,
@@ -7690,7 +7640,7 @@
       "variant": "EQS 500 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -7704,7 +7654,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
@@ -7715,7 +7665,7 @@
       "variant": "EQS 580 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -7729,7 +7679,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
@@ -13555,56 +13505,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "EQS Limousine",
-      "variant": "EQS 500 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
-      "make": "Mercedes-Benz",
-      "model": "EQS Limousine",
-      "variant": "EQS 580 4MATIC",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
       "make": "Mercedes-Benz",
       "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
@@ -18061,7 +17961,7 @@
       "variant": "EQS 500 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -18075,7 +17975,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
@@ -18086,7 +17986,7 @@
       "variant": "EQS 580 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -18100,7 +18000,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
