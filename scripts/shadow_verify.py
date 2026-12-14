@@ -18,7 +18,11 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # 217 spec fills + 48 price observations across Renault / Skoda / VW / BMW / Mercedes-Benz BEV;
 # no verified value changed and no configuration added or removed (DB bytes change on every
 # consolidator run via ingestion_runs.run_id).
-INVENTORY = "cefa31a86869d1a0bed7fc2c8b9e829cb84579ed8e5649536ade67ffde517835"  # R-INT-026
+# Re-pinned 2026-12-14 for R-INT-027 (integrate #373 R-INT-020 hybrid/ICE ingest and
+# #375 R-INT-022 BYD round-5 into the stack): sha256 of the committed
+# data/inventory/carautopsy.db after the consolidator rebuild (DB bytes change on every
+# consolidator run via ingestion_runs.run_id).
+INVENTORY = "c0a7f7154997ed32726e5af0d986ef4d9bdfdaa41455457613fc77c233767cc3"  # R-INT-027
 
 
 def get(url):

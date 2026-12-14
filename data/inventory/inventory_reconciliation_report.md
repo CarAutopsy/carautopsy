@@ -20,7 +20,7 @@ Generated: `2026-12-07` · Scope: consolidated research + canonical preview (no 
 | Configurations with cross-source field conflicts flagged | 31 |
 | Configurations carrying quarantine/retraction notices | 256 |
 | Average configuration completeness score | 48.5 / 100 |
-| SQLite database (`data/inventory/carautopsy.db`) | 1348 configs · 4413 assertions · 991 prices |
+| SQLite database (`data/inventory/carautopsy.db`) | 1348 configs · 4478 assertions · 1005 prices |
 
 ## 2. Safeguards Preserved
 
@@ -172,9 +172,9 @@ Total consolidated Tesla configurations: **26**
 | Brand | Before (`c9509220`) Configs / Avg | After (`R-INT-008`) Configs / Avg | Power (Before -> After) | Battery (Before -> After) | Prices (Before -> After) |
 |---|---|---|---|---|---|
 | XPeng | `17` / `36.2%` | `44` / `74.3%` | `0` -> `25` | `6` -> `41` | `15` -> `42` |
-| Chery | `8` / `58.8%` | `8` / `24.4%` | `7` -> `1` | `0` -> `0` | `6` -> `6` |
-| OMODA | `4` / `35.0%` | `4` / `47.5%` | `1` -> `2` | `0` -> `2` | `0` -> `2` |
-| JAECOO | `1` / `35.0%` | `8` / `58.8%` | `0` -> `5` | `0` -> `5` | `0` -> `5` |
+| Chery | `8` / `58.8%` | `8` / `24.4%` | `7` -> `6` | `0` -> `0` | `6` -> `8` |
+| OMODA | `4` / `35.0%` | `4` / `47.5%` | `1` -> `3` | `0` -> `2` | `0` -> `4` |
+| JAECOO | `1` / `35.0%` | `8` / `58.8%` | `0` -> `5` | `0` -> `5` | `0` -> `6` |
 | EXEED | `0` / `0.0%` | `11` / `30.0%` | `0` -> `3` | `0` -> `3` | `0` -> `7` |
 
 - **#301 XPENG B002 (`d5653c6` / `2d8a591`):** Populated G6/G9/P7+/X9/L03/original P7 variants and DE/AT/NL/NO/SE prices; original `P7` kept separate from `P7+`, historical `G9` (`Oct 2025 Historical`) separate from facelift `G9`, and `L03 PowerX Long Range (EREV)` separate from `L03` BEV. Rated power retained provisionally in assertions; German kerb mass mapped strictly to `curb_weight_kg`; `p7plus-de-2026-02` flagged narrative-only.
