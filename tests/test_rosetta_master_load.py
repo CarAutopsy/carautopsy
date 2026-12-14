@@ -1,0 +1,167 @@
+"""ROSETTA master load: selection, labels, determinism and the v2.1 master load.
+
+The tests never write to data/inventory/ and never touch the committed CSV path:
+every database is created under a temporary directory.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import shutil
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import index_db  # noqa: E402
+import rosetta_master_load as loader  # noqa: E402
+
+
+class Case(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = loader.INVENTORY.read_bytes()
+        cls.inventory = json.loads(cls.raw.decode("utf-8"))
+        cls.snapshot = hashlib.sha256(cls.raw).hexdigest()
+        cls.rows = loader.build_rows(cls.inventory, cls.snapshot)
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+
+
+class Selection(Case):
+    def test_row_count_equals_selected_configs(self):
+        expected = [item for item in self.inventory["configurations"]
+                    if str(item.get("powertrain") or "").strip().upper() == "BEV"
+                    and item.get("market_status") not in ("historical", "not_sold_new", "used_market_only")]
+        self.assertEqual(len(self.rows), len(expected))
+        self.assertEqual(len({row["config_id"] for row in self.rows}), len(expected))
+        self.assertEqual(len({row["ca_id"] for row in self.rows}), len(self.rows))
+
+    def test_only_current_electric_cars(self):
+        records = {item["config_id"]: item for item in self.inventory["configurations"]}
+        for row in self.rows:
+            self.assertEqual(records[row["config_id"]]["powertrain"].strip().upper(), "BEV")
+            self.assertNotIn(records[row["config_id"]].get("market_status"),
+                             ("historical", "not_sold_new", "used_market_only"))
+
+    def test_stable_ids_from_config_id(self):
+        for row in self.rows:
+            self.assertEqual(row["ca_id"], loader.ca_id_for(row["config_id"]))
+            self.assertTrue(row["ca_id"].startswith("ca."))
+            self.assertEqual(row["ca_id"], row["ca_id"].lower())
+
+    def test_csv_row_count_and_header(self):
+        text = loader.csv_text(self.rows)
+        parsed = list(csv.DictReader(io.StringIO(text)))
+        self.assertEqual(list(parsed[0].keys()), loader.HEADER)
+        self.assertEqual(len(parsed), len(self.rows))
+        self.assertEqual(text.count("\n"), len(self.rows) + 1)
+
+
+class Labels(Case):
+    def test_every_non_empty_value_has_a_label(self):
+        for row in self.rows:
+            for column in loader.HEADER:
+                if not column.endswith("_label"):
+                    continue
+                value_column = column[:-len("_label")]
+                if row.get(value_column):
+                    self.assertTrue(row.get(column), f"{row['config_id']}: {value_column} has no label")
+                    self.assertNotEqual(row.get(column), "", f"{row['config_id']}: empty label")
+
+    def test_labels_come_from_the_inventory(self):
+        allowed = set()
+        for record in self.inventory["configurations"]:
+            allowed.add(str(record.get("confidence") or loader.UNLABELLED))
+            allowed.add(str(record.get("model_year_confidence") or loader.UNLABELLED))
+            allowed.update(str(value) for value in (record.get("spec_confidence") or {}).values())
+            for observation in record.get("market_observations") or []:
+                allowed.add(str(observation.get("confidence") or loader.UNLABELLED))
+        for row in self.rows:
+            for column in loader.HEADER:
+                if column.endswith("_label") and row.get(column):
+                    self.assertIn(row[column], allowed, f"{row['config_id']}: {column}")
+
+
+class Determinism(Case):
+    def test_build_rows_is_deterministic(self):
+        again = loader.build_rows(self.inventory, self.snapshot)
+        self.assertEqual(again, self.rows)
+
+    def test_csv_is_byte_identical(self):
+        first = loader.csv_text(loader.build_rows(self.inventory, self.snapshot))
+        second = loader.csv_text(loader.build_rows(self.inventory, self.snapshot))
+        self.assertEqual(first.encode("utf-8"), second.encode("utf-8"))
+
+    def test_master_ids_are_stable_across_loads(self):
+        ids = []
+        for index in (1, 2):
+            path = self.tmp / f"master{index}.sqlite3"
+            stats = loader.load_master(self.rows, path)
+            self.assertGreater(stats["loaded"], 0)
+            conn = index_db.connect(path, readonly=True)
+            try:
+                ids.append([item[0] for item in conn.execute(
+                    "SELECT ca_id FROM vehicle_config ORDER BY ca_id")])
+            finally:
+                conn.close()
+        self.assertEqual(ids[0], ids[1])
+
+
+class Master(Case):
+    def test_every_schema_valid_row_is_loaded_once(self):
+        path = self.tmp / "master.sqlite3"
+        stats = loader.load_master(self.rows, path)
+        self.assertEqual(stats["rows"], len(self.rows))
+        self.assertEqual(stats["loaded"] + stats["blocked"] + stats["already_loaded"], len(self.rows))
+        self.assertEqual(stats["blocked"], sum(1 for row in self.rows if row["blocked_reason"]))
+        conn = index_db.connect(path, readonly=True)
+        try:
+            count = conn.execute("SELECT COUNT(*) FROM vehicle_config").fetchone()[0]
+            self.assertEqual(count, stats["loaded"])
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+            missing = conn.execute(
+                "SELECT COUNT(*) FROM vehicle_config WHERE drivetrain NOT IN ('RWD','FWD','AWD')"
+                " OR powertrain <> 'bev'").fetchone()[0]
+            self.assertEqual(missing, 0)
+            with_offers = conn.execute("SELECT COUNT(DISTINCT ca_id) FROM market_offer").fetchone()[0]
+            self.assertGreater(with_offers, 0)
+            with_assertions = conn.execute(
+                "SELECT COUNT(DISTINCT ca_id) FROM source_assertions").fetchone()[0]
+            self.assertGreater(with_assertions, 0)
+        finally:
+            conn.close()
+
+    def test_second_load_changes_nothing(self):
+        path = self.tmp / "master.sqlite3"
+        loader.load_master(self.rows, path)
+        conn = index_db.connect(path, readonly=True)
+        try:
+            before = conn.execute("SELECT COUNT(*) FROM vehicle_config").fetchone()[0]
+        finally:
+            conn.close()
+        stats = loader.load_master(self.rows, path)
+        self.assertEqual(stats["loaded"], 0)
+        conn = index_db.connect(path, readonly=True)
+        try:
+            after = conn.execute("SELECT COUNT(*) FROM vehicle_config").fetchone()[0]
+        finally:
+            conn.close()
+        self.assertEqual(before, after)
+
+    def test_refuses_the_research_ledger_as_a_master(self):
+        with self.assertRaises(index_db.MasterError):
+            index_db.connect(loader.INVENTORY.parent / "carautopsy.db")
+
+
+if __name__ == "__main__":
+    unittest.main()

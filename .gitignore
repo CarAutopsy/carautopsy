@@ -53,7 +53,9 @@ fix.py
 reports/
 
 # Canonical master and disposable index: never committed (#357)
-data/master/
+# The ROSETTA master CSV is the committed projection; its database is not.
+data/master/*
+!data/master/rosetta_cars.csv
 data/index/
 
 # WO-1d: local evidence artifacts (hashes go in the register, bytes stay local)
