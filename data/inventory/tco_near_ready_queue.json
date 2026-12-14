@@ -450,31 +450,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
       "make": "Kia",
       "model": "EV3",
@@ -496,6 +471,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev3.standard.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
@@ -3660,6 +3660,38 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Earth",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -4560,38 +4592,6 @@
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 42 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
-      "make": "Fiat",
-      "model": "600",
-      "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -6654,7 +6654,7 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -6668,7 +6668,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
@@ -11675,31 +11675,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
       "make": "Kia",
       "model": "EV3",
@@ -11721,6 +11696,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev3.standard.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
@@ -16181,7 +16181,7 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -16195,7 +16195,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
@@ -19360,6 +19360,38 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Earth",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -20260,38 +20292,6 @@
       "make": "Fiat",
       "model": "500 / 500e",
       "variant": "Limousine Elettrica 42 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 14,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
-      "make": "Fiat",
-      "model": "600",
-      "variant": "alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

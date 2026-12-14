@@ -240,30 +240,6 @@
   "value": "FWD"
  },
  {
-  "config_id": "fiat.600.alle-trims-pop-icon-la_prima-sport-elettrica-54-kwh.bev",
-  "field": "at_list_price_eur",
-  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-  "source_date": "2026-12-01",
-  "note": "Alle Trims: POP 33400, ICON 34900, LA PRIMA 37900, SPORT 37900 (600 Elektro 54 kWh, Listenpreis brutto); angegeben: Basis POP",
-  "value": 33400.0
- },
- {
-  "config_id": "fiat.600.alle-trims-pop-icon-la_prima-sport-elettrica-54-kwh.bev",
-  "field": "drivetrain",
-  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-  "source_date": "2026-12-01",
-  "note": "KRAFTÜBERTRAGUNG UND FAHRWERK: Antrieb Vorderräder",
-  "value": "FWD"
- },
- {
-  "config_id": "fiat.600.alle-trims-pop-icon-la_prima-sport-elettrica-54-kwh.bev",
-  "field": "model_year",
-  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-  "source_date": "2026-12-01",
-  "note": "Aktuell als Neuwagen in AT verkauft (Preisliste 01.12.2026); explizites MY in Liste nicht ausgewiesen",
-  "value": 2026
- },
- {
   "config_id": "fiat.600e.600-elektro-icon.bev",
   "field": "drivetrain",
   "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
@@ -1694,14 +1670,6 @@
   "source_date": "2026-12",
   "note": "harvest: r_int_018_vetted_20261212.json (ACCEPT, entry for byd.atto-2.active.bev): ADAC Autokatalog Atto 2 1st gen 'Antriebsart | Vorderrad'; single-motor FWD l",
   "value": "FWD"
- },
- {
-  "config_id": "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev",
-  "field": "at_list_price_eur",
-  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-  "source_date": "2026-12-01",
-  "note": "harvest: rosetta_r_int_017_audit.md: 'AT UVP promotions: Fiat 600e Pop 33,400 / Icon 34,900 (official AT Preisliste 2026-12-01, inkl. NoVA + 20% MwSt)'. 33,400 ",
-  "value": 33400.0
  },
  {
   "config_id": "mg.mgs5-ev.comfort-long-range.bev",

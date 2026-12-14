@@ -24,8 +24,8 @@ Queue entries: **420** · By market: `{'AT': 191, 'DE': 229}` · 1 field away: *
 | 14 | 1 | `electric_continuous_power_kw` | Skoda Enyaq BEV 140 kW (190 PS) 1 Elektromotor ( 60) | `skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev` | no | P1 |
 | 15 | 1 | `electric_continuous_power_kw` | Skoda Enyaq BEV 210 kW (286 PS) 1 Elektromotor ( 85) | `skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev` | no | P1 |
 | 16 | 1 | `electric_continuous_power_kw` | Skoda Enyaq BEV 220 kW (299 PS) 2 Elektromotoren ( 85x) | `skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev` | no | P1 |
-| 17 | 1 | `electric_continuous_power_kw` | Kia EV3 (58,3 kWh) Earth | `kia.ev3.58-3-kwh-earth.bev` | yes | P1 |
-| 18 | 1 | `electric_continuous_power_kw` | Kia EV3 (81,4 kWh) Air | `kia.ev3.81-4-kwh-air.bev` | yes | P1 |
+| 17 | 1 | `electric_continuous_power_kw` | Kia EV3 (81,4 kWh) Air | `kia.ev3.81-4-kwh-air.bev` | yes | P1 |
+| 18 | 1 | `at_eur_price` | Kia EV3 Standard | `kia.ev3.standard.bev` | no | P1 |
 | 19 | 1 | `electric_continuous_power_kw` | Kia Niro EV 150 kW (64.8 kWh) | `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | no | P1 |
 | 20 | 1 | `electric_continuous_power_kw` | Hyundai Ioniq 5 63 kWh 125 kW/170 PS (RWD, Reduktionsgetriebe) | `hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev` | yes | P1 |
 | 21 | 1 | `electric_continuous_power_kw` | Hyundai Ioniq 5 84 kWh 168 kW/229 PS (RWD, Reduktionsgetriebe) | `hyundai.ioniq-5.84-kwh-168-kw-229-ps-rwd-reduktionsgetriebe.bev` | yes | P1 |
@@ -151,36 +151,36 @@ Queue entries: **420** · By market: `{'AT': 191, 'DE': 229}` · 1 field away: *
 | 141 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Tesla Model S 100D | `tesla.model-s.facelift-2016.100d.awd.bev` | yes | P2 |
 | 142 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Tesla Model S 75D | `tesla.model-s.facelift-2016.75d.awd.bev` | yes | P2 |
 | 143 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Tesla Model S P100D | `tesla.model-s.facelift-2016.p100d.awd.bev` | yes | P2 |
-| 144 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 62.9 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 145 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 146 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 147 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Earth 63.0 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 148 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT 84.0 kWh AWD (448 kW) | `kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 149 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT-Line 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 150 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | yes | P2 |
-| 151 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Hyundai Inster 42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend | `hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev` | yes | P2 |
-| 152 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Hyundai Inster 49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim | `hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev` | yes | P2 |
-| 153 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Hyundai Kona Elektro 49 kWh 135 (MY27) | `hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev` | no | P2 |
-| 154 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Hyundai Kona Elektro 65 kWh 204 (MY27) | `hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev` | no | P2 |
-| 155 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Peugeot 208 / E-208 GT PLUS Elektromotor 156 | `peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev` | yes | P2 |
-| 156 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Citan e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2 | `mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev` | yes | P2 |
-| 157 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 300 Limousine (BEV, zählt laut KBA-Systematik zur E-Class-Familie) | `mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev` | no | P2 |
-| 158 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 350 4MATIC Limousine (BEV) | `mercedes-benz.eqe.350-4matic-limousine-bev.awd.bev` | no | P2 |
-| 159 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 500 4MATIC Limousine (BEV) | `mercedes-benz.eqe.500-4matic-limousine-bev.awd.bev` | no | P2 |
-| 160 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Sprinter e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD | `mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev` | no | P2 |
-| 161 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Sprinter e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD | `mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev` | no | P2 |
-| 162 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Citroen C3 / e-C3 YOU Elektro 113 Urban Range | `citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev` | no | P2 |
-| 163 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 MAX Elektromotor 156 Extended-Range | `citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.bev` | yes | P2 |
-| 164 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 PLUS Elektromotor 136 Standard-Range | `citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.bev` | yes | P2 |
-| 165 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 PLUS Elektromotor 156 Extended-Range | `citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev` | yes | P2 |
-| 166 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 YOU Elektromotor 136 Standard-Range | `citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.bev` | yes | P2 |
-| 167 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e 3+1 Elettrica 23,8 kWh | `fiat.500.3-1-elettrica-23-8-kwh.bev` | no | P2 |
-| 168 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e 3+1 Elettrica 42 kWh | `fiat.500.3-1-elettrica-42-kwh.bev` | no | P2 |
-| 169 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Cabrio Elettrica 23,8 kWh | `fiat.500.cabrio-elettrica-23-8-kwh.bev` | no | P2 |
-| 170 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Cabrio Elettrica 42 kWh | `fiat.500.cabrio-elettrica-42-kwh.bev` | no | P2 |
-| 171 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Limousine Elettrica 23,8 kWh | `fiat.500.limousine-elettrica-23-8-kwh.bev` | no | P2 |
-| 172 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Limousine Elettrica 42 kWh | `fiat.500.limousine-elettrica-42-kwh.bev` | no | P2 |
-| 173 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 600 alle Trims (POP, ICON, LA PRIMA, SPORT) Elettrica 54 kWh | `fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev` | no | P2 |
+| 144 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Kia EV3 (58,3 kWh) Earth | `kia.ev3.58-3-kwh-earth.bev` | yes | P2 |
+| 145 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 62.9 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 146 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 147 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Air 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 148 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 Earth 63.0 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 149 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT 84.0 kWh AWD (448 kW) | `kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 150 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT-Line 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 151 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Kia EV6 GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | yes | P2 |
+| 152 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Hyundai Inster 42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend | `hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev` | yes | P2 |
+| 153 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Hyundai Inster 49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim | `hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev` | yes | P2 |
+| 154 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Hyundai Kona Elektro 49 kWh 135 (MY27) | `hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev` | no | P2 |
+| 155 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Hyundai Kona Elektro 65 kWh 204 (MY27) | `hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev` | no | P2 |
+| 156 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Peugeot 208 / E-208 GT PLUS Elektromotor 156 | `peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev` | yes | P2 |
+| 157 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Citan e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2 | `mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev` | yes | P2 |
+| 158 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 300 Limousine (BEV, zählt laut KBA-Systematik zur E-Class-Familie) | `mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev` | no | P2 |
+| 159 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 350 4MATIC Limousine (BEV) | `mercedes-benz.eqe.350-4matic-limousine-bev.awd.bev` | no | P2 |
+| 160 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz EQE 500 4MATIC Limousine (BEV) | `mercedes-benz.eqe.500-4matic-limousine-bev.awd.bev` | no | P2 |
+| 161 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Sprinter e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD | `mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev` | no | P2 |
+| 162 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Mercedes-Benz Sprinter e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD | `mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev` | no | P2 |
+| 163 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Citroen C3 / e-C3 YOU Elektro 113 Urban Range | `citroen.c3.iii-seit-2024.you-elektro-113-urban-range.fwd.bev` | no | P2 |
+| 164 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 MAX Elektromotor 156 Extended-Range | `citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.bev` | yes | P2 |
+| 165 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 PLUS Elektromotor 136 Standard-Range | `citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.bev` | yes | P2 |
+| 166 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 PLUS Elektromotor 156 Extended-Range | `citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev` | yes | P2 |
+| 167 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Citroen C4 / e-C4 YOU Elektromotor 136 Standard-Range | `citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.bev` | yes | P2 |
+| 168 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e 3+1 Elettrica 23,8 kWh | `fiat.500.3-1-elettrica-23-8-kwh.bev` | no | P2 |
+| 169 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e 3+1 Elettrica 42 kWh | `fiat.500.3-1-elettrica-42-kwh.bev` | no | P2 |
+| 170 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Cabrio Elettrica 23,8 kWh | `fiat.500.cabrio-elettrica-23-8-kwh.bev` | no | P2 |
+| 171 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Cabrio Elettrica 42 kWh | `fiat.500.cabrio-elettrica-42-kwh.bev` | no | P2 |
+| 172 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Limousine Elettrica 23,8 kWh | `fiat.500.limousine-elettrica-23-8-kwh.bev` | no | P2 |
+| 173 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | Fiat 500 / 500e Limousine Elettrica 42 kWh | `fiat.500.limousine-elettrica-42-kwh.bev` | no | P2 |
 | 174 | 2 | `at_eur_price`, `electric_continuous_power_kw` | Ford Puma Gen-E Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | yes | P2 |
 | 175 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Advance 75 kWh | `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | yes | P2 |
 | 176 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Engage+ 75 kWh | `nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev` | yes | P2 |
@@ -262,7 +262,7 @@ Queue entries: **420** · By market: `{'AT': 191, 'DE': 229}` · 1 field away: *
 | 56 | 1 | `de_eur_price` | Skoda Enyaq Coupe BEV 220 kW (299 PS) 2 Elektromotoren ( 85x) | `skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev` | yes | P1 |
 | 57 | 1 | `de_eur_price` | Skoda Enyaq Coupe BEV 250 kW (340 PS) 2 Elektromotoren ( RS) | `skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev` | yes | P1 |
 | 58 | 1 | `de_eur_price` | Skoda Enyaq Coupe RS | `skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev` | yes | P1 |
-| 59 | 1 | `de_eur_price` | Kia EV3 Standard | `kia.ev3.standard.bev` | yes | P1 |
+| 59 | 1 | `de_eur_price` | Kia EV3 Standard | `kia.ev3.standard.bev` | no | P1 |
 | 60 | 1 | `de_eur_price` | Kia Niro EV 150 kW (64.8 kWh) | `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | no | P1 |
 | 61 | 1 | `consumption_kwh_100km` | Hyundai Kona Elektro 49 kWh 135 (MY27) | `hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev` | no | P1 |
 | 62 | 1 | `consumption_kwh_100km` | Hyundai Kona Elektro 65 kWh 204 (MY27) | `hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev` | no | P1 |

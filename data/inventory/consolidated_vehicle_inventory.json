@@ -462,24 +462,23 @@
     "r_int_038": {
       "present": true,
       "electric_continuous_power_kw": 15,
-      "at_price": 43,
+      "at_price": 40,
       "drivetrain": 31,
       "gross_vehicle_weight_kg": 19,
       "model_year": 11,
       "at_own_weight_kg": 19,
-      "unknown_config": 3,
       "wltp_consumption_kwh_100km": 15,
       "historical": 1,
       "skipped_old_generation": 13,
       "skipped_curated_specs": 28,
-      "rejected_by_vetting": 2
+      "rejected_by_vetting": 4
     },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
       "configurations": 1764,
       "spec_assertions": 7634,
-      "market_observations": 1684,
+      "market_observations": 1681,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -43701,6 +43700,7 @@
       "hidden_shell": false,
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
       "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true,
       "model_year_provenance": "agent_research:R-INT-038:https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
       "model_year_confidence": "derived_weak"
     },
@@ -59965,7 +59965,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
@@ -60123,7 +60124,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
@@ -60281,7 +60283,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
@@ -60439,7 +60442,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
@@ -60597,7 +60601,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
@@ -60755,7 +60760,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.500.3-1-hybrid-1-0-firefly-48v.ice-petrol",
@@ -61233,22 +61239,6 @@
           "source_ids": [
             "atlas:fiat-600-de-elettrica-54"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 33400.0,
-          "price_basis": "ab",
-          "price_date": "2026-12-01",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-          "source_id": "R-INT-038",
-          "source_ids": [
-            "R-INT-038"
-          ],
-          "note": "agent research, official AT source; needs_research. harvest: rosetta_r_int_017_audit.md: 'AT UVP promotions: Fiat 600e Pop 33,400 / Icon 34,900 (official AT Preisliste 2026-12-01, inkl. NoVA + 20% MwSt)'. 33,400 ",
-          "kind": "list_price_observation",
-          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -61272,8 +61262,7 @@
       },
       "needs_research_fields": [
         "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "price"
+        "gross_vehicle_weight_kg"
       ],
       "hidden_shell": false
     },
@@ -62062,7 +62051,8 @@
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.600e.600-elektro-pop.bev",
@@ -62259,7 +62249,8 @@
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.600e.laprima.bev",
@@ -62364,7 +62355,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
@@ -62505,7 +62497,8 @@
       "model_year_provenance": "derived:R-INT-037:currently_offered_at",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/qubo-l/dec-26/Preisliste_Fiat_QUBO.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.doblo.kastenwagen-l1-6-gang-manuell-1-5-bluehdi-130-s-s.ice-diesel",
@@ -63488,7 +63481,8 @@
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
@@ -63631,7 +63625,8 @@
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.grande-panda.icon-hybrid-t-gen3-48v.ice-petrol",
@@ -64504,7 +64499,8 @@
         "fiat.grande-panda.pop-elektro-44-kwh-lfp.elektrizitaet"
       ],
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "fiat.grande-panda.hybrid.my2026.hev",
@@ -91293,7 +91289,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
@@ -91519,7 +91516,8 @@
         "kia.ev3.58-3-kwh-air.bev"
       ],
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "kia.ev3.58-3-kwh-earth.bev",
@@ -91636,22 +91634,6 @@
           "source_ids": [
             "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 46640.0,
-          "price_basis": "ab",
-          "price_date": "2026-10-29",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
-          "source_id": "R-INT-038",
-          "source_ids": [
-            "R-INT-038"
-          ],
-          "note": "agent research, official AT source; needs_research. Earth Long Range (81.4 kWh) Listenpreis €46,640; config shows 58.3 kWh but AT price list only offers Earth with 81.4 kWh",
-          "kind": "list_price_observation",
-          "confidence": "agent_research"
         }
       ],
       "provenance": [
@@ -91691,14 +91673,14 @@
       "needs_research_fields": [
         "at_own_weight_kg",
         "model_year",
-        "price",
         "drivetrain"
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.unknown",
@@ -91918,24 +91900,7 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 37490.0,
-          "price_basis": "ab",
-          "price_date": "2026-10-29",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
-          "source_id": "R-INT-038",
-          "source_ids": [
-            "R-INT-038"
-          ],
-          "note": "agent research, official AT source; needs_research. Air Standard Range (58.3 kWh) base price €37,490; 'Standard' config likely maps to Air trim",
-          "kind": "list_price_observation",
-          "confidence": "agent_research"
-        }
-      ],
+      "market_observations": [],
       "provenance": [
         "190:VEH-10"
       ],
@@ -91956,7 +91921,6 @@
       },
       "needs_research_fields": [
         "gross_vehicle_weight_kg",
-        "price",
         "electric_continuous_power_kw",
         "drivetrain",
         "model_year",
@@ -91965,6 +91929,7 @@
       "hidden_shell": false,
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
       "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true,
       "model_year_provenance": "agent_research:R-INT-038:https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
       "model_year_confidence": "derived_weak"
     },
@@ -102979,7 +102944,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/mg4_urban_design_edition_web.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
@@ -103314,7 +103280,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
@@ -103471,7 +103438,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "mg.mgs5-ev.luxury-long-range.bev",
@@ -103628,7 +103596,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "mg.zs.1-5-benzin-85-kw-116-ps-5-gang-handschaltung-fwd-standard-comfort.ice-petrol",
@@ -103997,7 +103966,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "mini.cooper-countryman-aceman.countryman-c-u25-1-5-turbo-125-kw-170-ps-system-mild-hybrid-steptronic-dkg-fwd.my2024.mhev",
@@ -105297,7 +105267,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "maxus.mifa-9.standard.unknown",
@@ -140849,6 +140820,7 @@
       "hidden_shell": false,
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
       "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true,
       "model_year_provenance": "agent_research:R-INT-038:https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
       "model_year_confidence": "derived_weak"
     },
@@ -146240,7 +146212,8 @@
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
       "model_year_confidence": "derived",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
@@ -146661,7 +146634,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-style-156-ps-115-kw-51-kwh.unknown",
@@ -146905,6 +146879,7 @@
       },
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
       "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true,
       "model_year_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
       "model_year_confidence": "derived_weak"
     },
@@ -148756,7 +148731,8 @@
       ],
       "hidden_shell": false,
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
@@ -148852,7 +148828,8 @@
       ],
       "hidden_shell": false,
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "peugeot.308.p5-facelift-2025-2026.allure-plug-in-hybrid-195-e-dsc7.fwd.hatchback.my2026.phev",
@@ -153122,7 +153099,8 @@
       "model_year_provenance": "derived:R-INT-037:agent_research",
       "model_year_confidence": "derived_weak",
       "drivetrain_provenance": "agent_research:R-INT-038:https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
-      "drivetrain_confidence": "agent_research"
+      "drivetrain_confidence": "agent_research",
+      "drivetrain_needs_research": true
     },
     {
       "config_id": "porsche.911.carrera-coup-pdk-290-kw-394-ps-3-0-boxer-rwd.my2027.ice-petrol",

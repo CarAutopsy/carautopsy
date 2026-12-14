@@ -4513,7 +4513,11 @@ def r_int_037_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 R_INT_038_SPEC = {"unladen_mass_kg": "at_own_weight_kg", "max_permissible_mass_kg": "gross_vehicle_weight_kg",
                   "wltp_kwh_100km": "wltp_consumption_kwh_100km", "continuous_power_kw": "electric_continuous_power_kw"}
 
-R_INT_038_REJECT = {("byd.atto-2.standard.bev", "drivetrain")}
+R_INT_038_REJECT = {
+    ("byd.atto-2.standard.bev", "drivetrain"),          # the car is RWD, agent said FWD
+    ("kia.ev3.58-3-kwh-earth.bev", "at_list_price_eur"),  # price of the 81.4 kWh Long Range
+    ("kia.ev3.standard.bev", "at_list_price_eur"),        # trim mapping guessed by the agent
+}
 
 
 def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
@@ -4560,6 +4564,7 @@ def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
                 c["drivetrain"] = v
                 c["drivetrain_provenance"] = prov
                 c["drivetrain_confidence"] = "agent_research"
+                c["drivetrain_needs_research"] = True
                 flag(c, "drivetrain")
                 bump("drivetrain")
         elif f == "model_year":
