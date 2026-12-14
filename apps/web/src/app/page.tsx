@@ -1,5 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { HeroAutopsy } from "../components/HeroAutopsy";
 import { MakePicker } from "../components/MakePicker";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
@@ -157,6 +158,7 @@ export default function Calculator() {
       <main className="desk">
       <div className="banner toast" role="note"><span className="toast-icon" aria-hidden>🧪</span><span>SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.</span></div>
       <div className="hero">
+        <HeroAutopsy />
         <h1>Vehicle ownership cost</h1>
         <p className="tag" data-testid="catalogue-count">{items.length} research configurations across {new Set(items.map((i) => i.make)).size} brands ({items.filter((i) => i.in_master).length} can be estimated, {items.filter((i) => !i.in_master).length} blocked and shown with the reason). {items.length} configurations in all.</p>
       </div>
