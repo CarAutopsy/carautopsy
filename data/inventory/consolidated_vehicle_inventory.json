@@ -45,7 +45,7 @@
     "motor_atlas_batches": 15,
     "motor_atlas_correction_files": 18,
     "motor_atlas_correction_applications": 250,
-    "unique_configurations": 1764,
+    "unique_configurations": 1763,
     "distinct_manufacturers": 55,
     "configs_with_price": 1070,
     "configs_with_battery": 568,
@@ -484,12 +484,20 @@
       "drivetrain_filled": 1,
       "powertrain_corrected": 1
     },
+    "r_int_041": {
+      "present": true,
+      "groups": 1,
+      "folded": 1,
+      "refused": 9,
+      "tesla_cleared": 2,
+      "tesla_kept": 0
+    },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
-      "configurations": 1764,
+      "configurations": 1763,
       "spec_assertions": 7634,
-      "market_observations": 1681,
+      "market_observations": 1680,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -176493,7 +176501,7 @@
       "specs": {
         "electric_continuous_power_kw": 89.0,
         "electric_peak_power_kw": 210.0,
-        "system_power_kw": null,
+        "system_power_kw": 210.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": null,
@@ -176519,7 +176527,8 @@
         "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "at_own_weight_kg": "derived:eu_running_order_minus_75:skoda.at (Leergewicht inkl. Fahrer (75 kg))",
         "battery_usable_kwh": "R-INT-026:primary:https://cdn.skoda-storyboard.com/2025/05/TD-Enyaq-en_0308de7f.pdf",
-        "wltp_range_km": "R-INT-033:A:https://www.skoda.at/enyaq/enyaq"
+        "wltp_range_km": "R-INT-033:A:https://www.skoda.at/enyaq/enyaq",
+        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
       },
       "spec_assertions": [
         {
@@ -176557,6 +176566,18 @@
           "value": 77.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R-INT-026"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 210.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 210.0,
+          "source_kind": "MOTOR ATLAS",
+          "source_id": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
         }
       ],
       "conflicts": [],
@@ -176610,11 +176631,13 @@
       ],
       "provenance": [
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev"
+        "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
+        "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
-        "RESEARCH PACKET PUBLIC_ONLY"
+        "RESEARCH PACKET PUBLIC_ONLY",
+        "MOTOR ATLAS"
       ],
       "quarantine_notices": [
         {
@@ -176631,7 +176654,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
-        "R-INT-033: Skoda Enyaq 85 (SUV); wltp_range_km, gross price; R-INT-033: AT gross ab price 44,780.00 EUR (GEMINI_2#4, needs_research=true)"
+        "R-INT-033: Skoda Enyaq 85 (SUV); wltp_range_km, gross price; R-INT-033: AT gross ab price 44,780.00 EUR (GEMINI_2#4, needs_research=true)",
+        "R-INT-033: Skoda Enyaq BEV 210 kW (286 PS) 1 Elektromotor ( 85); wltp_consumption_kwh_100km, battery_usable_kwh, wltp_range_km, gross price; R-INT-033: AT gross ab price 44,780.00 EUR (GEMINI_2#4, needs_research=true)"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -176650,7 +176674,9 @@
         "at_own_weight_kg",
         "battery_usable_kwh",
         "wltp_range_km",
-        "model_year"
+        "model_year",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km"
       ],
       "spec_basis": {
         "battery_usable_kwh": {
@@ -176669,7 +176695,11 @@
         }
       },
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "merged_from": [
+        "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
+        "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.strom"
+      ]
     },
     {
       "config_id": "skoda.enyaq.85-selection-suv.bev",
@@ -177521,139 +177551,6 @@
           "label": "60. Preis ab€ 44.780,00. ... Batteriekapazität 61 kWh Brutto/ 58 kWh Netto.",
           "market": "AT",
           "date": "2026-12"
-        },
-        "wltp_range_km": {
-          "label": "WLTP Reichweite min-max352 - 579 km. * Stromverbrauch15,1 - 20,7 kWh/100km. | range 352-579 (lower value used)",
-          "market": "AT",
-          "date": "2026-12"
-        }
-      },
-      "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
-    },
-    {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "identity_status": "RESOLVED_CONFIGURATION",
-      "make": "Skoda",
-      "make_slug": "skoda",
-      "model": "Enyaq",
-      "model_slug": "enyaq",
-      "generation": null,
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
-      "trim": null,
-      "model_year": 2026,
-      "powertrain": "BEV",
-      "drivetrain": "RWD",
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 210.0,
-        "system_power_kw": 210.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": 77.0,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 20.7,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 352.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": 2075.0,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2555.0,
-        "wltp_co2_g_km": null,
-        "wltp_co2_weighted_g_km": null,
-        "fuel_type": null,
-        "phev_discharged_l_100km": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85",
-        "system_power_kw": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85",
-        "drivetrain": "derived:name:skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-        "at_own_weight_kg": "inferred:sibling_hardware:skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev:range_lower_end",
-        "gross_vehicle_weight_kg": "derived:own_weight_plus_typical_payload_480kg",
-        "wltp_consumption_kwh_100km": "R-INT-033:A:https://www.skoda.at/enyaq/enyaq",
-        "battery_usable_kwh": "R-INT-033:A:https://www.skoda.at",
-        "wltp_range_km": "R-INT-033:A:https://www.skoda.at/enyaq/enyaq"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 210.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
-        },
-        {
-          "field": "system_power_kw",
-          "value": 210.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 44780.0,
-          "price_basis": "ab",
-          "price_date": "2026-12",
-          "vat_status": "brutto_incl_vat",
-          "source_url": "https://www.skoda.at/enyaq/enyaq",
-          "source_id": "R-INT-033",
-          "source_ids": [
-            "R-INT-033"
-          ],
-          "note": "R-INT-033: AT gross ab price 44,780.00 EUR (ab) from GEMINI_2#4 (class A): Der neue Škoda Enyaq * Preis ab€ 44.780,00. ... Enyaq Sportline. Preis ab. € 55.190,00. ... Enyaq RS. Preis ab. € 60.390,00.; confidence secondary-official, needs_research=True",
-          "kind": "list_price_observation",
-          "confidence": "secondary-official"
-        }
-      ],
-      "provenance": [
-        "atlas:motor_atlas_mistral_b011_20261204.json:enyaq-de-bev-85"
-      ],
-      "source_kinds": [
-        "MOTOR ATLAS"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "R-INT-033: Skoda Enyaq BEV 210 kW (286 PS) 1 Elektromotor ( 85); wltp_consumption_kwh_100km, battery_usable_kwh, wltp_range_km, gross price; R-INT-033: AT gross ab price 44,780.00 EUR (GEMINI_2#4, needs_research=true)"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "merged_from": [
-        "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.strom"
-      ],
-      "completeness_score": 100,
-      "identifiers": [],
-      "drivetrain_confidence": "verified",
-      "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": false,
-      "spec_confidence": {
-        "at_own_weight_kg": "inferred",
-        "gross_vehicle_weight_kg": "derived",
-        "wltp_consumption_kwh_100km": "secondary-official",
-        "battery_usable_kwh": "secondary-official",
-        "wltp_range_km": "secondary-official"
-      },
-      "needs_research_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg",
-        "wltp_consumption_kwh_100km",
-        "battery_usable_kwh",
-        "wltp_range_km",
-        "model_year"
-      ],
-      "spec_basis": {
-        "wltp_consumption_kwh_100km": {
-          "label": "WLTP Reichweite min-max352 - 579 km. * Stromverbrauch15,1 - 20,7 kWh/100km. * Max. Nutzleistung (PS)190 - 299 PS. | range 15.1-20.7 (upper value used)",
-          "market": "AT",
-          "date": "2026-12"
-        },
-        "battery_usable_kwh": {
-          "label": "77 kWh netto",
-          "market": "AT",
-          "date": "2026-08"
         },
         "wltp_range_km": {
           "label": "WLTP Reichweite min-max352 - 579 km. * Stromverbrauch15,1 - 20,7 kWh/100km. | range 352-579 (lower value used)",
@@ -200263,7 +200160,7 @@
       "body_style": "sedan",
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 338.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 75.0,
@@ -200283,7 +200180,6 @@
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "281:tesla.model-3.pre-highland.long-range-awd",
         "battery_usable_kwh": "281:tesla.model-3.pre-highland.long-range-awd",
         "battery_gross_kwh": "281:tesla.model-3.pre-highland.long-range-awd",
         "wltp_consumption_kwh_100km": "281:tesla.model-3.pre-highland.long-range-awd",
@@ -200357,7 +200253,9 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-041: peak power 338 kW cleared (Performance value copied from the same nexus observation 281); no repo source for the Long Range AWD value"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": 2021,
@@ -200377,7 +200275,8 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "electric_peak_power_kw"
       ]
     },
     {
@@ -202803,7 +202702,7 @@
       "body_style": "suv",
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 338.0,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 79.0,
@@ -202823,7 +202722,6 @@
         "phev_discharged_l_100km": null
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "281:tesla.model-y.pre-juniper.long-range-awd",
         "battery_usable_kwh": "281:tesla.model-y.pre-juniper.long-range-awd",
         "battery_gross_kwh": "281:tesla.model-y.pre-juniper.long-range-awd",
         "wltp_consumption_kwh_100km": "281:tesla.model-y.pre-juniper.long-range-awd",
@@ -202897,7 +202795,9 @@
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "R-INT-041: peak power 338 kW cleared (Performance value copied from the same nexus observation 281); no repo source for the Long Range AWD value"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "model_year_from": 2021,
@@ -202917,7 +202817,8 @@
         "gross_vehicle_weight_kg": "verified"
       },
       "needs_research_fields": [
-        "at_own_weight_kg"
+        "at_own_weight_kg",
+        "electric_peak_power_kw"
       ]
     },
     {

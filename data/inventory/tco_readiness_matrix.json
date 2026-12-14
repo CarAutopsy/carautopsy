@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1764,
+  "total_configurations": 1763,
   "counts_by_segment": {
-    "European commercial": 1570,
+    "European commercial": 1569,
     "Historical research": 183,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1138,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1137,
     "TCO_READY_AT": 100,
     "TCO_READY_AT_AND_DE": 75,
     "TCO_READY_DE": 257
@@ -24232,24 +24232,6 @@
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
-    },
-    {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

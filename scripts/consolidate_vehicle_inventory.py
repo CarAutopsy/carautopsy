@@ -4732,6 +4732,159 @@ def r_int_040_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     return stats
 
 
+# -- R-INT-041: Skoda duplicate folds and the Tesla Long Range power error (owner 2026-12-14) --
+# PART A: the same Skoda variant is stored twice under an old and a new id (candidates from
+# the Qwen dup scan, checked row by row against consolidated_vehicle_inventory.json). Only
+# pairs with the same body (SUV never folds with Coupe), the same trim and equipment line,
+# the same battery/power/drivetrain and a live AT price within 3 % are folded. The survivor
+# is the row with the newest generation id (gen2-facelift-2025 / model-period ids) unless
+# that row has clearly fewer filled specs. A "Selection" trim is a separate variant and is
+# never folded into a non-Selection row. r_int_041_integrate repeats the checks at run time
+# and refuses a pair that no longer matches.
+R_INT_041_FOLDS = (
+    # group 16, SUV part: Enyaq 85 SUV. Both rows are non-Selection, 77 kWh / 210 kW / RWD
+    # and carry the same 44,780 ab price; the old Strom-transcribed row has 7 filled specs
+    # against 8 on the survivor. The gen2 row of this group is NOT folded (see the refusal
+    # list: R-INT-034 keeps it price-free on purpose).
+    ("skoda.enyaq.85-suv.bev",
+     ["skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev"]),
+)
+
+# Candidate pairs that must stay separate, with the reason that was checked in the ledger.
+R_INT_041_REFUSED = (
+    ("skoda.elroq.85.bev", "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+     "AT price differs > 3 %: 53,850 observed_gross vs 46,620 observed_gross (+15.5 %)"),
+    ("skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
+     "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+     "AT price differs > 3 %: 44,780 ab vs 57,890 list (+29.3 %)"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+     "newest-generation row is the R-INT-034 current config, kept price-free by the round-12 "
+     "vetting; folding the priced old row in would invent a current price, folding it away "
+     "would drop the curated row"),
+    ("skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+     "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+     "true duplicate (79 kWh / 250 kW / AWD, 60,390 AT on both), but the newest-generation row "
+     "is the R-INT-034 config whose copied-hardware evidence contract pins copied:same_hardware; "
+     "folded old-generation provenance would break it, so it stays for a separate decision"),
+    ("skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+     "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+     "true duplicate (79 kWh / 250 kW / AWD, 63,090 AT on both), blocked by the same R-INT-034 "
+     "copied-hardware evidence contract on the newest-generation row"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.85-selection-suv.bev",
+     "different trim: Selection is a separate variant"),
+    ("skoda.enyaq.coup-85.bev", "skoda.enyaq.coup-85-selection.bev",
+     "different trim: Selection is a separate variant"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.coup-85.bev",
+     "different body: Coupe never folds into SUV"),
+    ("skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev", "skoda.enyaq.85x-selection-suv.bev",
+     "different trim: Selection is a separate variant"),
+)
+
+# PART B: the pre-Highland Model 3 Long Range AWD and the pre-Juniper Model Y Long Range AWD
+# (MY2021-2023) carry 338 kW, which is the Performance figure: the nexus observation 281
+# behind both rows is the record the Performance rows use. No repo source states the Long
+# Range AWD power of these two rows; the only Long Range AWD figure in the ledger (255 kW,
+# ROSETTA NX-65-9) belongs to the MY2024-2025 Model Y row, so copying it across the year
+# span would be an invention. The value is cleared and the field marked for research.
+R_INT_041_TESLA_LR = (
+    "tesla.model-3.pre-highland.long-range-awd.bev",
+    "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev",
+)
+
+
+def _r_int_041_body(c: dict[str, Any]) -> str:
+    text = " ".join(str(x or "") for x in (c["config_id"], c.get("model"), c.get("variant"))).lower()
+    return "coupe" if ("coup" in text or "coup\u00e9" in text) else "suv"
+
+
+def _r_int_041_selection(c: dict[str, Any]) -> bool:
+    text = " ".join(str(x or "") for x in (c["config_id"], c.get("trim"), c.get("variant"))).lower()
+    return "selection" in text
+
+
+def _r_int_041_hardware(c: dict[str, Any]) -> tuple[Any, Any, Any]:
+    sp = c.get("specs") or {}
+    battery = sp.get("battery_usable_kwh") or sp.get("battery_gross_kwh") or sp.get("battery_unspecified_kwh")
+    power = sp.get("electric_peak_power_kw") or sp.get("system_power_kw") or sp.get("electric_continuous_power_kw")
+    return (battery, power, c.get("drivetrain"))
+
+
+def _r_int_041_live_at(c: dict[str, Any]) -> list[float]:
+    return [float(m["price_value"]) for m in c.get("market_observations") or []
+            if m.get("market") == "AT" and m.get("price_value")
+            and not str(m.get("price_basis") or "").startswith("superseded")]
+
+
+def _r_int_041_refusal(keep: dict[str, Any], fold: dict[str, Any]) -> str | None:
+    """The reason a pair must stay separate, or None when the fold is safe."""
+    if _r_int_041_body(keep) != _r_int_041_body(fold):
+        return "different body: %s vs %s" % (_r_int_041_body(keep), _r_int_041_body(fold))
+    if _r_int_041_selection(keep) != _r_int_041_selection(fold):
+        return "different trim: Selection is a separate variant"
+    if _r_int_041_hardware(keep) != _r_int_041_hardware(fold):
+        return "different hardware: %s vs %s" % (_r_int_041_hardware(keep), _r_int_041_hardware(fold))
+    prices = _r_int_041_live_at(keep) + _r_int_041_live_at(fold)
+    if prices and max(prices) > min(prices) * 1.03:
+        return "AT price differs > 3 %%: %s vs %s" % (min(prices), max(prices))
+    return None
+
+
+def r_int_041_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats: dict[str, Any] = {"present": True, "groups": 0, "folded": 0, "refused": 0,
+                             "tesla_cleared": 0, "tesla_kept": 0}
+    for pair in R_INT_041_REFUSED:
+        print("R-INT-041 refuse fold %s <- %s: %s" % pair)
+        stats["refused"] += 1
+    for keep_id, merged in R_INT_041_FOLDS:
+        by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        if keep_id not in by_id:
+            print("R-INT-041 fold skipped: survivor missing:", keep_id)
+            stats["refused"] += 1
+            continue
+        accepted: list[str] = []
+        for m in merged:
+            if m not in by_id:
+                print("R-INT-041 fold skipped: row already gone:", m)
+                continue
+            why = _r_int_041_refusal(by_id[keep_id], by_id[m])
+            if why:
+                print("R-INT-041 refuse fold %s <- %s: %s" % (keep_id, m, why))
+                stats["refused"] += 1
+                continue
+            accepted.append(m)
+        if not accepted:
+            continue
+        r_int_031_fold(inventory, keep_id, accepted)
+        for m in accepted:
+            print("R-INT-041 fold %s <- %s" % (keep_id, m))
+        stats["groups"] += 1
+        stats["folded"] += len(accepted)
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for cid in R_INT_041_TESLA_LR:
+        c = by_id.get(cid)
+        if c is None:
+            continue
+        sp = c.setdefault("specs", {})
+        if sp.get("electric_peak_power_kw") != 338.0:
+            stats["tesla_kept"] += 1
+            continue
+        sp["electric_peak_power_kw"] = None
+        (c.get("spec_provenance") or {}).pop("electric_peak_power_kw", None)
+        (c.get("spec_confidence") or {}).pop("electric_peak_power_kw", None)
+        nrf = c.setdefault("needs_research_fields", [])
+        if "electric_peak_power_kw" not in nrf:
+            nrf.append("electric_peak_power_kw")
+        ef = c.setdefault("evidence_flags", [])
+        note = ("R-INT-041: peak power 338 kW cleared (Performance value copied from the same "
+                "nexus observation 281); no repo source for the Long Range AWD value")
+        if note not in ef:
+            ef.append(note)
+        stats["tesla_cleared"] += 1
+    inventory["summary"]["r_int_041"] = dict(stats)
+    print("R-INT-041 Skoda folds / Tesla power:", stats)
+    return stats
+
+
 def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
 
@@ -6786,6 +6939,11 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-040: derived drivetrain (FWD, gap only) for the Fiat 600e aggregate BEV row, and the
     # Duster Mild Hybrid 140 powertrain fix (BEV->MHEV).
     r_int_040_integrate(inventory)
+
+    # R-INT-041: fold the true Skoda duplicates (SUV/Coupe never mixed, Selection kept apart,
+    # AT price within 3 %) and clear the copied Performance peak power on the two pre-facelift
+    # Tesla Long Range AWD rows. Runs after R-INT-040.
+    r_int_041_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 420,
+    "total_entries": 418,
     "by_market": {
-      "AT": 191,
-      "DE": 229
+      "AT": 190,
+      "DE": 228
     },
     "by_missing_count": {
-      "1": 317,
+      "1": 315,
       "2": 103
     },
-    "one_field_away": 317,
+    "one_field_away": 315,
     "two_fields_away": 103
   },
   "at_near_ready": [
@@ -379,31 +379,6 @@
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -6323,31 +6298,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -11625,31 +11575,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -15829,31 +15754,6 @@
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
