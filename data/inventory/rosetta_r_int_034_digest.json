@@ -1,7 +1,7 @@
 {
   "work_order": "R-INT-034",
   "title": "Round-11/12/13 AT prices and the current Enyaq/G9 configurations",
-  "generated_at": "2026-12-14T12:28:22Z",
+  "generated_at": "2026-12-14T12:33:08Z",
   "independent_of_submitter": true,
   "inputs": [
     "RESEARCH_ROUND11_PART1_VETTING_2026-12-14.md",
@@ -11,12 +11,12 @@
   ],
   "at_missing_gross": {
     "before": 1190,
-    "after": 1154
+    "after": 1143
   },
   "summary": {
-    "accept_rows": 48,
-    "accepted_targets": 51,
-    "at_missing_gross_after": 1154,
+    "accept_rows": 60,
+    "accepted_targets": 63,
+    "at_missing_gross_after": 1143,
     "at_missing_gross_before": 1190,
     "de_targets": 3,
     "e208_technical_rows": 8,
@@ -1465,6 +1465,75 @@
       ]
     },
     {
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 156, trim not named: Style price as ab",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.elektro-156-51-kwh.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.elektro-156-51-kwh.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektro-156.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektro-156.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev"
+      ]
+    },
+    {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-allure-plus-156-ps-115-kw-51-kwh.unknown",
       "observations": [
         {
@@ -1961,6 +2030,121 @@
       ]
     },
     {
+      "config_id": "peugeot.3008.e-210-gt.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 49430.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 210 GT: GT Plus price; GT vs GT Plus naming needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.e-210-gt.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.e-210-gt.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 47740.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Allure Plus Dual Motor 325 AWD",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50540.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Allure Plus 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 42950.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Style 210",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 37750.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_308_308_SW.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-308 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev"
+      ]
+    },
+    {
       "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
       "observations": [
         {
@@ -1984,6 +2168,98 @@
       },
       "source_rows": [
         "historical:peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 60690.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 GT Exclusive 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.e-230-long-range-gt-exclusive.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.e-230-long-range-gt-exclusive.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 52790.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 Allure Plus 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 45190.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 Style 210",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 39150.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_308_308_SW.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-308 SW 156, trim not named: Style price as ab",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"
       ]
     },
     {

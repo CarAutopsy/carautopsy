@@ -489,6 +489,36 @@ def build() -> dict[str, Any]:
                                      row_key, "accepted"), row_key)
             stats["accepted_targets"] += 1
 
+    # -- round 13 Peugeot BEV table (official peugeot.at price lists, Stand 01.12.2026) ----
+    # (config, gross, basis, needs_research, price list, note); trimless rows take the
+    # cheapest trim as "ab"; the MY2024 3008 rows are an older generation and get nothing.
+    peugeot_src = "peugeot.at Preisliste_{m}.pdf (Stand 01.12.2026)"
+    peugeot_rows = [
+        ("peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev", 34500.0, "list", False, "2008", "E-2008 Style 156"),
+        ("peugeot.2008.ii-seit-2020.style-elektro-156.bev", 34500.0, "list", False, "2008", "E-2008 Style 156"),
+        ("peugeot.2008.elektro-156-51-kwh.bev", 34500.0, "ab", True, "2008", "E-2008 156, trim not named: Style price as ab"),
+        ("peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev", 37750.0, "list", False, "308_308_SW", "E-308 Style 156"),
+        ("peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev", 39150.0, "ab", True, "308_308_SW", "E-308 SW 156, trim not named: Style price as ab"),
+        ("peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev", 42950.0, "list", False, "3008", "E-3008 Style 210"),
+        ("peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev", 50540.0, "list", False, "3008", "E-3008 Allure Plus 230 Long Range"),
+        ("peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev", 47740.0, "list", False, "3008", "E-3008 Allure Plus Dual Motor 325 AWD"),
+        ("peugeot.3008.e-210-gt.bev", 49430.0, "list", True, "3008", "E-3008 210 GT: GT Plus price; GT vs GT Plus naming needs_research"),
+        ("peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev", 45190.0, "list", False, "5008", "E-5008 Style 210"),
+        ("peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev", 52790.0, "list", False, "5008", "E-5008 Allure Plus 230 Long Range"),
+        ("peugeot.5008.e-230-long-range-gt-exclusive.bev", 60690.0, "list", False, "5008", "E-5008 GT Exclusive 230 Long Range"),
+    ]
+    for cid, price, basis, needs, model, note in peugeot_rows:
+        row_key = f"r13:peugeot:{cid}"
+        if cid not in by_id:
+            unmatched.append({"row_key": row_key, "cell": cid, "value": price,
+                              "reason": "Peugeot config not in ledger"})
+            stats["unmatched"] += 1
+            continue
+        stats["accept_rows"] += 1
+        add_observation(cid, base_obs(price, basis, "2026-12", peugeot_src.format(m=model),
+                                      note, needs, row_key, "accepted"), row_key)
+        stats["accepted_targets"] += 1
+
     # -- prose sections: observed / DE-only / promo / historical --------------------------
     for cid, value, date, note in OBSERVED_PRICES:
         if cid not in by_id:

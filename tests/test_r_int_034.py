@@ -101,8 +101,8 @@ class RInt034(unittest.TestCase):
         self.assertEqual(self.digest["work_order"], "R-INT-034")
         self.assertTrue(self.digest.get("independent_of_submitter"))
         s = self.digest["summary"]
-        self.assertEqual(s["accept_rows"], 48)
-        self.assertEqual(s["accepted_targets"], 51)
+        self.assertEqual(s["accept_rows"], 60)  # incl. 12 round-13 Peugeot rows
+        self.assertEqual(s["accepted_targets"], 63)
         self.assertEqual(s["new_configs"], 9)
         self.assertEqual(s["not_sold_new"], 8)
         self.assertEqual(len(self.digest["unmatched"]), 5)
@@ -264,3 +264,23 @@ class RInt034(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RInt034Peugeot(unittest.TestCase):
+    """Round-13 Peugeot rows come from the official peugeot.at price lists (Stand 01.12.2026)."""
+
+    def test_peugeot_list_and_ab_prices(self):
+        import json
+        from pathlib import Path
+        d = json.loads((Path(__file__).resolve().parents[1] / "data/inventory/rosetta_r_int_034_digest.json").read_text(encoding="utf-8"))
+        obs = {}
+        for c in d["configs"]:
+            for o in c.get("observations") or []:
+                if str(o.get("row_key", "")).startswith("r13:peugeot:"):
+                    obs[c["config_id"]] = o
+        self.assertEqual(len(obs), 12)
+        s = obs["peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"]
+        self.assertEqual((s["gross_eur"], s["basis"], s["needs_research"]), (42950.0, "list", False))
+        t = obs["peugeot.2008.elektro-156-51-kwh.bev"]
+        self.assertEqual((t["gross_eur"], t["basis"], t["needs_research"]), (34500.0, "ab", True))
+        self.assertFalse(any(k.startswith("peugeot.3008.e-") and "my2024" in k for k in obs))
