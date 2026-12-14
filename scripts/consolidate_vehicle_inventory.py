@@ -4184,8 +4184,7 @@ def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
                  if m.get("market") in ("AT", "DE")
                  and not str(m.get("price_basis") or "").startswith("superseded")
                  and r_int_033_promotable(m.get("price_basis"))
-                 and str(m.get("price_date") or "9999")[:7] < "2024-12"
-                 and abs(float(m.get("price_value") or 0) - value) > 0.005]
+                 and str(m.get("price_date") or "9999")[:7] < "2024-12"]
         for m in stale:
             m["superseded_by"] = "R-INT-034"
             m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
