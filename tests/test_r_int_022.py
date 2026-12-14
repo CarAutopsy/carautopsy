@@ -1,0 +1,331 @@
+"""Regression tests for OPERATION ROSETTA R-INT-022 (BEV round-5: BYD AT values, not-offered flags).
+
+Table A = the 13 primary (canonical) values of the vetted packet: 8 type-approval
+spec fills (continuous power, WLTP consumption) and 5 AT manufacturer price-list
+observations with their document dates (50990/53990/49990/56490 @ 2026-09-01 and
+42990 @ 2025-01-01).
+Table B = the 6 secondary values: 4 labelled AT own-weight prefills (applied to
+the ledger with their label as provenance) and 2 staged secondary power values
+(carwow DE, 3ve blog) that must stay out of the canonical ledger.
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+INV_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
+DB_PATH = ROOT / "data/inventory/carautopsy.db"
+DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_022_digest.json"
+
+SOURCE = "ROSETTA-R-INT-022"
+PRICE_SOURCE = "R-INT-022"
+
+# --- Table A: primary values (canonical, exact) -----------------------------
+PRIMARY_SPECS = {
+    ("byd.atto-2.standard.bev", "electric_continuous_power_kw"): 65.0,
+    ("byd.atto-2.standard.bev", "wltp_consumption_kwh_100km"): 16.0,
+    ("byd.seal.design-rwd.sedan.bev", "wltp_consumption_kwh_100km"): 16.6,
+    ("byd.seal.excellence-awd.sedan.bev", "wltp_consumption_kwh_100km"): 18.2,
+    ("byd.sealion-7.comfort.suv-coupe.bev", "electric_continuous_power_kw"): 70.0,
+    ("byd.sealion-7.comfort.suv-coupe.bev", "wltp_consumption_kwh_100km"): 19.9,
+    ("byd.sealion-7.excellence.suv-coupe.bev", "electric_continuous_power_kw"): 145.0,
+    ("byd.sealion-7.excellence.suv-coupe.bev", "wltp_consumption_kwh_100km"): 21.9,
+}
+
+PRIMARY_PRICES = [
+    ("byd.atto-3.design.fwd.bev", 42990.0, "2025-01-01"),
+    ("byd.seal.design-rwd.sedan.bev", 50990.0, "2026-09-01"),
+    ("byd.seal.excellence-awd.sedan.bev", 53990.0, "2026-09-01"),
+    ("byd.sealion-7.comfort.suv-coupe.bev", 49990.0, "2026-09-01"),
+    ("byd.sealion-7.excellence.suv-coupe.bev", 56490.0, "2026-09-01"),
+]
+
+ENRICHED_CONFIGS = {
+    "byd.atto-2.standard.bev",
+    "byd.atto-3.design.fwd.bev",
+    "byd.seal.design-rwd.sedan.bev",
+    "byd.seal.excellence-awd.sedan.bev",
+    "byd.sealion-7.comfort.suv-coupe.bev",
+    "byd.sealion-7.excellence.suv-coupe.bev",
+}
+
+# --- Table B: secondary values ----------------------------------------------
+WEIGHT_PREFILL = [
+    ("byd.atto-2.standard.bev", 1570,
+     "AT price list weight, called Eigengewicht by ÖAMTC test"),
+    ("byd.seal.excellence-awd.sedan.bev", 2185,
+     "AT price list weight, called Eigengewicht by Das WeltAuto listing"),
+    ("byd.sealion-7.comfort.suv-coupe.bev", 2225,
+     "AT price list weight, called Eigengewicht by Raiffeisen Leasing + motorprofis.at"),
+    ("byd.sealion-7.excellence.suv-coupe.bev", 2435,
+     "AT price list weight, called Eigengewicht by motorprofis.at"),
+]
+
+STAGED_SECONDARY = [
+    ("byd.atto-3.ev-design.bev", 65),
+    ("xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev", 110),
+]
+
+NOT_OFFERED_IN_AT = {
+    "byd.sealion-7.design.suv-coupe.bev": "BYD AT list: only Comfort RWD / Excellence AWD",
+    "xpeng.g9l.standard.rwd.bev": "not in the EU lineup",
+    "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev": "omodajaecoo.at: OMODA 5 in AT = Hybrid SHS only",
+}
+
+# Atto 3 FL (EV Design) and Seal Design RWD: no AT Eigengewicht source, stay NULL.
+WEIGHT_STILL_NULL = (
+    "byd.atto-3.ev-design.bev",
+    "byd.atto-3.design.fwd.bev",
+    "byd.seal.design-rwd.sedan.bev",
+)
+
+# not_offered_in_AT statuses that predate R-INT-022 (R-INT-021).
+NOT_OFFERED_BEFORE = {
+    "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+    "byd.sealion-7.eu-2026.design-awd.bev",
+}
+
+class RInt022Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inv = json.loads(INV_PATH.read_text(encoding="utf-8"))
+        cls.digest = json.loads(DIGEST_PATH.read_text(encoding="utf-8"))
+        cls.by_id = {c["config_id"]: c for c in cls.inv["configurations"]}
+        cls.conn = sqlite3.connect(str(DB_PATH))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.conn.close()
+
+    # -- digest (audit trail of tables A/B) ----------------------------------
+
+    def test_digest_is_independent_and_complete(self):
+        self.assertIs(self.digest["independent_of_submitter"], True)
+        self.assertEqual(self.digest["work_order"], "R-INT-022")
+        s = self.digest["summary"]
+        self.assertEqual(s["rows_ingested"], 19)
+        self.assertEqual(s["primary_values"], 13)
+        self.assertEqual(s["secondary_values"], 6)
+        self.assertEqual(s["configs_touched"], 8)
+        self.assertEqual(s["enrichments"], 6)
+        self.assertEqual(s["records"], 0)
+        self.assertEqual(s["staged_items"], 6)
+        self.assertEqual(s["at_own_weight_prefill_count"], 4)
+        self.assertEqual(s["not_sold_count"], 3)
+        self.assertEqual(s["rejected_count"], 0)
+        self.assertEqual(s["duplicate_count"], 0)
+        self.assertEqual(s["still_missing_count"], 0)
+
+    def test_digest_carries_every_table_a_value_exact(self):
+        enr = {e["target_config_id"]: e for e in self.digest["enrichments"]}
+        self.assertEqual(set(enr), ENRICHED_CONFIGS)
+        for e in enr.values():
+            self.assertEqual(e["source_id"], SOURCE)
+            self.assertEqual(e["flags"], ["ROSETTA_R_INT_022", "PUBLIC_ONLY_CORROBORATED"])
+            self.assertEqual(e["notices"], [])
+        for (cid, field), value in PRIMARY_SPECS.items():
+            self.assertEqual(enr[cid]["specs_fill"][field], value, f"{cid}.{field}")
+            self.assertEqual(enr[cid]["assertions"][field], value, f"{cid}.{field}")
+        for cid, price, date in PRIMARY_PRICES:
+            mos = enr[cid]["market_observations"]
+            self.assertEqual(len(mos), 1, cid)
+            mo = mos[0]
+            self.assertEqual(mo["market"], "AT")
+            self.assertEqual(mo["currency"], "EUR")
+            self.assertEqual(mo["price_value"], price, cid)
+            self.assertEqual(mo["price_basis"], "uvp_gross")
+            self.assertEqual(mo["price_date"], date, cid)
+            self.assertEqual(mo["vat_status"], "brutto_incl_vat")
+            self.assertEqual(mo["source_ids"], [PRICE_SOURCE])
+        # exactness also means: nothing extra was filled
+        self.assertEqual(enr["byd.atto-2.standard.bev"]["market_observations"], [])
+        self.assertEqual(enr["byd.atto-3.design.fwd.bev"]["specs_fill"], {})
+        self.assertEqual(enr["byd.atto-3.design.fwd.bev"]["assertions"], {})
+
+    def test_digest_carries_every_table_b_value_exact(self):
+        staged = {(i["config_id"], i["field"]): i for i in self.digest["staged"]}
+        self.assertEqual(len(staged), 6)
+        for cid, weight, label in WEIGHT_PREFILL:
+            item = staged[(cid, "at_own_weight_kg")]
+            self.assertEqual(item["value"], weight, cid)
+            self.assertEqual(item["source_type"], "secondary")
+            self.assertEqual(item["ledger_field"], "at_own_weight_kg")
+            self.assertEqual(item["label"], label, cid)
+        for cid, power in STAGED_SECONDARY:
+            item = staged[(cid, "electric_continuous_power_kw")]
+            self.assertEqual(item["value"], power, cid)
+            self.assertEqual(item["source_type"], "secondary")
+            self.assertEqual(item["label"], "unconfirmed, one source")
+        self.assertEqual(len(self.digest["staged_secondary_c"]), 2)
+        self.assertEqual({(i["config_id"], i["value"]) for i in self.digest["staged_secondary_c"]},
+                         set(STAGED_SECONDARY))
+        prefill = {i["config_id"]: i for i in self.digest["at_own_weight_prefill"]}
+        self.assertEqual(set(prefill), {cid for cid, _w, _l in WEIGHT_PREFILL})
+        for cid, weight, label in WEIGHT_PREFILL:
+            self.assertEqual(prefill[cid]["value"], weight, cid)
+            self.assertEqual(prefill[cid]["label"], label, cid)
+            self.assertEqual(prefill[cid]["source_id"], SOURCE)
+
+    # -- ledger (consolidated_vehicle_inventory.json) -------------------------
+
+    def test_primary_specs_canonical_and_exact(self):
+        for (cid, field), value in PRIMARY_SPECS.items():
+            cfg = self.by_id[cid]
+            self.assertEqual(cfg["specs"][field], value, f"{cid}.{field}")
+            self.assertEqual(cfg["spec_provenance"][field], SOURCE, f"{cid}.{field}")
+            self.assertIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [], cid)
+
+    def test_primary_prices_canonical_and_exact(self):
+        for cid, price, date in PRIMARY_PRICES:
+            cfg = self.by_id[cid]
+            mos = [m for m in (cfg.get("market_observations") or [])
+                   if PRICE_SOURCE in (m.get("source_ids") or [])]
+            self.assertEqual(len(mos), 1, cid)
+            mo = mos[0]
+            self.assertEqual(mo["market"], "AT")
+            self.assertEqual(mo["price_value"], price, cid)
+            self.assertEqual(mo["price_date"], date, cid)
+            self.assertEqual(mo["price_basis"], "uvp_gross")
+
+    def test_weights_are_secondary_prefill_with_label(self):
+        for cid, weight, label in WEIGHT_PREFILL:
+            cfg = self.by_id[cid]
+            self.assertEqual(cfg["specs"]["at_own_weight_kg"], weight, cid)
+            self.assertEqual(cfg["spec_provenance"]["at_own_weight_kg"], label, cid)
+
+    def test_blocked_weights_still_null(self):
+        for cid in WEIGHT_STILL_NULL:
+            cfg = self.by_id[cid]
+            self.assertIsNone(cfg["specs"].get("at_own_weight_kg"), cid)
+
+    def test_not_offered_marks(self):
+        for cid, reason in NOT_OFFERED_IN_AT.items():
+            cfg = self.by_id[cid]
+            self.assertEqual(cfg["market_status"], "not_offered_in_AT", cid)
+            self.assertEqual(cfg["market_status_reason"], reason, cid)
+        self.assertEqual(self.digest["not_sold_in_AT"], NOT_OFFERED_IN_AT)
+        exc = {e["config_id"]: e["reason"] for e in self.digest["market_status_exceptions"]}
+        self.assertEqual(exc, NOT_OFFERED_IN_AT)
+
+    def test_at_market_status_counts(self):
+        counts = {}
+        for c in self.inv["configurations"]:
+            counts[c.get("market_status")] = counts.get(c.get("market_status"), 0) + 1
+        self.assertEqual(counts.get("not_offered_in_AT"), 5)  # 2 before + 3 new
+        self.assertEqual(counts.get("used_market_only"), 22)
+        self.assertEqual(counts.get("price_outdated"), 2)
+        self.assertEqual(counts.get(None), 1322)  # calculates
+        self.assertEqual(sum(counts.values()), len(self.inv["configurations"]))
+
+    def test_atto3_evo_config_untouched(self):
+        # Atto 3 FL / EV Design: the staged secondary power must not become
+        # canonical, and the R-INT-018 state (price observation, provenance,
+        # flags) is preserved exactly.
+        cfg = self.by_id["byd.atto-3.ev-design.bev"]
+        self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
+        self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
+        for field, prov in (cfg.get("spec_provenance") or {}).items():
+            self.assertNotIn("R-INT-022", str(prov), field)
+        self.assertNotIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [])
+        at = [m for m in (cfg.get("market_observations") or []) if m.get("market") == "AT"]
+        self.assertEqual(len(at), 1)
+        self.assertEqual(at[0].get("price_value"), 42990.0)
+        self.assertEqual(at[0].get("price_date"), "2025-02")
+        self.assertIn("R-INT-018", at[0].get("source_ids") or [])
+        self.assertNotIn(PRICE_SOURCE, at[0].get("source_ids") or [])
+
+    def test_staged_secondary_values_not_canonical(self):
+        for cid, power in STAGED_SECONDARY:
+            cfg = self.by_id[cid]
+            self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"), cid)
+            provenance = " ".join(str(v) for v in (cfg.get("spec_provenance") or {}).values())
+            self.assertNotIn("R-INT-022", provenance, cid)
+            self.assertNotIn("ROSETTA_R_INT_022", cfg.get("evidence_flags") or [], cid)
+            for m in cfg.get("market_observations") or []:
+                self.assertNotIn(PRICE_SOURCE, (m.get("source_ids") or []), cid)
+
+    def test_no_config_outside_the_round_was_touched(self):
+        marked = set()
+        for c in self.inv["configurations"]:
+            blob = json.dumps(c, ensure_ascii=False)
+            if "R-INT-022" in blob or "R_INT_022" in blob:
+                marked.add(c["config_id"])
+        self.assertEqual(marked, ENRICHED_CONFIGS)
+        not_offered = {c["config_id"] for c in self.inv["configurations"]
+                       if c.get("market_status") == "not_offered_in_AT"}
+        self.assertEqual(not_offered, set(NOT_OFFERED_IN_AT) | NOT_OFFERED_BEFORE)
+
+    def test_atto3_design_fwd_got_only_the_price(self):
+        cfg = self.by_id["byd.atto-3.design.fwd.bev"]
+        self.assertIsNone(cfg["specs"].get("electric_continuous_power_kw"))
+        self.assertIsNone(cfg["specs"].get("at_own_weight_kg"))
+        mos = [m for m in (cfg.get("market_observations") or [])
+               if PRICE_SOURCE in (m.get("source_ids") or [])]
+        self.assertEqual(len(mos), 1)
+        self.assertEqual(mos[0]["price_value"], 42990.0)
+        self.assertEqual(mos[0]["price_date"], "2025-01-01")
+
+    # -- SQLite inventory (engine artefact) -----------------------------------
+
+    def test_db_prices_exact(self):
+        rows = self.conn.execute(
+            "select config_id, price_value, price_date from market_observations "
+            "where market = 'AT' and source_ids_json like '%R-INT-022%'").fetchall()
+        self.assertEqual(sorted(rows), sorted(PRIMARY_PRICES))
+
+    def test_db_weights_applied_and_blocked_null(self):
+        for cid, weight, _label in WEIGHT_PREFILL:
+            row = self.conn.execute(
+                "select at_own_weight_kg from configurations where config_id = ?",
+                (cid,)).fetchone()
+            self.assertIsNotNone(row, cid)
+            self.assertEqual(row[0], weight, cid)
+        for cid in WEIGHT_STILL_NULL:
+            row = self.conn.execute(
+                "select at_own_weight_kg from configurations where config_id = ?",
+                (cid,)).fetchone()
+            self.assertIsNotNone(row, cid)
+            self.assertIsNone(row[0], cid)
+
+    def test_db_primary_spec_assertions_exact(self):
+        rows = self.conn.execute(
+            "select config_id, field_name, value_num from spec_assertions "
+            "where source_id = ?", (SOURCE,)).fetchall()
+        expected = sorted((cid, field, float(value))
+                          for (cid, field), value in PRIMARY_SPECS.items())
+        self.assertEqual(sorted(rows), expected)
+
+    def test_db_primary_spec_columns_exact(self):
+        for (cid, field), value in PRIMARY_SPECS.items():
+            row = self.conn.execute(
+                f"select {field} from configurations where config_id = ?", (cid,)).fetchone()
+            self.assertIsNotNone(row, cid)
+            self.assertEqual(row[0], float(value), f"{cid}.{field}")
+
+    def test_db_staged_power_not_applied(self):
+        for cid, _power in STAGED_SECONDARY:
+            row = self.conn.execute(
+                "select electric_continuous_power_kw from configurations where config_id = ?",
+                (cid,)).fetchone()
+            self.assertIsNotNone(row, cid)
+            self.assertIsNone(row[0], cid)
+
+    def test_db_market_status_counts(self):
+        rows = dict(self.conn.execute(
+            "select market_status, count(*) from configurations group by market_status"))
+        self.assertEqual(rows.get("not_offered_in_AT"), 5)
+        self.assertEqual(rows.get("used_market_only"), 22)
+        self.assertEqual(rows.get("price_outdated"), 2)
+        self.assertEqual(rows.get(None), 1322)
+        for cid in NOT_OFFERED_IN_AT:
+            row = self.conn.execute(
+                "select market_status from configurations where config_id = ?",
+                (cid,)).fetchone()
+            self.assertEqual(row[0], "not_offered_in_AT", cid)
+
+
+if __name__ == "__main__":
+    unittest.main()
