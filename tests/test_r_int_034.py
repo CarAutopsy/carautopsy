@@ -76,11 +76,13 @@ def load(path):
 
 
 def promotable(basis) -> bool:
-    b = str(basis or "").lower()
-    if any(t in b for t in ("superseded", "observed", "historical", "promo", "netto",
-                            "leasing", "lager", "dealer")):
+    """The production prefill rule (shadow_pack.list_price_basis): list or from tier."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from shadow_pack import list_price_basis
+    if str(basis or "").startswith("superseded"):
         return False
-    return any(t in b for t in PROMOTABLE)
+    return list_price_basis(basis) is not None
 
 
 class RInt034(unittest.TestCase):

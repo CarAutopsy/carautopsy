@@ -407,7 +407,9 @@ def build() -> dict[str, Any]:
             source = (row.get("source") or "").strip()
             note = (row.get("note") or "").strip()
             row_key = f"{fkey}:{cell}"
-            if any(m in source.lower() for m in MARKETPLACE_MARKERS) or "haendler" in source.lower() or "dealer" in source.lower():
+            src_low = deaccent(source).lower()
+            if (any(m in src_low for m in MARKETPLACE_MARKERS)
+                    or any(t in src_low for t in ("handler", "haendler", "dealer", "autohaus"))):
                 REJECTED.append({"row_key": row_key, "cell": cell, "value": price,
                                  "reason": "marketplace/dealer source is never a price source"})
                 continue
