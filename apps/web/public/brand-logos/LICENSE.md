@@ -23,3 +23,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Logos are trademarks of their owners, shown to identify the brand.
+
+## Firefly
+
+`firefly.png` is derived from
+[Firefly logomark.svg](https://commons.wikimedia.org/wiki/File:Firefly_logomark.svg),
+published by NIO Inc. via Wikimedia Commons and available under the
+[public-domain textlogo designation](https://commons.wikimedia.org/wiki/Template:PD-textlogo).
+The logo remains subject to trademark rights.

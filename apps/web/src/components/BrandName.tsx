@@ -15,6 +15,7 @@ const logoSlugs: Record<string, string> = {
   "DS Automobiles": "ds-automobiles",
   EXEED: "exeed",
   Fiat: "fiat",
+  Firefly: "firefly",
   Ford: "ford",
   GAC: "gac",
   Geely: "geely",

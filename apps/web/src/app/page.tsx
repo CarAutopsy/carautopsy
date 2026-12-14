@@ -1,5 +1,6 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { BrandLogo } from "../components/BrandName";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
@@ -158,7 +159,7 @@ export default function Calculator() {
         <Win id="vehicle" title="Vehicle" icon="🚗" accent="orange" wide>
         <fieldset><legend className="sr-only">Vehicle</legend>
           <div className="grid">
-            <label>Manufacturer<select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first, latest)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Manufacturer<span className="make-picker"><BrandLogo make={make} /><select name="make" value={make} onChange={(e) => { const mk = e.target.value; const first = items.find((i) => i.make === mk); if (!first) return; setMake(mk); setModel(first.model); setYear(yk(first, latest)); setId(first.inventory_config_id); }}>{makes.map((x) => <option key={x}>{x}</option>)}</select></span></label>
             <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y, latest)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
