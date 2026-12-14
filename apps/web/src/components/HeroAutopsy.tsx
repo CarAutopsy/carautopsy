@@ -91,10 +91,14 @@ export function HeroAutopsy() {
     };
   }, []);
 
+  // The viewBox is the scene's real bounds, not 0 0 1200 300: the resting wheels
+  // reach y=321, the floor ticks y=306 and the "Battery" label y=338, so the box
+  // runs from y=30 to y=350. With xMidYMax the whole scene then stays inside the
+  // hero box instead of spilling under the Vehicle panel below it.
   return (
     <svg
       className="hero-autopsy"
-      viewBox="0 0 1200 300"
+      viewBox="0 30 1200 320"
       preserveAspectRatio="xMidYMax meet"
       aria-hidden="true"
       focusable="false"
