@@ -25,13 +25,16 @@ jobs:
       - name: Validate PR and fetch pinned diff
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           PR_NUMBER: ${{ inputs.pr_number }}
         run: |
           set -euo pipefail
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || exit 1
-          gh pr view "$PR_NUMBER" --json headRefOid,baseRefOid > "$RUNNER_TEMP/pr.json"
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '{headRefOid: .head.sha, baseRefOid: .base.sha}' > "$RUNNER_TEMP/pr.json"
           SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["headRefOid"])' "$RUNNER_TEMP/pr.json")
           BASE_SHA=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["baseRefOid"])' "$RUNNER_TEMP/pr.json")
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid head SHA: $SHA" >&2; exit 1; }
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid base SHA: $BASE_SHA" >&2; exit 1; }
           AUTH="AUTHORIZATION: bearer $GH_TOKEN"
           git -c http.extraheader="$AUTH" fetch --no-tags origin "$SHA" "$BASE_SHA"
           git diff --no-ext-diff --unified=3 "$BASE_SHA...$SHA" > "$RUNNER_TEMP/pr.diff"
