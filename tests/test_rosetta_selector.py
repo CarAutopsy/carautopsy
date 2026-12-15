@@ -91,7 +91,7 @@ class Listing(unittest.TestCase):
             cls.ca_ids = {row["config_id"]: row["ca_id"] for row in csv.DictReader(handle)}
 
     def test_one_item_per_accepted_ca_id(self):
-        listed = [item["ca_id"] for item in self.items if item["ca_id"]]
+        listed = [item["ca_id"] for item in self.items if item["ca_id"] and item.get("in_master")]
         self.assertEqual(len(listed), len(set(listed)))
         # Every accepted configuration is either listed itself or folded into the row that is listed.
         folded = {self.ca_ids[config] for config in ROSETTA.folded if self.ca_ids[config] in self.accepted}
@@ -109,7 +109,7 @@ class Listing(unittest.TestCase):
         blocked = [item for item in self.items if not item["in_master"]]
         self.assertGreater(len(blocked), 0)
         for item in blocked:
-            self.assertIsNone(item["ca_id"])
+            self.assertIsNotNone(item["ca_id"])
             self.assertIn("ROSETTA master", item["blocker"])
             self.assertIn("no drivetrain", item["blocker"])
         self.assertTrue(all(item["in_master"] for item in self.items if item not in blocked))

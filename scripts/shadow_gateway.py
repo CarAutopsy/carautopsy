@@ -246,7 +246,7 @@ class Gateway:
         return values, derived, absent
 
     def view(self, side, rows):
-        in_master = side["ca_id"] is not None
+        in_master = side.get("drivetrain") is not None
         values, derived, absent = self.derived_inputs(side)
         # R-UI-020a: display-only normalization for XPeng
         make = side["make"]
@@ -317,9 +317,26 @@ class Gateway:
         return {"status": "ok", "kind": "SHADOW GATEWAY", "inventory_sha256": self.side["inventory_sha256"], "engine": engine}
 
     # -- estimating
+    def resolve_ca_id(self, value):
+        """Resolve a permanent ca_id from a ca_id or an inventory_config_id.
+
+        The selector and the engine are keyed on the permanent ca_id; the UI and
+        older callers may hand us an inventory_config_id. Never invent an id: an
+        unknown value resolves to None and the estimate is refused.
+        """
+        if value in (None, ""):
+            return None
+        if value in self.side["configs"]:
+            return value
+        for ca, side in self.side["configs"].items():
+            if side.get("inventory_config_id") == value:
+                return ca
+        return None
+
     def estimate(self, req):
         self.integrity()
-        ca, market = req.get("ca_id"), str(req.get("market", "")).upper()
+        ca = self.resolve_ca_id(req.get("ca_id") if req.get("ca_id") is not None else req.get("inventory_config_id"))
+        market = str(req.get("market", "")).upper()
         side = self.side["configs"].get(ca)
         if side is None:
             raise Refused(404, "unknown or non-master configuration: it cannot be estimated from the selector")
@@ -815,7 +832,7 @@ class RosettaGateway(Gateway):
                 "market": "AT",
                 "price_value": bdp_price,
                 "currency": "EUR",
-                "price_basis": "bdp_reference",
+                "price_basis": "bdp",
                 "price_date": row.get("bdp_price_date") or "",
                 "vat_status": None,
                 "kind": "foreign_reference_estimate",
@@ -823,7 +840,7 @@ class RosettaGateway(Gateway):
                 "source_ids_json": json.dumps([bdp_src] if bdp_src else []),
             })
         missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
-        return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
+        return {"ca_id": (row.get("ca_id") or None),
                 "inventory_config_id": row.get("config_id"), "make": row.get("make") or "", "model": row.get("model") or "",
                 "variant": row.get("variant") or row.get("trim") or None,
                 "model_year": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,

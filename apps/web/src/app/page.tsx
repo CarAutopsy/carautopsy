@@ -139,7 +139,7 @@ export default function Calculator() {
     const settle = (o: Outcome) => { if (mine === seq.current && sent === fpRef.current) setOutcome(o); };
     try {
       const res = await fetch("/api/shadow/estimate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        ca_id: cfg?.ca_id, market, inputs: { ...vals, gross_price_eur: price }, acknowledged_uncertain_inputs: true,
+        ca_id: cfg?.ca_id, inventory_config_id: id, market, inputs: { ...vals, gross_price_eur: price }, acknowledged_uncertain_inputs: true,
         confirmed_fields: ["gross_price_eur", ...INPUTS.map((f) => f.key)], // the acknowledgement is the operator's explicit adoption of every value shown
         scenario: { registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff }, finance }) });
       const body = await res.json();
