@@ -463,7 +463,7 @@
       "present": true,
       "electric_continuous_power_kw": 15,
       "at_price": 40,
-      "drivetrain": 31,
+      "drivetrain": 32,
       "gross_vehicle_weight_kg": 19,
       "model_year": 11,
       "at_own_weight_kg": 19,
@@ -471,12 +471,11 @@
       "historical": 1,
       "skipped_old_generation": 13,
       "skipped_curated_specs": 28,
-      "rejected_by_vetting": 4
+      "rejected_by_vetting": 2
     },
     "r_int_039": {
       "present": true,
       "drivetrain_filled": 6,
-      "atto2_fwd_to_rwd": 1,
       "powertrain_corrected": 3
     },
     "r_int_040": {
@@ -500,6 +499,10 @@
     "r_int_043": {
       "present": true,
       "at_price": 12
+    },
+    "r_int_044": {
+      "present": true,
+      "drivetrain_set": 2
     },
     "sqlite_table_counts": {
       "manufacturers": 55,
@@ -36927,7 +36930,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": "RWD",
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
@@ -37054,7 +37057,7 @@
       "evidence_flags": [
         "ROSETTA_R_INT_018",
         "PUBLIC_ONLY_CORROBORATED",
-        "R-INT-039: drivetrain corrected FWD->RWD (BYD Atto 2 is rear-driven; R-INT-038 rejected the agent FWD)"
+        "R-INT-044: owner decision 2026-12-15 - BYD Atto 2 is front-wheel drive (official BYD source states 'Front-wheel drive', https://www.byd.com/sg/car/atto2); supersedes the earlier RWD assumption (R-INT-039 FWD->RWD correction, removed)"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -37065,9 +37068,9 @@
       ],
       "completeness_score": 100,
       "identifiers": [],
-      "drivetrain_confidence": "derived",
+      "drivetrain_confidence": "official",
       "drivetrain_basis": "source:existing",
-      "drivetrain_needs_research": true,
+      "drivetrain_needs_research": false,
       "spec_confidence": {
         "at_own_weight_kg": "inferred",
         "gross_vehicle_weight_kg": "verified"
@@ -37079,7 +37082,7 @@
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-037:currently_offered_at",
       "model_year_confidence": "derived_weak",
-      "drivetrain_provenance": "derived:R-INT-039:byd-atto-2-rear-driven"
+      "drivetrain_provenance": "official:R-INT-044:https://www.byd.com/sg/car/atto2"
     },
     {
       "config_id": "byd.atto-2.standard.bev",
@@ -37093,7 +37096,7 @@
       "trim": null,
       "model_year": 2026,
       "powertrain": "BEV",
-      "drivetrain": null,
+      "drivetrain": "FWD",
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": 65.0,
@@ -37160,7 +37163,8 @@
       "evidence_flags": [
         "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked",
         "ROSETTA_R_INT_022",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "R-INT-044: owner decision 2026-12-15 - BYD Atto 2 is front-wheel drive (official BYD source states 'Front-wheel drive', https://www.byd.com/sg/car/atto2); supersedes the earlier RWD assumption (R-INT-039 FWD->RWD correction, removed)"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -37179,7 +37183,10 @@
       ],
       "hidden_shell": false,
       "model_year_provenance": "derived:R-INT-036:current_at_price_list_2026",
-      "model_year_confidence": "derived"
+      "model_year_confidence": "derived",
+      "drivetrain_provenance": "official:R-INT-044:https://www.byd.com/sg/car/atto2",
+      "drivetrain_confidence": "official",
+      "drivetrain_needs_research": false
     },
     {
       "config_id": "byd.atto-2-dm-i.standard.phev",

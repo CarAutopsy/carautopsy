@@ -1,4 +1,8 @@
-"""R-INT-039: derived drivetrains (gap only), BYD Atto 2 FWD->RWD, powertrain fixes."""
+"""R-INT-039: derived drivetrains (gap only), powertrain fixes.
+
+The former BYD Atto 2 FWD->RWD correction was removed by the owner decision of
+2026-12-15 (R-INT-044: the car is front-wheel drive).
+"""
 import json
 import sys
 import unittest
@@ -29,17 +33,17 @@ class RInt039(unittest.TestCase):
         self.assertEqual(kept["drivetrain"], "RWD")
         self.assertEqual(inv["summary"]["r_int_039"]["drivetrain_filled"], 1)
 
-    def test_atto2_fwd_corrected_to_rwd_with_flag(self):
+    def test_atto2_no_longer_corrected_to_rwd(self):
+        # owner decision 2026-12-15 (R-INT-044): BYD Atto 2 is FWD; R-INT-039 must
+        # leave atto-2 drivetrains untouched now.
         c = {"config_id": "byd.atto-2.active.bev", "drivetrain": "FWD"}
-        other = {"config_id": "byd.atto-2-dm-i.standard.phev", "drivetrain": "FWD"}  # not an atto-2 BEV
-        awd = {"config_id": "byd.atto-2.awd-some.bev", "drivetrain": "AWD"}
-        inv = {"configurations": [c, other, awd], "summary": {}}
+        other = {"config_id": "byd.atto-2-dm-i.standard.phev", "drivetrain": "FWD"}
+        inv = {"configurations": [c, other], "summary": {}}
         cvi.r_int_039_integrate(inv)
-        self.assertEqual(c["drivetrain"], "RWD")
-        self.assertTrue(any("FWD->RWD" in f for f in c["evidence_flags"]))
+        self.assertEqual(c["drivetrain"], "FWD")
+        self.assertNotIn("drivetrain_provenance", c)
         self.assertEqual(other["drivetrain"], "FWD")
-        self.assertEqual(awd["drivetrain"], "AWD")
-        self.assertEqual(inv["summary"]["r_int_039"]["atto2_fwd_to_rwd"], 1)
+        self.assertNotIn("atto2_fwd_to_rwd", inv["summary"]["r_int_039"])
 
     def test_powertrain_fixes_flagged(self):
         yaris = {"config_id": YARIS, "powertrain": "BEV"}
@@ -59,10 +63,11 @@ class RInt039(unittest.TestCase):
         inv = json.loads((ROOT / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
         s = inv["summary"]["r_int_039"]
         self.assertEqual(s, {"present": True, "drivetrain_filled": 6,
-                             "atto2_fwd_to_rwd": 1, "powertrain_corrected": 3})
+                             "powertrain_corrected": 3})
         by_id = {c["config_id"]: c for c in inv["configurations"]}
         self.assertEqual(by_id[VITARA_AWD]["drivetrain"], "AWD")
-        self.assertEqual(by_id["byd.atto-2.active.bev"]["drivetrain"], "RWD")
+        # final artifact state: FWD via R-INT-044 (owner decision 2026-12-15)
+        self.assertEqual(by_id["byd.atto-2.active.bev"]["drivetrain"], "FWD")
         self.assertEqual(by_id[YARIS]["powertrain"], "HEV")
         self.assertEqual(by_id[XPENG_EREV]["powertrain"], "EREV")
         sandero = next(c for c in inv["configurations"] if c["config_id"].startswith("dacia.sandero-my26-at-lineup"))

@@ -242,7 +242,11 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         self.assertTrue(any("Flagship" in f for f in cfg["byd.tang.standard.bev"]["evidence_flags"]))
         std = cfg["byd.atto-2.standard.bev"]
         self.assertTrue(any("no primary source for a Standard trim" in f for f in std["evidence_flags"]))
-        self.assertIsNone(std["drivetrain"])
+        # was None (trim identity left blocked); R-INT-044 (owner decision 2026-12-15) sets
+        # FWD on every byd.atto-2.* config from the official BYD source
+        self.assertEqual(std["drivetrain"], "FWD")
+        self.assertEqual(std["drivetrain_provenance"],
+                         "official:R-INT-044:https://www.byd.com/sg/car/atto2")
 
     def test_f03_model_y_standard_rwd_does_not_inherit_max_range_consumption(self) -> None:
         for cid in ("tesla.model-y.juniper.standard-rwd.bev",):
