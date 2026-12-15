@@ -52,12 +52,12 @@ export function variantLabel(row: YearRecord, group: readonly YearRecord[]): str
 /** New mode excludes known historical and unavailable records, not unknown research records. */
 export function selectableInMode(row: YearRecord & { section?: string | null; market_status?: string | null }, mode: "new" | "used"): boolean {
   if (mode === "used") return true;
-  if (row.section === "used" || ["historical", "not_sold_new", "used_market_only", "not_offered_in_AT", "quarantined"].includes(row.market_status ?? "")) return false;
+  if (row.section === "used" || ["historical", "not_sold_new", "used_market_only", "quarantined"].includes(row.market_status ?? "")) return false;
   const end = row.model_year_to ?? (row.model_year_from == null ? row.model_year : null);
   return end == null || end >= 2025;
 }
 
 /** A historical or foreign reference is never an automatic purchase-price assumption. */
-export function purchasePrefill(row: YearRecord & { section?: string | null; market_status?: string | null }, mode: "new" | "used", price: { prefill: number | null; basis?: string | null }): number | null {
-  return mode === "new" && selectableInMode(row, mode) && price.basis !== "bdp" ? price.prefill : null;
+export function purchasePrefill(row: YearRecord & { section?: string | null; market_status?: string | null }, mode: "new" | "used", price: { prefill: number | null; basis?: string | null }, market: "AT" | "DE"): number | null {
+  return mode === "new" && selectableInMode(row, mode) && price.basis !== "bdp" && !(market === "AT" && row.market_status === "not_offered_in_AT") ? price.prefill : null;
 }
