@@ -3,7 +3,7 @@ import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { MakePicker } from "../components/MakePicker";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
-import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
+import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf, selectableInMode, purchasePrefill } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
 type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null; source_market?: string | null; references?: PriceReference[] };
@@ -12,7 +12,7 @@ type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
 type Cfg = {
   ca_id: string | null; inventory_config_id: string; make: string; model: string; variant: string | null; model_year: number | null; model_year_from?: number | null; model_year_to?: number | null;
-  in_master: boolean; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; market_status?: string | null; values: Record<string, number | null>; derived?: Record<string, string>; markets: Record<"AT" | "DE", MarketView>;
+  in_master: boolean; section?: string | null; blocker?: string; generation?: string | null; drivetrain?: string | null; reference_profile?: ReferenceProfile | null; market_status?: string | null; values: Record<string, number | null>; derived?: Record<string, string>; markets: Record<"AT" | "DE", MarketView>;
 };
 type Check = { check: string; ok: boolean };
 type Money = number | null | undefined;
@@ -73,27 +73,29 @@ export default function Calculator() {
         if (!list.length) { setLoadError(d.error ?? "could not load configurations"); return; }
         const ly = yearOf(d.as_of); setLatest(ly);
         setItems(list);
-        const first = list.find((i) => i.make === "Tesla" && i.in_master) ?? list.find((i) => i.in_master) ?? list[0];
-        setMake(first.make); setModel(first.model); setYear(yk(first, ly)); setId(first.inventory_config_id);
+        const eligible = list.filter((i) => selectableInMode(i, "new"));
+        const first = eligible.find((i) => i.make === "Tesla" && i.in_master) ?? eligible.find((i) => i.in_master) ?? eligible[0];
+        if (first) { setMake(first.make); setModel(first.model); setYear(yk(first, ly)); setId(first.inventory_config_id); }
       })
       .catch(() => setLoadError("The gateway could not be reached; nothing is shown."));
   }, []);
 
-  const makes = useMemo(() => Array.from(new Set(items.map((i) => i.make))), [items]);
-  const models = useMemo(() => Array.from(new Set(items.filter((i) => i.make === make).map((i) => i.model))), [items, make]);
-  const modelItems = useMemo(() => items.filter((i) => i.make === make && i.model === model), [items, make, model]);
+  const eligibleItems = useMemo(() => items.filter((i) => selectableInMode(i, mode)), [items, mode]);
+  const makes = useMemo(() => Array.from(new Set(eligibleItems.map((i) => i.make))), [eligibleItems]);
+  const models = useMemo(() => Array.from(new Set(eligibleItems.filter((i) => i.make === make).map((i) => i.model))), [eligibleItems, make]);
+  const modelItems = useMemo(() => eligibleItems.filter((i) => i.make === make && i.model === model), [eligibleItems, make, model]);
   const yearOptions = useMemo(() => modelYearOptions(modelItems, latest), [modelItems, latest]);
   const variants = useMemo(() => variantsForYear(modelItems, year, latest), [modelItems, year, latest]);
-  const cfg = items.find((i) => i.inventory_config_id === id);
+  const cfg = eligibleItems.find((i) => i.inventory_config_id === id);
   const m = cfg?.markets[market];
 
   useEffect(() => {
-    if (!cfg) return;
+    if (!cfg) { setVals({}); setPrice(""); setTouched([]); setProfileUsed(""); setAck(false); return; }
     const next: Record<string, string> = {};
     for (const f of INPUTS) { const v = cfg.values[f.source]; next[f.key] = v == null ? "" : String(v); }
-    const pf = cfg.markets[market].price.prefill;
-    setVals(next); setPrice(pf == null ? "" : String(pf)); setTouched([]); setProfileUsed("");
-  }, [cfg, market]);
+    const pf = purchasePrefill(cfg, mode, cfg.markets[market].price);
+    setVals(next); setPrice(pf == null ? "" : String(pf)); setTouched([]); setProfileUsed(""); setAck(false);
+  }, [cfg, market, mode]);
 
   const regDate = mode === "new" ? start : firstReg;
   // Every input that can change a figure is part of the fingerprint: a result is shown only while it still matches.
@@ -122,9 +124,16 @@ export default function Calculator() {
   };
   const touch = (key: string) => setTouched((t) => (t.includes(key) ? t : [...t, key]));
   const pickMake = (mk: string) => {
-    const first = items.find((i) => i.make === mk);
+    const first = eligibleItems.find((i) => i.make === mk);
     if (!first) return;
     setMake(mk); setModel(first.model); setYear(yk(first, latest)); setId(first.inventory_config_id);
+  };
+  const pickMode = (next: "new" | "used") => {
+    if (next === mode) return;
+    const eligible = items.filter((i) => selectableInMode(i, next));
+    const first = eligible.find((i) => i.inventory_config_id === id) ?? eligible.find((i) => i.make === make && i.model === model) ?? eligible.find((i) => i.in_master) ?? eligible[0];
+    setMode(next); setAck(false); setOutcome(null);
+    setMake(first?.make ?? ""); setModel(first?.model ?? ""); setYear(first ? yk(first, latest) : ""); setId(first?.inventory_config_id ?? "");
   };
   const missingNow = [...INPUTS.filter((f) => !vals[f.key]).map((f) => f.label), ...(price ? [] : ["Gross purchase price (EUR)"])];
 
@@ -167,7 +176,7 @@ export default function Calculator() {
           <div className="grid">
             {/* biome-ignore lint/a11y/noLabelWithoutControl: the label's control is the combobox button rendered inside <MakePicker> */}
             <label>Manufacturer<MakePicker label="Manufacturer" options={makes} value={make} onChange={pickMake} /></label>
-            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = items.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = eligibleItems.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y, latest)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
@@ -181,7 +190,7 @@ export default function Calculator() {
         <fieldset><legend className="sr-only">Scenario</legend>
           <div className="grid">
             <div><div className="tag">Country</div><div className="seg"><button type="button" aria-pressed={market === "AT"} onClick={() => setMarket("AT")}>Austria</button><button type="button" aria-pressed={market === "DE"} onClick={() => setMarket("DE")}>Germany</button></div></div>
-            <div><div className="tag">Vehicle</div><div className="seg"><button type="button" aria-pressed={mode === "new"} onClick={() => setMode("new")}>New</button><button type="button" aria-pressed={mode === "used"} onClick={() => setMode("used")}>Used</button></div></div>
+            <div><div className="tag">Vehicle</div><div className="seg"><button type="button" aria-pressed={mode === "new"} onClick={() => pickMode("new")}>New</button><button type="button" aria-pressed={mode === "used"} onClick={() => pickMode("used")}>Used</button></div></div>
             <label>Ownership start<input name="ownership_start" value={start} onChange={(e) => setStart(e.target.value)} /></label>
             {mode === "used" && <label>First registration<input name="registration_date" value={firstReg} onChange={(e) => setFirstReg(e.target.value)} /></label>}
             <label>Annual mileage (km)<input name="annual_km" value={km} onChange={(e) => setKm(e.target.value)} /></label>
@@ -199,6 +208,8 @@ export default function Calculator() {
             {fin === "loan" && <><label>Down payment (EUR)<input name="down_payment_eur" value={down} onChange={(e) => setDown(e.target.value)} /></label><label>Nominal rate (% p.a.)<input name="rate_pct" value={rate} onChange={(e) => setRate(e.target.value)} /></label><label>Term (months)<input name="term_months" value={term} onChange={(e) => setTerm(e.target.value)} /></label></>}
           </div>
           {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
+          {mode === "used" && <p className="tag">Enter the actual used-car purchase price. Manufacturer prices are historical references only for this calculation.</p>}
+          {mode === "new" && m?.price.basis === "bdp" && <p className="tag">Foreign-market reference only; enter your actual purchase price.</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
         </fieldset>
         </Win>
