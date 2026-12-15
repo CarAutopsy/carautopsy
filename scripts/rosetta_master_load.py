@@ -327,7 +327,7 @@ def _tier(label: str) -> str:
     return "verified" if label == "verified" else ("unknown" if label == UNLABELLED else "approximate")
 
 
-def _offer(conn, row, market: str, price: dict) -> bool:
+def _offer(conn, row, market: str, price: dict, label: str = "list") -> bool:
     """One market offer. A used-section row never gets one, however precise its date is: its
     price is a historical reference, and a loaded ``list_cash`` offer would make it eligible
     for the selector and pass for a current price. ``valid_from`` is NOT NULL and day-precise
@@ -340,10 +340,10 @@ def _offer(conn, row, market: str, price: dict) -> bool:
     conn.execute(
         "INSERT INTO market_offer (ca_id, market, offer_label, availability, currency,"
         " list_price_gross_minor, price_tier, valid_from, valid_from_basis, observed_at,"
-        " source_url, rights_status, tco_ready, offer_kind) VALUES (?, ?, 'list', 'unknown', 'EUR',"
+        " source_url, rights_status, tco_ready, offer_kind) VALUES (?, ?, ?, 'unknown', 'EUR',"
         " ?, ?, ?, ?, ?, ?, 'research_only', 0, 'list_cash')",
-        (row["ca_id"], market, round(price["value"] * 100), _tier(price["label"]), valid_from,
-         price["valid_from_basis"], valid_from, price["source_url"]))
+        (row["ca_id"], market, label, round(price["value"] * 100), _tier(price["label"]),
+         valid_from, price["valid_from_basis"], valid_from, price["source_url"]))
     return True
 
 
@@ -445,8 +445,9 @@ def _master_state(conn) -> dict[str, dict]:
         if item is not None:
             item["assertions"][row["field_name"]] = (row["value_text"], row["limitation"])
     for row in conn.execute(
-            "SELECT offer_id, ca_id, market, offer_kind, availability, list_price_gross_minor,"
-            " price_tier, valid_from FROM market_offer ORDER BY valid_from"):
+            "SELECT offer_id, ca_id, market, offer_label, offer_kind, availability,"
+            " list_price_gross_minor, price_tier, valid_from FROM market_offer"
+            " ORDER BY valid_from, offer_id"):
         item = state.get(row["ca_id"])
         if item is not None:
             item["offers"].setdefault(row["market"], []).append(dict(row))
@@ -499,12 +500,41 @@ def _insert_row(conn, row, high_water: int) -> tuple[int, int]:
     return high_water, offers_without_day
 
 
-def _sync_offers(conn, row, known: dict[str, list[dict]]) -> list[str]:
-    """Write the price observations that changed; an earlier offer stays as history.
+def _active(offer) -> bool:
+    """An offer that still passes for a current list price in the selector's pool."""
+    return (offer["offer_kind"] == "list_cash"
+            and offer["availability"] not in ("discontinued", "used_only"))
 
-    A price on a new stated day is a new ``market_offer`` row, so the old price keeps its
-    row. A price on the same stated day re-read with another value corrects that row in
-    place: the schema holds no supersession for offers.
+
+def _close(conn, offer) -> None:
+    """Close an offer the ledger no longer states. The row is never deleted and its value is
+    never touched: ``discontinued`` is the schema's own mark that removes it from the
+    selector's eligible pool while keeping it visible as history."""
+    conn.execute("UPDATE market_offer SET availability = 'discontinued' WHERE offer_id = ?",
+                 (offer["offer_id"],))
+
+
+def _free_label(same_day: list[dict]) -> str:
+    """The schema keys offers by (ca_id, market, offer_label, valid_from), so a second offer
+    for a day already written needs its own label: ``list``, then ``list.rev2``, ``list.rev3``…
+    That label is the schema's revision sequence for same-day corrections."""
+    taken = {offer["offer_label"] for offer in same_day}
+    if "list" not in taken:
+        return "list"
+    revision = 2
+    while f"list.rev{revision}" in taken:
+        revision += 1
+    return f"list.rev{revision}"
+
+
+def _sync_offers(conn, row, known: dict[str, list[dict]]) -> list[str]:
+    """Write the price observations that changed; an earlier offer is never overwritten.
+
+    A price on a new stated day is a new ``market_offer`` row and the older offer is closed,
+    so exactly one offer per market stays eligible. A same-day correction supersedes: the
+    old row is closed with its value intact and the corrected price is inserted under a
+    fresh revision label. A price the ledger no longer states — removed, or its stated day
+    lost — closes every still-eligible offer of that market.
     """
     changed = []
     for market in ("AT", "DE"):
@@ -522,19 +552,27 @@ def _sync_offers(conn, row, known: dict[str, list[dict]]) -> list[str]:
                     changed.append(f"{prefix}_price_eur")
             continue
         if price is None or not price["valid_from"]:
+            for offer in offers:
+                if _active(offer):
+                    _close(conn, offer)
+                    changed.append(f"{prefix}_price_eur")
             continue
         amount, tier = round(price["value"] * 100), _tier(price["label"])
-        same_day = [offer for offer in offers if offer["valid_from"] == price["valid_from"]]
-        if not same_day:
-            if _offer(conn, row, market, price):
+        matching = [offer for offer in offers
+                    if _active(offer) and offer["valid_from"] == price["valid_from"]
+                    and offer["list_price_gross_minor"] == amount
+                    and offer["price_tier"] == tier]
+        keep = matching[0]["offer_id"] if matching else None
+        closed = False
+        for offer in offers:
+            if _active(offer) and offer["offer_id"] != keep:
+                _close(conn, offer)
+                closed = True
+        if keep is None:
+            same_day = [offer for offer in offers if offer["valid_from"] == price["valid_from"]]
+            if _offer(conn, row, market, price, _free_label(same_day)):
                 changed.append(f"{prefix}_price_eur")
-            continue
-        offer = same_day[0]
-        if (offer["list_price_gross_minor"] != amount or offer["price_tier"] != tier
-                or offer["offer_kind"] != "list_cash" or offer["availability"] != "unknown"):
-            conn.execute("UPDATE market_offer SET list_price_gross_minor = ?, price_tier = ?,"
-                         " availability = 'unknown', offer_kind = 'list_cash' WHERE offer_id = ?",
-                         (amount, tier, offer["offer_id"]))
+        elif closed:
             changed.append(f"{prefix}_price_eur")
     return changed
 

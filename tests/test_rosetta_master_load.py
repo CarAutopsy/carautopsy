@@ -355,8 +355,8 @@ class UsedRowIsNeverAnOffer(Case):
         self.assertEqual(stats["offers_without_stated_day"], 0)
 
 
-class ReloadWritesOnlyWhatChanged(Case):
-    """A reload keeps every ca_id, writes only what the ledger now states, and retires exits."""
+class ReloadCase(Case):
+    """Shared harness: load the master once from the committed ledger, then reload mutations."""
 
     def setUp(self):
         super().setUp()
@@ -397,6 +397,29 @@ class ReloadWritesOnlyWhatChanged(Case):
         rows = loader.build_rows(json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest())
         (self.tmp / "rosetta_cars.csv").write_text(loader.csv_text(rows), encoding="utf-8")
         return rows, loader.load_master(rows, self.path)
+
+    def market_offers(self, ca_id, market="AT"):
+        """Every offer row of one car and market, newest offer_id last."""
+        conn = index_db.connect(self.path, readonly=True)
+        try:
+            return [tuple(item) for item in conn.execute(
+                "SELECT offer_label, offer_kind, availability, list_price_gross_minor, valid_from"
+                " FROM market_offer WHERE ca_id = ? AND market = ? ORDER BY offer_id",
+                (ca_id, market))]
+        finally:
+            conn.close()
+
+    def assert_inert_second_reload(self, mutate, stats_key="updated"):
+        before, log = self.table_counts(), self.path.with_name(self.path.name + ".issuance")
+        log_before = log.read_bytes()
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats[stats_key], 0)
+        self.assertEqual(self.table_counts(), before)
+        self.assertEqual(log.read_bytes(), log_before)
+
+
+class ReloadWritesOnlyWhatChanged(ReloadCase):
+    """A reload keeps every ca_id, writes only what the ledger now states, and retires exits."""
 
     def test_a_changed_price_and_drivetrain_update_the_same_car_and_keep_history(self):
         row, observation = self.pick()
@@ -518,6 +541,101 @@ class ReloadWritesOnlyWhatChanged(Case):
             self.assertEqual((kind, availability), ("used_asking", "used_only"))
         finally:
             conn.close()
+
+
+class ReloadRetiresAndSupersedesOffers(ReloadCase):
+    """The master's offers always reflect the current ledger: a price the ledger no longer
+    states leaves no active offer, and a same-day correction supersedes instead of
+    overwriting, so the old value is never destroyed."""
+
+    def test_a_removed_price_leaves_no_active_offer(self):
+        row, _ = self.pick()
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            record["market_observations"] = [
+                item for item in record.get("market_observations") or []
+                if str(item.get("market") or "").upper() != "AT"]
+
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["updated"], 1)
+        self.assertEqual(stats["updated_fields"], {"at_price_eur": 1})
+        offers = self.market_offers(row["ca_id"])
+        self.assertTrue(offers)
+        for _label, kind, availability, amount, _day in offers:
+            self.assertEqual((kind, availability), ("list_cash", "discontinued"))
+            self.assertGreater(amount, 0)  # the value stays as evidence
+        # The price is gone from the projection too, and a second reload writes nothing.
+        self.assert_inert_second_reload(mutate)
+
+    def test_a_price_that_lost_its_day_leaves_no_active_offer(self):
+        row, observation = self.pick()
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            for item in record["market_observations"]:
+                if item.get("market") == "AT" and item.get("price_date") == observation["price_date"]:
+                    item["price_date"] = observation["price_date"][:7]  # month precision only
+
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["updated"], 1)
+        self.assertEqual(stats["updated_fields"], {"at_price_eur": 1})
+        self.assertEqual(stats["offers_without_stated_day"], 0)  # no new offer was invented
+        offers = self.market_offers(row["ca_id"])
+        self.assertTrue(offers)
+        for _label, _kind, availability, amount, day in offers:
+            self.assertEqual(availability, "discontinued")
+            self.assertEqual(day, observation["price_date"])  # the closed row keeps its date
+            self.assertEqual(amount, round(float(row["at_price_eur"]) * 100))
+        self.assert_inert_second_reload(mutate)
+
+    def test_a_same_day_correction_supersedes_and_keeps_the_old_value(self):
+        row, observation = self.pick()
+        old_amount = round(float(row["at_price_eur"]) * 100)
+        new_amount = old_amount + 50000
+
+        def mutate(inventory):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            for item in record["market_observations"]:
+                if item.get("market") == "AT" and item.get("price_date") == observation["price_date"]:
+                    item["price_value"] = new_amount / 100
+
+        _, stats = self.reload(mutate)
+        self.assertEqual(stats["updated"], 1)
+        self.assertEqual(stats["updated_fields"], {"at_price_eur": 1})
+        offers = self.market_offers(row["ca_id"])
+        self.assertEqual(offers, [
+            # the old offer: kept with its original value, closed, never overwritten
+            ("list", "list_cash", "discontinued", old_amount, observation["price_date"]),
+            # the correction: a new row on the same day under the schema's revision label
+            ("list.rev2", "list_cash", "unknown", new_amount, observation["price_date"]),
+        ])
+        self.assert_inert_second_reload(mutate)
+
+    def test_a_second_same_day_correction_adds_another_revision(self):
+        row, observation = self.pick()
+        old_amount = round(float(row["at_price_eur"]) * 100)
+
+        def mutate(inventory, amount):
+            record = next(item for item in inventory["configurations"]
+                          if item["config_id"] == row["config_id"])
+            for item in record["market_observations"]:
+                if item.get("market") == "AT" and item.get("price_date") == observation["price_date"]:
+                    item["price_value"] = amount / 100
+
+        self.reload(lambda inventory: mutate(inventory, old_amount + 10000))
+        self.reload(lambda inventory: mutate(inventory, old_amount + 20000))
+        offers = self.market_offers(row["ca_id"])
+        self.assertEqual([offer[0] for offer in offers], ["list", "list.rev2", "list.rev3"])
+        self.assertEqual([offer[2] for offer in offers],
+                         ["discontinued", "discontinued", "unknown"])
+        self.assertEqual([offer[3] for offer in offers],
+                         [old_amount, old_amount + 10000, old_amount + 20000])
+        self.assertEqual({offer[4] for offer in offers}, {observation["price_date"]})
+        self.assert_inert_second_reload(lambda inventory: mutate(inventory, old_amount + 20000))
 
 
 class ReloadIsInert(Case):
