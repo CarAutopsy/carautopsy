@@ -1044,6 +1044,27 @@ def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
 
 
 # ------------------------------------------------------------------ main
+def read_inventory(path: Path) -> tuple[dict, str]:
+    """Include pending ledger additions only in the canonical full inventory."""
+    raw = path.read_bytes()
+    inventory = json.loads(raw.decode("utf-8"))
+    if inventory.get("supplement_only"):
+        raise index_db.MasterError("a supplement cannot replace the complete master inventory")
+    digest = hashlib.sha256(raw)
+    if path.resolve() == INVENTORY.resolve():
+        additions = path.with_name("rosetta_additions.json").read_bytes()
+        digest.update(b"\0" + additions)
+        records = inventory["configurations"]
+        seen = {record["config_id"] for record in records}
+        for record in json.loads(additions)["configurations"]:
+            cid = record["config_id"]
+            if cid in seen:
+                raise index_db.MasterError(f"duplicate ledger addition: {cid}")
+            seen.add(cid)
+            records.append(record)
+    return inventory, digest.hexdigest()
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Load the ROSETTA master from the research ledger")
     parser.add_argument("--inventory", type=Path, default=INVENTORY)
@@ -1051,11 +1072,14 @@ def main(argv=None) -> None:
     parser.add_argument("--master", type=Path, default=MASTER_PATH)
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
     parser.add_argument("--skip-master", action="store_true", help="write the CSV only")
+    parser.add_argument("--export-registry", action="store_true",
+                        help="persist the registry snapshot during authorized issuance")
     args = parser.parse_args(argv)
+    if args.export_registry and args.skip_master:
+        parser.error("--export-registry requires a master load")
 
-    raw = args.inventory.read_bytes()
-    inventory = json.loads(raw.decode("utf-8"))
-    rows = build_rows(inventory, hashlib.sha256(raw).hexdigest(), registry_path=args.registry,
+    inventory, snapshot = read_inventory(args.inventory)
+    rows = build_rows(inventory, snapshot, registry_path=args.registry,
                       master=args.master if args.master.exists() else None)
     if args.skip_master:
         missing = [row["config_id"] for row in rows if not row.get("ca_id")]
@@ -1065,7 +1089,8 @@ def main(argv=None) -> None:
             )
         stats = None
     else:
-        stats = load_master(rows, args.master, registry_path=args.registry)
+        stats = load_master(rows, args.master, registry_path=args.registry,
+                            export_registry=args.export_registry)
         rows.sort(key=lambda item: (item["ca_id"] == "", item["ca_id"], item["config_id"]))
     args.csv.parent.mkdir(parents=True, exist_ok=True)
     args.csv.write_text(csv_text(rows), encoding="utf-8", newline="\n")
