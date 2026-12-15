@@ -5999,7 +5999,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -15544,6 +15544,7 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [
@@ -19189,8 +19190,8 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "at_eur_price",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "co2_wltp_gpkm"
@@ -19208,9 +19209,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "fuel_consumption_l_100km",
@@ -19230,7 +19231,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -20495,9 +20496,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "combustion_power_kw",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "co2_wltp_gpkm"
@@ -20714,7 +20715,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -29530,7 +29531,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "purchase_price_excl_vat_eur"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -29546,9 +29547,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "at_eur_price",
         "fuel_consumption_l_100km",
-        "co2_wltp_gpkm",
-        "purchase_price_excl_vat_eur"
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "fuel_consumption_l_100km",

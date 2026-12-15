@@ -110,6 +110,16 @@ class BdpIntegrationTests(unittest.TestCase):
         run([c])
         self.assertEqual(bdp_of(c)[0]["price_value"], 28000.0)
 
+    def test_competing_unnumbered_de_prices_yield_no_bdp(self):
+        # The AT prefill (Gateway.price_refs) marks competing unnumbered prices ambiguous and
+        # does not prefill; BDP must not resolve them either.
+        c = {"config_id": "a.b.c", "market_observations": [
+            obs(29000, "uvp_gross", date="2026-10-01", market="DE"),
+            obs(28000, "uvp_gross", date="2026-11-01", market="DE")]}
+        inv = run([c])
+        self.assertEqual(bdp_of(c), [])
+        self.assertEqual(inv["summary"]["r_int_045"]["none"], 1)
+
     def test_list_tier_beats_from_tier(self):
         c = {"config_id": "a.b.c", "market_observations": [
             obs(26000, "ab", date="2026-11-01", market="DE"),

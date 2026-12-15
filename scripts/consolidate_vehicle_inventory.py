@@ -4985,29 +4985,29 @@ def r_int_044_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 # list/ab prefill price takes the closest market's list price as its AT price: Germany first,
 # else Italy. The source price is picked with the same rules as the AT prefill: list/ab bases
 # only (shadow_pack.list_price_basis), not superseded, not historical, at most two years old
-# (owner decision 2026-12, same cutoff as the R-INT-034 price-age rule), newest source wins
-# (highest NEXUS issue, then the newest stated date); dealer/leasing/stock/promo/marketplace
-# observations never qualify (list_price_basis refuses them). The new AT observation keeps
+# (owner decision 2026-12, same cutoff as the R-INT-034 price-age rule); the choice among the
+# candidates is delegated to shadow_gateway.Gateway.price_refs, the AT prefill itself, so
+# competing prices the prefill calls ambiguous yield NO BDP; dealer/leasing/stock/promo/
+# marketplace observations never qualify (list_price_basis refuses them). The new AT observation keeps
 # basis "bdp", the source market, the source price date, provenance
 # "bdp:R-INT-045:<original provenance>", confidence "bdp" and needs_research. A config with a
 # real AT price is never touched. Runs last.
 R_INT_045_MIN_MONTH = "2024-12"  # two years before the owner decision (2026-12-15)
 
 
-def _r_int_045_issue(o: dict[str, Any]) -> int | None:
-    """Highest NEXUS issue number an observation names, mirroring shadow_gateway.newest_source."""
-    ids = o.get("source_ids") or ([o["source_id"]] if o.get("source_id") else [])
-    if not isinstance(ids, list):
-        ids = [ids]
-    nums = [int(m) for s in ids for m in re.findall(r"NEXUS #(\d+)", str(s))]
-    return max(nums) if nums else None
-
-
 def r_int_045_pick(observations: list[dict[str, Any]], market: str) -> dict[str, Any] | None:
-    """The best list/ab price observation for one market under the AT-prefill rules, or None."""
+    """The best list/ab price observation for one market under the AT-prefill rules, or None.
+
+    The choice itself is delegated to shadow_gateway.Gateway.price_refs — the very function the
+    AT prefill uses — so BDP can never resolve a case the prefill calls ambiguous: competing
+    values in the winning tier yield NO BDP unless the newest numbered NEXUS source carries a
+    single value. Only the candidate set is filtered here (list/ab bases, not superseded, not
+    historical, at most two years old).
+    """
+    from shadow_gateway import Gateway
     from shadow_pack import list_price_basis as _lpb
     eligible = []
-    for idx, o in enumerate(observations or []):
+    for o in observations or []:
         if o.get("market") != market or str(o.get("currency") or "EUR") != "EUR":
             continue
         v = o.get("price_value")
@@ -5016,26 +5016,24 @@ def r_int_045_pick(observations: list[dict[str, Any]], market: str) -> dict[str,
         basis = str(o.get("price_basis") or "")
         if o.get("kind") == "historical" or basis == "historical_list_price" or o.get("superseded_by"):
             continue
-        tier = _lpb(basis)  # None for superseded/dealer/leasing/promo/observed/marketplace bases
-        if tier is None:
+        if _lpb(basis) is None:  # superseded/dealer/leasing/promo/observed/marketplace never qualify
             continue
         d = str(o.get("price_date") or "")
         if d and d[:7] < R_INT_045_MIN_MONTH:  # older than two years: never a current price
             continue
-        eligible.append((0 if tier != "from_price" else 1, idx, o))
+        ids = o.get("source_ids") or ([o["source_id"]] if o.get("source_id") else [])
+        if not isinstance(ids, list):
+            ids = [ids]
+        # price_refs reads o["price_date"] directly; some ledger observations omit the key
+        eligible.append({**o, "price_date": o.get("price_date"), "source_ids_json": json.dumps(ids)})
     if not eligible:
         return None
-    # list tier before "ab"/from tier (shadow_gateway.PRICE_TIERS); inside the tier the newest
-    # source wins: a named NEXUS issue outranks every unnumbered source, then the newest date
-    def key(item):
-        _, idx, o = item
-        issue = _r_int_045_issue(o)
-        return (issue is not None, issue or -1, str(o.get("price_date") or ""), -idx)
-    ranked = {}
-    for item in eligible:
-        ranked.setdefault(item[0], []).append(item)
-    tier_items = ranked[min(ranked)]
-    return max(tier_items, key=key)[2]
+    res = Gateway.price_refs({"observations": eligible}, market)
+    if res.get("ambiguous") or res.get("prefill") is None:
+        return None
+    best = [o for o in eligible if o["price_value"] == res["prefill"]]
+    dated = [o for o in best if o.get("price_date") == res.get("date")]
+    return (dated or best)[0]
 
 
 def r_int_045_integrate(inventory: dict[str, Any]) -> dict[str, Any]:

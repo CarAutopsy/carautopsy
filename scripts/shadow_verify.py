@@ -65,7 +65,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
 # bytes change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "a8856d135d4d761047c6ca9e19d6e0c14d857b8f06ae27f1dd3288be5cf9dc56"  # R-INT-045
+INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  # R-INT-045
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -100,7 +100,7 @@ INVENTORY = "a8856d135d4d761047c6ca9e19d6e0c14d857b8f06ae27f1dd3288be5cf9dc56"  
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
 # bytes change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "a8856d135d4d761047c6ca9e19d6e0c14d857b8f06ae27f1dd3288be5cf9dc56"  # R-INT-045
+INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  # R-INT-045
 
 
 def get(url):

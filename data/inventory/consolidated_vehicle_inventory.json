@@ -506,16 +506,16 @@
     },
     "r_int_045": {
       "present": true,
-      "de": 362,
+      "de": 353,
       "it": 0,
-      "none": 644
+      "none": 653
     },
     "sqlite_table_counts": {
       "manufacturers": 55,
       "models": 375,
       "configurations": 1763,
       "spec_assertions": 7634,
-      "market_observations": 2061,
+      "market_observations": 2052,
       "quarantine_notices": 629,
       "conflicts": 152,
       "family_gaps": 1,
@@ -46202,25 +46202,6 @@
           ],
           "note": "UVP inkl. MwSt, YOU (ab), Modellseite",
           "kind": "list_price_observation"
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 27140.0,
-          "price_basis": "bdp",
-          "price_date": "2026-12",
-          "vat_status": "brutto_incl_vat",
-          "source_market": "DE",
-          "source_url": "https://www.citroen.de/modelle/new-c4-x.html",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:https://www.citroen.de/modelle/new-c4-x.html",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -111990,25 +111971,6 @@
           "source_ids": [
             "NEXUS-317:MAZDA_CX5_KM_G141_AWD_HOMURA_DE"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 41790.0,
-          "price_basis": "bdp",
-          "price_date": "2026-10-07",
-          "vat_status": "unknown",
-          "source_market": "DE",
-          "source_url": "https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:https://media-assets.mazda.eu/raw/upload//mazdade/globalassets/pdfs/brochure/cx-5/2026-10-07_preisliste_mazda-cx-5.pdf",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -143803,25 +143765,6 @@
           ],
           "note": "Preise inkl. 8,1% MwSt. (EDITION)",
           "kind": "list_price_observation"
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 38990.0,
-          "price_basis": "bdp",
-          "price_date": "2026-12-01",
-          "vat_status": "brutto (inkl. 19% MwSt., Deutschland)",
-          "source_market": "DE",
-          "source_url": "",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:atlas:opel-astra-de-plug-in-hybrid-196-edition",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -144026,25 +143969,6 @@
           "source_ids": [
             "atlas:opel-astra-sports-tourer-de-diesel-130-start"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 33490.0,
-          "price_basis": "bdp",
-          "price_date": "2026-12-01",
-          "vat_status": "brutto (inkl. 19% MwSt., Deutschland)",
-          "source_market": "DE",
-          "source_url": "",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:atlas:opel-astra-de-diesel-130-start",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -144222,25 +144146,6 @@
           ],
           "note": "Preise inkl. 8,1% MwSt. (EDITION)",
           "kind": "list_price_observation"
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 31890.0,
-          "price_basis": "bdp",
-          "price_date": "2026-12-01",
-          "vat_status": "brutto (inkl. 19% MwSt., Deutschland)",
-          "source_market": "DE",
-          "source_url": "",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:atlas:opel-astra-de-hybrid-145-start",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -153991,25 +153896,6 @@
           ],
           "note": "UVP inkl. 19% MwSt, STYLE (ab)",
           "kind": "list_price_observation"
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 45230.0,
-          "price_basis": "bdp",
-          "price_date": "2026-12-01",
-          "vat_status": "brutto (inkl. 19% MwSt, Deutschland)",
-          "source_market": "DE",
-          "source_url": "",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:atlas:peugeot-3008-de-plug-in-hybrid-225-allure-plus",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -155480,25 +155366,6 @@
           ],
           "note": "UVP inkl. 19% MwSt, STYLE (ab, SW-Aufpreis lt. europe-mobile 1.030 €)",
           "kind": "list_price_observation"
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 36370.0,
-          "price_basis": "bdp",
-          "price_date": "2026-11",
-          "vat_status": "brutto_incl_vat",
-          "source_market": "DE",
-          "source_url": "https://www.europe-mobile.de/blog-reimport-ratgeber/peugeot-308-2026-facelift-sw-preise-motoren-kofferraum",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:https://www.europe-mobile.de/blog-reimport-ratgeber/peugeot-308-2026-facelift-sw-preise-motoren-kofferraum",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -211077,25 +210944,6 @@
           "source_ids": [
             "NEXUS-317:TOYOTA_CHR_AX20_20HEV_AWDI_LOUNGE_DE"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 47490.0,
-          "price_basis": "bdp",
-          "price_date": "2026-10",
-          "vat_status": "unknown",
-          "source_market": "DE",
-          "source_url": "https://www.toyota-media.de/blog/toyota-modelle/thema/c-hr-ab-2020/technische-daten",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:https://www.toyota-media.de/blog/toyota-modelle/thema/c-hr-ab-2020/technische-daten",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
@@ -211231,25 +211079,6 @@
           "source_ids": [
             "NEXUS-317:TOYOTA_CHR_AX20_20HEV_FWD_TEAMPLAYER_DE"
           ]
-        },
-        {
-          "market": "AT",
-          "currency": "EUR",
-          "price_value": 40690.0,
-          "price_basis": "bdp",
-          "price_date": "2026-10",
-          "vat_status": "unknown",
-          "source_market": "DE",
-          "source_url": "https://www.toyota-media.de/blog/toyota-modelle/thema/c-hr-ab-2020/technische-daten",
-          "source_id": "R-INT-045",
-          "source_ids": [
-            "R-INT-045"
-          ],
-          "provenance": "bdp:R-INT-045:https://www.toyota-media.de/blog/toyota-modelle/thema/c-hr-ab-2020/technische-daten",
-          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
-          "kind": "list_price_observation",
-          "confidence": "bdp",
-          "needs_research": true
         }
       ],
       "provenance": [
