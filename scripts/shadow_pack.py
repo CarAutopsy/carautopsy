@@ -46,6 +46,10 @@ def list_price_basis(basis):
     # price for a config with no live AT list/ab price) is a prefill basis like a gross list price.
     if lb == "bdp":
         return b
+    # R-INT-046: "ab_model" is a model-level starting price, not a trim price: reference only,
+    # never a prefill basis (must be checked before the ab/from/starting word rule below).
+    if lb == "ab_model":
+        return None
     if any(t in lb for t in PROMO_OR_OBSERVED):
         return None
     # "ab Werk" / "ex works" means ex factory, not a starting-from price; any other ab/from/starting word makes it a from price,

@@ -4991,7 +4991,8 @@ def r_int_044_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
 # marketplace observations never qualify (list_price_basis refuses them). The new AT observation keeps
 # basis "bdp", the source market, the source price date, provenance
 # "bdp:R-INT-045:<original provenance>", confidence "bdp" and needs_research. A config with a
-# real AT price is never touched. Runs last.
+# real AT price is never touched. Runs after the R-INT-046 replace/drop pass and before the
+# R-INT-046 relabel pass.
 R_INT_045_MIN_MONTH = "2024-12"  # two years before the owner decision (2026-12-15)
 
 
@@ -5076,6 +5077,282 @@ def r_int_045_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         stats[src_market.lower()] += 1
     inventory["summary"]["r_int_045"] = {"present": True, **stats}
     print("R-INT-045 best deterministic prices:", stats)
+    return stats
+
+
+# -- R-INT-046: price and spec fixes from the 2026-12-15 copied-price audit --
+# Part A (data/inventory/r_int_046_price_fixes.csv) audits the AT prices that earlier rounds
+# copied from a model base or another market onto BEV rows:
+#   replace - the copied AT price observation is superseded and the row's own trim price
+#             becomes a new AT observation that copies the source/provenance of the config
+#             named in the CSV provenance (basis as stated there), labelled
+#             "R-INT-046: own trim price";
+#   relabel - the copied AT price stays but its basis becomes "ab_model" (a model-level
+#             starting price, NOT a trim price; shadow_pack.list_price_basis returns None
+#             for it, so it can never be a prefill basis);
+#   drop    - the copied AT price is superseded with the audit reason;
+#   keep    - nothing.
+# Rows whose config_id ends in ".ice" or whose inventory powertrain is not BEV are skipped.
+# Replace/drop run BEFORE R-INT-045 so the BDP step is recomputed on the corrected rows (a
+# dropped AT price can fall back to the closest-market BDP). The relabel pass runs AFTER the
+# BDP step: some relabel rows (DS N°4/N°7) carry no AT observation at all until BDP copies
+# the model-level DE price, and the audit wants exactly that copied price relabelled.
+# Part B: clear two implausible spec values (needs_research), correct the KGM Actyon
+# powertrain to HEV and flag the Enyaq 60 weight pair (payload 229 kg) without changing it.
+R_INT_046_CSV = ROOT / "data/inventory/r_int_046_price_fixes.csv"
+
+# (config_id, spec field, implausible value, evidence note)
+R_INT_046_SPEC_CLEARS = (
+    ("bmw.x5.i-60-xdrive-g65-bev.awd.my2027.bev", "battery_usable_kwh", 141.2,
+     "implausible usable battery for a BEV of this class"),
+)
+# config_id prefix match (the audit row names the id with a wildcard suffix)
+R_INT_046_SPEC_CLEAR_PREFIXES = (
+    ("bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-",
+     "wltp_consumption_kwh_100km", 58.9, "implausible WLTP consumption for a 94.8 kWh iX xDrive45"),
+)
+R_INT_046_POWERTRAIN_FIXES = {
+    "kgm.actyon.standard.suv-5-door.bev":
+        ("HEV", "battery 1.83 kWh; official KGM page lists a 1.5 l gasoline engine"),
+}
+# (config_id, fields, evidence note) - flagged needs_research, values unchanged
+R_INT_046_RESEARCH_FLAGS = (
+    ("skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+     ("at_own_weight_kg", "gross_vehicle_weight_kg"),
+     "payload 229 kg (2504 - 2275) is implausibly low; values kept, flagged for research"),
+)
+
+
+def _r_int_046_rows() -> list[dict[str, Any]]:
+    import csv as _csv
+    with R_INT_046_CSV.open(encoding="utf-8", newline="") as fh:
+        return list(_csv.DictReader(fh))
+
+
+def _r_int_046_live_at(m: dict[str, Any]) -> bool:
+    return bool(m.get("market") == "AT"
+                and not str(m.get("price_basis") or "").startswith("superseded")
+                and m.get("kind") != "historical"
+                and m.get("price_basis") != "historical_list_price"
+                and not m.get("superseded_by"))
+
+
+def _r_int_046_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
+
+def _r_int_046_proposed(prov: str) -> dict[str, Any]:
+    """Parse the "PROPOSED own AT: ..." segment of a CSV provenance cell."""
+    seg = str(prov or "").split(" || CURRENT")[0].replace("PROPOSED own AT: ", "", 1)
+
+    def grab(pattern: str) -> str | None:
+        m = re.search(pattern, seg)
+        return m.group(1).strip() if m else None
+
+    return {
+        "config": grab(r"config=([^;]+)"),
+        "price": grab(r"\bAT ([\d.]+) EUR"),
+        "basis": grab(r"basis=([^;]+)"),
+        "date": grab(r"date=([^;]*)"),
+        "vat": grab(r"vat=([^;]*)"),
+        "source_id": grab(r"source_id=([^;]+)"),
+        "url": grab(r"url=([^;]+)"),
+        "note": grab(r"note=(.*)$"),
+    }
+
+
+def _r_int_046_supersede(m: dict[str, Any]) -> None:
+    m["superseded_by"] = "R-INT-046"
+    if not str(m.get("price_basis") or "").startswith("superseded:"):
+        m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+
+
+def _r_int_046_price_targets(c: dict[str, Any], value: float) -> list[dict[str, Any]]:
+    return [m for m in c.get("market_observations") or []
+            if _r_int_046_live_at(m)
+            and abs(float(m.get("price_value") or 0) - value) <= 0.005]
+
+
+def _r_int_046_replace(c: dict[str, Any], row: dict[str, Any],
+                       by_id: dict[str, Any], stats: dict[str, Any]) -> None:
+    cur = float(row["current_price"])
+    new_value = float(row["proposed_price"])
+    mos = c.setdefault("market_observations", [])
+    targets = _r_int_046_price_targets(c, cur)
+    if not targets:
+        stats["unmatched"] += 1
+        print("R-INT-046 replace unmatched: %s has no live AT price %s" % (c["config_id"], cur))
+        return
+    prop = _r_int_046_proposed(row["provenance"])
+    # copy the source/provenance of the config named in the CSV provenance cell
+    src_obs = None
+    src_cfg = by_id.get(prop["config"]) if prop["config"] else None
+    if src_cfg is not None:
+        cands = [m for m in src_cfg.get("market_observations") or []
+                 if m.get("market") == "AT"
+                 and abs(float(m.get("price_value") or 0) - new_value) <= 0.005]
+        src_obs = (cands or [None])[0]
+    if src_obs is not None:
+        new = dict(src_obs)
+    else:
+        new = {"price_date": prop["date"], "vat_status": prop["vat"] or "brutto_incl_vat",
+               "source_url": prop["url"] or "", "source_id": prop["source_id"] or "R-INT-046",
+               "note": prop["note"] or ""}
+    new.update({
+        "market": "AT", "currency": "EUR",
+        "price_value": new_value,
+        "price_basis": row["proposed_basis"],
+        "note": ("R-INT-046: own trim price" + ("; " + str(new.get("note")) if new.get("note") else "")),
+        "kind": "list_price_observation",
+    })
+    new.setdefault("vat_status", "brutto_incl_vat")
+    new.setdefault("source_id", "R-INT-046")
+    new.setdefault("confidence", "secondary-official")
+    ids = new.get("source_ids") or [new["source_id"]]
+    new["source_ids"] = list(ids) + (["R-INT-046"] if "R-INT-046" not in ids else [])
+    for m in targets:
+        _r_int_046_supersede(m)
+    mos.append(new)
+    _r_int_046_flag(c, "R-INT-046: AT price replaced %s -> %s (%s, own trim price from %s)"
+                    % (f"{cur:g}", f"{new_value:g}", row["proposed_basis"], prop["config"] or "?"))
+    stats["replaced"] += 1
+
+
+def _r_int_046_drop(c: dict[str, Any], row: dict[str, Any], stats: dict[str, Any]) -> None:
+    cur = float(row["current_price"])
+    targets = _r_int_046_price_targets(c, cur)
+    if not targets:
+        stats["unmatched"] += 1
+        print("R-INT-046 drop unmatched: %s has no live AT price %s" % (c["config_id"], cur))
+        return
+    for m in targets:
+        _r_int_046_supersede(m)
+        m["note"] = (str(m.get("note") or "") + "; R-INT-046 drop: " + row["reason"]).lstrip("; ")
+    _r_int_046_flag(c, "R-INT-046: copied AT price %s dropped (%s)" % (f"{cur:g}", row["reason"]))
+    stats["dropped"] += 1
+
+
+def _r_int_046_relabel_row(c: dict[str, Any], row: dict[str, Any], stats: dict[str, Any]) -> bool:
+    cur = float(row["current_price"])
+    targets = [m for m in _r_int_046_price_targets(c, cur)
+               if m.get("price_basis") != "ab_model"]
+    if not targets:
+        return False
+    for m in targets:
+        m["price_basis"] = "ab_model"
+        m["note"] = (str(m.get("note") or "")
+                     + "; R-INT-046 relabel: model-level starting price (ab_model), "
+                       "not a trim price").lstrip("; ")
+    _r_int_046_flag(c, "R-INT-046: AT price %s relabelled ab_model (model-level starting "
+                       "price, never a prefill)" % f"{cur:g}")
+    stats["relabelled"] += 1
+    return True
+
+
+def r_int_046_spec_fixes(inventory: dict[str, Any], stats: dict[str, Any]) -> None:
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    def clear(c: dict[str, Any], field: str, value: float, why: str) -> None:
+        sp = c.setdefault("specs", {})
+        if sp.get(field) != value:
+            stats["specs_unmatched"] += 1
+            print("R-INT-046 spec clear skipped: %s.%s != %s" % (c["config_id"], field, value))
+            return
+        sp[field] = None
+        (c.get("spec_provenance") or {}).pop(field, None)
+        (c.get("spec_confidence") or {}).pop(field, None)
+        nrf = c.setdefault("needs_research_fields", [])
+        if field not in nrf:
+            nrf.append(field)
+        _r_int_046_flag(c, "R-INT-046: %s %s cleared (%s); needs_research" % (field, value, why))
+        stats["specs_cleared"] += 1
+
+    for cid, field, value, why in R_INT_046_SPEC_CLEARS:
+        if (c := by_id.get(cid)) is not None:
+            clear(c, field, value, why)
+    for prefix, field, value, why in R_INT_046_SPEC_CLEAR_PREFIXES:
+        for c in inventory["configurations"]:
+            if c["config_id"].startswith(prefix):
+                clear(c, field, value, why)
+    for cid, (pt, ev) in R_INT_046_POWERTRAIN_FIXES.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_046_flag(c, "R-INT-046: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
+    for cid, fields, why in R_INT_046_RESEARCH_FLAGS:
+        c = by_id.get(cid)
+        if c is None:
+            continue
+        nrf = c.setdefault("needs_research_fields", [])
+        for field in fields:
+            if field not in nrf:
+                nrf.append(field)
+        _r_int_046_flag(c, "R-INT-046: %s flagged needs_research (%s)" % ("/".join(fields), why))
+        stats["research_flagged"] += 1
+
+
+def r_int_046_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-046 part A replace/drop + part B spec fixes. Runs BEFORE r_int_045_integrate.
+
+    Returns the stats dict; r_int_046_relabel (called after the BDP step) finishes the
+    relabel rows and writes the summary entry.
+    """
+    stats: dict[str, Any] = {"rows": 0, "replaced": 0, "dropped": 0, "relabelled": 0,
+                             "kept": 0, "skipped_non_bev": 0, "unmatched": 0,
+                             "specs_cleared": 0, "specs_unmatched": 0,
+                             "powertrain_corrected": 0, "research_flagged": 0}
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    relabel_rows: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for row in _r_int_046_rows():
+        stats["rows"] += 1
+        action = (row.get("action") or "").strip()
+        if action == "keep":
+            stats["kept"] += 1
+            continue
+        cid = row["config_id"]
+        c = by_id.get(cid)
+        if c is None or cid.endswith(".ice") or c.get("powertrain") != "BEV":
+            stats["skipped_non_bev"] += 1
+            continue
+        if action == "replace":
+            _r_int_046_replace(c, row, by_id, stats)
+        elif action == "drop":
+            _r_int_046_drop(c, row, stats)
+        elif action == "relabel":
+            relabel_rows.append((c, row))
+        else:
+            print("R-INT-046 unknown action %r for %s" % (action, cid))
+            stats["unmatched"] += 1
+    r_int_046_spec_fixes(inventory, stats)
+    print("R-INT-046 price/spec fixes (pre-BDP):", stats)
+    inventory["summary"]["r_int_046"] = {"present": True, **stats}
+    global _R_INT_046_PENDING_RELABEL
+    _R_INT_046_PENDING_RELABEL = relabel_rows
+    return stats
+
+
+# relabel rows waiting for the post-BDP pass, filled by r_int_046_integrate
+_R_INT_046_PENDING_RELABEL: list[tuple[dict[str, Any], dict[str, Any]]] = []
+
+
+def r_int_046_relabel(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-046 relabel pass. Runs AFTER r_int_045_integrate (the BDP step): relabel rows
+    whose config had no AT observation before BDP (DS N°4/N°7) relabel the price BDP just
+    copied; the others relabel their pre-existing copied AT price."""
+    global _R_INT_046_PENDING_RELABEL
+    stats = inventory["summary"]["r_int_046"]
+    pending, _R_INT_046_PENDING_RELABEL = _R_INT_046_PENDING_RELABEL, []
+    for c, row in pending:
+        if not _r_int_046_relabel_row(c, row, stats):
+            stats["unmatched"] += 1
+            print("R-INT-046 relabel unmatched: %s has no live AT price %s"
+                  % (c["config_id"], row["current_price"]))
+    print("R-INT-046 price/spec fixes (final):", stats)
     return stats
 
 
@@ -7153,10 +7430,20 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # (official source), official confidence and no research flag.
     r_int_044_integrate(inventory)
 
+    # R-INT-046: 2026-12-15 copied-price audit - replace/drop the audited copied AT prices
+    # and apply the spec fixes BEFORE the BDP step, so R-INT-045 recomputes on the corrected
+    # rows and a dropped AT price can fall back to the closest-market BDP.
+    r_int_046_integrate(inventory)
+
     # R-INT-045: owner decision 2026-12-15 (best deterministic price) - a current config with
     # no live AT list/ab prefill price takes the closest market's list price (DE first, else
-    # IT) as its AT price, labelled bdp with the source market and needs_research. Runs last.
+    # IT) as its AT price, labelled bdp with the source market and needs_research.
     r_int_045_integrate(inventory)
+
+    # R-INT-046 relabel pass, after the BDP step: the audited copied AT prices become
+    # ab_model (a model-level starting price, never a prefill basis). Rows whose config had
+    # no AT observation before BDP (DS N°4/N°7) relabel the price BDP just copied. Runs last.
+    r_int_046_relabel(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

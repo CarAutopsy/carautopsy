@@ -65,7 +65,16 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
 # bytes change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  # R-INT-045
+# Re-pinned 2026-12-15 for R-INT-046 (copied-price audit: 9 copied AT prices replaced by
+# the own trim price, 19 dropped (superseded with the audit reason, BDP fallback applies),
+# 7 relabelled to basis "ab_model" - a model-level starting price that is never a prefill
+# basis (shadow_pack.list_price_basis returns None); 2 relabel rows are stale no-ops (own
+# R-INT-043 AT prices exist), 4 non-BEV rows skipped; spec fixes: BMW X5 i60 battery 141.2
+# and BMW iX xDrive45 WLTP 58.9 cleared with needs_research, KGM Actyon powertrain BEV->HEV,
+# Enyaq 60 weight pair flagged (payload 229 kg); BDP recomputed after the fixes: 365 DE /
+# 0 IT / 660 none); no config_id lost, Tesla baseline intact (26). DB bytes change on every
+# consolidator run via ingestion_runs.run_id.
+INVENTORY = "d817af3e66794ad6f93280f3b53ce8eb9efef9bc3f0be58beed8ae46660e2431"  # R-INT-046
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -100,7 +109,12 @@ INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
 # bytes change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  # R-INT-045
+# Re-pinned 2026-12-15 for R-INT-046 (copied-price audit: 9 replaced, 19 dropped, 7
+# relabelled ab_model - never a prefill basis; 2 stale relabel no-ops, 4 non-BEV skipped;
+# spec clears BMW X5 i60 battery / iX xDrive45 WLTP, KGM Actyon BEV->HEV, Enyaq 60 weights
+# flagged; BDP recomputed: 365 DE / 0 IT / 660 none); no config_id lost, Tesla baseline
+# intact (26). DB bytes change on every consolidator run via ingestion_runs.run_id.
+INVENTORY = "d817af3e66794ad6f93280f3b53ce8eb9efef9bc3f0be58beed8ae46660e2431"  # R-INT-046
 
 
 def get(url):

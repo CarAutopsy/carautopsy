@@ -167,6 +167,13 @@ class T(unittest.TestCase):
                         "tesla.model-3.pre-highland.long-range-awd.bev",
                         "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev"):
                     continue
+                # R-INT-046 clears two implausible values (X5 i60 usable battery 141.2 kWh,
+                # iX xDrive45 WLTP 58.9 kWh/100km): flagged needs_research, not lost data.
+                if f == "battery_usable_kwh" and c["config_id"] == "bmw.x5.i-60-xdrive-g65-bev.awd.my2027.bev":
+                    continue
+                if f == "wltp_consumption_kwh_100km" and c["config_id"].startswith(
+                        "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-"):
+                    continue
                 self.assertIsNotNone((surv.get("specs") or {}).get(f),
                                      f"{c['config_id']}.{f} lost on {surv['config_id']}")
             for m in (c.get("market_observations") or []):
