@@ -74,7 +74,7 @@ export function ThemePicker() {
         <span aria-hidden="true" className="theme-caret">▾</span>
       </button>
       {open && (
-        <ul
+        <div
           className="theme-menu"
           data-testid="theme-menu"
           role="menu"
@@ -88,24 +88,23 @@ export function ThemePicker() {
           }}
         >
           {THEMES.map((t, i) => (
-            <li key={t.id} role="none">
-              <button
-                ref={(el) => { itemRefs.current[i] = el; }}
-                type="button"
-                role="menuitemradio"
-                aria-checked={theme === t.id}
-                tabIndex={theme === t.id ? 0 : -1}
-                data-testid="theme-option"
-                data-theme-id={t.id}
-                className={theme === t.id ? "theme-option active" : "theme-option"}
-                onClick={() => pick(t.id)}
-              >
-                <span className={`sw sw-${t.id}`} aria-hidden="true" />
-                <span>{t.label}</span>
-              </button>
-            </li>
+            <button
+              key={t.id}
+              ref={(el) => { itemRefs.current[i] = el; }}
+              type="button"
+              role="menuitemradio"
+              aria-checked={theme === t.id}
+              tabIndex={theme === t.id ? 0 : -1}
+              data-testid="theme-option"
+              data-theme-id={t.id}
+              className={theme === t.id ? "theme-option active" : "theme-option"}
+              onClick={() => pick(t.id)}
+            >
+              <span className={`sw sw-${t.id}`} aria-hidden="true" />
+              <span>{t.label}</span>
+            </button>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

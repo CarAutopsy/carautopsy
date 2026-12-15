@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 INV = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 DB = ROOT / "data/inventory/carautopsy.db"
 DIGEST = ROOT / "data/inventory/rosetta_r_int_033_digest.json"
-GAPS = Path(r"C:\Users\Architekt\Documents\GitHub\Projects\_worktrees\carautopsy"
-            r"\derive-inputs\GAPS_R10_IDS.json")
+GAPS = ROOT / "tests/fixtures/GAPS_R10_IDS.json"
+R_INT_032_HEAD = "035e2aec49afc81d52c460a00a2e3a876d4f434a"
 
 Q6_185 = "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev"
 CAPRI_SR = ("ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-"
@@ -140,8 +140,10 @@ class RInt033(unittest.TestCase):
 
     def test_no_config_id_lost_vs_r_int_032_head(self):
         head = subprocess.run(
-            ["git", "show", "feat/r-int-032-renault-all:data/inventory/consolidated_vehicle_inventory.json"],
+            ["git", "show",
+             f"{R_INT_032_HEAD}:data/inventory/consolidated_vehicle_inventory.json"],
             cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(head.returncode, 0, head.stderr)
         old = json.loads(head.stdout)
         old_ids = {c["config_id"] for c in old["configurations"]}
         now = {c["config_id"] for c in self.inv["configurations"]}
