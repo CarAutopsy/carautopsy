@@ -44,3 +44,34 @@ class Calibration(unittest.TestCase):
                 Gateway.finance({'type': 'loan', 'rate_pct': rate})
         self.assertEqual(Gateway.finance({'type': 'loan', 'rate_pct': 0})['nominal_rate_bp'], 0)
         self.assertEqual(Gateway.finance(None)['type'], 'cash')
+
+    def test_bad_distance(self):
+        for value in (0, -1, 10000.5, None, False, 'bad'):
+            with self.assertRaisesRegex(ValueError, 'annual_km'):
+                api._finance({'annual_km': value})
+
+    def test_original_scenarios(self):
+        for market, years, financed, tariff, operating, total in (
+            ('AT', 3, False, .35, 764400, 1964400),
+            ('AT', 5, False, .35, 1283400, 2483400),
+            ('AT', 5, True, .35, 1283400, 2688078),
+            ('DE', 5, False, .35, 1214190, 2414190),
+            ('AT', 5, False, .30, 1215900, 2415900),
+        ):
+            self.v['offers'][0]['country'] = market
+            t = self.scenario(country=market, years=years, annual_km=15000, electricity_tariff=tariff)
+            self.assertEqual(t['cost_provenance']['energy'], 'USER_ASSUMPTION')
+            self.assertEqual(t['motor_tax_horizon_eur'], 153 * years if market == 'AT' else 0)
+            self.assertEqual(t['energy_5y_eur'], round(2700 * years * tariff, 2))
+            self.assertEqual(round(t['total_5y_eur'] * 100), operating)
+            terms = dict(type='loan', nominal_rate_bp=450, down_payment_cents=500000,
+                         term_months=48, upfront_fees_cents=25000) if financed else dict(type='cash')
+            f = api._finance(dict(terms, annual_km=15000, horizon_months=years*12,
+                                  cash_price_cents=2400000, resale_cents=1200000, operating_cents=operating))['finance']
+            self.assertEqual(f['components']['depreciation'], 1200000)
+            self.assertEqual(f['totals']['economic_cost_cents'], total)
+            self.assertEqual(f['totals']['cash_flow_cents'], total)
+            self.assertEqual(total - operating, 1200000 + (179678 + 25000 if financed else 0))
+        del self.v['performance']['electric_motor_continuous_power_w']
+        with self.assertRaisesRegex(ValueError, 'electric_motor_continuous_power_w'):
+            self.scenario(years=5, annual_km=15000, electricity_tariff=.35)
