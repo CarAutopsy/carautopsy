@@ -736,7 +736,7 @@ class RosettaGateway(Gateway):
         if not self.master.is_file():
             raise SystemExit(f"the ROSETTA master database is missing: {self.master}; run scripts/rosetta_master_load.py")
         rows = list(csv.DictReader(self.csv_path.read_text(encoding="utf-8").splitlines()))
-        days = [_day(row.get(f"{m}_price_date")) for row in rows for m in ("at", "de")]
+        days = [_day(row.get(f"{m}_price_date")) for row in rows for m in ("at", "de", "it")]
         # The newest stated price day: a selector built earlier would hide the newest offers.
         self.as_of = date.fromisoformat(max([d for d in days if d] or ["2026-12-11"]))
         self.side = {"inventory_sha256": hashlib.sha256(self.csv_path.read_bytes()).hexdigest(),
@@ -768,24 +768,60 @@ class RosettaGateway(Gateway):
                        "battery_usable_kwh": _number(row.get("battery_usable_kwh"))})
         if weight_basis in ("at_own_weight_kg", "curb_weight_kg"):
             values[weight_basis] = own
-        # Owner decision 2026-12-14: a used-section price is a historical price with its stated
-        # date; it stays visible as a reference but is never a current list price prefill.
+        # Owner decision 2026-12-14: a used-section or pre-2025 price is a historical reference;
+        # BDP foreign-market references and promotions stay separate from local OEM list prices.
         section = row.get("section") or "new"
         observations = []
-        for market in ("AT", "DE"):
-            price = _number(row.get(f"{market.lower()}_price_eur"))
-            if price is None:
-                continue
-            source = row.get(f"{market.lower()}_price_source") or ""
-            basis = row.get(f"{market.lower()}_price_basis") or ""
-            # R-INT-045: a bdp price names its source market in the CSV label ("bdp DE" / "bdp IT").
-            sm = re.search(r"\b(DE|IT)\b", row.get(f"{market.lower()}_price_label") or "") if basis == "bdp" else None
-            observations.append({"id": f"rosetta:{market}:{row['ca_id']}", "market": market, "price_value": price,
-                                 "currency": "EUR", "price_basis": basis,
-                                 "price_date": row.get(f"{market.lower()}_price_date") or "", "vat_status": None,
-                                 "kind": "historical" if section == "used" else "list_price_observation",
-                                 "source_market": sm.group(1) if sm else None,
-                                 "source_ids_json": json.dumps([source] if source else [])})
+        for market in ("AT", "DE", "IT"):
+            prefix = market.lower()
+            price = _number(row.get(f"{prefix}_price_eur"))
+            if price is not None and section != "used":
+                source = row.get(f"{prefix}_price_source") or ""
+                basis = row.get(f"{prefix}_price_basis") or ""
+                if basis != "bdp":
+                    observations.append({
+                        "id": f"rosetta:{market}:{row['ca_id']}",
+                        "market": market,
+                        "price_value": price,
+                        "currency": "EUR",
+                        "price_basis": basis,
+                        "price_date": row.get(f"{prefix}_price_date") or "",
+                        "vat_status": None,
+                        "kind": "list_price_observation",
+                        "source_market": None,
+                        "source_ids_json": json.dumps([source] if source else []),
+                    })
+            hist_price = _number(row.get(f"historical_{prefix}_price_eur"))
+            if hist_price is not None:
+                hist_src = row.get(f"historical_{prefix}_price_source") or ""
+                hist_basis = row.get(f"historical_{prefix}_price_basis") or "historical_list_price"
+                observations.append({
+                    "id": f"rosetta:{market}:hist:{row['ca_id']}",
+                    "market": market,
+                    "price_value": hist_price,
+                    "currency": "EUR",
+                    "price_basis": hist_basis,
+                    "price_date": row.get(f"historical_{prefix}_price_date") or "",
+                    "vat_status": None,
+                    "kind": "historical",
+                    "source_market": None,
+                    "source_ids_json": json.dumps([hist_src] if hist_src else []),
+                })
+        bdp_price = _number(row.get("bdp_price_eur"))
+        if bdp_price is not None and section != "used":
+            bdp_src = row.get("bdp_price_source") or ""
+            observations.append({
+                "id": f"rosetta:AT:bdp:{row['ca_id']}",
+                "market": "AT",
+                "price_value": bdp_price,
+                "currency": "EUR",
+                "price_basis": "bdp_reference",
+                "price_date": row.get("bdp_price_date") or "",
+                "vat_status": None,
+                "kind": "foreign_reference_estimate",
+                "source_market": row.get("bdp_source_market") or None,
+                "source_ids_json": json.dumps([bdp_src] if bdp_src else []),
+            })
         missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
         return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
                 "inventory_config_id": row.get("config_id"), "make": row.get("make") or "", "model": row.get("model") or "",

@@ -124,7 +124,8 @@ def classify_inventory_segment(cfg: dict[str, Any]) -> str:
     mk_slug = (cfg.get("make_slug") or "").lower()
     mos = cfg.get("market_observations") or []
     markets = {(m.get("market") or "").upper() for m in mos if m.get("market")}
-    gen_low = (cfg.get("generation") or "").lower()
+    gen_low = " ".join([cfg.get("generation") or "",
+                        (cfg.get("source_names") or {}).get("generation") or ""]).lower()
     my = cfg.get("model_year")
 
     if mk_slug == "exeed" or ("CN" in markets and not (markets & EU_MARKETS) and not (cfg.get("identifiers") or [])):

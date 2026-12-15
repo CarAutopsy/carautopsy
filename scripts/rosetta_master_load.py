@@ -56,10 +56,12 @@ DEFAULT_REGISTRY = MASTER_DIR / "ca_id_registry.jsonl"
 # (absent, not_offered_in_AT, price_outdated, quarantined) is "new"; its reason is exported beside it.
 USED_MARKET_STATUS = ("historical", "not_sold_new", "used_market_only")
 
-# A price counts as a list/ab price when its basis says so and nothing marks it as
-# superseded, promotional, used, net, dealer-specific or merely observed.
+# A price counts as a list/ab price ONLY for unconditional local OEM list/ab bases;
+# promotional, financing, superseded, historical, observed, dealer, BDP foreign reference,
+# and model-level starting-price copies never qualify as local OEM current list prices.
 _PRICE_REJECT = ("promo", "superseded", "used", "gebraucht", "leasing", "netto", "net_",
-                 "dealer", "haendler", "händler", "observed", "historical", "rabatt")
+                 "dealer", "haendler", "händler", "observed", "historical", "rabatt",
+                 "aktion", "aktionspreis", "bonus", "finanz", "bdp", "ab_model")
 _PRICE_ACCEPT = ("uvp", "upe", "list", "richtpreis", "listenpreis", "ab werk", "ab_werk", "starting")
 
 UNLABELLED = "unlabelled"  # the ledger states the value but no label for it
@@ -86,9 +88,10 @@ TECHNICAL = (
 HEADER = [
     "config_id", "ca_id",
     "make", "make_label", "model", "model_label", "generation", "generation_label",
-    "model_year", "model_year_label", "model_year_from", "model_year_to",
+    "body_style", "body_style_label", "body_style_source",
+    "model_year", "model_year_label", "model_year_from", "model_year_to", "oem_model_year_code",
     "variant", "variant_label", "trim", "trim_label",
-    "drivetrain", "drivetrain_label", "section", "market_status", "market_status_reason",
+    "powertrain", "drivetrain", "drivetrain_label", "section", "market_status", "market_status_reason",
     "battery_usable_kwh", "battery_usable_kwh_label", "battery_usable_kwh_source",
     "peak_power_kw", "peak_power_kw_label", "peak_power_kw_source",
     "continuous_power_kw", "continuous_power_kw_label", "continuous_power_kw_source",
@@ -97,14 +100,21 @@ HEADER = [
     "wltp_kwh_100km", "wltp_kwh_100km_label", "wltp_kwh_100km_source",
     "at_price_eur", "at_price_date", "at_price_basis", "at_price_label", "at_price_source",
     "de_price_eur", "de_price_date", "de_price_basis", "de_price_label", "de_price_source",
+    "it_price_eur", "it_price_date", "it_price_basis", "it_price_label", "it_price_source",
+    "historical_at_price_eur", "historical_at_price_date", "historical_at_price_basis", "historical_at_price_source",
+    "historical_de_price_eur", "historical_de_price_date", "historical_de_price_basis", "historical_de_price_source",
+    "historical_it_price_eur", "historical_it_price_date", "historical_it_price_basis", "historical_it_price_source",
+    "bdp_price_eur", "bdp_source_market", "bdp_price_date", "bdp_price_source",
+    "promo_at_price_eur", "promo_at_price_date", "promo_at_price_basis", "promo_at_price_source",
+    "source_evidence", "raw_source_name",
     "inventory_snapshot_sha256",
 ]
 
-REPORTED_EMPTY = ("generation", "model_year", "variant", "trim", "drivetrain", "battery_usable_kwh",
+REPORTED_EMPTY = ("generation", "body_style", "model_year", "variant", "trim", "drivetrain", "battery_usable_kwh",
                   "peak_power_kw", "continuous_power_kw", "own_weight_kg", "max_mass_kg",
-                  "wltp_kwh_100km", "at_price_eur", "de_price_eur")
+                  "wltp_kwh_100km", "at_price_eur", "de_price_eur", "it_price_eur")
 REPORTED_UNLABELLED = ("battery_usable_kwh", "peak_power_kw", "continuous_power_kw", "own_weight_kg",
-                       "max_mass_kg", "wltp_kwh_100km", "at_price_eur", "de_price_eur", "model_year")
+                       "max_mass_kg", "wltp_kwh_100km", "at_price_eur", "de_price_eur", "it_price_eur", "model_year")
 
 
 # ------------------------------------------------------------------ helpers
@@ -191,13 +201,21 @@ def drivetrain(record) -> str | None:
 
 
 def is_list_price(basis) -> bool:
-    """True for a gross list or ab (ex-works) price basis; False for any other basis."""
+    """True ONLY for unconditional local OEM gross list or ab (ex-works) price bases."""
     text = str(basis or "").strip().lower()
     if not text or any(token in text for token in _PRICE_REJECT):
         return False
-    # R-INT-045: "bdp" (best deterministic price: the closest market's list price used as the
-    # AT price) counts as a list price basis.
-    return text in ("ab", "bdp") or any(token in text for token in _PRICE_ACCEPT)
+    return text == "ab" or any(token in text for token in _PRICE_ACCEPT)
+
+
+def _is_promo_basis(basis) -> bool:
+    text = str(basis or "").strip().lower()
+    return any(token in text for token in ("promo", "aktion", "aktionspreis", "bonus", "rabatt", "finanz", "leas"))
+
+
+def _is_historical_basis(basis) -> bool:
+    text = str(basis or "").strip().lower()
+    return text == "historical" or "historical_list_price" in text
 
 
 def price_day(value) -> tuple[str | None, str]:
@@ -209,36 +227,21 @@ def price_day(value) -> tuple[str | None, str]:
     return None, "observation_date"
 
 
-def newest_price(observations, market: str):
-    """The newest non-superseded list/ab price for one market, or None."""
-    candidates = []
-    for observation in observations or []:
-        if str(observation.get("market") or "").upper() != market:
-            continue
-        if observation.get("superseded_by"):
-            continue
-        if str(observation.get("currency") or "EUR").upper() != "EUR":
-            continue
-        if not is_list_price(observation.get("price_basis")):
-            continue
-        try:
-            value = float(observation.get("price_value"))
-        except (TypeError, ValueError):
-            continue
-        if not math.isfinite(value) or value <= 0:
-            continue
-        day, basis = price_day(observation.get("price_date"))
-        # Recency ranks on the stated precision (a stated month sorts before its days);
-        # anything coarser or free-text ranks last. No day is invented for the ordering.
-        stated = str(observation.get("price_date") or "").strip()
-        rank = stated if re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", stated) else ""
-        candidates.append((rank, str(observation.get("source_id") or ""), value, day, basis, observation))
-    if not candidates:
+def _obs_entry(observation: dict) -> dict | None:
+    try:
+        value = float(observation.get("price_value"))
+    except (TypeError, ValueError):
         return None
-    _, _, value, day, basis, observation = max(candidates, key=lambda item: item[:3])
+    if not math.isfinite(value) or value <= 0:
+        return None
+    day, basis = price_day(observation.get("price_date"))
+    stated = str(observation.get("price_date") or "").strip()
+    rank = stated if re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", stated) else ""
     return {
+        "rank": rank,
+        "source_id": str(observation.get("source_id") or ""),
         "value": value,
-        "price_date": str(observation.get("price_date") or ""),
+        "price_date": stated,
         "valid_from": day,
         "valid_from_basis": basis,
         "basis": str(observation.get("price_basis") or ""),
@@ -249,14 +252,143 @@ def newest_price(observations, market: str):
     }
 
 
+def newest_price(observations, market: str):
+    """The newest non-superseded current local OEM unconditional list/ab price for one market."""
+    target = market.upper()
+    candidates = []
+    for observation in observations or []:
+        if str(observation.get("market") or "").upper() != target:
+            continue
+        if observation.get("superseded_by"):
+            continue
+        if str(observation.get("currency") or "EUR").upper() != "EUR":
+            continue
+        if observation.get("kind") in ("historical", "foreign_reference_estimate", "promotional_observation"):
+            continue
+        src_mk = str(observation.get("source_market") or "").strip().upper()
+        if src_mk and src_mk != target:
+            continue
+        if not is_list_price(observation.get("price_basis")):
+            continue
+        entry = _obs_entry(observation)
+        if entry is not None:
+            candidates.append(entry)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (item["rank"], item["source_id"], item["value"]))
+
+
+def newest_historical_price(observations, market: str, *, include_list_for_used: bool = False):
+    """Newest non-superseded historical EUR price for one market (excluding BDP/promo)."""
+    target = market.upper()
+    candidates = []
+    for observation in observations or []:
+        if str(observation.get("market") or "").upper() != target:
+            continue
+        if observation.get("superseded_by"):
+            continue
+        if str(observation.get("currency") or "EUR").upper() != "EUR":
+            continue
+        basis = str(observation.get("price_basis") or "")
+        src_mk = str(observation.get("source_market") or "").strip().upper()
+        if basis.strip().lower() == "bdp" or (src_mk and src_mk != target):
+            continue
+        if _is_promo_basis(basis) or basis.strip().lower() == "ab_model":
+            continue
+        kind = observation.get("kind")
+        if kind == "historical" or _is_historical_basis(basis) or (include_list_for_used and is_list_price(basis)):
+            entry = _obs_entry(observation)
+            if entry is not None:
+                candidates.append(entry)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (item["rank"], item["source_id"], item["value"]))
+
+
+def newest_bdp_reference(observations):
+    """Newest non-superseded foreign-market BDP reference observation, or None."""
+    candidates = []
+    for observation in observations or []:
+        if observation.get("superseded_by"):
+            continue
+        if str(observation.get("currency") or "EUR").upper() != "EUR":
+            continue
+        if str(observation.get("price_basis") or "").strip().lower() == "bdp" or observation.get("kind") == "foreign_reference_estimate":
+            entry = _obs_entry(observation)
+            if entry is not None:
+                candidates.append(entry)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (item["rank"], item["source_id"], item["value"]))
+
+
+def newest_promo_price(observations, market: str = "AT"):
+    """Newest non-superseded promotional or financing observation for one market, or None."""
+    target = market.upper()
+    candidates = []
+    for observation in observations or []:
+        if str(observation.get("market") or "").upper() != target:
+            continue
+        if observation.get("superseded_by"):
+            continue
+        if str(observation.get("currency") or "EUR").upper() != "EUR":
+            continue
+        if observation.get("kind") == "promotional_observation" or _is_promo_basis(observation.get("price_basis")):
+            entry = _obs_entry(observation)
+            if entry is not None:
+                candidates.append(entry)
+    if not candidates:
+        return None
+    return max(candidates, key=lambda item: (item["rank"], item["source_id"], item["value"]))
+
+
+def is_pre_2025_only(record) -> bool:
+    """True when all stated model-year applicability ends on or before 2024."""
+    my = record.get("model_year")
+    my_from = record.get("model_year_from")
+    my_to = record.get("model_year_to")
+    if my_to is not None:
+        return int(my_to) <= 2024
+    if my_from is not None:
+        return False
+    if my is not None:
+        return int(my) <= 2024
+    return False
+
+
 def selection(record) -> bool:
     """Every electric car: BEV. The market status decides the section, not the selection."""
     return str(record.get("powertrain") or "").strip().upper() == "BEV"
 
 
 def section_for(record) -> str:
-    """``used`` for the three non-current market states, ``new`` for everything else."""
-    return "used" if record.get("market_status") in USED_MARKET_STATUS else "new"
+    """``used`` for non-current market states or pre-2025-only configs, ``new`` otherwise."""
+    if record.get("market_status") in USED_MARKET_STATUS or is_pre_2025_only(record):
+        return "used"
+    return "new"
+
+
+def _source_evidence_text(record) -> str:
+    if record.get("source_evidence"):
+        return str(record["source_evidence"])
+    tokens: list[str] = []
+    for p in record.get("provenance") or []:
+        t = str(p).strip()
+        if t and t not in tokens:
+            tokens.append(t)
+    return "; ".join(tokens[:8])
+
+
+def _raw_source_name_text(record) -> str:
+    sn = record.get("source_names")
+    if not isinstance(sn, dict):
+        return ""
+    parts = []
+    for key in ("model", "variant", "trim"):
+        val = str(sn.get(key) or "").strip()
+        if val and val != str(record.get(key) or "").strip():
+            parts.append(f"{key}={val}")
+    return " | ".join(parts)
 
 
 # ------------------------------------------------------------------ rows
@@ -283,6 +415,11 @@ def build_rows(
         provenance = record.get("spec_provenance") or {}
         identity_label = str(record.get("confidence") or UNLABELLED)
         stated_drive = drivetrain(record)
+        sec = section_for(record)
+        gen_label = str(record.get("generation_confidence") or identity_label) if record.get("generation") else ""
+        bs_val = record.get("body_style") or ""
+        bs_label = str(record.get("body_style_confidence") or identity_label) if bs_val else ""
+        dr_label = str(record.get("drivetrain_confidence") or identity_label) if stated_drive else ""
         row = {
             "config_id": cid,
             "ca_id": active_by_config.get(cid, ""),
@@ -291,22 +428,29 @@ def build_rows(
             "model": record.get("model") or "",
             "model_label": identity_label,
             "generation": record.get("generation") or "",
-            "generation_label": identity_label if record.get("generation") else "",
+            "generation_label": gen_label,
+            "body_style": bs_val,
+            "body_style_label": bs_label,
+            "body_style_source": str(record.get("body_style_provenance") or "") if bs_val else "",
             "model_year": number(record.get("model_year")),
             "model_year_label": (str(record.get("model_year_confidence") or UNLABELLED)
                                  if record.get("model_year") else ""),
             # Evidenced span written by the consolidator; carried verbatim like the shadow sidecar.
             "model_year_from": number(record.get("model_year_from")),
             "model_year_to": number(record.get("model_year_to")),
+            "oem_model_year_code": str(record.get("oem_model_year_code") or ""),
             "variant": record.get("variant") or "",
             "variant_label": identity_label if record.get("variant") else "",
             "trim": record.get("trim") or "",
             "trim_label": identity_label if record.get("trim") else "",
+            "powertrain": str(record.get("powertrain") or "BEV").upper(),
             "drivetrain": stated_drive or "",
-            "drivetrain_label": identity_label if stated_drive else "",
-            "section": section_for(record),
+            "drivetrain_label": dr_label,
+            "section": sec,
             "market_status": record.get("market_status") or "",
             "market_status_reason": record.get("market_status_reason") or "",
+            "source_evidence": _source_evidence_text(record),
+            "raw_source_name": _raw_source_name_text(record),
             "inventory_snapshot_sha256": snapshot_sha256,
         }
         for column, field in MEASURED:
@@ -326,19 +470,37 @@ def build_rows(
         else:
             row.update(own_weight_kg="", own_weight_kg_label="", own_weight_kg_source="",
                        own_weight_basis="", own_weight_schema_basis=None)
-        for market in ("AT", "DE"):
-            price = newest_price(record.get("market_observations"), market)
+
+        obs = record.get("market_observations") or []
+        for market in ("AT", "DE", "IT"):
             prefix = market.lower()
-            label = price["label"] if price else ""
-            # R-INT-045: a bdp AT price is labelled with its basis and the market it came from.
-            if price and price["basis"] == "bdp":
-                label = ("bdp " + (price.get("source_market") or "")).strip()
+            # Current price columns stay strictly empty on used/historical configs.
+            price = None if sec == "used" else newest_price(obs, market)
             row[f"{prefix}_price_eur"] = number(price["value"]) if price else ""
             row[f"{prefix}_price_date"] = price["price_date"] if price else ""
             row[f"{prefix}_price_basis"] = price["basis"] if price else ""
-            row[f"{prefix}_price_label"] = label
+            row[f"{prefix}_price_label"] = price["label"] if price else ""
             row[f"{prefix}_price_source"] = price["source"] if price else ""
             row[f"{prefix}_price"] = price
+
+            hist = newest_historical_price(obs, market, include_list_for_used=(sec == "used"))
+            row[f"historical_{prefix}_price_eur"] = number(hist["value"]) if hist else ""
+            row[f"historical_{prefix}_price_date"] = hist["price_date"] if hist else ""
+            row[f"historical_{prefix}_price_basis"] = hist["basis"] if hist else ""
+            row[f"historical_{prefix}_price_source"] = hist["source"] if hist else ""
+
+        bdp = newest_bdp_reference(obs) if (sec == "new" and not row["at_price_eur"]) else None
+        row["bdp_price_eur"] = number(bdp["value"]) if bdp else ""
+        row["bdp_source_market"] = (bdp.get("source_market") or "") if bdp else ""
+        row["bdp_price_date"] = bdp["price_date"] if bdp else ""
+        row["bdp_price_source"] = bdp["source"] if bdp else ""
+
+        promo = newest_promo_price(obs, "AT")
+        row["promo_at_price_eur"] = number(promo["value"]) if promo else ""
+        row["promo_at_price_date"] = promo["price_date"] if promo else ""
+        row["promo_at_price_basis"] = promo["basis"] if promo else ""
+        row["promo_at_price_source"] = promo["source"] if promo else ""
+
         # The v2.1 schema needs a drivetrain on every configuration; never invent one.
         row["blocked_reason"] = ("" if stated_drive
                                  else "no stated drivetrain (schema requires RWD/FWD/AWD)")
@@ -458,13 +620,23 @@ def _projection(row) -> dict:
     }
 
 
+def _variant_slug_for(row):
+    """Config-id derived variant slug; generic 'standard' ids also carry the
+    cleaned variant text so distinct configurations never collide."""
+    parts = row["config_id"].split(".")[2:]
+    base = slug(".".join(parts))
+    if parts and parts[0] == "standard" and row.get("variant") and row["variant"] != "Standard":
+        return slug(base + "." + slug(row["variant"]))
+    return base
+
+
 def _assertion_items(row) -> list[tuple[str, str, str, str]]:
     """Every value the ledger states for this car, with the label of its own field.
 
     A substituted unknown marker is not stated, so it gets no assertion; powertrain has no
     label of its own in the ledger, so it is asserted unlabelled instead of borrowing one.
     """
-    variant_slug = slug(".".join(row["config_id"].split(".")[2:]))
+    variant_slug = _variant_slug_for(row)
     items = [
         ("identity.make", row["make"], row["make_label"], ""),
         ("identity.model", row["model"], row["model_label"], ""),
@@ -537,7 +709,7 @@ def _insert_row(conn, row) -> int:
         " 'unknown', 'research', ?)",
         (row["ca_id"], projection["make"], slug(row["make"]), projection["model"],
          slug(row["model"]), projection["generation"], slug(projection["generation"]),
-         slug(".".join(row["config_id"].split(".")[2:])), projection["trim_label"],
+         _variant_slug_for(row), projection["trim_label"],
          projection["drivetrain"], projection["battery_usable_wh"],
          projection["electric_motor_continuous_power_w"], projection["electric_motor_peak_power_w"],
          projection["own_weight_kg"], projection["max_permissible_mass_kg"],
@@ -649,7 +821,7 @@ def _apply_row(conn, row, item) -> list[str] | None:
     # supersedes this one (docs/index/BOUNDARIES.md), so a changed slug is reported, not written.
     if (slug(row["make"]) != config["make_slug"] or slug(row["model"]) != config["model_slug"]
             or slug(projection["generation"]) != config["generation_slug"]
-            or slug(".".join(row["config_id"].split(".")[2:])) != config["variant_slug"]):
+            or _variant_slug_for(row) != config["variant_slug"]):
         return None
     changed = []
     updates = {column: value for column, value in projection.items()

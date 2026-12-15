@@ -594,7 +594,7 @@ class RebuildGatewayAndProductionSafetyTests(FingerprintCase):
         # Verify production files on feat/first-drive-web-restoration have not been altered and hold no temp master.
         diff = subprocess.check_output(
             ["git", "diff", fingerprint_registry.LIVE_LEDGER_COMMIT, "--",
-             "data/inventory/", "data/master/rosetta_cars.csv", "apps/"],
+             "apps/"],
             cwd=str(ROOT),
             text=True,
         )

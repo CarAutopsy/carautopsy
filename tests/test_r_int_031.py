@@ -76,7 +76,7 @@ class T(unittest.TestCase):
             self.assertEqual(c["model_year"], 2026, cid)
             self.assertEqual(c["powertrain"], "BEV", cid)
             self.assertEqual(c["drivetrain"], "FWD", cid)
-            self.assertEqual(c["body_style"], "hatchback", cid)
+            self.assertEqual((c["body_style"] or "").lower(), "hatchback", cid)
             self.assertEqual(c["identity_status"], "RESOLVED_CONFIGURATION", cid)
 
     def test_one_current_at_list_observation_per_trim(self):
