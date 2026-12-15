@@ -147,8 +147,7 @@ body {
   transition: opacity .2s ease;
 }
 .win:hover, .win:focus-within {
-  border-width: 2px;
-  border-style: solid;
+  /* width stays 1px (no layout shift); the ::before ring draws the LED strip */
   border-color: transparent;
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent),
               0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
