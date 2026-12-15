@@ -42,6 +42,10 @@ def list_price_basis(basis):
     lb = b.lower()
     if b in GROSS_LIST:
         return b
+    # R-INT-045: "bdp" (best deterministic price: the closest market's list price used as the AT
+    # price for a config with no live AT list/ab price) is a prefill basis like a gross list price.
+    if lb == "bdp":
+        return b
     if any(t in lb for t in PROMO_OR_OBSERVED):
         return None
     # "ab Werk" / "ex works" means ex factory, not a starting-from price; any other ab/from/starting word makes it a from price,
@@ -225,7 +229,7 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
         # the last five are raw figures the gateway derives missing engine inputs from (labelled, editable)
         vals = {c: r[c] for c in ESTIMATE_INPUTS + ("measured_consumption_kwh_100km", "battery_usable_kwh", "curb_weight_kg",
                                                     "electric_peak_power_kw", "wltp_range_km", "battery_gross_kwh", "battery_unspecified_kwh")}
-        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json FROM market_observations WHERE config_id = ?", (cid,))]
+        obs = [dict(o) for o in src.execute("SELECT id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json, source_market FROM market_observations WHERE config_id = ?", (cid,))]
         conflicts = [dict(c) for c in src.execute("SELECT * FROM conflicts WHERE config_id = ?", (cid,))] if True else []
         return {"ca_id": ca_id, "inventory_config_id": cid, "make": r["make"], "model": r["model"], "variant": r["variant"] or r["trim"],
                 "model_year": r["model_year"],

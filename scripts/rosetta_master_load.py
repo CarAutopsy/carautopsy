@@ -140,7 +140,9 @@ def is_list_price(basis) -> bool:
     text = str(basis or "").strip().lower()
     if not text or any(token in text for token in _PRICE_REJECT):
         return False
-    return text == "ab" or any(token in text for token in _PRICE_ACCEPT)
+    # R-INT-045: "bdp" (best deterministic price: the closest market's list price used as the
+    # AT price) counts as a list price basis.
+    return text in ("ab", "bdp") or any(token in text for token in _PRICE_ACCEPT)
 
 
 def price_day(value) -> tuple[str | None, str]:
@@ -188,6 +190,7 @@ def newest_price(observations, market: str):
         "label": str(observation.get("confidence") or UNLABELLED),
         "source": str(observation.get("source_url") or observation.get("source_id") or ""),
         "source_url": observation.get("source_url"),
+        "source_market": str(observation.get("source_market") or "") or None,
     }
 
 
@@ -259,10 +262,14 @@ def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
         for market in ("AT", "DE"):
             price = newest_price(record.get("market_observations"), market)
             prefix = market.lower()
+            label = price["label"] if price else ""
+            # R-INT-045: a bdp AT price is labelled with its basis and the market it came from.
+            if price and price["basis"] == "bdp":
+                label = ("bdp " + (price.get("source_market") or "")).strip()
             row[f"{prefix}_price_eur"] = number(price["value"]) if price else ""
             row[f"{prefix}_price_date"] = price["price_date"] if price else ""
             row[f"{prefix}_price_basis"] = price["basis"] if price else ""
-            row[f"{prefix}_price_label"] = price["label"] if price else ""
+            row[f"{prefix}_price_label"] = label
             row[f"{prefix}_price_source"] = price["source"] if price else ""
             row[f"{prefix}_price"] = price
         # The v2.1 schema needs a drivetrain on every configuration; never invent one.

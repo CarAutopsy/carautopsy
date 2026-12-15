@@ -104,6 +104,9 @@ class Labels(Case):
             allowed.update(str(value) for value in (record.get("spec_confidence") or {}).values())
             for observation in record.get("market_observations") or []:
                 allowed.add(str(observation.get("confidence") or loader.UNLABELLED))
+                # R-INT-045: a bdp price is labelled with its basis and source market ("bdp DE").
+                if str(observation.get("price_basis") or "") == "bdp":
+                    allowed.add(("bdp " + str(observation.get("source_market") or "")).strip())
         for row in self.rows:
             for column in loader.HEADER:
                 if column.endswith("_label") and row.get(column):

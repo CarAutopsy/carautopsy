@@ -266,7 +266,11 @@ class RInt034(unittest.TestCase):
 
     def test_elroq_85_old_period_is_observed_only(self):
         cid = "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev"
-        self.assertEqual([m for m in self.at(cid) if promotable(m.get("price_basis"))], [])
+        # R-INT-045 (owner 2026-12-15): a current config with no live AT list/ab price gets the
+        # closest market's list price as a "bdp" AT observation; the R-INT-034 observed-only
+        # ruling still holds for R-INT-034's own rows, so "bdp" is excluded here.
+        self.assertEqual([m for m in self.at(cid)
+                          if promotable(m.get("price_basis")) and m.get("price_basis") != "bdp"], [])
 
     # -- old Enyaq/G9 generations keep no current price --------------------------------
 

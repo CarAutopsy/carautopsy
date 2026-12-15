@@ -30,8 +30,8 @@
       "NON_EU_OR_HISTORICAL_RESEARCH": 194,
       "PARTIAL_MISSING_STATUTORY_FIELDS": 1137,
       "TCO_READY_AT": 100,
-      "TCO_READY_AT_AND_DE": 75,
-      "TCO_READY_DE": 257
+      "TCO_READY_AT_AND_DE": 77,
+      "TCO_READY_DE": 255
     },
     "tco_ready_by_powertrain": {
       "BEV": 277,

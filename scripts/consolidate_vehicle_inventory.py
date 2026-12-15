@@ -4952,7 +4952,7 @@ def r_int_042_integrate(inventory: dict[str, Any],
 # every byd.atto-2.* config gets drivetrain FWD with official confidence and no research
 # flag. This supersedes the earlier RWD assumption (the R-INT-039 FWD->RWD correction,
 # now removed, and the R-INT-038 vetting rejection of the agent FWD fill, now lifted).
-# Runs last so it overwrites whatever earlier passes recorded.
+# Runs after the earlier passes so it overwrites whatever they recorded.
 R_INT_044_SOURCE_URL = "https://www.byd.com/sg/car/atto2"
 R_INT_044_FLAG = ("R-INT-044: owner decision 2026-12-15 - BYD Atto 2 is front-wheel drive "
                   "(official BYD source states 'Front-wheel drive', " + R_INT_044_SOURCE_URL + "); "
@@ -4977,6 +4977,107 @@ def r_int_044_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         stats["drivetrain_set"] += 1
     inventory["summary"]["r_int_044"] = {"present": True, **stats}
     print("R-INT-044 BYD Atto 2 FWD:", stats)
+    return stats
+
+
+# -- R-INT-045: best deterministic price (BDP) from the closest market (owner 2026-12-15) --
+# A current config (not historical / not_sold_new / used_market_only) with NO live Austrian
+# list/ab prefill price takes the closest market's list price as its AT price: Germany first,
+# else Italy. The source price is picked with the same rules as the AT prefill: list/ab bases
+# only (shadow_pack.list_price_basis), not superseded, not historical, at most two years old
+# (owner decision 2026-12, same cutoff as the R-INT-034 price-age rule), newest source wins
+# (highest NEXUS issue, then the newest stated date); dealer/leasing/stock/promo/marketplace
+# observations never qualify (list_price_basis refuses them). The new AT observation keeps
+# basis "bdp", the source market, the source price date, provenance
+# "bdp:R-INT-045:<original provenance>", confidence "bdp" and needs_research. A config with a
+# real AT price is never touched. Runs last.
+R_INT_045_MIN_MONTH = "2024-12"  # two years before the owner decision (2026-12-15)
+
+
+def _r_int_045_issue(o: dict[str, Any]) -> int | None:
+    """Highest NEXUS issue number an observation names, mirroring shadow_gateway.newest_source."""
+    ids = o.get("source_ids") or ([o["source_id"]] if o.get("source_id") else [])
+    if not isinstance(ids, list):
+        ids = [ids]
+    nums = [int(m) for s in ids for m in re.findall(r"NEXUS #(\d+)", str(s))]
+    return max(nums) if nums else None
+
+
+def r_int_045_pick(observations: list[dict[str, Any]], market: str) -> dict[str, Any] | None:
+    """The best list/ab price observation for one market under the AT-prefill rules, or None."""
+    from shadow_pack import list_price_basis as _lpb
+    eligible = []
+    for idx, o in enumerate(observations or []):
+        if o.get("market") != market or str(o.get("currency") or "EUR") != "EUR":
+            continue
+        v = o.get("price_value")
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or v <= 0:
+            continue
+        basis = str(o.get("price_basis") or "")
+        if o.get("kind") == "historical" or basis == "historical_list_price" or o.get("superseded_by"):
+            continue
+        tier = _lpb(basis)  # None for superseded/dealer/leasing/promo/observed/marketplace bases
+        if tier is None:
+            continue
+        d = str(o.get("price_date") or "")
+        if d and d[:7] < R_INT_045_MIN_MONTH:  # older than two years: never a current price
+            continue
+        eligible.append((0 if tier != "from_price" else 1, idx, o))
+    if not eligible:
+        return None
+    # list tier before "ab"/from tier (shadow_gateway.PRICE_TIERS); inside the tier the newest
+    # source wins: a named NEXUS issue outranks every unnumbered source, then the newest date
+    def key(item):
+        _, idx, o = item
+        issue = _r_int_045_issue(o)
+        return (issue is not None, issue or -1, str(o.get("price_date") or ""), -idx)
+    ranked = {}
+    for item in eligible:
+        ranked.setdefault(item[0], []).append(item)
+    tier_items = ranked[min(ranked)]
+    return max(tier_items, key=key)[2]
+
+
+def r_int_045_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    stats = {"de": 0, "it": 0, "none": 0}
+    for c in inventory["configurations"]:
+        if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
+            continue
+        mos = c.get("market_observations") or []
+        # a live AT list/ab prefill price (production rule, shadow_pack) means: never touch
+        live_at = [m for m in mos
+                   if m.get("market") == "AT" and m.get("price_value")
+                   and not str(m.get("price_basis") or "").startswith("superseded")
+                   and m.get("kind") != "historical"
+                   and str(m.get("price_basis")) != "historical_list_price"
+                   and _lpb(m.get("price_basis")) is not None]
+        if live_at:
+            continue
+        src_market, src = "DE", r_int_045_pick(mos, "DE")
+        if src is None:
+            src_market, src = "IT", r_int_045_pick(mos, "IT")
+        if src is None:
+            stats["none"] += 1
+            continue
+        orig_prov = str(src.get("source_url") or src.get("source_id") or "unknown")
+        c.setdefault("market_observations", []).append({
+            "market": "AT", "currency": "EUR", "price_value": float(src["price_value"]),
+            "price_basis": "bdp", "price_date": src.get("price_date"),
+            "vat_status": src.get("vat_status") or "unknown",
+            "source_market": src_market,
+            "source_url": src.get("source_url") or "",
+            "source_id": "R-INT-045", "source_ids": ["R-INT-045"],
+            "provenance": "bdp:R-INT-045:" + orig_prov,
+            "note": (f"R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT "
+                     f"list/ab price, so the closest-market ({src_market}) list price is the AT price; "
+                     "needs_research"),
+            "kind": "list_price_observation", "confidence": "bdp",
+            "needs_research": True,
+        })
+        stats[src_market.lower()] += 1
+    inventory["summary"]["r_int_045"] = {"present": True, **stats}
+    print("R-INT-045 best deterministic prices:", stats)
     return stats
 
 
@@ -5223,7 +5324,8 @@ def write_sqlite_db(
                 price_basis TEXT,
                 price_date TEXT,
                 vat_status TEXT,
-                source_ids_json TEXT NOT NULL
+                source_ids_json TEXT NOT NULL,
+                source_market TEXT
             );
             CREATE TABLE conflicts (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -5361,11 +5463,12 @@ def write_sqlite_db(
 
             for mo in cfg.get("market_observations", []):
                 conn.execute(
-                    "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json, source_market) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         cfg["config_id"], mo.get("market") or "EU", mo["price_value"], mo.get("currency") or "EUR",
                         mo.get("price_basis"), mo.get("price_date"), mo.get("vat_status"),
                         json.dumps(mo.get("source_ids") or ([mo["source_id"]] if mo.get("source_id") else []), ensure_ascii=False),
+                        mo.get("source_market"),
                     ),
                 )
                 counts["market_observations"] += 1
@@ -7049,8 +7152,13 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     r_int_042_integrate(inventory, "r_int_043_research_fills.json", "R-INT-043")
 
     # R-INT-044: owner decision 2026-12-15 - every BYD Atto 2 config is front-wheel drive
-    # (official source), official confidence and no research flag. Runs last.
+    # (official source), official confidence and no research flag.
     r_int_044_integrate(inventory)
+
+    # R-INT-045: owner decision 2026-12-15 (best deterministic price) - a current config with
+    # no live AT list/ab prefill price takes the closest market's list price (DE first, else
+    # IT) as its AT price, labelled bdp with the source market and needs_research. Runs last.
+    r_int_045_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

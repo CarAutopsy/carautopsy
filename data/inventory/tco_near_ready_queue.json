@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 419,
+    "total_entries": 417,
     "by_market": {
-      "AT": 191,
+      "AT": 189,
       "DE": 228
     },
     "by_missing_count": {
-      "1": 318,
-      "2": 101
+      "1": 322,
+      "2": 95
     },
-    "one_field_away": 318,
-    "two_fields_away": 101
+    "one_field_away": 322,
+    "two_fields_away": 95
   },
   "at_near_ready": [
     {
@@ -79,6 +79,31 @@
       "make": "Volkswagen",
       "model": "e-Transporter",
       "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
+      "make": "Volkswagen",
+      "model": "e-Transporter",
+      "variant": "VW e-Caravelle (T7, 2025) 210 kW (286 PS) Elektro lang, 1-Gang, Hinterrad",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -450,6 +475,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Earth",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
       "make": "Kia",
       "model": "EV3",
@@ -522,6 +572,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 6,
       "research_priority": "P1"
     },
     {
@@ -647,6 +722,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "GT PLUS Elektromotor 156",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
       "research_priority": "P1"
     },
     {
@@ -2050,6 +2150,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Sound Edition (DE 43 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
       "make": "Ford",
       "model": "Puma Gen-E (BX726)",
@@ -2646,56 +2771,6 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
       "brand_popularity_rank": 28,
       "research_priority": "P1"
     },
@@ -3350,6 +3425,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
+      "make": "OMODA",
+      "model": "5 EV",
+      "variant": "Exclusive 61 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "porsche.cayenne.electric-325-kw-442-ps-overboost-launch-control-300-kw-408-ps-ohne-overboost-107-9-kwh.my2027.bev",
       "make": "Porsche",
       "model": "Cayenne",
@@ -3550,38 +3650,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
-      "make": "Volkswagen",
-      "model": "e-Transporter",
-      "variant": "VW e-Caravelle (T7, 2025) 210 kW (286 PS) Elektro lang, 1-Gang, Hinterrad",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -3675,38 +3743,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {
@@ -3934,38 +3970,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
       "make": "Hyundai",
       "model": "Kona",
@@ -4027,38 +4031,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "GT PLUS Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -4638,38 +4610,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Sound Edition (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
       "make": "Nissan",
       "model": "Leaf",
@@ -5147,38 +5087,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 51,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
-      "make": "OMODA",
-      "model": "5 EV",
-      "variant": "Exclusive 61 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 900,
       "research_priority": "P2"
     }
   ],
@@ -11286,6 +11194,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
+      "make": "Volkswagen",
+      "model": "e-Transporter",
+      "variant": "VW e-Caravelle (T7, 2025) 210 kW (286 PS) Elektro lang, 1-Gang, Hinterrad",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-s.palladium.dual-motor-awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -11636,6 +11569,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "kia.ev3.58-3-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Earth",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "kia.ev3.81-4-kwh-air.bev",
       "make": "Kia",
       "model": "EV3",
@@ -11708,6 +11666,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 6,
       "research_priority": "P1"
     },
     {
@@ -11833,6 +11816,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 6,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "GT PLUS Elektromotor 156",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
       "research_priority": "P1"
     },
     {
@@ -13236,6 +13244,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Sound Edition (DE 43 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
       "make": "Ford",
       "model": "Puma Gen-E (BX726)",
@@ -13832,56 +13865,6 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
       "brand_popularity_rank": 28,
       "research_priority": "P1"
     },
@@ -14533,6 +14516,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 31,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
+      "make": "OMODA",
+      "model": "5 EV",
+      "variant": "Exclusive 61 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -19186,38 +19194,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
-      "make": "Volkswagen",
-      "model": "e-Transporter",
-      "variant": "VW e-Caravelle (T7, 2025) 210 kW (286 PS) Elektro lang, 1-Gang, Hinterrad",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
       "make": "Tesla",
       "model": "Model S",
@@ -19311,38 +19287,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {
@@ -19570,38 +19514,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
-      "make": "Hyundai",
-      "model": "Inster",
-      "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
       "make": "Hyundai",
       "model": "Kona",
@@ -19663,38 +19575,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 6,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "GT PLUS Elektromotor 156",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -20274,38 +20154,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Sound Edition (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
       "make": "Nissan",
       "model": "Leaf",
@@ -20783,38 +20631,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 51,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
-      "make": "OMODA",
-      "model": "5 EV",
-      "variant": "Exclusive 61 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 900,
       "research_priority": "P2"
     },
     {

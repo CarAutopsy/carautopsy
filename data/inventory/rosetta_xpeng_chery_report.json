@@ -1273,6 +1273,25 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:omoda-5-ev"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "bdp",
+          "price_date": null,
+          "vat_status": "brutto_incl_vat",
+          "source_market": "DE",
+          "source_url": "https://omodajaecoo-auto.de/modelle/omoda-5/ev-technische-daten",
+          "source_id": "R-INT-045",
+          "source_ids": [
+            "R-INT-045"
+          ],
+          "provenance": "bdp:R-INT-045:https://omodajaecoo-auto.de/modelle/omoda-5/ev-technische-daten",
+          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "bdp",
+          "needs_research": true
         }
       ],
       "conflicts": [],
@@ -2732,6 +2751,25 @@
           "source_ids": [
             "NEXUS-301:l03-de-2026-10"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 38600.0,
+          "price_basis": "bdp",
+          "price_date": "CDN date 2026-10-08 (no printed Stand date located)",
+          "vat_status": "unknown",
+          "source_market": "DE",
+          "source_url": "",
+          "source_id": "R-INT-045",
+          "source_ids": [
+            "R-INT-045"
+          ],
+          "provenance": "bdp:R-INT-045:NEXUS-301:l03-de-2026-10",
+          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price, so the closest-market (DE) list price is the AT price; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "bdp",
+          "needs_research": true
         }
       ],
       "conflicts": [],
