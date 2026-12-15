@@ -84,7 +84,7 @@ export default function Calculator() {
   const makes = useMemo(() => Array.from(new Set(eligibleItems.map((i) => i.make))), [eligibleItems]);
   const models = useMemo(() => Array.from(new Set(eligibleItems.filter((i) => i.make === make).map((i) => i.model))), [eligibleItems, make]);
   const modelItems = useMemo(() => eligibleItems.filter((i) => i.make === make && i.model === model), [eligibleItems, make, model]);
-  const yearOptions = useMemo(() => modelYearOptions(modelItems, latest), [modelItems, latest]);
+  const yearOptions = useMemo(() => modelYearOptions(modelItems, latest).filter((y) => mode === "used" || y === "unknown" || Number(y) >= 2025), [modelItems, latest, mode]);
   const variants = useMemo(() => variantsForYear(modelItems, year, latest), [modelItems, year, latest]);
   const cfg = eligibleItems.find((i) => i.inventory_config_id === id);
   const m = cfg?.markets[market];
@@ -93,7 +93,7 @@ export default function Calculator() {
     if (!cfg) { setVals({}); setPrice(""); setTouched([]); setProfileUsed(""); setAck(false); return; }
     const next: Record<string, string> = {};
     for (const f of INPUTS) { const v = cfg.values[f.source]; next[f.key] = v == null ? "" : String(v); }
-    const pf = purchasePrefill(cfg, mode, cfg.markets[market].price);
+    const pf = purchasePrefill(cfg, mode, cfg.markets[market].price, market);
     setVals(next); setPrice(pf == null ? "" : String(pf)); setTouched([]); setProfileUsed(""); setAck(false);
   }, [cfg, market, mode]);
 
@@ -176,7 +176,7 @@ export default function Calculator() {
           <div className="grid">
             {/* biome-ignore lint/a11y/noLabelWithoutControl: the label's control is the combobox button rendered inside <MakePicker> */}
             <label>Manufacturer<MakePicker label="Manufacturer" options={makes} value={make} onChange={pickMake} /></label>
-            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = eligibleItems.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
+            <label>Model<select name="model" value={model} onChange={(e) => { const md = e.target.value; const mine = eligibleItems.filter((i) => i.make === make && i.model === md); const ys = modelYearOptions(mine, latest).filter((y) => mode === "used" || y === "unknown" || Number(y) >= 2025); const first = variantsForYear(mine, ys[0], latest)[0]; if (!first) return; setModel(md); setYear(ys[0]); setId(first.inventory_config_id); }}>{models.map((x) => <option key={x}>{x}</option>)}</select></label>
             <label>Model year<select name="model_year" value={year} onChange={(e) => { const y = e.target.value; const first = variantsForYear(modelItems, y, latest)[0]; if (!first) return; setYear(y); setId(first.inventory_config_id); }}>{yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}</select></label>
             <label>Variant<select name="variant" value={id} onChange={(e) => setId(e.target.value)}>{variants.map((v) => <option key={v.inventory_config_id} value={v.inventory_config_id}>{variantLabel(v, variants)}</option>)}</select></label>
           </div>
@@ -208,6 +208,7 @@ export default function Calculator() {
             {fin === "loan" && <><label>Down payment (EUR)<input name="down_payment_eur" value={down} onChange={(e) => setDown(e.target.value)} /></label><label>Nominal rate (% p.a.)<input name="rate_pct" value={rate} onChange={(e) => setRate(e.target.value)} /></label><label>Term (months)<input name="term_months" value={term} onChange={(e) => setTerm(e.target.value)} /></label></>}
           </div>
           {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
+          {mode === "new" && market === "AT" && cfg?.market_status === "not_offered_in_AT" && <p className="missing">Not offered in Austria according to the ledger. Any calculation requires your own purchase-price assumption.</p>}
           {mode === "used" && <p className="tag">Enter the actual used-car purchase price. Manufacturer prices are historical references only for this calculation.</p>}
           {mode === "new" && m?.price.basis === "bdp" && <p className="tag">Foreign-market reference only; enter your actual purchase price.</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
