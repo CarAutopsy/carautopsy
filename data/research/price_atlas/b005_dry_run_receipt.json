@@ -1,0 +1,707 @@
+{
+  "mode": "dry-run",
+  "would_add": 14,
+  "duplicates_rejected": 0,
+  "sources_verified": 6,
+  "added": [
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
+      "observation_id": "pa-6b5ba5e957080cfe083d5fd6",
+      "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:active",
+      "variant_exact": "Active",
+      "price_value": "22890",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-43-2-kwh.fwd.bev",
+      "observation_id": "pa-5f32f29dedece8f432d5fc20",
+      "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:boost",
+      "variant_exact": "Boost",
+      "price_value": "25890",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.dolphin-surf.comfort-43-2-kwh.fwd.bev",
+      "observation_id": "pa-79d3dea031f5cced15ebf7df",
+      "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:comfort",
+      "variant_exact": "Comfort",
+      "price_value": "28390",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
+      "observation_id": "pa-008810d40f10dffd2526aec8",
+      "source_id": "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:design-rwd",
+      "variant_exact": "Design RWD",
+      "price_value": "50990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
+      "observation_id": "pa-dc198fb88bae6bf6f352c122",
+      "source_id": "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:excellence-awd",
+      "variant_exact": "Excellence AWD",
+      "price_value": "53990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "observation_id": "pa-d6d60253a83c7dcfdb50fd2f",
+      "source_id": "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:comfort-rwd",
+      "variant_exact": "Comfort RWD",
+      "price_value": "49990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "observation_id": "pa-2db610f4652335ff80487b6c",
+      "source_id": "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:excellence-awd",
+      "variant_exact": "Excellence AWD",
+      "price_value": "56490",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "observation_id": "pa-fdf2e88b5cc049a27ecf5864",
+      "source_id": "PRICE-ATLAS:B002A:byd-tang-at-2026-07-01:flagship",
+      "variant_exact": "Flagship",
+      "price_value": "72000",
+      "price_date": "2026-07-01"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
+      "observation_id": "pa-9222b4c897e04c4c862627c9",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:awd-performance",
+      "variant_exact": "AWD Performance",
+      "price_value": "54600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
+      "observation_id": "pa-b381b6f4b7fb81061c8223e0",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-long-range",
+      "variant_exact": "RWD Long Range",
+      "price_value": "50600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
+      "observation_id": "pa-370488d8c33a0658e5d70dab",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-standard-range",
+      "variant_exact": "RWD Standard Range",
+      "price_value": "47600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
+      "observation_id": "pa-0ec8a9c77b5f9c2634550f1d",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:long-range-fwd",
+      "variant_exact": "Long Range (FWD)",
+      "price_value": "82600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
+      "observation_id": "pa-063836d47cd71e5e4b2438a6",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:performance-awd",
+      "variant_exact": "Performance (AWD)",
+      "price_value": "87600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
+      "observation_id": "pa-186b680a21ba7185a19abd8e",
+      "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:standard-range-fwd",
+      "variant_exact": "Standard Range (FWD)",
+      "price_value": "78600",
+      "price_date": "2026-10"
+    }
+  ],
+  "coverage_before": {
+    "report_date": "2026-12-15",
+    "canonical_configurations": 475,
+    "vehicle_market_pairs": 707,
+    "verified_current_local_prices": 138,
+    "verified_current_local_prices_all_markets": 197,
+    "verified_historical_prices": 6,
+    "verified_historical_prices_all_markets": 31,
+    "accepted_bdp_estimates": 28,
+    "accepted_bdp_estimates_all_markets": 28,
+    "missing_prices": 103,
+    "missing_prices_all_markets": 117,
+    "ambiguous_identities": 8,
+    "ambiguous_configurations": 8,
+    "rejected_observations": 16,
+    "unresolved_source_conflicts": 5,
+    "unresolved_source_conflicts_all_markets": 12,
+    "calculation_ready_configurations": 62,
+    "publication_authorized_configurations": 0,
+    "publication_gate": "fail_closed_research_only_until_owner_attestation",
+    "at_market": {
+      "vehicle_market_pairs": 475,
+      "verified_current_local_prices": 138,
+      "local_price_incomplete": 183,
+      "local_price_stale": 4,
+      "verified_historical_prices": 6,
+      "accepted_bdp_estimates": 28,
+      "missing_prices": 103,
+      "ambiguous_identities": 8,
+      "unresolved_source_conflicts": 5
+    },
+    "all_markets": {
+      "vehicle_market_pairs": 707,
+      "verified_current_local_prices": 197,
+      "local_price_incomplete": 301,
+      "local_price_stale": 9,
+      "verified_historical_prices": 31,
+      "accepted_bdp_estimates": 28,
+      "missing_prices": 117,
+      "ambiguous_identities": 12,
+      "unresolved_source_conflicts": 12
+    },
+    "by_country": {
+      "AT": {
+        "vehicle_market_pairs": 475,
+        "verified_current_local_prices": 138,
+        "local_price_incomplete": 183,
+        "local_price_stale": 4,
+        "verified_historical_prices": 6,
+        "accepted_bdp_estimates": 28,
+        "missing_prices": 103,
+        "ambiguous_identities": 8,
+        "unresolved_source_conflicts": 5
+      },
+      "DE": {
+        "vehicle_market_pairs": 223,
+        "verified_current_local_prices": 59,
+        "local_price_incomplete": 118,
+        "local_price_stale": 5,
+        "verified_historical_prices": 20,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 10,
+        "ambiguous_identities": 4,
+        "unresolved_source_conflicts": 7
+      },
+      "NL": {
+        "vehicle_market_pairs": 4,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 4,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "NO": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 2,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "SE": {
+        "vehicle_market_pairs": 3,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 3,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      }
+    },
+    "by_manufacturer_at": {
+      "Abarth": {
+        "vehicle_market_pairs": 6,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 6,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Alfa Romeo": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 2,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Alpine": {
+        "vehicle_market_pairs": 1,
+        "verified_current_local_prices": 1,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Audi": {
+        "vehicle_market_pairs": 9,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 8,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "BMW": {
+        "vehicle_market_pairs": 23,
+        "verified_current_local_prices": 17,
+        "local_price_incomplete": 3,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 1
+      },
+      "BYD": {
+        "vehicle_market_pairs": 16,
+        "verified_current_local_prices": 6,
+        "local_price_incomplete": 6,
+        "local_price_stale": 1,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 2,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 1
+      },
+      "Citroen": {
+        "vehicle_market_pairs": 17,
+        "verified_current_local_prices": 10,
+        "local_price_incomplete": 7,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Cupra": {
+        "vehicle_market_pairs": 8,
+        "verified_current_local_prices": 4,
+        "local_price_incomplete": 3,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "DS Automobiles": {
+        "vehicle_market_pairs": 10,
+        "verified_current_local_prices": 3,
+        "local_price_incomplete": 0,
+        "local_price_stale": 2,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 3,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Dacia": {
+        "vehicle_market_pairs": 3,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 2,
+        "local_price_stale": 0,
+        "verified_historical_prices": 1,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Dongfeng": {
+        "vehicle_market_pairs": 1,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "EXEED": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Fiat": {
+        "vehicle_market_pairs": 14,
+        "verified_current_local_prices": 7,
+        "local_price_incomplete": 6,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Ford": {
+        "vehicle_market_pairs": 24,
+        "verified_current_local_prices": 7,
+        "local_price_incomplete": 9,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 6,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Forthing": {
+        "vehicle_market_pairs": 1,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 1,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Hyundai": {
+        "vehicle_market_pairs": 8,
+        "verified_current_local_prices": 2,
+        "local_price_incomplete": 2,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 3,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "JAECOO": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 1,
+        "local_price_incomplete": 1,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Jeep": {
+        "vehicle_market_pairs": 4,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 4,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "KGM": {
+        "vehicle_market_pairs": 1,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Kia": {
+        "vehicle_market_pairs": 14,
+        "verified_current_local_prices": 1,
+        "local_price_incomplete": 7,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 3,
+        "missing_prices": 3,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Lancia": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Leapmotor": {
+        "vehicle_market_pairs": 9,
+        "verified_current_local_prices": 3,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 6,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Lotus": {
+        "vehicle_market_pairs": 3,
+        "verified_current_local_prices": 1,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "MG": {
+        "vehicle_market_pairs": 6,
+        "verified_current_local_prices": 4,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "MINI": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 2,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Mercedes-Benz": {
+        "vehicle_market_pairs": 23,
+        "verified_current_local_prices": 5,
+        "local_price_incomplete": 11,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 7,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Nissan": {
+        "vehicle_market_pairs": 6,
+        "verified_current_local_prices": 2,
+        "local_price_incomplete": 3,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 1,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "OMODA": {
+        "vehicle_market_pairs": 1,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 1,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Opel": {
+        "vehicle_market_pairs": 23,
+        "verified_current_local_prices": 13,
+        "local_price_incomplete": 5,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 5,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Peugeot": {
+        "vehicle_market_pairs": 19,
+        "verified_current_local_prices": 2,
+        "local_price_incomplete": 12,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 1,
+        "missing_prices": 4,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Polestar": {
+        "vehicle_market_pairs": 3,
+        "verified_current_local_prices": 3,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Porsche": {
+        "vehicle_market_pairs": 13,
+        "verified_current_local_prices": 8,
+        "local_price_incomplete": 5,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Renault": {
+        "vehicle_market_pairs": 19,
+        "verified_current_local_prices": 8,
+        "local_price_incomplete": 9,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Rimac": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Rolls-Royce": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 0,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 2,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Skoda": {
+        "vehicle_market_pairs": 68,
+        "verified_current_local_prices": 7,
+        "local_price_incomplete": 25,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 7,
+        "missing_prices": 28,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 1
+      },
+      "Suzuki": {
+        "vehicle_market_pairs": 2,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 2,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Tesla": {
+        "vehicle_market_pairs": 26,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 11,
+        "local_price_stale": 0,
+        "verified_historical_prices": 2,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 12,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 1
+      },
+      "Toyota": {
+        "vehicle_market_pairs": 6,
+        "verified_current_local_prices": 5,
+        "local_price_incomplete": 1,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Volkswagen": {
+        "vehicle_market_pairs": 23,
+        "verified_current_local_prices": 8,
+        "local_price_incomplete": 14,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 1,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "Volvo": {
+        "vehicle_market_pairs": 7,
+        "verified_current_local_prices": 1,
+        "local_price_incomplete": 6,
+        "local_price_stale": 0,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 0,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 0
+      },
+      "XPeng": {
+        "vehicle_market_pairs": 35,
+        "verified_current_local_prices": 7,
+        "local_price_incomplete": 9,
+        "local_price_stale": 0,
+        "verified_historical_prices": 3,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 8,
+        "ambiguous_identities": 8,
+        "unresolved_source_conflicts": 0
+      },
+      "smart": {
+        "vehicle_market_pairs": 9,
+        "verified_current_local_prices": 0,
+        "local_price_incomplete": 4,
+        "local_price_stale": 1,
+        "verified_historical_prices": 0,
+        "accepted_bdp_estimates": 0,
+        "missing_prices": 3,
+        "ambiguous_identities": 0,
+        "unresolved_source_conflicts": 1
+      }
+    },
+    "classification_vocabulary": [
+      "VERIFIED_LOCAL_PRICE",
+      "LOCAL_PRICE_INCOMPLETE",
+      "LOCAL_PRICE_STALE",
+      "FOREIGN_REFERENCE_AVAILABLE",
+      "BDP_ELIGIBLE",
+      "BDP_INELIGIBLE",
+      "HISTORICAL_PRICE_ONLY",
+      "PRICE_MISSING",
+      "IDENTITY_AMBIGUOUS",
+      "SOURCE_CONFLICT"
+    ]
+  }
+}

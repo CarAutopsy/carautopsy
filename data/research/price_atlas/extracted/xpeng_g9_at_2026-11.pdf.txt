@@ -1,0 +1,741 @@
+
+===== PAGE 1 =====
+1
+XPENG G9   >   PREISE & DATEN   <
+P R E I S L I S T E U N D T E C H N I S C H E D A T E N
+N E U E R X P E N G G 9
+
+===== PAGE 2 =====
+2
+XPENG G9   >   PREISE & DATEN   <
+G9	 PREISE & 
+	
+DATEN
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+Preis UVP inkl. MwSt. (Euro)
+59.600 €
+63.600 €
+72.600 €
+Länge x Breite x Höhe (mm)
+4891 x 1937 x 1680
+4891 x 1937 x 1670 
+(mit Luftfederung)
+Radstand (mm)
+2998
+Spurweite vorne / hinten (mm)
+1656 / 1663
+Wendekreis (m)
+11,80
+Anzahl Sitze
+5
+Leergewicht (kg)
+2235 mit AHK
+2210 ohne AHK
+2315 mit AHK
+2290 ohne AHK
+2420 mit AHK
+2395 ohne AHK
+Bruttomasse des Fahrzeugs (kg)
+2730
+2810
+2910
+Maximale Zuladung (kg)
+520
+515
+Frunk Volumen nach VDA Norm (L)
+71
+Kofferraumvolumen nach VDA Norm (L)
+660 / 1576 (bei umgeklappter Rücksitzbank)
+Dachlast (kg)
+75
+Anhängelast gebremst / ungebremst (kg)
+1500 / 750
+Emissions- und Verbrauchswerte
+Neuer XPENG G9 Standard Range: Stromverbrauch 18,4 kWh/100 km; CO2-Emission 0 g/km; CO2-Klasse: A (kombinierte Werte laut WLTP)
+Neuer XPENG G9 Long Range: Stromverbrauch 18,6 kWh/100 km; CO2-Emission 0 g/km; CO2-Klasse: A (kombinierte Werte laut WLTP)
+Neuer XPENG G9 Performance: Stromverbrauch 20,1 kWh/100 km; CO2-Emission 0 g/km; CO2-Klasse: A (kombinierte Werte laut WLTP)
+
+===== PAGE 3 =====
+3
+XPENG G9   >   PREISE & DATEN   <
+Antrieb
+Heckantrieb
+Allrad
+Motor
+Permanent Magnet Synchronous Motor
+Vorne: Induction Motor
+Hinten: Permanent Magnet Synchronous Motor
+Leistung (kW) 
+258
+423（(Front 165 + Heck 258)
+Nennleistung (kW) 
+110
+160（(Front 50 + Heck 110)
+Leistung (PS) 
+351
+575（(Front 224 + Heck 351)
+Drehmoment (N·m)
+465
+695（(Front 287 + Heck 430)
+Höchstgeschwindigkeit (km/h)
+200
+Beschleunigung 0-100 km/h (s)
+6,6
+6,4
+4,2
+Zelltyp
+LFP
+Batteriekapazität brutto (kWh)
+79
+93,1
+Batteriekapazität netto (kWh)
+78,2
+92,2
+Reichweite (WLTP) kombiniert (km)
+502
+585
+540
+Energieverbrauch (WLTP) kombiniert (kWh/100 km)
+18,4
+18,6
+20,1
+Ladeanschluss
+CCS2 
+Ladetechnik
+800 Volt
+AC-Ladeleistung (kW)
+11 (3-phasig)
+AC-Ladezeit 5-100% (h)
+≥9
+≥10,5
+DC-Schnellladeleistung (kW)
+445
+525
+DC-Ladezeit 10-80% / 20-80% (h)
+12 Min. / 10 Min.
+V2L (Vehicle to Load)
+● 3,3 kW, 230 V AC Steckdose; Adapter im Zubehör erhältlich
+Federung
+Vorne Doppelquerlenker-Einzelradaufhängung / Hinten Mehrlenker-Einzelradaufhängung
+Intelligente Zweikammer-Luftfederung
+—
+—
+•
+Elektromagnetisch einstellbare Dämpfer
+—
+—
+•
+Fahrmodus
+ECO Mode, Comfort Mode, Sport Mode, Individual Mode, Launch Mode, Escape Mode, Snow Mode
+Bremssystem
+Belüftete Bremsscheiben vorne und hinten
+Bremsweg
+33,9
+Luftwiderstandskoeffizient
+0,272
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+Leistung
+
+===== PAGE 4 =====
+4
+XPENG G9   >   PREISE & DATEN   <
+Hardware System
+Processor
+NVIDIA® Orin-X
+XPILOT ASSIST Fahren
+Adaptiver Geschwindigkeitsregler (ACC)
+•
+•
+•
+Spurhalteassistent (LCC)
+•
+•
+•
+Adaptiver Kurven-Assistent (ATC)
+•
+•
+•
+Aktiver Spurwechselassistent (ALC)
+•
+•
+•
+XPILOT ASSIST Parken
+Automatische Einparkhilfe (EAP2.0)
+•
+•
+•
+Automatische Ausparkhilfe (AEP)
+•
+•
+•
+Einparkhilfe mit 360°-Kamera
+•
+•
+•
+Transparentes Chassis
+•
+•
+•
+Schlüssel mit Remote Park-Assistent
+•
+•
+•
+App-gesteuerter Park-Assistent (RPA)
+•
+•
+•
+XPILOT ASSIST (Advanced Driver Assistance System)
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 5 =====
+5
+XPENG G9   >   PREISE & DATEN   <
+XPILOT ASSIST Sicherheit
+Vorwärtskollisionsschutz
+Vorausschauende Abstandsüberwachung (FDM)
+•
+•
+•
+Vorausschauende Kollisionswarnung (FCW)
+•
+•
+•
+Autonome Notbremsung (AEB)
+•
+•
+•
+Verkehrszeichen-Erkennung (TSR)
+•
+•
+•
+Geschwindigkeitsassistent (SAS)
+•
+•
+•
+Intelligentes Fernlicht (IHB)
+•
+•
+•
+Fahrerzustandsüberwachung (DSM)
+•
+•
+•
+Seitenaufprallschutz
+Totwinkel-Erkennung (BSD)
+•
+•
+•
+Türöffnenwarner (DOW)
+•
+•
+•
+Spurverlassenwarner (LDW)
+•
+•
+•
+Notfall-Spurhalteassistent (ELK)
+•
+•
+•
+Spurhalteassistent (LKA)
+•
+•
+•
+Prävention von Heckkollisionen
+Kollisionswarner hinten (RCW)
+•
+•
+•
+Querverkehrswarnung hinten (RCTA)
+•
+•
+•
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 6 =====
+6
+XPENG G9   >   PREISE & DATEN   <
+Hardware
+Chip
+Qualcomm Snapdragon® 8295
+Connectivity Netzwerk
+Wi-Fi / 4G Network
+Fahrerinformationsdisplay
+10.25"
+Zentraler Kontroll- und Entertainmentbildschirm
+14.96"
+Entertainment Bildschirm für Beifahrer
+14.96"
+Bluetooth®
+•
+•
+•
+Separate Bluetooth-Verbindung für den Beifahrer
+•
+•
+•
+Ultraweitband-Schlüsselfernbedienung
+•
+•
+•
+Smartphone Schlüssel
+•
+•
+•
+NFC Schlüsselkarte
+•
+•
+•
+Automatische Smartphone-Entsperrung
+•
+•
+•
+Mobile App Remote Control
+•
+•
+•
+App intelligente Fahrzeugortung
+•
+•
+•
+Software
+"Hey XPENG" Sprachassistent Deutsch
+4-Zonen-Sprachassistent mit intelligenten Empfehlungen
+Intelligente Navigation
+•
+•
+•
+3D-Benutzeroberfläche
+•
+•
+•
+App Store
+Musik, Video (Spotify, TuneIn, Apple TV, ...)
+DAB + FM-Radio
+•
+•
+•
+Apple CarPlay®
+•
+•
+•
+Android Auto®
+•
+•
+•
+Welcome Mode
+•
+•
+•
+Meditation Mode
+•
+•
+•
+Over-the-air (OTA) Software Updates
+•
+•
+•
+XOS Betriebssystem
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 7 =====
+7
+XPENG G9   >   PREISE & DATEN   <
+LED-Scheinwerfer mit Lichtautomatik
+•
+•
+•
+Aktive Kühlergrillblende
+•
+•
+•
+Elektrisch abblendbare Seitenspiegel mit 
+Heizung und Memory-Funktion
+•
+•
+•
+Soft-Close-Türen
+•
+•
+•
+Rahmenlose Türen
+•
+•
+•
+Versteckte Türgriffe
+•
+•
+•
+Beheizbare Frontscheibe (unterer Teil)
+•
+•
+•
+Privacy-Verglasung hinten*
+•
+•
+•
+Panoramaglasdach 
+(mit Wärmedämmung/UV-Schutzbeschichtung)
+•
+•
+•
+Beheizbare Heckscheibe
+•
+•
+•
+Dachreling (Traglast 75 kg)
+•
+•
+•
+Elektrische Heckklappe, sensorgesteuert
+•
+•
+•
+Elektrisch schwenkbare Anhängerkupplung
+ 1.260 €
+ 1.260 €
+ 1.260 €
+20-Zoll-Räder 255/55 R20
+•
+•
+—
+21-Zoll-Räder auf Michelin 255/45 R21
+ 1.260 €
+ 1.260 €
+•
+Exterieur
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 8 =====
+8
+XPENG G9   >   PREISE & DATEN   <
+Multifunktionslenkrad (4-fach verstellbar)
+•
+•
+•
+Beheiztes Lenkrad
+•
+•
+•
+Multi-Ambientebeleuchtung
+•
+•
+•
+Induktives Laden von Mobiltelefonen, belüftet   
+2x 50W
+12-V-Steckdose vorne und hinten 
+•
+•
+•
+USB Typ-A
+1x mit Datenübertragung + 1x Laden
+USB-Typ-C
+2x Laden
+Vordere Sonnenblenden mit Spiegel und 
+Beleuchtung
+•
+•
+•
+Sound System
+XPENG Surround Soundsystem
+•
+•
+•
+Lautsprecher im Fahrersitz
+  Premium Paket
+  Premium Paket
+ Premium Paket
+Dynaudio Xopera Soundsystem
+ Premium Paket
+  Premium Paket
+ Premium Paket 
+Dolby Atmos
+  Premium Paket
+  Premium Paket
+ Premium Paket
+Klimatisierung & Wärmepumpe
+Zweizonen-Klimaautomatik
+•
+•
+•
+XfreeBreath® intelligentes Luftreinigungssystem 
+mit Pollen- und PM2.5-Filter
+•
+•
+•
+X-HP3.0 Intelligentes Wärmemanagementsystem 
+mit Wärmepumpe
+•
+•
+•
+Interieur
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 9 =====
+9
+XPENG G9   >   PREISE & DATEN   <
+Fahrersitz elektrisch verstellbar mit 
+Memoryfunktion
+8-fach
+8-fach
+8-fach
+Fahrersitz 4-fach verstellbare Lendenwirbelstütze
+•
+•
+•
+Fahrersitz 2-Wege-Einstellung der 
+Oberschenkelauflage
+ Premium Paket
+   Premium Paket
+ Premium Paket 
+Beifahrersitz elektrisch verstellbar 
+6-fach
+6-fach
+6-fach
+Beifahrersitz 4-Wege-Einstellung der 
+Lendenwirbelstütze
+ Premium Paket
+   Premium Paket
+ Premium Paket 
+Beifahrersitz 2-Wege-Einstellung der Beinauflage
+  Premium Paket
+   Premium Paket
+ Premium Paket 
+Rücksitz 2-Wege-Einstellung der 
+Oberschenkelauflage
+ Premium Paket
+  Premium Paket
+ Premium Paket
+Rücksitzlehne 10° elektrisch neigbar
+•
+•
+•
+Umklappbare Rücksitze (60/40)
+•
+•
+•
+Hebel zum Umklappen der Rücksitze im 
+Gepäckraum
+•
+•
+•
+Beheizte Vordersitze (Sitz und Rücken)
+•
+•
+•
+Belüftete Vordersitze (Sitz und Rücken)
+•
+•
+•
+Massage-Vordersitze
+ Premium Paket
+  Premium Paket
+ Premium Paket
+Vordersitze mit Memory und Welcome Mode
+•
+•
+•
+Beheizte Rücksitze (Sitz und Rücken)
+•
+•
+•
+Belüftete Rücksitze (Sitz und Rücken)
+ Premium Paket
+  Premium Paket
+ Premium Paket
+Massage-Rücksitze
+ Premium Paket
+  Premium Paket
+ Premium Paket
+Armlehne hinten mit Getränkehalter
+•
+•
+•
+Mittlere Kopfstütze hinten
+•
+•
+•
+Sitze
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 10 =====
+10
+XPENG G9   >   PREISE & DATEN   <
+Sitze
+Kunstledersitze
+•
+•
+•
+Nappaledersitze
+  Premium Paket
+  Premium Paket
+  Premium Paket
+Sicherheit
+Fahrerairbag
+•
+•
+•
+Beifahrerairbag
+•
+•
+•
+Seitenairbags vorne
+•
+•
+•
+Curtainairbags vorne und hinten
+•
+•
+•
+Elektrisches Stabilitätsprogramm (ESP)
+•
+•
+•
+Elektronische Parkbremse
+•
+•
+•
+AutoHold
+•
+•
+•
+Bergabfahrhilfe
+•
+•
+•
+Reifendruck-Kontrollsystem (TPMS)
+•
+•
+•
+Motorisierter Sicherheitsgurt mit Gurtstraffer 
+für den Fahrer (MSB)
+•
+•
+•
+Erinnerung an das Anlegen des 
+Sicherheitsgurts
+•
+•
+•
+ISOFIX® hinten
+•
+•
+•
+Akustisches Fahrzeug-Warnsystem (AVAS)
+•
+•
+•
+E-Call
+•
+•
+•
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+
+===== PAGE 11 =====
+11
+XPENG G9   >   PREISE & DATEN   <
+Arctic White
+•
+•
+•
+Graphite Grey 
+  1.000 €
+Midnight Black
+Silver Frost
+Kaitoke Green Matte
+—
+—
+  1.500 €
+Black Edition
+-	Lackierung in Midnight Black
+- 21-Zoll-Felgen in Black
+- Frontlogo in Black
+- Verkleidungen, Schutzleisten und Zierteile in Black
+- „XPENG“ und „G9“ Schriftzug in Black
+- Orange Bremssättel 
+—
+—
+  1.500 €
+Farben Exterieur
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+Black
+  
+  
+  
+Coffee
+  
+  
+  
+Saddle
+  
+  
+  
+Light Grey
+  
+  
+  
+Farben Interieur (ohne Aufpreis)
+
+===== PAGE 12 =====
+12
+XPENG G9   >   PREISE & DATEN   <
+Premium Paket
+- Nappaledersitze
+- Massagefunktion (4 Sitze)
+- Sitzbelüftung Rücksitze
+- Dachhimmel in Wildlederoptik
+- Fahrersitz mit 2-Wege-Einstellung der Oberschenkelauflage
+- Beifahrersitz 2-Wege-Beinstützenverstellung
+- Beifahrersitz 4-Wege-Lendenwirbelstütze einstellbar
+- Rücksitze: 2-Wege-Einstellung der Oberschenkellehne
+- Dynaudio XOPERA Dolby Atmos Sound System
+- Lautsprecher im Fahrersitz
+  3.960 €
+R W D S TA N D A R D R A N G E
+R W D LO N G R A N G E
+AW D P E R F O R M A N C E
+Optionale Ausstattung
+	 optional / wahlweise
+—	 nicht wählbar
+⦁ Serie
+
+===== PAGE 13 =====
+13
+XPENG G9   >   PREISE & DATEN   <
+1. Die Informationen zur Fahrzeugkonfiguration gelten nur für die entsprechenden Modelle, die in einem bestimmten Produktionsmonat hergestellt werden. XPENG behält sich das Recht vor, 
+technische Parameter, Konfigurationen und andere Produktinformationen im Rahmen der Gesetze und Vorschriften zu ändern und zu erklären.
+2. Wenn nicht anders angegeben, werden die Leistungsdaten in der Tabelle unter Standardkonfiguration getestet.
+3. Das intelligente Fahrsystem XPILOT ist eine Fahrassistenzfunktion und kann nicht alle Verkehrs-, Wetter- und Straßenbedingungen bewältigen. Der Fahrer muss stets auf die aktuelle 
+Verkehrslage achten. Wenn das automatische Fahrassistenzsystem keine ordnungsgemäße Lenkunterstützung leistet oder den richtigen Abstand und die richtige Geschwindigkeit nicht einhält, 
+muss der Fahrer aktiv eingreifen. Bitte lesen Sie alle Informationen zu XPILOT in der Bedienungsanleitung, um die Einschränkungen dieses Systems besser zu verstehen. Der Fahrer sollte sich 
+vor der Verwendung von XPILOT über diese Einschränkungen im Klaren sein. Seien Sie vorsichtig bei komplexen und wechselhaften Verkehrsbedingungen, auf vereisten und verschneiten 
+Straßen, bei nasser und rutschiger Fahrbahn, auf stehenden oder schlammigen Straßen, bei schlechter Sicht, auf unebenen Bergstraßen oder bei Autobahnausfahrten.
+4. Die Beschleunigungsdaten wurden in Tests ermittelt und die tatsächliche Beschleunigung von 0 auf 100 kann aufgrund unterschiedlicher Fahrfähigkeiten, Restkapazitäten, 
+Batterietemperaturen, Straßenbedingungen usw. variieren.
+5. Die tatsächliche Reichweite kann je nach Fahrstil, Geschwindigkeit, Anzahl der Insassen, Fahrzeugbeladung, Außentemperatur, Nutzung der Klimaanlage, Gelände, Fahrzeugzustand usw. von 
+der berechneten WLTP-Reichweite abweichen.
+6. Die tatsächliche DC-Ladezeit kann aufgrund verschiedener Faktoren variieren, darunter Fahrzeugzustand, Umgebungstemperatur, Anfangsladestand, Batteriezustand und Ladegerätetyp.
+Stand: Oktober 2026
+
+===== PAGE 14 =====
+XPeng Motors (Germany) GmbH, Weimarer Straße 32, 80807 München. Alle Preise sind unverbindliche Preisempfehlungen für den deutschen Markt.

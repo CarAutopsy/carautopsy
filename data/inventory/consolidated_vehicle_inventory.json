@@ -39558,6 +39558,40 @@
             "R-INT-018"
           ],
           "note": "BYD/manufacturer AT price list: 22890 EUR (document_date 2026-09-30)"
+        },
+        {
+          "observation_id": "pa-6b5ba5e957080cfe083d5fd6",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 22890,
+          "price_value_decimal": "22890",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-11-13",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:active",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:active"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6b044da73a0cb410359a05df_BYD_Folder_DOLPHIN%20SURF%20MY26%201.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-11-13",
+          "source_effective_date": "2026-11-13",
+          "retrieved_at": "2026-12-15T23:19:56+01:00",
+          "source_page": 2,
+          "source_section": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "6f16b6b11b9e46ba866b7853b405782e482644d4166c2a83c47f2b768aa815db",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_dolphinsurf_at_2026.pdf",
+          "variant_exact": "Active",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -39703,6 +39737,40 @@
           "source_ids": [
             "NEXUS #336"
           ]
+        },
+        {
+          "observation_id": "pa-5f32f29dedece8f432d5fc20",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 25890,
+          "price_value_decimal": "25890",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-11-13",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:boost",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:boost"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6b044da73a0cb410359a05df_BYD_Folder_DOLPHIN%20SURF%20MY26%201.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-11-13",
+          "source_effective_date": "2026-11-13",
+          "retrieved_at": "2026-12-15T23:19:56+01:00",
+          "source_page": 2,
+          "source_section": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "6f16b6b11b9e46ba866b7853b405782e482644d4166c2a83c47f2b768aa815db",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_dolphinsurf_at_2026.pdf",
+          "variant_exact": "Boost",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -39846,6 +39914,40 @@
           "source_ids": [
             "NEXUS #336"
           ]
+        },
+        {
+          "observation_id": "pa-79d3dea031f5cced15ebf7df",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28390,
+          "price_value_decimal": "28390",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-11-13",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:comfort",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-dolphin-surf-at-2026-11-13:comfort"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6b044da73a0cb410359a05df_BYD_Folder_DOLPHIN%20SURF%20MY26%201.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-11-13",
+          "source_effective_date": "2026-11-13",
+          "retrieved_at": "2026-12-15T23:19:56+01:00",
+          "source_page": 2,
+          "source_section": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "6f16b6b11b9e46ba866b7853b405782e482644d4166c2a83c47f2b768aa815db",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_dolphinsurf_at_2026.pdf",
+          "variant_exact": "Comfort",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -40200,6 +40302,40 @@
             "R-INT-022"
           ],
           "note": "manufacturer AT price list: 50990 EUR (document_date 2026-09)"
+        },
+        {
+          "observation_id": "pa-008810d40f10dffd2526aec8",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50990,
+          "price_value_decimal": "50990",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-09-30",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:design-rwd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:design-rwd"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe09d3e758121d1fc2d814_BYD_Preisliste_SEAL_MY26.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD SEAL 2026 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-09-30",
+          "source_effective_date": "2026-09-30",
+          "retrieved_at": "2026-12-15T23:12:26+01:00",
+          "source_page": 2,
+          "source_section": "BYD SEAL 2026 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlicher, nicht kartellierter Richtpreis inkl. NoVA und MwSt.; unconditional Listenpreis. Optional Ö-Paket (690 EUR) and conditional bonuses (E-Mobilitätsbonus Plus, Lease, Eintausch, Versicherung) are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "4a8b85b8c62c48a6b9ce9678a2d9526454473c21e82a5fab1ed386adcf6706ed",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_seal_at_2026.pdf",
+          "variant_exact": "Design RWD",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -40415,6 +40551,40 @@
             "R-INT-022"
           ],
           "note": "manufacturer AT price list: 53990 EUR (document_date 2026-09)"
+        },
+        {
+          "observation_id": "pa-dc198fb88bae6bf6f352c122",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53990,
+          "price_value_decimal": "53990",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-09-30",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:excellence-awd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-seal-at-2026-09-30:excellence-awd"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe09d3e758121d1fc2d814_BYD_Preisliste_SEAL_MY26.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD SEAL 2026 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-09-30",
+          "source_effective_date": "2026-09-30",
+          "retrieved_at": "2026-12-15T23:12:26+01:00",
+          "source_page": 2,
+          "source_section": "BYD SEAL 2026 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlicher, nicht kartellierter Richtpreis inkl. NoVA und MwSt.; unconditional Listenpreis. Optional Ö-Paket (690 EUR) and conditional bonuses (E-Mobilitätsbonus Plus, Lease, Eintausch, Versicherung) are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "4a8b85b8c62c48a6b9ce9678a2d9526454473c21e82a5fab1ed386adcf6706ed",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_seal_at_2026.pdf",
+          "variant_exact": "Excellence AWD",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -41112,6 +41282,40 @@
             "R-INT-022"
           ],
           "note": "manufacturer AT price list: 49990 EUR (document_date 2026-09)"
+        },
+        {
+          "observation_id": "pa-d6d60253a83c7dcfdb50fd2f",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49990,
+          "price_value_decimal": "49990",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-09-30",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:comfort-rwd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:comfort-rwd"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe094b0723d054baad2ec5_BYD_Preisliste_SEALION%207.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD SEALION 7 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-09-30",
+          "source_effective_date": "2026-09-30",
+          "retrieved_at": "2026-12-15T23:12:26+01:00",
+          "source_page": 2,
+          "source_section": "BYD SEALION 7 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "eb9b9cd995003d90e72ba7d09b18b183a027fc9488f2762d5f91c58620fea3f7",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_sealion7_at_2026.pdf",
+          "variant_exact": "Comfort RWD",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -41446,6 +41650,40 @@
             "R-INT-022"
           ],
           "note": "manufacturer AT price list: 56490 EUR (document_date 2026-09)"
+        },
+        {
+          "observation_id": "pa-2db610f4652335ff80487b6c",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56490,
+          "price_value_decimal": "56490",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-09-30",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:excellence-awd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-sealion7-at-2026-09-30:excellence-awd"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe094b0723d054baad2ec5_BYD_Preisliste_SEALION%207.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD SEALION 7 Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-09-30",
+          "source_effective_date": "2026-09-30",
+          "retrieved_at": "2026-12-15T23:12:26+01:00",
+          "source_page": 2,
+          "source_section": "BYD SEALION 7 Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "eb9b9cd995003d90e72ba7d09b18b183a027fc9488f2762d5f91c58620fea3f7",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_sealion7_at_2026.pdf",
+          "variant_exact": "Excellence AWD",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -41787,6 +42025,40 @@
           "source_ids": [
             "NEXUS #336"
           ]
+        },
+        {
+          "observation_id": "pa-fdf2e88b5cc049a27ecf5864",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72000,
+          "price_value_decimal": "72000",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-07-01",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:byd-tang-at-2026-07-01:flagship",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:byd-tang-at-2026-07-01:flagship"
+          ],
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6a467c2d5d45ab4207131398_BYD_Folder_TANG.pdf",
+          "source_market": "AT",
+          "source_document_title": "BYD TANG Preise (in Euro, brutto)",
+          "source_publisher": "BYD Austria",
+          "source_publication_date": "2026-07-01",
+          "source_effective_date": "2026-07-01",
+          "retrieved_at": "2026-12-15T23:19:56+01:00",
+          "source_page": 2,
+          "source_section": "BYD TANG Preise (in Euro, brutto)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price for the single Flagship variant. Conditional bonuses and optional Ö-Paket are excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "8a3b91e04bc6c2ab76a4ddb2c8bcf1e9dbea2e62d12a350d516b8d1a380373e6",
+          "source_artifact_path": "data/research/price_atlas/artifacts/byd_tang_at_2026.pdf",
+          "variant_exact": "Flagship",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -248651,6 +248923,40 @@
           "source_ids": [
             "CARAUTOPSY-PR323:b004a-p7plus"
           ]
+        },
+        {
+          "observation_id": "pa-9222b4c897e04c4c862627c9",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 54600,
+          "price_value_decimal": "54600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:awd-performance",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:awd-performance"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG P7+ Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:29+01:00",
+          "source_page": 2,
+          "source_section": "P7+ PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded. Document notes provisional technical data pending homologation; prices are stated UVP.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_p7plus_at_2026-11.pdf",
+          "variant_exact": "AWD Performance",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -248978,6 +249284,40 @@
           "source_ids": [
             "CARAUTOPSY-PR323:b004a-p7plus"
           ]
+        },
+        {
+          "observation_id": "pa-b381b6f4b7fb81061c8223e0",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50600,
+          "price_value_decimal": "50600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-long-range",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-long-range"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG P7+ Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:29+01:00",
+          "source_page": 2,
+          "source_section": "P7+ PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded. Document notes provisional technical data pending homologation; prices are stated UVP.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_p7plus_at_2026-11.pdf",
+          "variant_exact": "RWD Long Range",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -249292,6 +249632,40 @@
           "source_ids": [
             "CARAUTOPSY-PR323:b004a-p7plus"
           ]
+        },
+        {
+          "observation_id": "pa-370488d8c33a0658e5d70dab",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600,
+          "price_value_decimal": "47600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-standard-range",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-p7plus-at-2026-10:rwd-standard-range"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG P7+ Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:29+01:00",
+          "source_page": 2,
+          "source_section": "P7+ PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded. Document notes provisional technical data pending homologation; prices are stated UVP.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_p7plus_at_2026-11.pdf",
+          "variant_exact": "RWD Standard Range",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -249555,6 +249929,40 @@
           "source_ids": [
             "NEXUS-301:x9-at-2026-05"
           ]
+        },
+        {
+          "observation_id": "pa-0ec8a9c77b5f9c2634550f1d",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 82600,
+          "price_value_decimal": "82600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:long-range-fwd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:long-range-fwd"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG X9 Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:28+01:00",
+          "source_page": 2,
+          "source_section": "X9 PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "496f1a5589041f6bb5537ea135fc110bac02295e679b5d10a34e0b1ef4016592",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_x9_at_2026-11.pdf",
+          "variant_exact": "Long Range (FWD)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -249862,6 +250270,40 @@
           "source_ids": [
             "NEXUS-301:x9-at-2026-05"
           ]
+        },
+        {
+          "observation_id": "pa-063836d47cd71e5e4b2438a6",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 87600,
+          "price_value_decimal": "87600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:performance-awd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:performance-awd"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG X9 Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:28+01:00",
+          "source_page": 2,
+          "source_section": "X9 PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "496f1a5589041f6bb5537ea135fc110bac02295e679b5d10a34e0b1ef4016592",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_x9_at_2026-11.pdf",
+          "variant_exact": "Performance (AWD)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -250171,6 +250613,40 @@
           "source_ids": [
             "NEXUS-301:x9-at-2026-05"
           ]
+        },
+        {
+          "observation_id": "pa-186b680a21ba7185a19abd8e",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 78600,
+          "price_value_decimal": "78600",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-10",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:standard-range-fwd",
+          "source_ids": [
+            "PRICE-ATLAS:B002A:xpeng-x9-at-2026-10:standard-range-fwd"
+          ],
+          "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+          "source_market": "AT",
+          "source_document_title": "XPENG X9 Preisliste und technische Daten",
+          "source_publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+          "source_publication_date": "2026-11-05",
+          "source_effective_date": "2026-10",
+          "retrieved_at": "2026-12-15T23:12:28+01:00",
+          "source_page": 2,
+          "source_section": "X9 PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "496f1a5589041f6bb5537ea135fc110bac02295e679b5d10a34e0b1ef4016592",
+          "source_artifact_path": "data/research/price_atlas/artifacts/xpeng_x9_at_2026-11.pdf",
+          "variant_exact": "Standard Range (FWD)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
