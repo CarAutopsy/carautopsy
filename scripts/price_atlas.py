@@ -263,7 +263,14 @@ def _candidate_obs(observations: list[dict[str, Any]], market: str) -> dict[str,
     def key(o: dict[str, Any]):
         raw_date = str(o.get("price_date") or "").strip()
         rank = raw_date if re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", raw_date) else ""
-        return (rank, str(o.get("source_id") or ""), float(_price_decimal(o.get("price_value"))))
+        # When values do not conflict, a hash-verified official artifact is the
+        # better carrier of the same price than a newer placeholder record.
+        return (
+            1 if has_artifact_evidence(o) else 0,
+            rank,
+            str(o.get("source_id") or ""),
+            float(_price_decimal(o.get("price_value"))),
+        )
     return max(candidates, key=key)
 
 
@@ -452,7 +459,9 @@ def build_census(
     all_metrics = metric_subset(pairs)
     at_metrics = metric_subset(at_pairs)
     rejected_sources = (evidence or {}).get("rejected_sources") or []
-    rejected_observations = sum(len(s.get("price_rows") or []) for s in rejected_sources)
+    rejected_observations = int((evidence or {}).get("rejected_observations_prior_batches") or 0) + sum(
+        len(s.get("price_rows") or []) for s in rejected_sources
+    )
     calculation_ready = sum(
         1 for p in at_pairs
         if p["section"] == "new"
@@ -497,7 +506,7 @@ def build_census(
     return {
         "schema_version": "price-atlas-census-1",
         "operation": "OPERATION PRICE ATLAS",
-        "batch": "B001/B002-A",
+        "batch": (evidence or {}).get("census_batch") or "B001/B002-A",
         "summary": summary,
         "pairs": pairs,
     }
@@ -549,6 +558,7 @@ def dashboard_markdown(before: dict[str, Any], after: dict[str, Any] | None = No
 def _validate_evidence(evidence: dict[str, Any], inventory: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     sources = {s["source_id"]: s for s in evidence.get("sources") or []}
     by_id = {c["config_id"]: c for c in inventory.get("configurations") or []}
+    batch_code = str(evidence.get("batch_code") or "B002A")
     verified_sources = 0
     source_checks: list[dict[str, Any]] = []
     for sid, source in sources.items():
@@ -621,7 +631,7 @@ def _validate_evidence(evidence: dict[str, Any], inventory: dict[str, Any]) -> t
             "price_date": price_date,
             "price_basis": price_basis,
         }).encode("utf-8"))[:24]
-        source_id_full = f"PRICE-ATLAS:B002A:{sid}:{re.sub(r'[^a-z0-9]+', '-', str(row.get('variant_exact') or '').lower()).strip('-')}"
+        source_id_full = f"PRICE-ATLAS:{batch_code}:{sid}:{re.sub(r'[^a-z0-9]+', '-', str(row.get('variant_exact') or '').lower()).strip('-')}"
         obs = {
             "observation_id": observation_id,
             "market": market,
@@ -760,10 +770,11 @@ def rebuild_csv(inventory: dict[str, Any], inventory_bytes: bytes, csv_path: Pat
 
 
 def _receipt(before: dict[str, Any], after: dict[str, Any], ingest: dict[str, Any],
-             inventory_sha: str, csv_info: dict[str, Any], sqlite_sha: str) -> dict[str, Any]:
+             inventory_sha: str, csv_info: dict[str, Any], sqlite_sha: str,
+             batch: str = "B002-A") -> dict[str, Any]:
     return {
         "operation": "OPERATION PRICE ATLAS",
-        "batch": "B002-A",
+        "batch": batch,
         "inventory_sha256": inventory_sha,
         "csv_sha256": csv_info["csv_sha256"],
         "sqlite_sha256": sqlite_sha,
@@ -810,7 +821,9 @@ def main(argv: list[str] | None = None) -> int:
             "added": ingest["added"],
             "coverage_before": before["summary"],
         }
-        (args.out_dir / "b005_dry_run_receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (args.out_dir / (evidence.get("dry_run_receipt_file") or "b005_dry_run_receipt.json")).write_text(
+            json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         print(json.dumps({"dry_run": True, "would_add": ingest["added_observations"],
                           "duplicates_rejected": ingest["duplicates_rejected"],
                           "sources_verified": ingest["sources_verified"]}, indent=2))
@@ -826,8 +839,11 @@ def main(argv: list[str] | None = None) -> int:
     after = build_census(working, evidence=evidence)
     (args.out_dir / "b001_census.json").write_text(json.dumps(after, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out_dir / "b001_dashboard.md").write_text(dashboard_markdown(before, after), encoding="utf-8")
-    receipt = _receipt(before, after, ingest, inv_sha, csv_info, sqlite_sha)
-    (args.out_dir / "b005_integration_receipt.json").write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    receipt = _receipt(before, after, ingest, inv_sha, csv_info, sqlite_sha,
+                       batch=str(evidence.get("batch") or "B002-A"))
+    (args.out_dir / (evidence.get("receipt_file") or "b005_integration_receipt.json")).write_text(
+        json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     print(json.dumps({
         "added": ingest["added_observations"],
         "duplicates_rejected": ingest["duplicates_rejected"],

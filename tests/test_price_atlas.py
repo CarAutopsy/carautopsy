@@ -116,6 +116,20 @@ class CensusAndEvidenceTests(unittest.TestCase):
                          sum(len(c.get("market_observations") or [])
                              for c in second["inventory"]["configurations"]))
 
+    def test_artifact_evidence_beats_newer_placeholder_for_same_price(self):
+        cfg = one_config(market="AT", value=50000, date="2026-12", basis="uvp_gross",
+                         source_id="PLACEHOLDER-NO-URL", source_url="")
+        cfg["market_observations"].append(observation(
+            market="AT", value=50000, date="2026-10", basis="uvp_gross",
+            source_id="R-INT-OFFICIAL", source_url="https://example.test/list.pdf",
+            confidence="official", evidence_classification="official_manufacturer_price_list",
+            source_artifact_sha256="a" * 64,
+        ))
+        census = atlas.build_census({"configurations": [cfg]}, registry={})
+        pair = next(p for p in census["pairs"] if p["target_market"] == "AT")
+        self.assertEqual(pair["classification"], atlas.VERIFIED_LOCAL_PRICE)
+        self.assertEqual(pair["price_effective_date"], "2026-10")
+
     def test_committed_inventory_contains_verified_observations_and_parity(self):
         inv = self.inventory
         seal = next(c for c in inv["configurations"]
