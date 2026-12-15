@@ -8,7 +8,7 @@ Selector: 406 configs, 3 blocked, 12 with an AT BDP price.
 
 | PR | What |
 |---|---|
-| #396 | R-INT-037: 31 duplicate groups folded; about 115 model years added |
+| #396 | R-INT-037: 31 duplicate groups folded (final; the PR title says 32, one ID. Polo group was removed in review); about 115 model years added |
 | #397 | R-INT-038: 218 vetted agent-research fills |
 | #398 | ROSETTA first master load: `data/master/rosetta_cars.csv`, master DB (not committed), opt-in `CARAUTOPSY_SELECTOR_SOURCE=rosetta` |
 | #399 | R-INT-039: 6 derived drivetrains; 3 non-BEV powertrains corrected |
@@ -17,8 +17,8 @@ Selector: 406 configs, 3 blocked, 12 with an AT BDP price.
 | #402 | Web: single theme picker (the hero animation from this PR was later removed in #410) |
 | #403 | R-INT-041: one Skoda Enyaq duplicate folded; wrong 338 kW cleared on Tesla LR pre-Highland / pre-Juniper |
 | #404 | Web: hero spacing (superseded by #410) |
-| #406 | R-INT-042: 20 sourced drivetrains + 7 official AT prices |
-| #407 | R-INT-043: 12 official AT prices |
+| #406 | R-INT-042: 20 sourced drivetrains (final; title says 22, 2 Abarth Turismo rows removed in review) + 7 official AT prices |
+| #407 | R-INT-043: 12 official AT prices (final; title says 14, Peugeot 208 GT Plus and one XPeng row removed in review) |
 | #408 | Web: BDP badge + accessible tooltip in the price box |
 | #409 | R-INT-044: BYD Atto 2 = FWD (official BYD; owner decision 2026-12-15) |
 | #410 | Web: HeroAutopsy animation removed; LED-strip glow on `.win` panels |
