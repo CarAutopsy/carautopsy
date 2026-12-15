@@ -559,6 +559,8 @@ class GatewayTests(Base):
 
     def test_summary_states_nominal_rate_and_electricity_tariff(self):
         b, doc = self._summary(dict(self.LOAN, rate_pct=4.5))
+        self.assertEqual(b['receipt']['electricity_tariff_origin'], 'USER_ASSUMPTION')
+        self.assertEqual(b['tco']['electricity_tariff_origin'], 'USER_ASSUMPTION')
         self.assertIn("Nominal interest rate", doc); self.assertIn("4.50 % a year", doc)
         self.assertIn("EUR 0.3/kWh", doc); self.assertIn("not modelled", doc)
         b, doc = self._summary(None)

@@ -188,6 +188,7 @@ def calculate_tco(
     country=DEFAULT_COUNTRY,
     ownership_start=None,
     scenario_registration_date=None,
+    electricity_tariff=None,
 ):
     """Horizon TCO for one vehicle.
 
@@ -202,6 +203,9 @@ def calculate_tco(
     # Same gate as load(): a direct call may not emit provenance labels for
     # entries the validator would refuse (#222 Codex finding 2).
     adapter.validate_config(d, i)
+    if electricity_tariff is not None:
+        d = {**d, 'electricity': {**d['electricity'], 'default_tariff_eur_kwh': float(electricity_tariff)}}
+        adapter.validate_config(d, i)
     identity = calc_v.get("identity") or {}
     pt = identity.get("powertrain")
     if not pt:
@@ -292,13 +296,16 @@ def calculate_tco(
         energy_path = "fuel.diesel_eur_l"
     else:
         energy_path = "fuel.petrol_eur_l"
+    energy_class = prov.class_of(d, energy_path)
+    if pt in ('bev', 'phev') and electricity_tariff is not None:
+        energy_class = prov.USER_ASSUMPTION
     cost_provenance = {
         **adapter.tax_provenance(t),
         # A PHEV burns both energies, so its energy line inherits the weakest
         # provenance of the electricity tariff and the petrol price (re-audit
         # finding 5: provenance must track petrol as well as electricity).
-        "energy": (prov.weakest(prov.class_of(d, energy_path), prov.class_of(d, "fuel.petrol_eur_l"))
-                   if pt == "phev" else prov.class_of(d, energy_path)),
+        "energy": (prov.weakest(energy_class, prov.class_of(d, "fuel.petrol_eur_l"))
+                   if pt == "phev" else energy_class),
         "maintenance": prov.class_of(d, f"maintenance.{key}"),
         "insurance": prov.class_of(d, f"insurance_proxy.{key}"),
         "tyres": prov.weakest(prov.class_of(d, "tyres.replacement_interval_km"),
@@ -344,6 +351,7 @@ def calculate_tco(
         "inspection_unit_cost_max_eur": i["defaults"].get("average_cost_max_eur"),
         "total_5y_eur": round(total, 2),
         "monthly_eur": round(total / (years * 12), 2),
+        "operating_eur_per_km": round(total, 2) / (km * years),
         "country_pack": adapter.pack_label(t.get("version", "unknown")),
         "currency": adapter.currency,
         "inputs": {"annual_km": km, "years": years},

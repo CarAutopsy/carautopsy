@@ -331,6 +331,19 @@ class AustriaAdapter(CountryAdapter):
     def recurring_tax_monthly(self, vehicle, taxes):
         return motor_monthly(vehicle, taxes)
 
+    def recurring_tax_for_period(self, vehicle, taxes, start, end):
+        if vehicle['identity']['powertrain'] != 'bev':
+            return None
+        effective = date.fromisoformat(taxes['motorbezogene_versicherungssteuer']['bev_m1']['effective_from'])
+        if start >= effective:
+            return None  # Standard full-horizon monthly calculation.
+        if end <= effective:
+            return 0
+        months = (end.year - effective.year) * 12 + end.month - effective.month
+        if s.add_months(effective, months) != end:
+            raise ValueError('AT BEV tax pack does not specify partial-month proration across the effective date')
+        return motor_monthly(vehicle, taxes) * months
+
     def assert_publishable(self, taxes):
         assert_tax_pack_publishable(taxes)
 

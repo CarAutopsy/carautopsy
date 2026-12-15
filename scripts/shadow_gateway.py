@@ -379,7 +379,10 @@ class Gateway:
             reg = str(sc.get("registration_date") or "")
             start = str(sc.get("ownership_start") or reg)
             date.fromisoformat(reg); date.fromisoformat(start)
-            scenario = {"registration_date": reg, "ownership_start": start, "annual_km": int(sc.get("annual_km", 15000)), "years": int(sc.get("years", 4))}
+            annual = sc.get("annual_km", 15000)
+            if isinstance(annual, bool) or not float(annual).is_integer():
+                raise ValueError("invalid annual distance")
+            scenario = {"registration_date": reg, "ownership_start": start, "annual_km": int(annual), "years": int(sc.get("years", 4))}
             if sc.get("electricity_tariff") not in (None, ""):
                 scenario["electricity_tariff"] = float(sc["electricity_tariff"])
         except (TypeError, ValueError):
@@ -409,6 +412,7 @@ class Gateway:
             return "operator-supplied, not marked as confirmed"
         origins = {k: origin(k) for k in NUMERIC}
         receipt = {"label": "USER_ASSUMPTION — NOT VERIFIED — ILLUSTRATIVE, NOT A BINDING QUOTATION", "ca_id": ca,
+                   "electricity_tariff_origin": "USER_ASSUMPTION" if "electricity_tariff" in scenario else "ENGINE_DEFAULT",
                    "inventory_config_id": side["inventory_config_id"], "market": market, "request": payload,
                    "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(), "input_origins": origins,
                    "operator_acknowledged_uncertain_inputs": True, "statutory_evidence_accepted": [],
@@ -430,6 +434,7 @@ class Gateway:
                 "finance": {k: f.get(k) for k in ("completeTotalEur", "monthlyEur", "eurPerKm", "operatingTotalEur", "operatingMonthlyEur", "operatingEurPerKm",
                                                   "depreciationEur", "horizonMonths", "horizonKm", "interestEur", "feesEur", "effectiveAprPct")},
                 "consistency": [{"check": c, "ok": True} for c in checks]}
+        body["tco"]["electricity_tariff_origin"] = receipt["electricity_tariff_origin"]
         fl = resp["finance"]["flows"]
         inst = [x["amount_cents"] for x in fl if x.get("kind") == "instalment"]
         down = [x["amount_cents"] for x in fl if x.get("kind") == "down_payment"]
@@ -560,11 +565,14 @@ class Gateway:
             if kind == "cash":
                 out = {"type": "cash", "residual_pct": float(raw.get("residual_pct", 50))}
             elif kind == "loan":
+                rate = raw.get("rate_pct")
+                if isinstance(rate, bool) or rate is None or not 0 <= float(rate) <= 1000:
+                    raise Refused(422, "loan rate is required and must be between 0 and 1000 percent")
                 out = {"type": "loan", "residual_pct": float(raw.get("residual_pct", 50)), "down_payment_cents": int(round(float(raw.get("down_payment_eur", 0)) * 100)),
-                       "nominal_rate_bp": int(round(float(raw.get("rate_pct", 0)) * 100)), "term_months": int(raw.get("term_months", 48))}
+                       "nominal_rate_bp": int(round(float(rate) * 100)), "term_months": int(raw.get("term_months", 48))}
             else:
                 raise Refused(422, "financing must be cash or loan")
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             raise Refused(422, "financing inputs must be numbers")
         if not 0 <= out["residual_pct"] <= 100:
             raise Refused(422, "residual value must be 0-100 % of the price")
@@ -638,6 +646,7 @@ class Gateway:
         receipt_rows = {"Config (ca_id)": r["ca_id"], "Inventory config": r["inventory_config_id"], "Market": r["market"],
                         "Registration date": q["registration_date"], "Ownership start": q["ownership_start"], "Annual km": q["annual_km"],
                         "Years": q["years"], "Electricity tariff EUR/kWh": q.get("electricity_tariff", "engine default"),
+                        "Electricity tariff origin": r["electricity_tariff_origin"],
                         "Finance": json.dumps(q["finance"]), "Request SHA-256": r["request_sha256"], "Engine": eng}
         origin_rows = {k: f"{q[k]} - {r['input_origins'][k]}" for k in NUMERIC}
         result_rows = {**t, **{"finance." + k: v for k, v in f.items()}}
