@@ -319,7 +319,7 @@ def calculate_tco(
         "bev": "ELECTRIC", "ice_diesel": "DIESEL", "ice_petrol": "PETROL",
         "hev": "HYBRID", "phev": "PLUG_IN_HYBRID",
     }.get(pt, "UNKNOWN")
-    return {
+    result = {
         "variant_id": calc_v.get("variant_id"), "make": identity.get("make"), "model": identity.get("model"),
         "variant_name": identity.get("variant_name"), "powertrain": pt,
         "production_year": production_year,
@@ -351,3 +351,9 @@ def calculate_tco(
         "cost_provenance": cost_provenance,
         "contains_unsourced": prov.UNSOURCED_DEFAULT in cost_provenance.values(),
     }
+    # One-off amounts already inside the purchase price (e.g. the Swiss
+    # Automobilsteuer in a gross list price) are surfaced informationally and
+    # never added to the total; the default adapter contributes nothing, so
+    # AT/DE results are unchanged.
+    result.update(adapter.purchase_cost_components(calc_v, t))
+    return result

@@ -1,0 +1,43 @@
+test_id: "CH-TEST-ICE-001"
+variant_id: "ch.example.ice-petrol.m1.1498cm3.1810kg"
+country: CH
+status: draft_unverified
+inputs:
+  first_registration_date: "2026-03-01"
+  vehicle_class: "M1"
+  powertrain: "ice_petrol"
+  combustion_engine_power_kw: 81
+  engine_displacement_cm3: 1498
+  own_weight_kg: 1355
+  max_permissible_mass_kg: 1810
+  co2_wltp_gpkm: 128
+  # Operator-provided energy label (Energieetikette at first Inverkehrsetzung).
+  energy_efficiency_category: "A"
+  annual_mileage_km: 15000
+  ownership_years: 5
+  offer:
+    market: "CH"
+    currency: "CHF"
+    # ILLUSTRATIVE price assumption (UNSOURCED_DEFAULT), not a ledger observation.
+    list_price_chf_gross: 30000.00
+expected_outputs:
+  # Hand computation from the cited draft formulas (taxes.yaml). Swiss gross
+  # list prices already include the Automobilsteuer (paid by the importer) and
+  # the MWST, so the purchase cost is the list price only and the 4% tax is
+  # NOT added on top; it is shown as the included component:
+  # net = 30000.00 / 1.081 = 27752.081406 CHF; 4% = 1110.083256 -> 1110.08 CHF
+  purchase_cost_chf: 30000.00
+  automobilsteuer_chf: 1110.08
+  automobilsteuer_included_chf: 1110.08
+  automobilsteuer_added_chf: 0.00
+  # Zürich Hubraum 1498 cm3 -> band 1401-1600 -> CHF 108.00
+  # Zürich Gesamtgewicht 1810 kg -> band 1801-2000 -> CHF 160.00
+  # annual = 108 + 160 = CHF 268.00; monthly = 268/12 -> 22.33
+  annual_verkehrsabgabe_chf: 268.00
+  monthly_verkehrsabgabe_chf: 22.33
+  # CO2 bonus: category A and 128 <= 130 g/km -> 80% discount for the first
+  # four registration years: 268 x 0.20 = 53.60/yr; year 5 full 268.00.
+  bonus_annual_chf_years_1_to_4: 53.60
+  horizon_verkehrsabgabe_chf: 482.40  # 4 x 53.60 + 268.00
+  inspection_interval_years: [5, 3, 2]
+  notes: "Illustrative petrol ICE M1 with operator energy label A. Automobilsteuer included in the gross list price (never added on top). Zürich canton default; user may change."

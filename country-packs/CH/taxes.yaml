@@ -1,0 +1,143 @@
+# Switzerland (CH) tax rules for M1 passenger cars. DRAFT for the owner's
+# decision (R-CH-001): every rule is draft_unverified and must never be
+# presented as verified tax law. Rates were researched from official sources
+# on 2026-12-14; the statute texts themselves (AStG, VAG/VAV ZH) were not
+# retained. Currency: CHF.
+#
+# Cantonal Motorfahrzeugsteuer: canton default is Zürich (Verkehrsabgabe).
+# The user may change the canton; no other canton is modelled.
+country: CH
+version: "0.1.0-draft"
+status: draft
+currency: CHF
+# Draft modelling window: registrations before this date refuse (the BEV
+# exemption era and older rule cohorts are not modelled).
+effective_from: "2024-01-01"
+
+automobilsteuer:
+  description: "Federal one-off Automobilsteuer on import (BAZG): 4% of the vehicle value. BEVs included since 2024-01-01 (exemption lifted by the Bundesrat on 2023-11-08)."
+  status: draft_unverified
+  rate_percent: 4
+  applies_to: "Personenwagen (M1) regardless of weight; Kleinbusse/Lieferwagen <= 1600 kg (not modelled)"
+  bev_included_since: "2024-01-01"
+  exemptions: []  # no M1 BEV exemption since 2024-01-01
+  # Swiss gross list prices already contain the Automobilsteuer: the importer
+  # paid the 4% at import and prices it into the list price, together with the
+  # MWST. The engine therefore never adds the tax on top of a gross list price
+  # (the purchase cost is the list price only); it reports the included amount
+  # informationally (automobilsteuer_included_chf) instead. Only an explicit
+  # net import value without taxes (purchase_price_excl_vat_chf, e.g. a
+  # private import) makes the Automobilsteuer an added one-off.
+  included_in_list_prices: true
+  base:
+    # BAZG: MWST base includes the Automobilsteuer, so MWST is not part of the
+    # Automobilsteuer base. Modelling assumption (draft): the net import value
+    # is approximated from the CHF gross list price as gross / (1 + mwst rate);
+    # transport costs and fees are not modelled. An explicit net offer value
+    # (purchase_price_excl_vat_chf) overrides the derivation. The derivation
+    # sizes the INCLUDED component shown informationally; it is not an extra
+    # cost on top of the list price.
+    import_value_excl_mwst: true
+    derive_net_from_gross_list_price: true
+    transport_and_fees_modelled: false
+  rounding: round_to_cents  # modelling convention; no statutory rounding rule retained
+  sources: [ch-bazg-automobilsteuer, ch-admin-bev-2024, ch-bazg-import]
+
+mwst:
+  description: "Mehrwertsteuer 8.1% (BAZG vehicle-import page). Swiss list prices include MWST (ledger observations: brutto_incl_vat); it is never added again to a gross list price."
+  status: draft_unverified
+  rate_percent: 8.1
+  included_in_list_prices: true
+  effective_from: "2024-01-01"  # normal rate since the AHV-21 reform; date NOT re-verified in this draft
+  sources: [ch-bazg-import]
+
+verkehrsabgabe:
+  description: "Cantonal Motorfahrzeugsteuer (Verkehrsabgabe), canton default Zürich: annual amount = displacement table amount + total-weight table amount (step bands, Fahrzeugausweis fields 37 and 33), plus a CO2/energy-label bonus for the first four registration years. BEVs and fuel-cell vehicles are exempt; hybrids pay the full amount by vehicle type."
+  status: draft_unverified
+  canton_default: ZH
+  canton_label: "canton default: Zürich, user may change"
+  other_cantons: not_modelled
+  exempt_powertrains: [bev, fcev]
+  hybrid_treatment: full_tax_by_vehicle_type
+  max_total_weight_kg: 3500  # leichte Motorwagen bis 3,5 t; heavier vehicles refuse
+  # Modelling convention (draft): fractional cm3/kg are rounded up to whole
+  # units before the band lookup; no statutory rounding rule was retained.
+  unit_rounding: ceil
+  displacement:
+    tiers:
+      - {up_to_cm3: 1200, amount_chf: 69.00}
+      - {up_to_cm3: 1400, amount_chf: 88.00}
+      - {up_to_cm3: 1600, amount_chf: 108.00}
+      - {up_to_cm3: 1800, amount_chf: 128.00}
+      - {up_to_cm3: 2000, amount_chf: 148.00}
+      - {up_to_cm3: 2500, amount_chf: 208.00}
+      - {up_to_cm3: 3000, amount_chf: 358.00}
+      - {up_to_cm3: 3500, amount_chf: 508.00}
+      - {up_to_cm3: 4000, amount_chf: 658.00}
+      - {up_to_cm3: 4500, amount_chf: 808.00}
+      - {up_to_cm3: 5000, amount_chf: 958.00}
+      - {up_to_cm3: 5500, amount_chf: 1108.00}
+      - {up_to_cm3: 6000, amount_chf: 1258.00}
+      - {up_to_cm3: 7000, amount_chf: 1558.00}
+      - {up_to_cm3: 8000, amount_chf: 1858.00}
+      - {up_to_cm3: 9000, amount_chf: 2158.00}
+      - {up_to_cm3: 10000, amount_chf: 2458.00}
+      - {up_to_cm3: 11000, amount_chf: 2758.00}
+    surcharge: {unit_cm3: 1000, amount_chf: 300.00}  # per further full or started 1000 cm3
+  weight:
+    tiers:
+      - {up_to_kg: 1200, amount_chf: 50.00}
+      - {up_to_kg: 1400, amount_chf: 70.00}
+      - {up_to_kg: 1600, amount_chf: 100.00}
+      - {up_to_kg: 1800, amount_chf: 130.00}
+      - {up_to_kg: 2000, amount_chf: 160.00}
+      - {up_to_kg: 2200, amount_chf: 190.00}
+      - {up_to_kg: 2400, amount_chf: 310.00}
+      - {up_to_kg: 2600, amount_chf: 430.00}
+      - {up_to_kg: 2800, amount_chf: 550.00}
+      - {up_to_kg: 3000, amount_chf: 670.00}
+      - {up_to_kg: 3200, amount_chf: 790.00}
+      - {up_to_kg: 3500, amount_chf: 930.00}
+    surcharge: {unit_kg: 500, amount_chf: 260.00}  # per further full or started 500 kg (above 3500 kg refuses instead)
+  co2_bonus:
+    description: "Energy-efficiency category A or B (label at first Inverkehrsetzung) AND <= 130 g CO2/km: 80% (A) or 50% (B) discount for the year of first registration and the three following years. Missing category: no bonus (never guessed)."
+    status: draft_unverified
+    max_co2_gkm: 130
+    discount_percent: {A: 80, B: 50}
+    years: 4
+    category_path: extensions.energy_efficiency_category
+    interruption_note: "Unterbrüche werden nicht als Verlängerung angerechnet (not modelled)"
+  rounding: round_to_cents  # modelling convention; no statutory rounding rule retained
+  sources: [ch-zh-verkehrsabgabe, ch-zh-elektro]
+
+sources:
+  - id: ch-bazg-automobilsteuer
+    name: "BAZG - Automobilsteuer (4% des Fahrzeugwertes, Erhebung bei der Einfuhr)"
+    url: "https://www.bazg.admin.ch/de/automobilsteuer-inland-abgaben"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"
+  - id: ch-admin-bev-2024
+    name: "admin.ch - Bundesrat beschliesst Aufhebung der Steuerbefreiung auf Elektrofahrzeugen (08.11.2023, unterstellt ab 01.01.2024)"
+    url: "https://www.admin.ch/de/nsb?id=98500"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"
+  - id: ch-bazg-import
+    name: "BAZG - Fahrzeuge definitiv in die Schweiz einführen (MWST 8.1%, Bemessungsgrundlage inkl. Automobilsteuer)"
+    url: "https://www.bazg.admin.ch/de/fahrzeug-import-schweiz-zollanmeldung-steuern"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"
+  - id: ch-zh-verkehrsabgabe
+    name: "Kanton Zürich - Verkehrsabgabe für Auto & Kleinbus (Hubraum- und Gewichtstabellen, CO2-Rabatt)"
+    url: "https://www.zh.ch/de/mobilitaet/verkehrsabgaben/verkehrsabgabe-auto-kleinbus.html"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"
+  - id: ch-zh-elektro
+    name: "Kanton Zürich - Verkehrsabgabe für Elektro- & Spezialfahrzeuge (reine Elektro- und Brennstoffzellenfahrzeuge befreit)"
+    url: "https://www.zh.ch/de/mobilitaet/verkehrsabgaben/verkehrsabgabe-elektrofahrzeuge.html"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"

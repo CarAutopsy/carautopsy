@@ -1,0 +1,47 @@
+test_id: "CH-TEST-PHEV-LEDGER-001"
+variant_id: "opel.astra.l-seit-2021-facelift-2026.edition-plug-in-hybrid-196.fwd.ice-petrol"
+country: CH
+status: draft_unverified
+inputs:
+  # Scenario registration date (assumption): the ledger record carries no
+  # first-registration date. Price month of the CH observation is 2026-09.
+  first_registration_date: "2026-09-01"
+  vehicle_class: "M1"
+  powertrain: "phev"
+  combustion_engine_power_kw: 110
+  # R-INT-028 spec assertion (data/inventory/consolidated_vehicle_inventory.json,
+  # spec_assertions engine_displacement_cm3 = 1598.0).
+  engine_displacement_cm3: 1598
+  # R-INT-028 specs: at_own_weight_kg 1607, gross_vehicle_weight_kg 2120.
+  own_weight_kg: 1607
+  max_permissible_mass_kg: 2120
+  co2_wltp_weighted_combined_gpkm: 48
+  # No energy label in the ledger -> no CO2 bonus (never guessed).
+  annual_mileage_km: 15000
+  ownership_years: 5
+  offer:
+    market: "CH"
+    currency: "CHF"
+    # REAL ledger observation (R-INT-028): market_observations market CH,
+    # price_value 41930.0 CHF, brutto_incl_vat, price_date 2026-09,
+    # source https://www.carplanet.ch/fileadmin/user_upload/uploads/Opel_Astra_Preisliste_2026.pdf
+    list_price_chf_gross: 41930.00
+expected_outputs:
+  # Hand computation from the cited draft formulas (taxes.yaml). Swiss gross
+  # list prices already include the Automobilsteuer (paid by the importer) and
+  # the MWST, so the purchase cost is the list price only and the 4% tax is
+  # NOT added on top; it is shown as the included component:
+  # net = 41930.00 / 1.081 = 38788.159112 CHF; 4% = 1551.526364 -> 1551.53 CHF
+  purchase_cost_chf: 41930.00
+  automobilsteuer_chf: 1551.53
+  automobilsteuer_included_chf: 1551.53
+  automobilsteuer_added_chf: 0.00
+  # Zürich Hubraum 1598 cm3 -> band 1401-1600 -> CHF 108.00
+  # Zürich Gesamtgewicht 2120 kg -> band 2001-2200 -> CHF 190.00
+  # annual = 108 + 190 = CHF 298.00; monthly = 298/12 -> 24.83
+  annual_verkehrsabgabe_chf: 298.00
+  monthly_verkehrsabgabe_chf: 24.83
+  # Hybrids pay the full Verkehrsabgabe; no energy label -> no bonus.
+  horizon_verkehrsabgabe_chf: 1490.00  # 5 x 298.00
+  inspection_interval_years: [5, 3, 2]
+  notes: "Real R-INT-028 CHF market observation (Opel Astra EDITION PHEV 196). PHEV taxed like ICE for Zürich; Automobilsteuer included in the gross list price (never added on top). Zürich canton default."

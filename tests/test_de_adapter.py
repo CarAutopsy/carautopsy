@@ -341,7 +341,7 @@ class GermanEvidenceIntegrity(unittest.TestCase):
                 self.assertIn(phrase, p10b)
 
     def test_germany_is_registered(self):
-        self.assertEqual(supported_countries(), ("AT", "DE"))
+        self.assertEqual(supported_countries(), ("AT", "CH", "DE"))
 
 
 

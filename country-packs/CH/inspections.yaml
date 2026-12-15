@@ -1,0 +1,69 @@
+# CarAutopsy Switzerland (CH) periodic inspection (MFK / Fahrzeugprüfung), M1.
+# DRAFT (R-CH-001): draft_unverified; never present as verified law.
+#
+# Schedule: Art. 33 VTS (SR 741.41). Per the published intervals, a passenger
+# car is first inspected 5 years after first Inverkehrsetzung (at the latest 6),
+# then 3 years later, then every 2 years. NOTE: the task brief assumed "first
+# after 4 years"; verification on 2026-12-14 corrected this to 5 (max 6) / 3 / 2.
+# The 6-year outer limit is not modelled. The fedlex statute page requires
+# JavaScript and could not be retrieved verbatim; the numeric intervals are
+# corroborated by the zh.ch reference to Art. 33 VTS, the Graubünden
+# Strassenverkehrsamt published intervals and TCS. Retain the VTS text before
+# any verification (owner decision).
+#
+# Cost keys: `defaults.average_cost_eur` keeps the engine core's legacy "_eur"
+# name (scripts/tco_engine.py reads that exact path); its value is CHF, and the
+# mapping declares "currency: CHF" next to it (asserted by the CH adapter).
+# Keys the core does not read carry the true suffix: reinspection_cost_chf.
+country: CH
+name: "Motorfahrzeugkontrolle (MFK), Art. 33 VTS"
+version: "0.1.0-draft"
+currency: CHF
+
+rules:
+  # M1: first after 5 years, then 3, then every 2. The last value repeats.
+  # Taxis, ambulances and veteran vehicles differ and are not modelled.
+  intervals_years: [5, 3, 2]
+  applies_to: ["car", "suv", "van", "pickup"]
+  exemptions: []
+  not_modelled:
+    - "6-year outer limit for the first inspection (spätestens 6 Jahre)"
+    - "keeper-change and out-of-cycle inspections (Art. 34 VTS)"
+
+defaults:
+  # currency: CHF marks that the legacy "_eur" key name below holds CHF; the
+  # CH adapter refuses the pack if the declaration is lost.
+  currency: CHF
+  # PLACEHOLDER assumption (UNSOURCED_DEFAULT), not a retrieved fee. The
+  # official Zürich fee schedule exists (zh.ch Gebührenübersicht) but was not
+  # retrieved within this draft's research budget. Value in CHF.
+  average_cost_eur: 100.00
+  # PLACEHOLDER copied from the AT/DE packs; no Swiss source. Value in CHF.
+  reinspection_cost_chf: 15.00
+
+sources:
+  - id: ch-vts-33
+    name: "VTS Art. 33 (Periodische Prüfungspflicht), fedlex SR 741.41"
+    url: "https://www.fedlex.admin.ch/eli/cc/1995/4425_4425_4425/de#art_33"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    note: "Retrieval attempted 2026-12-14; fedlex serves a JavaScript-only page, statute text NOT retained. Intervals 5 (max 6) / 3 / 2 corroborated by ch-zh-mfk, ch-gr-mfk and TCS."
+    licence: "Official law text"
+  - id: ch-zh-mfk
+    name: "Kanton Zürich - Fahrzeugprüfung (MFK); nennt Art. 33 VTS als Grundlage der Prüfungsintervalle"
+    url: "https://www.zh.ch/de/mobilitaet/fahrzeuge-kontrollschilder/fahrzeugpruefungen.html"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    licence: "Public / Official"
+  - id: ch-gr-mfk
+    name: "Kanton Graubünden Strassenverkehrsamt - Prüfungsintervalle (corroboration only: erstmals fünf, spätestens sechs Jahre, dann drei, dann alle zwei)"
+    url: "https://www.gr.ch/DE/institutionen/verwaltung/djsg/stva/pruefungen/Seiten/Pruefungsintervalle.aspx"
+    retrieved: "2026-12-14"
+    status: draft_unverified
+    note: "Official cantonal source outside the Zürich default; cited only to corroborate the numeric intervals, not as a Zürich rule."
+    licence: "Public / Official"
+
+provenance:
+  rules.intervals_years: {class: STATUTORY, source_id: ch-vts-33, observed: "2026-12-14"}
+  defaults.average_cost_eur: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}
+  defaults.reinspection_cost_chf: {class: UNSOURCED_DEFAULT, source_id: null, observed: null}

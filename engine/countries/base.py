@@ -84,6 +84,18 @@ class CountryAdapter(ABC):
         list_price_minor = (chosen.get("list_price_minor") or 0) if chosen else None
         return one_off, list_price_minor
 
+    def purchase_cost_components(self, vehicle, taxes):
+        """One-off tax amounts already inside the purchase price (informational).
+
+        The engine core adds ``purchase_costs``' one-off on top of the running
+        costs. A market whose purchase price already contains a one-off tax
+        must not have it added again: such an adapter reports the included
+        amount here and the core surfaces it in the result without adding it
+        to the total. The default is empty, i.e. nothing is included and the
+        one-off tax is added on top (Austria, Germany).
+        """
+        return {}
+
     @abstractmethod
     def validate_config(self, defaults, inspections):
         """Refuse a pack whose non-statutory defaults are missing or invalid."""

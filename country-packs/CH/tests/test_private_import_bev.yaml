@@ -1,0 +1,33 @@
+test_id: "CH-TEST-BEV-PRIVATE-IMPORT-001"
+variant_id: "ch.example.bev.private-import.m1.114kw.2410kg"
+country: CH
+status: draft_unverified
+inputs:
+  first_registration_date: "2026-03-01"
+  vehicle_class: "M1"
+  powertrain: "bev"
+  electric_motor_continuous_power_kw: 114
+  own_weight_kg: 1906
+  max_permissible_mass_kg: 2410
+  annual_mileage_km: 15000
+  ownership_years: 5
+  offer:
+    market: "CH"
+    currency: "CHF"
+    # Private import (ILLUSTRATIVE, UNSOURCED_DEFAULT): the user states the
+    # net import value without taxes; no gross list price is offered.
+    purchase_price_excl_vat_chf: 46253.47
+expected_outputs:
+  # Hand computation from the cited draft formulas (taxes.yaml): an explicit
+  # net import value without taxes makes the 4% Automobilsteuer an ADDED
+  # one-off on top of that net price (private import, paid at the border):
+  # Automobilsteuer = 4% x 46253.47 = 1850.1388 -> 1850.14 CHF (added)
+  purchase_cost_chf: 46253.47
+  automobilsteuer_chf: 1850.14
+  automobilsteuer_added_chf: 1850.14
+  automobilsteuer_included_chf: 0.00  # nothing is included: the tax is added
+  # Zürich: reine Elektrofahrzeuge bezahlen keine Verkehrsabgabe (ch-zh-elektro).
+  annual_verkehrsabgabe_chf: 0.00
+  monthly_verkehrsabgabe_chf: 0.00
+  inspection_interval_years: [5, 3, 2]
+  notes: "Private-import BEV M1: an explicit net import value (purchase_price_excl_vat_chf) makes the Automobilsteuer an added one-off instead of an included component. Zürich canton default; user may change."
