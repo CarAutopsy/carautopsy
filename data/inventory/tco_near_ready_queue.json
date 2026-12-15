@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 417,
+    "total_entries": 419,
     "by_market": {
-      "AT": 189,
-      "DE": 228
+      "AT": 190,
+      "DE": 229
     },
     "by_missing_count": {
-      "1": 322,
+      "1": 324,
       "2": 95
     },
-    "one_field_away": 322,
+    "one_field_away": 324,
     "two_fields_away": 95
   },
   "at_near_ready": [
@@ -971,6 +971,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 9,
       "research_priority": "P1"
     },
@@ -7342,6 +7367,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix2.edrive20-bev-150-kw-204-ps-65-2-kwh-1-gang-fwd.bev",
       "make": "BMW",
       "model": "iX2",
@@ -12065,6 +12115,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 9,
       "research_priority": "P1"
     },
@@ -16990,6 +17065,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "make": "BMW",
+      "model": "iX",
+      "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 9,
       "research_priority": "P1"
     },

@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 194,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1137,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1138,
     "TCO_READY_AT": 100,
-    "TCO_READY_AT_AND_DE": 77,
+    "TCO_READY_AT_AND_DE": 76,
     "TCO_READY_DE": 255
   },
   "tco_ready_by_powertrain": {
-    "BEV": 277,
+    "BEV": 276,
     "HEV": 26,
     "ICE": 2,
     "ICE Diesel": 39,
@@ -4859,12 +4859,16 @@
       "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km"
+      ]
     },
     {
       "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
@@ -13062,7 +13066,7 @@
       "make": "KGM",
       "model": "Actyon",
       "variant": "Standard",
-      "powertrain": "BEV",
+      "powertrain": "HEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -13070,15 +13074,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
