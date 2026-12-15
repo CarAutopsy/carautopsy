@@ -19,9 +19,9 @@ test("one page displays consolidated inventory, segment isolation, and comparato
 
   await page.locator('select[name="make"]').selectOption("BYD");
   await page.getByRole("button", { name: "Apply" }).click();
-  await expect(page.getByRole("heading", { name: /^Atto 3\b/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^ATTO 3\b/i })).toBeVisible();
   await expect(
-    page.locator('details[data-entry-id="byd.atto-3.ev-design.bev"]'),
+    page.locator('details[data-entry-id="byd.atto-3.design.fwd.bev"]'),
   ).toBeVisible();
 
   await page.goto("/vehicles/tesla.model-3.highland.rwd-60");
