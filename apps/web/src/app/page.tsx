@@ -6,7 +6,7 @@ import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
 
 type PriceReference = { id: number | null; value: number; basis: string | null; date: string | null; vat_status: string | null };
-type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null; references?: PriceReference[] };
+type Price = { prefill: number | null; ambiguous: boolean; candidates: number[]; note: string; tier: string | null; basis: string | null; date: string | null; source_market?: string | null; references?: PriceReference[] };
 type ReferenceProfile = { case: string; gross_price_eur: number; own_weight_kg: number; maximum_mass_kg: number; continuous_power_kw: number; consumption_kwh_100km: number };
 type Selector = { commercial: string; verified_eligible: number };
 type MarketView = { price: Price; selector: Selector | null };
@@ -194,13 +194,13 @@ export default function Calculator() {
         <Win id="money" title="Purchase, depreciation and financing" icon="💶" accent="green">
         <fieldset><legend className="sr-only">Purchase, depreciation and financing</legend>
           <div className="grid">
-            <label>Gross purchase price (EUR) <span className={origin("price", "") === "missing" ? "missing" : "tag"}>{origin("price", "")}</span><input name="gross_price_eur" value={price} onChange={(e) => { touch("price"); setPrice(e.target.value); }} /></label>
+            <label>Gross purchase price (EUR) <span className={origin("price", "") === "missing" ? "missing" : "tag"}>{origin("price", "")}</span>{m?.price?.basis === "bdp" && (<><span className="badge bdp-badge" data-testid="bdp-badge" tabIndex={0} aria-describedby="bdp-tooltip">BDP</span><span id="bdp-tooltip" role="tooltip" className="bdp-tooltip" data-testid="bdp-tooltip">{`Best deterministic price: no Austrian list price is published for this variant, so the ${m.price.source_market === "IT" ? "Italian" : "German"} list price dated ${m.price.date} is used. Austrian taxes and fees may differ.`}</span></>)}<input name="gross_price_eur" value={price} onChange={(e) => { touch("price"); setPrice(e.target.value); }} /></label>
             <label>Residual value after the period (% of price)<input name="residual_pct" value={residual} onChange={(e) => setResidual(e.target.value)} /></label>
             <div><div className="tag">Financing</div><div className="seg"><button type="button" aria-pressed={fin === "cash"} onClick={() => setFin("cash")}>Cash</button><button type="button" aria-pressed={fin === "loan"} onClick={() => setFin("loan")}>Loan</button></div></div>
             {fin === "loan" && <><label>Down payment (EUR)<input name="down_payment_eur" value={down} onChange={(e) => setDown(e.target.value)} /></label><label>Nominal rate (% p.a.)<input name="rate_pct" value={rate} onChange={(e) => setRate(e.target.value)} /></label><label>Term (months)<input name="term_months" value={term} onChange={(e) => setTerm(e.target.value)} /></label></>}
           </div>
           {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
-          {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.note}.</p>}
+          {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
         </fieldset>
         </Win>
         {cfg?.in_master && <Win id="inputs" title="Vehicle inputs for the engine" icon="⚙️" accent="teal" testid="inputs">

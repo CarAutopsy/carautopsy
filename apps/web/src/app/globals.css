@@ -188,6 +188,9 @@ button { font: inherit; cursor: pointer; }
 .tag { font-size: 12px; color: var(--muted); font-weight: 400; }
 .tag.ok { color: var(--ok); font-weight: 600; }
 .missing { color: var(--missing); font-weight: 600; }
+.badge.bdp-badge { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; background: var(--warn); color: #000; cursor: help; }
+.bdp-tooltip { position: absolute; left: 0; top: 100%; max-width: 260px; padding: 6px 8px; border-radius: 6px; background: var(--win); border: 1px solid var(--line); font-size: 11px; color: var(--text); opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 10; }
+.bdp-badge:hover + .bdp-tooltip, .bdp-badge:focus + .bdp-tooltip { opacity: 1; }
 label .tag, label .missing { font-size: 11px; }
 label.ack { display: block; margin: 14px 0 6px; padding: 12px 14px; border-radius: 8px; font-weight: 500; font-size: 13px;
   border: 1px solid color-mix(in srgb, var(--warn) 60%, transparent); background: color-mix(in srgb, var(--warn) 9%, transparent); }
