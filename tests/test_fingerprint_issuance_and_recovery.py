@@ -591,9 +591,10 @@ class RebuildGatewayAndProductionSafetyTests(FingerprintCase):
             self.assertRegex(cfg["ca_id"], r"^ca\.tmp\.\d{12}$")
 
     def test_production_database_and_csv_remain_untouched(self):
-        # Verify production files on feat/first-drive-web-restoration have not been altered and hold no temp master.
+        # Verify production files on the corrected first-drive base (a6eff93)
+        # have not been altered by this branch, and hold no temporary master.
         diff = subprocess.check_output(
-            ["git", "diff", fingerprint_registry.LIVE_LEDGER_COMMIT, "--",
+            ["git", "diff", "a6eff93afd24ba42b147c59cda74633041ec3858", "--",
              "data/inventory/", "data/master/rosetta_cars.csv", "apps/"],
             cwd=str(ROOT),
             text=True,
