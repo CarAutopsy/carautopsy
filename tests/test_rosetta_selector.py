@@ -319,7 +319,7 @@ class Estimate(unittest.TestCase):
     def test_blocked_item_is_not_estimable(self):
         blocked = next(item for item in self.items if not item["in_master"])
         code, body = http(self.base, "/estimate", dict(self.request(blocked), ca_id=None))
-        self.assertEqual(code, 404)
+        self.assertEqual(code, 400)
         self.assertNotIn("tco", body)
 
 

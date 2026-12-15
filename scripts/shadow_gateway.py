@@ -246,7 +246,7 @@ class Gateway:
         return values, derived, absent
 
     def view(self, side, rows):
-        in_master = side.get("drivetrain") is not None
+        in_master = bool(rows)
         values, derived, absent = self.derived_inputs(side)
         # R-UI-020a: display-only normalization for XPeng
         make = side["make"]
@@ -318,13 +318,15 @@ class Gateway:
 
     # -- estimating
     def resolve_ca_id(self, value):
-        """Resolve a permanent ca_id from a ca_id or an inventory_config_id.
+        """Resolve one identifier to a permanent ca_id.
 
-        The selector and the engine are keyed on the permanent ca_id; the UI and
-        older callers may hand us an inventory_config_id. Never invent an id: an
-        unknown value resolves to None and the estimate is refused.
+        A value may be a permanent ca_id or an inventory_config_id. Unknown or
+        malformed values resolve to None; the caller decides the client error.
         """
-        if value in (None, ""):
+        if not isinstance(value, str):
+            return None
+        value = value.strip()
+        if not value:
             return None
         if value in self.side["configs"]:
             return value
@@ -335,7 +337,21 @@ class Gateway:
 
     def estimate(self, req):
         self.integrity()
-        ca = self.resolve_ca_id(req.get("ca_id") if req.get("ca_id") is not None else req.get("inventory_config_id"))
+        raw_ca = req.get("ca_id")
+        raw_inventory = req.get("inventory_config_id")
+        resolved_ca = self.resolve_ca_id(raw_ca) if raw_ca is not None else None
+        resolved_inventory = self.resolve_ca_id(raw_inventory) if raw_inventory is not None else None
+        if raw_ca is not None and resolved_ca is None:
+            raise Refused(400 if not isinstance(raw_ca, str) or not str(raw_ca).strip() else 404,
+                          "malformed or unknown ca_id")
+        if raw_inventory is not None and resolved_inventory is None:
+            raise Refused(400 if not isinstance(raw_inventory, str) or not str(raw_inventory).strip() else 404,
+                          "malformed or unknown inventory_config_id")
+        if resolved_ca is not None and resolved_inventory is not None and resolved_ca != resolved_inventory:
+            raise Refused(409, "ca_id and inventory_config_id resolve to different configurations")
+        ca = resolved_ca if resolved_ca is not None else resolved_inventory
+        if ca is None:
+            raise Refused(400, "ca_id or inventory_config_id is required")
         market = str(req.get("market", "")).upper()
         side = self.side["configs"].get(ca)
         if side is None:
@@ -891,24 +907,11 @@ class RosettaGateway(Gateway):
         items += [self.view(side, {}) for side in self.side["omitted_no_drivetrain"]]
         for item in items:
             item.pop("_legacy_name", None)
-        # One item per car: two ledger rows can describe the same car (the same make, model, year, variant and drive).
-        # Keep the one the master accepted, then one with a price, then more stated values; the other is recorded as folded.
-        groups = {}
-        for item in sorted(items, key=lambda i: i["inventory_config_id"]):
-            groups.setdefault(self._key(item), []).append(item)
+        # ROSETTA mode lists every catalogue row under its own permanent ca_id; no
+        # automatic folding or duplicate suppression is applied here (shadow mode
+        # keeps its own deduplication in Gateway.listing).
         self.folded = {}
-        out = []
-        for group in groups.values():
-            def score(item):
-                price = item["markets"]["AT"]["price"]["prefill"]
-                return (bool(item.get("in_master")), price is not None,
-                        sum(1 for v in (item.get("values") or {}).values() if v is not None))
-            keep = max(group, key=score)
-            out.append(keep)
-            for item in group:
-                if item is not keep:
-                    self.folded[item["inventory_config_id"]] = keep["inventory_config_id"]
-        return sorted(out, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
+        return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
 
     def health(self):
         body = super().health()
