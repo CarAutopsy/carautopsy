@@ -155,9 +155,13 @@ class Gateway:
                 note = (f"{label}, from the research ledger" + (f" ({newest}, the newest source)" if newest else "")
                         + (f", dated {when[-1]}" if when else ", undated") + "; unverified, not a quotation or availability"
                         + (f"; other ledger value{'s' if len(others) > 1 else ''}: {', '.join(f'{v:g}' for v in others)}" if others else ""))
+            # R-INT-045: a bdp prefill carries the market its price came from (source_market), so the
+            # web BDP badge can show "closest market" instead of implying an Austrian list price.
+            smarket = next((o.get("source_market") for o in picked
+                            if o["price_value"] == chosen and o.get("source_market")), None)
             return {"prefill": chosen, "ambiguous": chosen is None, "candidates": values, "tier": tier, "references": references,
                     "basis": sorted({o["price_basis"] for o in picked})[0], "date": when[-1] if when else None,
-                    "source": newest, "note": note}
+                    "source": newest, "source_market": smarket, "note": note}
         hist = sorted((o for o in obs if is_hist(o) and o.get("price_date")), key=lambda o: o["price_date"])
         if hist:
             last = hist[-1]
@@ -166,7 +170,7 @@ class Gateway:
         else:
             note = "the ledger holds no EUR price observation for this vehicle in this market: enter the price yourself"
         return {"prefill": None, "ambiguous": False, "candidates": [], "tier": None, "basis": None, "date": None, "references": references,
-                "note": note}
+                "source_market": None, "note": note}
 
     # Owner decision 2026-12-12: when the ledger has no Austrian statutory own weight but has a curb weight, prefill
     # own weight = curb weight - 75 kg (driver allowance), clearly labelled as derived and unverified; the user edits it if
@@ -773,10 +777,14 @@ class RosettaGateway(Gateway):
             if price is None:
                 continue
             source = row.get(f"{market.lower()}_price_source") or ""
+            basis = row.get(f"{market.lower()}_price_basis") or ""
+            # R-INT-045: a bdp price names its source market in the CSV label ("bdp DE" / "bdp IT").
+            sm = re.search(r"\b(DE|IT)\b", row.get(f"{market.lower()}_price_label") or "") if basis == "bdp" else None
             observations.append({"id": f"rosetta:{market}:{row['ca_id']}", "market": market, "price_value": price,
-                                 "currency": "EUR", "price_basis": row.get(f"{market.lower()}_price_basis") or "",
+                                 "currency": "EUR", "price_basis": basis,
                                  "price_date": row.get(f"{market.lower()}_price_date") or "", "vat_status": None,
                                  "kind": "historical" if section == "used" else "list_price_observation",
+                                 "source_market": sm.group(1) if sm else None,
                                  "source_ids_json": json.dumps([source] if source else [])})
         missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
         return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
