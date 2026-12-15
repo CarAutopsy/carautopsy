@@ -103,37 +103,74 @@ body {
 
 /* ── desktop and windows ─────────────────────────────── */
 .desk { max-width: 1180px; margin: 0 auto; padding: 22px 18px 120px; }
-.hero { position: relative; z-index: 0; min-height: 300px; }
-.hero::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(ellipse 55% 70% at 28% 45%, color-mix(in srgb, var(--bg) 72%, transparent) 0%, transparent 72%);
-}
-.hero h1 { position: relative; z-index: 2; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; margin: 18px 0 4px; color: var(--text); }
-.hero .tag { position: relative; z-index: 2; margin: 0 0 18px; }
-
-/* decorative hero scene: absolutely positioned, never affects layout.
-   The 12px bottom gap keeps the lift base and wheels clear of the Vehicle
-   panel; the svg box itself is never taller than the hero. */
-.hero-autopsy {
-  position: absolute; top: 0; left: 0; right: 0;
-  height: calc(100% - 12px); width: 100%;
-  pointer-events: none; z-index: 1; overflow: visible;
-}
-@media (max-width: 720px) { .hero { min-height: 180px; } }
-.ha-draw { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: ha-draw-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-@keyframes ha-draw-in { to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .ha-draw { animation: none; stroke-dashoffset: 0; }
-}
+.hero { position: relative; z-index: 0; }
+.hero h1 { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 4.5vw, 44px); line-height: 1.1; margin: 18px 0 4px; color: var(--text); }
+.hero .tag { position: relative; z-index: 1; margin: 0 0 18px; }
 
 .windows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
 @media (max-width: 860px) { .windows { grid-template-columns: 1fr; } }
 
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .win {
-  position: relative; border-radius: var(--radius); background: var(--win); border: 1px solid var(--line); box-shadow: var(--shadow);
-  overflow: hidden; animation: pop-in 0.35s ease-out both; margin-top: 18px;
+  position: relative; z-index: 0; border-radius: var(--radius); background: var(--win);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 15%, transparent), var(--shadow);
+  overflow: visible; animation: pop-in 0.35s ease-out both; margin-top: 18px;
+  transition: border-color .2s ease, box-shadow .2s ease, border-width .2s ease;
 }
 .windows .win { margin-top: 0; }
+.titlebar { border-radius: var(--radius) var(--radius) 0 0; }
+/* keep panel content above the LED-strip overlay */
+.win > * { position: relative; z-index: 1; }
+
+/* LED strip: idle = 1px accent border + soft glow; highlighted = 2px animated conic border + running light + pulse */
+.win::before {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px;
+  background: conic-gradient(from var(--angle),
+    color-mix(in srgb, var(--accent) 12%, transparent) 0deg,
+    color-mix(in srgb, var(--accent) 100%, #ffffff) 30deg,
+    var(--accent) 55deg,
+    color-mix(in srgb, var(--accent) 100%, #ffffff) 80deg,
+    color-mix(in srgb, var(--accent) 12%, transparent) 120deg,
+    color-mix(in srgb, var(--accent) 12%, transparent) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none; z-index: 0;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.win:hover, .win:focus-within {
+  /* width stays 1px (no layout shift); the ::before ring draws the LED strip */
+  border-color: transparent;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent),
+              0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
+              var(--shadow);
+}
+.win:hover::before, .win:focus-within::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .win:hover, .win:focus-within { animation: led-pulse 2.5s ease-in-out infinite; }
+  .win:hover::before, .win:focus-within::before { animation: led-run 4s linear infinite; }
+}
+@keyframes led-run { to { --angle: 360deg; } }
+@keyframes led-pulse {
+  0%, 100% {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent),
+                0 0 28px color-mix(in srgb, var(--accent) 22%, transparent),
+                var(--shadow);
+  }
+  50% {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent),
+                0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
+                var(--shadow);
+  }
+}
 .win.wide { grid-column: 1 / -1; }
 .win.maxed { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
 .win.minimised { opacity: 0.9; }
