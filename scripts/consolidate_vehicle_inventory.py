@@ -4514,7 +4514,6 @@ R_INT_038_SPEC = {"unladen_mass_kg": "at_own_weight_kg", "max_permissible_mass_k
                   "wltp_kwh_100km": "wltp_consumption_kwh_100km", "continuous_power_kw": "electric_continuous_power_kw"}
 
 R_INT_038_REJECT = {
-    ("byd.atto-2.standard.bev", "drivetrain"),          # the car is RWD, agent said FWD
     ("kia.ev3.58-3-kwh-earth.bev", "at_list_price_eur"),  # price of the 81.4 kWh Long Range
     ("kia.ev3.standard.bev", "at_list_price_eur"),        # trim mapping guessed by the agent
 }
@@ -4554,7 +4553,8 @@ def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
                                        for e in c.get("evidence_flags") or []):
             bump("skipped_curated_specs")
             continue
-        # vetting rejections (Claude, 2026-12-14): BYD Atto 2 is rear-wheel drive
+        # vetting rejections (Claude, 2026-12-14); the former BYD Atto 2 drivetrain
+        # rejection was lifted by the owner decision of 2026-12-15 (R-INT-044: FWD)
         if (cid, f) in R_INT_038_REJECT:
             bump("rejected_by_vetting")
             continue
@@ -4607,12 +4607,10 @@ def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
     return stats
 
 
-# -- R-INT-039: derived drivetrains, BYD Atto 2 correction, powertrain fixes (owner 2026-12-14) --
+# -- R-INT-039: derived drivetrains and powertrain fixes (owner 2026-12-14) --
 # (1) Drivetrain for configs with none (gap only, never overwrite): the e Vitara ALLGRIP-e
 # token is AWD; the single-motor Opel/Peugeot EV rows follow their FWD siblings.
-# (2) The BYD Atto 2 BEV is rear-driven; R-INT-038 rejected the agent's FWD fill, and an
-# existing FWD value is corrected to RWD with the old value recorded in evidence_flags.
-# (3) Powertrain corrections so mislabelled rows leave the BEV lists: the Yaris Cross
+# (2) Powertrain corrections so mislabelled rows leave the BEV lists: the Yaris Cross
 # Teamplayer 1.5L Hybrid is HEV, the Sandero MY26 AT-lineup row is ICE, and any XPeng
 # config tagged EREV in its id/variant is EREV.
 R_INT_039_DRIVETRAIN = {
@@ -4642,7 +4640,7 @@ def _r_int_039_flag(c: dict[str, Any], fl: str) -> None:
 
 
 def r_int_039_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
-    stats = {"drivetrain_filled": 0, "atto2_fwd_to_rwd": 0, "powertrain_corrected": 0}
+    stats = {"drivetrain_filled": 0, "powertrain_corrected": 0}
     by_id = {c["config_id"]: c for c in inventory["configurations"]}
     for cid, (dt, ev) in R_INT_039_DRIVETRAIN.items():
         c = by_id.get(cid)
@@ -4653,15 +4651,8 @@ def r_int_039_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
         c["drivetrain_confidence"] = "derived"
         c["drivetrain_needs_research"] = True
         stats["drivetrain_filled"] += 1
-    for c in inventory["configurations"]:
-        if c["config_id"].startswith("byd.atto-2.") and c.get("drivetrain") == "FWD":
-            c["drivetrain"] = "RWD"
-            c["drivetrain_provenance"] = "derived:R-INT-039:byd-atto-2-rear-driven"
-            c["drivetrain_confidence"] = "derived"
-            c["drivetrain_needs_research"] = True
-            _r_int_039_flag(c, "R-INT-039: drivetrain corrected FWD->RWD "
-                               "(BYD Atto 2 is rear-driven; R-INT-038 rejected the agent FWD)")
-            stats["atto2_fwd_to_rwd"] += 1
+    # The former BYD Atto 2 FWD->RWD correction was removed: owner decision 2026-12-15
+    # (R-INT-044) states the car is front-wheel drive, sourced from the official BYD site.
     for cid, (pt, ev) in R_INT_039_POWERTRAIN.items():
         c = by_id.get(cid)
         if c is None or c.get("powertrain") == pt:
@@ -4953,6 +4944,39 @@ def r_int_042_integrate(inventory: dict[str, Any],
     key = tag.lower().replace("-", "_")
     inventory["summary"][key] = {"present": True, **stats}
     print(tag, "research fills:", stats)
+    return stats
+
+
+# -- R-INT-044: BYD Atto 2 is front-wheel drive (owner decision 2026-12-15) --------------
+# Owner decision 2026-12-15 based on the official BYD source ("Front-wheel drive"):
+# every byd.atto-2.* config gets drivetrain FWD with official confidence and no research
+# flag. This supersedes the earlier RWD assumption (the R-INT-039 FWD->RWD correction,
+# now removed, and the R-INT-038 vetting rejection of the agent FWD fill, now lifted).
+# Runs last so it overwrites whatever earlier passes recorded.
+R_INT_044_SOURCE_URL = "https://www.byd.com/sg/car/atto2"
+R_INT_044_FLAG = ("R-INT-044: owner decision 2026-12-15 - BYD Atto 2 is front-wheel drive "
+                  "(official BYD source states 'Front-wheel drive', " + R_INT_044_SOURCE_URL + "); "
+                  "supersedes the earlier RWD assumption (R-INT-039 FWD->RWD correction, removed)")
+
+
+def r_int_044_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"drivetrain_set": 0}
+    for c in inventory["configurations"]:
+        if not c["config_id"].startswith("byd.atto-2."):
+            continue
+        c["drivetrain"] = "FWD"
+        c["drivetrain_provenance"] = "official:R-INT-044:" + R_INT_044_SOURCE_URL
+        c["drivetrain_confidence"] = "official"
+        c["drivetrain_needs_research"] = False
+        nrf = c.get("needs_research_fields") or []
+        if "drivetrain" in nrf:
+            nrf.remove("drivetrain")
+        ef = c.setdefault("evidence_flags", [])
+        if R_INT_044_FLAG not in ef:
+            ef.append(R_INT_044_FLAG)
+        stats["drivetrain_set"] += 1
+    inventory["summary"]["r_int_044"] = {"present": True, **stats}
+    print("R-INT-044 BYD Atto 2 FWD:", stats)
     return stats
 
 
@@ -7003,8 +7027,8 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-038: one-pass gap fill from vetted agent research (labelled, needs_research).
     r_int_038_integrate(inventory)
 
-    # R-INT-039: derived drivetrains for gap configs, BYD Atto 2 FWD->RWD correction and
-    # powertrain fixes (HEV/ICE/EREV) so mislabelled rows leave the BEV lists.
+    # R-INT-039: derived drivetrains for gap configs and powertrain fixes (HEV/ICE/EREV)
+    # so mislabelled rows leave the BEV lists.
     r_int_039_integrate(inventory)
 
     # R-INT-040: derived drivetrain (FWD, gap only) for the Fiat 600e aggregate BEV row, and the
@@ -7023,6 +7047,10 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # R-INT-043: 14 more vetted AT list prices through the same gap-only integration.
     # Runs after R-INT-042.
     r_int_042_integrate(inventory, "r_int_043_research_fills.json", "R-INT-043")
+
+    # R-INT-044: owner decision 2026-12-15 - every BYD Atto 2 config is front-wheel drive
+    # (official source), official confidence and no research flag. Runs last.
+    r_int_044_integrate(inventory)
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

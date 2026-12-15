@@ -68,7 +68,8 @@ class RInt040(unittest.TestCase):
         # the R-INT-038 sibling fills and the R-INT-039 drivetrains are unchanged
         self.assertEqual(by_id["fiat.600e.600-elektro-pop.bev"]["drivetrain"], "FWD")
         self.assertTrue(by_id["fiat.600e.600-elektro-pop.bev"]["drivetrain_provenance"].startswith("agent_research:R-INT-038:"))
-        self.assertEqual(by_id["byd.atto-2.active.bev"]["drivetrain"], "RWD")
+        # R-INT-044 (owner decision 2026-12-15): BYD Atto 2 is front-wheel drive
+        self.assertEqual(by_id["byd.atto-2.active.bev"]["drivetrain"], "FWD")
 
 
 if __name__ == "__main__":
