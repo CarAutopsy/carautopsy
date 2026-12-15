@@ -1044,6 +1044,25 @@ def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
 
 
 # ------------------------------------------------------------------ main
+def read_inventory(path: Path) -> tuple[dict, str]:
+    """Include pending ledger additions only in the canonical full inventory."""
+    raw = path.read_bytes()
+    inventory = json.loads(raw.decode("utf-8"))
+    digest = hashlib.sha256(raw)
+    if path.resolve() == INVENTORY.resolve():
+        additions = path.with_name("rosetta_additions.json").read_bytes()
+        digest.update(b"\0" + additions)
+        records = inventory["configurations"]
+        seen = {record["config_id"] for record in records}
+        for record in json.loads(additions)["configurations"]:
+            cid = record["config_id"]
+            if cid in seen:
+                raise index_db.MasterError(f"duplicate ledger addition: {cid}")
+            seen.add(cid)
+            records.append(record)
+    return inventory, digest.hexdigest()
+
+
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Load the ROSETTA master from the research ledger")
     parser.add_argument("--inventory", type=Path, default=INVENTORY)
@@ -1053,9 +1072,8 @@ def main(argv=None) -> None:
     parser.add_argument("--skip-master", action="store_true", help="write the CSV only")
     args = parser.parse_args(argv)
 
-    raw = args.inventory.read_bytes()
-    inventory = json.loads(raw.decode("utf-8"))
-    rows = build_rows(inventory, hashlib.sha256(raw).hexdigest(), registry_path=args.registry,
+    inventory, snapshot = read_inventory(args.inventory)
+    rows = build_rows(inventory, snapshot, registry_path=args.registry,
                       master=args.master if args.master.exists() else None)
     if args.skip_master:
         missing = [row["config_id"] for row in rows if not row.get("ca_id")]
