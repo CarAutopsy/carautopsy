@@ -84,7 +84,7 @@ class Interrupted(Case):
         path = master(self.tmp)
         index_db.mint(path)
         self.assertEqual(self.child(DIE, path).wait(timeout=60), 9)
-        self.assertEqual(index_db.mint(path), "ca.000000000003")
+        self.assertEqual(index_db.mint(path), "ca.v2.000000000003")
 
     def test_missing_or_corrupt_log_fails_closed(self):
         path = master(self.tmp)
@@ -97,7 +97,7 @@ class Interrupted(Case):
             with self.assertRaisesRegex(index_db.MasterError, "corrupt"):
                 operation()
         index_db.restore(manifest, path, minimum_high_water=7)
-        self.assertEqual(index_db.mint(path), "ca.000000000008")
+        self.assertEqual(index_db.mint(path), "ca.v2.000000000008")
         log.unlink()
         for operation in (lambda: index_db.mint(path), lambda: index_db.migrate(path)):
             with self.assertRaisesRegex(index_db.MasterError, "missing"):

@@ -36,6 +36,11 @@ class Case(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, True)
 
+    def db_path(self, name: str = "master.sqlite3") -> Path:
+        path = self.tmp / name
+        index_db.provision_issuer_authority(path, scope="isolated_test")
+        return path
+
 
 class Selection(Case):
     def test_row_count_equals_selected_configs(self):
@@ -62,7 +67,7 @@ class Selection(Case):
             if row["section"] != "used" or not row["at_price_eur"]:
                 continue
             self.assertTrue(row["at_price_date"], f"{row['config_id']}: used AT price without a stated date")
-        path = self.tmp / "used-prices.sqlite3"
+        path = self.db_path("used-prices.sqlite3")
         loader.load_master(self.rows, path)
         conn = index_db.connect(path, readonly=True)
         try:
@@ -72,9 +77,15 @@ class Selection(Case):
         finally:
             conn.close()
 
-    def test_stable_ids_from_config_id(self):
+    def test_stable_ids_from_registry(self):
+        self.assertFalse(hasattr(loader, "ca_id_for"))
+        expected = {
+            entry["current_config_id"]: entry["ca_id"]
+            for entry in index_db._parse_registry_jsonl_rows(loader.DEFAULT_REGISTRY)
+            if entry.get("current_config_id")
+        }
         for row in self.rows:
-            self.assertEqual(row["ca_id"], loader.ca_id_for(row["config_id"]))
+            self.assertEqual(row["ca_id"], expected[row["config_id"]])
             self.assertTrue(row["ca_id"].startswith("ca."))
             self.assertEqual(row["ca_id"], row["ca_id"].lower())
 
@@ -127,7 +138,7 @@ class Determinism(Case):
     def test_master_ids_are_stable_across_loads(self):
         ids = []
         for index in (1, 2):
-            path = self.tmp / f"master{index}.sqlite3"
+            path = self.db_path(f"master{index}.sqlite3")
             stats = loader.load_master(self.rows, path)
             self.assertGreater(stats["loaded"], 0)
             conn = index_db.connect(path, readonly=True)
@@ -141,7 +152,7 @@ class Determinism(Case):
 
 class Master(Case):
     def test_every_schema_valid_row_is_loaded_once(self):
-        path = self.tmp / "master.sqlite3"
+        path = self.db_path("master.sqlite3")
         stats = loader.load_master(self.rows, path)
         self.assertEqual(stats["rows"], len(self.rows))
         self.assertEqual(stats["loaded"] + stats["blocked"] + stats["already_loaded"], len(self.rows))
@@ -165,7 +176,7 @@ class Master(Case):
             conn.close()
 
     def test_second_load_changes_nothing(self):
-        path = self.tmp / "master.sqlite3"
+        path = self.db_path("master.sqlite3")
         loader.load_master(self.rows, path)
         conn = index_db.connect(path, readonly=True)
         try:
@@ -195,7 +206,7 @@ class NoInventedValues(Case):
         cls.loaded = {row["ca_id"]: row for row in cls.rows if not row["blocked_reason"]}
 
     def load(self, name="master.sqlite3"):
-        path = self.tmp / name
+        path = self.db_path(name)
         loader.load_master(self.rows, path)
         return index_db.connect(path, readonly=True), path
 
@@ -277,7 +288,7 @@ class StatedPrecisionOnly(Case):
         inventory = json.loads(json.dumps(self.INVENTORY))
         inventory["configurations"][0]["market_observations"][0]["price_date"] = price_date
         rows = loader.build_rows(inventory, "ab" * 32)
-        path = self.tmp / name
+        path = self.db_path(name)
         stats = loader.load_master(rows, path)
         conn = index_db.connect(path, readonly=True)
         offers = [tuple(item) for item in
@@ -323,7 +334,7 @@ class UsedRowIsNeverAnOffer(Case):
 
     def load(self, inventory, name):
         rows = loader.build_rows(inventory, "ab" * 32)
-        path = self.tmp / name
+        path = self.db_path(name)
         stats = loader.load_master(rows, path)
         conn = index_db.connect(path, readonly=True)
         offers = [tuple(item) for item in
@@ -360,7 +371,7 @@ class ReloadCase(Case):
 
     def setUp(self):
         super().setUp()
-        self.path = self.tmp / "master.sqlite3"
+        self.path = self.db_path("master.sqlite3")
         loader.load_master(self.rows, self.path)
 
     def table_counts(self):
@@ -640,7 +651,7 @@ class ReloadRetiresAndSupersedesOffers(ReloadCase):
 
 class ReloadIsInert(Case):
     def test_reload_leaves_every_table_and_the_issuance_log_unchanged(self):
-        path = self.tmp / "master.sqlite3"
+        path = self.db_path("master.sqlite3")
         loader.load_master(self.rows, path)
         log = path.with_name(path.name + ".issuance")
 

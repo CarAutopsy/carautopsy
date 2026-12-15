@@ -534,11 +534,27 @@ def _refuse_catalog(target: Path) -> Path:
     return target
 
 
-def _require_master(master: Path) -> sqlite3.Connection:
+def _require_master(master: Path, *, mode: str = "public") -> sqlite3.Connection:
     conn = index_db.connect(master, readonly=True)
     if _schema_version(conn) != "2.1.0" or index_db._applied(conn).keys() != dict(index_db._migration_files()).keys():
         conn.close()
         raise ValueError("a migrated v2.1 master is required")
+    mode_val = index_db.master_mode(conn)
+    if mode != "internal" and mode_val == "shadow":
+        conn.close()
+        raise ValueError("shadow master cannot produce public or permanent exports")
+    if mode != "internal" and conn.execute(
+            "SELECT 1 FROM vehicle_config WHERE ca_id GLOB 'ca.tmp.*' LIMIT 1").fetchone():
+        conn.close()
+        raise ValueError("temporary ca.tmp.* identifiers cannot enter permanent exports")
+    if mode_val == "production" and conn.execute(
+            "SELECT 1 FROM vehicle_config WHERE ca_id GLOB 'ca.tmp.*' LIMIT 1").fetchone():
+        conn.close()
+        raise ValueError("temporary ca.tmp.* identifiers are prohibited in a production master")
+    if mode_val == "shadow" and conn.execute(
+            "SELECT 1 FROM vehicle_config WHERE ca_id NOT GLOB 'ca.tmp.*' LIMIT 1").fetchone():
+        conn.close()
+        raise ValueError("shadow master must contain only ca.tmp.* identifiers")
     conn.execute("BEGIN")  # one consistent view for the whole export
     return conn
 
@@ -554,7 +570,7 @@ def build_v21(master: Path, out_dir: Path, *, mode: str, as_of: date,
         raise ValueError("LOCAL_ONLY evidence is internal only")
     out_dir = _refuse_catalog(out_dir)
     files, reasons = {}, {}
-    conn = _require_master(master)
+    conn = _require_master(master, mode=mode)
     try:
         for row, market, record, reason in _records(conn, mode, allow_local_only, as_of):
             if record is None:
@@ -725,7 +741,7 @@ def _build_selector(master, index_path, as_of, mode, allow_internal, allow_local
     index_db._guard(index_path)  # never over a research inventory
     if index_path.exists() and not _is_selector(index_path):
         raise ValueError("refusing to replace a file that is not a selector index")
-    conn = _require_master(master)
+    conn = _require_master(master, mode=mode)
     try:
         rows = []
         synthetic_results = []

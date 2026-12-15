@@ -57,7 +57,7 @@ class Migration(Case):
     def test_at1_lossless_idempotent_and_verified(self):
         path = self.legacy()
         before = self.counts(path)
-        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5, 6, 7])
         self.assertEqual(index_db.migrate(path), [])
         self.assertEqual(self.counts(path), before)
         conn = self.open(path)
@@ -147,7 +147,7 @@ class UnknownStart(Case):
     def test_every_row_reference_and_history_entry_survives(self):
         path, active = self.before_0003()
         objects, rows, history = self.dump(path)
-        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6, 7])
         after_objects, after_rows, after_history = self.dump(path)
         self.assertLessEqual(set(objects), set(after_objects))
         for table, values in rows.items():  # 0004 only appends defaulted columns
@@ -204,7 +204,7 @@ class UnknownStart(Case):
         objects, rows, history = self.dump(path)
         self.assertEqual((objects, history), (state[0], state[2]))
         self.assertEqual(rows["vehicle_config"], state[1]["vehicle_config"])
-        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6, 7])
         self.assertNotEqual(index_db.mint(path), issued)
 
 
@@ -272,7 +272,7 @@ class Identity(Case):
         conn = self.open(path)
         top = index_db.high_water(conn)
         conn.close()
-        self.assertEqual(index_db.mint(path), f"ca.{top + 2:012d}")
+        self.assertEqual(index_db.mint(path), f"ca.v2.{top + 2:012d}")
 
     def test_restore_fails_closed(self):
         path = master(self.tmp)
@@ -286,7 +286,7 @@ class Identity(Case):
         with self.assertRaisesRegex(index_db.MasterError, "minimum_high_water"):
             index_db.restore(manifest, path)
         index_db.restore(manifest, path, minimum_high_water=50)
-        self.assertEqual(index_db.mint(path), "ca.000000000051")
+        self.assertEqual(index_db.mint(path), "ca.v2.000000000051")
         data = manifest.parent / json.loads(manifest.read_text())["database"]
         data.write_bytes(data.read_bytes() + b"x")
         with self.assertRaisesRegex(index_db.MasterError, "digest"):
@@ -498,10 +498,21 @@ class Boundaries(Case):
     def test_at12_synthetic_only_and_databases_untracked(self):
         tracked = subprocess.run(["git", "ls-files", "data/master", "data/index"], cwd=ROOT, capture_output=True,
                                  text=True, check=True).stdout
-        # ROSETTA (#398) commits its text projections; no database file may be tracked.
-        allowed = {"data/master/rosetta_cars.csv", "data/master/rosetta_compare.md"}
+        # ROSETTA (#398) and FINGERPRINT commit text/JSON projections; no database file may be tracked.
+        allowed = {
+            "data/master/rosetta_cars.csv",
+            "data/master/rosetta_compare.md",
+            "data/master/ca_id_registry.jsonl",
+            "data/master/fingerprint_identity_manifest.json",
+        }
         self.assertEqual([p for p in tracked.split() if p not in allowed], [])
-        for path in ("data/master/carautopsy_master.sqlite3", "data/index/carautopsy_index.sqlite3"):
+        for path in (
+            "data/master/carautopsy_master.sqlite3",
+            "data/master/carautopsy_master.sqlite3.issuance",
+            "data/master/carautopsy_master.sqlite3.bindings.jsonl",
+            "data/master/carautopsy_master.sqlite3.issuer_authority.json",
+            "data/index/carautopsy_index.sqlite3",
+        ):
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT).returncode, 0, path)
         conn = sqlite3.connect(self.inventory)
         self.assertEqual([r[0] for r in conn.execute("SELECT DISTINCT make FROM configurations")], ["test"])

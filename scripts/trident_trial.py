@@ -193,6 +193,7 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     (art / "synthetic" / "control.txt").write_text("SYNTHETIC CONTROL - not a real source\n", encoding="utf-8")
     master = work / "shadow.sqlite3"
     index_db.migrate(master)
+    index_db.provision_issuer_authority(master, scope="isolated_test")
     ca_id = index_db.mint(master)
     conn = index_db.connect(master)
     try:

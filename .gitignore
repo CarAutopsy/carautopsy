@@ -53,9 +53,19 @@ fix.py
 reports/
 
 # Canonical master and disposable index: never committed (#357)
-# The ROSETTA master CSV is the committed projection; its database is not.
+# The ROSETTA master CSV, permanent CA ID registry JSONL, and FINGERPRINT
+# manifest are committed deterministic projections; databases, sidecars,
+# bindings journals, issuer authority files, locks, and backups are not.
 data/master/*
 !data/master/rosetta_cars.csv
+!data/master/ca_id_registry.jsonl
+!data/master/fingerprint_identity_manifest.json
+data/master/*.sqlite3*
+data/master/*.issuance
+data/master/*.bindings.jsonl
+data/master/*.issuer_authority.json
+data/master/*.lock
+data/master/backups/
 data/index/
 
 # WO-1d: local evidence artifacts (hashes go in the register, bytes stay local)

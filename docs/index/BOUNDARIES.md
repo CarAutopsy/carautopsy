@@ -141,3 +141,31 @@ none implies another.
   synthetic outcome lives in `synthetic_gate_result`. The synthetic gate refuses the real register.
 * `current_selector_row` rebuilds at consumption and raises on a stale or synthetic projection.
 * `exact_identity` requires an accepted identifier valid on the date, with an edition, that no other configuration also claims.
+
+## OPERATION FINGERPRINT (R-IDENTITY-002): permanent identity registry and issuer trust boundary
+
+### Identifier namespaces and isolation
+
+- **Grandfathered permanent IDs (`ca.<12-hex>`):** The 476 active ROSETTA BEV configurations (`grandfathered_active`) and 6 historical/retired ROSETTA configurations (`retired_historical`) recovered from `rosetta_cars.csv` git history keep their original `ca_id`s unchanged.
+- **New permanent IDs (`ca.v2.<12-dec>`):** Issued sequentially by `scripts/index_db.py:mint()` ONLY through the designated production issuer and recorded in `ca_issuance` plus `ca_identity_bindings`. Existing configurations resolve to their existing `ca_id` even when an authorized naming correction (`rename_binding`) updates `config_id`.
+- **Reserved non-reusable pools:** Unissued legacy `merged_from` hashes (`reserved_legacy_do_not_reuse`, `282` non-overlapping hashes; historical overlap `ca.fa921c1d222a` preserved once as `retired_historical`) and published shadow IDs (`reserved_shadow_leaked`, `69` entries) are permanently registered so they can never be minted or activated as active configurations.
+- **Ephemeral shadow IDs (`ca.tmp.<12-dec>`):** Shadow builds use `index_db.init_shadow()` + `mint_ephemeral()` against disposable databases (`master_mode = 'shadow'`) with zero access to permanent issuance sidecars or issuer authority. Production constraints (`0007_fingerprint_ca_issuance.sql`) and public exporters (`build_canonical_index.py`) reject `ca.tmp.*` fail-closed.
+
+### Production issuer authorization and trust boundary
+
+- **Designated production issuer host:** `architekt-vm-01` (no second host or pull-request environment may hold `policy_scope = 'production'`).
+- **Machine-local authority artifact:** `<master>.issuer_authority.json` is never committed to git and must remain a regular non-symlink file owned by the service UID with POSIX permissions `0o600` binding:
+  - `policy_scope` (`production` for `data/master/`, or `isolated_test` strictly outside `data/master/`)
+  - `designated_host` (`socket.gethostname()`)
+  - `machine_id_sha256` (SHA-256 of OS machine identity, e.g. `/etc/machine-id`; raw machine ID is never logged or committed)
+  - `authorized_uid` and `authorized_user`
+  - `master_path_realpath` (canonical resolved DB path, preventing copied-authority replay against a different path)
+- **Trust-boundary limitations:** An adversary with local `root` access (or full physical VM clone + hostname/machine-id duplication + filesystem access as the service UID) could forge local OS checks. This boundary defends against accidental multi-host issuance, CI/PR jobs minting production IDs, world-readable key leakage, copied authority files across paths/machines, and unauthorized unprovisioned scripts. Cross-process exclusion uses SQLite `ops`/`use` locks around the authoritative SQLite store and append-only fsynced sidecars.
+
+### Durable recovery, backup, and rollback
+
+- Every backup (`index_db.backup`) versions the SQLite snapshot (`VACUUM INTO`), `<master>.issuance` high-water fence, and `<master>.bindings.jsonl` binding journal with SHA-256 manifests. Copy `<master>.issuance` and `<master>.bindings.jsonl` off-host alongside every backup.
+- **Restore (`index_db.restore --manifest ... [--bindings-journal ...]`):** Recovers committed post-backup `(seq, ca_id, config_id)` bindings and authorized renames from durable sources (`--bindings-journal`, local `.bindings.jsonl`, or pre-restore DB), burns only genuine uncommitted reservation gaps, and updates `<master>.issuance`.
+- **Fail-closed halt:** If post-backup sequence issuance occurred without recoverable binding records, `restore` burns the ambiguous sequence range and writes `fingerprint_meta['issuance_halted']`, halting all minting and renames until `index_db.recover_bindings --manifest ... --bindings-journal ...` (or `--acknowledge-burned-gaps` for verified empty gaps) completes cleanly.
+- **Registry parity:** SQLite (`ca_issuance` + active `ca_identity_bindings`) on the designated issuer is authoritative; `data/master/ca_id_registry.jsonl` is a derived auditable snapshot verified/repaired only when strictly behind SQLite via `index_db.reconcile_registry`.
+- **Migration `0007` rollback:** There are no down-migrations. Rolling back migration `0007` or a loader cutover restores the verified pre-migration backup (`index_db.restore --db <master> --manifest <pre-0007>.manifest.json`), which burns any post-backup sequences so no issued `ca_id` is ever reissued.
