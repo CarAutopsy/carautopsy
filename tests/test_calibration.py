@@ -55,6 +55,48 @@ class Calibration(unittest.TestCase):
         t = self.scenario(electricity_tariff=0.35)
         self.assertEqual(t['cost_provenance']['energy'], 'USER_ASSUMPTION')
 
+    def test_tariff_nonfinite_rejected_zero_preserved(self):
+        for value in (float('nan'), float('inf'), float('-inf'), -0.35, 'bad'):
+            with self.assertRaisesRegex(ValueError, 'electricity_tariff'):
+                self.scenario(electricity_tariff=value)
+        t = self.scenario(electricity_tariff=0, years=1)
+        self.assertEqual(t['energy_5y_eur'], 0)
+        self.assertEqual(t['cost_provenance']['energy'], 'USER_ASSUMPTION')
+
+    def test_bool_years_and_share_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'years'):
+            api._finance({'years': True})
+        with self.assertRaisesRegex(ValueError, 'phev_electric_share'):
+            self.scenario(phev_electric_share=True)
+        with self.assertRaisesRegex(ValueError, 'discount_rate_bp'):
+            api._finance(dict(type='cash', discount_rate_bp=True, cash_price_cents=2400000,
+                              resale_cents=1200000, operating_cents=1))
+        with self.assertRaisesRegex(ValueError, 'term_months'):
+            api._finance(dict(type='loan', nominal_rate_bp=450, term_months=True, down_payment_cents=0,
+                              cash_price_cents=2400000, resale_cents=1200000, operating_cents=1))
+
+    def test_insurance_dates_not_silently_ignored_at_api(self):
+        # The current AT BEV model counts whole ownership months from the onset
+        # date (no insurance-interval proration); the customer API must refuse
+        # the keys rather than accept and ignore them.
+        with self.assertRaisesRegex(ValueError, 'insurance'):
+            self.scenario(years=1, ownership_start='2026-01-01',
+                          insurance_start='2026-04-20', insurance_end='2026-04-30')
+        with self.assertRaisesRegex(ValueError, 'insurance'):
+            api._finance(dict(type='cash', insurance_start='2026-04-20',
+                              cash_price_cents=2400000, resale_cents=1200000, operating_cents=1))
+
+    def test_full_year_motor_tax_is_153_not_153_43(self):
+        # Regression guard for the EUR 153.00 vs EUR 153.43 discrepancy seen
+        # against the retired daily-proration build: twelve whole ownership
+        # months at EUR 12.75 are exactly EUR 153.00, with no extra day unit.
+        self.v['registration']['first_registration_date'] = '2023-01-01'
+        for start in ('2025-04-01', '2026-01-15'):
+            t = self.scenario(ownership_start=start, years=1)
+            self.assertEqual(t['motor_tax_horizon_eur'], 153.00)
+            self.assertNotEqual(t['motor_tax_horizon_eur'], 153.43)
+        self.assertEqual(self.scenario(ownership_start='2025-03-15', years=1)['motor_tax_horizon_eur'], 140.25)
+
     def test_bad_distance(self):
         for value in (0, -1, 10000.5, None, False, 'bad'):
             with self.assertRaisesRegex(ValueError, 'annual_km'):

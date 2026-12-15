@@ -206,7 +206,13 @@ def calculate_tco(
     if electricity_tariff is not None:
         if isinstance(electricity_tariff, bool):
             raise ValueError('electricity_tariff must be a number, not a boolean')
-        d = {**d, 'electricity': {**d['electricity'], 'default_tariff_eur_kwh': float(electricity_tariff)}}
+        try:
+            tariff_value = float(electricity_tariff)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError('electricity_tariff must be a number') from exc
+        if not math.isfinite(tariff_value):
+            raise ValueError('electricity_tariff must be a finite number')
+        d = {**d, 'electricity': {**d['electricity'], 'default_tariff_eur_kwh': tariff_value}}
         adapter.validate_config(d, i)
     identity = calc_v.get("identity") or {}
     pt = identity.get("powertrain")

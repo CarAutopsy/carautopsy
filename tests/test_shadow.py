@@ -566,6 +566,16 @@ class GatewayTests(Base):
         b, doc = self._summary(None)
         self.assertIn("EUR 0.3/kWh", doc); self.assertNotIn("Nominal interest rate", doc)
 
+    def test_boolean_tariff_and_financing_inputs_refused(self):
+        body = self.request(scenario={"registration_date": "2026-12-15", "ownership_start": "2026-12-15",
+                                       "annual_km": 15000, "years": 4, "electricity_tariff": True})
+        code, b = http(self.base, "/estimate", body)
+        self.assertEqual(code, 422); self.assertIn("boolean", b["error"])
+        for finance in ({"type": "cash", "residual_pct": True},
+                        {"type": "loan", "residual_pct": 50, "rate_pct": 4.5, "term_months": True}):
+            code, b = http(self.base, "/estimate", self.request(finance=finance))
+            self.assertEqual(code, 422, b); self.assertIn("boolean", b["error"])
+
     def test_customer_summary_and_receipt_are_separate(self):
         code, b = http(self.base, "/estimate", self.request())
         self.assertEqual(code, 200); self.assertNotEqual(b["report_sha256"], b["receipt_sha256"])

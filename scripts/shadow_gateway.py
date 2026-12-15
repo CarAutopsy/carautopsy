@@ -382,11 +382,16 @@ class Gateway:
             annual = sc.get("annual_km", 15000)
             if isinstance(annual, bool) or not float(annual).is_integer():
                 raise ValueError("invalid annual distance")
+            if isinstance(sc.get("years", 4), bool):
+                raise ValueError("invalid ownership years")
             scenario = {"registration_date": reg, "ownership_start": start, "annual_km": int(annual), "years": int(sc.get("years", 4))}
             if sc.get("electricity_tariff") not in (None, ""):
                 if isinstance(sc["electricity_tariff"], bool):
                     raise Refused(422, "electricity tariff must be a number, not a boolean")
-                scenario["electricity_tariff"] = float(sc["electricity_tariff"])
+                tariff_value = float(sc["electricity_tariff"])
+                if not math.isfinite(tariff_value) or tariff_value < 0:
+                    raise Refused(422, "electricity tariff must be a finite, non-negative number")
+                scenario["electricity_tariff"] = tariff_value
         except (TypeError, ValueError):
             raise Refused(422, "inputs must be numbers and dates must be YYYY-MM-DD")
         fin = self.finance(req.get("finance"))
@@ -564,12 +569,16 @@ class Gateway:
         raw = dict(raw or {"type": "cash", "residual_pct": 50})
         kind = str(raw.get("type", "cash")).lower()
         try:
+            if isinstance(raw.get("residual_pct", 50), bool):
+                raise Refused(422, "financing inputs must be numbers, not booleans")
             if kind == "cash":
                 out = {"type": "cash", "residual_pct": float(raw.get("residual_pct", 50))}
             elif kind == "loan":
                 rate = raw.get("rate_pct")
                 if isinstance(rate, bool) or rate is None or not 0 <= float(rate) <= 1000:
                     raise Refused(422, "loan rate is required and must be between 0 and 1000 percent")
+                if isinstance(raw.get("down_payment_eur", 0), bool) or isinstance(raw.get("term_months", 48), bool):
+                    raise Refused(422, "financing inputs must be numbers, not booleans")
                 out = {"type": "loan", "residual_pct": float(raw.get("residual_pct", 50)), "down_payment_cents": int(round(float(raw.get("down_payment_eur", 0)) * 100)),
                        "nominal_rate_bp": int(round(float(rate) * 100)), "term_months": int(raw.get("term_months", 48))}
             else:
