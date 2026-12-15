@@ -204,6 +204,8 @@ def calculate_tco(
     # entries the validator would refuse (#222 Codex finding 2).
     adapter.validate_config(d, i)
     if electricity_tariff is not None:
+        if isinstance(electricity_tariff, bool):
+            raise ValueError('electricity_tariff must be a number, not a boolean')
         d = {**d, 'electricity': {**d['electricity'], 'default_tariff_eur_kwh': float(electricity_tariff)}}
         adapter.validate_config(d, i)
     identity = calc_v.get("identity") or {}

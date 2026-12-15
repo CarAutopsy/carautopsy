@@ -28,7 +28,8 @@ class Calibration(unittest.TestCase):
 
     def test_effective_date(self):
         self.v['registration']['first_registration_date'] = '2023-01-01'
-        for start, months in [('2024-01-01', 0), ('2025-01-01', 9), ('2025-04-01', 12), ('2026-01-01', 12)]:
+        for start, months in [('2024-01-01', 0), ('2025-01-01', 9), ('2025-01-15', 9),
+                              ('2025-04-01', 12), ('2026-01-01', 12)]:
             t = self.scenario(ownership_start=start, years=1)
             self.assertEqual(t['motor_tax_horizon_eur'], months * 12.75)
 
@@ -44,6 +45,15 @@ class Calibration(unittest.TestCase):
                 Gateway.finance({'type': 'loan', 'rate_pct': rate})
         self.assertEqual(Gateway.finance({'type': 'loan', 'rate_pct': 0})['nominal_rate_bp'], 0)
         self.assertEqual(Gateway.finance(None)['type'], 'cash')
+
+    def test_boolean_tariff_rejected(self):
+        with self.assertRaises((ValueError, TypeError)):
+            self.scenario(electricity_tariff=True)
+        with self.assertRaises((ValueError, TypeError)):
+            self.scenario(electricity_tariff=False)
+        # legitimate numeric inputs preserved
+        t = self.scenario(electricity_tariff=0.35)
+        self.assertEqual(t['cost_provenance']['energy'], 'USER_ASSUMPTION')
 
     def test_bad_distance(self):
         for value in (0, -1, 10000.5, None, False, 'bad'):

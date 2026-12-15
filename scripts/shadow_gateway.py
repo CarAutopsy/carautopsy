@@ -384,6 +384,8 @@ class Gateway:
                 raise ValueError("invalid annual distance")
             scenario = {"registration_date": reg, "ownership_start": start, "annual_km": int(annual), "years": int(sc.get("years", 4))}
             if sc.get("electricity_tariff") not in (None, ""):
+                if isinstance(sc["electricity_tariff"], bool):
+                    raise Refused(422, "electricity tariff must be a number, not a boolean")
                 scenario["electricity_tariff"] = float(sc["electricity_tariff"])
         except (TypeError, ValueError):
             raise Refused(422, "inputs must be numbers and dates must be YYYY-MM-DD")

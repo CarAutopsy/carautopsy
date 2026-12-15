@@ -339,9 +339,9 @@ class AustriaAdapter(CountryAdapter):
             return None  # Standard full-horizon monthly calculation.
         if end <= effective:
             return 0
+        # Count ownership-month starts on or after April 1 in [start, end).
+        # The pack supplies a monthly rate, not a daily proration rule.
         months = (end.year - effective.year) * 12 + end.month - effective.month
-        if s.add_months(effective, months) != end:
-            raise ValueError('AT BEV tax pack does not specify partial-month proration across the effective date')
         return motor_monthly(vehicle, taxes) * months
 
     def assert_publishable(self, taxes):
