@@ -60,7 +60,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # change on every consolidator run via ingestion_runs.run_id.
 # Re-pinned 2026-12-15 for R-INT-045 (owner decision: best deterministic price - a current
 # config with no live AT list/ab prefill price takes the closest market's list price, DE
-# first else IT, as its AT price: 362 DE / 0 IT / 644 none; new AT observations carry basis
+# first else IT, as its AT price: 353 DE / 0 IT / 653 none; new AT observations carry basis
 # "bdp", source_market, the source price date, provenance "bdp:R-INT-045:<source>",
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
@@ -95,7 +95,7 @@ INVENTORY = "b9b40293e5651a34adc806df55f235c2cc6bd367f3436eff78a2ac7dcc33f166"  
 # change on every consolidator run via ingestion_runs.run_id.
 # Re-pinned 2026-12-15 for R-INT-045 (owner decision: best deterministic price - a current
 # config with no live AT list/ab prefill price takes the closest market's list price, DE
-# first else IT, as its AT price: 362 DE / 0 IT / 644 none; new AT observations carry basis
+# first else IT, as its AT price: 353 DE / 0 IT / 653 none; new AT observations carry basis
 # "bdp", source_market, the source price date, provenance "bdp:R-INT-045:<source>",
 # confidence "bdp", needs_research; market_observations gains a nullable source_market
 # column); no config_id lost, no real AT price touched, Tesla baseline intact (26). DB
