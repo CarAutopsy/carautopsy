@@ -246,7 +246,7 @@ class Gateway:
         return values, derived, absent
 
     def view(self, side, rows):
-        in_master = side["ca_id"] is not None
+        in_master = bool(rows)
         values, derived, absent = self.derived_inputs(side)
         # R-UI-020a: display-only normalization for XPeng
         make = side["make"]
@@ -317,9 +317,42 @@ class Gateway:
         return {"status": "ok", "kind": "SHADOW GATEWAY", "inventory_sha256": self.side["inventory_sha256"], "engine": engine}
 
     # -- estimating
+    def resolve_ca_id(self, value):
+        """Resolve one identifier to a permanent ca_id.
+
+        A value may be a permanent ca_id or an inventory_config_id. Unknown or
+        malformed values resolve to None; the caller decides the client error.
+        """
+        if not isinstance(value, str):
+            return None
+        value = value.strip()
+        if not value:
+            return None
+        if value in self.side["configs"]:
+            return value
+        for ca, side in self.side["configs"].items():
+            if side.get("inventory_config_id") == value:
+                return ca
+        return None
+
     def estimate(self, req):
         self.integrity()
-        ca, market = req.get("ca_id"), str(req.get("market", "")).upper()
+        raw_ca = req.get("ca_id")
+        raw_inventory = req.get("inventory_config_id")
+        resolved_ca = self.resolve_ca_id(raw_ca) if raw_ca is not None else None
+        resolved_inventory = self.resolve_ca_id(raw_inventory) if raw_inventory is not None else None
+        if raw_ca is not None and resolved_ca is None:
+            raise Refused(400 if not isinstance(raw_ca, str) or not str(raw_ca).strip() else 404,
+                          "malformed or unknown ca_id")
+        if raw_inventory is not None and resolved_inventory is None:
+            raise Refused(400 if not isinstance(raw_inventory, str) or not str(raw_inventory).strip() else 404,
+                          "malformed or unknown inventory_config_id")
+        if resolved_ca is not None and resolved_inventory is not None and resolved_ca != resolved_inventory:
+            raise Refused(409, "ca_id and inventory_config_id resolve to different configurations")
+        ca = resolved_ca if resolved_ca is not None else resolved_inventory
+        if ca is None:
+            raise Refused(400, "ca_id or inventory_config_id is required")
+        market = str(req.get("market", "")).upper()
         side = self.side["configs"].get(ca)
         if side is None:
             raise Refused(404, "unknown or non-master configuration: it cannot be estimated from the selector")
@@ -815,7 +848,7 @@ class RosettaGateway(Gateway):
                 "market": "AT",
                 "price_value": bdp_price,
                 "currency": "EUR",
-                "price_basis": "bdp_reference",
+                "price_basis": "bdp",
                 "price_date": row.get("bdp_price_date") or "",
                 "vat_status": None,
                 "kind": "foreign_reference_estimate",
@@ -823,7 +856,7 @@ class RosettaGateway(Gateway):
                 "source_ids_json": json.dumps([bdp_src] if bdp_src else []),
             })
         missing = [pack.LABEL[c] for c in pack.ESTIMATE_INPUTS if values.get(c) is None]
-        return {"ca_id": (row.get("ca_id") if row.get("drivetrain") else None),
+        return {"ca_id": (row.get("ca_id") or None),
                 "inventory_config_id": row.get("config_id"), "make": row.get("make") or "", "model": row.get("model") or "",
                 "variant": row.get("variant") or row.get("trim") or None,
                 "model_year": int(row["model_year"]) if str(row.get("model_year", "")).isdigit() else None,
@@ -840,7 +873,8 @@ class RosettaGateway(Gateway):
         """The same disposable projection the shadow pack builds, from the ROSETTA master."""
         try:
             exporter.build_selector_index(self.master, self.selector, as_of=self.as_of, mode="internal",
-                                          allow_internal=True, allow_local_only=True)
+                                          allow_internal=True, allow_local_only=True,
+                                          chronos_root=self.chronos_root)
         except Exception as e:  # noqa: BLE001  a master that cannot be projected is not served
             raise SystemExit(f"cannot build the ROSETTA selector from {self.master}: {e}")
 
@@ -874,24 +908,11 @@ class RosettaGateway(Gateway):
         items += [self.view(side, {}) for side in self.side["omitted_no_drivetrain"]]
         for item in items:
             item.pop("_legacy_name", None)
-        # One item per car: two ledger rows can describe the same car (the same make, model, year, variant and drive).
-        # Keep the one the master accepted, then one with a price, then more stated values; the other is recorded as folded.
-        groups = {}
-        for item in sorted(items, key=lambda i: i["inventory_config_id"]):
-            groups.setdefault(self._key(item), []).append(item)
+        # ROSETTA mode lists every catalogue row under its own permanent ca_id; no
+        # automatic folding or duplicate suppression is applied here (shadow mode
+        # keeps its own deduplication in Gateway.listing).
         self.folded = {}
-        out = []
-        for group in groups.values():
-            def score(item):
-                price = item["markets"]["AT"]["price"]["prefill"]
-                return (bool(item.get("in_master")), price is not None,
-                        sum(1 for v in (item.get("values") or {}).values() if v is not None))
-            keep = max(group, key=score)
-            out.append(keep)
-            for item in group:
-                if item is not keep:
-                    self.folded[item["inventory_config_id"]] = keep["inventory_config_id"]
-        return sorted(out, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
+        return sorted(items, key=lambda i: (i["make"].lower(), i["inventory_config_id"]))
 
     def health(self):
         body = super().health()
