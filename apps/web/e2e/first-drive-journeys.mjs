@@ -182,7 +182,14 @@ await step("32-all-tesla-via-four-selectors-prefill-matches-ledger", (r) => r.pr
     const got = await page.inputValue("input[name=gross_price_eur]");
     if (want != null) withPrice++;
     if ((want == null ? "" : String(want)) !== got) problems.push(`${c.inventory_config_id}: price field "${got}" but ledger prefill ${want}`);
-    if (want == null && !c.markets[market].price.ambiguous && !/enter the price yourself/.test(await page.locator("[data-testid=price-source]").innerText())) problems.push(`${c.inventory_config_id}: missing price not explained`);
+    const price = c.markets[market].price;
+    const historical = price.references?.find((ref) => ref.basis === "historical");
+    if (historical) {
+      const source = await page.locator("[data-testid=price-source]").innerText();
+      const warning = `historical list price ${historical.value} EUR from ${historical.date.slice(0, 7)}, not a current price: enter today's price yourself`;
+      if (want != null || got !== "" || price.ambiguous || price.candidates.length || !source.includes(warning))
+        problems.push(`${c.inventory_config_id}: historical price must be reference-only with a manual price warning`);
+    } else if (want == null && !price.ambiguous && !/enter the price yourself/.test(await page.locator("[data-testid=price-source]").innerText())) problems.push(`${c.inventory_config_id}: missing price not explained`);
     if (want != null && !/unverified/.test(await page.locator("[data-testid=price-source]").innerText())) problems.push(`${c.inventory_config_id}: price source not labelled unverified`);
     for (const [field, src] of Object.entries(INPUT_SOURCES)) {
       const v = c.values[src], shown = await page.inputValue(`input[name=${field}]`);
