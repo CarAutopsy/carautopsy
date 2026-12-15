@@ -9,11 +9,17 @@ import rosetta_master_load as loader  # noqa: E402
 
 
 class MG4LedgerTest(unittest.TestCase):
+    def test_supplement_cannot_retire_the_base(self):
+        with self.assertRaisesRegex(loader.index_db.MasterError, "supplement"):
+            loader.read_inventory(loader.INVENTORY.with_name("rosetta_additions.json"))
+
     def test_separate_models_and_prices(self):
         base = json.loads(loader.INVENTORY.read_bytes())["configurations"]
         inventory, snapshot = loader.read_inventory(loader.INVENTORY)
         self.assertEqual(inventory["configurations"][:len(base)], base)
-        rows = loader.build_rows(inventory, snapshot, registry_path=None)
+        rows = loader.build_rows(inventory, snapshot)
+        urban = [r for r in rows if r["model"] == "MG4 EV Urban"]
+        self.assertEqual([r["ca_id"] for r in urban], ["ca.ddeef87408aa"])
         mg = [r for r in rows if r["make"] == "MG" and r["model"] == "MG4 EV"]
         self.assertEqual(len(mg), 3)
         self.assertEqual(len({r["config_id"] for r in mg}), 3)

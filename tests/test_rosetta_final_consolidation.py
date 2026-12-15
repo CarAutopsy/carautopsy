@@ -28,14 +28,21 @@ def registry():
 
 
 def inventory():
-    return json.loads((ROOT / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
+    return loader.read_inventory(loader.INVENTORY)[0]
 
 
 class Identity(unittest.TestCase):
     def test_every_active_id_is_unique_and_registered(self):
         data = rows()
         ids = [r["ca_id"] for r in data]
-        self.assertEqual(len(data), 475)
+        # The base remains pinned. The three new trims must publish together.
+        additions = {c["config_id"] for c in inventory()["configurations"]
+                     if c.get("make") == "MG" and c.get("model") == "MG4 EV"}
+        self.assertEqual(len(additions), 3)
+        registered = additions.intersection(registry())
+        self.assertIn(len(registered), (0, 3))
+        self.assertEqual(len(data), 475 + len(registered))
+        self.assertEqual({r["config_id"] for r in data} & additions, registered)
         self.assertEqual(len(set(ids)), len(ids))
         reg = registry()
         for r in data:

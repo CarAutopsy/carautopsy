@@ -1,4 +1,5 @@
 {
+  "supplement_only": true,
   "configurations": [
     {
       "config_id": "mg.mg4-ev.luxury.64kwh.140kw.rwd",
@@ -86,7 +87,12 @@
           "price_value": 34240,
           "source_url": "https://www.mgmotor.at/configurator/mg4-ev"
         }
-      ]
+      ],
+      "source_names": {
+        "model": "MG4 EV",
+        "trim": "Luxury",
+        "variant": "64 kWh Luxury"
+      }
     },
     {
       "config_id": "mg.mg4-ev.trophy-extended-range.77kwh.180kw.rwd",
@@ -174,7 +180,12 @@
           "price_value": 37740,
           "source_url": "https://www.mgmotor.at/configurator/mg4-ev"
         }
-      ]
+      ],
+      "source_names": {
+        "model": "MG4 EV",
+        "trim": "Trophy Extended Range",
+        "variant": "77 kWh Trophy Extended Range"
+      }
     },
     {
       "config_id": "mg.mg4-ev.xpower.64kwh.320kw.awd",
@@ -262,7 +273,12 @@
           "price_value": 39740,
           "source_url": "https://www.mgmotor.at/configurator/mg4-ev"
         }
-      ]
+      ],
+      "source_names": {
+        "model": "MG4 EV",
+        "trim": "XPOWER",
+        "variant": "64 kWh XPOWER"
+      }
     }
   ]
 }

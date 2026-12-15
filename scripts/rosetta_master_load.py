@@ -1048,6 +1048,8 @@ def read_inventory(path: Path) -> tuple[dict, str]:
     """Include pending ledger additions only in the canonical full inventory."""
     raw = path.read_bytes()
     inventory = json.loads(raw.decode("utf-8"))
+    if inventory.get("supplement_only"):
+        raise index_db.MasterError("a supplement cannot replace the complete master inventory")
     digest = hashlib.sha256(raw)
     if path.resolve() == INVENTORY.resolve():
         additions = path.with_name("rosetta_additions.json").read_bytes()
@@ -1070,7 +1072,11 @@ def main(argv=None) -> None:
     parser.add_argument("--master", type=Path, default=MASTER_PATH)
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
     parser.add_argument("--skip-master", action="store_true", help="write the CSV only")
+    parser.add_argument("--export-registry", action="store_true",
+                        help="persist the registry snapshot during authorized issuance")
     args = parser.parse_args(argv)
+    if args.export_registry and args.skip_master:
+        parser.error("--export-registry requires a master load")
 
     inventory, snapshot = read_inventory(args.inventory)
     rows = build_rows(inventory, snapshot, registry_path=args.registry,
@@ -1083,7 +1089,8 @@ def main(argv=None) -> None:
             )
         stats = None
     else:
-        stats = load_master(rows, args.master, registry_path=args.registry)
+        stats = load_master(rows, args.master, registry_path=args.registry,
+                            export_registry=args.export_registry)
         rows.sort(key=lambda item: (item["ca_id"] == "", item["ca_id"], item["config_id"]))
     args.csv.parent.mkdir(parents=True, exist_ok=True)
     args.csv.write_text(csv_text(rows), encoding="utf-8", newline="\n")
