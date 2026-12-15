@@ -117,25 +117,27 @@ body {
 }
 
 .win {
-  position: relative; z-index: 0; border-radius: var(--radius); background: var(--win); border: 1px solid var(--line);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent), var(--shadow);
-  overflow: hidden; animation: pop-in 0.35s ease-out both; margin-top: 18px;
-  transition: border-color .2s ease;
+  position: relative; z-index: 0; border-radius: var(--radius); background: var(--win);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 15%, transparent), var(--shadow);
+  overflow: visible; animation: pop-in 0.35s ease-out both; margin-top: 18px;
+  transition: border-color .2s ease, box-shadow .2s ease, border-width .2s ease;
 }
 .windows .win { margin-top: 0; }
+.titlebar { border-radius: var(--radius) var(--radius) 0 0; }
 /* keep panel content above the LED-strip overlay */
 .win > * { position: relative; z-index: 1; }
 
-/* LED strip: idle = faint static glow (above); highlighted = bright border + running light + pulse */
+/* LED strip: idle = 1px accent border + soft glow; highlighted = 2px animated conic border + running light + pulse */
 .win::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px;
   background: conic-gradient(from var(--angle),
-    transparent 0deg,
-    color-mix(in srgb, var(--accent) 95%, #ffffff) 40deg,
-    var(--accent) 60deg,
-    color-mix(in srgb, var(--accent) 95%, #ffffff) 80deg,
-    transparent 120deg,
-    transparent 360deg);
+    color-mix(in srgb, var(--accent) 12%, transparent) 0deg,
+    color-mix(in srgb, var(--accent) 100%, #ffffff) 30deg,
+    var(--accent) 55deg,
+    color-mix(in srgb, var(--accent) 100%, #ffffff) 80deg,
+    color-mix(in srgb, var(--accent) 12%, transparent) 120deg,
+    color-mix(in srgb, var(--accent) 12%, transparent) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: destination-out;
@@ -145,10 +147,11 @@ body {
   transition: opacity .2s ease;
 }
 .win:hover, .win:focus-within {
-  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
-              0 0 14px color-mix(in srgb, var(--accent) 45%, transparent),
-              0 0 28px color-mix(in srgb, var(--accent) 22%, transparent),
+  border-width: 2px;
+  border-style: solid;
+  border-color: transparent;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 50%, transparent),
+              0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
               var(--shadow);
 }
 .win:hover::before, .win:focus-within::before { opacity: 1; }
@@ -159,15 +162,13 @@ body {
 @keyframes led-run { to { --angle: 360deg; } }
 @keyframes led-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
-                0 0 14px color-mix(in srgb, var(--accent) 45%, transparent),
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent),
                 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent),
                 var(--shadow);
   }
   50% {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 85%, transparent),
-                0 0 20px color-mix(in srgb, var(--accent) 70%, transparent),
-                0 0 40px color-mix(in srgb, var(--accent) 35%, transparent),
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent),
+                0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
                 var(--shadow);
   }
 }
