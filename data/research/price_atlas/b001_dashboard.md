@@ -7,14 +7,14 @@ Publication gate: fail-closed; all ROSETTA observations remain research records.
 |---|---:|---:|---:|---:|---:|
 | Canonical configurations | 475 | 475 | 100.0% | 100.0% | 475 |
 | Vehicle-market pairs | 707 | 707 | 100.0% | 100.0% | 707 |
-| Verified current local prices (AT) | 149 | 166 | 31.4% | 34.9% | 475 |
+| Verified current local prices (AT) | 166 | 166 | 34.9% | 34.9% | 475 |
 | Verified historical prices (AT) | 6 | 6 | 1.3% | 1.3% | 475 |
 | Accepted BDP estimates (AT) | 28 | 28 | 5.9% | 5.9% | 475 |
 | Missing prices (AT) | 103 | 103 | 21.7% | 21.7% | 475 |
 | Ambiguous identities (AT pairs) | 8 | 8 | 1.7% | 1.7% | 475 |
 | Rejected observations | 16 | 16 | 2.3% | 2.3% | 707 |
-| Unresolved source conflicts (AT) | 5 | 6 | 1.1% | 1.3% | 475 |
-| Calculation-ready configurations | 67 | 82 | 14.1% | 17.3% | 475 |
+| Unresolved source conflicts (AT) | 6 | 6 | 1.3% | 1.3% | 475 |
+| Calculation-ready configurations | 77 | 77 | 16.2% | 16.2% | 475 |
 | Publication-authorized configurations | 0 | 0 | 0.0% | 0.0% | 475 |
 
 ## By country (AT primary market plus existing observation markets)

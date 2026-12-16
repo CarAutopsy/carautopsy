@@ -17,7 +17,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/byd_seal_at_2026.pdf",
       "sha256": "4a8b85b8c62c48a6b9ce9678a2d9526454473c21e82a5fab1ed386adcf6706ed",
       "extracted_text_path": "data/research/price_atlas/extracted/byd_seal_at_2026.pdf.txt",
-      "extracted_text_sha256": "2d66a37da97ee95c0806bfe1d70e754203f3bc0df666d4df21087d48c600b0de",
+      "extracted_text_sha256": "59959a771aba50437fcb57a5696a0076d0504f86716025bb2727e5321df276a1",
       "pdf_page": 2,
       "section": "BYD SEAL 2026 Preise (in Euro, brutto)",
       "currency": "EUR",
@@ -38,7 +38,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/byd_sealion7_at_2026.pdf",
       "sha256": "eb9b9cd995003d90e72ba7d09b18b183a027fc9488f2762d5f91c58620fea3f7",
       "extracted_text_path": "data/research/price_atlas/extracted/byd_sealion7_at_2026.pdf.txt",
-      "extracted_text_sha256": "fd987fac61f5f27bbe26f7c7bbac3e36497060c21019e231100d0ace99c1f144",
+      "extracted_text_sha256": "cad509296ac9d0c596247d5a1b57368f94fd71df9791ff70442595ddc08ffb89",
       "pdf_page": 2,
       "section": "BYD SEALION 7 Preise (in Euro, brutto)",
       "currency": "EUR",
@@ -59,7 +59,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/byd_dolphinsurf_at_2026.pdf",
       "sha256": "6f16b6b11b9e46ba866b7853b405782e482644d4166c2a83c47f2b768aa815db",
       "extracted_text_path": "data/research/price_atlas/extracted/byd_dolphinsurf_at_2026.pdf.txt",
-      "extracted_text_sha256": "b015dd49846256229ec82cd90d35c52086a6fe785065b600c604d466cd5746a1",
+      "extracted_text_sha256": "edcd04ad47f89e2211347abd6eae1d47ed2666043a81c51d1103f5a9c662ba39",
       "pdf_page": 2,
       "section": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
       "currency": "EUR",
@@ -80,7 +80,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/byd_tang_at_2026.pdf",
       "sha256": "8a3b91e04bc6c2ab76a4ddb2c8bcf1e9dbea2e62d12a350d516b8d1a380373e6",
       "extracted_text_path": "data/research/price_atlas/extracted/byd_tang_at_2026.pdf.txt",
-      "extracted_text_sha256": "0a46b57b2798e1542e706bba6e37317d6c4626cfa2049f779e9e31b0dce1b8dd",
+      "extracted_text_sha256": "366c36b1f36ed337e6866344b2e5f7ce882bff223aab943b1b2efef42bad0240",
       "pdf_page": 2,
       "section": "BYD TANG Preise (in Euro, brutto)",
       "currency": "EUR",
@@ -102,7 +102,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/xpeng_x9_at_2026-11.pdf",
       "sha256": "496f1a5589041f6bb5537ea135fc110bac02295e679b5d10a34e0b1ef4016592",
       "extracted_text_path": "data/research/price_atlas/extracted/xpeng_x9_at_2026-11.pdf.txt",
-      "extracted_text_sha256": "de9df210842bafcdc246ad2640c54058e62ba60b23522e19d79905671046d4af",
+      "extracted_text_sha256": "b59b9741762bff8f7ca8e1fbec666276956e338e4ae8fdefec0fd53de613849e",
       "pdf_page": 2,
       "section": "X9 PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
       "currency": "EUR",
@@ -125,7 +125,7 @@
       "artifact_path": "data/research/price_atlas/artifacts/xpeng_p7plus_at_2026-11.pdf",
       "sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
       "extracted_text_path": "data/research/price_atlas/extracted/xpeng_p7plus_at_2026-11.pdf.txt",
-      "extracted_text_sha256": "d99e4e812a38205dee0c80dc22522e721700e4342bb68fa7083c3f70e5f3ee36",
+      "extracted_text_sha256": "31f555d646d977d6047252b788e4ec2e2cee6463a29664d3cead924ef3151c38",
       "pdf_page": 2,
       "section": "P7+ PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
       "currency": "EUR",
@@ -258,11 +258,26 @@
       "reason": "IDENTITY_AMBIGUOUS",
       "detail": "Four BEV variants exist twice in ROSETTA with the same commercial identity (xpeng.l03.d03v.* and xpeng.l03-d03v.*); prices 36,600 / 39,600 / 42,600 / 47,600 are rejected fail-closed until identity review. PowerX Long Range (39,600) is EREV, not BEV.",
       "price_rows": [
-        {"variant_exact": "Standard Range", "price_value": "36600"},
-        {"variant_exact": "Long Range", "price_value": "39600"},
-        {"variant_exact": "Performance", "price_value": "42600"},
-        {"variant_exact": "Performance Ultra", "price_value": "47600"},
-        {"variant_exact": "PowerX Long Range (EREV)", "price_value": "39600"}
+        {
+          "variant_exact": "Standard Range",
+          "price_value": "36600"
+        },
+        {
+          "variant_exact": "Long Range",
+          "price_value": "39600"
+        },
+        {
+          "variant_exact": "Performance",
+          "price_value": "42600"
+        },
+        {
+          "variant_exact": "Performance Ultra",
+          "price_value": "47600"
+        },
+        {
+          "variant_exact": "PowerX Long Range (EREV)",
+          "price_value": "39600"
+        }
       ]
     },
     {
@@ -272,9 +287,18 @@
       "reason": "MARKET_MISMATCH_GERMAN_MARKET",
       "detail": "PDF footer states 'Alle Preise sind unverbindliche Preisempfehlungen für den deutschen Markt'; it is not AT-specific evidence despite the Germany_Austria filename.",
       "price_rows": [
-        {"variant_exact": "RWD Standard Range", "price_value": "43600"},
-        {"variant_exact": "RWD Long Range", "price_value": "47600"},
-        {"variant_exact": "AWD Performance", "price_value": "51600"}
+        {
+          "variant_exact": "RWD Standard Range",
+          "price_value": "43600"
+        },
+        {
+          "variant_exact": "RWD Long Range",
+          "price_value": "47600"
+        },
+        {
+          "variant_exact": "AWD Performance",
+          "price_value": "51600"
+        }
       ]
     },
     {
@@ -284,9 +308,18 @@
       "reason": "MARKET_MISMATCH_GERMAN_MARKET",
       "detail": "PDF footer states 'Alle Preise sind unverbindliche Preisempfehlungen für den deutschen Markt'; it is not AT-specific evidence despite the Germany_Austria filename.",
       "price_rows": [
-        {"variant_exact": "RWD Standard Range", "price_value": "59600"},
-        {"variant_exact": "RWD Long Range", "price_value": "63600"},
-        {"variant_exact": "AWD Performance", "price_value": "72600"}
+        {
+          "variant_exact": "RWD Standard Range",
+          "price_value": "59600"
+        },
+        {
+          "variant_exact": "RWD Long Range",
+          "price_value": "63600"
+        },
+        {
+          "variant_exact": "AWD Performance",
+          "price_value": "72600"
+        }
       ]
     },
     {
@@ -296,8 +329,14 @@
       "reason": "UNMATCHED_VARIANT",
       "detail": "Official ATTO 3 EVO is a distinct commercial version from the existing ROSETTA 'ATTO 3' configuration; not mapped without identity review.",
       "price_rows": [
-        {"variant_exact": "Design", "price_value": "42990"},
-        {"variant_exact": "Excellence", "price_value": "45990"}
+        {
+          "variant_exact": "Design",
+          "price_value": "42990"
+        },
+        {
+          "variant_exact": "Excellence",
+          "price_value": "45990"
+        }
       ]
     },
     {
@@ -307,8 +346,14 @@
       "reason": "UNMATCHED_VARIANT",
       "detail": "SEAL U BEV configurations are absent from the current 475-configuration BEV ROSETTA catalogue; recorded for identity review only.",
       "price_rows": [
-        {"variant_exact": "Comfort", "price_value": "44990"},
-        {"variant_exact": "Design", "price_value": "47990"}
+        {
+          "variant_exact": "Comfort",
+          "price_value": "44990"
+        },
+        {
+          "variant_exact": "Design",
+          "price_value": "47990"
+        }
       ]
     },
     {
@@ -318,15 +363,58 @@
       "reason": "UNMATCHED_VARIANT",
       "detail": "ATTO 2 Comfort (38,990) is not one of the existing ROSETTA ATTO 2 Active/Standard configurations; recorded for identity review only.",
       "price_rows": [
-        {"variant_exact": "Comfort", "price_value": "38990"}
+        {
+          "variant_exact": "Comfort",
+          "price_value": "38990"
+        }
       ]
     }
   ],
   "unmatched_variants_for_identity_review": [
-    {"make": "BYD", "model": "ATTO 3 EVO", "variants": ["Design 42,990", "Excellence 45,990"], "source_id": "byd-atto3evo-at-2026-09-30"},
-    {"make": "BYD", "model": "SEAL U", "variants": ["Comfort 44,990", "Design 47,990"], "source_id": "byd-sealu-at-2026-09-30"},
-    {"make": "BYD", "model": "ATTO 2", "variants": ["Comfort 38,990"], "source_id": "byd-atto2-comfort-at-2026-09-30"},
-    {"make": "BYD", "model": "Dolphin Surf", "variants": ["merged Boost / Comfort 43.2 kWh variant is not mapped from per-trim prices"], "source_id": "byd-dolphin-surf-at-2026-11-13"},
-    {"make": "XPENG", "model": "L03", "variants": ["Standard Range 36,600", "Long Range 39,600", "Performance 42,600", "Performance Ultra 47,600"], "source_id": "xpeng-l03-at-2026-10"}
+    {
+      "make": "BYD",
+      "model": "ATTO 3 EVO",
+      "variants": [
+        "Design 42,990",
+        "Excellence 45,990"
+      ],
+      "source_id": "byd-atto3evo-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "SEAL U",
+      "variants": [
+        "Comfort 44,990",
+        "Design 47,990"
+      ],
+      "source_id": "byd-sealu-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "ATTO 2",
+      "variants": [
+        "Comfort 38,990"
+      ],
+      "source_id": "byd-atto2-comfort-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variants": [
+        "merged Boost / Comfort 43.2 kWh variant is not mapped from per-trim prices"
+      ],
+      "source_id": "byd-dolphin-surf-at-2026-11-13"
+    },
+    {
+      "make": "XPENG",
+      "model": "L03",
+      "variants": [
+        "Standard Range 36,600",
+        "Long Range 39,600",
+        "Performance 42,600",
+        "Performance Ultra 47,600"
+      ],
+      "source_id": "xpeng-l03-at-2026-10"
+    }
   ]
 }

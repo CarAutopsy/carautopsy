@@ -176688,14 +176688,30 @@
           "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
-          "source_url": "",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
           "source_id": "R-INT-031",
           "source_ids": [
             "R-INT-031"
           ],
           "note": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14 (Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %; zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten); confidence verified, needs_research=false)",
           "kind": "list_price_observation",
-          "confidence": "verified"
+          "confidence": "verified",
+          "source_market": "AT",
+          "source_document_title": "Renault 5 E-Tech electric Preisliste (Österreich)",
+          "source_publisher": "Renault Österreich GmbH",
+          "source_publication_date": "2026-11-04",
+          "source_effective_date": "2026-11-04",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 2,
+          "source_section": "Preise (Datenstand 04.11.2026)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlich empfohlener Verkaufspreis, Bruttopreis inkl. 20% USt. und NoVA-Satz 0% laut Dokument; zzgl. 350 EUR netto Auslieferungspauschale (nicht enthalten); Datenstand 04.11.2026; keine Finanzierungs- oder Leasingprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
+          "variant_exact": "Evolution 120 PS urban range (Bruttopreis 27.590,00)",
+          "supporting_observation_id": "pa-6b6d6dcd52640477db177988"
         },
         {
           "observation_id": "pa-6b6d6dcd52640477db177988",
@@ -176705,7 +176721,7 @@
           "price_value_decimal": "27590",
           "source_price_precision": "source_stated_exact",
           "price_date": "2026-11-04",
-          "price_basis": "uvp_gross_listenpreis",
+          "price_basis": "superseded:uvp_gross_listenpreis",
           "kind": "verified_local_list_price",
           "confidence": "official",
           "source_id": "PRICE-ATLAS:B002B:renault-r5-at-2026-11-04:evolution-120-ps-urban-range-bruttopreis-27-590-00",
@@ -176729,7 +176745,10 @@
           "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
           "variant_exact": "Evolution 120 PS urban range (Bruttopreis 27.590,00)",
           "publication_authorized": false,
-          "rights_status": "research_only"
+          "rights_status": "research_only",
+          "superseded_by": "R-INT-031",
+          "superseded_reason": "equal-price official Renault AT corroboration of the owner-verified R-INT-031 observation; retained as traceable history without a second current AT observation",
+          "original_price_basis": "uvp_gross_listenpreis"
         }
       ],
       "provenance": [
@@ -176860,14 +176879,30 @@
           "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
-          "source_url": "",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
           "source_id": "R-INT-031",
           "source_ids": [
             "R-INT-031"
           ],
           "note": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14 (Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %; zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten); confidence verified, needs_research=false)",
           "kind": "list_price_observation",
-          "confidence": "verified"
+          "confidence": "verified",
+          "source_market": "AT",
+          "source_document_title": "Renault 5 E-Tech electric Preisliste (Österreich)",
+          "source_publisher": "Renault Österreich GmbH",
+          "source_publication_date": "2026-11-04",
+          "source_effective_date": "2026-11-04",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 2,
+          "source_section": "Preise (Datenstand 04.11.2026)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlich empfohlener Verkaufspreis, Bruttopreis inkl. 20% USt. und NoVA-Satz 0% laut Dokument; zzgl. 350 EUR netto Auslieferungspauschale (nicht enthalten); Datenstand 04.11.2026; keine Finanzierungs- oder Leasingprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
+          "variant_exact": "Iconic Five 150 PS comfort range (Bruttopreis 34.890,00)",
+          "supporting_observation_id": "pa-1e31126d439a4ecae1fff9f6"
         },
         {
           "observation_id": "pa-1e31126d439a4ecae1fff9f6",
@@ -176877,7 +176912,7 @@
           "price_value_decimal": "34890",
           "source_price_precision": "source_stated_exact",
           "price_date": "2026-11-04",
-          "price_basis": "uvp_gross_listenpreis",
+          "price_basis": "superseded:uvp_gross_listenpreis",
           "kind": "verified_local_list_price",
           "confidence": "official",
           "source_id": "PRICE-ATLAS:B002B:renault-r5-at-2026-11-04:iconic-five-150-ps-comfort-range-bruttopreis-34-890-00",
@@ -176901,7 +176936,10 @@
           "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
           "variant_exact": "Iconic Five 150 PS comfort range (Bruttopreis 34.890,00)",
           "publication_authorized": false,
-          "rights_status": "research_only"
+          "rights_status": "research_only",
+          "superseded_by": "R-INT-031",
+          "superseded_reason": "equal-price official Renault AT corroboration of the owner-verified R-INT-031 observation; retained as traceable history without a second current AT observation",
+          "original_price_basis": "uvp_gross_listenpreis"
         }
       ],
       "provenance": [],
@@ -177072,14 +177110,30 @@
           "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
-          "source_url": "",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
           "source_id": "R-INT-031",
           "source_ids": [
             "R-INT-031"
           ],
           "note": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14 (Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %; zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten); confidence verified, needs_research=false)",
           "kind": "list_price_observation",
-          "confidence": "verified"
+          "confidence": "verified",
+          "source_market": "AT",
+          "source_document_title": "Renault 5 E-Tech electric Preisliste (Österreich)",
+          "source_publisher": "Renault Österreich GmbH",
+          "source_publication_date": "2026-11-04",
+          "source_effective_date": "2026-11-04",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 2,
+          "source_section": "Preise (Datenstand 04.11.2026)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlich empfohlener Verkaufspreis, Bruttopreis inkl. 20% USt. und NoVA-Satz 0% laut Dokument; zzgl. 350 EUR netto Auslieferungspauschale (nicht enthalten); Datenstand 04.11.2026; keine Finanzierungs- oder Leasingprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
+          "variant_exact": "Roland Garros 150 PS comfort range (Bruttopreis 36.590,00)",
+          "supporting_observation_id": "pa-d193a4b4f78e17cfd58d5b7a"
         },
         {
           "observation_id": "pa-d193a4b4f78e17cfd58d5b7a",
@@ -177089,7 +177143,7 @@
           "price_value_decimal": "36590",
           "source_price_precision": "source_stated_exact",
           "price_date": "2026-11-04",
-          "price_basis": "uvp_gross_listenpreis",
+          "price_basis": "superseded:uvp_gross_listenpreis",
           "kind": "verified_local_list_price",
           "confidence": "official",
           "source_id": "PRICE-ATLAS:B002B:renault-r5-at-2026-11-04:roland-garros-150-ps-comfort-range-bruttopreis-36-590-00",
@@ -177113,7 +177167,10 @@
           "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
           "variant_exact": "Roland Garros 150 PS comfort range (Bruttopreis 36.590,00)",
           "publication_authorized": false,
-          "rights_status": "research_only"
+          "rights_status": "research_only",
+          "superseded_by": "R-INT-031",
+          "superseded_reason": "equal-price official Renault AT corroboration of the owner-verified R-INT-031 observation; retained as traceable history without a second current AT observation",
+          "original_price_basis": "uvp_gross_listenpreis"
         }
       ],
       "provenance": [
@@ -177304,14 +177361,30 @@
           "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
-          "source_url": "",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
           "source_id": "R-INT-031",
           "source_ids": [
             "R-INT-031"
           ],
           "note": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14 (Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %; zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten); confidence verified, needs_research=false)",
           "kind": "list_price_observation",
-          "confidence": "verified"
+          "confidence": "verified",
+          "source_market": "AT",
+          "source_document_title": "Renault 5 E-Tech electric Preisliste (Österreich)",
+          "source_publisher": "Renault Österreich GmbH",
+          "source_publication_date": "2026-11-04",
+          "source_effective_date": "2026-11-04",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 2,
+          "source_section": "Preise (Datenstand 04.11.2026)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlich empfohlener Verkaufspreis, Bruttopreis inkl. 20% USt. und NoVA-Satz 0% laut Dokument; zzgl. 350 EUR netto Auslieferungspauschale (nicht enthalten); Datenstand 04.11.2026; keine Finanzierungs- oder Leasingprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
+          "variant_exact": "Techno 120 PS urban range (Bruttopreis 29.690,00)",
+          "supporting_observation_id": "pa-e7fa6accfe1420d203da3bb7"
         },
         {
           "observation_id": "pa-e7fa6accfe1420d203da3bb7",
@@ -177321,7 +177394,7 @@
           "price_value_decimal": "29690",
           "source_price_precision": "source_stated_exact",
           "price_date": "2026-11-04",
-          "price_basis": "uvp_gross_listenpreis",
+          "price_basis": "superseded:uvp_gross_listenpreis",
           "kind": "verified_local_list_price",
           "confidence": "official",
           "source_id": "PRICE-ATLAS:B002B:renault-r5-at-2026-11-04:techno-120-ps-urban-range-bruttopreis-29-690-00",
@@ -177345,7 +177418,10 @@
           "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
           "variant_exact": "Techno 120 PS urban range (Bruttopreis 29.690,00)",
           "publication_authorized": false,
-          "rights_status": "research_only"
+          "rights_status": "research_only",
+          "superseded_by": "R-INT-031",
+          "superseded_reason": "equal-price official Renault AT corroboration of the owner-verified R-INT-031 observation; retained as traceable history without a second current AT observation",
+          "original_price_basis": "uvp_gross_listenpreis"
         }
       ],
       "provenance": [
@@ -177722,14 +177798,30 @@
           "price_basis": "list",
           "price_date": "2026-12",
           "vat_status": "brutto_incl_vat",
-          "source_url": "",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
           "source_id": "R-INT-031",
           "source_ids": [
             "R-INT-031"
           ],
           "note": "Renault Österreich Preisliste Renault 5 E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14 (Bruttopreis inkl. 20 % USt, NoVA-Satz 0 %; zzgl. EUR 350 netto Auslieferungspauschale (nicht enthalten); confidence verified, needs_research=false)",
           "kind": "list_price_observation",
-          "confidence": "verified"
+          "confidence": "verified",
+          "source_market": "AT",
+          "source_document_title": "Renault 5 E-Tech electric Preisliste (Österreich)",
+          "source_publisher": "Renault Österreich GmbH",
+          "source_publication_date": "2026-11-04",
+          "source_effective_date": "2026-11-04",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 2,
+          "source_section": "Preise (Datenstand 04.11.2026)",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindlich empfohlener Verkaufspreis, Bruttopreis inkl. 20% USt. und NoVA-Satz 0% laut Dokument; zzgl. 350 EUR netto Auslieferungspauschale (nicht enthalten); Datenstand 04.11.2026; keine Finanzierungs- oder Leasingprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "1f27b81756fa2115fa8c67045a8fb4b1fe5be9dd486e25f11ea78a50c5100623",
+          "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
+          "variant_exact": "Techno 150 PS comfort range (Bruttopreis 32.690,00)",
+          "supporting_observation_id": "pa-b8681e1f9dd0227fa80fb1d2"
         },
         {
           "observation_id": "pa-b8681e1f9dd0227fa80fb1d2",
@@ -177739,7 +177831,7 @@
           "price_value_decimal": "32690",
           "source_price_precision": "source_stated_exact",
           "price_date": "2026-11-04",
-          "price_basis": "uvp_gross_listenpreis",
+          "price_basis": "superseded:uvp_gross_listenpreis",
           "kind": "verified_local_list_price",
           "confidence": "official",
           "source_id": "PRICE-ATLAS:B002B:renault-r5-at-2026-11-04:techno-150-ps-comfort-range-bruttopreis-32-690-00",
@@ -177763,7 +177855,10 @@
           "source_artifact_path": "data/research/price_atlas/artifacts/renault5_at_2026-11-04.pdf",
           "variant_exact": "Techno 150 PS comfort range (Bruttopreis 32.690,00)",
           "publication_authorized": false,
-          "rights_status": "research_only"
+          "rights_status": "research_only",
+          "superseded_by": "R-INT-031",
+          "superseded_reason": "equal-price official Renault AT corroboration of the owner-verified R-INT-031 observation; retained as traceable history without a second current AT observation",
+          "original_price_basis": "uvp_gross_listenpreis"
         }
       ],
       "provenance": [
