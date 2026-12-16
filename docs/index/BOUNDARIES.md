@@ -61,9 +61,11 @@ configuration that supersedes the old one.
   identity label; a label is emitted only if a selected assertion states exactly
   that value.
 - Competing offers or intervals are judged before rights filtering.
-- Records and the selector require a confirmed orderable offer: stated start and
-  end covering the export date, availability `orderable`, `list_cash`, EUR.
-  Other price observations go to `indicative/`, flagged `confirmed_orderable: false`.
+- Records and the selector may carry an indicative price, labelled as such (see
+  the WO-1d states below): an indicated price is never `confirmed_orderable`, and
+  an observation is not routed to `indicative/` solely for lacking confirmed
+  orderability. `confirmed_orderable` requires a stated start and end covering
+  the export date, availability `orderable`, `list_cash`, EUR.
 - One record per market (AT, DE). BEV only. No currency conversion, no registration date.
 - Internal: `--allow-internal`; LOCAL_ONLY also needs `--allow-local-only`.
 - Nothing is written under `catalog/`. `<out>/CURRENT` names the active

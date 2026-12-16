@@ -10,6 +10,7 @@ import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from index_fixtures import AS_OF, IDENTITY, SOURCE, assertion, config, index_db, insert, master, offer
 import build_canonical_index as exporter  # noqa: E402
@@ -153,9 +154,12 @@ class Evidence(unittest.TestCase):
         exporter.build_synthetic_selector_index(self.master, path, as_of=AS_OF, chronos_root=Path(ROOT),
                                                 register_path=register, artifact_root=self.art)
         conn = sqlite3.connect(path)
-        self.assertEqual(conn.execute("SELECT DISTINCT verified_eligible FROM selector").fetchall(), [(0,)])  # never real
-        return conn.execute("SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = ?",
-                            (ca_id, market)).fetchone()[0]
+        try:
+            self.assertEqual(conn.execute("SELECT DISTINCT verified_eligible FROM selector").fetchall(), [(0,)])  # never real
+            return conn.execute("SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = ?",
+                                (ca_id, market)).fetchone()[0]
+        finally:
+            conn.close()  # a later rebuild replaces this file; Windows refuses replacing an open one
 
     def test_verified_flag_follows_the_gate_run_by_the_selector(self):
         ca_id, entries = self.vehicle()
@@ -265,8 +269,14 @@ class Evidence(unittest.TestCase):
 
     def test_a_register_outside_the_temp_directory_is_refused(self):
         _, entries = self.vehicle()
-        with self.assertRaisesRegex(evidence.EvidenceError, "temporary directory"):
-            evidence.register_with(self.base, entries, Path.home() / "register.json")
+        # Pin the temp dir to a dedicated child so the denied sibling path is
+        # outside it regardless of the developer's real TMPDIR/home layout.
+        fake_temp = self.tmp / "faketemp"; fake_temp.mkdir()
+        denied = self.tmp / "denied-register.json"
+        with mock.patch.object(tempfile, "gettempdir", return_value=str(fake_temp)):
+            with self.assertRaisesRegex(evidence.EvidenceError, "temporary directory"):
+                evidence.register_with(self.base, entries, denied)
+        self.assertFalse(denied.exists())
 
     def test_a_binding_cannot_be_rewritten_after_insert(self):
         ca_id, _ = self.vehicle()

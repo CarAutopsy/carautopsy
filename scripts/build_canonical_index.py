@@ -320,6 +320,18 @@ def _usable(row, mode: str, local: bool) -> bool:
     return local or not row["local_only"]
 
 
+def _real_date(value) -> bool:
+    """True only for a real ``YYYY-MM-DD`` calendar date (SQLite's ``date()`` alone
+    accepts impossible dates such as 2026-02-31 on some versions)."""
+    if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def _commercial(conn, ca_id: str, market: str, as_of: date):
     """``(level, offer)`` before any rights filtering.
 
@@ -333,7 +345,9 @@ def _commercial(conn, ca_id: str, market: str, as_of: date):
         " AND availability NOT IN ('discontinued','used_only') AND valid_from <= ? AND (valid_to IS NULL OR valid_to >= ?)"
         " AND date(valid_from) IS valid_from AND (valid_to IS NULL OR date(valid_to) IS valid_to)"
         " AND (observed_at IS NULL OR (date(observed_at) IS observed_at AND observed_at <= ?))"
-        " ORDER BY offer_id", (ca_id, market, as_of.isoformat(), as_of.isoformat(), as_of.isoformat()))]
+        " ORDER BY offer_id", (ca_id, market, as_of.isoformat(), as_of.isoformat(), as_of.isoformat()))
+        if _real_date(row["valid_from"]) and (row["valid_to"] is None or _real_date(row["valid_to"]))
+        and (row["observed_at"] is None or _real_date(row["observed_at"]))]
     confirmed = [row for row in rows if index_db.confirmed_orderable(row, as_of)]
     pool, level = (confirmed, "confirmed_orderable") if confirmed else (rows, "indicative")
     if not pool:
@@ -360,9 +374,14 @@ def _market_offer(conn, ca_id: str, market: str, mode: str, local: bool, as_of: 
     return offer, None
 
 
-def _indicative(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date) -> list[dict]:
-    """Other price observations: history beside the record, never inside it."""
-    chosen = _commercial(conn, ca_id, market, as_of)[1]
+def _indicative(conn, ca_id: str, market: str, mode: str, local: bool, as_of: date,
+                *, exclude_chosen: bool = True) -> list[dict]:
+    """Other price observations: history beside the record, never inside it.
+
+    The chosen offer is excluded only when an exported record already contains it;
+    if the record was refused, the chosen observation is retained as history.
+    """
+    chosen = _commercial(conn, ca_id, market, as_of)[1] if exclude_chosen else None
     return [{
         "offer_id": str(row["offer_id"]), "offer_label": row["offer_label"], "offer_kind": row["offer_kind"],
         "currency": row["currency"], "list_price_minor": row["list_price_gross_minor"],
@@ -555,11 +574,13 @@ def build_v21(master: Path, out_dir: Path, *, mode: str, as_of: date,
     out_dir = _refuse_catalog(out_dir)
     files, reasons = {}, {}
     conn = _require_master(master)
+    exported: set[tuple[str, str]] = set()
     try:
         for row, market, record, reason in _records(conn, mode, allow_local_only, as_of):
             if record is None:
                 reasons.setdefault(row["ca_id"], {})[market] = reason
             else:
+                exported.add((row["ca_id"], market))
                 files[f"variants/{market}/{row['ca_id']}.json"] = _encode(record)
         for row in conn.execute("SELECT * FROM vehicle_config WHERE lifecycle_status = 'active' AND powertrain = 'bev'"
                                 " AND NOT EXISTS (SELECT 1 FROM snapshot_refs r"
@@ -568,7 +589,8 @@ def build_v21(master: Path, out_dir: Path, *, mode: str, as_of: date,
             for market in MARKETS:
                 if _identity_evidence(conn, row, market, mode, allow_local_only)[0] is None:
                     continue
-                history = _indicative(conn, row["ca_id"], market, mode, allow_local_only, as_of)
+                history = _indicative(conn, row["ca_id"], market, mode, allow_local_only, as_of,
+                                      exclude_chosen=(row["ca_id"], market) in exported)
                 if history:
                     files[f"indicative/{market}/{row['ca_id']}.json"] = _encode(history)
     finally:
@@ -657,7 +679,7 @@ def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, gat
     # also claims (same namespace, market, code, HSN and TSN). A bare accepted row is not enough.
     exact = int(bool(conn.execute(
         "SELECT 1 FROM vehicle_identifiers v WHERE v.ca_id = ? AND v.market = ? AND v.mapping_status = 'accepted'"
-        " AND v.source_edition <> '' AND (v.effective_from IS NULL OR v.effective_from <= ?)"
+        " AND trim(v.source_edition) <> '' AND (v.effective_from IS NULL OR v.effective_from <= ?)"
         " AND (v.effective_to IS NULL OR v.effective_to >= ?)"
         " AND NOT EXISTS (SELECT 1 FROM vehicle_identifiers o WHERE o.mapping_status = 'accepted'"
         "   AND o.namespace = v.namespace AND o.market = v.market AND o.code IS v.code AND o.hsn IS v.hsn"
@@ -676,7 +698,7 @@ def eligibility(conn, row, market: str, mode: str, local: bool, as_of: date, gat
         "offer_id": None if offer is None or withheld else offer["offer_id"],
         "price_minor": None if offer is None or withheld else offer["list_price_gross_minor"],
         "price_observed": None if offer is None or withheld else (offer["observed_at"] or offer["valid_from"]),
-        "statutory_complete": int(not missing and not open_conflict),
+        "statutory_complete": int(not missing),
         "assumption_calculable": int(row["powertrain"] == "bev" and market in MARKETS),
         "verified_eligible": verified,
         "reasons": "; ".join(reasons) if mode == "internal" else "",
@@ -775,7 +797,8 @@ def _build_selector(master, index_path, as_of, mode, allow_internal, allow_local
 
 
 def current_selector_row(master: Path, index_path: Path, ca_id: str, market: str, *, as_of: date,
-                         chronos_root: Path | None = None, mode: str = "public") -> dict:
+                         chronos_root: Path | None = None, mode: str = "public",
+                         allow_local_only: bool = False) -> dict:
     """Consume one row of a real selector only while it is current.
 
     The row is rebuilt from the master and the pin at consumption time; a stored projection that differs (a changed
@@ -794,7 +817,7 @@ def current_selector_row(master: Path, index_path: Path, ca_id: str, market: str
     with tempfile.TemporaryDirectory() as tmp:
         fresh_path = Path(tmp) / "fresh.sqlite3"
         build_selector_index(master, fresh_path, as_of=as_of, mode=mode, allow_internal=mode == "internal",
-                             chronos_root=chronos_root)
+                             allow_local_only=allow_local_only, chronos_root=chronos_root)
         fresh_conn = sqlite3.connect(str(fresh_path))
         fresh_conn.row_factory = sqlite3.Row
         try:
