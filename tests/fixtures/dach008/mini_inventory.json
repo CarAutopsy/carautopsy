@@ -1,0 +1,31 @@
+{
+  "configurations": [
+    {
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "trim": null,
+      "model_year": 2026,
+      "drivetrain": "FWD",
+      "powertrain": "BEV",
+      "specs": {
+        "battery_usable_kwh": 51.0,
+        "electric_peak_power_kw": 115.0,
+        "electric_continuous_power_kw": 62.0
+      }
+    },
+    {
+      "config_id": "test.brand.model.variant.fwd.my2026.bev",
+      "make": "TestBrand",
+      "model": "ModelX",
+      "trim": "",
+      "model_year": 2026,
+      "drivetrain": "FWD",
+      "powertrain": "BEV",
+      "specs": {
+        "battery_usable_kwh": 55.0,
+        "system_power_kw": 115.0
+      }
+    }
+  ]
+}

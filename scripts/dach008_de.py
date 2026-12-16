@@ -268,18 +268,32 @@ def build_recovered_evidence_candidates() -> list[dict[str, Any]]:
     return out
 
 
+def date_precision(value: str | None) -> str | None:
+    if not value:
+        return None
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return "DAY"
+    if re.fullmatch(r"\d{4}-\d{2}", value):
+        return "MONTH"
+    return None
+
+
 def normalize_evidence_item(*, source_url: str, source_sha256: str | None, document_locator: str,
                            applicable_date: str | None, exact_variant_evidence: str, match_basis: str,
                            evidence_kind: str, market: str = "DE") -> dict[str, Any]:
+    # DACH-007 shared contract evidence shape (source_url or archive_id, sha256, locator,
+    # excerpt, source_market, effective_date, date_precision) plus DACH-008 match metadata.
     return {
         "source_url": source_url,
-        "source_sha256": source_sha256,
-        "document_locator": document_locator,
-        "applicable_date": applicable_date,
-        "exact_variant_evidence": exact_variant_evidence,
+        "archive_id": None,
+        "sha256": source_sha256,
+        "locator": document_locator,
+        "excerpt": exact_variant_evidence,
+        "source_market": market,
+        "effective_date": applicable_date,
+        "date_precision": date_precision(applicable_date),
         "match_basis": match_basis,
         "evidence_kind": evidence_kind,
-        "market": market,
     }
 
 
@@ -447,6 +461,9 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         if status not in ALLOWED_STATUS:
             raise SystemExit(f"invalid status {status} for {t['config_id']}")
 
+        # DACH-007 shared contract: CHECKED and evidence are mandatory for definitive
+        # outcomes; unresolved rows stay PENDING.
+        review_state = "CHECKED" if status != "UNCONFIRMED" else "PENDING"
         row = {
             "ca_id": t["ca_id"],
             "config_id": t["config_id"],
@@ -456,7 +473,7 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
             "match_basis": match_basis,
             "reason": reason,
             "technical_missing": list(t.get("missing_inputs") or []),
-            "review_state": "PENDING",
+            "review_state": review_state,
         }
         rows.append(row)
 
@@ -465,10 +482,13 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
                 "config_id": t["config_id"],
                 "ca_id": t["ca_id"],
                 "source_url": e["source_url"],
-                "source_sha256": e["source_sha256"],
-                "document_locator": e["document_locator"],
-                "applicable_date": e["applicable_date"],
-                "exact_variant_evidence": e["exact_variant_evidence"],
+                "archive_id": e["archive_id"],
+                "sha256": e["sha256"],
+                "locator": e["locator"],
+                "excerpt": e["excerpt"],
+                "source_market": e["source_market"],
+                "effective_date": e["effective_date"],
+                "date_precision": e["date_precision"],
                 "match_basis": e["match_basis"],
                 "evidence_kind": e["evidence_kind"],
             })
@@ -498,8 +518,10 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
             raise SystemExit("market not DE")
         if r["status"] not in ALLOWED_STATUS:
             raise SystemExit(f"invalid status {r['status']}")
-        if r["review_state"] != "PENDING":
-            raise SystemExit("review_state not PENDING")
+        if r["review_state"] not in {"CHECKED", "ACCESS_BLOCKED", "PENDING"}:
+            raise SystemExit(f"invalid review_state {r['review_state']}")
+        if r["status"] != "UNCONFIRMED" and r["review_state"] != "CHECKED":
+            raise SystemExit("definitive outcome without CHECKED review_state")
         if not isinstance(r["evidence"], list):
             raise SystemExit("evidence not list")
         if not isinstance(r["technical_missing"], list):
@@ -509,14 +531,24 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
             raise SystemExit(f"missing evidence/reason for {r['config_id']}")
         # definitive statuses require evidence with recovered hash for official claims
         if r["status"] == "OFFICIAL_NEW":
-            if not any(e.get("evidence_kind") == "official_manufacturer_new_sale" and e.get("source_sha256") for e in r["evidence"]):
+            if not any(e.get("evidence_kind") == "official_manufacturer_new_sale" and e.get("sha256") for e in r["evidence"]):
                 raise SystemExit(f"OFFICIAL_NEW without hashed official evidence: {r['config_id']}")
         # no fuzzy auto-promotion: any evidence must have match_basis
         for e in r["evidence"]:
             if not e.get("match_basis") or not e["match_basis"].startswith("exact_identity_match:"):
                 raise SystemExit(f"non-exact evidence match_basis: {r['config_id']}")
-            if e.get("market") != "DE":
+            if e.get("source_market") != "DE":
                 raise SystemExit(f"cross-market evidence: {r['config_id']}")
+            # DACH-007 evidence contract
+            for key in ("source_url", "sha256", "locator", "excerpt", "source_market", "effective_date", "date_precision"):
+                if key not in e:
+                    raise SystemExit(f"evidence missing {key}: {r['config_id']}")
+            if not e["source_url"] and not e.get("archive_id"):
+                raise SystemExit(f"evidence missing source_url/archive_id: {r['config_id']}")
+            if e["effective_date"] is None and e["date_precision"] is not None:
+                raise SystemExit(f"date_precision without effective_date: {r['config_id']}")
+            if e["effective_date"] is not None and e["date_precision"] is None:
+                raise SystemExit(f"effective_date without date_precision: {r['config_id']}")
 
     meta = {
         "targets_total": len(targets),

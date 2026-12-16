@@ -1,0 +1,25 @@
+{
+  "observations": [
+    {
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Corsa Electric 156 PS / 115 kW 51 kWh",
+      "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
+      "market": "DE"
+    },
+    {
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Corsa Electric 156 PS / 115 kW 51 kWh",
+      "source_url": "https://www.opel.at/hub/datasheet/corsa.html",
+      "market": "AT"
+    },
+    {
+      "make": "TestBrand",
+      "model": "ModelX",
+      "variant": "115 kW 156 PS 55 kWh",
+      "source_url": "https://www.testbrand.de/modelx",
+      "market": "DE"
+    }
+  ]
+}
