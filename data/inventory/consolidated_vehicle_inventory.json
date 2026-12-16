@@ -98999,7 +98999,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 45.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -99013,10 +99013,26 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2040.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-034:VW_AT_ID_POLO_102026_P18",
+        "gross_vehicle_weight_kg": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 45.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2040.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -99035,7 +99051,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:GTI"
+        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:GTI",
+        "R-INT-034:VW_AT_ID_POLO_102026_P18"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -99050,7 +99067,8 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "PRE_LAUNCH_PRE_SALE_SEPARATED"
+        "PRE_LAUNCH_PRE_SALE_SEPARATED",
+        "ROSETTA_R_INT_034"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -99072,7 +99090,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 45.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -99086,10 +99104,26 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2020.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-034:VW_AT_ID_POLO_102026_P18",
+        "gross_vehicle_weight_kg": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 45.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2020.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -99122,7 +99156,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:Trend 37 kWh"
+        "NEXUS-320:Volkswagen:ID. Polo:MEB-Entry-2026:Trend 37 kWh",
+        "R-INT-034:VW_AT_ID_POLO_102026_P18"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -99137,7 +99172,8 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "PRE_LAUNCH_PRE_SALE_SEPARATED"
+        "PRE_LAUNCH_PRE_SALE_SEPARATED",
+        "ROSETTA_R_INT_034"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -101571,7 +101607,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 45.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -101585,10 +101621,26 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2020.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-034:VW_AT_ID_POLO_102026_P18",
+        "gross_vehicle_weight_kg": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 45.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2020.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -101604,13 +101656,16 @@
         }
       ],
       "provenance": [
-        "151:NX-151-22"
+        "151:NX-151-22",
+        "R-INT-034:VW_AT_ID_POLO_102026_P18"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_034"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
@@ -101631,7 +101686,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 45.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -101645,10 +101700,26 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2020.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-034:VW_AT_ID_POLO_102026_P18",
+        "gross_vehicle_weight_kg": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 45.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2020.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -101664,13 +101735,16 @@
         }
       ],
       "provenance": [
-        "151:NX-151-21"
+        "151:NX-151-21",
+        "R-INT-034:VW_AT_ID_POLO_102026_P18"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_034"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
@@ -101691,7 +101765,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 45.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -101705,10 +101779,26 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2020.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-034:VW_AT_ID_POLO_102026_P18",
+        "gross_vehicle_weight_kg": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 45.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2020.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-034:VW_AT_ID_POLO_102026_P18"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -101738,13 +101828,16 @@
         }
       ],
       "provenance": [
-        "151:NX-151-20"
+        "151:NX-151-20",
+        "R-INT-034:VW_AT_ID_POLO_102026_P18"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_034"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
