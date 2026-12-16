@@ -171,9 +171,14 @@ class OwnershipCostTests(unittest.TestCase):
                     calculate_tco(DIESEL, {**taxes, field: value}, defaults, inspections, allow_draft=True)
 
     def test_ownership_requires_austrian_euro_metadata(self):
-        for field, value in (("country_pack", "DE@1.2.0"), ("currency", "CHF"),
+        # DACH-011: DE@ is now a supported pack (covered by
+        # test_dach011_de_ownership.py); every other malformed/unsupported
+        # pack or non-EUR currency is still refused, as before.
+        for field, value in (("country_pack", "FR@1.2.0"), ("country_pack", "DE@"),
+                             ("country_pack", "DE1.2.0"), ("country_pack", ""),
+                             ("currency", "CHF"),
                              ("country_pack", None), ("currency", None)):
-            with self.subTest(field=field, value=value), self.assertRaisesRegex(dep.DepreciationError, "AT/EUR"):
+            with self.subTest(field=field, value=value), self.assertRaisesRegex(dep.DepreciationError, "AT/EUR or DE/EUR"):
                 dep.ownership_cost({**self.result, field: value}, years=self.years, acquisition_price_eur=20000,
                                    acquisition_includes_one_off_taxes=True, resale_value_eur=10000)
 
