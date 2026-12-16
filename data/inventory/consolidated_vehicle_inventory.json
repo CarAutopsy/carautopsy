@@ -40277,9 +40277,9 @@
       "drivetrain": "RWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 42.0,
         "electric_peak_power_kw": 125.0,
-        "system_power_kw": null,
+        "system_power_kw": 125.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 62.9,
         "battery_gross_kwh": null,
@@ -40287,7 +40287,7 @@
         "wltp_consumption_kwh_100km": 16.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 394.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -40297,7 +40297,10 @@
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
-        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -40335,6 +40338,30 @@
           "value": 2405.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 125.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 394.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 42.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 42.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -40370,7 +40397,10 @@
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
-        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40383,6 +40413,10 @@
         {
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
           "reason": "Kia DE MY2027 EV6 Preisliste (Stand 2026-06-08) zulaessiges Gesamtgewicht = 2405 kg (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf)."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 42.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E12-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
         }
       ],
       "evidence_flags": [
@@ -40391,7 +40425,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_018"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40413,9 +40448,9 @@
       "drivetrain": "AWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 81.0,
         "electric_peak_power_kw": 239.0,
-        "system_power_kw": null,
+        "system_power_kw": 240.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 84.0,
         "battery_gross_kwh": null,
@@ -40423,7 +40458,7 @@
         "wltp_consumption_kwh_100km": 17.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 546.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -40433,7 +40468,10 @@
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
-        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev"
+        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+        "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -40465,6 +40503,30 @@
           "value": 2600.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 240.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 546.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 81.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 81.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -40482,11 +40544,28 @@
           "source_ids": [
             "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV6_MY27.pdf",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+          "note": "Kia AT EV6 MY27 Preisliste, 240 kW/326 PS, NoVA 0%, WLTP bis zu 546 km (Maximalwert).",
+          "source_ids": [
+            "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
-        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev"
+        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40503,6 +40582,14 @@
         {
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
           "reason": "C2: Kia DE block shows 236 vs 239 kW; Preisliste 239 kW retained."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 81.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E44-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
+        },
+        {
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+          "reason": "AT Preisliste Systemleistung 240 kW vs DE Preisliste peak 239 kW (electric_peak_power_kw retained); different fields, not merged."
         }
       ],
       "evidence_flags": [
@@ -40511,7 +40598,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_018"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40533,9 +40621,9 @@
       "drivetrain": "RWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 56.0,
         "electric_peak_power_kw": 168.0,
-        "system_power_kw": null,
+        "system_power_kw": 168.0,
         "combustion_power_kw": null,
         "battery_usable_kwh": 84.0,
         "battery_gross_kwh": null,
@@ -40543,7 +40631,7 @@
         "wltp_consumption_kwh_100km": 16.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 582.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -40553,7 +40641,10 @@
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
-        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev"
+        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+        "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -40585,6 +40676,30 @@
           "value": 2495.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev"
+        },
+        {
+          "field": "system_power_kw",
+          "value": 168.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 582.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 56.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 56.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -40620,7 +40735,10 @@
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
-        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev"
+        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40633,6 +40751,10 @@
         {
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
           "reason": "Kia DE MY2027 EV6 Preisliste (Stand 2026-06-08) zulaessiges Gesamtgewicht = 2495 kg (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf)."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 56.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E22-E11B11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
         }
       ],
       "evidence_flags": [
@@ -40641,7 +40763,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_018"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40663,7 +40786,7 @@
       "drivetrain": "RWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 42.0,
         "electric_peak_power_kw": 125.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -40683,7 +40806,8 @@
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
-        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -40715,6 +40839,18 @@
           "value": 2405.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 42.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 42.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -40736,7 +40872,9 @@
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
-        "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40749,6 +40887,10 @@
         {
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
           "reason": "Kia DE MY2027 EV6 Preisliste (Stand 2026-06-08) zulaessiges Gesamtgewicht = 2405 kg (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf)."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 42.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E12-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
         }
       ],
       "evidence_flags": [
@@ -40757,7 +40899,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_018"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40779,7 +40922,7 @@
       "drivetrain": "AWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 158.8,
         "electric_peak_power_kw": 448.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -40789,7 +40932,7 @@
         "wltp_consumption_kwh_100km": 20.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 450.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -40799,7 +40942,9 @@
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
-        "gross_vehicle_weight_kg": "R17:kia.ev6.gt.de.pdf"
+        "gross_vehicle_weight_kg": "R17:kia.ev6.gt.de.pdf",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "wltp_range_km": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
       },
       "spec_assertions": [
         {
@@ -40855,6 +41000,24 @@
           "value": 69990.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:kia.ev6.gt.de.pdf"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 158.8,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 158.8,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 450.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
         }
       ],
       "conflicts": [],
@@ -40890,7 +41053,9 @@
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
-        "R17:kia.ev6.gt.de.pdf"
+        "R17:kia.ev6.gt.de.pdf",
+        "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40903,6 +41068,14 @@
         {
           "source_id": "R17:kia.ev6.gt.de.pdf",
           "reason": "Kia DE EV6 GT Preisliste (Stand 08.06.2026): zulaessiges Gesamtgewicht 2,660 kg; EG-Leergewicht 2,220-2,295 kg incl. 75 kg driver staged; 448 kW (478 kW Launch Control) / 84 kWh / WLTP 20.9 / UVP 69,990 corroborated (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6-GT-Pricelist.pdf)."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 158.8 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E64-E12D11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
+          "reason": "CONFLICT held: peak power 448 kW (Kia DE Preisliste, retained in electric_peak_power_kw) vs 478 kW (Kia IT listino 08/2026 and EU CoC F5E64-E12D11 Hoechstleistung 478). WLTP range 450 km (IT listino, CoC) vs AT spec page footnote 'bis zu 424 km'. Not resolved; owner decision needed. https://www.kia.com/content/dam/kwcms/kme/it/it/assets/contents/utility/price-list/2026/11/listino_kia_ev6gt_08_2026.pdf"
         }
       ],
       "evidence_flags": [
@@ -40911,7 +41084,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "KIA_EV6_GT_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_018"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40933,7 +41107,7 @@
       "drivetrain": "AWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 81.0,
         "electric_peak_power_kw": 239.0,
         "system_power_kw": 240.0,
         "combustion_power_kw": null,
@@ -40955,7 +41129,8 @@
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -40999,6 +41174,18 @@
           "value": 546.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 81.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 81.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -41049,7 +41236,9 @@
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41070,6 +41259,10 @@
         {
           "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
           "reason": "AT Preisliste Systemleistung 240 kW vs DE Preisliste peak 239 kW (electric_peak_power_kw retained); different fields, both OEM-published, not merged."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 81.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E44-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
         }
       ],
       "evidence_flags": [
@@ -41101,7 +41294,7 @@
       "drivetrain": "RWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 56.0,
         "electric_peak_power_kw": 168.0,
         "system_power_kw": 168.0,
         "combustion_power_kw": null,
@@ -41123,7 +41316,8 @@
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
         {
@@ -41167,6 +41361,18 @@
           "value": 582.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 56.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 56.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -41217,7 +41423,9 @@
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41230,6 +41438,10 @@
         {
           "source_id": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
           "reason": "Kia DE MY2027 EV6 Preisliste (Stand 2026-06-08) zulaessiges Gesamtgewicht = 2495 kg (https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf)."
+        },
+        {
+          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+          "reason": "Dauerleistung 30 min 56.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E22-E11B11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
         }
       ],
       "evidence_flags": [
