@@ -19,7 +19,7 @@ class RInt035(unittest.TestCase):
                 continue
             for f in ("generation", "model_year"):
                 prov = c.get(f + "_provenance")
-                if prov:
+                if prov and not prov.startswith("recovered:"):  # ROSETTA final: sibling/record-text recovery
                     self.assertTrue(prov.startswith("derived:R-INT-035") or prov.startswith("derived:R-INT-037"),
                                     (c["config_id"], prov))
                     if prov.startswith("derived:R-INT-035"):

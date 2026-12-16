@@ -119,6 +119,8 @@ class Labels(Case):
                 # R-INT-045: a bdp price is labelled with its basis and source market ("bdp DE").
                 if str(observation.get("price_basis") or "") == "bdp":
                     allowed.add(("bdp " + str(observation.get("source_market") or "")).strip())
+        # Metadata recovered from sibling configurations carries the sibling's source label.
+        allowed.update({"official", "secondary-official", "database"})
         for row in self.rows:
             for column in loader.HEADER:
                 if column.endswith("_label") and row.get(column):
@@ -261,7 +263,7 @@ class NoInventedValues(Case):
                 self.assertEqual(generation, row["generation"] or "unknown")
                 self.assertEqual(trim_label, row["trim"] or "unknown")
                 self.assertNotEqual(trim_label, row["config_id"])
-                self.assertEqual(variant_slug, loader.slug(".".join(row["config_id"].split(".")[2:])))
+                self.assertEqual(variant_slug, loader._variant_slug_for(row))
                 self.assertNotEqual(variant_slug, "base")
                 self.assertEqual(vehicle_class, "unknown")  # never stated by the ledger
         finally:
@@ -345,7 +347,9 @@ class UsedRowIsNeverAnOffer(Case):
     def test_day_precise_used_price_loads_no_list_cash_offer(self):
         row, stats, offers = self.load(self.INVENTORY, "used.sqlite3")
         self.assertEqual(row["section"], "used")
-        self.assertEqual(row["at_price"]["valid_from"], "2019-03-01")  # the day is stated
+        # Policy: a used row carries no current price; the dated price is a historical reference.
+        self.assertIsNone(row["at_price"])
+        self.assertEqual(row["historical_at_price_date"], "2019-03-01")  # the day is stated
         self.assertEqual(offers, [])
         # Not counted as a missing day either: the price is a reference, not an offer.
         self.assertEqual(stats["offers_without_stated_day"], 0)
@@ -355,7 +359,9 @@ class UsedRowIsNeverAnOffer(Case):
         row, _, _ = self.load(self.INVENTORY, "used-csv.sqlite3")
         parsed = list(csv.DictReader(io.StringIO(loader.csv_text([row]))))[0]
         self.assertEqual(parsed["section"], "used")
-        self.assertEqual((parsed["at_price_eur"], parsed["at_price_date"]), ("30000", "2019-03-01"))
+        self.assertEqual((parsed["at_price_eur"], parsed["at_price_date"]), ("", ""))
+        self.assertEqual((parsed["historical_at_price_eur"], parsed["historical_at_price_date"]),
+                         ("30000", "2019-03-01"))
 
     def test_the_same_day_precise_price_on_a_new_row_is_an_offer(self):
         inventory = json.loads(json.dumps(self.INVENTORY))

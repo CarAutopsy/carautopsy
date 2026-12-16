@@ -35,6 +35,7 @@ import catalog_quality  # noqa: E402
 import first100_alias_reconciler  # noqa: E402
 import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
 import merge_model_identity  # noqa: E402
+import rosetta_final_consolidation  # noqa: E402
 
 # Makes whose per-model-year configurations are folded into one config_id per car (merge_model_identity).
 IDENTITY_MERGE_MAKES = ("tesla", "byd", "xpeng", "omoda", "jaecoo")
@@ -7444,6 +7445,12 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     # ab_model (a model-level starting price, never a prefill basis). Rows whose config had
     # no AT observation before BDP (DS N°4/N°7) relabel the price BDP just copied. Runs last.
     r_int_046_relabel(inventory)
+
+    # ROSETTA Final Consolidation (downstream of PR #417): fix SEAT Ibiza BEV classification,
+    # standardize display names while preserving source_names, recover evidenced metadata,
+    # enforce pre-2025-only historical/used policy, and separate BDP/promo/historical obs.
+    final_stats = rosetta_final_consolidation.apply_final_consolidation(inventory)
+    print("ROSETTA final consolidation:", final_stats["after"], "| recovered:", final_stats["recovered"])
 
     # The summary snapshot was taken before every post-processing fold; report the FINAL
     # configuration count so the JSON summary matches the produced artifact (same rule as

@@ -308,6 +308,8 @@ def check_coexisting_records(inv: dict[str, Any]) -> dict[str, Any]:
                 "drivetrain": c.get("drivetrain"),
                 "body_style": c.get("body_style"),
                 "model_year": c.get("model_year"),
+                "model_year_from": c.get("model_year_from"),
+                "model_year_to": c.get("model_year_to"),
                 "trim": c.get("trim"),
             }
             details.append(f"  - {c.get('config_id')} -> {distinguishing}")
@@ -318,6 +320,8 @@ def check_coexisting_records(inv: dict[str, Any]) -> dict[str, Any]:
                 c.get("drivetrain"),
                 c.get("body_style"),
                 c.get("model_year"),
+                c.get("model_year_from"),
+                c.get("model_year_to"),
                 c.get("trim"),
             )
             if full in seen_full:

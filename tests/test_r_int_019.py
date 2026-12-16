@@ -75,7 +75,7 @@ class RInt019Tests(unittest.TestCase):
                     "tesla.model-y.pre-juniper.long-range-awd.bev"):
             cfg = self.by_id[cid]
             self.assertEqual(cfg.get("market_status"), "used_market_only")
-            at = [m for m in (cfg.get("market_observations") or []) if m.get("kind") == "historical"]
+            at = [m for m in (cfg.get("market_observations") or []) if m.get("kind") == "historical" and m.get("market") == "AT"]
             self.assertEqual(len(at), 1)
 
     def test_used_market_configs_listed(self):

@@ -122,7 +122,8 @@ class Listing(unittest.TestCase):
         # The shadow shapes plus the ROSETTA section (and a note on used items).
         for item in self.items:
             self.assertIn(item["section"], ("new", "used"))
-            extra = {"section"} | ({"note"} if item["section"] == "used" else set())
+            extra = ({"section"} | ({"note"} if item["section"] == "used" else set())
+                     | ({"blocker"} if "blocker" in item else set()))
             self.assertIn(frozenset(item) - extra, shadow_keys)
             for market in ("AT", "DE"):
                 self.assertIn(market, item["markets"])
