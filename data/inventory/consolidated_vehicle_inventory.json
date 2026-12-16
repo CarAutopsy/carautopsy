@@ -40455,7 +40455,7 @@
         "battery_usable_kwh": 84.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 17.7,
+        "wltp_consumption_kwh_100km": 17.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 546.0,
@@ -40467,7 +40467,7 @@
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
-        "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
+        "wltp_consumption_kwh_100km": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
@@ -40527,6 +40527,12 @@
           "value": 81.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
         }
       ],
       "conflicts": [],
@@ -40565,7 +40571,8 @@
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -40590,6 +40597,10 @@
         {
           "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
           "reason": "AT Preisliste Systemleistung 240 kW vs DE Preisliste peak 239 kW (electric_peak_power_kw retained); different fields, not merged."
+        },
+        {
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+          "reason": "CORRECTION: Air is 19\" -> 17.0 kWh/100km (previous 17.7 is the 20\" GT-Line/Earth value). Source: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf (Stand 8.6.2026, Verbrauch/Reichweite table p.14/16: 19\" vs 20\")."
         }
       ],
       "evidence_flags": [
@@ -40599,7 +40610,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_020"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -40902,6 +40914,10 @@
         {
           "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
           "reason": "Dauerleistung 30 min 42.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E12-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
+        },
+        {
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+          "reason": "RESOLVED: Earth is a German trim; Kia Austria ladder is Air/Air Plus/GT-Line(/Premium). DE-only by design."
         }
       ],
       "evidence_flags": [
@@ -41099,6 +41115,10 @@
         {
           "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
           "reason": "RESOLVED (owner approved 2026-12-16): peak 478 kW per Kia IT listino 08/2026 and EU CoC F5E64-E12D11 (Hoechstleistung 478), consistent with Kia AT configurator 650 PS. Superseded value 448 kW (Kia DE Preisliste Stand 2026-06-08). config_id/variant label keep legacy '448' token for identifier stability. Remaining held: WLTP range 450 km (IT/CoC) vs AT footnote 424 km."
+        },
+        {
+          "source_id": "R-INT-020:KIA_AT_EV6GT_ENTDECKEN",
+          "reason": "RESOLVED: GT WLTP 450 km / 20.9 kWh/100km confirmed (Kia IT listino 08/2026, EU CoC F5E64-E12D11, Kia AT EV6 GT page); 424 km is the stale pre-facelift legal footer."
         }
       ],
       "evidence_flags": [
@@ -41140,7 +41160,7 @@
         "wltp_consumption_kwh_100km": 17.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": 546.0,
+        "wltp_range_km": 522.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -41152,7 +41172,7 @@
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_AWD_AT_DE",
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
         "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
@@ -41209,6 +41229,12 @@
           "value": 81.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 522.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
         }
       ],
       "conflicts": [],
@@ -41261,7 +41287,8 @@
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41290,6 +41317,10 @@
         {
           "source_id": "R-INT-019:KIA_IT_EV6_LISTINO_082026",
           "reason": "WLTP range held: stored AT MY27 value kept; Kia Italia listino 08/2026 gives GT-line 522 km. Not resolved; AT list may show max per battery/drive."
+        },
+        {
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+          "reason": "CORRECTION: GT-Line is standard 20\" in AT -> 522 km (previous AT 'bis zu' ceiling is the 19\" value). Resolves R-INT-019 held range notice; consistent with Kia IT listino 08/2026. Source: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf (Stand 8.6.2026, Verbrauch/Reichweite table p.14/16: 19\" vs 20\")."
         }
       ],
       "evidence_flags": [
@@ -41299,7 +41330,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_020"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -41331,7 +41363,7 @@
         "wltp_consumption_kwh_100km": 16.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": 582.0,
+        "wltp_range_km": 560.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
@@ -41343,7 +41375,7 @@
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GTLINE_84KWH_RWD_AT_DE",
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
         "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
       },
       "spec_assertions": [
@@ -41400,6 +41432,12 @@
           "value": 56.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 560.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
         }
       ],
       "conflicts": [],
@@ -41452,7 +41490,8 @@
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41473,6 +41512,10 @@
         {
           "source_id": "R-INT-019:KIA_IT_EV6_LISTINO_082026",
           "reason": "WLTP range held: stored AT MY27 value kept; Kia Italia listino 08/2026 gives GT-line 560 km. Not resolved; AT list may show max per battery/drive."
+        },
+        {
+          "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+          "reason": "CORRECTION: GT-Line is standard 20\" in AT -> 560 km (previous AT 'bis zu' ceiling is the 19\" value). Resolves R-INT-019 held range notice; consistent with Kia IT listino 08/2026. Source: https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf (Stand 8.6.2026, Verbrauch/Reichweite table p.14/16: 19\" vs 20\")."
         }
       ],
       "evidence_flags": [
@@ -41482,7 +41525,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_020"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
