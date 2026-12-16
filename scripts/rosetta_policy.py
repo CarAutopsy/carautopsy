@@ -55,13 +55,40 @@ def _is_future_date(value, as_of):
 
 def _resolved_evidence_grade(pair, mo):
     mo = mo or {}
-    has_url = bool(mo.get("source_url"))
+    pair = pair or {}
+    # Wrong-market evidence is rejected.
+    if mo.get("market") is not None and pair.get("target_market") is not None:
+        if str(mo.get("market")) != str(pair.get("target_market")):
+            return "E"
+    # Wrong-variant evidence is rejected.
+    if mo.get("config_id") is not None and pair.get("config_id") is not None:
+        if str(mo.get("config_id")) != str(pair.get("config_id")):
+            return "E"
+    # Conflicting observations are quarantined.
+    if pair.get("conflict_observations"):
+        return "E"
+    if mo.get("conflict") or mo.get("conflicting"):
+        return "E"
+
     has_id = bool(mo.get("source_id") or pair.get("existing_price_source_id"))
     has_date = bool(mo.get("price_date") or pair.get("price_effective_date"))
-    if has_url and has_id and has_date:
+    has_artifact = bool(mo.get("source_artifact_sha256") or mo.get("artifact_sha256"))
+    has_locator = bool(mo.get("source_artifact_path") or mo.get("document_locator"))
+    source_id = str(mo.get("source_id") or pair.get("existing_price_source_id") or "")
+    source_url = mo.get("source_url")
+
+    # B: reproducible archived official evidence.
+    if has_artifact and has_locator and has_id and has_date:
+        return "B"
+    # A: verified manufacturer evidence (requires explicit manufacturer authority, not arbitrary URL).
+    if source_id.lower().startswith(("manufacturer:", "oem:", "official:")) and source_url and has_date:
         return "A"
-    if has_id and has_date:
+    # C: identifiable reliable secondary publisher.
+    if source_id.lower().startswith(("secondary:", "publisher:", "reliable:")) and has_date:
         return "C"
+    if mo.get("publisher") and has_date:
+        return "C"
+    # Internal source IDs and dates alone do not establish reliability.
     if has_id:
         return "D"
     return "E"

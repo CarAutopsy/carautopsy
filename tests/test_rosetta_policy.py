@@ -720,10 +720,10 @@ class TestPricingResolution:
         census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
         proj = rp.build_pricing_resolution(data, census=census)
         incomplete = [r for r in proj["rows"] if r["price_origin"] == "local_price_incomplete"]
-        assert len(incomplete) == 63
+        assert len(incomplete) == 271
         assert all(not r["indicative_only"] for r in incomplete)
         recovered = [r for r in proj["rows"] if r["price_origin"] == "recovered_local_evidence"]
-        assert len(recovered) == 208
+        assert len(recovered) == 0
         assert all(not r["official_local_price"] for r in incomplete)
 
     def test_historical_2023_excluded(self):
@@ -799,3 +799,60 @@ class TestPricingResolution:
         proj = rp.build_pricing_resolution(data, census=census)
         assert len(proj["rows"]) == 612
         assert proj["summary"]["rows_total"] == 612
+
+
+class TestEvidenceGradingR4A:
+    """DACH-007-R4A: genuine evidence recovery regression tests."""
+
+    def test_internal_source_id_plus_date_cannot_earn_c(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "AT", "source_id": "atlas:foo", "price_date": "2026-01-01"}
+        assert rp._resolved_evidence_grade(pair, mo) == "D"
+
+    def test_arbitrary_url_cannot_earn_a(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "AT", "source_id": "R17:foo", "source_url": "https://example.com/price.pdf", "price_date": "2026-01-01"}
+        assert rp._resolved_evidence_grade(pair, mo) != "A"
+
+    def test_verified_archived_official_evidence_earns_b(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "AT", "source_id": "R17:foo", "price_date": "2026-01-01",
+              "source_artifact_sha256": "a" * 64, "source_artifact_path": "data/x.pdf"}
+        assert rp._resolved_evidence_grade(pair, mo) == "B"
+
+    def test_reliable_secondary_evidence_earns_c(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "AT", "source_id": "secondary:adac", "price_date": "2026-01-01"}
+        assert rp._resolved_evidence_grade(pair, mo) == "C"
+
+    def test_wrong_market_rejected(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "DE", "source_id": "secondary:adac", "price_date": "2026-01-01",
+              "source_artifact_sha256": "a" * 64, "source_artifact_path": "data/x.pdf"}
+        assert rp._resolved_evidence_grade(pair, mo) == "E"
+
+    def test_wrong_variant_rejected(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg-a", "target_market": "AT", "conflict_observations": []}
+        mo = {"market": "AT", "config_id": "cfg-b", "source_id": "secondary:adac", "price_date": "2026-01-01"}
+        assert rp._resolved_evidence_grade(pair, mo) == "E"
+
+    def test_conflicting_observations_quarantined(self):
+        pair = {"ca_id": "ca.t", "config_id": "cfg", "target_market": "AT", "conflict_observations": ["conflict"]}
+        mo = {"market": "AT", "source_id": "secondary:adac", "price_date": "2026-01-01"}
+        assert rp._resolved_evidence_grade(pair, mo) == "E"
+
+    def test_unresolved_evidence_cannot_increase_readiness(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        # no recovered evidence
+        recovered = [r for r in proj["rows"] if r["price_origin"] == "recovered_local_evidence"]
+        assert len(recovered) == 0
+
+    def test_promoted_record_reconciles_effective_eligibility(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        for r in proj["rows"]:
+            if r["price_origin"] == "recovered_local_evidence":
+                assert r["indicative_only"] is True

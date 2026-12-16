@@ -21,8 +21,8 @@ Future hold: ca.786af1606d79
 REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16
 
 OUTPUT_SHA256:
-dach007_readiness_projection.json: 53a8bb84942645c92db8120b606ca0063c2b2bf023844cca47f0c5b34def0ccb
-policy_reconciliation.json: 4cfcdc2a609b60cc328b1be915e6cfec7a996f29c812687b80c78a0a6bb31585
+dach007_readiness_projection.json: 116e5d6ecbf3f23f75b0893776b2ff4203d56539846ca345560511cdf002f2ef
+policy_reconciliation.json: b6bb0cae24112b8f586186271ba1bb289eaaf59c787d39476b6190c9f3f79725
 configuration_readiness.jsonl: 51fc68a6bbf4254abb7f4707c09ad34fb770da2538bb6a0b3786a0e52652e259
 unresolved_fields.jsonl: 6a98abecc5e94be4eeefc723668b74312a3feb575d3860987d76b927a2cbbcc3
 
