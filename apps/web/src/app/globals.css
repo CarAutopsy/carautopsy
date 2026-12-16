@@ -330,7 +330,10 @@ a { color: var(--accent); }
 .finder-range input { width: 100%; min-width: 0; }
 .finder-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 10px; }
 .finder-bar .ack { margin: 0; }
-.finder-table-wrap { overflow-x: auto; }
+.finder-windows { margin-bottom: 28px; }
+/* about 10 rows visible, the rest scrolls inside the window; the header stays on top */
+.finder-table-wrap { overflow: auto; max-height: 420px; border: 1px solid var(--line); border-radius: 8px; }
+.finder-table thead th { position: sticky; top: 0; z-index: 1; background: var(--win-solid); }
 .finder-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .finder-table th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .finder-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }

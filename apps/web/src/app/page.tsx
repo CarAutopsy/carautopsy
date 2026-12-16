@@ -163,7 +163,7 @@ export default function Calculator() {
         <h1>Vehicle ownership cost</h1>
         <p className="tag" data-testid="catalogue-count">{items.length} research configurations across {new Set(items.map((i) => i.make)).size} brands ({items.filter((i) => i.in_master).length} can be estimated, {items.filter((i) => !i.in_master).length} blocked and shown with the reason). {items.length} configurations in all.</p>
       </div>
-      <div className="windows">
+      <div className="windows finder-windows">
         <Win id="finder" title="Find a vehicle" icon="🔎" accent="teal" wide testid="finder-window">
           <VehicleFinder items={items} market={market} tariff={tariff} scenario={{ registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } }} onPick={(it) => {
             const full = items.find((x) => x.inventory_config_id === it.inventory_config_id);

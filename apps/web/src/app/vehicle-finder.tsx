@@ -4,6 +4,7 @@
 // The top three of the chosen ranking are marked as nominees.
 import { useMemo, useRef, useState } from "react";
 import { BrandLogo } from "../components/BrandName";
+import { useWindows } from "./desktop";
 import { type FinderItem, type FinderRow, type SortKey, findVehicles } from "../lib/finder";
 
 const SORT_LABELS: Record<SortKey, string> = {
@@ -17,7 +18,7 @@ const SORT_LABELS: Record<SortKey, string> = {
   power: "Power (highest)",
 };
 const MEDALS = ["🥇", "🥈", "🥉"];
-const PAGE = 25;
+const PAGE = 100;  // rows rendered before "Show more"; the table itself scrolls after about 10
 
 /** The calculator's scenario, sent unchanged to the engine for every vehicle. */
 export type FinderScenario = {
@@ -66,6 +67,9 @@ export function VehicleFinder({ items, market, tariff, scenario, onPick }: { ite
   const [sort, setSort] = useState<SortKey>("energy_per_km");
   const [onlyEstimable, setOnlyEstimable] = useState(true);
   const [shown, setShown] = useState(PAGE);
+  const { setMin } = useWindows();
+  // Picking a vehicle loads it and tucks this window away (the dock or the yellow light brings it back).
+  const pick = (item: FinderItem) => { onPick(item); setMin("finder", true); };
   // Engine results are valid only for the scenario they were calculated with.
   const scenarioKey = JSON.stringify({ market, scenario });
   const [fullBy, setFullBy] = useState<{ key: string; full: Record<string, Full>; errors: Record<string, string> }>({ key: "", full: {}, errors: {} });
@@ -133,7 +137,7 @@ export function VehicleFinder({ items, market, tariff, scenario, onPick }: { ite
           <thead><tr><th aria-label="Rank" /><th>Vehicle</th><th>Full cost / km</th><th>Per month</th><th>Price</th><th>Battery</th><th>Consumption</th><th>Range (est.)</th><th>Energy / km</th><th>Energy / 100 km</th><th>Power</th></tr></thead>
           <tbody>
             {rows.slice(0, shown).map((r, i) => (
-              <tr key={r.item.inventory_config_id} tabIndex={0} onClick={() => onPick(r.item)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r.item); } }} title="Load this vehicle into the calculator">
+              <tr key={r.item.inventory_config_id} tabIndex={0} onClick={() => pick(r.item)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(r.item); } }} title="Load this vehicle into the calculator">
                 <td className="medal">{i < 3 && ranked(r) ? MEDALS[i] : <span className="tag">{i + 1}</span>}</td>
                 <td><span className="finder-name"><BrandLogo make={r.item.make} size={20} /> <b>{r.item.make} {r.item.model}</b> <span className="tag">{r.item.variant ?? ""}</span></span></td>
                 <td data-testid="finder-full-cell">{r.fullPerKm != null ? <b>{r.fullPerKm.toFixed(2).replace(".", ",")} €</b> : current.errors[r.item.inventory_config_id] ? <span className="tag" title={current.errors[r.item.inventory_config_id]}>n/a</span> : "–"}</td>

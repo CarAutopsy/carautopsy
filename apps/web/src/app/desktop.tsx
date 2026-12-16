@@ -6,6 +6,8 @@ import { Snow } from "./snow";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
 const Wins = createContext<WinState>({ min: {}, max: null, setMin: () => {}, setMax: () => {} });
+/** Window state for content inside a window, e.g. to minimise its own window. */
+export const useWindows = () => useContext(Wins);
 
 export function Desktop({ children }: { children: ReactNode }) {
   const [min, setMinMap] = useState<Record<string, boolean>>({});
