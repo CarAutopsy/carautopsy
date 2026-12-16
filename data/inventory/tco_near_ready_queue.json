@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 280,
+    "total_entries": 281,
     "by_market": {
       "AT": 119,
-      "DE": 161
+      "DE": 162
     },
     "by_missing_count": {
       "1": 141,
-      "2": 139
+      "2": 140
     },
     "one_field_away": 141,
-    "two_fields_away": 139
+    "two_fields_away": 140
   },
   "at_near_ready": [
     {
@@ -6742,6 +6742,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "dacia.spring.expression-electric-45.bev",
+      "make": "Dacia",
+      "model": "Spring",
+      "variant": "Expression Electric 45",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 11,
       "research_priority": "P2"
     },
     {
@@ -14717,6 +14749,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "dacia.spring.expression-electric-45.bev",
+      "make": "Dacia",
+      "model": "Spring",
+      "variant": "Expression Electric 45",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 11,
       "research_priority": "P2"
     },
     {
