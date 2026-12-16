@@ -804,7 +804,7 @@ class RosettaGateway(Gateway):
         """The same disposable projection the shadow pack builds, from the ROSETTA master."""
         try:
             exporter.build_selector_index(self.master, self.selector, as_of=self.as_of, mode="internal",
-                                          allow_internal=True, allow_local_only=True)
+                                          allow_internal=True, allow_local_only=True, chronos_root=self.chronos_root)
         except Exception as e:  # noqa: BLE001  a master that cannot be projected is not served
             raise SystemExit(f"cannot build the ROSETTA selector from {self.master}: {e}")
 
