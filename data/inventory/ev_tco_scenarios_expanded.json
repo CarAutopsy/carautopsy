@@ -11,8 +11,8 @@
   "selection_rule": "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) family in the first pass, remaining slots filled with the next unused pairs.",
   "scenarios_count": 20,
   "markets": {
-    "AT": 6,
-    "DE": 14
+    "AT": 7,
+    "DE": 13
   },
   "visibility_counts": {
     "INTERNAL": 9,
@@ -26,10 +26,10 @@
     "Dacia Spring",
     "Kia EV3",
     "Kia EV6",
+    "Kia Niro",
     "Mercedes-Benz CLA 200 elektrisch (MMA, 800V)",
     "Mercedes-Benz CLA 250 elektrisch (MMA, 800V)",
     "Mercedes-Benz CLA 350 4MATIC elektrisch (MMA, 800V)",
-    "Nissan Leaf",
     "Peugeot 2008 / E-2008",
     "Renault Megane E-Tech",
     "Renault Renault 4 E-Tech",
@@ -291,6 +291,48 @@
         "catalog:kia.ev3.standard-range-air.json",
         "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
         "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+      "market": "AT",
+      "label": "Kia Niro EV 150 kW (64.8 kWh) (AT)",
+      "make": "Kia",
+      "model": "Niro",
+      "variant": "EV 150 kW (64.8 kWh)",
+      "powertrain": "BEV",
+      "visibility": "INTERNAL",
+      "readiness_tier": "TCO_READY_AT",
+      "consumption_kwh_100km": 16.2,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 46740.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 19.46,
+      "motor_tax_horizon_eur": 1167.6,
+      "energy_5y_eur": 4252.5,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 12764.1,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 212.74,
+      "operating_5y_excl_list_eur": 12764.1,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
+        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -842,48 +884,6 @@
       "source_ids": [
         "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
         "R17:citroen.e-c5.de.pdf:210"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev",
-      "market": "DE",
-      "label": "Nissan Leaf Advance 75 kWh (DE)",
-      "make": "Nissan",
-      "model": "Leaf",
-      "variant": "Advance 75 kWh",
-      "powertrain": "BEV",
-      "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 14.4,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 45500.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 5.67,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 3907.44,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 11324.34,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 188.74,
-      "operating_5y_excl_list_eur": 11324.34,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "NEXUS-320:Nissan:Leaf:gen3-2026:Advance 75 kWh",
-        "NEXUS-334:nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

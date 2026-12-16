@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **210** · By market: `{'AT': 75, 'DE': 135}` · 1 field away: **44** · 2 fields away: **166**
+Queue entries: **210** · By market: `{'AT': 75, 'DE': 135}` · 1 field away: **45** · 2 fields away: **165**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -114,35 +114,35 @@ Queue entries: **210** · By market: `{'AT': 75, 'DE': 135}` · 1 field away: **
 | 24 | 1 | `de_eur_price` | Kia EV3 (81,4 kWh) GT-Line AWD (195 kW) | `kia.ev3.81-4-kwh-awd-gt-line.bev` | no | P1 |
 | 25 | 1 | `de_eur_price` | Kia EV6 Air Plus 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | no | P1 |
 | 26 | 1 | `de_eur_price` | Kia EV6 Air Plus 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | no | P1 |
-| 27 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID. Polo GTI | `volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev` | no | P2 |
-| 28 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID. Polo Trend 37 kWh | `volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev` | no | P2 |
-| 29 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | no | P2 |
-| 30 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | no | P2 |
-| 31 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | no | P2 |
-| 32 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.7 ID.7 Pro | `volkswagen.id-7.id-7-pro.bev` | no | P2 |
-| 33 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev` | no | P2 |
-| 34 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION LR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev` | no | P2 |
-| 35 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro 79 kWh KR (210 kW) | `volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev` | no | P2 |
-| 36 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro LR 86 kWh (210 kW) | `volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev` | no | P2 |
-| 37 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | no | P2 |
-| 38 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | no | P2 |
-| 39 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.standard-rwd.bev` | no | P2 |
-| 40 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | no | P2 |
-| 41 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Standard Range RWD | `tesla.model-y.juniper.standard-rwd.bev` | no | P2 |
-| 42 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Evolution | `renault.4-e-tech.evolution.fwd.bev` | no | P2 |
-| 43 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Iconic | `renault.4-e-tech.iconic.fwd.bev` | no | P2 |
-| 44 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Kangoo E-Tech Electric Equilibre (M1 Passenger) Standard | `renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev` | no | P2 |
-| 45 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Renault 5 E-Tech Electric 150 Comfort Range (52 kWh) Techno | `renault.r5.electric-150-comfort-range-52-kwh-techno.bev` | no | P2 |
-| 46 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 | `skoda.elroq.50.bev` | no | P2 |
-| 47 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | no | P2 |
-| 48 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 60 (150 kW / 204 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev` | no | P2 |
-| 49 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 85 (210 kW) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev` | no | P2 |
-| 50 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Skoda Elroq 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | no | P2 |
-| 51 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Skoda Elroq RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | no | P2 |
-| 52 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq Škoda 85 | `skoda.elroq.koda-85.bev` | no | P2 |
-| 53 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Enyaq 85 RWD | `skoda.enyaq.85-rwd.bev` | no | P2 |
-| 54 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Enyaq Coupe 85 | `skoda.enyaq-coupe.85.bev` | no | P2 |
-| 55 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Kia Niro EV 150 kW (64.8 kWh) | `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | no | P2 |
+| 27 | 1 | `de_eur_price` | Kia Niro EV 150 kW (64.8 kWh) | `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | yes | P1 |
+| 28 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID. Polo GTI | `volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev` | no | P2 |
+| 29 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID. Polo Trend 37 kWh | `volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev` | no | P2 |
+| 30 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | no | P2 |
+| 31 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | no | P2 |
+| 32 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | no | P2 |
+| 33 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.7 ID.7 Pro | `volkswagen.id-7.id-7-pro.bev` | no | P2 |
+| 34 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev` | no | P2 |
+| 35 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION LR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev` | no | P2 |
+| 36 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro 79 kWh KR (210 kW) | `volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev` | no | P2 |
+| 37 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro LR 86 kWh (210 kW) | `volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev` | no | P2 |
+| 38 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | no | P2 |
+| 39 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | no | P2 |
+| 40 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.standard-rwd.bev` | no | P2 |
+| 41 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | no | P2 |
+| 42 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Standard Range RWD | `tesla.model-y.juniper.standard-rwd.bev` | no | P2 |
+| 43 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Evolution | `renault.4-e-tech.evolution.fwd.bev` | no | P2 |
+| 44 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Iconic | `renault.4-e-tech.iconic.fwd.bev` | no | P2 |
+| 45 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Kangoo E-Tech Electric Equilibre (M1 Passenger) Standard | `renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev` | no | P2 |
+| 46 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Renault 5 E-Tech Electric 150 Comfort Range (52 kWh) Techno | `renault.r5.electric-150-comfort-range-52-kwh-techno.bev` | no | P2 |
+| 47 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 | `skoda.elroq.50.bev` | no | P2 |
+| 48 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | no | P2 |
+| 49 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 60 (150 kW / 204 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev` | no | P2 |
+| 50 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 85 (210 kW) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev` | no | P2 |
+| 51 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Skoda Elroq 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | no | P2 |
+| 52 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Skoda Elroq RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | no | P2 |
+| 53 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq Škoda 85 | `skoda.elroq.koda-85.bev` | no | P2 |
+| 54 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Enyaq 85 RWD | `skoda.enyaq.85-rwd.bev` | no | P2 |
+| 55 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Enyaq Coupe 85 | `skoda.enyaq-coupe.85.bev` | no | P2 |
 | 56 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 208 / E-208 e- 156 GT | `peugeot.208.e-156-gt.bev` | no | P2 |
 | 57 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 3008 / E-3008 e- 210 GT | `peugeot.3008.e-210-gt.bev` | no | P2 |
 | 58 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) | `peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev` | no | P2 |

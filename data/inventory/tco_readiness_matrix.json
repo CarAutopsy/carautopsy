@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1031,
-    "TCO_READY_AT": 3,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1030,
+    "TCO_READY_AT": 4,
     "TCO_READY_AT_AND_DE": 4,
     "TCO_READY_DE": 72
   },
   "tco_ready_by_powertrain": {
-    "BEV": 74,
+    "BEV": 75,
     "HEV": 4,
     "ICE": 1
   },
@@ -10753,19 +10753,13 @@
       "variant": "EV 150 kW (64.8 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
