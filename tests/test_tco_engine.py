@@ -21,7 +21,7 @@ class TcoConfigTests(unittest.TestCase):
         v = {
             "variant_id": "test",
             "identity": {"make": "Test", "model": "Car", "powertrain": pt, "vehicle_class": "M1"},
-            "registration": {"first_registration_date": "2026-01-15"},
+            "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
             "performance": {"power_w": 100000, "combustion_engine_power_w": 140000,
                             "electric_motor_continuous_power_w": 60000},
             "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},
@@ -43,7 +43,7 @@ class TcoConfigTests(unittest.TestCase):
 
     def test_result_exposes_evidence_backed_filter_fields(self):
         result = calculate_tco(self.vehicle("bev"), self.t, self.d, self.i, allow_draft=True)
-        self.assertEqual(result["production_year"], 2026)
+        self.assertIsNone(result["production_year"])
         self.assertEqual(result["fuel_type"], "ELECTRIC")
         petrol = calculate_tco(self.vehicle("ice_petrol"), self.t, self.d, self.i, allow_draft=True)
         self.assertEqual(petrol["fuel_type"], "PETROL")
@@ -288,10 +288,10 @@ class TcoConfigTests(unittest.TestCase):
     def test_calculate_tco_preserves_evidenced_registration_date(self):
         v = self.vehicle("ice_petrol")
         v["registration"]["first_registration_date"] = "2025-08-15"
-        result = calculate_tco(
-            v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15"
-        )
-        self.assertEqual(result["production_year"], 2025)
+        with self.assertRaisesRegex(ValueError, "conflicts with the observed vehicle"):
+            calculate_tco(v, self.t, self.d, self.i, allow_draft=True, scenario_registration_date="2026-01-15")
+        result = calculate_tco(v, self.t, self.d, self.i, allow_draft=True)
+        self.assertIsNone(result["production_year"])
         self.assertEqual(result["first_registration_date"], "2025-08-15")
         self.assertEqual(result["first_registration_date_source"], "observed")
         self.assertIsNone(result["scenario_registration_date"])

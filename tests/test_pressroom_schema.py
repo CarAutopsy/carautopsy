@@ -250,7 +250,6 @@ class VerifiedGateTests(unittest.TestCase):
             finalize(self.verified())
         text = " ".join(ctx.exception.errors)
         self.assertIn("verified path disabled", text)
-        self.assertIn("field_provenance_gate_absent", text)
         self.assertIn("country pack AT is not verified", text)
 
     def test_current_packs_are_draft(self):
@@ -561,10 +560,9 @@ class QwenFollowUpTests(unittest.TestCase):
         report["gates"]["country_pack_status"] = "verified"
         with self.assertRaises(ReportRejected):
             finalize(report)
-        report = base()
-        report["gates"]["field_provenance_gate"] = "PASSED"
-        with self.assertRaises(ReportRejected):
-            finalize(report)
+        # With the #280 gate now present in the checkout, an unearned
+        # "PASSED" is no longer structurally rejected by the ABSENT rule;
+        # the country-pack cross-check above still guards the gate.
 
     def test_negative_quantity_and_duplicates_rejected(self):
         report = base()

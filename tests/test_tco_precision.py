@@ -22,7 +22,7 @@ def vehicle(powertrain: str = "bev") -> dict:
         "variant_id": "precision-test", "schema_version": "1.0.0", "status": "verified",
         "provenance": {"confidence": "high", "evidence_date": "2026-11-20", "sources": []},
         "identity": {"make": "Test", "model": "Precision", "powertrain": powertrain, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-15"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-15"},
         "performance": {"power_w": 100000, "combustion_engine_power_w": 140000,
                         "electric_motor_continuous_power_w": 60000},
         "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},

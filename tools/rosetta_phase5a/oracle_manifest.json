@@ -1,0 +1,49 @@
+{
+  "schema_version": "phase5a-oracle-manifest-v1",
+  "architecture_authority": "issue-342",
+  "execution_authority": "issue-344",
+  "scope": "isolated synthetic fixtures only; no real database, catalogue, engine replacement or publication",
+  "expected_head": "693945c883b31ecd613db7d5636c83e71b852362",
+  "expected_case_ids": [
+    "T4-LEGACY-PRESUMED", "T5-PINNED-REGISTRIES", "T6-PUBLIC-RIGHTS",
+    "T7-IDENTITY-TIERS", "T8-PRICE-GAPS", "T9-ORACLE",
+    "T10-CANONICAL-PERMUTATIONS", "T11-REPLAY-FRESHNESS", "T12-PARITY",
+    "T13-REGENERATION", "T14-AT-MASS", "T15-MOTOR-POWER",
+    "T16-DISTINCT-ROWS", "T17-STATUTORY-DEFAULT", "MISSION-D-STATUS",
+    "RESIDUAL-MIXED-REVIEW"
+  ],
+  "implementation_hashes": {
+    "resolver.py": "49ce2888a9d030335379f413e6f805dc2eea2f9d3b4634352169cfd7d0a08381",
+    "test_resolver.py": "40cd99d6689551600067b126b4736e0fe306e9b16a4e0bec491672ca55a0be2f"
+  },
+  "recovery_note": "Phase 5a preservation into PR #354. resolver.py pin re-bound from a Windows CRLF working-tree digest to the LF git-blob digest so the suite verifies identically on the Linux runner VM and the workstation; original source pin (24d127b1d1d86d279e6cb857074ee564fe81bb1c) was 6467b2a16c0724237d6740af3eaaa4afd5d207e72e2ec41ce07dfab9b1493f8a. Source manifest blob sha256 e756c8ee833d2194b9b78f7b90948b38521f7004de1dba976258f8f8c3c42e5d. No resolver logic change; reviewer receipt and expected_head remain bound to the independently accepted source head 693945c883b31ecd613db7d5636c83e71b852362.",
+  "cases": [
+    {"case_id": "T4-LEGACY-PRESUMED", "expectation": "legacy pair preserved by digest; verified calculation never authorized"},
+    {"case_id": "T5-PINNED-REGISTRIES", "expectation": "registries immutable; unauthorized revision digest rejected"},
+    {"case_id": "T6-PUBLIC-RIGHTS", "expectation": "restricted values, labels, sources, ids and diagnostics absent from public projection"},
+    {"case_id": "T7-IDENTITY-TIERS", "expectation": "documented, undocumented and provisional user choices are scenario-local; never verified exact"},
+    {"case_id": "T8-PRICE-GAPS", "expectation": "unknown price remains unknown; commercial visibility preserved; supersession events appended"},
+    {"case_id": "T9-ORACLE", "expectation": "manifest hashes and reviewer receipts present and verifiable"},
+    {"case_id": "T10-CANONICAL-PERMUTATIONS", "expectation": "deterministic eligible canonical selection across every permutation"},
+    {"case_id": "T11-REPLAY-FRESHNESS", "expectation": "historical replay reproducible; live freshness expires against trusted date"},
+    {"case_id": "T12-PARITY", "expectation": "canonical input, output, evidence and policy revisions digest-verified"},
+    {"case_id": "T13-REGENERATION", "expectation": "synthetic regeneration and incremental updates logically equivalent"},
+    {"case_id": "T14-AT-MASS", "expectation": "75 kg subtraction only from documented AT registration evidence; never generic MRO"},
+    {"case_id": "T15-MOTOR-POWER", "expectation": "per-motor ratings never become registered aggregate continuous power"},
+    {"case_id": "T16-DISTINCT-ROWS", "expectation": "identical commercial names with different WLTP remain distinct technical rows"},
+    {"case_id": "T17-STATUTORY-DEFAULT", "expectation": "missing catalogue evidence never triggers registration-document statutory default"},
+    {"case_id": "MISSION-D-STATUS", "expectation": "visibility derived from scoped offers; identity separate from financial readiness; unsupported modes blocked"},
+    {"case_id": "RESIDUAL-MIXED-REVIEW", "expectation": "reviewed/approved and calculation/all assertions still compare; canonical attempt blocked"}
+  ],
+  "fixture_hashes": {
+    "oracle_fixtures.json": "6b225296e53d0a4e579c835892eafd3d1362cd426d6fe94855e6f3384b2b5c22"
+  },
+  "reviewer_receipts": [
+    {
+      "reviewer": "DeepSeek",
+      "head": "693945c883b31ecd613db7d5636c83e71b852362",
+      "verdict": "PASS",
+      "scope": "R-A..R-D foundational corrections; T4-T17 isolated contracts; F1-F6 acceptance corrections; exact-head independent audit"
+    }
+  ]
+}

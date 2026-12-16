@@ -15,7 +15,7 @@ from tco_engine import calculate_tco, load_country_config  # noqa: E402
 DIESEL = {
     "variant_id": "test.diesel",
     "identity": {"make": "Test", "model": "ICE", "powertrain": "ice_diesel", "vehicle_class": "M1"},
-    "registration": {"first_registration_date": "2026-03-01"},
+    "registration": {"record_level": "instance", "first_registration_date": "2026-03-01"},
     "performance": {"power_w": 110000, "combustion_engine_power_w": 110000},
     "dimensions": {"own_weight_kg": 1700, "max_permissible_mass_kg": 2250},
     "emissions": {"co2_wltp_gpkm": 152},

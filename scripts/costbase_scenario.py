@@ -35,7 +35,7 @@ def _scenario_values(name: str) -> dict[str, Any]:
     return scenarios[name]
 
 
-def run(variant: dict, scenario_name: str, annual_km: int, years: int) -> dict:
+def run(variant: dict, scenario_name: str, annual_km: int, years: int, registration_date: str) -> dict:
     adapted = adapt_record(variant)
     if not adapted["accepted"]:
         raise ValueError("vehicle is not calculation-ready: " + ", ".join(adapted["missing_mandatory_inputs"]))
@@ -65,6 +65,7 @@ def run(variant: dict, scenario_name: str, annual_km: int, years: int) -> dict:
         inspections,
         allow_draft=True,
         country="AT",
+        scenario_registration_date=registration_date,
     )
     return {
         "scenario": scenario_name,
@@ -88,7 +89,10 @@ def main() -> None:
     if not variants:
         raise SystemExit("no variants found")
     variant = variants[0]
-    output = run(variant, scenario_name, annual_km, years)
+    registration_date = os.environ.get("REGISTRATION_DATE")
+    if not registration_date:
+        raise SystemExit("REGISTRATION_DATE is required (YYYY-MM-DD)")
+    output = run(variant, scenario_name, annual_km, years, registration_date)
     print(json.dumps(output, indent=2, ensure_ascii=False, sort_keys=True))
 
 

@@ -1,0 +1,57 @@
+{
+  "schema_version": "phase5a-oracle-fixtures-v1",
+  "provenance": "synthetic only; no real catalogue, database or OEM receipt",
+  "fixtures": {
+    "legacy_scenario": {
+      "source_id": "legacy-fixture-001",
+      "inputs": {"identity": {"make": "Synthetic", "model": "Legacy"}, "gross_price_eur": 41000},
+      "outputs": {"economic_cost_cents": 3600000, "verified_calculation": false}
+    },
+    "mixed_review_power": {
+      "subject_id": "subject",
+      "field": "continuous_power_kw",
+      "unit": "kW",
+      "measurement_basis": "statutory",
+      "values": [110, 114],
+      "review_statuses": ["reviewed", "approved"],
+      "permitted_uses": ["calculation", "all"],
+      "expected": "contradictory"
+    },
+    "open_confirmed_coarse_start": {
+      "start": "2026-03-01",
+      "end": null,
+      "start_precision": "month",
+      "end_state": "open_confirmed",
+      "expected": "possible_not_certain"
+    },
+    "austrian_mass": {
+      "country": "AT",
+      "mro_kg": 1906,
+      "generic_mro_expected": null,
+      "documented_registration_adjustment_kg": 75,
+      "conditional_expected": 1831
+    },
+    "per_motor_power": {
+      "motors_kw": [110, 110],
+      "registered_aggregate_kw": null,
+      "expected_aggregate": null
+    },
+    "identical_commercial_names": {
+      "commercial_name": "Standard RWD",
+      "wltp_kwh_100km": [14.0, 14.5],
+      "expected_rows": 2
+    },
+    "missing_catalogue_evidence": {
+      "field": "continuous_power_kw",
+      "evidence_source": "catalogue_missing",
+      "expected_default": null
+    },
+    "historical_price_gap": {
+      "subject_id": "subject",
+      "market": "AT",
+      "as_of": "2023-06-01",
+      "price_eur": null,
+      "expected": "unknown_price_visibility_preserved"
+    }
+  }
+}

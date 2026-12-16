@@ -27,7 +27,7 @@ def car(pt="ice_petrol", ccm=1498, co2=128, first="2026-03-01", mass=2000, vehic
     v = {
         "variant_id": "de-test",
         "identity": {"make": "T", "model": "C", "powertrain": pt, "vehicle_class": vehicle_class},
-        "registration": {"first_registration_date": first},
+        "registration": {"record_level": "instance", "first_registration_date": first},
         "performance": {"power_w": 100000},
         "dimensions": {"max_permissible_mass_kg": mass},
         "emissions": {"co2_wltp_gpkm": co2},

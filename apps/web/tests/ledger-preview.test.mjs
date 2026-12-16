@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { loadInventory, filterRows, lookupExactNationalCode, ROOT, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
 
 test("consolidated inventory merges all eligible research and canonical sources", async () => {
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
   assert.ok(data.counts.unique_configurations >= 900);
   assert.ok(data.counts.nexus_eligible_issues >= 150);
   assert.ok(data.counts.motor_atlas_correction_applications > 0);
@@ -33,7 +33,7 @@ test("consolidated inventory merges all eligible research and canonical sources"
 
   const m3sr26 = teslaResolved.find(r => r.id === "tesla.model-3.highland.standard-rwd.my2026.bev");
   assert.ok(m3sr26);
-  assert.ok(m3sr26.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
+  assert.ok(m3sr26.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("source withheld")));
 
   const myMax = teslaResolved.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
   assert.ok(myMax);
@@ -59,7 +59,7 @@ test("restricted canonical values are withheld and null measurements are absent"
 });
 
 test("ROSETTA identifiers are searchable via filterRows with rights and match status", async () => {
-  const data = await loadInventory();
+  const data = await loadInventory(ROOT, { allowOwnerInternal: true });
 
   if (data.ownerInternal) {
     const natMatches = filterRows(data.rows, "267620");
@@ -192,8 +192,10 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     assert.ok(jaecoo1jc201.matchedConfigIds.length >= 1, "1JC201 should match JAECOO 8 PHEV");
   }
 
-  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 20 EV scenarios + near-ready queue
-  assert.equal(data.tcoScenarios.length, 20);
+  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & EV scenarios + near-ready queue
+  // 20 scenarios are committed; the public view may load only the 10 public ones.
+  assert.equal(data.tcoScenarios.length, 10);
+  assert.ok(data.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
   const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
   assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
   assert.ok(data.counts.tco_near_ready_count >= 140);

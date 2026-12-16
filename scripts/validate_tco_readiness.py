@@ -13,8 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from engine.registration import decide, is_instance_record  # noqa: E402
 from engine.countries._statutory import parse_iso_date  # noqa: E402
 from engine.countries.at import nova_price_base, select_at_offer  # noqa: E402
+from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 
 DEFAULT_CATALOG = ROOT / "catalog" / "variants"
 SUPPORTED_POWERTRAINS = {"bev", "ice_petrol", "ice_diesel", "hev", "phev"}
@@ -69,18 +71,20 @@ def validate_variant_readiness(
     *,
     mode: str = "calculation",
     scenario_registration_date: str | date | None = None,
+    require_verified_fields: bool = False,
+    ownership_start: str | date | None = None,
+    hypothetical_registration: bool = False,
 ) -> list[str]:
     """Return all readiness findings; malformed nested data never aborts a catalog scan.
 
     ``mode="model"`` checks static model-level attributes without requiring a
     fabricated ``registration.first_registration_date`` inside the catalog record.
-    ``mode="calculation"`` preserves any independently evidenced registration
-    date on the record and falls back to an explicit ``scenario_registration_date``
-    when provided without mutating ``record``.
+    ``mode="calculation"`` needs an explicit ``scenario_registration_date`` for a
+    model-level record; only an instance record supplies its own observed date.
     """
     if mode not in ("calculation", "model"):
         raise ValueError(f"Unsupported readiness mode: {mode!r}")
-    issues: list[str] = []
+    issues = evidence_findings(record, verified=require_verified_fields or claims_verified(record))
     identity = record.get("identity")
     if not isinstance(identity, dict):
         issues.append("identity must be an object")
@@ -111,17 +115,20 @@ def validate_variant_readiness(
     ):
         issues.append("identity.model_year_from must not exceed identity.model_year_to")
 
-    raw_registration_date = _value(record, "registration.first_registration_date")
-    registration_date = _date_value(record)
-    if raw_registration_date is not None:
-        if registration_date is None:
-            issues.append("registration.first_registration_date must be a valid ISO date")
-    elif scenario_registration_date is not None:
-        registration_date = _parse_iso_date(scenario_registration_date)
-        if registration_date is None:
-            issues.append("scenario_registration_date must be a valid ISO date")
-    elif mode == "calculation":
-        issues.append("registration.first_registration_date")
+    # Same date policy as the engine and API (D2).
+    registration_date = None
+    try:
+        context = decide(record, scenario_registration_date, ownership_start,
+                         hypothetical=hypothetical_registration)
+    except ValueError as error:
+        message = str(error)
+        issues.append(message if message.startswith("scenario_registration_date") else f"registration: {message}")
+        if is_instance_record(record):  # keep checking rules against the observed date
+            registration_date = _date_value(record)
+    else:
+        registration_date = _parse_iso_date(context["first_registration_date"])
+        if mode == "calculation" and registration_date is None:
+            issues.append("registration.first_registration_date")
 
     mass_path = "dimensions.max_permissible_mass_kg"
     if not _finite_number(record, mass_path, positive=True):
@@ -208,6 +215,7 @@ def validate_catalog_readiness(
     *,
     mode: str = "calculation",
     scenario_registration_date: str | date | None = None,
+    require_verified_fields: bool = False,
 ) -> list[dict[str, Any]]:
     """Return findings for each JSON record without inventing defaults."""
     if mode not in ("calculation", "model"):
@@ -232,6 +240,7 @@ def validate_catalog_readiness(
             taxes,
             mode=mode,
             scenario_registration_date=scenario_registration_date,
+            require_verified_fields=require_verified_fields,
         )
         if issues:
             variant_id = record.get("variant_id")

@@ -17,9 +17,12 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from engine import provenance as prov  # noqa: E402
+from engine.registration import decide
+from engine.field_provenance import claims_verified, evidence_findings, requires_field_provenance  # noqa: E402
 from engine.countries import _statutory, get_adapter  # noqa: E402
 from engine.countries._statutory import anniversary  # noqa: E402
 from engine.countries.at import motor_monthly, nova, select_at_offer  # noqa: E402,F401  (tax functions re-exported)
+from engine.tyres import parse_tyre_size  # noqa: E402
 
 DEFAULT_COUNTRY = "AT"
 
@@ -147,25 +150,29 @@ def _parse_ownership_start(value):
     raise ValueError(f"Cannot calculate TCO: invalid ownership_start {value!r}")
 
 
-def _with_scenario_registration_date(v, scenario_registration_date):
-    """Apply an explicit scenario date in memory only when no evidenced date exists.
+def _with_scenario_registration_date(v, scenario_registration_date, hypothetical=False, ownership_start=None):
+    """Bind the registration date under ``engine.registration.decide``, in memory only.
 
-    Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)`` so callers
-    can distinguish observed registration records from hypothetical scenario dates.
+    A model-level record's own date is ignored.
+    Returns ``(effective_vehicle, observed_date_iso, scenario_date_iso)``.
     """
-    existing = (v.get("registration") or {}).get("first_registration_date") if isinstance(v, dict) else None
-    if existing is not None:
-        parsed_observed = _statutory.parse_iso_date(existing)
-        return v, (parsed_observed.isoformat() if parsed_observed else None), None
-    if scenario_registration_date is None:
-        return v, None, None
-    parsed_scenario = _statutory.parse_iso_date(scenario_registration_date)
-    if parsed_scenario is None:
-        raise ValueError("Cannot calculate TCO: invalid scenario_registration_date")
-    iso_date = parsed_scenario.isoformat()
+    try:
+        context = decide(v, scenario_registration_date, ownership_start, hypothetical=hypothetical)
+    except ValueError as error:
+        message = str(error)
+        if message.startswith("scenario_registration_date must"):
+            message = "invalid scenario_registration_date"
+        raise ValueError(f"Cannot calculate TCO: {message}") from None
+    if not isinstance(v, dict):
+        return v, None, context["first_registration_date"]
+    if context["basis"] == "observed_instance":
+        return v, context["first_registration_date"], None
     registration = dict(v.get("registration") or {})
-    registration["first_registration_date"] = iso_date
-    return {**v, "registration": registration}, None, iso_date
+    registration.pop("first_registration_date", None)
+    scenario = context["first_registration_date"]
+    if scenario is not None:
+        registration["first_registration_date"] = scenario
+    return {**v, "registration": registration}, None, scenario
 
 
 def _power_watts(vehicle, powertrain):
@@ -179,6 +186,28 @@ def _power_watts(vehicle, powertrain):
     return perf.get("combustion_engine_power_w")
 
 
+def _bev_grid_consumption(energy):
+    consumption = energy.get("consumption_wh_km") or {}
+    source = "real_world" if consumption.get("real_world") is not None else "wltp_combined"
+    wh = consumption.get(source)
+    if isinstance(wh, bool) or not isinstance(wh, (int, float)) or not _is_finite_number(wh) or wh <= 0:
+        raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
+    boundary = energy.get("consumption_boundary", "grid" if source == "wltp_combined" else None)
+    loss = energy.get("charging_loss_fraction")
+    if boundary is None and "consumption_boundary" not in energy and loss is None:
+        return wh
+    if boundary == "grid":
+        if loss is not None:
+            raise ValueError("Cannot calculate TCO: grid-side consumption already includes charging losses")
+        return wh
+    if boundary != "battery" or source == "wltp_combined":
+        raise ValueError("Cannot calculate TCO: invalid BEV consumption measurement boundary")
+    if (isinstance(loss, bool) or not isinstance(loss, (int, float))
+            or not _is_finite_number(loss) or not 0 <= loss < 1):
+        raise ValueError("Cannot calculate TCO: battery-side consumption requires a charging loss fraction in [0, 1)")
+    return wh / (1 - loss)
+
+
 def calculate_tco(
     v,
     t,
@@ -188,17 +217,36 @@ def calculate_tco(
     country=DEFAULT_COUNTRY,
     ownership_start=None,
     scenario_registration_date=None,
+    *,
+    tyre_size=None,
+    insurance_includes_motor_tax=False,
+    maintenance_includes_tyres=False,
+    require_verified_fields=False,
+    hypothetical_registration=False,
 ):
     """Horizon TCO for one vehicle.
 
     ``ownership_start`` (ISO date or ``date``) defaults to the first-registration
     date, i.e. the new-car case. The ownership period is ``[start, start + years)``.
+    A premium that bundles motor tax is reported net of tax alongside the
+    separate tax line. A workshop bundle carries tyre costs in maintenance.
     """
+    if not isinstance(insurance_includes_motor_tax, bool) or not isinstance(maintenance_includes_tyres, bool):
+        raise ValueError("Cannot calculate TCO: cost bundle flags must be booleans")
+    findings = evidence_findings(
+        v, verified=require_verified_fields or requires_field_provenance(v), market=country,
+    )
+    if findings:
+        raise ValueError("TCO input rejected: " + "; ".join(findings))
     adapter = get_adapter(country)
     adapter.validate_market_config(t, d, i)
     if t.get("status") == "draft" and not allow_draft:
         raise ValueError(f"{adapter.name} tax pack is draft; TCO publication is disabled pending legal verification")
-    calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(v, scenario_registration_date)
+    calc_v, observed_iso, scenario_iso = _with_scenario_registration_date(
+        v, scenario_registration_date, hypothetical_registration, ownership_start)
+    if tyre_size is not None:
+        # Size describes the scenario, while the pack still supplies the cost.
+        parse_tyre_size(tyre_size)
     # Same gate as load(): a direct call may not emit provenance labels for
     # entries the validator would refuse (#222 Codex finding 2).
     adapter.validate_config(d, i)
@@ -211,19 +259,13 @@ def calculate_tco(
         raise ValueError("Cannot calculate TCO: horizon_years_default must be a whole number of years")
     years, km = int(raw_years), d["annual_km_default"]
     n, list_price_minor = adapter.purchase_costs(calc_v, t)
-    monthly_tax = adapter.recurring_tax_monthly(calc_v, t)
     start = _parse_ownership_start(ownership_start) or adapter.first_registration(calc_v)
+    monthly_tax = adapter.recurring_tax_at(calc_v, t, start)
     period_end = anniversary(start, years)
     period_tax = adapter.recurring_tax_for_period(calc_v, t, start, period_end)
     mt = monthly_tax * 12 * years if period_tax is None else period_tax
     if pt == "bev":
-        cons = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
-        raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
-        if (isinstance(raw_consumption, bool) or
-                not isinstance(raw_consumption, (int, float)) or
-                not _is_finite_number(raw_consumption) or raw_consumption <= 0):
-            raise ValueError("Cannot calculate TCO: finite positive BEV consumption is required")
-        wh = float(raw_consumption)
+        wh = _bev_grid_consumption(calc_v.get("energy") or {})
         energy = wh / 1000 * km * d["electricity"]["default_tariff_eur_kwh"] * years
     elif pt == "phev":
         # PHEV energy model (PR #321 re-audit finding 5): a generic WLTP
@@ -280,13 +322,18 @@ def calculate_tco(
     maint = d["maintenance"][key] * years
     insurance = d["insurance_proxy"][key] * years
     tyre = d["tyres"]
-    tyres = km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
+    if insurance_includes_motor_tax:
+        if round(insurance, 2) < round(mt, 2):
+            raise ValueError("Cannot calculate TCO: bundled premium is below the motor tax")
+        insurance = max(0.0, insurance - mt)
+    tyres = (
+        0.0 if maintenance_includes_tyres
+        else km * years / tyre["replacement_interval_km"] * tyre["average_cost_eur"]
+    )
     due_dates = adapter.inspection_due_dates(calc_v, i, start, period_end)
     inspection = i["defaults"]["average_cost_eur"] * len(due_dates)
     schedule_path = "rules.intervals_years" if "intervals_years" in i["rules"] else "rules.intervals_months"
-    if pt == "bev":
-        energy_path = "electricity.default_tariff_eur_kwh"
-    elif pt == "phev":
+    if pt == "bev" or pt == "phev":
         energy_path = "electricity.default_tariff_eur_kwh"
     elif pt == "ice_diesel":
         energy_path = "fuel.diesel_eur_l"
@@ -294,9 +341,6 @@ def calculate_tco(
         energy_path = "fuel.petrol_eur_l"
     cost_provenance = {
         **adapter.tax_provenance(t),
-        # A PHEV burns both energies, so its energy line inherits the weakest
-        # provenance of the electricity tariff and the petrol price (re-audit
-        # finding 5: provenance must track petrol as well as electricity).
         "energy": (prov.weakest(prov.class_of(d, energy_path), prov.class_of(d, "fuel.petrol_eur_l"))
                    if pt == "phev" else prov.class_of(d, energy_path)),
         "maintenance": prov.class_of(d, f"maintenance.{key}"),
@@ -306,13 +350,15 @@ def calculate_tco(
         "inspection": prov.weakest(prov.class_of(i, schedule_path),
                                    prov.class_of(i, "defaults.average_cost_eur")),
     }
+    if maintenance_includes_tyres:
+        cost_provenance["tyres"] = cost_provenance["maintenance"]
     total = n + mt + energy + maint + insurance + tyres + inspection
     for label, value in (("nova", n), ("motor_tax", mt), ("energy", energy), ("maintenance", maint),
                          ("insurance", insurance), ("tyres", tyres), ("inspection", inspection), ("total", total)):
         if not math.isfinite(value):
             raise ValueError(f"Cannot calculate TCO: {label} cost is not finite")
-    # Only an independently evidenced registration date implies an observed production year.
-    production_year = int(observed_iso[:4]) if observed_iso else None
+    # A registration date never establishes a production year (D2).
+    production_year = None
     effective_registration_date = observed_iso or scenario_iso
     date_source = "observed" if observed_iso else ("scenario" if scenario_iso else None)
     fuel_type = {

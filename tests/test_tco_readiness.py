@@ -14,7 +14,7 @@ def vehicle(powertrain="ice_petrol"):
     record = {
         "variant_id": "test.vehicle",
         "identity": {"powertrain": powertrain, "vehicle_class": "M1"},
-        "registration": {"first_registration_date": "2026-01-01"},
+        "registration": {"record_level": "instance", "first_registration_date": "2026-01-01"},
         "dimensions": {"max_permissible_mass_kg": 2000},
         "emissions": {"co2_wltp_gpkm": 150},
         "performance": {"combustion_engine_power_w": 100000},

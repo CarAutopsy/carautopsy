@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "variant_id": "audi.q4-etron.40-advanced",
+  "status": "proposed",
+  "identity": {
+    "make": "Audi",
+    "make_slug": "audi",
+    "model": "Q4 e-tron",
+    "model_slug": "q4-etron",
+    "generation": "FZ",
+    "generation_slug": "fz-facelift",
+    "variant_name": "40 Advanced",
+    "variant_slug": "40-advanced",
+    "trim": "40 Advanced",
+    "model_year_from": 2026,
+    "body_style": "suv",
+    "powertrain": "bev",
+    "vehicle_class": "M1"
+  },
+  "performance": {
+    "electric_motor_continuous_power_w": 70000,
+    "electric_motor_peak_power_w": 150000,
+    "drive": "rwd"
+  },
+  "energy": {
+    "battery_usable_wh": 59000,
+    "battery_gross_wh": 63000,
+    "consumption_wh_km": {
+      "wltp_combined": 166,
+      "real_world": 212
+    }
+  },
+  "dimensions": {
+    "own_weight_kg": 2035,
+    "max_permissible_mass_kg": 2540
+  },
+  "emissions": {
+    "co2_wltp_gpkm": 0
+  },
+  "registration": {
+    "first_registration_date": "2026-01-01"
+  },
+  "offers": [
+    {
+      "currency": "EUR",
+      "market": "AT",
+      "country": "AT",
+      "purchase_price_excl_vat_eur": 40563.33,
+      "list_price_minor": 4867600,
+      "price_date": "2026-12-04",
+      "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "license": "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+      "uncertainty": "derived_or_approximate"
+    }
+  ],
+  "price_tier": "approximate",
+  "price": {
+    "price_tier": "approximate",
+    "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+    "source_date": "2026-12-04",
+    "market": "AT",
+    "vat_basis": "audi.at Web-Preisliste 'Preis ab EUR 48.676,00' brutto (Beobachtung 2026-12-04); netto derived (brutto/1,2 = 40.563,33, NoVA 0% laut NoVA-Spalte wortgetreu 'Audi Q4 e-tron ab 0%'); netto NOT printed Ã¢â‚¬â€ derived/approximate tier"
+  },
+  "warranty": {
+    "vehicle_years": null,
+    "vehicle_km": null,
+    "battery_years": 8,
+    "battery_km": 160000,
+    "battery_soh_threshold_pct": null
+  },
+  "extensions": {
+    "roadworthy": {
+      "composed_by": "scripts/roadworthy_compose_record.py (OPERATION ROADWORTHY)",
+      "composed_utc": "2026-12-06T23:30:00Z",
+      "evidence_artifact": "data/research/roadworthy/audi.q4-etron.40-advanced_evidence_20261206.json",
+      "atlas_source_record": "data/research/motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
+      "acceptance_class": "CONDITIONAL_SCENARIO_CANDIDATE",
+      "publication_ready": false,
+      "blocking_verifiable_status": [
+        "KDV 1967 Par. 1k Eigengewicht equivalence (own_weight_kg approximate)",
+        "AT pack VERIFIED gate (G-01..G-25; #280 field-provenance gate unmerged)",
+        "independent acceptance per mission Chore 8",
+        "DATA-RIGHTS clearance: OEM price-list license terms are RESEARCH_ONLY and forbid catalog activation per docs/data-rights-policy.md; the ROADWORTHY owner directive covers conditional-scenario use only"
+      ]
+    }
+  },
+  "field_provenance": {
+    "variant_id": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "canonical variant_id enacted by the composed record"
+    },
+    "identity.make": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.model": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.variant_name": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "identity.powertrain": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "enum transform documented in the evidence artifact"
+    },
+    "identity.vehicle_class": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "KFG M1; convention per pilot_set_v2 and eea-2887803"
+    },
+    "registration.first_registration_date": {
+      "status": "approximate",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "model-year Jan-1 convention per accepted EEA records (eea-2887803); mission scenario new vehicle â€” engine scenario_registration_date governs, labeled SCENARIO"
+    },
+    "dimensions.max_permissible_mass_kg": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "Documented Leergewicht+Zuladung arithmetic (ADAC test car Advanced 2.035+505 = 2.540 kg); atlas GVW empty; single source Ã¢â‚¬â€ derived tier"
+    },
+    "dimensions.own_weight_kg": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "KDV 1967 Par. 1k Eigengewicht equivalence open (foreign-MRO guard); analytical candidate, statutory_use_permitted=false; CONDITIONAL only. Engine motor-tax line item: statutory formula, approximate input — amounts are scenario values."
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "peak separate per retraction #153 rule"
+    },
+    "performance.drive": {
+      "status": "verified",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "drivetrain type as documented in the cited sources; peak/continuous separate per retraction #153 rule"
+    },
+    "emissions.co2_wltp_gpkm": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT",
+      "limitation": "BEV tailpipe CO2 = 0; convention per eea-2887803"
+    },
+    "energy.consumption_wh_km.real_world": {
+      "status": "approximate",
+      "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+      "source_date": "2026-12-06",
+      "confidence": "medium",
+      "market": "AT",
+      "limitation": "single ADAC Ecotest vehicle; includes charging losses"
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "offers.0.purchase_price_excl_vat_eur": {
+      "status": "approximate",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "medium",
+      "market": "AT"
+    },
+    "offers.0.list_price_minor": {
+      "status": "verified",
+      "source_url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+      "source_date": "2026-12-04",
+      "confidence": "official",
+      "market": "AT"
+    },
+    "provenance.confidence": {
+      "status": "verified",
+      "source_date": "2026-12-06",
+      "confidence": "official",
+      "market": "AT"
+    }
+  },
+  "provenance": {
+    "confidence": "official",
+    "reviewed_by": null,
+    "sources": [
+      {
+        "field_glob": "identity.*,performance.*,dimensions.max_permissible_mass_kg,energy.consumption_wh_km.wltp_combined,offers.*",
+        "name": "manufacturer Austria (via committed atlas batch record) â€” AT price document for q4-etron-at-bev-204",
+        "url": "https://www.audi.at/q4-e-tron/q4-suv-e-tron/preisliste",
+        "retrieved": "2026-12-04",
+        "licence": "OEM web price list; RESEARCH_ONLY; use via OPERATION ROADWORTHY owner directive",
+        "role": "primary_official",
+        "confidence": "official"
+      },
+      {
+        "field_glob": "dimensions.own_weight_kg,performance.electric_motor_continuous_power_w,energy.consumption_wh_km.real_world,energy.battery_*,warranty.*",
+        "name": "ADAC e.V. â€” ADAC Autotest: Audi Q4 40 e-tron Advanced (AT6591)",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6591-audi-q4-40-e-tron-advanced/audi-q4-40-e-tron-advanced.pdf",
+        "retrieved": null,
+        "sha256": "e62eece6c9c467f5a7a6281aa0a06fa4ad9036a28c90eb5c9c84e96a77c6a9af",
+        "licence": "published club test; factual data quotation",
+        "role": "corroborating_measurement",
+        "confidence": "medium"
+      }
+    ]
+  }
+}

@@ -18,7 +18,8 @@ class Renault5AcceptanceTests(unittest.TestCase):
         self.adapted = adapt_record(self.record)
         self.assertTrue(self.adapted["accepted"], self.adapted["missing_mandatory_inputs"])
         taxes, defaults, inspections = load_country_config(ROOT, "AT")
-        self.tco = calculate_tco(self.adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country="AT")
+        self.tco = calculate_tco(self.adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country="AT",
+                                 scenario_registration_date="2026-01-01")
         self.finance = cash_purchase(
             cash_price_cents=3269000,
             resale_cents=1500000,

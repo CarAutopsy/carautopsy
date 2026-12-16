@@ -334,11 +334,12 @@ class RInt010EndToEndTests(unittest.TestCase):
         self.assertEqual(set(expanded["visibility_definition"]), {"INTERNAL", "PUBLIC_ONLY"})
         for scenario in expanded["scenarios"]:
             cfg = cfg_by_id[scenario["config_id"]]
-            # Visibility is derived from the configuration's own source kinds,
-            # never hand-assigned.
+            # Visibility is derived from per-field public authorization for the
+            # scenario's market and offer, never hand-assigned.
+            offer = tco_suite_builder.pick_eu_offer(cfg, scenario["market"])
             self.assertEqual(
                 scenario["visibility"],
-                tco_suite_builder.scenario_visibility(cfg),
+                tco_suite_builder.scenario_visibility(cfg, scenario["market"], offer),
                 scenario["config_id"],
             )
             self.assertIn(scenario["visibility"], {"INTERNAL", "PUBLIC_ONLY"})

@@ -1,3 +1,4 @@
+import os
 import json, math, subprocess, sys, re
 from pathlib import Path
 from datetime import datetime, timezone
@@ -23,14 +24,15 @@ from validate_tco_readiness import validate_catalog_readiness
 taxes, defaults, inspections = load_country_config(ROOT)
 # Run-level guard: do not scan vehicles or touch the output artifact on draft packs.
 assert_tax_pack_publishable(taxes)
-readiness_findings = validate_catalog_readiness(ROOT / "catalog" / "variants", taxes)
+readiness_findings = validate_catalog_readiness(ROOT / "catalog" / "variants", taxes, require_verified_fields=True)
 if readiness_findings:
     details = "; ".join(
         str(item["variant_id"]) + ": " + ", ".join(item["issues"])
         for item in readiness_findings
     )
     raise SystemExit("TCO publication blocked: catalog records are not calculation-ready: " + details)
-tco = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections)
+tco = lambda vehicle: calculate_tco(vehicle, taxes, defaults, inspections, require_verified_fields=True,
+    scenario_registration_date=os.environ.get("SCENARIO_REGISTRATION_DATE"))
 
 results = []
 for p in sorted((ROOT / "catalog" / "variants").glob("*.json")):

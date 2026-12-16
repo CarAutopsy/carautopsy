@@ -240,8 +240,8 @@ class VehiclePilotTaxInputTests(unittest.TestCase):
         }
 
     def test_complete_bev_and_ice_variants_pass_readiness(self):
-        self.assertEqual(validate_variant_readiness(self._bev()), [])
-        self.assertEqual(validate_variant_readiness(self._ice()), [])
+        for record in (self._bev(), self._ice()):
+            self.assertEqual(validate_variant_readiness(record, scenario_registration_date="2026-01-15"), [])
 
     def test_missing_continuous_motor_power_is_reported(self):
         record = self._bev()

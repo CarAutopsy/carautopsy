@@ -89,7 +89,7 @@ class EngineScheduleTests(unittest.TestCase):
         v = {
             "variant_id": "t", "identity": {"make": "T", "model": "C", "powertrain": pt,
                                             "vehicle_class": vehicle_class},
-            "registration": {"first_registration_date": first},
+            "registration": {"record_level": "instance", "first_registration_date": first},
             "performance": {"power_w": 100000, "combustion_engine_power_w": 140000,
                             "electric_motor_continuous_power_w": 60000},
             "dimensions": {"own_weight_kg": 1450, "max_permissible_mass_kg": 2000},

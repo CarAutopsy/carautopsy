@@ -1,0 +1,325 @@
+{
+ "schema_version": 1,
+ "register_id": "NEXUS_INTAKE_REGISTER_DELTA2_20261205",
+ "status": "RESEARCH_ONLY",
+ "production_promotion": false,
+ "source": "FareGraph/nexus new intakes #249-#259 (2026-12-05)",
+ "digest_rule": "SHA-256 of the payload text after '## Raw sanitized response', whitespace-stripped; equals the stated Payload SHA-256 for all 11",
+ "local_only_rule": "LOCAL_ONLY payloads hashed locally only; content not read, not sent to any model",
+ "audit_method": "packet method from an empty temp dir; lead qwen -m qwen4-max, cross-check opencode run -m deepseek/deepseek-v4-pro; verdicts advisory; lead verdict decides",
+ "trial2_gaps": "all seven Trial 2 gaps remain OPEN; no audited payload closes any of them",
+ "counts": {
+  "ACCEPTED_WITH_CAVEATS": 6,
+  "REJECTED": 2,
+  "NEEDS_OWNER_LOCAL_ONLY": 3,
+  "DUPLICATE": 0
+ },
+ "items": [
+  {
+   "issue": 249,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S033 (continuation)",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/6d51adb062b6efc1a6883f4705d59165662695df/inbox/qwen/2026-12-05/NX-20261205-a1f670e5-943c-4111-ab44-b8137a26d93b.md",
+   "payload_sha256": "35e43b25f439a6487cc4a9deb70fddc4ecf55a25c1f2cf34691e2e1ce76d4586",
+   "payload_sha256_verified": true,
+   "topic": "vehicle specs",
+   "bucket": "NEW_USEFUL",
+   "decision": "REJECTED",
+   "audit": {
+    "qwen4-max (lead)": "REJECT",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Energy-balance contradiction in every variant: range×min-consumption exceeds stated nominal battery even as unpaired bounds — EX40 P5 477 km×17.2=82 kWh>70; P5LR 573×16.7≈95.7>82; city 643×12.2≈78.4>70; P8 715×12.8≈91.5>82; Polestar 4 RM 620×17.8≈110>100. Values cannot all come from one honest page; likely mixed/fabricated rows.",
+     "Self-assigned \"VERIFIED\" conflicts with packet grade UNVERIFIED; only the price row and Polestar 30-min rows carry verbatim `exact_table_row` — masses, ranges, consumption (the disputed fields) have no quoted excerpts, so the S024 \"refutation\" is unverifiable from the payload itself.",
+     "AT price basis unresolved: EX40 \"UVP — no MwSt/NoVA clause\", Polestar \"NOT STATED\" → gross/net undetermined; unusable for AT TCO without NoVA/MwSt treatment.",
+     "Internal contradiction: summary claims \"every S024 fabrication refuted\", yet ledger admits EC40/EX60 remain S024-sourced and not re-verified after the fabrication incident.",
+     "M1 and statutory Eigengewicht null everywhere (payload admits); GVW−Leergewicht arithmetic (430/445/480/480) and kW↔PS, 30-min/peak ratios, axle sums (55+137=192; 110+200=310; 75+75=150) do check out — the failure is source fidelity, not arithmetic.",
+     "Provenance weak: safe source reference \"not recorded\", edition undated, no page-level model year; re-fetch with verbatim row captures for mass/range/consumption before any ledger use."
+    ],
+    "cross_check_findings": [
+     "No Trial 2 gap closed: no Mercedes CLA/GLA/GLC/EQS 30-min power, no A 180 d/A 220 d AT net price, no Tesla Model Y or Skoda Elroq M1+max permissible (laden) mass. Elroq RS 77 kW is only 30-min power, not class/mass.",
+     "M1 homologation = NOT_STATED for both EX40 and P4 Coupé; \"M1 homologation\" and \"AT statutory Eigengewicht\" still listed under fields_still_zero — gap 3 explicitly unaddressed.",
+     "Internal count conflict: headline \"Four of seven Nordic families\" vs ledger listing 9 Nordic entries (4 re-verified + 4 earlier + 1 never-retrieved).",
+     "Provenance unverified: provider qwen, submitter ownership to be verified, source URL \"not recorded\", evidence grade UNVERIFIED.",
+     "Prices are UVP gross (no MwSt/NoVA clause stated), so they cannot support any AT net-price need; battery \"nominal\" vs usable correctly separated, kW↔PS and 30-min/peak ratios all check out.",
+     "P4 SUV (from S024 fabrication incident) is listed as clean \"verified_earlier\" while sibling S024 files EC40/EX60 are flagged not re-verified — inconsistent treatment, residual fabrication risk not disclosed."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none (no Mercedes content at all; no A 180 d/A 220 d prices; no Tesla Model Y; Elroq RS 30-min power only — no M1/laden mass for Elroq or Model Y); deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 250,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S033 (continuation)",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/8379dbc800548976df72d5a67a36cb2fe82af682/inbox/qwen/2026-12-05/NX-20261205-38d49836-0119-4273-b2fb-e862b7db7eb9.md",
+   "payload_sha256": "1f754281d45fe020dcc780b6f1fe91a7e4fa1cfd127347c735f3867d92b04c1a",
+   "payload_sha256_verified": true,
+   "topic": "vehicle specs",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Units check out: kW↔PS conversions correct (175→238, 185→252, 300→408, 325→442, 200→272, 400→544); per-axle sums consistent (75+75=150, 200+200=400); ratios 0.375/0.308/0.641/0.619/0.549 all recompute; overstatement factors 2.4/1.767 correct.",
+     "Prevention-rule violation by the payload itself: only 2 exact_table_row quotes exist (Polestar price/30-min, EX40 P5 price); all other \"VERIFIED\" fields — including the entire contamination-attribution table (GLC, Polestar 2, Elroq 1949 kg) — carry no quoted source row, i.e. unbound cross-record claims, the exact failure mode it diagnoses.",
+     "Price basis unusable for AT net ledger: Polestar \"NOT STATED\", Volvo \"UVP, no MwSt/NoVA clause\" — gross/net/NoVA unresolved; correctly self-flagged but not actionable as net prices.",
+     "BEV \"Abgasnorm Euro6e/Euro7\" (EX40/EX60) is dubious as a homologation field for pure EVs; unverifiable, treat as page noise, do not ledger.",
+     "Minor internal inconsistencies: refutation lists include unchanged values (EX40 range 477, gvw 2650) as \"fabrications\"; forensic table's 1949 kg vs refuted 2370 kg refer to different variants without clarification; battery 100/70/82 kWh all basis-unqualified (gross/net null).",
+     "M1, statutory Eigengewicht, usable kWh remain null everywhere (honestly declared); \"6 verified / 34 blocked / 9 retrievals\" and S024/S025 cross-references are unverifiable from this packet alone."
+    ],
+    "cross_check_findings": [
+     "Mercedes CLA/GLA/GLC/EQS 30-min power NOT closed: GLC \"180/265 kW\" appears only as an *unverified* \"true owner\" of S024's fabricated values, with no source URL, excerpt, or `exact_table_row` quoted for the Mercedes figure.",
+     "Mercedes A 180 d / A 220 d AT net price: absent entirely.",
+     "Tesla Model Y + Škoda Elroq M1 class & maximum permissible (laden) mass: absent; payload lists M1 homologation and statutory Eigengewicht under \"fields_still_zero_across_all\", and only ever cites kerb (Eigengewicht/Leergewicht), which does not count.",
+     "Forensic claim \"Polestar 2 Leergewicht 1949 kg = ÖAMTC Elroq 50 Eigengewicht\" carries no quoted source row, violating the payload's own prevention_rule.",
+     "Price basis flagged \"NOT STATED\" (net vs gross/UVP) on Polestar rows, so any AT net-price use is unverifiable.",
+     "Units/arithmetic internally consistent (kW→PS conversions and the 2.4/1.767 overstatement factors check out); battery gross vs usable kWh left unresolved (both null)."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none — no Mercedes CLA/GLA/GLC/EQS 30-min rows bound to Mercedes sources (GLC 180/265 kW appears only as an unquoted contamination claim); no A 180 d / A 220 d AT prices; no M1 or permissible laden mass for Model Y or Elroq (Elroq RS 77 kW entry has gvw/M1 absent).; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 251,
+   "title": "[INTAKE] qwen - Deliverable 1: G40-01-AUSTRIAN-TCO-BENCHMARKS.md",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/93126c700ee33d6a6e08082ab585f98d811284f6/inbox/qwen/2026-12-05/NX-20261205-f6daeb06-f29b-42b7-bce6-5fdea175f233.md",
+   "payload_sha256": "b161c45898ebd8d356d6c61c00d2db6c12f2610a289d75c2c1f0f5db2630bb60",
+   "payload_sha256_verified": true,
+   "topic": "vehicle specs",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Depreciation % vs monthly EUR mismatch: Elroq 50 (54% → €395.82, stated €398.75 = 54.4%), Elroq 60 (56% → €476.47 vs €475.45), Model Y (58% → €396.24 vs €383.70 ≈ 56.2%), EV3 (60% → €374.90 vs €371.95). Only Elroq 85 near-matches (€484.65 vs €484.56). \"Verified/reconciled\" claim overstates.",
+     "Sum/annual/5-yr/per-km arithmetic all check out (568.61/658.15/666.22; Spring 372.28→0.2978; TCS 11,112→0.7408) — internal totals consistent despite % discrepancies.",
+     "TCS citation internally inconsistent: edition 2026-01-06 but URL filename `250106-…` implies 2025-01-06 release; must resolve before locking CH golden fixture.",
+     "\"ADAC measured\" Elroq 85 anchor (18.2 kWh/100km) cites an ÖAMTC URL with malformed path (`…pdf/87.901.300`) — publisher mislabel, unverified.",
+     "Deliverable 3 is CH/CHF — outside AT/DE scope; usable only as reference, not ledger benchmarks. AT insurance basis Haftpflicht-only vs DE HP+VK 50% — not cross-comparable as-is; mvst €41.525 half-cent oddity minor.",
+     "Prices treated as gross AT UVP (NoVA/mwSt-inclusive assumption unstated); ID.3 GTX mvst €26.63 duplicating Tesla insurance €26.63 looks like copy artifact — verify. All sources UNVERIFIED, no browsing done per instructions."
+    ],
+    "cross_check_findings": [
+     "Trial 2 gaps unaddressed: no Mercedes CLA/GLA/GLC/EQS 30-min motor power, no A 180 d/A 220 d AT net price, no M1 class or max-laden mass for Model Y/Elroq (payload is TCO-only; Eigengewicht absent).",
+     "Core arithmetic is exact for Elroq 50/60/85 and CH Musterauto (568.61/658.15/666.22/mo, 11,112 CHF/yr all reconcile).",
+     "Internal mismatch: Tesla Model Y dep_pct=58% but €383.70/mo ⇒ €23,022 ≈ 56.2% of €40,990 (stated vs computed diverge).",
+     "Elroq 50 dep_pct=54 vs 54.4% used in the flag text (minor rounding, self-flagged).",
+     "Date/URL discrepancy: TCS release dated 2026-01-06 but URL embeds \"250106\" (2025-01-06); Elroq 50/60/85 all cite one \"elroq-85\" test URL.",
+     "Weak provenance: UNVERIFIED, \"safe source reference\"/related issue \"not recorded\", submitter authorship to verify; no kW/PS/kg fields present, ADAC DE tables left null (explicit, no fabrication)."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none — no 30-min power (CLA/GLA/GLC/EQS), no AT net price A 180 d/A 220 d, no M1 class or max permissible laden mass for Model Y/Elroq (nothing beyond prices/WLTP kWh given).; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 252,
+   "title": "[INTAKE] other - Deliverable 1: G41-01-PERSONAL-FINANCE-RULES.md",
+   "created": "2026-12-05",
+   "local_only": true,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/497d0f27b6277faa359ce796b176dff96de47898/inbox/other/2026-12-05/NX-20261205-7722dd7b-0019-431b-8be7-41f78234d131.md",
+   "payload_sha256": "93552f281e6484b8814d440eb0bc8bc7a97549138aec7076a1e8b708616ddc27",
+   "payload_sha256_verified": true,
+   "topic": "withheld (LOCAL_ONLY)",
+   "bucket": "NEEDS_OWNER",
+   "reason": "LOCAL_ONLY: hashed locally only; content not read and not sent to any model; owner decision required",
+   "audit": null,
+   "trial2_gaps_closed": "not assessed (LOCAL_ONLY)"
+  },
+  {
+   "issue": 253,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S033 (continuation)",
+   "created": "2026-12-05",
+   "local_only": true,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/59205faa9ae5425bbadbcf6925210c35d0779493/inbox/qwen/2026-12-05/NX-20261205-cf77e943-e5bb-49e9-987a-8c593dd47e5a.md",
+   "payload_sha256": "7a24c692f8022fc5a70420f7dd45440595f0ec30aa254afe79e6f0c5e61cfc00",
+   "payload_sha256_verified": true,
+   "topic": "withheld (LOCAL_ONLY)",
+   "bucket": "NEEDS_OWNER",
+   "reason": "LOCAL_ONLY: hashed locally only; content not read and not sent to any model; owner decision required",
+   "audit": null,
+   "trial2_gaps_closed": "not assessed (LOCAL_ONLY)"
+  },
+  {
+   "issue": 254,
+   "title": "[INTAKE] other - Deliverable 1: G42-01-PERSONAL-REPORT-PAGE-BLUEPRINT.md",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/4ec7a3cc58a7aea945612bcee4b1dea87034a885/inbox/other/2026-12-05/NX-20261205-8d18c568-4776-44c8-acef-c5a04f51d0e4.md",
+   "payload_sha256": "3c01da6f20e164304a2e23bbb77817554a2415008b213c31db3e3b188406e33f",
+   "payload_sha256_verified": true,
+   "topic": "research method/registers",
+   "bucket": "NEW_USEFUL",
+   "decision": "REJECTED",
+   "audit": {
+    "qwen4-max (lead)": "REJECT (design blueprint, not research evidence; zero sourced vehicle/tax data rows)",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Internal inconsistency: blueprints reference CHT-P06/P07/P08/P11, B02–B04/B06/B07, F01–F04/F06/F07/F09/F10 but G42-04 specifies only 11 charts; manifest \"charts_specified: 11\" silently ignores ~20 undefined chart IDs.",
+     "Internal inconsistency: pages require DISC-009/011/014/015/016, absent from G42-06 (13 registered); QA-08 (\"all applicable disclosures printed\") can never pass as written.",
+     "All tax figures (AT VAT €40k/€80k/€6,666.67, Sachbezug 0→0.375%→0.625% cap €48k, DE 75% AfA, 0.25% ≤€100k) are plausible but UNSOURCED — no statute excerpts, no source rows; evidence grade UNVERIFIED, safe source reference not recorded. Cannot be entered as VERIFIED_EVIDENCE.",
+     "DISC-013 cites \"Feld P.2\" for 30-min power; P.2 is peak net power — the continuous rating is P.2.1 in the CoC; wrong field label would corrupt the mVSt basis it exists to protect.",
+     "Units otherwise coherent (kW vs peak distinguished, kWh/100km wall-to-wheel, EUR/CHF isolated per QA-04), but no kW/PS or kg values actually stated to check; M1 never addressed anywhere.",
+     "Scope drift: extensive CH/CHF content beyond the AT/DE ledger mandate; acceptable as future design, not as AT/DE research. Re-file as internal design artifact (owner-authored), not a research submission."
+    ],
+    "cross_check_findings": [
+     "No Trial 2 data supplied: 30-min continuous power (CLA/GLA/GLC/EQS), A 180 d / A 220 d AT net price, and Tesla Model Y / Skoda Elroq M1 class + laden mass appear only as page/module labels — zero values, no closure.",
+     "Chart contract under-specified: blueprints reference P06–P08/P11, B02–B04/B06/B07, F01–F04/F06/F07/F09/F10, but G42-04 defines only 11 of ~30 referenced chart IDs despite claiming \"every chart\" coverage.",
+     "Disclosure register gaps: DISC-009/011/014/015/016 are referenced (pages 8,9,11,13,16) but absent from G42-06 (13 registered).",
+     "Guard ID namespace mismatch: schema lists G41-GRD-01…09; QA-02 cites \"G41-06 guards\".",
+     "Units/applicability otherwise coherent: kW (not PS) used consistently, AT/DE/CH separation correct, gross/net and 30-min+Eigengewicht language correct — but no numeric values to verify kWh/kg/EUR.",
+     "Page/count arithmetic internally consistent (16/26/40 pages within spec; 11 charts, 13 disclosures, 8 gates, 8 files all tally)."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none — no 30-min kW for CLA/GLA/GLC/EQS, no AT net prices for A 180 d / A 220 d, no M1 class or max permissible laden mass for Model Y / Elroq (only generic \"Kerb vs. Statutory Weight\" module headings).; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 255,
+   "title": "[INTAKE] qwen - OPERATION GRAND LEDGER - QWEN S033 (continuation)",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/963a687c2bf210c2cfe5584b091631a8c15c0c9d/inbox/qwen/2026-12-05/NX-20261205-c8029f01-5298-4c33-b508-fb1670ee3a6a.md",
+   "payload_sha256": "30aad5676ffe247cdbedf6bef0a35fa2360e2f1b75d4c7711b66cd1b6b18a3e2",
+   "payload_sha256_verified": true,
+   "topic": "vehicle specs",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Internal arithmetic checks out: all 8 price deltas = +€2.500; kW↔PS conversions correct (140→190, 210→286, 250→340); ratios 70/140=.500, 89/210=.424, 119/250=.476; Δ42 kW = 54.5% ✓.",
+     "Units/basis sound: usable kWh labelled, AT gross EUR incl. 20% USt + NoVA (0% for BEV); cross-edition delta caveat honestly flagged.",
+     "Count inconsistency: \"twelve configurations\" / `verified_full_page_count: 12` vs only 9 ledger entries (Explorer/Capri merged); reconcilable only if Ford rows double-counted — clarify.",
+     "Provenance weak: URL \"inferred from Explorer DAM path pattern\", safe source reference not recorded, grade UNVERIFIED yet records marked VERIFIED — verbatim quotes unverifiable without the PDF.",
+     "Basis-label tension: `price_basis_verbatim` (NoVA+USt) vs noted Capri label \"inkl. MwSt.\" — payload flags it but records still assert full gross basis.",
+     "AT applicability ✓ (ford.at, AT edition); M1/vehicle class absent everywhere; Polestar/Škoda ledger rows have no supporting excerpts in this payload."
+    ],
+    "cross_check_findings": [
+     "Mercedes CLA/GLA/GLC/EQS 30-min power: absent (only Ford/Škoda/Polestar; S026 note is \"Nenndauerleistung\" without qualifier, not 30-min).",
+     "Mercedes A 180 d / A 220 d AT net price: absent.",
+     "Model Y & Elroq M1 class + max permissible mass: absent; S033-J-008 explicitly marks masses/M1 NOT_IN_DOCUMENT (Capri only).",
+     "Internal inconsistency: text claims \"12 configurations\"/\"verified_full_page_count 12\", but the ledger lists only 9 entries (3 Ford + 1 Škoda + 5 Polestar).",
+     "Arithmetic otherwise sound: +€2.500 delta holds on all 8 rows; PS conversions correct (140→190, 210→286, 250→340); ratios match.",
+     "Provenance caveats: URL \"inferred from Explorer DAM path\", evidence UNVERIFIED; +€2.500 is cross-edition (07-13 vs 05-08), flagged but still presented as headline."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none (no Mercedes CLA/GLA/GLC/EQS 30-min data; no A 180 d / A 220 d AT prices; no M1 or permissible laden mass for Model Y/Elroq — J-008 explicitly NOT_IN_DOCUMENT); deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 256,
+   "title": "[INTAKE] other - Deliverable 1: G43-01-TESLA-PHOTO-REGISTER.md",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/08fc89748cdecaede8d3927e520aefa69654757b/inbox/other/2026-12-05/NX-20261205-b6577321-36d3-44ab-a3c2-3afb2795a36e.md",
+   "payload_sha256": "cfd7f709bfe2aac6f8ad14b23c46d9a02c4e797f096394e8b2b59433078e16c3",
+   "payload_sha256_verified": true,
+   "topic": "research method/registers",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Photo/licensing register only: no motor power, prices, or masses — Trial 2 gaps (Mercedes 30-min power, A 180 d/A 220 d AT net price, Model Y/Elroq M1 + laden mass) all untouched.",
+     "Unit checks mostly N/A; only numerics are Renault 5 capacities (36.5/40/52 kWh), plausible but no quoted source rows to verify.",
+     "Internally consistent: 8 deliverables, 5 vehicles, Skoda 768x512 px matches thumbnail URLs; all statuses PENDING/UNVERIFIED, \"contacts verified\" claim unsubstantiated.",
+     "Kia EV3-002 (DE press kit) cites the **AT** legal notice as license evidence — market/license mismatch; intro names EV3 GT but no GT asset registered.",
+     "Tesla \"Model Y L Premium\" is a China-market 6-seat variant — AT/DE applicability doubtful; market \"EU / Global\" too vague for the ledger.",
+     "Actionable as a licensing/contacts baseline (all OEM portals: no implied commercial license); record as UNVERIFIED, LINK_ONLY, no spec evidence."
+    ],
+    "cross_check_findings": [
+     "Closes none of Trial 2: no Mercedes CLA/GLA/GLC/EQS 30-min motor power; no A 180 d / A 220 d AT net price; no M1 class or max laden mass for Model Y / Elroq.",
+     "No motor-power, price, or mass values anywhere — unit checks (kW/PS, kWh, kg, EUR gross/net) are not applicable to this photo-licensing register.",
+     "Only numeric data are Renault 5 battery capacities (36.5/40/52 kWh); no source excerpt quoted, so internal consistency can't be confirmed.",
+     "All verification_status fields are PENDING; evidence grade UNVERIFIED; no quoted source rows to cross-check claims.",
+     "Skoda assets cite 768x512 thumbnails while claiming \"full-res on page\" — dimensions are thumbnail-grade, not studio high-res.",
+     "Kia intro mentions \"EV3 GT\" but no GT asset/trim appears in the register."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 257,
+   "title": "[INTAKE] deepseek - DS-OPTICS-01-LICENCE-AUDIT.md",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/e1744064e25301cfef9c7742db4056e587b1aebb/inbox/deepseek/2026-12-05/NX-20261205-3df9807d-2548-4132-b845-ff0126b52a22.md",
+   "payload_sha256": "4cf94a533dbc2011585f9b18cfeb76de212bb8c2fb6ba6b6bf758950cbc04f17",
+   "payload_sha256_verified": true,
+   "topic": "research method/registers",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "No quantitative values, units, prices, or masses appear, so checks (2)–(4) are vacuous; nothing to reconcile against Trial 2.",
+     "\"Verbatim\" OEM terms (BMW/Audi/Mercedes/KTM) quoted with no source URLs (\"Safe source reference: not recorded\", grade UNVERIFIED); wording is plausible but unverifiable — treat quotes as paraphrase until URLs are supplied.",
+     "Internal inconsistency: execution order assigns AT-08/AT-09 to both identity gates (AT-05–AT-11) and calibration gates; AT-10/AT-11 similarly straddle categories. Case count 28 is otherwise correct.",
+     "CC licence matrix is accurate (BY-ND derivatives barred, NC barred commercially, BY-SA PDF ShareAlike caveat reasonable); no licence-law errors found.",
+     "KTM (motorcycles) is out of scope for an AT/DE M1 car TCO ledger; harmless but non-actionable.",
+     "AT-03 labels \"FAIL\" yet prescribes LINK_ONLY restriction, conflating FAIL/HOLD semantics; minor."
+    ],
+    "cross_check_findings": [
+     "Closes no Trial 2 gap: no continuous 30-min motor power (CLA/GLA/GLC/EQS), no AT net price (A 180 d / A 220 d), no M1 class + max permissible mass (Model Y, Elroq). Payload is a licence/optics pipeline standard, not vehicle data.",
+     "Internal consistency OK: 28 cases (AT-01–AT-28) match manifest `case_count: 28`; 6 deliverables match 6 sections; licence/identity tables self-consistent.",
+     "No kW/PS/kWh/kg/EUR values present, so no unit mismatch to flag; AT/DE mapping fine (KTM=AT, BMW/Audi/MB=DE).",
+     "Circular gate: `usable_for_dimensional_comparison` set true \"only after G2 and G3 pass\", yet G3 requires it to be `true` already.",
+     "CC0 cited in determination table/notes but never defined in the licence table (CC BY/SA/ND/NC only).",
+     "Provenance unverified: provider deepseek, \"safe source reference: not recorded\", evidence grade UNVERIFIED, GitHub authorship unconfirmed."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none — payload is a licence/identity/calibration policy audit; contains zero vehicle data (no 30-min power for CLA/GLA/GLC/EQS, no AT net prices for A 180 d / A 220 d, no M1 class or laden mass for Model Y / Elroq).; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 258,
+   "title": "[INTAKE] other - Deliverable 1: G44-01-VW-GROUP-PHOTO-REGISTER.md",
+   "created": "2026-12-05",
+   "local_only": false,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/91e494d3bddcb3061fc37643e0a9e6a07f1e8d59/inbox/other/2026-12-05/NX-20261205-30033b30-e2a7-49d8-9242-7f7f70a0d454.md",
+   "payload_sha256": "35a4977ee333c529d430dce0530b0f79bcd1f24142a76ce2c8f076063aeb195e",
+   "payload_sha256_verified": true,
+   "topic": "research method/registers",
+   "bucket": "NEW_USEFUL",
+   "decision": "ACCEPTED_WITH_CAVEATS",
+   "audit": {
+    "qwen4-max (lead)": "ACCEPT_WITH_CAVEATS",
+    "deepseek-v4-pro (cross-check)": "ACCEPT_WITH_CAVEATS",
+    "lead_findings": [
+     "Wrong cross-links: Kona and Inster `source_url` both point to the IONIQ 5 press kit; Enyaq `license_evidence_url` points to the Elroq kit; Enyaq direct asset is a 2020/08 pre-facelift ENYAQ iV image while generation claims \"5A Facelift (2025-2026)\" — model-year mismatch.",
+     "\"native\" resolutions are mislabeled: 768×512 (Skoda) and 705×467 (Hyundai scene7 `wid/hei`) are resized thumbnails; EX30 1920px is a render parameter (`w=1920`), not verified native size.",
+     "No source rows/excerpts are quoted, so ADAC dimension values cannot be checked internally; e-208 GTi \"207 kW\" conflicts with the commonly published 206 kW/280 PS; Dacia Spring Gen 2 \"18 cm wider / Novo Mesto\" is an unsourced claim.",
+     "Minor inconsistency: EX30 photo entry MY2027 vs dimension entry edition 01/24–03/26 (different artifacts, acceptable but should be reconciled).",
+     "Units otherwise clean: only kW, mm, px present — no PS/kWh/kg/EUR data, so no gross/net or kW/PS confusion possible. AT/DE applicability plausible (Peugeot via at-de portal, market listed \"AT/EU\"; ID.5 \"EU\" only, sold in AT/DE).",
+     "Internal arithmetic consistent: 20 families = 7+2+1+4+3+3 assets; 160 slots = 20×8; 1 located + 159 missing; 11 files. HOLD/LINK_ONLY policy applied uniformly; honest nulls in dimension register. M1/vehicle class not addressed at all."
+    ],
+    "cross_check_findings": [
+     "No Trial-2 gap closed: no Mercedes CLA/GLA/GLC/EQS 30-min motor power, no A 180 d / A 220 d AT net price, no Model Y or Skoda Elroq M1 class + max permissible (laden) mass. Payload covers Model 3, Enyaq, etc., not those.",
+     "Enyaq asset: direct URL is 2020/08 \"ENYAQ_iV_041\" (pre-facelift iV), but generation claims \"Facelift 2025-2026\"; license URL points to skoda-elroq-press-kit (wrong model).",
+     "Kona Electric and Inster both cite the IONIQ 5 press-kit source_url — wrong model per asset.",
+     "D7 IONIQ 5 labeled \"84 kWh\" with wheelbase/ground_clearance null (partial, unverified).",
+     "Volvo EX30: model_year \"2027\" vs D7 edition \"01/24-03/26\"; inconsistent.",
+     "Units OK where present (e-208 GTi \"207 kW\" is kW, no PS/kg/EUR conflicts); AT/DE and M1 fields generally plausible, but Tesla Model 3 adds \"CH\" (out of AT/DE scope)."
+    ]
+   },
+   "trial2_gaps_closed": "none (qwen4-max: none — no continuous motor power, no AT prices, no M1 class or permissible laden mass anywhere; Mercedes CLA/GLA/GLC/EQS/A-Class, Model Y and Elroq are absent from the payload.; deepseek-v4-pro: none)"
+  },
+  {
+   "issue": 259,
+   "title": "[INTAKE] qwen - OPERATION OPTICS - QWEN S034",
+   "created": "2026-12-05",
+   "local_only": true,
+   "payload_locator": "https://github.com/FareGraph/nexus/blob/77890efe019f336df960b28bc7dc4f3f644418e0/inbox/qwen/2026-12-05/NX-20261205-22d435c6-b058-4db9-a9ce-c3eb902c498c.md",
+   "payload_sha256": "56d263fb7ecdae8e0115e1a4122d3da5b3c4f020a84f7cc4ca851d6f12641a56",
+   "payload_sha256_verified": true,
+   "topic": "withheld (LOCAL_ONLY)",
+   "bucket": "NEEDS_OWNER",
+   "reason": "LOCAL_ONLY: hashed locally only; content not read and not sent to any model; owner decision required",
+   "audit": null,
+   "trial2_gaps_closed": "not assessed (LOCAL_ONLY)"
+  }
+ ]
+}
