@@ -4368,9 +4368,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2185,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2760
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-A-AUDI-A6-AVANT-ETRON-PERF-RW",
@@ -4423,14 +4423,16 @@
       ],
       "provenance": [
         "138:FIRST100-QWEN-A-AUDI-A6-AVANT-ETRON-PERF-RW",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5227,9 +5229,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1965,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2555
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
@@ -5283,7 +5285,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5292,7 +5295,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5326,9 +5330,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2070,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2660
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
@@ -5382,7 +5386,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5391,7 +5396,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5425,9 +5431,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2160,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2750
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-299-quattro",
@@ -5481,7 +5487,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-299-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5490,7 +5497,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5524,9 +5532,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2160,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2750
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
@@ -5580,7 +5588,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5589,7 +5598,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5859,9 +5869,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2125,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2740
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
@@ -5915,7 +5925,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5924,7 +5935,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5958,9 +5970,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2200,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2815
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
@@ -6014,7 +6026,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6023,7 +6036,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -6057,9 +6071,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2325,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2940
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
@@ -6113,7 +6127,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6122,7 +6137,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -6274,9 +6290,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2280,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2840
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
@@ -6315,7 +6331,8 @@
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6323,7 +6340,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9373,9 +9391,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 535.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2350,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2960
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
@@ -9443,7 +9461,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "R-INT-035:BMW_AT_DE_202611",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9452,7 +9471,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_035",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9486,9 +9506,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 601.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2120,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2740
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
@@ -9556,7 +9576,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "R-INT-035:BMW_AT_DE_202611",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9565,7 +9586,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_035",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9599,9 +9621,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 564.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2270,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2890
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
@@ -9669,7 +9691,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
         "R-INT-035:BMW_AT_DE_202611",
-        "R-INT-067:BMW_AUDI_DE_PRICES"
+        "R-INT-067:BMW_AUDI_DE_PRICES",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9678,7 +9701,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_035",
-        "ROSETTA_R_INT_067"
+        "ROSETTA_R_INT_067",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9712,9 +9736,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 726.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2520,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3130
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
@@ -9744,14 +9768,16 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9785,9 +9811,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 725.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2695,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3280
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
@@ -9817,14 +9843,16 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9858,9 +9886,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 686.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2520,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3130
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
@@ -9890,14 +9918,16 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_074"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
