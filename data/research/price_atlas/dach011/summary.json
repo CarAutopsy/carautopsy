@@ -1,0 +1,67 @@
+{
+  "as_of": "2026-12-16",
+  "austria_ownership": {
+    "blocked_foreign_reference": 10,
+    "ok": 82,
+    "preserved_vs_dach010_r1": true
+  },
+  "engine_base_head": "b42d8d9347782f9b9f4b104bedde8bb36444d1e7",
+  "engine_version": "0.5.0",
+  "financial_reconciliation": {
+    "discrepancies_over_1_cent": 0,
+    "max_component_delta_vs_dach010_r1_cents": 0,
+    "max_monthly_exact_delta_cents": 0.5,
+    "max_ownership_delta_cents": 0,
+    "rows": 250
+  },
+  "germany": {
+    "cross_market_refusals_demonstrated_current": 51,
+    "current_price_candidates": 51,
+    "customer_resale_note": "ownership_cost accepts an explicit customer resale_value_eur for DE; the population replay supplies no customer resale, so primary DE ownership is RESIDUAL_VALUE_REQUIRED and only labelled hypothetical scenarios are calculated from population prices.",
+    "customer_resale_supported": true,
+    "default_curve_applicable_markets": [
+      "AT"
+    ],
+    "default_curve_set_id": "default-assumption-v1",
+    "default_curve_verified": false,
+    "historical_candidates": 5,
+    "missing_residual_blocked_current": 51,
+    "sensitivity_ok_current": {
+      "30": 51,
+      "40": 51,
+      "50": 51
+    },
+    "sensitivity_ok_historical_research": {
+      "30": 5,
+      "40": 5,
+      "50": 5
+    },
+    "verified_curve_available": false
+  },
+  "input_hashes_lf_sha256": {
+    "dach010_r1_adapter_results": "9757989cf3b421f977f34fb0b44df4dc7b859fde785b024fbb0caf6ab6661d65",
+    "dach010_r1_summary": "524d27f7516adc1531f2a30099759ab2af35f8bacf36b2a1a750a908ec186c95"
+  },
+  "ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e",
+  "market_isolation": {
+    "market_leaks": 0
+  },
+  "operating": {
+    "at_ok": 92,
+    "de_ok": 56,
+    "max_total_delta_vs_dach010_r1_cents": 0,
+    "total_ok": 148
+  },
+  "population": {
+    "input_pairs": 612,
+    "research_adapter_accepted": 148,
+    "selected_pairs": 148,
+    "strict_adapter_accepted": 12,
+    "unique_ca_ids": 124
+  },
+  "publication": {
+    "authorized": false,
+    "reason": "draft country packs; research only; no publication gate called"
+  },
+  "schema_version": "dach011-de-ownership-summary-v1"
+}

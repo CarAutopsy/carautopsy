@@ -11,11 +11,18 @@
 #
 # Model: residual(years) = (1 - first_year_loss) * (1 - annual_loss) ** (years - 1)
 # Whole years only. No mileage, condition, trim or market adjustment in v1.
+#
+# Geographic applicability (DACH-011): these undocumented assumption curves are
+# established only for the pre-existing AT engine behaviour. Their applicability
+# to Germany is NOT established, so DE ownership must supply an explicit resale
+# value (customer input or labelled hypothetical scenario) or a different curve
+# set that declares DE below. Do not add DE here without German evidence.
 schema_version: 1
 curve_set_id: default-assumption-v1
 status: ASSUMPTION
 verified: false
 source: null
+applicable_markets: ["AT"]
 max_years: 15
 curves:
   ice:  {first_year_loss: 0.20, annual_loss: 0.12}
