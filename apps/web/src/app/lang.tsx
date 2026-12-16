@@ -1,0 +1,186 @@
+"use client";
+// DE | EN switch for the shadow calculator, shown next to the theme picker.
+// The page is written in English; German is applied on the client by swapping
+// interface text nodes. A MutationObserver keeps it applied while React
+// re-renders (new results, toggles). Vehicle data, IDs, prices and engine
+// output strings that are not in the table stay as they are.
+// The choice persists under "carautopsy-lang" (same key as #452's toggle).
+import { useEffect, useState } from "react";
+
+export const LANG_KEY = "carautopsy-lang";
+export type Lang = "en" | "de";
+
+export const DE_EXACT: Record<string, string> = {
+  "Ownership cost": "Besitzkosten",
+  "shadow test": "Schattentest",
+  "Vehicle ownership cost": "Fahrzeug-Besitzkosten",
+  "SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.":
+    "SCHATTENTEST — Recherchedaten, nicht geprüft. Jedes Ergebnis ist eine gekennzeichnete Annahme des Nutzers: Keine Identität, kein Preis, keine Verfügbarkeit und kein gesetzlicher Wert ist bestätigt.",
+  "Vehicle": "Fahrzeug",
+  "Scenario": "Szenario",
+  "Manufacturer": "Hersteller",
+  "Model": "Modell",
+  "Model year": "Modelljahr",
+  "Variant": "Variante",
+  "Year not stated in the ledger": "Jahr im Register nicht angegeben",
+  "Country": "Land",
+  "Austria": "Österreich",
+  "Germany": "Deutschland",
+  "New": "Neu",
+  "Used": "Gebraucht",
+  "Ownership start": "Besitzbeginn",
+  "First registration": "Erstzulassung",
+  "Annual mileage (km)": "Jahresfahrleistung (km)",
+  "Ownership duration (years)": "Besitzdauer (Jahre)",
+  "Electricity tariff (EUR/kWh)": "Stromtarif (EUR/kWh)",
+  "Purchase, depreciation and financing": "Kauf, Wertverlust und Finanzierung",
+  "Gross purchase price (EUR)": "Brutto-Kaufpreis (EUR)",
+  "Residual value after the period (% of price)": "Restwert nach dem Zeitraum (% vom Preis)",
+  "Financing": "Finanzierung",
+  "Cash": "Barkauf",
+  "Loan": "Kredit",
+  "Down payment (EUR)": "Anzahlung (EUR)",
+  "Nominal rate (% p.a.)": "Nominalzins (% p.a.)",
+  "Term (months)": "Laufzeit (Monate)",
+  "Vehicle inputs for the engine": "Fahrzeugdaten für die Berechnung",
+  "Prefilled values are research reference values, not statutory evidence and not confirmed by anyone. A value counts as entered by you only after you type or change it. Fields marked missing must be supplied by you.":
+    "Vorausgefüllte Werte sind Recherche-Referenzwerte, keine gesetzlichen Nachweise und von niemandem bestätigt. Ein Wert gilt erst als von Ihnen eingegeben, wenn Sie ihn tippen oder ändern. Als fehlend markierte Felder müssen Sie selbst ausfüllen.",
+  "Unladen weight (kg), uncertain": "Eigengewicht (kg), unsicher",
+  "Maximum permissible mass (kg)": "Höchstzulässige Gesamtmasse (kg)",
+  "Continuous motor power (kW)": "Motor-Dauerleistung (kW)",
+  "WLTP consumption (kWh/100 km)": "WLTP-Verbrauch (kWh/100 km)",
+  "missing": "fehlt",
+  "missing: not in the ledger for this vehicle, enter it": "fehlt: für dieses Fahrzeug nicht im Register, bitte eingeben",
+  "entered or adopted by you": "von Ihnen eingegeben oder übernommen",
+  "entered by you": "von Ihnen eingegeben",
+  "research reference value, unverified": "Recherche-Referenzwert, ungeprüft",
+  "All engine inputs present (still unverified).": "Alle Eingaben vorhanden (weiterhin ungeprüft).",
+  "Calculate": "Berechnen",
+  "Inputs changed since the last calculation: the previous figures are hidden. Calculate again.":
+    "Eingaben seit der letzten Berechnung geändert: Die vorherigen Zahlen sind ausgeblendet. Bitte erneut berechnen.",
+  "No result": "Kein Ergebnis",
+  "No figures shown": "Keine Zahlen angezeigt",
+  "Your result": "Ihr Ergebnis",
+  "Illustrative estimate based on your assumptions. Not verified, not a quotation.":
+    "Beispielhafte Schätzung auf Basis Ihrer Annahmen. Nicht geprüft, kein Angebot.",
+  "Economic cost per month": "Wirtschaftliche Kosten pro Monat",
+  "Cost per kilometre": "Kosten pro Kilometer",
+  "Total economic cost": "Wirtschaftliche Gesamtkosten",
+  "Purchase price": "Kaufpreis",
+  "Depreciation (price minus residual value)": "Wertverlust (Preis minus Restwert)",
+  "Electricity": "Strom",
+  "Insurance": "Versicherung",
+  "Maintenance": "Wartung",
+  "Tyres": "Reifen",
+  "Inspection": "Prüfung (Pickerl/HU)",
+  "Motor-related tax": "Kfz-bezogene Steuer",
+  "It is not the loan instalment.": "Sie ist nicht die Kreditrate.",
+  "A cash purchase has no monthly payment.": "Ein Barkauf hat keine Monatsrate.",
+  "📄 Open the one-page A4 summary": "📄 Einseitige A4-Zusammenfassung öffnen",
+  "Technical audit": "Technische Prüfung",
+  "Origin of the vehicle inputs": "Herkunft der Fahrzeugdaten",
+  "Open the technical audit receipt": "Technischen Prüfbeleg öffnen",
+  "Something went wrong": "Etwas ist schiefgelaufen",
+  "Loaded.": "Geladen.",
+  "Purchase and financing": "Kauf und Finanzierung",
+  "Engine inputs": "Berechnungsdaten",
+  "Result": "Ergebnis",
+};
+
+export const DE_PATTERNS: [RegExp, string][] = [
+  [/^(\d+) research configurations across (\d+) brands \((\d+) can be estimated, (\d+) blocked and shown with the reason\)\. (\d+) configurations in all\.$/,
+    "$1 Recherche-Konfigurationen von $2 Marken ($3 berechenbar, $4 gesperrt und mit Grund angezeigt). Insgesamt $5 Konfigurationen."],
+  [/^Missing inputs: (.*)$/, "Fehlende Eingaben: $1"],
+  [/^Ownership cost over (\d+) years \((\d+) months\)$/, "Besitzkosten über $1 Jahre ($2 Monate)"],
+  [/^Operating costs \((\d+) years\)$/, "Betriebskosten ($1 Jahre)"],
+  [/^Residual value after (\d+) years \((.+)% of the price\)$/, "Restwert nach $1 Jahren ($2 % des Preises)"],
+  [/^The monthly economic cost is the total spread over (\d+) months\. $/, "Die monatlichen wirtschaftlichen Kosten sind die Gesamtkosten verteilt auf $1 Monate. "],
+  [/^Load (.+)$/, "$1 laden"],
+  [/^reference scenario (.+), unverified assumption$/, "Referenzszenario $1, ungeprüfte Annahme"],
+  [/^Price: (.*)$/, "Preis: $1"],
+];
+
+export function toGerman(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return text;
+  const lead = text.slice(0, text.indexOf(trimmed));
+  const trail = text.slice(lead.length + trimmed.length);
+  if (Object.hasOwn(DE_EXACT, trimmed)) return lead + DE_EXACT[trimmed] + trail;
+  for (const [re, rep] of DE_PATTERNS) if (re.test(text)) return text.replace(re, rep);
+  for (const [re, rep] of DE_PATTERNS) if (re.test(trimmed)) return lead + trimmed.replace(re, rep) + trail;
+  return text;
+}
+
+// Text we wrote, per node, so React's own English updates are told apart from ours.
+const written = new WeakMap<Text, string>();
+const english = new WeakMap<Text, string>();
+
+function remember(node: Text): string {
+  const current = node.nodeValue ?? "";
+  if (written.get(node) !== current) english.set(node, current);
+  return english.get(node) ?? current;
+}
+
+// JSX like {"{n} configurations across {m} brands"} renders as several sibling
+// text nodes. Translate the joined sentence, put it in the first node and empty
+// the rest; English restores each node's own text.
+function applyGroup(parent: Element, lang: Lang): boolean {
+  // React separates adjacent text pieces with comment nodes; those don't count.
+  const kids = Array.from(parent.childNodes).filter((k) => k.nodeType !== Node.COMMENT_NODE);
+  if (kids.length < 2 || !kids.every((k) => k.nodeType === Node.TEXT_NODE)) return false;
+  const texts = kids as Text[];
+  const ens = texts.map(remember);
+  const joined = ens.join("");
+  const de = lang === "de" ? toGerman(joined) : joined;
+  const out = de === joined ? ens : [de, ...ens.slice(1).map(() => "")];
+  texts.forEach((t, i) => { if (t.nodeValue !== out[i]) t.nodeValue = out[i]; written.set(t, out[i]); });
+  return true;
+}
+
+function applyTo(node: Text, lang: Lang) {
+  const parent = node.parentElement;
+  if (!parent || parent.closest(".lang-picker, script, style, input, textarea, .mono")) return;
+  if (applyGroup(parent, lang)) return;
+  const current = node.nodeValue ?? "";
+  if (written.get(node) !== current) english.set(node, current); // React (or first sight) set English text
+  const en = english.get(node) ?? current;
+  const next = lang === "de" ? toGerman(en) : en;
+  if (next !== current) node.nodeValue = next;
+  written.set(node, next);
+}
+
+function applyAll(root: Node, lang: Lang) {
+  if (root.nodeType === Node.TEXT_NODE) { applyTo(root as Text, lang); return; }
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) applyTo(n as Text, lang);
+}
+
+export function LangPicker() {
+  const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => {
+    try { if (localStorage.getItem(LANG_KEY) === "de") setLang("de"); } catch { /* private mode */ }
+  }, []);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    applyAll(document.body, lang);
+    const obs = new MutationObserver((records) => {
+      for (const r of records) {
+        if (r.type === "characterData") applyTo(r.target as Text, lang);
+        else for (const n of Array.from(r.addedNodes)) applyAll(n, lang);
+      }
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+    return () => obs.disconnect();
+  }, [lang]);
+  const pick = (next: Lang) => {
+    try { localStorage.setItem(LANG_KEY, next); } catch { /* private mode: choice just isn't remembered */ }
+    setLang(next);
+  };
+  return (
+    <fieldset className="lang-picker" aria-label="Language" data-testid="lang-picker">
+      {(["de", "en"] as const).map((l) => (
+        <button key={l} type="button" className="theme-toggle" aria-pressed={lang === l} data-lang={l} onClick={() => pick(l)}>{l.toUpperCase()}</button>
+      ))}
+    </fieldset>
+  );
+}

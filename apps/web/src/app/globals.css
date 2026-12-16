@@ -305,3 +305,8 @@ a { color: var(--accent); }
 .dock-item.bounce { animation: bounce .5s; }
 @keyframes bounce { 0%,100% { transform: none; } 40% { transform: translateY(-10px); } }
 @media print { .menubar, .dock { display: none; } body { background: #fff; } .win { box-shadow: none; } }
+
+/* DE | EN switch beside the theme picker */
+.lang-picker { display: inline-flex; gap: 2px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.lang-picker .theme-toggle { padding: 3px 7px; }
+.lang-picker .theme-toggle[aria-pressed="true"] { background: var(--accent, #059669); color: #fff; border-color: transparent; opacity: 1; }

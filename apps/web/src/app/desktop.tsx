@@ -1,6 +1,7 @@
 "use client";
 // Desktop chrome for the calculator: menu bar, windows with working traffic lights, and a dock.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { LangPicker } from "./lang";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
 const Wins = createContext<WinState>({ min: {}, max: null, setMin: () => {}, setMax: () => {} });
@@ -129,6 +130,7 @@ export function MenuBar() {
       <span className="menu-item">Ownership cost</span>
       <span className="pill warn">shadow test</span>
       <span className="spacer" />
+      <LangPicker />
       <ThemePicker />
       <Clock />
     </header>
