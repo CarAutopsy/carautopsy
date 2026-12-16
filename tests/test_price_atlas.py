@@ -161,6 +161,125 @@ class CensusAndEvidenceTests(unittest.TestCase):
             conn.close()
 
 
+class DachReadinessTests(unittest.TestCase):
+    """ROSETTA DACH-001: price-date readiness renamed; real AT/DE CHRONOS inputs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = atlas.load_inventory()
+        cls.evidence = json.loads(atlas.EVIDENCE.read_text(encoding="utf-8"))
+        cls.census = atlas.build_census(cls.inventory, evidence=cls.evidence)
+        cls.readiness = atlas.build_dach_readiness(cls.inventory, cls.census)
+
+    def rows(self, market):
+        return [r for r in self.readiness["configurations"] if r["market"] == market]
+
+    def test_metric_is_renamed_with_a_backward_compatible_alias(self):
+        summary = self.census["summary"]
+        self.assertEqual(summary["price_date_ready_configurations"], 81)
+        self.assertEqual(summary["calculation_ready_configurations"], summary["price_date_ready_configurations"])
+        self.assertIn("Price-date-ready configurations (AT)", atlas.dashboard_markdown(self.census))
+        self.assertNotIn("Calculation-ready", atlas.dashboard_markdown(self.census))
+
+    def test_every_new_configuration_is_accounted_for_per_market(self):
+        self.assertEqual(len(self.rows("AT")), 416)
+        self.assertEqual(len(self.rows("DE")), 196)
+        keys = [(r["config_id"], r["market"]) for r in self.readiness["configurations"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        self.assertEqual({r["market"] for r in self.readiness["configurations"]}, {"AT", "DE"})
+
+    def test_at_price_date_baseline_and_its_missing_mandatory_inputs(self):
+        s = self.readiness["summary"]["AT"]
+        self.assertEqual(s["new_configurations"], 416)
+        self.assertEqual(s["price_date_ready"], 81)
+        missing = s["missing_mandatory_inputs_among_price_date_ready"]
+        self.assertEqual(missing["performance.electric_motor_continuous_power_w"], 52)
+        self.assertEqual(missing["dimensions.own_weight_kg"], 12)
+        self.assertEqual(missing["energy.consumption_wh_km"], 15)
+        self.assertEqual(s["tco_ready_among_price_date_ready"], 29)
+        # DE uses the German Kraftfahrzeugsteuer inputs and its own price baseline.
+        d = self.readiness["summary"]["DE"]
+        self.assertEqual(d["new_configurations"], 196)
+        self.assertEqual(d["price_date_ready"], 12)
+        self.assertEqual(d["tco_ready"], 12)
+
+    def test_row_contract_and_blockers(self):
+        required = {"ca_id", "config_id", "market", "price_ready", "technical_ready",
+                    "tco_ready", "missing_fields", "blocking_reasons"}
+        for row in self.readiness["configurations"]:
+            self.assertEqual(set(row), required)
+            self.assertEqual(row["technical_ready"], not row["missing_fields"])
+            self.assertEqual(row["tco_ready"], row["price_ready"] and row["technical_ready"])
+            for field in row["missing_fields"]:
+                self.assertIn(f"{atlas.DACH_BLOCKER_MISSING}:{field}", row["blocking_reasons"])
+            if not row["price_ready"]:
+                self.assertTrue(any(r.startswith((atlas.DACH_BLOCKER_PRICE, atlas.DACH_BLOCKER_PRICE_DATE))
+                                    for r in row["blocking_reasons"]))
+
+    def test_committed_readiness_artifact_matches_a_fresh_build(self):
+        committed = json.loads((atlas.OUT_DIR / "dach_readiness.json").read_text(encoding="utf-8"))
+        fresh = json.loads(json.dumps(self.readiness, ensure_ascii=False))
+        self.assertEqual(committed, fresh)
+
+    @staticmethod
+    def _cfg(specs, market="AT"):
+        cfg = one_config(market=market, value=50000, date="2026-09-30", basis="uvp_gross",
+                         source_id="R-INT-DACH")
+        cfg["specs"] = specs
+        return cfg
+
+    def test_each_missing_mandatory_input_blocks_technical_readiness(self):
+        full = {"electric_continuous_power_kw": 150, "at_own_weight_kg": 1800,
+                "gross_vehicle_weight_kg": 2300, "wltp_consumption_kwh_100km": 15}
+        inventory = {"configurations": [self._cfg(dict(full))]}
+        row = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"][0]
+        self.assertTrue((row["price_ready"], row["technical_ready"], row["tco_ready"]))
+        for field, path in (("electric_continuous_power_kw", "performance.electric_motor_continuous_power_w"),
+                            ("at_own_weight_kg", "dimensions.own_weight_kg"),
+                            ("gross_vehicle_weight_kg", "dimensions.max_permissible_mass_kg"),
+                            ("wltp_consumption_kwh_100km", "energy.consumption_wh_km")):
+            specs = dict(full)
+            specs[field] = None
+            inventory = {"configurations": [self._cfg(specs)]}
+            row = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"][0]
+            self.assertFalse(row["technical_ready"], field)
+            self.assertFalse(row["tco_ready"], field)
+            self.assertIn(path, row["missing_fields"])
+            self.assertIn(f"{atlas.DACH_BLOCKER_MISSING}:{path}", row["blocking_reasons"])
+
+    def test_measured_consumption_also_satisfies_the_energy_input(self):
+        specs = {"electric_continuous_power_kw": 150, "at_own_weight_kg": 1800,
+                 "gross_vehicle_weight_kg": 2300, "measured_consumption_kwh_100km": 16}
+        inventory = {"configurations": [self._cfg(specs)]}
+        row = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"][0]
+        self.assertNotIn("energy.consumption_wh_km", row["missing_fields"])
+        self.assertTrue(row["technical_ready"])
+
+    def test_de_uses_german_requirements_not_at_only_inputs(self):
+        specs = {"gross_vehicle_weight_kg": 2300, "wltp_consumption_kwh_100km": 15,
+                 "electric_continuous_power_kw": None, "at_own_weight_kg": None}
+        inventory = {"configurations": [self._cfg(specs, market="DE")]}
+        rows = {r["market"]: r for r in
+                atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"]}
+        self.assertTrue(rows["DE"]["technical_ready"])
+        self.assertFalse(rows["AT"]["technical_ready"])
+        specs["gross_vehicle_weight_kg"] = None
+        inventory = {"configurations": [self._cfg(specs, market="DE")]}
+        rows = {r["market"]: r for r in
+                atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"]}
+        self.assertFalse(rows["DE"]["technical_ready"])
+        self.assertIn("dimensions.max_permissible_mass_kg", rows["DE"]["missing_fields"])
+
+    def test_incomplete_price_date_blocks_price_readiness_and_inventory_is_unchanged(self):
+        cfg = one_config(market="AT", value=50000, date="2026-09", basis="uvp_gross", source_id="SRC-MONTH-ONLY")
+        inventory = {"configurations": [cfg]}
+        before = copy.deepcopy(inventory)
+        row = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"][0]
+        self.assertFalse(row["price_ready"])
+        self.assertTrue(any(r.startswith(atlas.DACH_BLOCKER_PRICE_DATE) for r in row["blocking_reasons"]))
+        self.assertEqual(inventory, before)
+
+
 class PricingSemanticsTests(unittest.TestCase):
     def test_verified_local_price_takes_precedence_over_bdp_estimate(self):
         cfg = one_config(
