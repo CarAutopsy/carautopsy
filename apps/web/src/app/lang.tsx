@@ -1,17 +1,36 @@
 "use client";
-// DE | EN switch for the shadow calculator, shown next to the theme picker.
+// Language picker for the shadow calculator (German has full coverage incl. sentence patterns; the others translate exact interface strings from lang-extra.ts), shown next to the theme picker.
 // The page is written in English; German is applied on the client by swapping
 // interface text nodes. A MutationObserver keeps it applied while React
 // re-renders (new results, toggles). Vehicle data, IDs, prices and engine
 // output strings that are not in the table stay as they are.
 // The choice persists under "carautopsy-lang" (same key as #452's toggle).
 import { useEffect, useState } from "react";
+import { EXTRA } from "./lang-extra";
 
 export const LANG_KEY = "carautopsy-lang";
-export type Lang = "en" | "de";
+export const LANGUAGES = [
+  { code: "en", flag: "🇬🇧", name: "English" },
+  { code: "de", flag: "🇩🇪", name: "Deutsch" },
+  { code: "fr", flag: "🇫🇷", name: "Français" },
+  { code: "it", flag: "🇮🇹", name: "Italiano" },
+  { code: "es", flag: "🇪🇸", name: "Español" },
+  { code: "pt", flag: "🇵🇹", name: "Português" },
+  { code: "nl", flag: "🇳🇱", name: "Nederlands" },
+  { code: "pl", flag: "🇵🇱", name: "Polski" },
+  { code: "cs", flag: "🇨🇿", name: "Čeština" },
+  { code: "sv", flag: "🇸🇪", name: "Svenska" },
+  { code: "da", flag: "🇩🇰", name: "Dansk" },
+  { code: "nb", flag: "🇳🇴", name: "Norsk" },
+  { code: "fi", flag: "🇫🇮", name: "Suomi" },
+] as const;
+export type Lang = (typeof LANGUAGES)[number]["code"];
+const isLang = (v: string | null): v is Lang => LANGUAGES.some((l) => l.code === v);
 
 export const DE_EXACT: Record<string, string> = {
   "Ownership cost": "Besitzkosten",
+  "Mute sounds": "Töne aus",
+  "Turn sounds on": "Töne an",
   "shadow test": "Schattentest",
   "Vehicle ownership cost": "Fahrzeug-Besitzkosten",
   "SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.":
@@ -136,6 +155,17 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^No vehicle matches “(.*)”\.$/, "Kein Fahrzeug passt zu „$1“."],
 ];
 
+/** Interface text in the chosen language; English (or an untranslated string) stays as it is. */
+export function translate(text: string, lang: Lang): string {
+  if (lang === "en") return text;
+  if (lang === "de") return toGerman(text);
+  const table = EXTRA[lang];
+  const trimmed = text.trim();
+  if (!table || !trimmed || !Object.hasOwn(table, trimmed)) return text;
+  const lead = text.slice(0, text.indexOf(trimmed));
+  return lead + table[trimmed] + text.slice(lead.length + trimmed.length);
+}
+
 export function toGerman(text: string): string {
   const trimmed = text.trim();
   if (!trimmed) return text;
@@ -167,7 +197,7 @@ function applyGroup(parent: Element, lang: Lang): boolean {
   const texts = kids as Text[];
   const ens = texts.map(remember);
   const joined = ens.join("");
-  const de = lang === "de" ? toGerman(joined) : joined;
+  const de = translate(joined, lang);
   const out = de === joined ? ens : [de, ...ens.slice(1).map(() => "")];
   texts.forEach((t, i) => { if (t.nodeValue !== out[i]) t.nodeValue = out[i]; written.set(t, out[i]); });
   return true;
@@ -180,7 +210,7 @@ function applyTo(node: Text, lang: Lang) {
   const current = node.nodeValue ?? "";
   if (written.get(node) !== current) english.set(node, current); // React (or first sight) set English text
   const en = english.get(node) ?? current;
-  const next = lang === "de" ? toGerman(en) : en;
+  const next = translate(en, lang);
   if (next !== current) node.nodeValue = next;
   written.set(node, next);
 }
@@ -194,7 +224,7 @@ function applyAll(root: Node, lang: Lang) {
 export function LangPicker() {
   const [lang, setLang] = useState<Lang>("en");
   useEffect(() => {
-    try { if (localStorage.getItem(LANG_KEY) === "de") setLang("de"); } catch { /* private mode */ }
+    try { const saved = localStorage.getItem(LANG_KEY); if (isLang(saved)) setLang(saved); } catch { /* private mode */ }
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -213,10 +243,11 @@ export function LangPicker() {
     setLang(next);
   };
   return (
-    <fieldset className="lang-picker" aria-label="Language" data-testid="lang-picker">
-      {(["de", "en"] as const).map((l) => (
-        <button key={l} type="button" className="theme-toggle" aria-pressed={lang === l} data-lang={l} onClick={() => pick(l)}>{l.toUpperCase()}</button>
-      ))}
-    </fieldset>
+    <label className="lang-picker country-picker" data-testid="lang-picker">
+      <span className="sr-only">Language</span>
+      <select name="lang" aria-label="Language" value={lang} onChange={(e) => { if (isLang(e.target.value)) pick(e.target.value); }}>
+        {LANGUAGES.map((l) => <option key={l.code} value={l.code}>{`${l.flag} ${l.name}`}</option>)}
+      </select>
+    </label>
   );
 }

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { LangPicker } from "./lang";
 import { Snow } from "./snow";
+import { SoundToggle } from "./sound";
 import { CountryPicker, type Market } from "./country";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
@@ -137,6 +138,7 @@ export function MenuBar({ market, onMarket }: { market?: Market; onMarket?: (m: 
       {market && onMarket && <CountryPicker value={market} onChange={onMarket} />}
       <LangPicker />
       <ThemePicker />
+      <SoundToggle />
       <Clock />
     </header>
   );

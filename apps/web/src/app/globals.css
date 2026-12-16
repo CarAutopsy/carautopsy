@@ -217,10 +217,19 @@ button { font: inherit; cursor: pointer; }
   color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; }
 .chip:hover { background: var(--field-hover); }
 
-.seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: 9px; background: var(--field); border: 1px solid var(--line); margin-top: 5px; }
-.seg button { border: 0; border-radius: 7px; padding: 6px 15px; background: transparent; color: var(--muted); font-weight: 600; transition: background .15s, color .15s; }
+/* Two-way switch (New|Used, Cash|Loan): a pill that slides to the chosen side. */
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: var(--field);
+  border: 1px solid var(--line); margin-top: 5px; isolation: isolate; }
+.seg::before { content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-d)); box-shadow: 0 2px 8px rgb(0 0 0 / .25);
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); }
+.seg:has(> button:last-child[aria-pressed="true"])::before { transform: translateX(100%); }
+.seg:not(:has(> button[aria-pressed="true"]))::before { opacity: 0; }
+.seg button { border: 0; border-radius: 999px; padding: 6px 18px; background: transparent; color: var(--muted); font-weight: 600;
+  transition: color .2s; cursor: pointer; }
 .seg button:hover { color: var(--text); }
-.seg button[aria-pressed="true"] { background: var(--accent-d); color: #fff; }
+.seg button[aria-pressed="true"] { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .seg::before { transition: none; } }
 
 .tag { font-size: 12px; color: var(--muted); font-weight: 400; }
 .tag.ok { color: var(--ok); font-weight: 600; }
