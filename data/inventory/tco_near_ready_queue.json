@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 255,
+    "total_entries": 256,
     "by_market": {
       "AT": 103,
-      "DE": 152
+      "DE": 153
     },
     "by_missing_count": {
-      "1": 96,
+      "1": 97,
       "2": 159
     },
-    "one_field_away": 96,
+    "one_field_away": 97,
     "two_fields_away": 159
   },
   "at_near_ready": [
@@ -3986,6 +3986,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "make": "Audi",
+      "model": "A6",
+      "variant": "Avant e-tron performance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -5684,25 +5709,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
       "make": "Audi",
-      "model": "A6",
-      "variant": "Avant e-tron performance",
+      "model": "e-tron GT",
+      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -9492,6 +9517,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "make": "Audi",
+      "model": "A6",
+      "variant": "Avant e-tron performance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -13174,25 +13224,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
       "make": "Audi",
-      "model": "A6",
-      "variant": "Avant e-tron performance",
+      "model": "e-tron GT",
+      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
