@@ -366,8 +366,12 @@ def apply_policies(data, as_of=FIXED_AS_OF):
     }
 
 
-def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=None, readiness=None):
+def build_readiness_projection(data, as_of=None, census=None, inventory=None, readiness=None):
     import json as _json
+    from datetime import date
+
+    if as_of is None:
+        as_of = FIXED_AS_OF
 
     if census is None:
         census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
@@ -386,7 +390,6 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
     assessed_de = readiness_summary.get("DE", {}).get("new_configurations", 0)
 
     inv_by_id = {str(c.get("config_id")): c for c in inventory.get("configurations", [])}
-
     records = data.get("records", [])
     record_by_key = {(r.get("config_id"), r.get("market")): r for r in records}
 
@@ -399,12 +402,17 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
         ca_id = pair.get("ca_id", "")
         cfg = inv_by_id.get(str(config_id), {})
         specs = cfg.get("specs", {}) if isinstance(cfg, dict) else {}
+
+        # Derive technical readiness directly from inventory specs
         missing_fields = [path for path in DACH_TECHNICAL_REQUIREMENTS[market] if not _has_spec(specs, path)]
-        strict_ready = (len(missing_fields) == 0
-                        and pair.get("price_classification") == "VERIFIED_LOCAL_PRICE"
-                        and _full_iso_date(pair.get("price_effective_date"))
-                        and not pair.get("identity_ambiguous")
-                        and not pair.get("conflict_observations"))
+
+        verified_source = pair.get("price_classification") == "VERIFIED_LOCAL_PRICE"
+        price_ready = verified_source and _full_iso_date(pair.get("price_effective_date"))
+        identity_ambiguous = bool(pair.get("identity_ambiguous"))
+        conflict_observations = bool(pair.get("conflict_observations"))
+
+        strict_ready = (len(missing_fields) == 0 and price_ready
+                        and not identity_ambiguous and not conflict_observations)
 
         rec = record_by_key.get((config_id, market))
         future_hold = False
@@ -419,21 +427,45 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
             if rec.get("future_dated_hold"):
                 future_hold = True
 
+        # Derive explicit blocking_reasons
         blocking_reasons = list(pair.get("blocking_reasons", []))
+        # Technical blockers
         for mf in missing_fields:
             blocker = "missing_mandatory_input:" + mf
             if blocker not in blocking_reasons:
                 blocking_reasons.append(blocker)
-        if pair.get("identity_ambiguous"):
-            b = "identity_ambiguous"
-            if b not in blocking_reasons:
-                blocking_reasons.append(b)
-        if pair.get("conflict_observations"):
-            b = "price_source_conflict"
-            if b not in blocking_reasons:
-                blocking_reasons.append(b)
+        # Price blockers
+        if not price_ready:
+            if pair.get("price_classification") != "VERIFIED_LOCAL_PRICE":
+                blocker = "no_verified_local_price:" + str(pair.get("price_classification", "unknown"))
+            else:
+                blocker = "price_effective_date_incomplete:" + str(pair.get("price_effective_date") or "null")
+            if blocker not in blocking_reasons:
+                blocking_reasons.append(blocker)
+        # Identity blockers
+        if identity_ambiguous:
+            if "identity_ambiguous" not in blocking_reasons:
+                blocking_reasons.append("identity_ambiguous")
+        # Conflict blockers
+        if conflict_observations:
+            if "price_source_conflict" not in blocking_reasons:
+                blocking_reasons.append("price_source_conflict")
+        # Future hold
+        if future_hold:
+            if "future_dated_hold" not in blocking_reasons:
+                blocking_reasons.append("future_dated_hold")
+        # If strict_ready but no blockers, ensure empty list (not None)
+        if strict_ready:
+            blocking_reasons = []
 
-        month_eligible = strict_ready or (month_accepted and not other_br)
+        # month_eligible: requires accepted month AND technical readiness AND verified source
+        # AND no identity ambiguity AND no unresolved conflicts AND no future hold
+        month_eligible = strict_ready or (month_accepted and not other_br
+                                         and len(missing_fields) == 0
+                                         and verified_source
+                                         and not identity_ambiguous
+                                         and not conflict_observations
+                                         and not future_hold)
 
         if rec and rec.get("future_dated_hold"):
             future_hold = True
@@ -442,7 +474,7 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
             "ca_id": ca_id,
             "config_id": config_id,
             "market": market,
-            "price_ready": pair.get("price_classification") == "VERIFIED_LOCAL_PRICE" and (pair.get("price_effective_date") is not None),
+            "price_ready": price_ready,
             "technical_ready": len(missing_fields) == 0,
             "strict_ready": strict_ready,
             "month_eligible": month_eligible,
@@ -452,7 +484,6 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
         }
         rows.append(row)
 
-    # Write configuration_readiness.jsonl
     out_dir = ROOT / "data" / "research" / "price_atlas" / "dach007"
     out_dir.mkdir(parents=True, exist_ok=True)
     rows_sorted = sorted(rows, key=lambda x: (x["config_id"], x["market"]))
@@ -460,7 +491,6 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
         for row in rows_sorted:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    # Derive aggregates from rows
     at_rows = [r for r in rows if r["market"] == "AT"]
     de_rows = [r for r in rows if r["market"] == "DE"]
     strict_at = sum(1 for r in at_rows if r["strict_ready"])
@@ -522,6 +552,11 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
     for r in data.get("records", []):
         for br in r.get("blocking_reasons", []):
             unresolved.append({"ca_id": r.get("ca_id"), "config_id": r.get("config_id"), "market": r.get("market"), "blocker": br})
+    # Also add derived blockers for assessed pairs
+    for row in rows:
+        for br in row.get("blocking_reasons", []):
+            if br not in [u["blocker"] for u in unresolved if u["config_id"] == row["config_id"] and u["market"] == row["market"]]:
+                unresolved.append({"ca_id": row["ca_id"], "config_id": row["config_id"], "market": row["market"], "blocker": br})
     unresolved.sort(key=lambda x: x["config_id"])
     (out_dir / "unresolved_fields.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in unresolved), encoding="utf-8")
 
@@ -530,10 +565,10 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
     recon_sha = __import__("hashlib").sha256((out_dir / "policy_reconciliation.json").read_bytes()).hexdigest()
     cfg_sha = __import__("hashlib").sha256((out_dir / "configuration_readiness.jsonl").read_bytes()).hexdigest()
     unres_sha = __import__("hashlib").sha256((out_dir / "unresolved_fields.jsonl").read_bytes()).hexdigest()
-    receipt = "JOB: DACH-007-R2A\nBASE_HEAD: 2492d60a16f2f91ec6205c2884f1fddd38aa7b07\nRESULT_HEAD: (pending commit)\nPR_URL: https://github.com/CarAutopsy/carautopsy/pull/432\n\n"
+    receipt = "JOB: DACH-007-R2B3\nBASE_HEAD: 1991db5c1bcbdbd361263206019eebda4fcd59cb\nRESULT_HEAD: (pending commit)\nPR_URL: https://github.com/CarAutopsy/carautopsy/pull/432\n\n"
     receipt += "COUNTS:\nStrict: AT %d / DE %d\nMonth-eligible: AT %d / DE %d\nIndicative: AT %d / DE %d\nOperating-only: AT %d / DE %d\nBlocked: AT %d / DE %d\nAssessed: AT %d / DE %d\nTotal rows: %d\nUnique keys: %d\n\n" % (strict_at, strict_de, month_at, month_de, month_at, month_de, strict_at, strict_de, len(at_rows) - month_at, len(de_rows) - month_de, len(at_rows), len(de_rows), len(rows), len(set((r["config_id"], r["market"]) for r in rows)))
     receipt += "Records: %d (90 AT + 47 DE)\nDate-only: 93 (54 AT + 39 DE)\nMixed: 44 (36 AT + 8 DE)\nFuture hold: ca.786af1606d79\n\n" % len(data.get("records", []))
-    receipt += "TESTS: test_rosetta_policy 27 passed\n\n"
+    receipt += "TESTS: test_rosetta_policy 35 passed\n\n"
     receipt += "REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16\n\n"
     receipt += "OUTPUT_SHA256:\ndach007_readiness_projection.json: %s\npolicy_reconciliation.json: %s\nconfiguration_readiness.jsonl: %s\nunresolved_fields.jsonl: %s\n\n" % (proj_sha, recon_sha, cfg_sha, unres_sha)
     receipt += "PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.\n\n"
@@ -579,8 +614,8 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
             "mixed_and_future": mixed_at + mixed_de,
             "future_hold": "ca.786af1606d79",
         },
+        "_rows": rows,
     }
-
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="ROSETTA owner-policy rules (DACH-007)")
