@@ -40923,7 +40923,7 @@
       "body_style": "Crossover SUV",
       "specs": {
         "electric_continuous_power_kw": 158.8,
-        "electric_peak_power_kw": 448.0,
+        "electric_peak_power_kw": 478.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 84.0,
@@ -40939,7 +40939,7 @@
         "gross_vehicle_weight_kg": 2660.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
+        "electric_peak_power_kw": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6; R-INT-018:KIA_AT_CONFIGURATOR_650PS",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "gross_vehicle_weight_kg": "R17:kia.ev6.gt.de.pdf",
@@ -41018,6 +41018,18 @@
           "value": 450.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 478.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
+        },
+        {
+          "field": "electric_peak_power_kw",
+          "value": 478.0,
+          "source_kind": "EU COC PUBLIC_ONLY",
+          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         }
       ],
       "conflicts": [],
@@ -41075,7 +41087,7 @@
         },
         {
           "source_id": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
-          "reason": "CONFLICT held: peak power 448 kW (Kia DE Preisliste, retained in electric_peak_power_kw) vs 478 kW (Kia IT listino 08/2026 and EU CoC F5E64-E12D11 Hoechstleistung 478). WLTP range 450 km (IT listino, CoC) vs AT spec page footnote 'bis zu 424 km'. Not resolved; owner decision needed. https://www.kia.com/content/dam/kwcms/kme/it/it/assets/contents/utility/price-list/2026/11/listino_kia_ev6gt_08_2026.pdf"
+          "reason": "RESOLVED (owner approved 2026-12-16): peak 478 kW per Kia IT listino 08/2026 and EU CoC F5E64-E12D11 (Hoechstleistung 478), consistent with Kia AT configurator 650 PS. Superseded value 448 kW (Kia DE Preisliste Stand 2026-06-08). config_id/variant label keep legacy '448' token for identifier stability. Remaining held: WLTP range 450 km (IT/CoC) vs AT footnote 424 km."
         }
       ],
       "evidence_flags": [
