@@ -3,7 +3,7 @@
 -- evidence register and are verified by the CHRONOS field-provenance gate; this
 -- table only lets the master refuse a binding that cites an unregistered artifact.
 CREATE TABLE evidence_artifacts (
-  artifact_ref  TEXT PRIMARY KEY CHECK (artifact_ref <> '' AND artifact_ref NOT GLOB '/*'
+  artifact_ref  TEXT NOT NULL PRIMARY KEY CHECK (artifact_ref <> '' AND artifact_ref NOT GLOB '/*'
                                         AND artifact_ref NOT GLOB '*..*' AND artifact_ref NOT GLOB '*\*'),
   sha256        TEXT NOT NULL CHECK (length(sha256) = 64 AND sha256 NOT GLOB '*[^0-9a-f]*'),
   edition       TEXT NOT NULL CHECK (edition <> ''),
