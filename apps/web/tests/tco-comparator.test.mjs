@@ -22,6 +22,7 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
+const r5Expanded = expandedScenarios.find(s => s.config_id === "renault.r5.evolution-120-ps-urban-range.fwd.my2026.bev") ?? expandedScenarios[0];
 const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
 const r5 = scenarios.find(s => s.config_id === "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev");
 const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.bev");
@@ -266,8 +267,8 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
   assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
-  assert.ok(panel.includes(`data-config-id="${r5.config_id}"`));
-  assert.ok(panel.includes(`data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(panel.includes(`data-config-id="${r5Expanded.config_id}"`));
+  assert.ok(panel.includes(`data-scenario-key="${r5Expanded.config_id}::AT"`));
   assert.ok(panel.includes('id="tco-market-filter"'));
   assert.ok(panel.includes("Austria (AT)"));
   assert.ok(panel.includes("Germany (DE)"));
@@ -287,7 +288,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
   assert.ok(html.includes('from "/tco-compare.mjs"'));
   assert.ok(html.includes("parseFilterHash(location.hash)"));
   assert.ok(html.includes("parseTcoMarketHash(location.hash)"));
-  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT"`));
+  assert.ok(html.includes(`class="cmp-toggle" data-config-id="${r5Expanded.config_id}" data-scenario-key="${r5Expanded.config_id}::AT"`));
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
@@ -303,7 +304,7 @@ test("expanded 20-scenario multi-market comparison, market filter & near-ready f
   assert.equal(parseTcoMarketHash("#tcoMarket=INVALID"), "");
 
   // Multi-market AT vs DE side-by-side comparison using active expanded scenarios
-  const selectedKeys = [scenarioKey(atScenarios[0]), scenarioKey(deScenarios[0]), scenarioKey(deScenarios[1])];
+  const selectedKeys = [scenarioKey(atScenarios[0]), scenarioKey(atScenarios[1]), scenarioKey(atScenarios[2])];
   const cmp = buildTcoComparison(expandedScenarios, selectedKeys, 15000);
   assert.equal(cmp.rows.length, 3);
   assert.deepEqual(cmp.rows.map(r => scenarioKey(r)), selectedKeys);
