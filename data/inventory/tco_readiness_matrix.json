@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1035,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1031,
     "TCO_READY_AT": 3,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 68
+    "TCO_READY_DE": 72
   },
   "tco_ready_by_powertrain": {
-    "BEV": 70,
+    "BEV": 74,
     "HEV": 4,
     "ICE": 1
   },
@@ -10513,7 +10513,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
@@ -10565,110 +10564,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-air.unknown",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Air",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-air.unknown",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Air",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "kia.ev3.standard.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "kia.ev3.standard.unknown",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "Standard",
-      "powertrain": null,
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "supported_powertrain"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "supported_powertrain"
-      ]
-    },
-    {
-      "config_id": "kia.ev3.sv1.long-range-fwd.my2025.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "Long Range FWD",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
     },
     {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
@@ -27910,6 +27805,90 @@
       "missing_de_fields": [
         "de_eur_price"
       ]
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) Earth",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-gt-line.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT-Line",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) Earth AWD (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt-line.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT-Line AWD (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT AWD (215 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     }
   ]
 }

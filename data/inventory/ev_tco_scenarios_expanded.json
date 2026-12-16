@@ -289,7 +289,8 @@
       },
       "source_ids": [
         "catalog:kia.ev3.standard-range-air.json",
-        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
+        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
