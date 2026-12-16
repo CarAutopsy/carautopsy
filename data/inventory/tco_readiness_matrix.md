@@ -24,10 +24,10 @@ Total configurations evaluated: **1316**
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
-| `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
-| `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
-| `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
+| `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
