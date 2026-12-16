@@ -2,6 +2,7 @@
 // Desktop chrome for the calculator: menu bar, windows with working traffic lights, and a dock.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { LangPicker } from "./lang";
+import { Snow } from "./snow";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
 const Wins = createContext<WinState>({ min: {}, max: null, setMin: () => {}, setMax: () => {} });
@@ -10,23 +11,23 @@ export function Desktop({ children }: { children: ReactNode }) {
   const [min, setMinMap] = useState<Record<string, boolean>>({});
   const [max, setMax] = useState<string | null>(null);
   const setMin = (id: string, v: boolean) => setMinMap((m) => ({ ...m, [id]: v }));
-  return <Wins.Provider value={{ min, max, setMin, setMax }}><div className="desktop">{children}</div></Wins.Provider>;
+  return <Wins.Provider value={{ min, max, setMin, setMax }}><div className="desktop"><Snow />{children}</div></Wins.Provider>;
 }
 
 export const THEMES = [
-  { id: "dark", label: "Classic Dark" },
-  { id: "light", label: "Light" },
-  { id: "mint", label: "Dark Mint" },
-  { id: "office", label: "Office Blue" },
+  { id: "midnight", label: "Midnight" },
+  { id: "silky", label: "Silky Light" },
+  { id: "minty", label: "Minty Light" },
+  { id: "snow", label: "Snowy Navy" },
 ] as const;
 
 export function ThemePicker() {
-  const [theme, setTheme] = useState<string>("dark");
+  const [theme, setTheme] = useState<string>("midnight");
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  useEffect(() => setTheme(document.documentElement.dataset.theme ?? "dark"), []);
+  useEffect(() => setTheme(document.documentElement.dataset.theme ?? "midnight"), []);
   const pick = (next: string) => {
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("ca-theme", next); } catch { /* private mode: theme just isn't remembered */ }
