@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **277** · By market: `{'AT': 115, 'DE': 162}` · 1 field away: **133** · 2 fields away: **144**
+Queue entries: **278** · By market: `{'AT': 116, 'DE': 162}` · 1 field away: **135** · 2 fields away: **143**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -96,33 +96,34 @@ Queue entries: **277** · By market: `{'AT': 115, 'DE': 162}` · 1 field away: *
 | 86 | 2 | `at_eur_price`, `at_own_weight_kg` | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) | `peugeot.2008.elektro-156-51-kwh.bev` | yes | P2 |
 | 87 | 2 | `at_eur_price`, `at_own_weight_kg` | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) | `peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev` | yes | P2 |
 | 88 | 2 | `at_eur_price`, `at_own_weight_kg` | Peugeot E-308 SW SW Elektro 156 (55.4 kWh) | `peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev` | no | P2 |
-| 89 | 2 | `at_eur_price`, `at_own_weight_kg` | BMW iX1 eDrive20 | `bmw.ix1.u11.edrive20.bev` | yes | P2 |
-| 90 | 2 | `at_eur_price`, `at_own_weight_kg` | BMW iX1 xDrive30 | `bmw.ix1.u11.xdrive30.bev` | yes | P2 |
-| 91 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Dacia Spring Expression Electric 45 | `dacia.spring.expression-electric-45.bev` | no | P2 |
-| 92 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Dacia Spring Expression Electric 80 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | yes | P2 |
-| 93 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Dacia Spring Journey Electric 80 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | yes | P2 |
-| 94 | 2 | `electric_continuous_power_kw`, `gross_vehicle_weight_kg` | Fiat 600e LaPrima | `fiat.600e.laprima.bev` | no | P2 |
-| 95 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P2 |
-| 96 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P2 |
-| 97 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Advance 75 kWh | `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | yes | P2 |
-| 98 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Evolve 75 kWh | `nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev` | yes | P2 |
-| 99 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | yes | P2 |
-| 100 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P2 |
-| 101 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P2 |
-| 102 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P2 |
-| 103 | 2 | `at_eur_price`, `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P2 |
-| 104 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 105 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 106 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | BYD Tang Standard | `byd.tang.standard.bev` | no | P2 |
-| 107 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 108 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 109 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | yes | P2 |
-| 110 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.my2026.bev` | yes | P2 |
-| 111 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | yes | P2 |
-| 112 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev` | yes | P2 |
-| 113 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | yes | P2 |
-| 114 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | yes | P2 |
-| 115 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | yes | P2 |
+| 89 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard | `mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev` | yes | P2 |
+| 90 | 2 | `at_eur_price`, `at_own_weight_kg` | BMW iX1 eDrive20 | `bmw.ix1.u11.edrive20.bev` | yes | P2 |
+| 91 | 2 | `at_eur_price`, `at_own_weight_kg` | BMW iX1 xDrive30 | `bmw.ix1.u11.xdrive30.bev` | yes | P2 |
+| 92 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Dacia Spring Expression Electric 45 | `dacia.spring.expression-electric-45.bev` | no | P2 |
+| 93 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Dacia Spring Expression Electric 80 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | yes | P2 |
+| 94 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Dacia Spring Journey Electric 80 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | yes | P2 |
+| 95 | 2 | `electric_continuous_power_kw`, `gross_vehicle_weight_kg` | Fiat 600e LaPrima | `fiat.600e.laprima.bev` | no | P2 |
+| 96 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P2 |
+| 97 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P2 |
+| 98 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Advance 75 kWh | `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | yes | P2 |
+| 99 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Evolve 75 kWh | `nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev` | yes | P2 |
+| 100 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | yes | P2 |
+| 101 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P2 |
+| 102 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P2 |
+| 103 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P2 |
+| 104 | 2 | `at_eur_price`, `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P2 |
+| 105 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 106 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 107 | 2 | `consumption_kwh_100km`, `electric_continuous_power_kw` | BYD Tang Standard | `byd.tang.standard.bev` | no | P2 |
+| 108 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
+| 109 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
+| 110 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | yes | P2 |
+| 111 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.my2026.bev` | yes | P2 |
+| 112 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | yes | P2 |
+| 113 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev` | yes | P2 |
+| 114 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | yes | P2 |
+| 115 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | yes | P2 |
+| 116 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | yes | P2 |
 
 ## DE near-ready (Germany) — acquiring these exact fields closes the DE gap
 
@@ -170,78 +171,78 @@ Queue entries: **277** · By market: `{'AT': 115, 'DE': 162}` · 1 field away: *
 | 40 | 1 | `de_eur_price` | Kia Niro EV 150 kW (64.8 kWh) | `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | yes | P1 |
 | 41 | 1 | `de_eur_price` | Peugeot 208 / E-208 e- 156 GT | `peugeot.208.e-156-gt.bev` | no | P1 |
 | 42 | 1 | `de_eur_price` | Peugeot E-308 SW SW Elektro 156 (55.4 kWh) | `peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev` | no | P1 |
-| 43 | 1 | `gross_vehicle_weight_kg` | BMW iX3 40 sDrive (Neue Klasse NA5, MY2026) Standard | `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | no | P1 |
-| 44 | 1 | `gross_vehicle_weight_kg` | BMW iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026) Standard | `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | no | P1 |
-| 45 | 1 | `gross_vehicle_weight_kg` | BMW iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026) Standard | `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | no | P1 |
-| 46 | 1 | `gross_vehicle_weight_kg` | Audi A6 Avant e-tron performance | `audi.a6.avant-e-tron-performance.bev` | no | P1 |
-| 47 | 1 | `de_eur_price` | Citroen C3 / e-C3 Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | no | P1 |
-| 48 | 1 | `de_eur_price` | Citroen C3 / e-C3 ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | no | P1 |
-| 49 | 1 | `de_eur_price` | Citroen C3 / e-C3 ë- Standard Range You | `citroen.c3.standard-range-you.bev` | no | P1 |
-| 50 | 1 | `gross_vehicle_weight_kg` | Opel Astra Electric GS | `opel.astra.electric-gs.bev` | no | P1 |
-| 51 | 1 | `gross_vehicle_weight_kg` | Opel Corsa Electric 136 PS | `opel.corsa.electric-136-ps.bev` | no | P1 |
-| 52 | 1 | `gross_vehicle_weight_kg` | Opel Corsa Electric Long Range | `opel.corsa.electric-long-range.bev` | no | P1 |
-| 53 | 1 | `gross_vehicle_weight_kg` | Opel Grandland Electric Long Range (97 kWh) GS | `opel.grandland.electric-long-range-97-kwh-gs.bev` | no | P1 |
-| 54 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P1 |
-| 55 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P1 |
-| 56 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Extended Range 77 kWh AWD (250 kW) | `ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev` | no | P1 |
-| 57 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev` | no | P1 |
-| 58 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
-| 59 | 1 | `consumption_kwh_100km` | Ford Explorer EV Select Extended Range 77 kWh AWD (250 kW) | `ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev` | no | P1 |
-| 60 | 1 | `consumption_kwh_100km` | Ford Explorer EV Select Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev` | no | P1 |
-| 61 | 1 | `consumption_kwh_100km` | Ford Explorer EV Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
-| 62 | 1 | `de_eur_price` | smart #1 Brabus | `smart.1.brabus.bev` | no | P1 |
-| 63 | 1 | `de_eur_price` | smart #1 Premium | `smart.1.premium.bev` | no | P1 |
-| 64 | 1 | `de_eur_price` | smart #1 Pro+ | `smart.1.pro.bev` | no | P1 |
-| 65 | 1 | `de_eur_price` | smart #1 Pure | `smart.1.pure.bev` | no | P1 |
-| 66 | 1 | `de_eur_price` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P1 |
-| 67 | 1 | `de_eur_price` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P1 |
-| 68 | 1 | `de_eur_price` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P1 |
-| 69 | 1 | `de_eur_price` | BYD Atto 2 Active | `byd.atto-2.active.bev` | yes | P1 |
-| 70 | 1 | `de_eur_price` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P1 |
-| 71 | 1 | `consumption_kwh_100km` | BYD Dolphin Surf Active 30 kWh | `byd.dolphin-surf.active-30-kwh.bev` | no | P1 |
-| 72 | 1 | `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P1 |
-| 73 | 1 | `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P1 |
-| 74 | 1 | `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P1 |
-| 75 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | no | P1 |
-| 76 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | no | P1 |
-| 77 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | no | P1 |
-| 78 | 1 | `consumption_kwh_100km` | BYD Tang Standard | `byd.tang.standard.bev` | no | P1 |
-| 79 | 1 | `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P1 |
-| 80 | 1 | `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P1 |
-| 81 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design Pro 69.9 kWh | `leapmotor.c10.design-pro-69-9-kwh.bev` | no | P1 |
-| 82 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design ProMax 81.9 kWh | `leapmotor.c10.design-promax-81-9-kwh.bev` | no | P1 |
-| 83 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design ProMax AWD 81.9 kWh | `leapmotor.c10.design-promax-awd-81-9-kwh.bev` | no | P1 |
-| 84 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Life Pro 69.9 kWh | `leapmotor.c10.life-pro-69-9-kwh.bev` | no | P1 |
-| 85 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | no | P2 |
-| 86 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | no | P2 |
-| 87 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | no | P2 |
-| 88 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.7 ID.7 Pro | `volkswagen.id-7.id-7-pro.bev` | no | P2 |
-| 89 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev` | no | P2 |
-| 90 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION LR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev` | no | P2 |
-| 91 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro 79 kWh KR (210 kW) | `volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev` | no | P2 |
-| 92 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro LR 86 kWh (210 kW) | `volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev` | no | P2 |
-| 93 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | no | P2 |
-| 94 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh | `volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev` | no | P2 |
-| 95 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Life 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev` | no | P2 |
-| 96 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Trend 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev` | no | P2 |
-| 97 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | no | P2 |
-| 98 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.standard-rwd.bev` | no | P2 |
-| 99 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | no | P2 |
-| 100 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Standard Range RWD | `tesla.model-y.juniper.standard-rwd.bev` | no | P2 |
-| 101 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Iconic | `renault.4-e-tech.iconic.fwd.bev` | no | P2 |
-| 102 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Renault 5 E-Tech Electric 150 Comfort Range (52 kWh) Techno | `renault.r5.electric-150-comfort-range-52-kwh-techno.bev` | no | P2 |
-| 103 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Renault Twingo E-Tech Electric 80 Urban Range Standard | `renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev` | no | P2 |
-| 104 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 | `skoda.elroq.50.bev` | no | P2 |
-| 105 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | no | P2 |
-| 106 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq 85x AWD | `skoda.enyaq.85x-awd.bev` | no | P2 |
-| 107 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 60 | `skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev` | no | P2 |
-| 108 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 85 | `skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev` | no | P2 |
-| 109 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 85x | `skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev` | no | P2 |
-| 110 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe RS | `skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev` | no | P2 |
-| 111 | 2 | `de_eur_price`, `consumption_kwh_100km` | Peugeot 208 / E-208 E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline] | `peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev` | no | P2 |
-| 112 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 e- 230 Long Range GT Exclusive | `peugeot.5008.e-230-long-range-gt-exclusive.bev` | no | P2 |
-| 113 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch | `mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev` | no | P2 |
-| 114 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz GLC Electric (250 / 300 4MATIC / 400 4MATIC) GLC 250 elektrisch (Österreich-Edition) | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev` | no | P2 |
+| 43 | 1 | `gross_vehicle_weight_kg` | Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch | `mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev` | no | P1 |
+| 44 | 1 | `gross_vehicle_weight_kg` | Mercedes-Benz GLC Electric (250 / 300 4MATIC / 400 4MATIC) GLC 250 elektrisch (Österreich-Edition) | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev` | no | P1 |
+| 45 | 1 | `gross_vehicle_weight_kg` | BMW iX3 40 sDrive (Neue Klasse NA5, MY2026) Standard | `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | no | P1 |
+| 46 | 1 | `gross_vehicle_weight_kg` | BMW iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026) Standard | `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | no | P1 |
+| 47 | 1 | `gross_vehicle_weight_kg` | BMW iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026) Standard | `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | no | P1 |
+| 48 | 1 | `gross_vehicle_weight_kg` | Audi A6 Avant e-tron performance | `audi.a6.avant-e-tron-performance.bev` | no | P1 |
+| 49 | 1 | `de_eur_price` | Citroen C3 / e-C3 Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | no | P1 |
+| 50 | 1 | `de_eur_price` | Citroen C3 / e-C3 ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | no | P1 |
+| 51 | 1 | `de_eur_price` | Citroen C3 / e-C3 ë- Standard Range You | `citroen.c3.standard-range-you.bev` | no | P1 |
+| 52 | 1 | `gross_vehicle_weight_kg` | Opel Astra Electric GS | `opel.astra.electric-gs.bev` | no | P1 |
+| 53 | 1 | `gross_vehicle_weight_kg` | Opel Corsa Electric 136 PS | `opel.corsa.electric-136-ps.bev` | no | P1 |
+| 54 | 1 | `gross_vehicle_weight_kg` | Opel Corsa Electric Long Range | `opel.corsa.electric-long-range.bev` | no | P1 |
+| 55 | 1 | `gross_vehicle_weight_kg` | Opel Grandland Electric Long Range (97 kWh) GS | `opel.grandland.electric-long-range-97-kwh-gs.bev` | no | P1 |
+| 56 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 77 kWh RWD (210 kW) | `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | no | P1 |
+| 57 | 1 | `de_eur_price` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P1 |
+| 58 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Extended Range 77 kWh AWD (250 kW) | `ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev` | no | P1 |
+| 59 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev` | no | P1 |
+| 60 | 1 | `consumption_kwh_100km` | Ford Explorer EV Premium Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
+| 61 | 1 | `consumption_kwh_100km` | Ford Explorer EV Select Extended Range 77 kWh AWD (250 kW) | `ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev` | no | P1 |
+| 62 | 1 | `consumption_kwh_100km` | Ford Explorer EV Select Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev` | no | P1 |
+| 63 | 1 | `consumption_kwh_100km` | Ford Explorer EV Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | no | P1 |
+| 64 | 1 | `de_eur_price` | smart #1 Brabus | `smart.1.brabus.bev` | no | P1 |
+| 65 | 1 | `de_eur_price` | smart #1 Premium | `smart.1.premium.bev` | no | P1 |
+| 66 | 1 | `de_eur_price` | smart #1 Pro+ | `smart.1.pro.bev` | no | P1 |
+| 67 | 1 | `de_eur_price` | smart #1 Pure | `smart.1.pure.bev` | no | P1 |
+| 68 | 1 | `de_eur_price` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | no | P1 |
+| 69 | 1 | `de_eur_price` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | no | P1 |
+| 70 | 1 | `de_eur_price` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | no | P1 |
+| 71 | 1 | `de_eur_price` | BYD Atto 2 Active | `byd.atto-2.active.bev` | yes | P1 |
+| 72 | 1 | `de_eur_price` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P1 |
+| 73 | 1 | `consumption_kwh_100km` | BYD Dolphin Surf Active 30 kWh | `byd.dolphin-surf.active-30-kwh.bev` | no | P1 |
+| 74 | 1 | `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P1 |
+| 75 | 1 | `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P1 |
+| 76 | 1 | `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P1 |
+| 77 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | no | P1 |
+| 78 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | no | P1 |
+| 79 | 1 | `consumption_kwh_100km` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | no | P1 |
+| 80 | 1 | `consumption_kwh_100km` | BYD Tang Standard | `byd.tang.standard.bev` | no | P1 |
+| 81 | 1 | `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P1 |
+| 82 | 1 | `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P1 |
+| 83 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design Pro 69.9 kWh | `leapmotor.c10.design-pro-69-9-kwh.bev` | no | P1 |
+| 84 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design ProMax 81.9 kWh | `leapmotor.c10.design-promax-81-9-kwh.bev` | no | P1 |
+| 85 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Design ProMax AWD 81.9 kWh | `leapmotor.c10.design-promax-awd-81-9-kwh.bev` | no | P1 |
+| 86 | 1 | `gross_vehicle_weight_kg` | Leapmotor C10 Life Pro 69.9 kWh | `leapmotor.c10.life-pro-69-9-kwh.bev` | no | P1 |
+| 87 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | no | P2 |
+| 88 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.3 Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | no | P2 |
+| 89 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | no | P2 |
+| 90 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Volkswagen ID.7 ID.7 Pro | `volkswagen.id-7.id-7-pro.bev` | no | P2 |
+| 91 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev` | no | P2 |
+| 92 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz GTX 4MOTION LR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev` | no | P2 |
+| 93 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro 79 kWh KR (210 kW) | `volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev` | no | P2 |
+| 94 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pro LR 86 kWh (210 kW) | `volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev` | no | P2 |
+| 95 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Volkswagen ID.Buzz Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | no | P2 |
+| 96 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh | `volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev` | no | P2 |
+| 97 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Life 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev` | no | P2 |
+| 98 | 2 | `de_eur_price`, `consumption_kwh_100km` | Volkswagen Polo ID. Trend 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev` | no | P2 |
+| 99 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | no | P2 |
+| 100 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model 3 Standard Range RWD | `tesla.model-3.standard-rwd.bev` | no | P2 |
+| 101 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | no | P2 |
+| 102 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Tesla Model Y Standard Range RWD | `tesla.model-y.juniper.standard-rwd.bev` | no | P2 |
+| 103 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault 4 E-Tech Iconic | `renault.4-e-tech.iconic.fwd.bev` | no | P2 |
+| 104 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Renault Renault 5 E-Tech Electric 150 Comfort Range (52 kWh) Techno | `renault.r5.electric-150-comfort-range-52-kwh-techno.bev` | no | P2 |
+| 105 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Renault Twingo E-Tech Electric 80 Urban Range Standard | `renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev` | no | P2 |
+| 106 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 | `skoda.elroq.50.bev` | no | P2 |
+| 107 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Skoda Elroq 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | no | P2 |
+| 108 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq 85x AWD | `skoda.enyaq.85x-awd.bev` | no | P2 |
+| 109 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 60 | `skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev` | no | P2 |
+| 110 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 85 | `skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev` | no | P2 |
+| 111 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe 85x | `skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev` | no | P2 |
+| 112 | 2 | `de_eur_price`, `consumption_kwh_100km` | Skoda Enyaq Coupe RS | `skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev` | no | P2 |
+| 113 | 2 | `de_eur_price`, `consumption_kwh_100km` | Peugeot 208 / E-208 E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline] | `peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev` | no | P2 |
+| 114 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Peugeot 5008 / E-5008 e- 230 Long Range GT Exclusive | `peugeot.5008.e-230-long-range-gt-exclusive.bev` | no | P2 |
 | 115 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz GLC Electric (250 / 300 4MATIC / 400 4MATIC) GLC 300 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev` | no | P2 |
 | 116 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Mercedes-Benz GLC Electric (250 / 300 4MATIC / 400 4MATIC) GLC 400 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev` | no | P2 |
 | 117 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BMW i5 M60 xDrive 442 kW (601 PS) AT | `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | no | P2 |
