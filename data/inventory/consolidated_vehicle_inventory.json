@@ -13956,13 +13956,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
-        "measured_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW"
+        "measured_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
+        "gross_vehicle_weight_kg": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       },
       "spec_assertions": [
         {
@@ -13988,6 +13989,12 @@
           "value": 19.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
         }
       ],
       "conflicts": [],
@@ -14009,14 +14016,16 @@
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
-        "R-INT-042:CITROEN_AT_DE_2026"
+        "R-INT-042:CITROEN_AT_DE_2026",
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_042"
+        "ROSETTA_R_INT_042",
+        "ROSETTA_R_INT_043"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14038,7 +14047,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -14052,14 +14061,16 @@
         "measured_range_km": 255.0,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
         "battery_gross_kwh": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
-        "measured_range_km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        "measured_range_km": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+        "electric_continuous_power_kw": "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "gross_vehicle_weight_kg": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       },
       "spec_assertions": [
         {
@@ -14091,6 +14102,18 @@
           "value": 255.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 53.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
         }
       ],
       "conflicts": [],
@@ -14112,14 +14135,16 @@
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
-        "R-INT-042:CITROEN_AT_DE_2026"
+        "R-INT-042:CITROEN_AT_DE_2026",
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_042"
+        "ROSETTA_R_INT_042",
+        "ROSETTA_R_INT_043"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14218,7 +14243,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -14232,11 +14257,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
-        "measured_consumption_kwh_100km": "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        "measured_consumption_kwh_100km": "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+        "electric_continuous_power_kw": "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "gross_vehicle_weight_kg": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       },
       "spec_assertions": [
         {
@@ -14250,6 +14277,18 @@
           "value": 19.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 53.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-043:CITROEN_AT_DE_2026_SPECS"
         }
       ],
       "conflicts": [],
@@ -14271,14 +14310,16 @@
       ],
       "provenance": [
         "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
-        "R-INT-042:CITROEN_AT_DE_2026"
+        "R-INT-042:CITROEN_AT_DE_2026",
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_042"
+        "ROSETTA_R_INT_042",
+        "ROSETTA_R_INT_043"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14674,7 +14715,8 @@
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
         "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp",
-        "R-INT-042:CITROEN_AT_DE_2026"
+        "R-INT-042:CITROEN_AT_DE_2026",
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -14691,7 +14733,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_042"
+        "ROSETTA_R_INT_042",
+        "ROSETTA_R_INT_043"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14803,7 +14846,8 @@
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
         "NEXUS-334:citroen.c3-aircross.elektro-113ps-standard-range.bev:de_uvp",
-        "R-INT-042:CITROEN_AT_DE_2026"
+        "R-INT-042:CITROEN_AT_DE_2026",
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -14820,7 +14864,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_042"
+        "ROSETTA_R_INT_042",
+        "ROSETTA_R_INT_043"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
