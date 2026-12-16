@@ -1,12 +1,36 @@
 {
   "schema_version": "dach007-policy-reconciliation-v1",
   "as_of": "2026-12-16",
+  "base_head": "1ac20cab448a1264ebebc072a84779bc54ba02da",
+  "inventory_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+  "strict": {
+    "at": 29,
+    "de": 12
+  },
+  "month_eligible": {
+    "at": 82,
+    "de": 51
+  },
+  "indicative": {
+    "at": 82,
+    "de": 51
+  },
+  "operating_only": {
+    "at": 29,
+    "de": 12
+  },
+  "blocked": {
+    "at": 334,
+    "de": 145
+  },
   "counts": {
     "records_total": 137,
-    "date_only": 93,
-    "mixed": 44,
-    "at_records": 90,
-    "de_records": 47,
+    "assessed_at": 416,
+    "assessed_de": 196,
+    "total_rows": 612,
+    "unique_keys": 612,
+    "accepted_month_precision": 136,
+    "held_future_dated": 1,
     "bdp_references": 29,
     "price_conflicts": 13,
     "xpeng_market_rows": 12,
@@ -14,6 +38,17 @@
     "technical_tasks": 423,
     "technical_configs": 240,
     "de_availability_targets": 220,
-    "de_unassessed": 220
+    "de_unassessed": 220,
+    "date_only_accepted_at": 53,
+    "date_only_accepted_de": 39
+  },
+  "reconciliation": {
+    "date_only": 93,
+    "date_only_at": 54,
+    "date_only_de": 39,
+    "mixed_at": 36,
+    "mixed_de": 8,
+    "mixed_and_future": 44,
+    "future_hold": "ca.786af1606d79"
   }
 }

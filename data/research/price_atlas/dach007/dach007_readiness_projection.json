@@ -25,6 +25,10 @@
   },
   "counts": {
     "records_total": 137,
+    "assessed_at": 416,
+    "assessed_de": 196,
+    "total_rows": 612,
+    "unique_keys": 612,
     "accepted_month_precision": 136,
     "held_future_dated": 1,
     "bdp_references": 29,
@@ -42,9 +46,9 @@
     "date_only": 93,
     "date_only_at": 54,
     "date_only_de": 39,
-    "mixed_and_future": 44,
     "mixed_at": 36,
     "mixed_de": 8,
+    "mixed_and_future": 44,
     "future_hold": "ca.786af1606d79"
   }
 }
