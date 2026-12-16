@@ -228,3 +228,7 @@ This is the project engineering roadmap for CarAutopsy, not an operational roadm
 
 - [STATIC_READ] Update this roadmap when an issue changes state, a PR merges, a dependency is discovered or an acceptance criterion changes; record exact SHAs for validation and review claims.
 - [OWNER_DECISION] Never mark an audit complete based only on documentation, mocked tests or AI-generated output. No test, CI, approval or activation result is claimed by this reconciliation.
+
+## Global expansion (#387, owner request 2026-12-14)
+
+[OWNER_DECISION] Take CarAutopsy beyond AT/DE: first the rest of Europe, then the USA, Canada and the Philippines, with location-aware features. Plan and design: `docs/expansion/GLOBAL_EXPANSION_PLAN.md`; reviewer checklist: `docs/expansion/AGENT_AUDIT_CHECKLIST.md`. Phases P0–P7. Every new market lands as `draft`, and the live AT/DE output must not change.
