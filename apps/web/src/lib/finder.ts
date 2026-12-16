@@ -5,6 +5,7 @@
 
 export type FinderItem = {
   inventory_config_id: string;
+  ca_id?: string | null;
   make: string;
   model: string;
   variant: string | null;
@@ -24,9 +25,10 @@ export type FinderQuery = {
   power?: Range;                   // peak kW
   onlyEstimable?: boolean;
   sort: SortKey;
+  full?: Record<string, number>;  // engine total cost per km by inventory_config_id, for the current scenario
 };
 
-export const SORT_KEYS = ["energy_per_km", "price", "consumption", "battery", "range", "price_per_kwh", "power"] as const;
+export const SORT_KEYS = ["full_per_km", "energy_per_km", "price", "consumption", "battery", "range", "price_per_kwh", "power"] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
 
 export type FinderRow = {
@@ -38,11 +40,12 @@ export type FinderRow = {
   rangeKm: number | null;          // derived: usable battery ÷ WLTP consumption
   energyPerKm: number | null;      // EUR/km: consumption × tariff ÷ 100
   pricePerKwh: number | null;      // EUR of purchase price per usable kWh
+  fullPerKm: number | null;        // EUR/km from the engine: complete economic cost ÷ km driven
 };
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
 
-export function toRow(item: FinderItem, market: string, tariff: number | null): FinderRow {
+export function toRow(item: FinderItem, market: string, tariff: number | null, full?: Record<string, number>): FinderRow {
   const price = num(item.markets?.[market]?.price?.prefill);
   const battery = num(item.values.battery_usable_kwh);
   const consumption = num(item.values.wltp_consumption_kwh_100km);
@@ -53,6 +56,7 @@ export function toRow(item: FinderItem, market: string, tariff: number | null): 
     rangeKm: battery && consumption ? Math.round((battery / consumption) * 100) : null,
     energyPerKm: consumption && t ? (consumption * t) / 100 : null,
     pricePerKwh: price && battery ? price / battery : null,
+    fullPerKm: num(full?.[item.inventory_config_id]),
   };
 }
 
@@ -63,13 +67,13 @@ const inRange = (v: number | null, r?: Range) => {
 };
 
 // Lower is better for costs and consumption; higher is better for battery, range and power.
-const DESC: Record<SortKey, boolean> = { energy_per_km: false, price: false, consumption: false, price_per_kwh: false, battery: true, range: true, power: true };
-const FIELD: Record<SortKey, keyof FinderRow> = { energy_per_km: "energyPerKm", price: "price", consumption: "consumption", price_per_kwh: "pricePerKwh", battery: "battery", range: "rangeKm", power: "power" };
+const DESC: Record<SortKey, boolean> = { full_per_km: false, energy_per_km: false, price: false, consumption: false, price_per_kwh: false, battery: true, range: true, power: true };
+const FIELD: Record<SortKey, keyof FinderRow> = { full_per_km: "fullPerKm", energy_per_km: "energyPerKm", price: "price", consumption: "consumption", price_per_kwh: "pricePerKwh", battery: "battery", range: "rangeKm", power: "power" };
 
 export function findVehicles(items: FinderItem[], q: FinderQuery): FinderRow[] {
   const rows = items
     .filter((i) => !q.onlyEstimable || i.in_master)
-    .map((i) => toRow(i, q.market, q.tariff))
+    .map((i) => toRow(i, q.market, q.tariff, q.full))
     .filter((r) => inRange(r.price, q.price) && inRange(r.battery, q.battery) && inRange(r.consumption, q.consumption) && inRange(r.power, q.power));
   const f = FIELD[q.sort];
   const desc = DESC[q.sort];

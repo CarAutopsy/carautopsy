@@ -165,7 +165,7 @@ export default function Calculator() {
       </div>
       <div className="windows">
         <Win id="finder" title="Find a vehicle" icon="🔎" accent="teal" wide testid="finder-window">
-          <VehicleFinder items={items} market={market} tariff={tariff} onPick={(it) => {
+          <VehicleFinder items={items} market={market} tariff={tariff} scenario={{ registration_date: regDate, ownership_start: start, annual_km: km, years, electricity_tariff: tariff, finance: fin === "cash" ? { type: "cash", residual_pct: Number(residual) } : { type: "loan", residual_pct: Number(residual), down_payment_eur: Number(down), rate_pct: Number(rate), term_months: Number(term) } }} onPick={(it) => {
             const full = items.find((x) => x.inventory_config_id === it.inventory_config_id);
             if (!full) return;
             setMake(full.make); setModel(full.model); setYear(yk(full, latest)); setId(full.inventory_config_id);

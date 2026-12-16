@@ -33,3 +33,9 @@ test("blocked vehicles are hidden only when asked", () => {
   assert.equal(findVehicles(items, { market: "AT", tariff: 0.3, sort: "price", onlyEstimable: true }).length, 4);
   assert.equal(findVehicles(items, { market: "AT", tariff: 0.3, sort: "price", onlyEstimable: false }).length, 5);
 });
+
+test("full cost per km ranks first when calculated; uncalculated vehicles go last", () => {
+  const rows = findVehicles(items, { market: "AT", tariff: 0.3, sort: "full_per_km", onlyEstimable: true, full: { b: 0.41, a: 0.38 } });
+  assert.deepEqual(rows.slice(0, 2).map((r) => r.item.inventory_config_id), ["a", "b"]);
+  assert.equal(rows[2].fullPerKm, null);
+});
