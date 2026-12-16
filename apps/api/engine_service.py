@@ -279,6 +279,8 @@ def _coverage() -> dict[str, Any]:
 
 def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
     annual_km = payload.get("annual_km")
+    if "annual_km" in payload and (annual_km is None or isinstance(annual_km, bool)):
+        raise ValueError("annual_km must be a whole number")
     if annual_km is not None:
         if isinstance(annual_km, float) and not annual_km.is_integer():
             raise ValueError("annual_km must be a whole number")
@@ -296,6 +298,8 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
         if value < MIN_ANNUAL_KM or value > MAX_ANNUAL_KM:
             raise ValueError(f"annual_km must be between {MIN_ANNUAL_KM} and {MAX_ANNUAL_KM}")
     years = payload.get("years")
+    if isinstance(years, bool):
+        raise ValueError("years must be a whole number")
     if years is not None:
         if isinstance(years, float) and not years.is_integer():
             raise ValueError("years must be a whole number")
@@ -320,6 +324,28 @@ def _validate_scenario_bounds(payload: dict[str, Any]) -> None:
             date.fromisoformat(str(ownership_start)[:10])
         except ValueError as exc:
             raise ValueError("ownership_start must be an ISO date") from exc
+    # Numeric overrides: a boolean or a non-finite value must never be coerced
+    # into a plausible number (True -> 1 year / EUR 1.00 per kWh). Legitimate
+    # zero remains valid; the engine range-checks the values it applies.
+    for field in ("electricity_tariff", "phev_electric_share"):
+        value = payload.get(field)
+        if value is None:
+            continue
+        if isinstance(value, bool):
+            raise ValueError(f"{field} must be a number, not a boolean")
+        try:
+            numeric = float(value)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(f"{field} must be a number") from exc
+        if not math.isfinite(numeric):
+            raise ValueError(f"{field} must be a finite number")
+        if field == "electricity_tariff" and numeric < 0:
+            raise ValueError("electricity_tariff must not be negative")
+    # The current AT BEV model counts whole ownership months from the onset
+    # date; there is no insurance-interval proration to propagate. Refuse the
+    # keys explicitly instead of silently ignoring them.
+    if payload.get("insurance_start") is not None or payload.get("insurance_end") is not None:
+        raise ValueError("insurance_start/insurance_end are not supported; use ownership_start")
 
 
 def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
@@ -341,8 +367,6 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         defaults["annual_km_default"] = int(payload["annual_km"])
     if payload.get("years") is not None:
         defaults["horizon_years_default"] = int(payload["years"])
-    if payload.get("electricity_tariff") is not None:
-        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     if payload.get("phev_electric_share") is not None:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
@@ -356,6 +380,7 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
         country=country,
         ownership_start=ownership_start,
         scenario_registration_date=scenario_registration_date,
+        electricity_tariff=payload.get("electricity_tariff"),
     )
     return {
         "variant_id": result.get("variant_id"),
@@ -373,7 +398,11 @@ def _calculate_scenario(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _finance(payload: dict[str, Any]) -> dict[str, Any]:
+    _validate_scenario_bounds(payload)
+    annual_km = int(payload.get("annual_km", 15000))
     kind = str(payload.get("type") or "cash").lower()
+    if isinstance(payload.get("horizon_months"), bool) or isinstance(payload.get("discount_rate_bp"), bool):
+        raise ValueError("horizon_months and discount_rate_bp must be whole numbers, not booleans")
     horizon = 48 if payload.get("horizon_months") is None else int(payload["horizon_months"])
     discount = int(payload.get("discount_rate_bp") or 0)
     if "tco_horizon_months" in payload and int(payload["tco_horizon_months"]) != horizon:
@@ -407,8 +436,6 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             defaults = copy.deepcopy(defaults0)
             defaults["annual_km_default"] = annual_km
             defaults["horizon_years_default"] = years
-            if payload.get("electricity_tariff") is not None:
-                defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
             if payload.get("phev_electric_share") is not None:
                 defaults["phev_electric_share"] = float(payload["phev_electric_share"])
             ownership_start = payload.get("ownership_start")
@@ -416,7 +443,10 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             adapted = _adapted(record, country)
             if not adapted["accepted"]:
                 raise ValueError("vehicle is not calculation-ready")
-            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True, country=country, ownership_start=ownership_start, scenario_registration_date=scenario_registration_date)
+            tco_result = calculate_tco(adapted["tco_input"], taxes, defaults, inspections, allow_draft=True,
+                                       country=country, ownership_start=ownership_start,
+                                       scenario_registration_date=scenario_registration_date,
+                                       electricity_tariff=payload.get("electricity_tariff"))
             if tco_result.get("total_5y_eur") is None:
                 raise ValueError("required operating costs are missing")
             computed_operating_cents = int(round(float(tco_result["total_5y_eur"]) * 100))
@@ -502,11 +532,19 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
             operating_cents=int(payload.get("operating_cents")),
         )
     elif kind == "loan":
+        rate = payload.get("nominal_rate_bp")
+        if isinstance(rate, str) and rate.isdecimal():
+            rate = int(rate)
+        if type(rate) is not int or not 0 <= rate <= 100000:
+            raise ValueError("nominal_rate_bp must be a whole number between 0 and 100000")
+        term_value = payload.get("term_months")
+        if isinstance(term_value, bool) or term_value is None:
+            raise ValueError("term_months must be a whole number")
         result = loan(
             cash_price_cents=int(payload["cash_price_cents"]),
             down_payment_cents=int(payload["down_payment_cents"]),
-            nominal_rate_bp=int(payload["nominal_rate_bp"]),
-            term_months=int(payload["term_months"]),
+            nominal_rate_bp=rate,
+            term_months=int(term_value),
             resale_cents=int(payload["resale_cents"]),
             upfront_fees_cents=int(payload.get("upfront_fees_cents") or 0),
             horizon_months=horizon,
@@ -530,7 +568,14 @@ def _finance(payload: dict[str, Any]) -> dict[str, Any]:
         )
     else:
         raise ValueError(f"unknown finance type: {kind}")
-    vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity, mode="SYNTHETIC_SCENARIO", horizon_km=int(payload.get("horizon_km") or 15000 * horizon // 12))
+    distance = annual_km * horizon // 12
+    horizon_km = payload.get("horizon_km", distance)
+    if type(horizon_km) is not int or horizon_km <= 0:
+        raise ValueError("horizon_km must be a positive whole number")
+    if (record is not None or "annual_km" in payload) and horizon_km != distance:
+        raise ValueError("finance mileage conflicts with the TCO scenario")
+    vehicle = vehicle_from_finance(result, vehicle_id=str(payload.get("vehicle_id") or kind), identity=identity,
+                                   mode="SYNTHETIC_SCENARIO", horizon_km=horizon_km)
     return {"finance": result, "vehicle": vehicle, "engine_version": ENGINE_VERSION}
 
 
@@ -553,8 +598,6 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
     defaults = copy.deepcopy(defaults0)
     defaults["annual_km_default"] = annual_km
     defaults["horizon_years_default"] = years
-    if payload.get("electricity_tariff") is not None:
-        defaults.setdefault("electricity", {})["default_tariff_eur_kwh"] = float(payload["electricity_tariff"])
     if payload.get("phev_electric_share") is not None:
         defaults["phev_electric_share"] = float(payload["phev_electric_share"])
     ownership_start = payload.get("ownership_start")
@@ -577,6 +620,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
             country=country,
             ownership_start=ownership_start,
             scenario_registration_date=scenario_registration_date,
+            electricity_tariff=payload.get("electricity_tariff"),
         )
         tco_results.append(tco_result)
     raw_inputs = payload.get("inputs")
@@ -664,6 +708,7 @@ def _report(payload: dict[str, Any]) -> dict[str, Any]:
                 for key, value in (
                     ("country", country),
                     ("annual_km", annual_km),
+                    ("horizon_km", horizon_km),
                     ("years", years),
                     ("electricity_tariff", payload.get("electricity_tariff")),
                     ("phev_electric_share", payload.get("phev_electric_share")),

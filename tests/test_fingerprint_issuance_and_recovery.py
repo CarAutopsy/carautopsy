@@ -591,9 +591,20 @@ class RebuildGatewayAndProductionSafetyTests(FingerprintCase):
             self.assertRegex(cfg["ca_id"], r"^ca\.tmp\.\d{12}$")
 
     def test_production_database_and_csv_remain_untouched(self):
-        # This branch intentionally evolves the ROSETTA master, registry and CSV;
-        # the only production invariant that must hold is that no live master DB
-        # is committed or left behind in data/master/.
+        # Production data files must not be altered by rebuild experiments, and
+        # no live master DB may be committed or left behind in data/master/.
+        # This PR legitimately edits apps/api/engine_service.py; any other apps/
+        # or production-data change is a safety violation.
+        diff = subprocess.check_output(
+            ["git", "diff", "c6f1927a468e245368443130b8cc7062b5b359c0", "--",
+             "data/inventory/", "data/master/rosetta_cars.csv", "apps/"],
+            cwd=str(ROOT), text=True,
+        )
+        changed = [line for line in diff.splitlines()
+                   if line.startswith("diff --git")]
+        unexpected = [line for line in changed
+                      if "apps/api/engine_service.py" not in line]
+        self.assertEqual(unexpected, [], "unexpected production/apps changes: " + repr(unexpected))
         self.assertFalse((ROOT / "data" / "master" / "carautopsy_master.sqlite3").exists())
 
 

@@ -3,8 +3,9 @@
 Moved from ``scripts/tco_engine.py``; refusal messages are identical. Motor tax
 rounds fractional kW, kg and g/km up (VersStG § 6 Abs. 10). Rates live in ``country-packs/AT/taxes.yaml``.
 """
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 import math
-from datetime import date
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -300,6 +301,46 @@ def motor_monthly(v, t):
     raise ValueError(f"Motor-tax rules unsupported for powertrain {pt!r}; refusing zero-tax fallback")
 
 
+def prorated_30_day_units(start: date, end_exclusive: date) -> int:
+    """Count taxable 30-day-month units in half-open ``[start, end_exclusive)``.
+
+    Implements VersStG 1953 § 6 Abs. 5 and BMF KfzBStR 2021 Rz 1696:
+    - Each month has 30 units.
+    - Start on day 20 through month-end yields 11/30; end on day 25 yields 25/30.
+    - February closes at 30 units when covered through its last calendar day (28 or 29).
+    - The 31st of a 31-day month adds 0 units.
+    """
+    if end_exclusive <= start:
+        return 0
+    last = end_exclusive - timedelta(days=1)
+    units = 0
+    y, m = start.year, start.month
+    while (y, m) <= (last.year, last.month):
+        d_start = start.day if (y, m) == (start.year, start.month) else 1
+        if (y, m) == (last.year, last.month):
+            d_end = last.day
+            next_first = date(y + (1 if m == 12 else 0), 1 if m == 12 else m + 1, 1)
+            month_last_day = (next_first - timedelta(days=1)).day
+            eff_end = 30 if d_end == month_last_day else min(d_end, 30)
+        else:
+            eff_end = 30
+        if d_start <= 30 and eff_end >= d_start:
+            units += (eff_end - d_start + 1)
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return units
+
+
+def prorated_motor_tax_eur(monthly_eur: float, start: date, end_exclusive: date) -> float:
+    """Compute prorated Austrian motor tax in EUR using Decimal and ROUND_HALF_UP to cents."""
+    units = prorated_30_day_units(start, end_exclusive)
+    if units == 0:
+        return 0.0
+    amount = (Decimal(str(monthly_eur)) * Decimal(units) / Decimal(30)).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    return float(amount)
+
+
 def assert_tax_pack_publishable(taxes):
     """Require explicit statutory verification before any production publication."""
     status = taxes.get("status")
@@ -330,6 +371,17 @@ class AustriaAdapter(CountryAdapter):
 
     def recurring_tax_monthly(self, vehicle, taxes):
         return motor_monthly(vehicle, taxes)
+
+    def recurring_tax_for_period(self, vehicle, taxes, start, end):
+        if vehicle['identity']['powertrain'] != 'bev':
+            return None
+        effective = date.fromisoformat(taxes['motorbezogene_versicherungssteuer']['bev_m1']['effective_from'])
+        if start >= effective:
+            return None  # Standard full-horizon monthly calculation (12 * years * monthly).
+        if end <= effective:
+            return 0.0
+        # VersStG 1953 § 6 Abs. 5 / KfzBStR Rz 1696: 30-day-month proration over [effective, end).
+        return prorated_motor_tax_eur(motor_monthly(vehicle, taxes), effective, end)
 
     def assert_publishable(self, taxes):
         assert_tax_pack_publishable(taxes)
