@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1011,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1009,
     "TCO_READY_AT": 9,
     "TCO_READY_AT_AND_DE": 7,
-    "TCO_READY_DE": 92
+    "TCO_READY_DE": 94
   },
   "tco_ready_by_powertrain": {
-    "BEV": 103,
+    "BEV": 105,
     "HEV": 4,
     "ICE": 1
   },
@@ -7376,18 +7376,14 @@
       "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
@@ -7441,13 +7437,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -7457,18 +7451,14 @@
       "variant": "Style Standard Range 58 kWh RWD (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7482,13 +7472,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
