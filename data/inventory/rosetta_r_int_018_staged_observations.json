@@ -1,0 +1,959 @@
+{
+  "schema_version": "carautopsy.r_int_018_staged_observations.v1",
+  "work_order": "R-INT-018",
+  "market_status_exceptions": [],
+  "staged_by_config": {
+    "byd.atto-2.active.bev": {
+      "electric_continuous_power_kw": {
+        "value": 65,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Nennleistung in kW | 65"
+      },
+      "curb_weight_kg": {
+        "value": 1570,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Leergewicht (EU) | 1570 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 1980,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Zul. Gesamtgewicht | 1980 kg"
+      },
+      "electric_peak_power_kw": {
+        "value": 130,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Leistung maximal in kW (Systemleistung) | 130"
+      },
+      "wltp_consumption_kwh_100km": {
+        "value": 16.0,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Verbrauch kombiniert (WLTP) | 16,0 kWh/100 km"
+      },
+      "wltp_range_km": {
+        "value": 312,
+        "source_type": "adac",
+        "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+        "quote": "Reichweite WLTP (elektrisch) | 312 km"
+      }
+    },
+    "byd.dolphin-surf.active-30-kwh.bev": {
+      "battery_usable_kwh": {
+        "value": 30.0,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+        "quote": "Batteriekapazität (netto) 30 kWh"
+      },
+      "electric_continuous_power_kw": {
+        "value": 35,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+        "quote": "Nennleistung in kW | 35"
+      },
+      "curb_weight_kg": {
+        "value": 1294,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+        "quote": "Leergewicht (EU) | 1294 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 1638,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+        "quote": "Zul. Gesamtgewicht | 1638 kg"
+      },
+      "electric_peak_power_kw": {
+        "value": 65,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+        "quote": "Leistung: 65 kW"
+      },
+      "wltp_consumption_kwh_100km": {
+        "value": 15.5,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+        "quote": "Verbrauch kombiniert (WLTP) | 15,5 kWh/100 km"
+      },
+      "wltp_range_km": {
+        "value": 220,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+        "quote": "Reichweite (WLTP): 220 km"
+      }
+    },
+    "byd.dolphin-surf.boost-comfort-43-2-kwh.bev": {
+      "curb_weight_kg": {
+        "value": 1370,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/byd-dolphin-surf/",
+        "quote": "Leergewicht (EU) 1.370 kg"
+      }
+    },
+    "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev": {
+      "battery_usable_kwh": {
+        "value": 60.4,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+        "quote": "Netto-Batteriekapazität: 60,4 kWh"
+      },
+      "electric_peak_power_kw": {
+        "value": 150,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+        "quote": "max. Leistung in kW: 150"
+      },
+      "wltp_range_km": {
+        "value": 427,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+        "quote": "Reichweite (WLTP): 427 km"
+      }
+    },
+    "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev": {
+      "battery_usable_kwh": {
+        "value": 60.4,
+        "source_type": "adac",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6431-byd-dolphin-comfort/byd-dolphin-comfort.pdf",
+        "quote": "Nettokapazität: 60,4 kWh"
+      },
+      "electric_continuous_power_kw": {
+        "value": 65,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Nennleistung in kW | 65"
+      },
+      "curb_weight_kg": {
+        "value": 1658,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Leergewicht (EU) | 1658 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 2068,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Zul. Gesamtgewicht | 2068 kg"
+      },
+      "electric_peak_power_kw": {
+        "value": 150,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Leistung maximal in kW (Systemleistung) | 150"
+      },
+      "wltp_consumption_kwh_100km": {
+        "value": 15.9,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Verbrauch kombiniert (WLTP) | 15,9 kWh/100 km"
+      },
+      "wltp_range_km": {
+        "value": 427,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+        "quote": "Reichweite WLTP (elektrisch) | 427 km"
+      }
+    },
+    "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev": {
+      "battery_usable_kwh": {
+        "value": 82.5,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+        "quote": "Batteriekapazität (netto) 82,5 kWh"
+      },
+      "curb_weight_kg": {
+        "value": 1907,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+        "quote": "Leergewicht (EU) | 1907 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 2380,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+        "quote": "Zul. Gesamtgewicht | 2380 kg"
+      }
+    },
+    "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev": {
+      "battery_usable_kwh": {
+        "value": 82.5,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/tests/elektromobilitaet/winter-reichweitentest-2025/byd-seal-rwd-76975877",
+        "quote": "Batterie (netto): 82,5 kWh"
+      },
+      "curb_weight_kg": {
+        "value": 2055,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/byd-seal/",
+        "quote": "Leergewicht (EU) 2.055 kg"
+      }
+    },
+    "byd.sealion-7.eu-2026.comfort-rwd.bev": {
+      "battery_usable_kwh": {
+        "value": 82.5,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+        "quote": "Batteriekapazität (netto) 82,5 kWh"
+      },
+      "curb_weight_kg": {
+        "value": 2225,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+        "quote": "Leergewicht (EU) | 2225 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 2635,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+        "quote": "Zul. Gesamtgewicht | 2635 kg"
+      },
+      "electric_peak_power_kw": {
+        "value": 230,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+        "quote": "Leistung: 230 kW"
+      }
+    },
+    "byd.sealion-7.eu-2026.excellence-awd.bev": {
+      "electric_continuous_power_kw": {
+        "value": 145,
+        "source_type": "adac",
+        "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6560_byd-sealion-7-excellence-awd/byd-sealion-7-excellence-awd.pdf",
+        "quote": "Dauerleistung nach Fahrzeugschein. 145 kW"
+      },
+      "electric_peak_power_kw": {
+        "value": 390,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+        "quote": "390 kW (530 PS) Leistung."
+      },
+      "wltp_consumption_kwh_100km": {
+        "value": 21.9,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+        "quote": "Verbrauch kombiniert (WLTP) 21,9 kWh/100 km."
+      },
+      "wltp_range_km": {
+        "value": 502,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+        "quote": "Reichweite WLTP (elektrisch) 502 km."
+      }
+    },
+    "byd.tang.standard.bev": {
+      "battery_usable_kwh": {
+        "value": 108.8,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+        "quote": "Netto-Batteriekapazität: 108,8 kWh"
+      },
+      "curb_weight_kg": {
+        "value": 2630,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+        "quote": "Leergewicht: 2.630 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 3205,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+        "quote": "Zulässiges Gesamtgewicht in kg | 3.205"
+      },
+      "electric_peak_power_kw": {
+        "value": 380,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+        "quote": "max. Leistung: 380 kW"
+      },
+      "wltp_range_km": {
+        "value": 530,
+        "source_type": "oeamtc",
+        "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+        "quote": "Reichweite (WLTP): 530 km"
+      }
+    },
+    "jaecoo.5.bev.bev": {
+      "battery_usable_kwh": {
+        "value": 59.0,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+        "quote": "Batteriekapazität (netto) 59 kWh"
+      },
+      "curb_weight_kg": {
+        "value": 1785,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+        "quote": "Leergewicht (EU) | 1785 kg"
+      },
+      "gross_vehicle_weight_kg": {
+        "value": 2185,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+        "quote": "Zul. Gesamtgewicht | 2185 kg"
+      },
+      "electric_peak_power_kw": {
+        "value": 155,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+        "quote": "Leistung: 155 kW"
+      },
+      "wltp_range_km": {
+        "value": 402,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+        "quote": "Reichweite (WLTP): 402 km"
+      }
+    },
+    "xpeng.p7.original-2023-2024.wing-edition.awd.bev": {
+      "electric_peak_power_kw": {
+        "value": 348,
+        "source_type": "adac",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7/1generation/329598/",
+        "quote": "Leistung 348 kW (473 PS)"
+      }
+    }
+  },
+  "staged_items": [
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 65,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Nennleistung in kW | 65",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1570,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Leergewicht (EU) | 1570 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "FWD",
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Antriebsart | Vorderrad",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 1980,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Zul. Gesamtgewicht | 1980 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 130,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Leistung maximal in kW (Systemleistung) | 130",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "wltp_consumption_kwh_100km",
+      "ledger_field": "wltp_consumption_kwh_100km",
+      "value": 16.0,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Verbrauch kombiniert (WLTP) | 16,0 kWh/100 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.atto-2.active.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 312,
+      "source_type": "adac",
+      "url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+      "quote": "Reichweite WLTP (elektrisch) | 312 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 30.0,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+      "quote": "Batteriekapazität (netto) 30 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 35,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+      "quote": "Nennleistung in kW | 35",
+      "access_date": "2026-12-12",
+      "document_date": "2026-10-01"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1294,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+      "quote": "Leergewicht (EU) | 1294 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-10-01"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "FWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+      "quote": "Antriebsart | Vorderrad",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 1638,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+      "quote": "Zul. Gesamtgewicht | 1638 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-10-01"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 65,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+      "quote": "Leistung: 65 kW",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "wltp_consumption_kwh_100km",
+      "ledger_field": "wltp_consumption_kwh_100km",
+      "value": 15.5,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/1generation/340315/",
+      "quote": "Verbrauch kombiniert (WLTP) | 15,5 kWh/100 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-10-01"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 220,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin-surf/",
+      "quote": "Reichweite (WLTP): 220 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1370,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/byd-dolphin-surf/",
+      "quote": "Leergewicht (EU) 1.370 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2025-11-26"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 60.4,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+      "quote": "Netto-Batteriekapazität: 60,4 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-09-09"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "FWD",
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+      "quote": "BYD Dolphin Comfort ... Frontantrieb",
+      "access_date": "2026-12-12",
+      "document_date": "2026-09-09"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 150,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+      "quote": "max. Leistung in kW: 150",
+      "access_date": "2026-12-12",
+      "document_date": "2026-09-09"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 427,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-kleinwagen-in-oesterreich-47373245/print",
+      "quote": "Reichweite (WLTP): 427 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-09-09"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 60.4,
+      "source_type": "adac",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/at6431-byd-dolphin-comfort/byd-dolphin-comfort.pdf",
+      "quote": "Nettokapazität: 60,4 kWh",
+      "access_date": "2026-12-12",
+      "document_date": null
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 65,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Nennleistung in kW | 65",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1658,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Leergewicht (EU) | 1658 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "FWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Antriebsart | Vorderrad",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 2068,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Zul. Gesamtgewicht | 2068 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 150,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Leistung maximal in kW (Systemleistung) | 150",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "wltp_consumption_kwh_100km",
+      "ledger_field": "wltp_consumption_kwh_100km",
+      "value": 15.9,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Verbrauch kombiniert (WLTP) | 15,9 kWh/100 km",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 427,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "quote": "Reichweite WLTP (elektrisch) | 427 km",
+      "access_date": "2026-12-12",
+      "document_date": "2023-10-01"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 82.5,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+      "quote": "Batteriekapazität (netto) 82,5 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1907,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+      "quote": "Leergewicht (EU) | 1907 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "RWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+      "quote": "Antriebsart | Heck",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 2380,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/seal/",
+      "quote": "Zul. Gesamtgewicht | 2380 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 82.5,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/tests/elektromobilitaet/winter-reichweitentest-2025/byd-seal-rwd-76975877",
+      "quote": "Batterie (netto): 82,5 kWh",
+      "access_date": "2026-12-12",
+      "document_date": null
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 2055,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/byd-seal/",
+      "quote": "Leergewicht (EU) 2.055 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-01"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 82.5,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+      "quote": "Batteriekapazität (netto) 82,5 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 2225,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+      "quote": "Leergewicht (EU) | 2225 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "RWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+      "quote": "Antriebsart | Heck",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 2635,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+      "quote": "Zul. Gesamtgewicht | 2635 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 230,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/",
+      "quote": "Leistung: 230 kW",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "field": "continuous_power_kw",
+      "ledger_field": "electric_continuous_power_kw",
+      "value": 145,
+      "source_type": "adac",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6560_byd-sealion-7-excellence-awd/byd-sealion-7-excellence-awd.pdf",
+      "quote": "Dauerleistung nach Fahrzeugschein. 145 kW",
+      "access_date": "2026-12-12",
+      "document_date": "2025-01-01"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "AWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "quote": "BYD Sealion 7 Excellence AWD (ab 11/24)",
+      "access_date": "2026-12-12",
+      "document_date": "2024-11-01"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 390,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "quote": "390 kW (530 PS) Leistung.",
+      "access_date": "2026-12-12",
+      "document_date": "2024-11-01"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "field": "wltp_consumption_kwh_100km",
+      "ledger_field": "wltp_consumption_kwh_100km",
+      "value": 21.9,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "quote": "Verbrauch kombiniert (WLTP) 21,9 kWh/100 km.",
+      "access_date": "2026-12-12",
+      "document_date": "2024-11-01"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 502,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "quote": "Reichweite WLTP (elektrisch) 502 km.",
+      "access_date": "2026-12-12",
+      "document_date": "2024-11-01"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 108.8,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+      "quote": "Netto-Batteriekapazität: 108,8 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 2630,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+      "quote": "Leergewicht: 2.630 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "AWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/tang/",
+      "quote": "Antriebsart | Allrad",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 3205,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+      "quote": "Zulässiges Gesamtgewicht in kg | 3.205",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 380,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+      "quote": "max. Leistung: 380 kW",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 530,
+      "source_type": "oeamtc",
+      "url": "https://www.oeamtc.at/thema/elektromobilitaet/marktuebersicht-e-autos-suv-in-oesterreich-47373245/",
+      "quote": "Reichweite (WLTP): 530 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "battery_usable_kwh",
+      "ledger_field": "battery_usable_kwh",
+      "value": 59.0,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Batteriekapazität (netto) 59 kWh",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "curb_weight_kg",
+      "ledger_field": "curb_weight_kg",
+      "value": 1785,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Leergewicht (EU) | 1785 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "FWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Antriebsart | Vorderrad",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "gross_vehicle_weight_kg",
+      "ledger_field": "gross_vehicle_weight_kg",
+      "value": 2185,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Zul. Gesamtgewicht | 2185 kg",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 155,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Leistung: 155 kW",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "field": "wltp_range_km",
+      "ledger_field": "wltp_range_km",
+      "value": 402,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5-ev/",
+      "quote": "Reichweite (WLTP): 402 km",
+      "access_date": "2026-12-12",
+      "document_date": "2026-12-12"
+    },
+    {
+      "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+      "field": "drivetrain",
+      "ledger_field": "drivetrain",
+      "value": "AWD",
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7/1generation/329598/",
+      "quote": "P7 Wing Edition AWD",
+      "access_date": "2026-12-12",
+      "document_date": null
+    },
+    {
+      "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+      "field": "peak_power_kw",
+      "ledger_field": "electric_peak_power_kw",
+      "value": 348,
+      "source_type": "adac",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7/1generation/329598/",
+      "quote": "Leistung 348 kW (473 PS)",
+      "access_date": "2026-12-12",
+      "document_date": null
+    }
+  ]
+}

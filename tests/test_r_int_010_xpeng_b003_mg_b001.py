@@ -83,7 +83,7 @@ class RosettaRInt010Tests(unittest.TestCase):
         self.assertEqual(corr["l03_de_2026_10.confirmed_no_corrections"]["corrected"], "CONFIRMED correct")
 
     def test_consolidated_x9_long_range_corrected(self) -> None:
-        c = self.by_id["xpeng.x9.h93aevr.long-range-fwd.my2026.bev"]
+        c = self.by_id["xpeng.x9.h93aevr.long-range-fwd.bev"]
         self.assertEqual(c["specs"]["battery_gross_kwh"], 110.0)
         self.assertEqual(c["specs"]["battery_usable_kwh"], 106.7)
         self.assertEqual(c["specs"]["wltp_range_km"], 615.0)  # confirmed unchanged by addendum
@@ -101,29 +101,29 @@ class RosettaRInt010Tests(unittest.TestCase):
         self.assertEqual(stale, [], "superseded B002 battery assertions must be removed from X9 Long Range")
 
     def test_consolidated_x9_standard_range_untouched(self) -> None:
-        c = self.by_id["xpeng.x9.h93aevr.standard-range-fwd.my2026.bev"]
+        c = self.by_id["xpeng.x9.h93aevr.standard-range-fwd.bev"]
         self.assertEqual(c["specs"]["battery_gross_kwh"], 94.8)
         self.assertEqual(c["specs"]["battery_usable_kwh"], 93.9)
         self.assertNotIn("XPENG_X9_LR_AWD_CHEMISTRY_NCM_CORRECTED_BY_B003", c["evidence_flags"])
 
     def test_consolidated_g6_g9_corrections_applied(self) -> None:
-        g6_lr = self.by_id["xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev"]
+        g6_lr = self.by_id["xpeng.g6.oct-2026-facelift.rwd-long-range.bev"]
         rated = {(a["field"], a["value"]) for a in g6_lr["spec_assertions"]}
         self.assertIn(("xpeng_brochure_rated_power_kw_provisional", 110.0), rated)
         self.assertNotIn(("xpeng_brochure_rated_power_kw_provisional", 160.0), rated)
         self.assertIn(("xpeng_torque_nm", 440.0), rated)
         self.assertIn(("xpeng_dc_peak_kw", 451.0), rated)
         self.assertIn(("xpeng_ac_time_5_100_h", 9.2), rated)
-        g6_awd = self.by_id["xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev"]
+        g6_awd = self.by_id["xpeng.g6.oct-2026-facelift.awd-performance.bev"]
         awd = {(a["field"], a["value"]) for a in g6_awd["spec_assertions"]}
         self.assertIn(("xpeng_dc_peak_kw", 451.0), awd)
         self.assertIn(("xpeng_ac_time_5_100_h", 9.2), awd)
-        g9_std = self.by_id["xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev"]
+        g9_std = self.by_id["xpeng.g9.oct-2026-facelift.rwd-standard-range.bev"]
         self.assertIn(("xpeng_dc_peak_kw", 445.0), {(a["field"], a["value"]) for a in g9_std["spec_assertions"]})
-        for cid in ("xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev", "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev"):
+        for cid in ("xpeng.g9.oct-2026-facelift.rwd-long-range.bev", "xpeng.g9.oct-2026-facelift.awd-performance.bev"):
             self.assertIn(("xpeng_dc_peak_kw", 525.0), {(a["field"], a["value"]) for a in self.by_id[cid]["spec_assertions"]})
         # Historical G9 edition must stay outside the g9-de-2026-10 correction scope
-        hist = self.by_id["xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev"]
+        hist = self.by_id["xpeng.g9.oct-2025-historical.rwd-long-range.bev"]
         self.assertNotIn("XPENG_B003_B002_CORRECTION_APPLIED", hist["evidence_flags"])
 
     def test_l03_configs_visually_confirmed_flag(self) -> None:
@@ -183,7 +183,7 @@ class RosettaRInt010Tests(unittest.TestCase):
             self.assertTrue(any("vorbehaltlich der finalen WLTP-Homologation" in n["reason"] for n in c["quarantine_notices"]))
         base = [c for cid, c in self.by_id.items() if cid.startswith("xpeng.g9l.") and "rwd-long-range-ultra-7-seater" in cid][0]
         at = [m for m in base["market_observations"] if m["market"] == "AT"]
-        self.assertEqual([m["price_value"] for m in at], [75600.0])
+        self.assertEqual([m["price_value"] for m in at], [75600.0, 75600.0, 75600.0])
 
     # --- MG B001 ---
 

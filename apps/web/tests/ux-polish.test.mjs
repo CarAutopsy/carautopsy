@@ -7,7 +7,9 @@ import { renderTcoScenariosPanel, page } from "../ledger-preview.mjs";
 
 const data = await loadInventory();
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
-const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
+const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
+const r5 = scenarios.find(s => s.config_id === "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev");
+const r5Expanded = expandedScenarios[0];
 const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
 
 test("responsive and print media rules are present in rendered page CSS", () => {
@@ -81,7 +83,7 @@ test("compare checkboxes name the vehicle and market; panels are labelled region
   assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"'));
   assert.ok(scenarioPage.includes('id="catalogue" role="region" aria-label="Vehicle catalogue"'));
   // Scenario-verified vehicle cards keep descriptive compare labels and explicit market keys
-  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5.config_id}" data-scenario-key="${r5.config_id}::AT" aria-label="Compare `));
+  assert.ok(scenarioPage.includes(`class="cmp-toggle" data-config-id="${r5Expanded.config_id}" data-scenario-key="${r5Expanded.config_id}::AT" aria-label="Compare `));
 });
 
 test("zero-match filtering renders an empty state naming active filters with a reset control", () => {
@@ -91,7 +93,8 @@ test("zero-match filtering renders an empty state naming active filters with a r
   assert.ok(html.includes('class="empty-state" role="status"'));
   assert.ok(html.includes("No matching vehicles"));
   assert.ok(html.includes("<strong>Search:</strong> zzz-no-such-vehicle"));
-  assert.ok(html.includes("<strong>Make:</strong> Tesla"));
+  assert.ok(html.includes('<strong>Make:</strong> <span style="display:inline-flex;align-items:center;gap:5px"><img src="/brand-logos/tesla.png" alt="" width="20" height="20" loading="lazy"'));
+  assert.match(html, /<strong>Make:<\/strong> <span[^>]*><img src="\/brand-logos\/tesla\.png"[^>]*>Tesla<\/span>/);
   assert.ok(html.includes("<strong>Segment:</strong> European commercial"));
   assert.ok(html.includes("<strong>Powertrain:</strong> BEV"));
   assert.ok(html.includes('<a href="/" id="reset-filters" class="reset-filters">Reset all filters</a>'));

@@ -20,6 +20,7 @@ import {
   type TcoReadinessFilter,
 } from "../lib/inventory";
 import { MarketPrices, SpecStrip, StatusPill, VehiclePhoto } from "./Ui";
+import { BrandName } from "./BrandName";
 
 const PAGE_SIZE = 24;
 
@@ -420,7 +421,7 @@ export default function CatalogueClient({
               <p>No records on this page match the active filters:</p>
               <ul>
                 {activeFilters.map(([name, value]) => (
-                  <li key={name}><strong>{name}:</strong> {value}</li>
+                  <li key={name}><strong>{name}:</strong> {name === "Make" ? <BrandName make={value} /> : value}</li>
                 ))}
               </ul>
             </>
@@ -451,7 +452,7 @@ export default function CatalogueClient({
                 />
                 <div className="vehicle-card-body">
                   <StatusPill label={badge.label} tone={badge.tone} />
-                  <h3>{item.make && item.model ? name : `${item.make || "Vehicle"} — incomplete identity`}</h3>
+                  <h3>{item.make && item.model ? <><BrandName make={item.make} /> {item.model}</> : <><BrandName make={item.make || "Vehicle"} /> — incomplete identity</>}</h3>
                   <p className="muted small">{item.variant_name}</p>
                   <SpecStrip chips={chips} />
                   <MarketPrices at={prices.at} de={prices.de} fallback={firstOfferPriceLabel(item.offers)} />
@@ -479,7 +480,7 @@ export default function CatalogueClient({
             {sortedItems.map((item) => (
               <tr key={item.variant_id} data-variant-id={item.variant_id}>
                 <th scope="row">
-                  <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make && item.model ? `${item.make} ${item.model} ${item.variant_name || ""}` : `${item.make || "Vehicle"} — incomplete identity`}</a>
+                  <a href={`/vehicles/${encodeURIComponent(item.variant_id)}`}>{item.make && item.model ? <><BrandName make={item.make} /> {item.model} {item.variant_name || ""}</> : <><BrandName make={item.make || "Vehicle"} /> — incomplete identity</>}</a>
                 </th>
                 <td>{item.powertrain || "UNKNOWN"}</td>
                 <td>{item.model_year_from || "UNKNOWN"}{item.model_year_to ? `-${item.model_year_to}` : ""}</td>

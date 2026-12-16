@@ -723,7 +723,9 @@ class Boundaries(Case):
     def test_at12_synthetic_only_and_databases_untracked(self):
         tracked = subprocess.run(["git", "ls-files", "data/master", "data/index"], cwd=ROOT, capture_output=True,
                                  text=True, check=True).stdout
-        self.assertEqual(tracked, "")
+        # ROSETTA (#398) commits its text projections; no database file may be tracked.
+        allowed = {"data/master/rosetta_cars.csv", "data/master/rosetta_compare.md"}
+        self.assertEqual([p for p in tracked.split() if p not in allowed], [])
         for path in ("data/master/carautopsy_master.sqlite3", "data/index/carautopsy_index.sqlite3"):
             self.assertEqual(subprocess.run(["git", "check-ignore", "-q", path], cwd=ROOT).returncode, 0, path)
         conn = sqlite3.connect(self.inventory)

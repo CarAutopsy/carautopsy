@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { fetchAcceptedCards } from "../lib/acceptedClient";
+import { BrandName } from "./BrandName";
 
-type Row = { id: string; label: string; total: number | null; monthly: number | null; error?: string };
+type Vehicle = { id: string; make: string; model: string; variant: string };
+type Row = Vehicle & { total: number | null; monthly: number | null; error?: string };
 
 export default function FleetPlanner() {
-  const [vehicles, setVehicles] = useState<{ id: string; label: string }[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [listError, setListError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [annualKm, setAnnualKm] = useState("15000");
@@ -19,7 +21,9 @@ export default function FleetPlanner() {
     fetchAcceptedCards()
       .then((cards) => setVehicles(cards.map((card) => ({
         id: card.variant_id,
-        label: `${card.make} ${card.model} ${card.variant_name}`.trim(),
+        make: card.make,
+        model: card.model,
+        variant: card.variant_name,
       }))))
       .catch(() => setListError("Vehicle service is temporarily unavailable. Please retry."));
   }, []);
@@ -46,14 +50,15 @@ export default function FleetPlanner() {
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || "failed");
+          const vehicle = vehicles.find((v) => v.id === id) ?? { id, make: id, model: "", variant: "" };
           return {
-            id,
-            label: vehicles.find((v) => v.id === id)?.label ?? id,
+            ...vehicle,
             total: Number((data.tco as Record<string, unknown>).total_5y_eur),
             monthly: Number((data.tco as Record<string, unknown>).monthly_eur),
           };
         } catch (e) {
-          return { id, label: vehicles.find((v) => v.id === id)?.label ?? id, total: null, monthly: null, error: String(e) };
+          const vehicle = vehicles.find((v) => v.id === id) ?? { id, make: id, model: "", variant: "" };
+          return { ...vehicle, total: null, monthly: null, error: String(e) };
         }
       }),
     );
@@ -98,7 +103,7 @@ export default function FleetPlanner() {
             <tbody>
               {vehicles.map((v) => (
                 <tr key={v.id}>
-                  <th scope="row">{v.label}</th>
+                  <th scope="row"><BrandName make={v.make} /> {v.model} {v.variant}</th>
                   <td>
                     <input type="checkbox" checked={selected.includes(v.id)} onChange={() => toggle(v.id)} />
                   </td>
@@ -128,7 +133,7 @@ export default function FleetPlanner() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id}>
-                  <th scope="row">{row.label}</th>
+                  <th scope="row"><BrandName make={row.make} /> {row.model} {row.variant}</th>
                   <td className="numeric">{row.total === null ? "UNKNOWN" : `${row.total.toFixed(2)} EUR`}</td>
                   <td className="numeric">{row.monthly === null ? "UNKNOWN" : `${row.monthly.toFixed(2)} EUR`}</td>
                   <td>{row.error || "OK"}</td>

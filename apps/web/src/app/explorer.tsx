@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { type CostLine, dueDates, lineClasses, type ProvenanceClass, totalEvidence } from "../lib/inspections";
+import { BrandName } from "../components/BrandName";
 
 export type Result = {
   variant_id: string;
@@ -439,7 +440,7 @@ export default function Explorer({
                 <div className="flex flex-wrap justify-between gap-2">
                   <div>
                     <h3 className="text-lg font-semibold">
-                      {item.make} {item.model} <span className="text-neutral-500">{item.variant_name}</span>
+                      <BrandName make={item.make} /> {item.model} <span className="text-neutral-500">{item.variant_name}</span>
                     </h3>
                     <p className="text-xs text-neutral-500">
                       {item.variant_id} · {fuelOf(item)} · {item.production_year ?? "year UNKNOWN"}

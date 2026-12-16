@@ -1,0 +1,1746 @@
+[
+ {
+  "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/NEUER_C3_AIRCROSS_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "MAX Elektro 113PS Extended Range, Preis inkl. NoVA (0%) und 20% USt",
+  "value": 35490.0
+ },
+ {
+  "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/NEUER_C3_AIRCROSS_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "YOU Elektro 113PS Standard Range, Preis inkl. NoVA und 20% USt",
+  "value": 28530.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "YOU Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+  "value": 26110.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "30-Minuten-Leistung (Dauerleistung) 53 kW (72 PS), Elektro 113 Standard Range",
+  "value": 53.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "Zulässiges Gesamtgewicht, Elektro 113 Standard Range",
+  "value": 1910.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "Produktblatt 'Leergewicht' 1526 kg; identisch mit ADAC-Leergewicht (inkl. 75 kg Fahrer) -> minus 75 = 1451 kg",
+  "value": 1451.0
+ },
+ {
+  "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "Trim nicht spezifiziert; Basis-Trim YOU Elektro 113 Standard Range verwendet (YOU 26110, PLUS 29110, MAX 30910, OUTDOOR 32410)",
+  "value": 26110.0
+ },
+ {
+  "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "ë-C3 Elektro: Frontantrieb",
+  "value": "FWD"
+ },
+ {
+  "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "Zulässiges Gesamtgewicht, Elektro 113 Standard Range",
+  "value": 1910.0
+ },
+ {
+  "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+  "field": "model_year",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "Aktuell als Neuwagen in AT verkauft (C3 III seit 2024), Preisliste Stand Dezember 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "'Leergewicht' 1526 kg (inkl. 75 kg Fahrer, wie ADAC) minus 75",
+  "value": 1451.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "MAX Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+  "value": 30910.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "OUTDOOR Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+  "value": 32410.0
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "YOU Elektro 113PS Standard Range, inkl. NoVA und 20% USt",
+  "value": 26110.0
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/NEUER_C5_Aircross_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "YOU Elektro 210PS Automatik Standard Range (73 kWh), inkl. NoVA und 20% USt (Juli 2026: 43490)",
+  "value": 44990.0
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/NEUER_C5_Aircross_Produktblatt_2026_07.pdf",
+  "source_date": "2026-07",
+  "note": "PLUS Elektro 230PS Long Range; Trim PLUS in Dezember-2026-Liste entfallen (Nachfolger EMERAUDE 230 Long Range: 55020), daher letzte PLUS-Preisliste Juli 2026",
+  "value": 51520.0
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/07-26/NEUER_C5_Aircross_Produktblatt_2026_07.pdf",
+  "source_date": "2026-07",
+  "note": "PLUS Elektro 230PS Long Range, Preisliste Juli 2026 (PLUS ab Dez-2026-Liste nicht mehr geführt)",
+  "value": 51520.0
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/NEUER_C5_Aircross_Produktblatt_2026_12.pdf",
+  "source_date": "2026-12",
+  "note": "YOU Elektro 210PS Automatik Standard Range (73 kWh, 'Komfort-Range'), inkl. NoVA und 20% USt",
+  "value": 44990.0
+ },
+ {
+  "config_id": "fiat.500.3-1-elettrica-23-8-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Trim nicht spezifiziert; Basis-Trim POP 3+1 Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 25400-29900",
+  "value": 25400.0
+ },
+ {
+  "config_id": "fiat.500.3-1-elettrica-23-8-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Technische Daten ELEKTROANTRIEB: Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP 3+1 Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 27400-31900",
+  "value": 27400.0
+ },
+ {
+  "config_id": "fiat.500.3-1-elettrica-42-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP Cabrio Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 26900-31400",
+  "value": 26900.0
+ },
+ {
+  "config_id": "fiat.500.cabrio-elettrica-23-8-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP Cabrio Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 28900-33400",
+  "value": 28900.0
+ },
+ {
+  "config_id": "fiat.500.cabrio-elettrica-42-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP Hatchback ('Limousine') Elettrica 23,8 kWh (70 kW), Listenpreis brutto; Range POP-LA PRIMA: 23900-28400",
+  "value": 23900.0
+ },
+ {
+  "config_id": "fiat.500.limousine-elettrica-23-8-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP Hatchback ('Limousine') Elettrica 42 kWh (87 kW), Listenpreis brutto; Range POP-LA PRIMA: 25900-30400",
+  "value": 25900.0
+ },
+ {
+  "config_id": "fiat.500.limousine-elettrica-42-kwh.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/500-hybrid/dec-26/Preisliste_Fiat_500_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.600e.600-elektro-icon.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.600e.600-elektro-pop.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.600e.laprima.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Elektrische Nenndauerleistung 30 min: 62 kW (115 kW Max-Leistung)",
+  "value": 62.0
+ },
+ {
+  "config_id": "fiat.600e.laprima.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/qubo-l/dec-26/Preisliste_Fiat_QUBO.pdf",
+  "source_date": "2026-12-01",
+  "note": "e-Doblò Kastenwagen wird in AT aktuell als Fiat QUBO (L) Elektro 100 kW (136 PS) verkauft; technische Daten: Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP ELEKTRO 320 km (44 kWh brutto/43,8 netto, 83 kW), Listenpreis brutto inkl. 0% NoVA + 20% USt",
+  "value": 26400.0
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTROANTRIEB: Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Elektrische Nenndauerleistung 30 min: 53 kW (max 83 kW/113 PS)",
+  "value": 53.0
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Stromverbrauch kombiniert WLTP: 16,8 kWh/100km (POP/ICON 44 kWh); 54 kWh: 16,3-16,7",
+  "value": 16.8
+ },
+ {
+  "config_id": "fiat.grande-panda.icon-elektro-44-kwh-lfp.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.grande-panda.la-prima-elektro-44-kwh-lfp.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "fiat.grande-panda.elektro.my2026.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/grande-panda/dec-26/Preisliste_Fiat_Grande_Panda_2026-12-01.pdf",
+  "source_date": "2026-12-01",
+  "note": "POP Elektro 44 kWh LFP: Antrieb Vorderräder",
+  "value": "FWD"
+ },
+ {
+  "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_ASTRA_MCA_Preisliste_MYG0-02_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Astra 5-Türer Ultimate Electric 115 kW (156 PS), Gesamtpreis inkl. 0% NoVA + 20% USt (Sportstourer Ultimate Electric: 48090)",
+  "value": 46090.0
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Trim nicht spezifiziert; günstigster Trim mit Electric 156 (115 kW, ZIF): EDITION 33570 (START nur mit 136 PS; YES 35670, GS 36670, Ultimate 38870)",
+  "value": 33570.0
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "30-Minuten-Leistung (Dauerleistung) Electric Motor ZIF: 62 kW (84 PS)",
+  "value": 62.0
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Technische Daten Electric: Frontantrieb",
+  "value": "FWD"
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric ZIF (115 kW)",
+  "value": 1920.0
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "model_year",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Preisliste Ausgabe MYK0-04, Stand 01.12.2026; aktuell als Neuwagen verkauft",
+  "value": 2026
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer (70/156/EWG) 1469 kg minus 75 kg Fahrer = 1394 kg",
+  "value": 1394.0
+ },
+ {
+  "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Stromverbrauch kombiniert WLTP Electric ZIF: 13,8-15,4 kWh/100km (angegeben: max)",
+  "value": 15.4
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric Motor ZRF (GSE 281, 207 kW)",
+  "value": 1987.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer 1629 kg minus 75 = 1554 kg (GSE 281)",
+  "value": 1554.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "START wird in der AT-Liste 12/2026 nur mit Electric 136 (100 kW) angeboten; Wert für Electric 156 (ZIF)",
+  "value": 1920.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Electric 156 (ZIF): Leergewicht inkl. Fahrer 1469 kg minus 75 = 1394 kg",
+  "value": 1394.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Ultimate Electric 156 (115 kW, 54 kWh), Gesamtpreis inkl. 0% NoVA + USt",
+  "value": 38870.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric ZIF",
+  "value": 1920.0
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer 1469 kg minus 75 = 1394 kg (Electric ZIF)",
+  "value": 1394.0
+ },
+ {
+  "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-02_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "EDITION Electric 113 (83 kW) Extended Battery 54 kWh brutto/52,8 netto (ZLF), inkl. 0% NoVA + USt",
+  "value": 34110.0
+ },
+ {
+  "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_FRONTERA_Preisliste_MYD0-02_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "ULTIMATE Electric 113 (83 kW) Standard Battery 44 kWh brutto/43,7 netto (ZFF), inkl. 0% NoVA + USt",
+  "value": 36310.0
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "EDITION Electric 157 kW (213 PS) 73 kWh (FAF), inkl. 0% NoVA + USt",
+  "value": 46360.0
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "EDITION Electric 239 kW (325 PS) 73 kWh AWD Dual Motor (G1i), inkl. 0% NoVA + USt",
+  "value": 50960.0
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "ULTIMATE Electric 157 kW (213 PS) 73 kWh (FAF), inkl. 0% NoVA + USt",
+  "value": 55760.0
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "ULTIMATE Electric 170 kW (231 PS) 97 kWh Long Range (ZDF), inkl. 0% NoVA + USt",
+  "value": 60660.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "GSE Electric 207 kW (281 PS, ZRF), inkl. 0% NoVA + USt",
+  "value": 47820.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric Motor ZRF",
+  "value": 2060.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer 1672 kg minus 75 = 1597 kg (ZRF)",
+  "value": 1597.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric ZIF (115 kW)",
+  "value": 2015.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer 1615 kg minus 75 = 1540 kg (Electric ZIF)",
+  "value": 1540.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Ultimate Electric 156 (115 kW, ZIF), inkl. 0% NoVA + USt",
+  "value": 43320.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht Electric ZIF",
+  "value": 2015.0
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_MOKKA_Preisliste_MY70-03_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht inkl. Fahrer 1615 kg minus 75 = 1540 kg (Electric ZIF)",
+  "value": 1540.0
+ },
+ {
+  "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "ADAC Autokatalog: Nenndauerleistung 62 kW für den 115-kW-Antrieb (e-208 156); identischer Antriebsstrang im e-2008 156; Peugeot AT-Preisliste nennt keine Dauerl",
+  "value": 62.0
+ },
+ {
+  "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+  "source_date": "2026-12-09",
+  "note": "Energieverbrauch nach WLTP kombiniert, ELEKTRO 156 (51 kWh)",
+  "value": 15.3
+ },
+ {
+  "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_2008.pdf",
+  "source_date": "2026-12-09",
+  "note": "Energieverbrauch nach WLTP kombiniert, ELEKTRO 156 (51 kWh)",
+  "value": 15.3
+ },
+ {
+  "config_id": "peugeot.208.e-156-gt.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+  "source_date": "2026-12-01",
+  "note": "Trim 'GT' in AT-Liste 12/2026 als GT EXCLUSIVE geführt: ELEKTRO 156 (51 kWh) GT EXCLUSIVE 39.120 € brutto inkl. 0% NoVA + USt",
+  "value": 39120.0
+ },
+ {
+  "config_id": "peugeot.208.e-156-gt.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "ADAC Autokatalog e-208 156 GT: Nenndauerleistung 62 kW (Max 115 kW)",
+  "value": 62.0
+ },
+ {
+  "config_id": "peugeot.208.e-156-gt.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "Vorderradantrieb (Elektromotor an der Vorderachse)",
+  "value": "FWD"
+ },
+ {
+  "config_id": "peugeot.208.e-156-gt.bev",
+  "field": "model_year",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+  "source_date": "2026-12-01",
+  "note": "Aktuell als Neuwagen in AT verkauft (208 II Facelift, Preisliste Stand 01.12.2026)",
+  "value": 2026
+ },
+ {
+  "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_208.pdf",
+  "source_date": "2026-12-01",
+  "note": "Günstigster Trim ELEKTRO 156 (51 kWh): STYLE 33.260 € brutto (ALLURE PLUS 35.060, ENVY 35.410, GT EXCLUSIVE 39.120)",
+  "value": 33260.0
+ },
+ {
+  "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "ADAC: Nenndauerleistung 62 kW (115-kW-Antrieb)",
+  "value": 62.0
+ },
+ {
+  "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "Vorderradantrieb",
+  "value": "FWD"
+ },
+ {
+  "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "ADAC: Nenndauerleistung 62 kW (115-kW-Antrieb)",
+  "value": 62.0
+ },
+ {
+  "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/329826/",
+  "source_date": "2026-12-14",
+  "note": "Vorderradantrieb",
+  "value": "FWD"
+ },
+ {
+  "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+  "source_date": "2026-12-01",
+  "note": "Peugeot AT-Preisliste nennt keine Dauerleistung und ADAC-e-208-136-Variantenseite nicht direkt abrufbar; Wert = 30-Minuten-Leistung 57 kW des baugleichen Stella",
+  "value": 57.0
+ },
+ {
+  "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "MY2024 'Dual Motor 320 AWD' in aktueller AT-Liste als ELEKTRO 325 (73 kWh) dual motor AWD; günstigster Trim ALLURE PLUS 47.740 € brutto (GT PLUS 51.930, GT EXCL",
+  "value": 47740.0
+ },
+ {
+  "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 325 dual motor AWD: Stromverbrauch kombiniert WLTP 17,4-17,9 kWh/100km (angegeben: max)",
+  "value": 17.9
+ },
+ {
+  "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 210 (74 kWh) ALLURE PLUS 45.240 € brutto (GT PLUS 49.430; STYLE 42.950, GT EXCLUSIVE 52.890)",
+  "value": 45240.0
+ },
+ {
+  "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antriebsrad: Frontantrieb (ELEKTROMOTOR 210)",
+  "value": "FWD"
+ },
+ {
+  "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässige Gesamtmasse, ELEKTROMOTOR 210",
+  "value": 2600.0
+ },
+ {
+  "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht 2073 kg (ohne Fahrer; Masse in fahrbereitem Zustand 2148 kg = +75 kg)",
+  "value": 2073.0
+ },
+ {
+  "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 210: Stromverbrauch kombiniert WLTP 16,8-17,4 kWh/100km (angegeben: max)",
+  "value": 17.4
+ },
+ {
+  "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Trim nicht spezifiziert; günstigster Trim STYLE ELEKTRO 230 (97 kWh) Long Range 50.540 € brutto (ALLURE PLUS 54.730, GT PLUS 58.190)",
+  "value": 50540.0
+ },
+ {
+  "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Antriebsrad: Frontantrieb (ELEKTROMOTOR 230 Long Range)",
+  "value": "FWD"
+ },
+ {
+  "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässige Gesamtmasse, ELEKTROMOTOR 230 Long Range",
+  "value": 2690.0
+ },
+ {
+  "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht 2166 kg (ohne Fahrer; Masse in fahrbereitem Zustand 2241 kg)",
+  "value": 2166.0
+ },
+ {
+  "config_id": "peugeot.3008.e-long-range-230.my2024.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 230 Long Range: Stromverbrauch kombiniert WLTP 17,1-18,1 kWh/100km (angegeben: max)",
+  "value": 18.1
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "30-Minuten-Leistung ELEKTROMOTOR 325 Dual Motor AWD: 136 kW (185 PS); Spitzenleistung gesamt 239 kW",
+  "value": 136.0
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Stromverbrauch kombiniert WLTP 17,4-17,9 kWh/100km (angegeben: max)",
+  "value": 17.9
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 230 Long Range: kombiniert WLTP 17,1-18,1 kWh/100km (angegeben: max)",
+  "value": 18.1
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_3008.pdf",
+  "source_date": "2026-12-01",
+  "note": "ELEKTRO 210: kombiniert WLTP 16,8-17,4 kWh/100km (angegeben: max); STYLE 210: 42.950 €",
+  "value": 17.4
+ },
+ {
+  "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht ELEKTRO 156 (55 kWh) Limousine",
+  "value": 2190.0
+ },
+ {
+  "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht min-max inkl. Fahrer 1749-1884 kg; min 1749 minus 75 kg Fahrer = 1674 kg",
+  "value": 1674.0
+ },
+ {
+  "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Energieverbrauch kombiniert WLTP, ELEKTRO 156 Limousine (58,3/55 kWh)",
+  "value": 15.6
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht ELEKTROMOTOR 230 (97 kWh) Long Range",
+  "value": 2940.0
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht 2241 kg (ohne Fahrer; Masse in fahrbereitem Zustand 2316 kg = +75)",
+  "value": 2241.0
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Stromverbrauch kombiniert WLTP 18,0-19,1 kWh/100km (angegeben: max)",
+  "value": 19.1
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht ELEKTROMOTOR 210 (74 kWh)",
+  "value": 2850.0
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht 2150 kg (ohne Fahrer; Masse in fahrbereitem Zustand 2225 kg)",
+  "value": 2150.0
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_5008.pdf",
+  "source_date": "2026-12-01",
+  "note": "Stromverbrauch kombiniert WLTP 17,7-18,3 kWh/100km (angegeben: max)",
+  "value": 18.3
+ },
+ {
+  "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Zulässiges Gesamtgewicht ELEKTRO 156 (55 kWh) SW",
+  "value": 2200.0
+ },
+ {
+  "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Leergewicht min-max inkl. Fahrer 1783-1902 kg; min 1783 minus 75 = 1708 kg",
+  "value": 1708.0
+ },
+ {
+  "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.peugeot.at/content/dam/peugeot/austria/downloads/preisliste/Preisliste_308_308_SW.pdf",
+  "source_date": "2026-12-01",
+  "note": "Energieverbrauch kombiniert WLTP, ELEKTRO 156 SW",
+  "value": 15.3
+ },
+ {
+  "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX.pdf",
+  "source_date": "2026-11",
+  "note": "BMW iX AT price list, Preisstand 11/2026",
+  "value": 99950.0
+ },
+ {
+  "config_id": "cupra.born.e-boost-58-kwh.bev",
+  "field": "model_year",
+  "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+  "source_date": "2026-11",
+  "note": "e-Boost 58 not in current AT price list",
+  "value": "historical"
+ },
+ {
+  "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+  "source_date": "2026-11",
+  "note": "Born PLUS 58/61 140 kW",
+  "value": 39900.0
+ },
+ {
+  "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+  "source_date": "2026-11",
+  "note": "Born ENDURANCE 79/84 170 kW",
+  "value": 45500.0
+ },
+ {
+  "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+  "source_date": "2026-11",
+  "note": "Tavascan Base 58 140 kW",
+  "value": 45400.0
+ },
+ {
+  "config_id": "ford.e-tourneo-custom-v710-m1-passenger-up-to-9-seats.standard.rwd.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/tourneo-custom/2generation/348715/",
+  "source_date": "2025-01",
+  "note": "ADAC Autokatalog: Nennleistung 85 kW",
+  "value": 85.0
+ },
+ {
+  "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+  "field": "model_year",
+  "source_url": "https://www.mercedes-benz.at/vans/buy/price-lists-brochures.html",
+  "source_date": "2026-12",
+  "note": "Auslauf 05/2025, no longer sold new in AT",
+  "value": "historical"
+ },
+ {
+  "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+  "source_date": "2025-10",
+  "note": "MB AT press release: GLC 250 elektrisch from 63.810 EUR",
+  "value": 63810.0
+ },
+ {
+  "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+  "field": "model_year",
+  "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+  "source_date": "2025-10",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+  "source_date": "2025-10",
+  "note": "MB AT press release: GLC 300 4MATIC elektrisch from 67.410 EUR",
+  "value": 67410.0
+ },
+ {
+  "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+  "source_date": "2025-10",
+  "note": "MB AT press release: GLC 400 4MATIC from 72.450 EUR",
+  "value": 72450.0
+ },
+ {
+  "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://presse.mercedes-benz.at/news-der-elektrifizierte-bestseller-ist-da-der-neue-elektrische-glc-ab-sofort-bestellbar?id=224891&menueid=10733&l=deutsch",
+  "source_date": "2025-10",
+  "note": "MB AT press release: GLC 400 4MATIC from 72.450 EUR",
+  "value": 72450.0
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332387/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 3500 kg (56 kWh, 100 kW, Normaldach)",
+  "value": 3500.0
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332387/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2537 kg = Masse in fahrbereitem Zustand; minus 75 kg",
+  "value": 2462.0
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332425/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 4250 kg (113 kWh, 150 kW)",
+  "value": 4250.0
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sprinter/907-910/332425/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 3153 kg = Masse in fahrbereitem Zustand; minus 75 kg",
+  "value": 3078.0
+ },
+ {
+  "config_id": "mini.cooper.e-classic-trim.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.mini.at/content/dam/MINI/marketDSM_AT/mini_at/preislisten/Models/J01_MINI_Cooper_0127_online.pdf.asset.1795013438118.pdf",
+  "source_date": "2027-01",
+  "note": "MINI Cooper AT price list, Preisstand 01/2027",
+  "value": 30200.0
+ },
+ {
+  "config_id": "mini.cooper.e-classic-trim.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+  "source_date": "2025-01",
+  "note": "ADAC: Nennleistung 55 kW",
+  "value": 55.0
+ },
+ {
+  "config_id": "mini.cooper.e-classic-trim.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+  "source_date": "2025-01",
+  "note": "ADAC: Vorderradantrieb",
+  "value": "FWD"
+ },
+ {
+  "config_id": "mini.cooper.e-classic-trim.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 1990 kg",
+  "value": 1990.0
+ },
+ {
+  "config_id": "mini.cooper.e-classic-trim.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/330180/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 1615 kg; minus 75 kg",
+  "value": 1540.0
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.mini.at/content/dam/MINI/marketDSM_AT/mini_at/home/pdf/models/U25_MINI_Countryman_0725_online.pdf.asset.1753071963923.pdf",
+  "source_date": "2025-07",
+  "note": "MINI Countryman AT price list 07/2025: Countryman E",
+  "value": 39900.0
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+  "source_date": "2026-01",
+  "note": "ADAC: Nennleistung 68 kW (Countryman E)",
+  "value": 68.0
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+  "source_date": "2026-01",
+  "note": "ADAC: Vorderradantrieb (Countryman E)",
+  "value": "FWD"
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+  "source_date": "2026-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2435 kg (Countryman E)",
+  "value": 2435.0
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+  "source_date": "2026-01",
+  "note": "ADAC Leergewicht (EU) 1940 kg; minus 75 kg",
+  "value": 1865.0
+ },
+ {
+  "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348790/",
+  "source_date": "2026-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 14.8 kWh/100 km",
+  "value": 14.8
+ },
+ {
+  "config_id": "polestar.coup.live-page-undated.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.polestar.com/at/configure/polestar-4-coupe",
+  "source_date": "2026-12",
+  "note": "Polestar AT configurator: Polestar 4 Coupé Long Range Single Motor",
+  "value": 59990.0
+ },
+ {
+  "config_id": "polestar.coup.live-page-undated.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
+  "source_date": "2025-01",
+  "note": "ADAC: Heckantrieb",
+  "value": "RWD"
+ },
+ {
+  "config_id": "polestar.coup.live-page-undated.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.ludego.com/polestar/polestar-4/",
+  "source_date": "2026-12",
+  "note": "zul. Gesamtgewicht 2685 kg",
+  "value": 2685.0
+ },
+ {
+  "config_id": "polestar.coup.live-page-undated.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2230 kg; minus 75 kg",
+  "value": 2155.0
+ },
+ {
+  "config_id": "polestar.coup.live-page-undated.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/polestar/4/1generation/330709/",
+  "source_date": "2025-01",
+  "note": "ADAC: Stromverbrauch kombiniert (WLTP) 17.8 kWh/100 km",
+  "value": 17.8
+ },
+ {
+  "config_id": "skoda.elroq.50.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/elroq/elroq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.elroq.60.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/elroq/elroq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.elroq.85.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/elroq/elroq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/elroq/elroq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338058/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2650 kg",
+  "value": 2650.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338058/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2182 kg; minus 75 kg",
+  "value": 2107.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338058/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 14.8 kWh/100 km",
+  "value": 14.8
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338059/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2750 kg",
+  "value": 2750.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338059/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2265 kg; minus 75 kg",
+  "value": 2190.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338059/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 15.7 kWh/100 km",
+  "value": 15.7
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340323/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2750 kg",
+  "value": 2750.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340323/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2293 kg; minus 75 kg",
+  "value": 2218.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340323/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 15.8 kWh/100 km",
+  "value": 15.8
+ },
+ {
+  "config_id": "skoda.enyaq.85-rwd.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/enyaq/enyaq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.enyaq.85x-awd.bev",
+  "field": "model_year",
+  "source_url": "https://www.skoda.at/enyaq/enyaq",
+  "source_date": "2026-12",
+  "note": "current model year 2026",
+  "value": 2026
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2504 kg",
+  "value": 2504.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2036 kg; minus 75 kg",
+  "value": 1961.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 15.6 kWh/100 km",
+  "value": 15.6
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2650 kg",
+  "value": 2650.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2179 kg; minus 75 kg",
+  "value": 2104.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 15.0 kWh/100 km",
+  "value": 15.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2750 kg",
+  "value": 2750.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2261 kg; minus 75 kg",
+  "value": 2186.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 16.0 kWh/100 km",
+  "value": 16.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "max_permissible_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/",
+  "source_date": "2025-01",
+  "note": "ADAC: Zul. Gesamtgewicht 2750 kg",
+  "value": 2750.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/",
+  "source_date": "2025-01",
+  "note": "ADAC Leergewicht (EU) 2289 kg; minus 75 kg",
+  "value": 2214.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340322/",
+  "source_date": "2025-01",
+  "note": "ADAC: Verbrauch kombiniert (WLTP) 16.0 kWh/100 km",
+  "value": 16.0
+ },
+ {
+  "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift-2/350771/",
+  "source_date": "2026-07",
+  "note": "ADAC: Nennleistung 70 kW",
+  "value": 70.0
+ },
+ {
+  "config_id": "volvo.ex30.p5-electric-200-kw-272-ps-51-kwh-nominal-rwd.my2027.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.volvocars.com/at/l/beratung-und-kauf/beratung/preislisten/",
+  "source_date": "2026-04",
+  "note": "Volvo EX30 P5 Essential; electrive 2026-04",
+  "value": 36990.0
+ },
+ {
+  "config_id": "byd.atto-2.standard.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.bydauto.at/modelle/atto-2-dmi",
+  "source_date": "2026-09-30",
+  "note": "Technical data shows 'Antrieb: Front' for all variants (Active, Boost, Comfort)",
+  "value": "FWD"
+ },
+ {
+  "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf",
+  "source_date": "2026-09-30",
+  "note": "Nennleistung (kW) 70 for Design RWD per technical data",
+  "value": 70.0
+ },
+ {
+  "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_sealion-7_1026.pdf",
+  "source_date": "2026-09-30",
+  "note": "Nennleistung 145 kW for Excellence AWD (same dual-motor setup as Design AWD)",
+  "value": 145.0
+ },
+ {
+  "config_id": "byd.sealion-7.eu-2026.design-awd.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.preiswert-leasen.de/autos/byd/sealion-7",
+  "source_date": "2026-10-03",
+  "note": "WLTP combined 21.4 kWh/100km for Design AWD (82.5 kWh battery) per preiswert-leasen.de citing manufacturer data",
+  "value": 21.4
+ },
+ {
+  "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://hyundai.azureedge.net/media/mmubij4k/hyundai-kona-ev-my27-202607.pdf",
+  "source_date": "2026-07-09",
+  "note": "Smart Line 48.6 kWh (99 kW/135 PS) UVP €32,490; includes NoVA + 20% VAT",
+  "value": 32490.0
+ },
+ {
+  "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Air Standard Range (58.3 kWh) Listenpreis €37,490; includes MwSt",
+  "value": 37490.0
+ },
+ {
+  "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Technical data shows 'FWD - Vorderradantrieb' for all Air variants",
+  "value": "FWD"
+ },
+ {
+  "config_id": "kia.ev3.58-3-kwh-earth.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Earth Long Range (81.4 kWh) Listenpreis €46,640; config shows 58.3 kWh but AT price list only offers Earth with 81.4 kWh",
+  "value": 46640.0
+ },
+ {
+  "config_id": "kia.ev3.58-3-kwh-earth.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Earth Long Range FWD shows 'FWD - Vorderradantrieb'",
+  "value": "FWD"
+ },
+ {
+  "config_id": "kia.ev3.81-4-kwh-air.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Air Long Range (81.4 kWh) shows 'FWD - Vorderradantrieb'",
+  "value": "FWD"
+ },
+ {
+  "config_id": "kia.ev3.standard.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Air Standard Range (58.3 kWh) base price €37,490; 'Standard' config likely maps to Air trim",
+  "value": 37490.0
+ },
+ {
+  "config_id": "kia.ev3.standard.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Nenndauerleistung 50 kW (68 PS) for all EV3 variants per technical data",
+  "value": 50.0
+ },
+ {
+  "config_id": "kia.ev3.standard.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "All standard range variants are FWD",
+  "value": "FWD"
+ },
+ {
+  "config_id": "kia.ev3.standard.bev",
+  "field": "model_year",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "MY27 price list dated Oct 2026",
+  "value": 2027
+ },
+ {
+  "config_id": "kia.ev3.standard.bev",
+  "field": "wltp_kwh_100km",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "WLTP combined 14.9–15.8 kWh/100km for 58.3 kWh battery; using best-case 14.9",
+  "value": 14.9
+ },
+ {
+  "config_id": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV3_MY27.pdf",
+  "source_date": "2026-10-29",
+  "note": "Duplicate config_id; same as first entry - Air Standard Range is FWD",
+  "value": "FWD"
+ },
+ {
+  "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+  "field": "drivetrain",
+  "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/neuwagen/mg4_urban_design_edition_web.pdf",
+  "source_date": "2026-09-15",
+  "note": "Technical data shows 'Antrieb: Vorderradantrieb' for Design Edition",
+  "value": "FWD"
+ },
+ {
+  "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+  "source_date": "2026-10-30",
+  "note": "All MGS5 EV variants show 'Heckantrieb' / 'Hinterrad-Antrieb'",
+  "value": "RWD"
+ },
+ {
+  "config_id": "mg.mgs5-ev.comfort-standard-range.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+  "source_date": "2026-10-30",
+  "note": "All MGS5 EV variants show 'Heckantrieb' / 'Hinterrad-Antrieb'",
+  "value": "RWD"
+ },
+ {
+  "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+  "field": "drivetrain",
+  "source_url": "https://www.auto-ferstl.at/liste-mg-s5-ev-a__1702_alle.php",
+  "source_date": "2026-10-30",
+  "note": "All MGS5 EV variants show 'Heckantrieb' / 'Hinterrad-Antrieb'",
+  "value": "RWD"
+ },
+ {
+  "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+  "field": "at_list_price_eur",
+  "source_url": "http://www-europe.nissan-cdn.net/content/dam/Nissan/at/Pricelists-and-Brochures/neuer-leaf/preisliste-leaf.pdf",
+  "source_date": "2026-07-03",
+  "note": "Engage+ 75 kWh Preis inkl. NoVA und MwSt €45,650.40",
+  "value": 45650.4
+ },
+ {
+  "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+  "field": "continuous_power_kw",
+  "source_url": "http://www-europe.nissan-cdn.net/content/dam/Nissan/at/Pricelists-and-Brochures/neuer-leaf/preisliste-leaf.pdf",
+  "source_date": "2026-07-03",
+  "note": "30-Minuten Dauerleistung 70 kW for both 52 kWh and 75 kWh variants",
+  "value": 70.0
+ },
+ {
+  "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "RWD Long Range (92.2 kWh) UVP €63,600; includes NoVA + 20% VAT",
+  "value": 63600.0
+ },
+ {
+  "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+  "field": "continuous_power_kw",
+  "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf",
+  "source_date": "2026-11-05",
+  "note": "Nennleistung 110 kW for RWD variants per XPeng G9 technical specs",
+  "value": 110.0
+ },
+ {
+  "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+  "field": "model_year",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Current model on sale in Austria (MY2026/2027)",
+  "value": 2026
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Current AWD Performance price €72,600; historical Oct 2025 model no longer sold new",
+  "value": 72600.0
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
+  "field": "model_year",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Oct 2025 pre-facelift model replaced by new G9 (Nov 2026)",
+  "value": "historical"
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Current RWD Long Range price €63,600; historical Oct 2025 model no longer sold new",
+  "value": 63600.0
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
+  "field": "model_year",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Oct 2025 pre-facelift model replaced by new G9 (Nov 2026)",
+  "value": "historical"
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Current RWD Standard Range price €59,600; historical Oct 2025 model no longer sold new",
+  "value": 59600.0
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
+  "field": "model_year",
+  "source_url": "https://store.xpeng.com/at/configurator/New_G9",
+  "source_date": "2026-11-06",
+  "note": "Oct 2025 pre-facelift model replaced by new G9 (Nov 2026)",
+  "value": "historical"
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
+  "field": "model_year",
+  "source_url": "https://www.xpeng.com/at/model/p7plus",
+  "source_date": "2026-11-06",
+  "note": "Original P7 replaced by P7+ in 2026; not sold new in Austria",
+  "value": "historical"
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
+  "field": "model_year",
+  "source_url": "https://www.xpeng.com/at/model/p7plus",
+  "source_date": "2026-11-06",
+  "note": "Original P7 replaced by P7+ in 2026; not sold new in Austria",
+  "value": "historical"
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+  "field": "model_year",
+  "source_url": "https://www.xpeng.com/at/model/p7plus",
+  "source_date": "2026-11-06",
+  "note": "Original P7 replaced by P7+ in 2026; not sold new in Austria",
+  "value": "historical"
+ },
+ {
+  "config_id": "byd.atto-2.standard.bev",
+  "field": "drivetrain",
+  "source_url": "https://wi.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/atto-2/1generation/338826/",
+  "source_date": "2026-12",
+  "note": "harvest: r_int_018_vetted_20261212.json (ACCEPT, entry for byd.atto-2.active.bev): ADAC Autokatalog Atto 2 1st gen 'Antriebsart | Vorderrad'; single-motor FWD l",
+  "value": "FWD"
+ },
+ {
+  "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.mgmotor.at/model/mgs5-ev",
+  "source_date": "2026-11",
+  "note": "harvest: nexus_payload_cache.json G12-BEV-06 'at_list_price_eur': 39280 (Comfort Long Range 64 kWh); corroborated G12-CFG-008 gross_eur 39280 (NoVA 0). G13-COR-",
+  "value": 39280.0
+ },
+ {
+  "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+  "field": "at_list_price_eur",
+  "source_url": "https://www.mgmotor.at/model/mgs5-ev",
+  "source_date": "2026-11",
+  "note": "harvest: nexus_payload_cache.json G12-BEV-06 'at_list_price_eur': 42130 (Luxury Long Range 64 kWh); corroborated G12-CFG-009 gross_eur 42130 (NoVA 0). G13-COR-0",
+  "value": 42130.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md (+ -DeepSeek.md/-Gemini.md): skoda.at Enyaq_Preisliste.pdf 'Leergewicht (kg) inkl. Fahrer (75 kg)' Enyaq 60 = 206",
+  "value": 1989.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at Enyaq_Preisliste.pdf Enyaq 85 EU running-order mass 2150 incl. 75 kg driver; derived 2150-75=2075 (Gemi",
+  "value": 2075.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at Enyaq_Preisliste.pdf Enyaq 85x EU running-order mass 2218 incl. 75 kg driver; derived 2218-75=2143. ACC",
+  "value": 2143.0
+ },
+ {
+  "config_id": "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at Enyaq_Preisliste.pdf Enyaq RS EU running-order mass 2237 incl. 75 kg driver; derived 2237-75=2162. ACCE",
+  "value": 2162.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at price-list/technical PDFs Enyaq Coupé 85 EU running-order mass 2155 incl. 75 kg driver; derived 2155-75",
+  "value": 2080.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at price-list/technical PDFs Enyaq Coupé 85x EU running-order mass 2223 incl. 75 kg driver; derived 2223-7",
+  "value": 2148.0
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+  "field": "unladen_mass_kg",
+  "source_url": "",
+  "source_date": "2026-12-13",
+  "note": "harvest: RESEARCH_ROUND7_VETTING_2026-12-13.md: skoda.at price-list/technical PDFs Enyaq Coupé RS EU running-order mass 2243 incl. 75 kg driver; derived 2243-75",
+  "value": 2168.0
+ }
+]

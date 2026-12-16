@@ -1,0 +1,2767 @@
+{
+  "work_order": "R-INT-034",
+  "title": "Round-11/12/13 AT prices and the current Enyaq/G9 configurations",
+  "generated_at": "2026-12-14T13:44:11Z",
+  "independent_of_submitter": true,
+  "inputs": [
+    "RESEARCH_ROUND11_PART1_VETTING_2026-12-14.md",
+    "RESEARCH_ROUND11_PART2_VETTING_2026-12-14.md",
+    "RESEARCH_ROUND12_GEMINI_VETTING_2026-12-14.md",
+    "RESEARCH_ROUND13_PDF_VETTING_2026-12-14.md",
+    "RESEARCH_ROUND14_MERCEDES_CONFIGURATOR_VETTING_2026-12-14.md"
+  ],
+  "at_missing_gross": {
+    "before": 1190,
+    "after": 1142
+  },
+  "summary": {
+    "accept_rows": 69,
+    "accepted_targets": 69,
+    "at_missing_gross_after": 1142,
+    "at_missing_gross_before": 1190,
+    "de_targets": 3,
+    "e208_technical_rows": 8,
+    "historical_targets": 2,
+    "new_configs": 7,
+    "not_sold_new": 8,
+    "observed_targets": 4,
+    "promo_targets": 2,
+    "unmatched": 5
+  },
+  "new_configs": [
+    {
+      "key": "enyaq-60",
+      "config_id": "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": "gen2-facelift-2025",
+      "variant": "60",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "specs": {
+        "electric_peak_power_kw": {
+          "value": 150.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 70.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_usable_kwh": {
+          "value": 58.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:r12-vetting",
+          "basis": {
+            "label": "round 12 vetted value for the MY2026 config",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 61.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:r12-vetting",
+          "basis": {
+            "label": "round 12 vetted value for the MY2026 config",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 44780.0,
+          "basis": "ab",
+          "price_date": null,
+          "source": "skoda.at/enyaq/enyaq \"60. Preis ab € 44.780,00\" (61 gross / 58 net kWh)",
+          "source_url": "",
+          "note": "confirms the 2b value",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r12:NEW Enyaq facelift 60"
+        }
+      ]
+    },
+    {
+      "key": "enyaq-85",
+      "config_id": "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": "gen2-facelift-2025",
+      "variant": "85",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 82.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 210.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 89.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": []
+    },
+    {
+      "key": "enyaq-85x",
+      "config_id": "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": "gen2-facelift-2025",
+      "variant": "85x",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 82.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 210.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": []
+    },
+    {
+      "key": "enyaq-rs",
+      "config_id": "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq",
+      "model_slug": "enyaq",
+      "generation": "gen2-facelift-2025",
+      "variant": "RS",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 79.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 84.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 250.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 60390.0,
+          "basis": "ab",
+          "price_date": null,
+          "source": "skoda.at/enyaq/enyaq \"Enyaq RS. Preis ab € 60.390,00\"",
+          "source_url": "",
+          "note": "confirms the 2b value",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r12:NEW Enyaq facelift RS"
+        }
+      ]
+    },
+    {
+      "key": "coupe-85",
+      "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq Coupe",
+      "model_slug": "enyaq-coupe",
+      "generation": "gen2-facelift-2025",
+      "variant": "85",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 82.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 210.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 89.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 57890.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "skoda.at/enyaq-coupe",
+          "source_url": "",
+          "note": "Enyaq Coupe 85 current price (round 11 part 2 addendum)",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "owner:coupe-85"
+        }
+      ]
+    },
+    {
+      "key": "coupe-85x",
+      "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq Coupe",
+      "model_slug": "enyaq-coupe",
+      "generation": "gen2-facelift-2025",
+      "variant": "85x",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 82.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 210.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 60690.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "skoda.at/enyaq-coupe",
+          "source_url": "",
+          "note": "Enyaq Coupe 85x current price (round 11 part 2 addendum)",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "owner:coupe-85x"
+        }
+      ]
+    },
+    {
+      "key": "coupe-rs",
+      "config_id": "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+      "make": "Skoda",
+      "make_slug": "skoda",
+      "model": "Enyaq Coupe",
+      "model_slug": "enyaq-coupe",
+      "generation": "gen2-facelift-2025",
+      "variant": "RS",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "hardware_from": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "specs": {
+        "battery_usable_kwh": {
+          "value": 79.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "battery_gross_kwh": {
+          "value": 84.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_peak_power_kw": {
+          "value": 250.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "electric_continuous_power_kw": {
+          "value": 77.0,
+          "confidence": "inferred",
+          "needs_research": true,
+          "provenance": "copied:same_hardware:skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+          "basis": {
+            "label": "same hardware as skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "needs_research_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "wltp_consumption_kwh_100km",
+        "wltp_range_km"
+      ],
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 63090.0,
+          "basis": "ab",
+          "price_date": null,
+          "source": "skoda.at/enyaq-coupe \"Enyaq Coupé RS. Preis ab € 63.090,00\"",
+          "source_url": "",
+          "note": "new",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r12:NEW Enyaq Coupé facelift RS"
+        }
+      ]
+    }
+  ],
+  "configs": [
+    {
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 110348.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "audi.at bare domain \"ab € 110.348,00\"",
+          "source_url": "",
+          "note": "bare domain, needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:audi.e-tron-gt.elektro-370-kw-…awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:audi.e-tron-gt.elektro-370-kw-…awd.bev"
+      ]
+    },
+    {
+      "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 82950.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "bmw.at \"iX xDrive45 Ab € 82.950\"",
+          "source_url": "",
+          "note": "same as round 10",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:bmw.ix.xdrive45-…bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:bmw.ix.xdrive45-…bev"
+      ]
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+      "observations": [
+        {
+          "kind": "de",
+          "market": "DE",
+          "gross_eur": 47990.0,
+          "basis": "observed_gross",
+          "price_date": null,
+          "source": "ADAC",
+          "source_url": "",
+          "note": "BYD Seal Comfort DE price; never an AT prefill",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "de:byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "de:byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev"
+      ]
+    },
+    {
+      "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34840.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "same PDF; there are two Extended Range rows (32,640 / 34,840)",
+          "source_url": "",
+          "note": "needs_research: check the row-to-trim match",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 27880.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "citroen.at AT product sheet PDF 11/2026, Standard Range row: net 23,233.33 / gross 27,880",
+          "source_url": "",
+          "note": "class A",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 24900.0,
+          "basis": "ab",
+          "price_date": "2026-02",
+          "source": "citroen.at \"Ab € 24.900 ë-C3 YOU … Urban Range\"",
+          "source_url": "",
+          "note": "not spread to Standard Range",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "de",
+          "market": "DE",
+          "gross_eur": 45190.0,
+          "basis": "observed_gross",
+          "price_date": null,
+          "source": "ADAC",
+          "source_url": "",
+          "note": "e-C5 Aircross Plus 230 DE price; never an AT prefill",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "de:citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev"
+        },
+        {
+          "kind": "promo",
+          "market": "AT",
+          "gross_eur": 46020.0,
+          "basis": "promo_cash",
+          "price_date": null,
+          "source": "AT action price",
+          "source_url": "",
+          "note": "Citroen Aktionspreis (round 11 part 2 addendum) - a special offer",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "promo:citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "de:citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+        "promo:citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "cupraofficial.at CUPRA-Preisliste_11_2026.pdf",
+          "source_url": "",
+          "note": "one price-list row names e-Boost/VZ 79 kWh 240 kW; two ledger rows carry that hardware",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:Cupra Born e-Boost / VZ 79 kWh 240 kW"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:Cupra Born e-Boost / VZ 79 kWh 240 kW"
+      ]
+    },
+    {
+      "config_id": "cupra.born.vz-79-84-326-ps-240-kw.unknown",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "cupraofficial.at CUPRA-Preisliste_11_2026.pdf",
+          "source_url": "",
+          "note": "one price-list row names e-Boost/VZ 79 kWh 240 kW; two ledger rows carry that hardware",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:Cupra Born e-Boost / VZ 79 kWh 240 kW"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:Cupra Born e-Boost / VZ 79 kWh 240 kW"
+      ]
+    },
+    {
+      "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 59900.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "same",
+          "source_url": "",
+          "note": "",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:Cupra Tavascan VZ 4Drive 77 250 kW (Drive)"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:Cupra Tavascan VZ 4Drive 77 250 kW (Drive)"
+      ]
+    },
+    {
+      "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 49900.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "same",
+          "source_url": "",
+          "note": "",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:Cupra Tavascan Endurance (Base) 77 210 kW"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:Cupra Tavascan Endurance (Base) 77 210 kW"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 36890.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "ford.at Puma Gen-E \"Ab-Preis\"",
+          "source_url": "",
+          "note": "not spread to the DE-labelled Premium/Sound",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:ford.puma-gen-e-bx726.standard.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:ford.puma-gen-e-bx726.standard.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 39390.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "ford.at price-list PDF PL-ford_puma_gen_e.pdf, valid from 16.07.2026, p.2",
+          "source_url": "",
+          "note": "Richtpreis 29,869 after bonuses is a special offer",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r12:ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r12:ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "hyundai.ioniq-5.n-84-kwh-448-kw-609-ps-n-grin-boost-478-kw-650-ps-awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 77490.0,
+          "basis": "list",
+          "price_date": "2026-06",
+          "source": "ÖAMTC test sheet, Preis 77,490 €",
+          "source_url": "",
+          "note": "class B; 66,990 is a dealer offer",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:hyundai.ioniq-5.n-84-kwh-…awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:hyundai.ioniq-5.n-84-kwh-…awd.bev"
+      ]
+    },
+    {
+      "config_id": "hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 37490.0,
+          "basis": "ab",
+          "price_date": "2026-06",
+          "source": "e-move.at price table (Smart Line 65 kWh)",
+          "source_url": "",
+          "note": "class C, needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50690.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "same car, second ledger row",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50690.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 49,950 (2026-11)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+      "observations": [
+        {
+          "kind": "observed",
+          "market": "AT",
+          "gross_eur": 98325.0,
+          "basis": "observed_gross",
+          "price_date": "2026-04",
+          "source": "media.mercedes-benz.at press release \"in Österreich ab 98.325 Euro\"",
+          "source_url": "",
+          "note": "needs_research; press price superseded by the official configurator (addendum 115,090); kept as observed",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 115090.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "mercedes-benz.at configurator \"ab € 115.090,00 … Listenpreis inkl. NoVA und 20% MwSt.\"",
+          "source_url": "",
+          "note": "conflicts with DeepSeek's press 98,325 (2026-04); the official configurator wins, the press price is kept as observed; needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 115090.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen, EQS 450+",
+          "source_url": "",
+          "note": "upgrades the earlier \"from\" price: footnote [2] labels it the RRP",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+        "r11p2:mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+        "r14:mercedes-benz.eqs-limousine.eqs-450.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 130610.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen",
+          "source_url": "",
+          "note": "350 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 142280.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "configurator Motorisierungen",
+          "source_url": "",
+          "note": "430 kW, 122 kWh, 16.3 kWh/100 km, 869 km",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 147900.0,
+          "basis": "list",
+          "price_date": "2026-11",
+          "source": "mercedes-benz.at G-Klasse model page \"ab 147.900 € inkl. MwSt.\"",
+          "source_url": "",
+          "note": "the launch press price of 146,990 is older",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.g-class.g-580-…awd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 152480.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "the G 580 is the only electric G-Class, so the model \"ab\" is its base price; replaces 147,900 (2026-11)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.g-class.g-580-…awd.bev",
+        "r14:mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 47870.0,
+          "basis": "ab",
+          "price_date": "2026-07",
+          "source": "presse.mercedes-benz.at \"GLA 200 elektrisch bei 47.870 Euro\"",
+          "source_url": "",
+          "note": "press, per-trim price; needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 48580.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 47,870 (2026-07), which becomes superseded",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+        "r14:mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 53510.0,
+          "basis": "ab",
+          "price_date": "2026-07",
+          "source": "same (\"GLA 250+\")",
+          "source_url": "",
+          "note": "AT name GLA 250+",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 56630.0,
+          "basis": "ab",
+          "price_date": "2026-07",
+          "source": "same",
+          "source_url": "",
+          "note": "",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 52250.0,
+          "basis": "ab",
+          "price_date": "2026-04",
+          "source": "nachrichten.at citing \"ab 52.250 Euro Listenpreis\"",
+          "source_url": "",
+          "note": "class C, needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.glb-electric-…glb-200-elektrisch.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 53020.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "newer than 52,250 (2026-04)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.glb-electric-…glb-200-elektrisch.bev",
+        "r14:mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 64770.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "configurator, Elektrisch filter",
+          "source_url": "",
+          "note": "needs_research: conflicts with the ledger's 59,588.40 uvp_gross (2026-12); the configurator footnote is explicit, so 64,770 wins",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r14:mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev",
+          "authoritative": true
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r14:mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.rwd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+      "observations": [
+        {
+          "kind": "observed",
+          "market": "AT",
+          "gross_eur": 63810.0,
+          "basis": "observed_gross",
+          "price_date": "2026-11",
+          "source": "ev.guru (AT list)",
+          "source_url": "",
+          "note": "class B; not spread to the GLC 400; ev.guru value replaced by the official 67,410 (addendum); kept as observed",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev"
+        },
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 67410.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "presse.mercedes-benz.at \"56.175 Euro ohne MwSt. / 67.410 Euro inkl. MwSt.\"",
+          "source_url": "",
+          "note": "replaces the ev.guru 63,810 (now observed); the model page shows 59,588.40, so needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+        "r11p2:mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev"
+      ]
+    },
+    {
+      "config_id": "mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev",
+      "observations": [
+        {
+          "kind": "historical",
+          "market": "AT",
+          "gross_eur": 80628.0,
+          "basis": "historical_list_price",
+          "price_date": "2024-01",
+          "source": "AT price list",
+          "source_url": "",
+          "note": "launch price; EQV production ended 07/2026 (round 11 part 1)",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "historical:mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "historical:mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev"
+      ]
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+      "observations": [
+        {
+          "kind": "de",
+          "market": "DE",
+          "gross_eur": 42700.0,
+          "basis": "observed_gross",
+          "price_date": null,
+          "source": "ADAC",
+          "source_url": "",
+          "note": "Leaf Engage+ 75 DE price; never an AT prefill",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "de:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "de:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 37890.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "ev.guru (AT list)",
+          "source_url": "",
+          "note": "Aktionspreis 31,990 is a special offer only",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:opel.astra.l-…start-electric-156.fwd.bev"
+        },
+        {
+          "kind": "promo",
+          "market": "AT",
+          "gross_eur": 31990.0,
+          "basis": "promo_cash",
+          "price_date": null,
+          "source": "AT action price",
+          "source_url": "",
+          "note": "Opel Aktionspreis (round 11 part 1) - a special offer, never a list price",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "promo:opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:opel.astra.l-…start-electric-156.fwd.bev",
+        "promo:opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 41490.0,
+          "basis": "list",
+          "price_date": "2026-08",
+          "source": "opel.at Corsa GSE page \"Listenpreis € 41.490 abzüglich € 4.000 …\"",
+          "source_url": "",
+          "note": "explicit list price before bonus",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:opel.corsa.f-seit-2019.gse-gse-281.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 30990.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "ev.guru (AT list)",
+          "source_url": "",
+          "note": "not spread to the GSE",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 29610.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "opel.at Frontera offer page, quote \"Listenpreis € 29.610\" before the listed bonuses (Qwen)",
+          "source_url": "",
+          "note": "newest; ev.guru 28,890 (2026-11) kept as an older observation",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:opel.frontera.b-seit-2024.start-electric-113.fwd.bev"
+        },
+        {
+          "kind": "observed",
+          "market": "AT",
+          "gross_eur": 28890.0,
+          "basis": "observed_gross",
+          "price_date": "2026-11",
+          "source": "ev.guru AT list",
+          "source_url": "",
+          "note": "ev.guru AT list - older observation kept next to the 2026-12 official 29,610",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "observed:opel.frontera.b-seit-2024.start-electric-113.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
+        "observed:opel.frontera.b-seit-2024.start-electric-113.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 35890.0,
+          "basis": "list",
+          "price_date": "2026-10",
+          "source": "opel.at Grandland page \"Angebotspreis € 26.190 setzt sich zusammen aus Listenpreis € 35.890\"",
+          "source_url": "",
+          "note": "needs_research (low for a Long Range)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p1:opel.grandland.ii-…start-electric-231-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p1:opel.grandland.ii-…start-electric-231-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 156, trim not named: Style price as ab",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.elektro-156-51-kwh.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.elektro-156-51-kwh.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektro-156.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektro-156.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 34500.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_2008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-2008 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-allure-plus-156-ps-115-kw-51-kwh.unknown",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 35060.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_208.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-208 Allure Plus 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:allure plus"
+        }
+      ],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": [
+        "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:allure plus"
+      ]
+    },
+    {
+      "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-style-156-ps-115-kw-51-kwh.unknown",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 33260.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_208.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-208 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:style"
+        }
+      ],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": [
+        "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:style"
+      ]
+    },
+    {
+      "config_id": "peugeot.208.e-156-gt.bev",
+      "observations": [],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": []
+    },
+    {
+      "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
+      "observations": [],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": []
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-exclusive-elektro-156.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 39120.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_208.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-208 Gt Exclusive 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:gt exclusive"
+        }
+      ],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": [
+        "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:gt exclusive"
+      ]
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+      "observations": [],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1510.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 14.5,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 397.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": []
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.style-elektro-136.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 32260.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_208.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-208 Style 136",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:Peugeot E-208 Style 136 (46 kWh):style"
+        }
+      ],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1455.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 16.1,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 349.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": [
+        "r13:Peugeot E-208 Style 136 (46 kWh):style"
+      ]
+    },
+    {
+      "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 32260.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_208.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-208 Style 136",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:Peugeot E-208 Style 136 (46 kWh):style"
+        }
+      ],
+      "specs": {
+        "at_own_weight_kg": {
+          "value": 1455.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:eu_mass_minus_75",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "gross_vehicle_weight_kg": {
+          "value": 1910.0,
+          "confidence": "secondary",
+          "needs_research": false,
+          "provenance": "R-INT-034:round13:permitted_total_mass",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_consumption_kwh_100km": {
+          "value": 16.1,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_upper_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 15.4-16.1 / 14.0-14.5)",
+            "market": "AT",
+            "date": null
+          }
+        },
+        "wltp_range_km": {
+          "value": 349.0,
+          "confidence": "secondary",
+          "needs_research": true,
+          "provenance": "R-INT-034:round13:wltp_range_lower_bound",
+          "basis": {
+            "label": "Peugeot AT Preisliste_208.pdf technical data page (range 349-363 / 397-432)",
+            "market": "AT",
+            "date": null
+          }
+        }
+      },
+      "market_status": null,
+      "source_rows": [
+        "r13:Peugeot E-208 Style 136 (46 kWh):style"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.e-210-gt.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 49430.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 210 GT: GT Plus price; GT vs GT Plus naming needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.e-210-gt.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.e-210-gt.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 47740.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Allure Plus Dual Motor 325 AWD",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50540.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Allure Plus 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 42950.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_3008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-3008 Style 210",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 37750.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_308_308_SW.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-308 Style 156",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
+      "observations": [
+        {
+          "kind": "historical",
+          "market": "AT",
+          "gross_eur": 47070.0,
+          "basis": "historical_list_price",
+          "price_date": "2026-07",
+          "source": "AT price list",
+          "source_url": "",
+          "note": "AT gross price list, run-out: the car is no longer configurable (round 11 part 2)",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "historical:peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": {
+        "status": "historical",
+        "reason": "run-out; no longer configurable (round 11 part 2)"
+      },
+      "source_rows": [
+        "historical:peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 60690.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 GT Exclusive 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.e-230-long-range-gt-exclusive.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.e-230-long-range-gt-exclusive.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 52790.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 Allure Plus 230 Long Range",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 45190.0,
+          "basis": "list",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_5008.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-5008 Style 210",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev"
+      ]
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 39150.0,
+          "basis": "ab",
+          "price_date": "2026-12",
+          "source": "peugeot.at Preisliste_308_308_SW.pdf (Stand 01.12.2026)",
+          "source_url": "",
+          "note": "E-308 SW 156, trim not named: Style price as ab",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r13:peugeot:peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r13:peugeot:peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"
+      ]
+    },
+    {
+      "config_id": "porsche.cayenne.turbo-electric-850-kw-1-156-ps-overboost-630-kw-857-ps-ohne-107-9-kwh-netto-awd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 169058.33,
+          "basis": "list",
+          "price_date": "2026-04",
+          "source": "porsche.at model page \"Ab € 169.058,33 inkl. MwSt.\"",
+          "source_url": "",
+          "note": "Porsche per-model base price",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:porsche.cayenne.turbo-electric-…my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:porsche.cayenne.turbo-electric-…my2027.bev"
+      ]
+    },
+    {
+      "config_id": "porsche.macan.gts-electric-420-kw-571-ps-overboost-awd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 108873.12,
+          "basis": "list",
+          "price_date": "2026-11",
+          "source": "porsche.at \"Ab EUR 108.873,12\"",
+          "source_url": "",
+          "note": "",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:porsche.macan.gts-electric-…my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:porsche.macan.gts-electric-…my2027.bev"
+      ]
+    },
+    {
+      "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 122389.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "porsche.at Taycan \"Ab EUR 122.389,00\"",
+          "source_url": "",
+          "note": "base battery; Performance Plus costs more, so needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:porsche.taycan.basis-performancebatterie-plus-…my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:porsche.taycan.basis-performancebatterie-plus-…my2027.bev"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "observations": [
+        {
+          "kind": "observed",
+          "market": "AT",
+          "gross_eur": 46620.0,
+          "basis": "observed_gross",
+          "price_date": null,
+          "source": "skoda.at \"Elroq Selection 85 … € 46.620,00\"",
+          "source_url": "",
+          "note": "needs_research: the config's model period ends 04/2026; model period ended 04/2026; the current price already sits on the MY2026 Elroq 85 config",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev"
+      ]
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 42660.0,
+          "basis": "list",
+          "price_date": null,
+          "source": "skoda.at price list \"Elroq Selection 60 … € 42.660,00\" (2026-12)",
+          "source_url": "",
+          "note": "Elroq is still gen1, so this is a valid match",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev"
+      ]
+    },
+    {
+      "config_id": "toyota.proace.city-electric-100-kw-136-ps-bev-50-kwh-stufenlose-automatik-fwd.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 32700.0,
+          "basis": "list",
+          "price_date": "2026-11",
+          "source": "toyota.at \"€ 32.700,00 abzgl. … Finanzierungsstütze\"",
+          "source_url": "",
+          "note": "explicit price before discount",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:toyota.proace.city-electric-100-kw-…bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:toyota.proace.city-electric-100-kw-…bev"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 44190.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "volkswagen.at bare domain \"Preis ab € 44.190\"",
+          "source_url": "",
+          "note": "needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-7.id-7-pro.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 54890.0,
+          "basis": "ab",
+          "price_date": "2026-11",
+          "source": "volkswagen.at bare domain \"Preis ab € 54.890\"",
+          "source_url": "",
+          "note": "needs_research",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volkswagen.id-7.id-7-pro.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volkswagen.id-7.id-7-pro.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex30.p3-electric-110-kw-150-ps-51-kwh-nominal-rwd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 32990.0,
+          "basis": "ab",
+          "price_date": "2026-01",
+          "source": "volvocars.com/at \"Ab € 32.990 UVP\"",
+          "source_url": "",
+          "note": "",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volvo.ex30.p3-electric-…my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volvo.ex30.p3-electric-…my2027.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex30.p5-long-range-electric-200-kw-272-ps-69-kwh-nominal-rwd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 50980.0,
+          "basis": "list",
+          "price_date": "2026-11",
+          "source": "volvocars.com/at EX30 Ultra \"UVP € 50.980\"",
+          "source_url": "",
+          "note": "",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volvo.ex30.p5-long-range-…my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volvo.ex30.p5-long-range-…my2027.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex30.p8-awd-electric-315-kw-428-ps-69-kwh-nominal-awd.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 47190.0,
+          "basis": "ab",
+          "price_date": null,
+          "source": "volvocars.com/at EX30 specifications \"P8 AWD Elektrisch. Ab € 47.190 UVP\"",
+          "source_url": "",
+          "note": "",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r12:volvo.ex30.p8-awd-electric-315-kw-428-ps-69-kwh-nominal-awd.my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r12:volvo.ex30.p8-awd-electric-315-kw-428-ps-69-kwh-nominal-awd.my2027.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 45990.0,
+          "basis": "list",
+          "price_date": "2026-10",
+          "source": "volvocars.com/at EX40 Essential Single Motor",
+          "source_url": "",
+          "note": "",
+          "needs_research": false,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 56870.0,
+          "basis": "list",
+          "price_date": "2026-11",
+          "source": "volvocars.com/at EX40 Core \"Fahrzeugpreis\"",
+          "source_url": "",
+          "note": "needs_research (configurator)",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r11p2:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r11p2:volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev"
+      ]
+    },
+    {
+      "config_id": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+      "observations": [
+        {
+          "kind": "accepted",
+          "market": "AT",
+          "gross_eur": 60290.0,
+          "basis": "ab",
+          "price_date": null,
+          "source": "Volvo AT press release 2026-09 (P8 Performance AWD from 60,290; plain P8 AWD from 56,590)",
+          "source_url": "",
+          "note": "needs_research: the value is from Gemini's notes, not its quote",
+          "needs_research": true,
+          "confidence": "secondary-official",
+          "row_key": "r12:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev"
+        }
+      ],
+      "specs": {},
+      "market_status": null,
+      "source_rows": [
+        "r12:volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev"
+      ]
+    }
+  ],
+  "not_sold_new": [
+    {
+      "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+      "reason": "Citan e / EQT 200: not sold new (round 11 part 1, all three sources agree)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+      "reason": "Enyaq 50 MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+      "reason": "Enyaq 60 MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+      "reason": "Enyaq 80 MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+      "reason": "Enyaq 80x MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
+      "reason": "Enyaq Coupe 80 MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
+      "reason": "Enyaq Coupe 80x MY2021-22: not sold new, superseded by the facelift (round 11 part 1)",
+      "existing_status": null
+    },
+    {
+      "config_id": "bmw.i4.m50-xdrive-gran-coup-400-kw-544-ps-techdaten-block-nicht-in-aktueller-at-preisliste.awd.my2025.bev",
+      "reason": "BMW i4 M50: disputed not-sold-new (Gemini only; the config says not in the current AT price list) - needs_research",
+      "existing_status": null
+    }
+  ],
+  "observed_only_unapplied": [
+    {
+      "label": "Enyaq 60 / RS, Enyaq Coupe 85 / 85x (current prices)",
+      "values": [
+        44780.0,
+        60390.0,
+        57890.0,
+        60690.0
+      ],
+      "reason": "owner decision 2026-12-14: the current prices go onto the new gen2-facelift-2025 configs; the old gen1-2021 configs keep no current price"
+    }
+  ],
+  "rejected": [
+    {
+      "label": "Skoda Elroq 60",
+      "value": 44219.6,
+      "source": "marktplatz.skoda.at",
+      "reason": "configured stock car, not a list price (round 11 part 1)"
+    },
+    {
+      "label": "Skoda Elroq 85",
+      "value": 50370.0,
+      "source": "marktplatz.skoda.at",
+      "reason": "configured stock car, not a list price (round 11 part 1)"
+    },
+    {
+      "label": "Skoda Enyaq 85",
+      "value": 56490.0,
+      "source": "marktplatz.skoda.at",
+      "reason": "configured stock car, not a list price (round 11 part 1)"
+    },
+    {
+      "label": "Skoda Enyaq 85x",
+      "value": 61117.8,
+      "source": "marktplatz.skoda.at",
+      "reason": "configured stock car ('Gesamtpreis'), not a list price (round 11 part 1)"
+    },
+    {
+      "label": "Skoda Enyaq Coupe RS",
+      "value": 67573.6,
+      "source": "marktplatz.skoda.at",
+      "reason": "configured stock car, not a list price (round 11 part 1)"
+    },
+    {
+      "label": "Hyundai Inster 49 kWh",
+      "value": 31850.0,
+      "source": "gebrauchtwagen.at",
+      "reason": "used marketplace listing (round 11 part 2)"
+    },
+    {
+      "label": "Volvo EX40 Twin",
+      "value": 65240.0,
+      "source": "gebrauchtwagen.at",
+      "reason": "used marketplace listing (round 11 part 2)"
+    },
+    {
+      "label": "Peugeot e-2008",
+      "value": 29925.0,
+      "source": "peugeot.at price list",
+      "reason": "net price (excl. NoVA/VAT); no gross price printed, so none is computed (round 11 part 2)"
+    },
+    {
+      "label": "Tesla Model S 100D historical",
+      "value": 109990.0,
+      "source": "tesla DE site",
+      "reason": "current Model S price on a DE site, not a 100D price (round 11 part 1)"
+    }
+  ],
+  "unmatched": [
+    {
+      "row_key": "r13:Cupra Tavascan VZ Adrenaline 4Drive",
+      "cell": "Cupra Tavascan VZ Adrenaline 4Drive",
+      "value": 64900.0,
+      "reason": "no ledger config for the VZ Adrenaline trim; the single VZ 4Drive row is the Drive trim"
+    },
+    {
+      "row_key": "r13:Cupra Tavascan VZ Extreme 4Drive",
+      "cell": "Cupra Tavascan VZ Extreme 4Drive",
+      "value": 67900.0,
+      "reason": "no ledger config for the VZ Extreme trim; the single VZ 4Drive row is the Drive trim"
+    },
+    {
+      "row_key": "r13:Peugeot E-208 Allure Plus / Envy 136:allure plus",
+      "cell": "Peugeot E-208 Allure Plus / Envy 136",
+      "value": 34060.0,
+      "reason": "no ledger config for E-208 Allure Plus 136"
+    },
+    {
+      "row_key": "r13:Peugeot E-208 Allure Plus / Envy 136:envy",
+      "cell": "Peugeot E-208 Allure Plus / Envy 136",
+      "value": 34410.0,
+      "reason": "no ledger config for E-208 Envy 136"
+    },
+    {
+      "row_key": "r13:Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive:envy",
+      "cell": "Peugeot E-208 156 (51 kWh) Style / Allure Plus / Envy / GT Exclusive",
+      "value": 35410.0,
+      "reason": "no ledger config for E-208 Envy 156"
+    }
+  ]
+}

@@ -1,0 +1,2437 @@
+[
+ {
+  "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
+  "make": "Audi",
+  "model": "e-tron GT",
+  "variant": "Elektro 370 kW (503 PS) Automatik quattro",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.rwd.bev",
+  "make": "Audi",
+  "model": "Q4 e-tron",
+  "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.rwd.bev",
+  "make": "Audi",
+  "model": "Q4 e-tron",
+  "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.awd.bev",
+  "make": "Audi",
+  "model": "Q4 e-tron",
+  "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.awd.bev",
+  "make": "Audi",
+  "model": "Q4 e-tron",
+  "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev",
+  "make": "Audi",
+  "model": "Q6 e-tron",
+  "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev",
+  "make": "Audi",
+  "model": "Q6 e-tron",
+  "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev",
+  "make": "Audi",
+  "model": "Q6 e-tron",
+  "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "bmw.i4.m50-xdrive-gran-coup-400-kw-544-ps-techdaten-block-nicht-in-aktueller-at-preisliste.awd.my2025.bev",
+  "make": "BMW",
+  "model": "i4",
+  "variant": "M50 xDrive Gran Coupé (400 kW/544 PS; Techdaten-Block, nicht in aktueller AT-Preisliste)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "bmw.ix.m70-xdrive-485-kw-659-ps-bev-108-9-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+  "make": "BMW",
+  "model": "iX",
+  "variant": "M70 xDrive 485 kW/659 PS (BEV, 108,9 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift-07-2021-01-2025-run-out.bev",
+  "make": "BMW",
+  "model": "iX",
+  "variant": "xDrive40 240 kW/326 PS (BEV, 74,1 kWh, AWD, 1-Gang; Vorfacelift 07/2021-01/2025, Run-out",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-gang-facelift-03-2025-12-2026-auslau.bev",
+  "make": "BMW",
+  "model": "iX",
+  "variant": "xDrive45 300 kW/408 PS (BEV, 94,8 kWh netto, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslau",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "bmw.ix.xdrive60-400-kw-544-ps-bev-109-1-kwh-awd-1-gang-facelift-03-2025-12-2026-auslauf.bev",
+  "make": "BMW",
+  "model": "iX",
+  "variant": "xDrive60 400 kW/544 PS (BEV, 109,1 kWh, AWD, 1-Gang; Facelift 03/2025-12/2026, Auslauf)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+  "make": "BYD",
+  "model": "Seal",
+  "variant": "Comfort (RWD 82.5 kWh LFP)",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.berlingo.citro-n-elektromotor-136-standard-range-100-kw-136-ps-bev-50-kwh-fwd-automatik-l.bev",
+  "make": "Citroen",
+  "model": "Berlingo",
+  "variant": "Citroën ë- Elektromotor 136 Standard-Range (100 kW/136 PS, BEV, 50 kWh, FWD, Automatik; Lä",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 Aircross",
+  "variant": "MAX Elektromotor 113 Extended-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 Aircross",
+  "variant": "YOU Elektromotor 113 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.max-elektromotor-113-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 / e-C3",
+  "variant": "MAX Elektromotor 113 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.outdoor-elektromotor-113-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 / e-C3",
+  "variant": "OUTDOOR Elektromotor 113 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 / e-C3",
+  "variant": "YOU Elektromotor 113 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c3.iii-seit-2024.you-elektromotor-113-urban-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C3 / e-C3",
+  "variant": "YOU Elektromotor 113 Urban-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c4.iii-seit-2020.max-elektromotor-156-extended-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C4 / e-C4",
+  "variant": "MAX Elektromotor 156 Extended-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-136-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C4 / e-C4",
+  "variant": "PLUS Elektromotor 136 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c4.iii-seit-2020.plus-elektromotor-156-extended-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C4 / e-C4",
+  "variant": "PLUS Elektromotor 156 Extended-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c4.iii-seit-2020.you-elektromotor-136-standard-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C4 / e-C4",
+  "variant": "YOU Elektromotor 136 Standard-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C5 Aircross",
+  "variant": "PLUS Elektromotor 230 Long-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
+  "make": "Citroen",
+  "model": "C5 Aircross",
+  "variant": "YOU Elektromotor 210 Komfort-Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.born.e-boost-58-kwh.bev",
+  "make": "Cupra",
+  "model": "Born",
+  "variant": "e-Boost (58 kWh)",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev",
+  "make": "Cupra",
+  "model": "Born",
+  "variant": "Elektromotor (PSM) 140 kW (190 PS), 58/61 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev",
+  "make": "Cupra",
+  "model": "Born",
+  "variant": "Elektromotor (PSM) 170 kW (231 PS), 79/84 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev",
+  "make": "Cupra",
+  "model": "Born",
+  "variant": "Elektromotor (PSM) 240 kW (326 PS), 79/84 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.born.vz.bev",
+  "make": "Cupra",
+  "model": "Born",
+  "variant": "VZ",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev",
+  "make": "Cupra",
+  "model": "Tavascan",
+  "variant": "Elektromotor 4Drive 250 kW (340 PS), 77/82 kWh",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev",
+  "make": "Cupra",
+  "model": "Tavascan",
+  "variant": "Elektromotor Heckantrieb 140 kW (190 PS), 58/61 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev",
+  "make": "Cupra",
+  "model": "Tavascan",
+  "variant": "Elektromotor Heckantrieb 210 kW (286 PS), 77/82 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.capri-ev.capri-extended-range-210-kw-286-ps-bev-79-kwh-nutzbar-nmc-rwd-1-gang-automatik-my27-2.bev",
+  "make": "Ford",
+  "model": "Capri (EV)",
+  "variant": "Capri Extended Range 210 kW/286 PS (BEV, 79 kWh nutzbar NMC, RWD, 1-Gang-Automatik; MY27.2",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.capri-ev.capri-extended-range-awd-250-kw-340-ps-bev-77-kwh-nutzbar-nmc-dual-e-motor-awd-1-gang.bev",
+  "make": "Ford",
+  "model": "Capri (EV)",
+  "variant": "Capri Extended Range AWD 250 kW/340 PS (BEV, 77 kWh nutzbar NMC, Dual-E-Motor, AWD, 1-Gang",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.capri-ev.capri-standard-range-140-kw-190-ps-bev-58-kwh-nutzbar-lfp-rwd-1-gang-automatik-my27-2.bev",
+  "make": "Ford",
+  "model": "Capri (EV)",
+  "variant": "Capri Standard Range 140 kW/190 PS (BEV, 58 kWh nutzbar LFP, RWD, 1-Gang-Automatik; MY27.2",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.e-tourneo-courier-v769-m1-passenger.standard.fwd.bev",
+  "make": "Ford",
+  "model": "E-Tourneo Courier (V769, M1 Passenger)",
+  "variant": "Standard",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.e-tourneo-courier.v769.active-bev-100-kw.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "E-Tourneo Courier",
+  "variant": "Active BEV 100 kW",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.e-tourneo-courier.v769.titanium-bev-100-kw.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "E-Tourneo Courier",
+  "variant": "Titanium BEV 100 kW",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.e-tourneo-custom-v710-m1-passenger-up-to-9-seats.standard.rwd.bev",
+  "make": "Ford",
+  "model": "E-Tourneo Custom (V710, M1 Passenger up to 9 seats)",
+  "variant": "Standard",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "continuous power",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Extended Range 77 kWh RWD (210 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Extended Range 79 kWh AWD (250 kW)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+  "make": "Ford",
+  "model": "Explorer EV",
+  "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E (BX726)",
+  "variant": "Standard",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "Black Edition (AT 46.8 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "BlueCruise Edition (AT 46.8 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "Gen-E (AT 46.8 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "Gen-E Premium (AT 46.8 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "Gen-E Premium (DE 43 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+  "make": "Ford",
+  "model": "Puma Gen-E",
+  "variant": "Gen-E Sound Edition (DE 43 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.inster.42-kwh-71-kw-97-ps-reduktionsgetriebe-fwd-select-trend.bev",
+  "make": "Hyundai",
+  "model": "Inster",
+  "variant": "42 kWh (71 kW/97 PS, Reduktionsgetriebe, FWD) — Select/Trend",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.inster.49-kwh-long-range-85-kw-115-ps-reduktionsgetriebe-fwd-select-trend-lounge-cross-prim.bev",
+  "make": "Hyundai",
+  "model": "Inster",
+  "variant": "49 kWh Long Range (85 kW/115 PS, Reduktionsgetriebe, FWD) — Select/Trend/Lounge/Cross/Prim",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev",
+  "make": "Hyundai",
+  "model": "Ioniq 5",
+  "variant": "63 kWh 125 kW/170 PS (RWD, Reduktionsgetriebe)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.ioniq-5.84-kwh-168-kw-229-ps-rwd-reduktionsgetriebe.bev",
+  "make": "Hyundai",
+  "model": "Ioniq 5",
+  "variant": "84 kWh 168 kW/229 PS (RWD, Reduktionsgetriebe)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.ioniq-5.84-kwh-239-kw-325-ps-awd-reduktionsgetriebe.bev",
+  "make": "Hyundai",
+  "model": "Ioniq 5",
+  "variant": "84 kWh 239 kW/325 PS (AWD, Reduktionsgetriebe)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.ioniq-5.n-84-kwh-448-kw-609-ps-n-grin-boost-478-kw-650-ps-awd.bev",
+  "make": "Hyundai",
+  "model": "Ioniq 5",
+  "variant": "N 84 kWh 448 kW/609 PS (N Grin Boost 478 kW/650 PS, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.kona.elektro-49-kwh-135-my27.fwd.my2027.bev",
+  "make": "Hyundai",
+  "model": "Kona",
+  "variant": "Elektro 49 kWh 135 (MY27)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "hyundai.kona.elektro-65-kwh-204-my27.fwd.my2027.bev",
+  "make": "Hyundai",
+  "model": "Kona",
+  "variant": "Elektro 65 kWh 204 (MY27)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "jeep.avenger.elektro-54-kwh-115-kw-156-ps.fwd.my2026.bev",
+  "make": "Jeep",
+  "model": "Avenger",
+  "variant": "Elektro 54 kWh 115 kW (156 PS)",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "jeep.compass.elektro-74-kwh-157-kw-213-ps.fwd.my2026.bev",
+  "make": "Jeep",
+  "model": "Compass",
+  "variant": "Elektro 74 kWh 157 kW (213 PS)",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "jeep.compass.elektro-96-kwh-170-kw-231-ps-fwd.my2026.bev",
+  "make": "Jeep",
+  "model": "Compass",
+  "variant": "Elektro 96 kWh 170 kW (231 PS) FWD",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "jeep.compass.elektro-96-kwh-awd-276-kw-375-ps.my2026.bev",
+  "make": "Jeep",
+  "model": "Compass",
+  "variant": "Elektro 96 kWh AWD 276 kW (375 PS)",
+  "drivetrain": "AWD",
+  "missing": [
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+  "make": "Kia",
+  "model": "EV6",
+  "variant": "Air 84.0 kWh AWD (239 kW)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+  "make": "Kia",
+  "model": "EV6",
+  "variant": "Earth 63.0 kWh RWD (125 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+  "make": "Kia",
+  "model": "Niro",
+  "variant": "EV 150 kW (64.8 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.citan.e-eqt-200-90-kw-122-ps-bev-45-kwh-netto-eingang-reduktionsgetriebe-fwd-auslauf-05-2.bev",
+  "make": "Mercedes-Benz",
+  "model": "Citan",
+  "variant": "e / EQT 200 90 kW/122 PS (BEV, 45 kWh netto, Eingang-Reduktionsgetriebe, FWD; Auslauf 05/2",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA 200 elektrisch (MMA, 800V)",
+  "variant": "Standard",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA 250 elektrisch (MMA, 800V)",
+  "variant": "Standard",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA 350 4MATIC elektrisch (MMA, 800V)",
+  "variant": "Standard",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA elektrisch",
+  "variant": "CLA 200 elektrisch",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA elektrisch",
+  "variant": "CLA 250 elektrisch",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "CLA elektrisch",
+  "variant": "CLA 350 4MATIC elektrisch",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqe.300-limousine-bev-z-hlt-laut-kba-systematik-zur-e-class-familie.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQE",
+  "variant": "300 Limousine (BEV, zählt laut KBA-Systematik zur E-Class-Familie)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqe.350-4matic-limousine-bev.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQE",
+  "variant": "350 4MATIC Limousine (BEV)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqe.350-limousine-bev.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQE",
+  "variant": "350+ Limousine (BEV)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqe.500-4matic-limousine-bev.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQE",
+  "variant": "500 4MATIC Limousine (BEV)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqs-limousine.eqs-450.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQS Limousine",
+  "variant": "EQS 450+",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQS Limousine",
+  "variant": "EQS 500 4MATIC",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "EQS Limousine",
+  "variant": "EQS 580 4MATIC",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.g-class.g-580-mit-eq-technologie-bev-432-kw-587-ps-nenndauerleistung-216-kw-117-kwh-nutzbar-a.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "G-Class",
+  "variant": "G 580 mit EQ Technologie (BEV, 432 kW/587 PS, Nenndauerleistung 216 kW, 117 kWh nutzbar, A",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLA elektrisch",
+  "variant": "GLA 200 elektrisch",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLA elektrisch",
+  "variant": "GLA 250 elektrisch",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLA elektrisch",
+  "variant": "GLA 350 4MATIC elektrisch",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB)",
+  "variant": "GLB 200 elektrisch",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+  "variant": "GLC 250 elektrisch (Österreich-Edition)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+  "variant": "GLC 300 4MATIC",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+  "variant": "GLC 400 4MATIC",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLC elektrisch",
+  "variant": "GLC 300 4MATIC elektrisch",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev",
+  "make": "Mercedes-Benz",
+  "model": "GLC elektrisch",
+  "variant": "GLC 400 4MATIC elektrisch mit EQ Technologie",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-100-kw-136-ps-e-motor-56-81-113-kwh-batterie-1-gang-rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "Sprinter",
+  "variant": "e 100 kW (136 PS) E-Motor, 56/81/113 kWh Batterie, 1-Gang, RWD",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.sprinter.e-150-kw-204-ps-e-motor-113-kwh-batterie-3-varianten-verf-gbar-1-gang-rwd.bev",
+  "make": "Mercedes-Benz",
+  "model": "Sprinter",
+  "variant": "e 150 kW (204 PS) E-Motor, 113 kWh Batterie (3 Varianten verfügbar), 1-Gang, RWD",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mercedes-benz.v-class.eqv-300-lang-90-kwh-bev-150-kw-204-ps-01-2024-07-2026-ausgelaufen.fwd.my2024.bev",
+  "make": "Mercedes-Benz",
+  "model": "V-Class",
+  "variant": "EQV 300 lang (90 kWh) (BEV, 150 kW/204 PS, 01/2024-07/2026, ausgelaufen)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mg.im5.100-kwh-premium-awd.bev",
+  "make": "MG",
+  "model": "IM5",
+  "variant": "100 kWh Premium AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "mg.im5.100-kwh-premium.rwd.bev",
+  "make": "MG",
+  "model": "IM5",
+  "variant": "100 kWh Premium",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+  "make": "Nissan",
+  "model": "Leaf",
+  "variant": "Engage+ 75 kWh",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+  "make": "Nissan",
+  "model": "Leaf",
+  "variant": "Engage+",
+  "drivetrain": "FWD",
+  "missing": [
+   "continuous power",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.bev",
+  "make": "OMODA",
+  "model": "5 EV",
+  "variant": "Exclusive 61 kWh",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.astra.l-seit-2021-facelift-2026.start-electric-156.fwd.bev",
+  "make": "Opel",
+  "model": "Astra",
+  "variant": "START Electric 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.astra.l-seit-2021-facelift-2026.ultimate-electric-156.fwd.bev",
+  "make": "Opel",
+  "model": "Astra",
+  "variant": "Ultimate Electric 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+  "make": "Opel",
+  "model": "Corsa",
+  "variant": "GSE GSE 281",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
+  "make": "Opel",
+  "model": "Corsa",
+  "variant": "START Electric e-136",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.start-electric-e-156.fwd.bev",
+  "make": "Opel",
+  "model": "Corsa",
+  "variant": "START Electric e-156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-136.fwd.bev",
+  "make": "Opel",
+  "model": "Corsa",
+  "variant": "ULTIMATE Electric e-136",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.corsa.f-seit-2019.ultimate-electric-e-156.fwd.bev",
+  "make": "Opel",
+  "model": "Corsa",
+  "variant": "ULTIMATE Electric e-156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.frontera.b-seit-2024.edition-electric-113-extended.fwd.bev",
+  "make": "Opel",
+  "model": "Frontera",
+  "variant": "EDITION Electric 113 Extended",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.frontera.b-seit-2024.start-electric-113.fwd.bev",
+  "make": "Opel",
+  "model": "Frontera",
+  "variant": "START Electric 113",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.frontera.b-seit-2024.ultimate-electric-113.fwd.bev",
+  "make": "Opel",
+  "model": "Frontera",
+  "variant": "ULTIMATE Electric 113",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
+  "make": "Opel",
+  "model": "Grandland",
+  "variant": "EDITION Electric 213",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-325-awd.bev",
+  "make": "Opel",
+  "model": "Grandland",
+  "variant": "EDITION Electric 325 AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.start-electric-231-long-range.fwd.bev",
+  "make": "Opel",
+  "model": "Grandland",
+  "variant": "START Electric 231 Long Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-213.fwd.bev",
+  "make": "Opel",
+  "model": "Grandland",
+  "variant": "ULTIMATE Electric 213",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.grandland.ii-seit-2024-2025.ultimate-electric-231-long-range.fwd.bev",
+  "make": "Opel",
+  "model": "Grandland",
+  "variant": "ULTIMATE Electric 231 Long Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.gse-gse-281.fwd.bev",
+  "make": "Opel",
+  "model": "Mokka",
+  "variant": "GSE GSE 281",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.start-electric-156.fwd.bev",
+  "make": "Opel",
+  "model": "Mokka",
+  "variant": "START Electric 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "opel.mokka.b-seit-2020.ultimate-electric-156.fwd.bev",
+  "make": "Opel",
+  "model": "Mokka",
+  "variant": "ULTIMATE Electric 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev",
+  "make": "Peugeot",
+  "model": "2008 / E-2008",
+  "variant": "STYLE Elektromotor 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.208.ii-seit-2019.gt-plus-elektromotor-156.fwd.bev",
+  "make": "Peugeot",
+  "model": "208 / E-208",
+  "variant": "GT PLUS Elektromotor 156",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev",
+  "make": "Peugeot",
+  "model": "208 / E-208",
+  "variant": "STYLE Elektromotor 136",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.3008.e-dual-motor-320-awd.my2024.bev",
+  "make": "Peugeot",
+  "model": "3008 / E-3008",
+  "variant": "E- Dual Motor 320 AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.allure-plus-dual-elektromotor-325-awd.bev",
+  "make": "Peugeot",
+  "model": "3008 / E-3008",
+  "variant": "ALLURE Plus Dual-Elektromotor 325 AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "continuous power",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "make": "Peugeot",
+  "model": "3008 / E-3008",
+  "variant": "ALLURE Plus Elektromotor 230 Long Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.3008.iii-seit-2023.style-elektromotor-210.fwd.bev",
+  "make": "Peugeot",
+  "model": "3008 / E-3008",
+  "variant": "STYLE Elektromotor 210",
+  "drivetrain": "FWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+  "make": "Peugeot",
+  "model": "308 / E-308",
+  "variant": "Style Elektro 156 (55.4 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.408.e-58-kwh-my26-bev-157-kw-213-ps-fwd-run-out-de-bestellbar-05-12-2026-nicht-mehr-ko.my2026.bev",
+  "make": "Peugeot",
+  "model": "408",
+  "variant": "E- 58 kWh (MY26, BEV 157 kW/213 PS, FWD — Run-out: DE bestellbar 05–12/2026, nicht mehr ko",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.allure-plus-elektromotor-230-long-range.fwd.bev",
+  "make": "Peugeot",
+  "model": "5008 / E-5008",
+  "variant": "ALLURE Plus Elektromotor 230 Long Range",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.5008.iii-seit-2024.style-elektromotor-210.fwd.bev",
+  "make": "Peugeot",
+  "model": "5008 / E-5008",
+  "variant": "STYLE Elektromotor 210",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+  "make": "Peugeot",
+  "model": "E-308 SW",
+  "variant": "SW Elektro 156 (55.4 kWh)",
+  "drivetrain": "FWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.cayenne.electric-325-kw-442-ps-overboost-launch-control-300-kw-408-ps-ohne-overboost-107-9-kwh.my2027.bev",
+  "make": "Porsche",
+  "model": "Cayenne",
+  "variant": "Electric 325 kW/442 PS (Overboost Launch Control; 300 kW/408 PS ohne Overboost, 107,9 kWh",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.cayenne.s-electric-490-kw-666-ps-overboost-400-kw-544-ps-ohne-107-9-kwh-netto-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Cayenne",
+  "variant": "S Electric 490 kW/666 PS (Overboost; 400 kW/544 PS ohne, 107,9 kWh netto, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.cayenne.turbo-electric-850-kw-1-156-ps-overboost-630-kw-857-ps-ohne-107-9-kwh-netto-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Cayenne",
+  "variant": "Turbo Electric 850 kW/1.156 PS (Overboost; 630 kW/857 PS ohne, 107,9 kWh netto, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.macan.4-electric-300-kw-408-ps-overboost-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Macan",
+  "variant": "4 Electric 300 kW/408 PS (Overboost, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.macan.4s-electric-380-kw-516-ps-overboost-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Macan",
+  "variant": "4S Electric 380 kW/516 PS (Overboost, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.macan.electric-265-kw-360-ps-overboost-launch-control-250-kw-340-ps-weitere-leistung-100-kwh.rwd.my2027.bev",
+  "make": "Porsche",
+  "model": "Macan",
+  "variant": "Electric 265 kW/360 PS (Overboost Launch Control; 250 kW/340 PS weitere Leistung, 100 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.macan.gts-electric-420-kw-571-ps-overboost-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Macan",
+  "variant": "GTS Electric 420 kW/571 PS (Overboost, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.macan.turbo-electric-470-kw-639-ps-overboost-awd.my2027.bev",
+  "make": "Porsche",
+  "model": "Macan",
+  "variant": "Turbo Electric 470 kW/639 PS (Overboost, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "porsche.taycan.basis-performancebatterie-plus-320-kw-435-ps-rwd-97-kwh-netto-2-gang-ha.my2027.bev",
+  "make": "Porsche",
+  "model": "Taycan",
+  "variant": "Basis, Performancebatterie Plus, 320 kW/435 PS, RWD, 97 kWh netto, 2-Gang HA)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+  "make": "Renault",
+  "model": "Kangoo",
+  "variant": "Standard",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.citigo-e-iv.gen1-2019.bev.fwd.hatchback.my2019.bev",
+  "make": "Skoda",
+  "model": "Citigo-e iV",
+  "variant": "BEV",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.85x.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.rwd.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "BEV 140 kW (190 PS) Heck ( 60)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "BEV 210 kW (286 PS) Heck ( 85)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "BEV 220 kW (299 PS) Allrad ( 85x)",
+  "drivetrain": "AWD",
+  "missing": [
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "85 (210 kW)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "60",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.elroq.koda-85.bev",
+  "make": "Skoda",
+  "model": "Elroq",
+  "variant": "Škoda 85",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.85.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "85",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "80",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "80x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen1-2021.85.rwd.suv.my2023.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "85",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq-coupe.gen1-2021.rs.awd.suv.my2022.bev",
+  "make": "Skoda",
+  "model": "Enyaq Coupe",
+  "variant": "RS",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.85-selection-suv.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85 Selection (SUV)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.85-suv.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85 (SUV)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.85x-selection-suv.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85x Selection (SUV)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.85x-suv.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85x (SUV)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "BEV 140 kW (190 PS) 1 Elektromotor ( 60)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "BEV 210 kW (286 PS) 1 Elektromotor ( 85)",
+  "drivetrain": "RWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "BEV 220 kW (299 PS) 2 Elektromotoren ( 85x)",
+  "drivetrain": "AWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.coup-85-selection.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "Coupé 85 Selection",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.coup-85.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "Coupé 85",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "50",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.60.rwd.suv.my2021.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "60",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "80",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "80x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.85.rwd.suv.my2023.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "85x",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
+  "make": "Skoda",
+  "model": "Enyaq",
+  "variant": "RS",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "skoda.rs.live-page-undated.bev",
+  "make": "Skoda",
+  "model": "RS",
+  "variant": "live page, undated",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-3.pre-highland.long-range-awd.bev",
+  "make": "Tesla",
+  "model": "Model 3",
+  "variant": "Long Range AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-3.pre-highland.performance.awd.bev",
+  "make": "Tesla",
+  "model": "Model 3",
+  "variant": "Performance",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-3.pre-highland.standard-range-plus.rwd.bev",
+  "make": "Tesla",
+  "model": "Model 3",
+  "variant": "Standard Range Plus",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-s.facelift-2016.100d.awd.bev",
+  "make": "Tesla",
+  "model": "Model S",
+  "variant": "100D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-s.facelift-2016.75d.awd.bev",
+  "make": "Tesla",
+  "model": "Model S",
+  "variant": "75D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-s.facelift-2016.p100d.awd.bev",
+  "make": "Tesla",
+  "model": "Model S",
+  "variant": "P100D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-x.original-2016.100d.awd.bev",
+  "make": "Tesla",
+  "model": "Model X",
+  "variant": "100D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-x.original-2016.75d.awd.bev",
+  "make": "Tesla",
+  "model": "Model X",
+  "variant": "75D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-x.original-2016.p100d.awd.bev",
+  "make": "Tesla",
+  "model": "Model X",
+  "variant": "P100D",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev",
+  "make": "Tesla",
+  "model": "Model Y",
+  "variant": "Long Range AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-y.pre-juniper.long-range-awd.bev",
+  "make": "Tesla",
+  "model": "Model Y",
+  "variant": "Long Range AWD",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-y.pre-juniper.performance.awd.bev",
+  "make": "Tesla",
+  "model": "Model Y",
+  "variant": "Performance",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-y.pre-juniper.standard-rwd.2021-2023.bev",
+  "make": "Tesla",
+  "model": "Model Y",
+  "variant": "Standard Range RWD",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "tesla.model-y.pre-juniper.standard-rwd.bev",
+  "make": "Tesla",
+  "model": "Model Y",
+  "variant": "Standard Range RWD",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "toyota.proace.city-electric-100-kw-136-ps-bev-50-kwh-stufenlose-automatik-fwd.bev",
+  "make": "Toyota",
+  "model": "Proace",
+  "variant": "City Electric 100 kW/136 PS (BEV, 50 kWh, stufenlose Automatik, FWD)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+  "make": "Toyota",
+  "model": "Proace",
+  "variant": "Electric 50 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "toyota.proace.electric-75-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev",
+  "make": "Toyota",
+  "model": "Proace",
+  "variant": "Electric 75 kWh 100 kW/136 PS (BEV, 1-Gang-Reduktionsgetriebe, FWD)",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.e-transporter.vw-e-caravelle-t7-2025-210-kw-286-ps-elektro-lang-1-gang-hinterrad.rwd.my2025.bev",
+  "make": "Volkswagen",
+  "model": "e-Transporter",
+  "variant": "VW e-Caravelle (T7, 2025) 210 kW (286 PS) Elektro lang, 1-Gang, Hinterrad",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.e-transporter.vw-t7-2025-100-kw-136-ps-elektro-1-gang-hinterrad.rwd.my2025.bev",
+  "make": "Volkswagen",
+  "model": "e-Transporter",
+  "variant": "VW (T7, 2025) 100 kW (136 PS) Elektro, 1-Gang, Hinterrad",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
+  "make": "Volkswagen",
+  "model": "ID.3",
+  "variant": "ID.3 Neo (50 kWh) Life",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+  "make": "Volkswagen",
+  "model": "ID.3",
+  "variant": "ID.3 Neo Trend",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.bev",
+  "make": "Volkswagen",
+  "model": "ID.3",
+  "variant": "Neo 140 kW - 58 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+  "make": "Volkswagen",
+  "model": "ID.4",
+  "variant": "ID.4 Pro Performance (77 kWh) Max",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-7.id-7-pro.bev",
+  "make": "Volkswagen",
+  "model": "ID.7",
+  "variant": "ID.7 Pro",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+  "make": "Volkswagen",
+  "model": "ID. Polo",
+  "variant": "GTI",
+  "drivetrain": "FWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+  "make": "Volkswagen",
+  "model": "Polo",
+  "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "WLTP consumption"
+  ]
+ },
+ {
+  "config_id": "volvo.ex30.p3-electric-110-kw-150-ps-51-kwh-nominal-rwd.my2027.bev",
+  "make": "Volvo",
+  "model": "EX30",
+  "variant": "P3 Electric 110 kW/150 PS (51 kWh nominal, RWD)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex30.p5-electric-200-kw-272-ps-51-kwh-nominal-rwd.my2027.bev",
+  "make": "Volvo",
+  "model": "EX30",
+  "variant": "P5 Electric 200 kW/272 PS (51 kWh nominal, RWD)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex30.p5-long-range-electric-200-kw-272-ps-69-kwh-nominal-rwd.my2027.bev",
+  "make": "Volvo",
+  "model": "EX30",
+  "variant": "P5 Long Range Electric 200 kW/272 PS (69 kWh nominal, RWD)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex30.p8-awd-electric-315-kw-428-ps-69-kwh-nominal-awd.my2027.bev",
+  "make": "Volvo",
+  "model": "EX30",
+  "variant": "P8 AWD Electric 315 kW/428 PS (69 kWh nominal, AWD)",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex40.p5-electric-rwd-facelift-2026.my2027.bev",
+  "make": "Volvo",
+  "model": "EX40",
+  "variant": "P5 electric (RWD, Facelift 2026)",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex40.p5-long-range-rwd-facelift-2026.my2027.bev",
+  "make": "Volvo",
+  "model": "EX40",
+  "variant": "P5 Long Range (RWD, Facelift 2026)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "volvo.ex40.p8-performance-awd-facelift-2026.my2027.bev",
+  "make": "Volvo",
+  "model": "EX40",
+  "variant": "P8 Performance AWD (Facelift 2026)",
+  "drivetrain": "AWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9-first-generation-pre-facelift.rwd-long-range-autonomie-etendue.bev",
+  "make": "XPeng",
+  "model": "G9",
+  "variant": "RWD Long Range (AUTONOMIE ETENDUE)",
+  "drivetrain": "RWD",
+  "missing": [
+   "own weight (statutory)",
+   "maximum permissible mass",
+   "continuous power",
+   "WLTP consumption",
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.awd-performance.bev",
+  "make": "XPeng",
+  "model": "G9",
+  "variant": "AWD Performance",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.bev",
+  "make": "XPeng",
+  "model": "G9",
+  "variant": "RWD Long Range",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.bev",
+  "make": "XPeng",
+  "model": "G9",
+  "variant": "RWD Standard Range",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+  "make": "XPeng",
+  "model": "G9L",
+  "variant": "Long Range 2WD 7-seat Ultra",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power"
+  ]
+ },
+ {
+  "config_id": "xpeng.g9l.standard.rwd.bev",
+  "make": "XPeng",
+  "model": "G9L",
+  "variant": "Standard",
+  "drivetrain": "RWD",
+  "missing": [
+   "continuous power"
+  ]
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
+  "make": "XPeng",
+  "model": "P7",
+  "variant": "AWD Performance",
+  "drivetrain": "AWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
+  "make": "XPeng",
+  "model": "P7",
+  "variant": "RWD Long Range",
+  "drivetrain": "RWD",
+  "missing": [
+   "gross price"
+  ]
+ },
+ {
+  "config_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+  "make": "XPeng",
+  "model": "P7",
+  "variant": "P7 Wing Edition",
+  "drivetrain": "AWD",
+  "missing": [
+   "WLTP consumption",
+   "gross price"
+  ]
+ }
+]

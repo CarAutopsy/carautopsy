@@ -8,12 +8,12 @@
   },
   "scenarios": [
     {
-      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "config_id": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
       "label": "Renault 5 E-Tech Techno (AT)",
       "market": "AT",
       "make": "Renault",
       "model": "Renault 5 E-Tech",
-      "variant": "Techno 150 Comfort Range",
+      "variant": "Techno 150 PS comfort range",
       "consumption_kwh_100km": 17.3,
       "consumption_basis": "real_world",
       "list_price_eur": 32690.0,
@@ -40,7 +40,11 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.5.etech.52kwh-150.json"
+        "catalog:renault.5.etech.52kwh-150.json",
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
+        "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
+        "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -78,7 +82,9 @@
       },
       "source_ids": [
         "catalog:kia.ev3.standard-range-air.json",
-        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp"
+        "NEXUS-334:kia.ev3.sv.air-standard-range.suv.my2027.bev:de_uvp",
+        "147:NX-147-5",
+        "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-air.bev"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -152,7 +158,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.scenic.etech.220-long-range-iconic.json"
+        "catalog:renault.scenic.etech.220-long-range-iconic.json",
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -197,7 +204,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
       "label": "XPeng P7+ Oct 2026 LR RWD (DE)",
       "market": "DE",
       "make": "XPeng",
@@ -238,7 +245,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
       "label": "Tesla Model Y Juniper SR RWD (AT)",
       "market": "AT",
       "make": "Tesla",
@@ -272,7 +279,9 @@
       "source_ids": [
         "catalog:tesla.model-y.hinterradantrieb.rwd.json",
         "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
+        "281:tesla.model-y.juniper.standard-rwd:m1",
+        "curated:143:0",
+        "143:NX-143-0"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -316,7 +325,7 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
       "label": "Tesla Model 3 Highland SR RWD (DE)",
       "market": "DE",
       "make": "Tesla",
@@ -348,14 +357,16 @@
         "inspection": "MARKET_ESTIMATE"
       },
       "source_ids": [
+        "catalog:tesla.model-3.highland.rwd-60.json",
         "281:tesla.model-3.highland.standard-rwd",
         "281:tesla.model-3.highland.standard-rwd:m1",
-        "NEXUS-334+335:tesla.m3.std.at"
+        "NEXUS-334+335:tesla.m3.std.at",
+        "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
     {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
       "label": "XPeng G6 Oct 2026 Facelift LR RWD (DE)",
       "market": "DE",
       "make": "XPeng",
@@ -389,7 +400,8 @@
       "source_ids": [
         "193:NX-193-3",
         "NEXUS-301:g6-de-2026-10",
-        "CARAUTOPSY-PR323:b004a-dc-charging"
+        "CARAUTOPSY-PR323:b004a-dc-charging",
+        "301:NX-301-1"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     }

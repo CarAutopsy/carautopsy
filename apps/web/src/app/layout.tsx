@@ -1,42 +1,30 @@
 import type { Metadata } from "next";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
+// Self-hosted fonts (bundled with the app): no request to a third-party font CDN, works offline.
+import "@fontsource/fredoka/500.css";
+import "@fontsource/fredoka/600.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "CarAutopsy — Vehicle ownership cost analysis",
-    template: "%s | CarAutopsy",
-  },
-  description:
-    "Evidence-gated vehicle ownership-cost analysis for Austria: catalogue, comparison, personal and business calculators, fleet planning and printable reports.",
-  applicationName: "CarAutopsy",
-  icons: {
-    icon: "/brand/logo_squircle_mint_org_v2_192px.png",
-    apple: "/brand/logo_squircle_mint_org_v2_192px.png",
-  },
+  title: "CarAutopsy — ownership cost calculator (shadow test)",
+  description: "Financial analysis of vehicle ownership cost. Shadow test build: every calculation is a labelled user assumption.",
   robots: { index: false, follow: false },
-  openGraph: {
-    title: "CarAutopsy — Vehicle ownership cost analysis",
-    description: "Evidence-gated Austrian vehicle ownership-cost analysis and reporting.",
-    type: "website",
-  },
 };
+
+// Set the theme before first paint so the page never flashes the wrong colours.
+const THEME_BOOT = `try{var t=localStorage.getItem("ca-theme");if(["midnight","silky","minty","snow"].indexOf(t)<0)t=matchMedia("(prefers-color-scheme: dark)").matches?"midnight":"silky";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="midnight"}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-emerald-600 focus:px-3 focus:py-2 focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: THEME_BOOT is a fixed string constant above, no user or data input */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

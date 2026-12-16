@@ -34,6 +34,10 @@ if str(SCRIPTS) not in sys.path:
 import catalog_quality  # noqa: E402
 import first100_alias_reconciler  # noqa: E402
 import ingest_rosetta_bulk_corpora as irbc  # noqa: E402
+import merge_model_identity  # noqa: E402
+
+# Makes whose per-model-year configurations are folded into one config_id per car (merge_model_identity).
+IDENTITY_MERGE_MAKES = ("tesla", "byd", "xpeng", "omoda", "jaecoo")
 
 FIRST100_PATH = ROOT / "data/research/first100/first100_family_ledger_20261205_v3.json"
 DIGEST_PATH = ROOT / "data/research/first100/intake_digest_209_219_20261205.json"
@@ -50,6 +54,10 @@ ROSETTA_R_INT_014_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_014_digest.
 ROSETTA_R_INT_015_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_015_digest.json"
 ROSETTA_R_INT_016_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_016_digest.json"
 ROSETTA_R_INT_017_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_017_digest.json"
+ROSETTA_R_INT_018_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_018_digest.json"
+ROSETTA_R_INT_028_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_028_digest.json"
+ROSETTA_R_INT_029_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_029_digest.json"
+ROSETTA_R_INT_031_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_031_digest.json"
 ROSETTA_ADEME_318_QUARANTINE_PATH = ROOT / "data/inventory/rosetta_ademe_318_quarantine.json"
 ROSETTA_XPENG_CHERY_REPORT_PATH = ROOT / "data/inventory/rosetta_xpeng_chery_report.json"
 ROSETTA_EU_274_REPORT_PATH = ROOT / "data/inventory/rosetta_eu_274_reconciliation.json"
@@ -108,6 +116,12 @@ MAKE_DISPLAY = {
 }
 
 POWERTRAIN_MAP = {
+    "strom": "BEV",
+    "elektrizitaet": "BEV",
+    "super/strom": "PHEV",
+    "super plus/strom": "PHEV",
+    "super": "ICE Petrol",
+    "super plus": "ICE Petrol",
     "erev": "EREV",
     "reev": "EREV",
     "range extender": "EREV",
@@ -227,6 +241,10 @@ SPEC_KEYS = (
     "at_own_weight_kg",
     "curb_weight_kg",
     "gross_vehicle_weight_kg",
+    "wltp_co2_g_km",
+    "wltp_co2_weighted_g_km",
+    "fuel_type",
+    "phev_discharged_l_100km",
 )
 
 
@@ -651,6 +669,12 @@ def canonical_variant_key(make_slug: str, model_slug: str, variant_raw: str | No
         v_slug_c = catalog_quality.slugify(cleaned_ch) or "standard"
         return v_slug_c, cleaned_ch
 
+    # Owner decision 2026-12-12: AT offers the Tang in a single trim named "Flagship" (BYD AT
+    # Broschüre TANG, Stand 1.7.2026). Keep the legacy 'Standard' variant key — no new config —
+    # and record Flagship as the AT trim name via IDENTITY_NOTES below.
+    if make_slug == "byd" and model_slug == "tang":
+        return "standard", "Standard"
+
     # Strip redundant make/model words from variant string
     cleaned = raw
     for prefix in ((make_slug or "").replace("-", " "), (model_slug or "").replace("-", " ")):
@@ -666,6 +690,88 @@ def canonical_variant_key(make_slug: str, model_slug: str, variant_raw: str | No
 
 def make_empty_specs() -> dict[str, Any]:
     return {k: None for k in SPEC_KEYS}
+
+
+# Owner decision 2026-12-12: prose drivetrain strings are normalized to FWD/RWD/AWD with this
+# explicit table; anything not listed (incl. ambiguous "FWD / AWD" offers) stays NULL so the car
+# remains blocked in the shadow MASTER — never guessed.
+DRIVETRAIN_ALIASES: dict[str, str] = {
+    "frontantrieb": "FWD", "vorderradantrieb": "FWD", "vorderraeder": "FWD", "front": "FWD",
+    "heckantrieb": "RWD", "hinterradantrieb": "RWD", "heck": "RWD", "sdrive": "RWD",
+    "allradantrieb": "AWD", "allrad": "AWD", "4x4": "AWD", "4wd": "AWD", "all-wheel-drive": "AWD",
+    "allrad (4drive)": "AWD", "allrad (4x4)": "AWD", "allrad (quattro)": "AWD", "allrad (xdrive)": "AWD",
+}
+_DRIVETRAIN_PREFIX_RE = re.compile(r"^\s*(FWD|RWD|AWD)\s*\(", re.I)
+
+
+def normalize_drivetrain(raw: str | None) -> str | None:
+    s = clean_str(raw)
+    if not s:
+        return None
+    if s.upper() in ("FWD", "RWD", "AWD"):
+        return s.upper()
+    if s.lower() in DRIVETRAIN_ALIASES:
+        return DRIVETRAIN_ALIASES[s.lower()]
+    m = _DRIVETRAIN_PREFIX_RE.match(s)  # canonical token with an explanatory parenthetical
+    if m and "/" not in re.sub(r"\([^()]*\)", "", s):  # ambiguous "FWD (E) / AWD (...)" offers stay NULL
+        return m.group(1).upper()
+    return None
+
+
+def r_int_023_fold(inventory: dict[str, Any], keep_id: str, merged_ids: list[str]) -> None:
+    """R-INT-023: fold `merged_ids` into the surviving row `keep_id` (one car, one ID).
+
+    List-valued fields are unioned (survivor first), NULL specs/text fields are filled from
+    the folded rows, and every folded id is recorded in the survivor's `merged_from` so the
+    old ids stay resolvable. Raises if any row is missing (fail loud, never delete silently).
+    """
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    if keep_id not in by_id:
+        raise ValueError(f"R-INT-023 fold: survivor missing: {keep_id}")
+    missing = [m for m in merged_ids if m not in by_id]
+    if missing:
+        raise ValueError(f"R-INT-023 fold: rows to fold missing: {missing}")
+    keep = by_id[keep_id]
+    rows = [by_id[m] for m in merged_ids]
+    for lk in ("spec_assertions", "conflicts", "market_observations", "quarantine_notices",
+               "evidence_flags", "provenance", "source_kinds"):
+        acc: list[Any] = []
+        for c in [keep] + rows:
+            for x in (c.get(lk) or []):
+                if x not in acc:
+                    acc.append(x)
+        keep[lk] = acc
+    for c in rows:
+        for sk, sv in (c.get("specs") or {}).items():
+            if sv is not None and keep["specs"].get(sk) is None:
+                keep["specs"][sk] = sv
+                prov = c.get("spec_provenance") or {}
+                keep.setdefault("spec_provenance", {})[sk] = prov.get(sk) or f"folded:{c['config_id']}"
+        for tk in ("generation", "trim", "drivetrain", "body_style"):
+            if keep.get(tk) is None and c.get(tk):
+                keep[tk] = c[tk]
+        if keep.get("confidence") != "canonical" and c.get("confidence") == "canonical":
+            keep["confidence"] = "canonical"
+    lineage = set(merged_ids)
+    for c in rows:
+        lineage.update(c.get("merged_from") or [])
+    lineage.discard(keep_id)
+    keep["merged_from"] = sorted(set(keep.get("merged_from") or []) | lineage)
+    keep.pop("_spec_ranks", None)
+    gone = set(merged_ids)
+    inventory["configurations"] = [c for c in inventory["configurations"] if c["config_id"] not in gone]
+
+
+# Owner decision 2026-12-12: identity notes/aliases recorded on the ledger rows (no new configs).
+IDENTITY_NOTES: dict[str, dict[str, str]] = {
+    "byd.tang.standard.bev": {
+        "trim": "Flagship",
+        "note": "AT trim name: Flagship (BYD AT Broschüre TANG, Stand 1.7.2026, single AT trim); variant key 'Standard' retained per owner decision 2026-12-12",
+    },
+    "byd.atto-2.standard.bev": {
+        "note": "no primary source for a Standard trim (AT/DE lineup: Active, Boost, Comfort; NEXUS #336, accessed 2026-12-12); left blocked",
+    },
+}
 
 
 def add_observation_to_store(
@@ -702,7 +808,16 @@ def add_observation_to_store(
         eff_variant_raw = re.sub(r"^G6\s+", "", m_clean, flags=re.I)
     elif make_slug == "chery" and re.match(r"^Tiggo\s+\d+\s+", m_clean, re.I) and (not clean_str(variant_raw) or clean_str(variant_raw).lower() == "standard"):
         eff_variant_raw = re.sub(r"^Tiggo\s+\d+\s+", "", m_clean, flags=re.I).strip()
+    _r23_hev = False
     pt = norm_powertrain(powertrain_raw)
+    # R-INT-023 (rule 4): "Vollhybrid" is a full hybrid (HEV), never ICE Petrol. The raw AT
+    # label "Super"/"Super Plus" normalizes to ICE Petrol, but rows whose name says
+    # Vollhybrid are full hybrids.
+    if pt == "ICE Petrol" and "vollhybrid" in (
+        f"{clean_str(variant_raw) or ''} {clean_str(trim_raw) or ''} {m_clean}"
+    ).lower():
+        pt = "HEV"
+        _r23_hev = True
     if not pt:
         has_elec = any(
             specs.get(k) is not None
@@ -755,7 +870,7 @@ def add_observation_to_store(
     pt_key = catalog_quality.slugify(pt or "unknown")
     body_clean = clean_str(body_style_raw)
     body_slug = catalog_quality.slugify(body_clean) if body_clean else None
-    dt_clean = clean_str(drivetrain_raw)
+    dt_clean = normalize_drivetrain(drivetrain_raw)
     dt_slug = catalog_quality.slugify(dt_clean) if dt_clean else None
     if dt_slug in ("all-wheel-drive", "4wd", "4x4", "allrad"):
         dt_slug = "awd"
@@ -806,7 +921,7 @@ def add_observation_to_store(
             "trim": clean_str(trim_raw),
             "model_year": model_year,
             "powertrain": pt,
-            "drivetrain": clean_str(drivetrain_raw),
+            "drivetrain": dt_clean,
             "body_style": clean_str(body_style_raw),
             "specs": make_empty_specs(),
             "spec_provenance": {},
@@ -822,6 +937,23 @@ def add_observation_to_store(
         },
     )
 
+    # R-INT-023 (rule 3): when label normalisation changes the powertrain segment of the
+    # config_id (e.g. "Elektrizitaet" -> BEV, "Super" -> ICE Petrol or HEV), record the id
+    # this row carried before the rename so old ids stay resolvable via merged_from. Only
+    # R-INT-023-caused renames are recorded: the six newly mapped labels and the Vollhybrid
+    # override. Pre-existing mappings already shaped the base ids and get no lineage.
+    _raw_pt = clean_str(powertrain_raw)
+    if _raw_pt:
+        _raw_pt_key = catalog_quality.slugify(_raw_pt)
+        _r23_labels = ("strom", "elektrizitaet", "super", "super plus",
+                       "super/strom", "super plus/strom")
+        if _raw_pt_key != pt_key and (_raw_pt.lower() in _r23_labels or _r23_hev):
+            _legacy_id = ".".join(id_parts[:-1] + [_raw_pt_key])
+            if _legacy_id != cfg_id:
+                _lineage = entry.setdefault("merged_from", [])
+                if _legacy_id not in _lineage:
+                    _lineage.append(_legacy_id)
+
     if source_id not in entry["provenance"]:
         entry["provenance"].append(source_id)
     if source_kind not in entry["source_kinds"]:
@@ -830,8 +962,8 @@ def add_observation_to_store(
         entry["generation"] = gen
     if not entry["model_year"] and model_year:
         entry["model_year"] = model_year
-    if not entry["drivetrain"] and clean_str(drivetrain_raw):
-        entry["drivetrain"] = clean_str(drivetrain_raw)
+    if not entry["drivetrain"] and dt_clean:
+        entry["drivetrain"] = dt_clean
     if not entry["body_style"] and clean_str(body_style_raw):
         entry["body_style"] = clean_str(body_style_raw)
     if confidence == "canonical" and entry["confidence"] != "canonical":
@@ -3057,6 +3189,2330 @@ def link_rosetta_identifiers(
     return sqlite_observations, json_observations, summary
 
 
+def integrate_r_int_028(
+    store: dict[str, dict[str, Any]],
+    manifest_aliases: dict[tuple[str, str], str],
+    raw_counts: Counter[str],
+    *,
+    work_order: str = "R-INT-028",
+    digest_path: Path | None = None,
+    src_tag: str = "R-INT-028",
+    count_key: str = "r_int_028_records",
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """R-INT-028/029: add top-200 research-batch configs through the normal ingest path (pilot mode).
+
+    New configs are created via add_observation_to_store (same id scheme as the rest of the
+    ledger) and carry pilot metadata: research answers are never "verified", every applied
+    field is flagged needs_research. Fills for already-existing configs are applied post-fold
+    in build_inventory so a folded id lands on its surviving row. R-INT-029 reuses this
+    integration for research batches 6-7 via the keyword parameters.
+    """
+    stats: dict[str, Any] = {"present": False, "configs_added": 0, "specs_applied": 0, "prices_applied": 0}
+    digest_path = digest_path or ROSETTA_R_INT_028_DIGEST_PATH
+    if not digest_path.exists():
+        return [], stats
+    dig = json.loads(digest_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != work_order:
+        return [], stats
+    stats["present"] = True
+
+    def _apply_meta(entry: dict[str, Any], field: str, meta: dict[str, Any]) -> None:
+        conf = entry.setdefault("spec_confidence", {})
+        basis = entry.setdefault("spec_basis", {})
+        prov = entry.setdefault("spec_provenance", {})
+        nr = entry.setdefault("needs_research_fields", [])
+        conf[field] = meta.get("confidence") or "secondary-low"
+        prov[field] = src_tag + ":" + str(meta.get("class")) + ":" + (meta.get("url") or "")
+        basis[field] = {"class": meta.get("class"), "source_rank": meta.get("source_rank_name"),
+                        "url": meta.get("url"), "quote": meta.get("quote"),
+                        "label": meta.get("label"), "market": meta.get("market"),
+                        "date": meta.get("date")}
+        if field not in nr:
+            nr.append(field)
+
+    added: set[str] = set()
+    for rec in dig.get("records") or []:
+        src_id = rec.get("source_id") or src_tag
+        specs = make_empty_specs()
+        for k, v in (rec.get("specs") or {}).items():
+            if v is not None and k in specs and k != "fuel_type":
+                specs[k] = v
+        fuel_type = (rec.get("specs") or {}).get("fuel_type")
+        mos = rec.get("market_observations") or []
+        first_mo = mos[0] if mos else None
+        entry = add_observation_to_store(
+            store, manifest_aliases,
+            source_kind="RESEARCH PACKET PUBLIC_ONLY", source_id=src_id,
+            make_raw=rec.get("make"), model_raw=rec.get("model_raw"),
+            generation_raw=rec.get("generation_raw"), variant_raw=rec.get("variant_raw"),
+            trim_raw=rec.get("trim_raw"), model_year=rec.get("model_year"),
+            powertrain_raw=(rec.get("powertrain_raw") or rec.get("powertrain")), drivetrain_raw=rec.get("drivetrain"),
+            body_style_raw=rec.get("body_style"), specs=specs, market_obs=first_mo,
+            confidence="research",
+        )
+        if not entry:
+            continue
+        for extra_mo in mos[1:]:
+            add_observation_to_store(
+                store, manifest_aliases,
+                source_kind="RESEARCH PACKET PUBLIC_ONLY", source_id=src_id,
+                make_raw=rec.get("make"), model_raw=rec.get("model_raw"),
+                generation_raw=rec.get("generation_raw"), variant_raw=rec.get("variant_raw"),
+                trim_raw=rec.get("trim_raw"), model_year=rec.get("model_year"),
+                powertrain_raw=(rec.get("powertrain_raw") or rec.get("powertrain")), drivetrain_raw=rec.get("drivetrain"),
+                body_style_raw=rec.get("body_style"), specs=make_empty_specs(), market_obs=extra_mo,
+                confidence="research",
+            )
+        if fuel_type is not None:
+            entry["specs"]["fuel_type"] = fuel_type
+        for field, meta in (rec.get("spec_meta") or {}).items():
+            if entry["specs"].get(field) is None:
+                continue
+            _apply_meta(entry, field, meta)
+            stats["specs_applied"] += 1
+        sa = entry.setdefault("spec_assertions", [])
+        for field, val in (rec.get("assertions") or {}).items():
+            if val is None:
+                continue
+            a = {"field": field, "value": float(val), "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": src_id}
+            if a not in sa:
+                sa.append(a)
+        stats["prices_applied"] += len(mos)
+        if entry["config_id"] not in added:
+            added.add(entry["config_id"])
+            raw_counts[count_key] += 1
+    stats["configs_added"] = len(added)
+    return [], stats
+
+
+def r_int_031_fold(inventory: dict[str, Any], keep_id: str, merged_ids: list[str]) -> None:
+    """R-INT-031: fold `merged_ids` into the canonical Renault 5 row `keep_id`.
+
+    Same contract as r_int_023_fold (list fields unioned survivor-first, NULL specs filled
+    from the folded rows, every folded id recorded in merged_from, fail loud on missing
+    rows) plus the research bookkeeping the late fold must keep: spec_confidence,
+    spec_basis and needs_research_fields are carried over from the folded rows when the
+    survivor has no entry of its own.
+    """
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    if keep_id not in by_id:
+        raise ValueError(f"R-INT-031 fold: survivor missing: {keep_id}")
+    missing = [m for m in merged_ids if m not in by_id]
+    if missing:
+        raise ValueError(f"R-INT-031 fold: rows to fold missing: {missing}")
+    keep = by_id[keep_id]
+    rows = [by_id[m] for m in merged_ids]
+    for lk in ("spec_assertions", "conflicts", "market_observations", "quarantine_notices",
+               "evidence_flags", "provenance", "source_kinds"):
+        acc: list[Any] = []
+        for c in [keep] + rows:
+            for x in (c.get(lk) or []):
+                if x not in acc:
+                    acc.append(x)
+        keep[lk] = acc
+    for c in rows:
+        for sk, sv in (c.get("specs") or {}).items():
+            if sv is not None and keep["specs"].get(sk) is None:
+                keep["specs"][sk] = sv
+                prov = c.get("spec_provenance") or {}
+                keep.setdefault("spec_provenance", {})[sk] = prov.get(sk) or f"folded:{c['config_id']}"
+                conf = c.get("spec_confidence") or {}
+                if conf.get(sk):
+                    keep.setdefault("spec_confidence", {})[sk] = conf[sk]
+                basis = c.get("spec_basis") or {}
+                if basis.get(sk):
+                    keep.setdefault("spec_basis", {})[sk] = basis[sk]
+        for tk in ("generation", "trim", "drivetrain", "body_style"):
+            if keep.get(tk) is None and c.get(tk):
+                keep[tk] = c[tk]
+        if keep.get("confidence") != "canonical" and c.get("confidence") == "canonical":
+            keep["confidence"] = "canonical"
+        for f in (c.get("needs_research_fields") or []):
+            if f not in keep.setdefault("needs_research_fields", []):
+                keep["needs_research_fields"].append(f)
+    lineage = set(merged_ids)
+    for c in rows:
+        lineage.update(c.get("merged_from") or [])
+    lineage.discard(keep_id)
+    keep["merged_from"] = sorted(set(keep.get("merged_from") or []) | lineage)
+    keep.pop("_spec_ranks", None)
+    gone = set(merged_ids)
+    inventory["configurations"] = [c for c in inventory["configurations"] if c["config_id"] not in gone]
+
+
+def r_int_031_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-031: Renault 5 E-Tech - canonical trims and official AT prices.
+
+    The owner supplied the official AT price list (Renault Österreich Preisliste Renault 5
+    E-Tech, unverbindlich empfohlener Verkaufspreis, supplied by the owner 2026-12-14;
+    confidence verified, needs_research=false; brutto inkl. 20 % USt, NoVA-Satz 0 %; zzgl.
+    EUR 350 netto Auslieferungspauschale, not included). The ledger held 13 overlapping R5
+    rows (garbled trim names, duplicate hardware). They fold into exactly five canonical
+    MY2026 BEV FWD trims named "<Trim> 120 PS urban range" / "<Trim> 150 PS comfort range";
+    Iconic Five and Roland Garros are created with the Techno 150 hardware values (marked
+    inferred_from_sibling). Specs per hardware (own weight, GVW, WLTP, continuous power) are
+    shared across the trims of the same hardware. One AT list-price observation per trim
+    replaces the older/weaker R5 AT prices (history kept, older AT observations marked
+    superseded_by R-INT-031). Every old config_id stays resolvable via merged_from.
+    """
+    stats: dict[str, Any] = {"present": False, "folded": 0, "created": 0, "prices_added": 0,
+                             "prices_superseded": 0, "spec_conflicts": 0}
+    dig_path = ROSETTA_R_INT_031_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-031":
+        return stats
+    stats["present"] = True
+    model = dig["model"]
+    trims = dig.get("trims") or []
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # Fail loud: the digest must describe exactly the R5 rows the ledger holds.
+    problems: list[str] = []
+    seen_old: set[str] = set()
+    for t in trims:
+        cid = t["config_id"]
+        if cid in by_id:
+            problems.append(f"canonical row already exists: {cid}")
+        for old in (t.get("fold") or []):
+            if old in seen_old:
+                problems.append(f"fold source listed twice: {old}")
+            seen_old.add(old)
+            if old not in by_id:
+                problems.append(f"fold source missing: {old}")
+            elif not str(old).startswith("renault.r5."):
+                problems.append(f"fold source is not a Renault 5 row: {old}")
+    held_r5 = sorted(cid for cid in by_id if str(cid).startswith("renault.r5."))
+    if held_r5 != sorted(seen_old):
+        problems.append(f"digest fold map does not cover every R5 row; uncovered: {sorted(set(held_r5) - seen_old)}")
+    if problems:
+        raise ValueError("R-INT-031: " + "; ".join(problems))
+
+    # 1. Create the canonical rows (empty specs; data flows in through the fold).
+    for t in trims:
+        inventory["configurations"].append({
+            "config_id": t["config_id"],
+            "identity_status": "RESOLVED_CONFIGURATION",
+            "make": model["make"],
+            "make_slug": model["make_slug"],
+            "model": model["model"],
+            "model_slug": model["model_slug"],
+            "generation": model["generation"],
+            "variant": t["trim"],
+            "trim": t["trim"],
+            "model_year": model["model_year"],
+            "powertrain": model["powertrain"],
+            "drivetrain": model["drivetrain"],
+            "body_style": model["body_style"],
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_confidence": {},
+            "spec_basis": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": [],
+            "needs_research_fields": [],
+            "confidence": "research",
+            "research_visibility": "INTERNAL_PREVIEW",
+            "hidden_shell": False,
+            "merged_from": [],
+        })
+        stats["created"] += 1
+
+    # 2. Fold the old rows in (union keeps every observation/assertion; NULL specs,
+    #    confidence, basis and needs_research flags fill from the folded rows).
+    for t in trims:
+        if t.get("fold"):
+            r_int_031_fold(inventory, t["config_id"], list(t["fold"]))
+            stats["folded"] += len(t["fold"])
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # 3. Canonical identity + shared per-hardware specs on every trim of the same hardware.
+    hardware = dig.get("hardware") or {}
+    for t in trims:
+        row = by_id[t["config_id"]]
+        row["make"] = model["make"]
+        row["make_slug"] = model["make_slug"]
+        row["model"] = model["model"]
+        row["model_slug"] = model["model_slug"]
+        row["generation"] = model["generation"]
+        row["variant"] = t["trim"]
+        row["trim"] = t["trim"]
+        row["model_year"] = model["model_year"]
+        row["powertrain"] = model["powertrain"]
+        row["drivetrain"] = model["drivetrain"]
+        row["body_style"] = model["body_style"]
+        row["identity_status"] = "RESOLVED_CONFIGURATION"
+        row["research_visibility"] = "INTERNAL_PREVIEW"
+        row["hidden_shell"] = False
+        hw = hardware[t["hardware"]]
+        sib = t.get("created_from_sibling")
+        flag = ("R-INT-031: Renault 5 E-Tech MY2026 BEV FWD, " + hw["label"]
+                + ", Ladeleistung " + hw["charger"]
+                + "; AT Preise: " + dig["source"]["name"] + ", supplied by the owner "
+                + dig["source"]["supplied_date"] + " (verified)")
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+        for field, meta in (hw.get("shared_specs") or {}).items():
+            dv = meta.get("value")
+            prov = row.setdefault("spec_provenance", {})
+            conf = row.setdefault("spec_confidence", {})
+            nr = row.setdefault("needs_research_fields", [])
+            cur = row["specs"].get(field)
+            differs = cur is None or (dv is not None and abs(float(cur) - float(dv)) > 0.05)
+            use_sibling = bool(sib) and differs
+            if differs:
+                if cur is not None and prov.get(field):
+                    row.setdefault("conflicts", []).append({
+                        "field": field,
+                        "kept_value": dv,
+                        "kept_source": "R-INT-031",
+                        "conflicting_value": cur,
+                        "conflicting_source": prov.get(field),
+                    })
+                    stats["spec_conflicts"] += 1
+                row["specs"][field] = dv
+                if use_sibling:
+                    prov[field] = "inferred:sibling_hardware:" + str(sib)
+                    conf[field] = "inferred"
+                else:
+                    prov[field] = meta.get("provenance")
+                    if meta.get("confidence"):
+                        conf[field] = meta["confidence"]
+                    else:
+                        conf.pop(field, None)
+                    if meta.get("basis"):
+                        row.setdefault("spec_basis", {})[field] = meta["basis"]
+                if meta.get("needs_research") or use_sibling:
+                    if field not in nr:
+                        nr.append(field)
+                elif field in nr:
+                    nr.remove(field)
+            else:
+                # equal value: keep the row's own provenance, restore the shared confidence
+                if meta.get("confidence") and not conf.get(field):
+                    conf[field] = meta["confidence"]
+                if meta.get("needs_research") and field not in nr:
+                    nr.append(field)
+                elif not meta.get("needs_research"):
+                    # a value the shared source states verified (or the canonical catalogue /
+                    # atlas states directly) is no longer a research gap
+                    p = str(prov.get(field) or "")
+                    if conf.get(field) == "verified" or p.startswith(("catalog:", "atlas:")):
+                        if field in nr:
+                            nr.remove(field)
+        # sibling-inferred hardware values are never "verified"
+        if sib:
+            for field in (hw.get("shared_specs") or {}):
+                if str(prov.get(field, "")).startswith("inferred:sibling_hardware:"):
+                    conf[field] = "inferred"
+
+    # 4. One AT list-price observation per trim; older AT observations are marked
+    #    superseded_by R-INT-031 (history kept in the ledger and in the SQLite table).
+    src = dig["source"]
+    note = (src["name"] + ", supplied by the owner " + src["supplied_date"]
+            + " (" + src["gross_basis"] + "; " + src["not_included"]
+            + "; confidence verified, needs_research=false)")
+    for t in trims:
+        row = by_id[t["config_id"]]
+        mos = row.setdefault("market_observations", [])
+        for m in mos:
+            if m.get("market") != "AT":
+                continue
+            m["superseded_by"] = "R-INT-031"
+            stats["prices_superseded"] += 1
+        mos.append({
+            "market": "AT",
+            "currency": "EUR",
+            "price_value": float(t["brutto_eur"]),
+            "price_basis": "list",
+            "price_date": "2026-12",
+            "vat_status": "brutto_incl_vat",
+            "source_url": "",
+            "source_id": "R-INT-031",
+            "source_ids": ["R-INT-031"],
+            "note": note,
+            "kind": "list_price_observation",
+            "confidence": "verified",
+        })
+        stats["prices_added"] += 1
+
+    # 5. Remap provenance pointers that name a folded id, recompute completeness, restore order.
+    old_to_new = {}
+    for t in trims:
+        for old in (t.get("fold") or []):
+            old_to_new[old] = t["config_id"]
+    for t in trims:
+        row = by_id[t["config_id"]]
+        for f, p in list((row.get("spec_provenance") or {}).items()):
+            np = p
+            for old, new in old_to_new.items():
+                if old in np:
+                    np = np.replace(old, new)
+            if np != p:
+                row["spec_provenance"][f] = np
+    for row in inventory["configurations"]:
+        if str(row.get("config_id", "")).startswith("renault.r5."):
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"])
+    )
+    inventory["summary"]["r_int_031"] = dict(stats)
+    print("R-INT-031 Renault 5 E-Tech:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+ROSETTA_R_INT_032_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_032_digest.json"
+ROSETTA_R_INT_033_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_033_digest.json"
+ROSETTA_R_INT_034_DIGEST_PATH = ROOT / "data/inventory/rosetta_r_int_034_digest.json"
+
+
+def r_int_032_apply_spec(row: dict[str, Any], field: str, meta: dict[str, Any],
+                         stats: dict[str, Any]) -> None:
+    """R-INT-032: one research value per spec field, never over a verified value.
+
+    NULL fields are filled directly; a differing existing value is replaced only after it
+    is recorded as a conflict (and only when it is not "verified" - a verified value makes
+    the build fail loud); an equal value keeps the row's own provenance.
+    """
+    value = meta.get("value")
+    prov = row.setdefault("spec_provenance", {})
+    conf = row.setdefault("spec_confidence", {})
+    nr = row.setdefault("needs_research_fields", [])
+    cur = (row.get("specs") or {}).get(field)
+    if cur is not None and value is not None and abs(float(cur) - float(value)) <= 0.05:
+        # equal value: keep the row's own provenance, restore the shared confidence
+        if meta.get("confidence") and not conf.get(field):
+            conf[field] = meta["confidence"]
+        if meta.get("needs_research"):
+            if field not in nr:
+                nr.append(field)
+        else:
+            p = str(prov.get(field) or "")
+            if conf.get(field) == "verified" or p.startswith(("catalog:", "atlas:")):
+                if field in nr:
+                    nr.remove(field)
+        return
+    if cur is not None:
+        if conf.get(field) == "verified":
+            raise ValueError(
+                f"R-INT-032: refusing to change verified {field} on {row['config_id']}")
+        row.setdefault("conflicts", []).append({
+            "field": field,
+            "kept_value": float(value),
+            "kept_source": "R-INT-032",
+            "conflicting_value": float(cur),
+            "conflicting_source": prov.get(field),
+        })
+        stats["spec_conflicts"] += 1
+    row["specs"][field] = value
+    prov[field] = meta.get("provenance")
+    if meta.get("confidence"):
+        conf[field] = meta["confidence"]
+    else:
+        conf.pop(field, None)
+    if meta.get("basis"):
+        row.setdefault("spec_basis", {})[field] = meta["basis"]
+    if meta.get("needs_research"):
+        if field not in nr:
+            nr.append(field)
+    elif field in nr:
+        nr.remove(field)
+
+
+
+def r_int_032_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-032: Renault line-up Austria - canonical identities + official AT prices.
+
+    Round-9 vetting (derive-inputs/RESEARCH_ROUND9_RENAULT_VETTING_2026-12-14.md): the
+    Gemini rows are the official renault.at price lists (PRIMARY); DeepSeek rows fill only
+    the rows the vetting lists, labelled secondary + needs_research. One config per
+    price-list row (model x trim x engine); overlapping existing rows fold into the
+    canonical row (old ids stay resolvable via merged_from); rows that cannot be matched
+    to a current price-list row stay in the ledger marked market_status historical. The
+    five Renault 5 rows of R-INT-031 (owner-verified prices) are protected: the digest may
+    not reference them. Hybrids are HEV / MHEV / PHEV per vetting rule 4, never "ICE".
+    """
+    stats: dict[str, Any] = {"present": False, "folded": 0, "created": 0, "prices_added": 0,
+                             "prices_superseded": 0, "spec_conflicts": 0, "historical": 0,
+                             "renamed": 0, "pre_existing_ids_lost": 0}
+    dig_path = ROSETTA_R_INT_032_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-032":
+        return stats
+    stats["present"] = True
+    pre_ids = [c["config_id"] for c in inventory["configurations"]]
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- fail loud: the digest must describe exactly the rows the ledger holds ----------
+    problems: list[str] = []
+    seen_folds: set[str] = set()
+    hist_ids = {h["config_id"] for h in (dig.get("historical") or [])}
+    for c in (dig.get("configs") or []):
+        cid = c["config_id"]
+        if str(cid).startswith("renault.r5.") or any(
+                str(o).startswith("renault.r5.") for o in (c.get("fold") or [])):
+            problems.append(f"R-INT-031 Renault 5 row touched: {cid}")
+        exists = cid in by_id
+        if c.get("existing") and not exists:
+            problems.append(f"existing canonical row missing: {cid}")
+        if not c.get("existing") and exists:
+            problems.append(f"canonical row already exists: {cid}")
+        for old in (c.get("fold") or []):
+            if old == cid:
+                problems.append(f"fold source is the survivor: {old}")
+            if old in seen_folds:
+                problems.append(f"fold source listed twice: {old}")
+            seen_folds.add(old)
+            if old not in by_id:
+                problems.append(f"fold source missing: {old}")
+            elif not str(old).startswith("renault."):
+                problems.append(f"fold source is not a Renault row: {old}")
+        if c.get("sibling") and c["sibling"] not in by_id and c["sibling"] not in {
+                x["config_id"] for x in dig["configs"]}:
+            problems.append(f"sibling row missing: {c['sibling']}")
+    overlap = seen_folds & hist_ids
+    if overlap:
+        problems.append(f"rows both folded and historical: {sorted(overlap)}")
+    for h in dig.get("historical") or []:
+        if h["config_id"] not in by_id:
+            problems.append(f"historical row missing: {h['config_id']}")
+        elif str(h["config_id"]).startswith("renault.r5."):
+            problems.append(f"R-INT-031 Renault 5 row touched: {h['config_id']}")
+    for r in dig.get("renames") or []:
+        if r["config_id"] not in by_id:
+            problems.append(f"rename target missing: {r['config_id']}")
+    for f in dig.get("powertrain_fixes") or []:
+        if f["config_id"] not in by_id:
+            problems.append(f"powertrain fix target missing: {f['config_id']}")
+    for cid in dig.get("model_year_fills") or []:
+        if cid not in by_id:
+            problems.append(f"model-year fill target missing: {cid}")
+    if problems:
+        raise ValueError("R-INT-032: " + "; ".join(problems))
+
+
+    # -- 1. create the missing canonical rows, then fold the overlapping rows ----------
+    for c in (dig.get("configs") or []):
+        if c["config_id"] in by_id:
+            continue
+        inventory["configurations"].append({
+            "config_id": c["config_id"],
+            "identity_status": "RESOLVED_CONFIGURATION",
+            "make": "Renault",
+            "make_slug": "renault",
+            "model": c["model"],
+            "model_slug": c["model_slug"],
+            "generation": c.get("generation"),
+            "variant": c["variant"],
+            "trim": c["trim"],
+            "model_year": c.get("model_year"),
+            "powertrain": c["powertrain"],
+            "drivetrain": c["drivetrain"],
+            "gearbox": c.get("gearbox"),
+            "body_style": c.get("body_style"),
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_confidence": {},
+            "spec_basis": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": [],
+            "needs_research_fields": [],
+            "confidence": "research",
+            "research_visibility": "INTERNAL_PREVIEW",
+            "hidden_shell": False,
+            "merged_from": [],
+        })
+        stats["created"] += 1
+    for c in (dig.get("configs") or []):
+        if c.get("fold"):
+            r_int_031_fold(inventory, c["config_id"], list(c["fold"]))
+            stats["folded"] += len(c["fold"])
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- 2. canonical identity + research specs on every config of the digest ----------
+    for c in (dig.get("configs") or []):
+        row = by_id[c["config_id"]]
+        old_pt = row.get("powertrain")
+        old_trim = row.get("trim")
+        row["make"] = "Renault"
+        row["make_slug"] = "renault"
+        row["model"] = c["model"]
+        row["model_slug"] = c["model_slug"]
+        row["generation"] = c.get("generation")
+        row["variant"] = c["variant"]
+        row["trim"] = c["trim"]
+        row["model_year"] = c.get("model_year")
+        row["powertrain"] = c["powertrain"]
+        row["drivetrain"] = c["drivetrain"]
+        row["gearbox"] = c.get("gearbox")
+        row["body_style"] = c.get("body_style") or row.get("body_style")
+        row["identity_status"] = "RESOLVED_CONFIGURATION"
+        row["research_visibility"] = "INTERNAL_PREVIEW"
+        row["hidden_shell"] = False
+        changes = []
+        if old_pt != c["powertrain"]:
+            changes.append(f"powertrain {old_pt} -> {c['powertrain']} (vetting rule 4)")
+        if old_trim not in (None, c["trim"]):
+            changes.append(f"trim {old_trim!r} -> {c['trim']!r}")
+        flag = ("R-INT-032: " + c["model"] + " " + c["variant"]
+                + ("; " + "; ".join(changes) if changes else "")
+                + "; gearbox " + str(c.get("gearbox")) + "; MY" + str(c.get("model_year")))
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+        for field, meta in (c.get("specs") or {}).items():
+            r_int_032_apply_spec(row, field, meta, stats)
+
+    # -- 3. sibling hardware inference (only into NULL fields, always inferred) --------
+    for c in (dig.get("configs") or []):
+        if not c.get("sibling"):
+            continue
+        row = by_id[c["config_id"]]
+        sib = by_id.get(c["sibling"])
+        if sib is None:
+            raise ValueError("R-INT-032: sibling row missing after fold: " + c["sibling"])
+        for field in (c.get("sibling_fields") or []):
+            if row["specs"].get(field) is None and sib["specs"].get(field) is not None:
+                row["specs"][field] = sib["specs"][field]
+                row.setdefault("spec_provenance", {})[field] = (
+                    "inferred:sibling_hardware:" + c["sibling"])
+                row.setdefault("spec_confidence", {})[field] = "inferred"
+                if field not in row.setdefault("needs_research_fields", []):
+                    row["needs_research_fields"].append(field)
+
+
+    # -- 4. one AT list-price observation per priced config; older AT observations are --
+    #       marked superseded_by R-INT-032 (history kept in the ledger and in SQLite).
+    for c in (dig.get("configs") or []):
+        p = c.get("price")
+        if not p:
+            continue
+        row = by_id[c["config_id"]]
+        mos = row.setdefault("market_observations", [])
+        for m in mos:
+            if m.get("market") != "AT" or "superseded_by" in m:
+                continue
+            m["superseded_by"] = "R-INT-032"
+            # the flag alone never reaches SQLite: the basis carries it, so the gateway never prefills it again
+            if not str(m.get("price_basis") or "").startswith("superseded:"):
+                m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+            stats["prices_superseded"] += 1
+        mos.append({
+            "market": "AT",
+            "currency": "EUR",
+            "price_value": float(p["gross_eur"]),
+            "price_basis": "list",
+            "price_date": p["price_date"],
+            "vat_status": "brutto_incl_vat",
+            "source_url": p.get("source_url") or "",
+            "source_id": "R-INT-032",
+            "source_ids": ["R-INT-032"],
+            "note": p["note"],
+            "kind": "list_price_observation",
+            "confidence": p["confidence"],
+        })
+        stats["prices_added"] += 1
+
+    # -- 5. unmatched rows stay, marked historical; renames; powertrain/MY fills -------
+    for h in (dig.get("historical") or []):
+        row = by_id[h["config_id"]]
+        row["market_status"] = "historical"
+        row["market_status_reason"] = h["reason"]
+        flag = "R-INT-032: market_status historical - " + h["reason"]
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+        stats["historical"] += 1
+    for r in (dig.get("renames") or []):
+        row = by_id[r["config_id"]]
+        old_model = row.get("model")
+        row["model"] = r["model"]
+        row["model_slug"] = r["model_slug"]
+        flag = "R-INT-032: model " + repr(old_model) + " -> " + repr(r["model"]) + " (" + r["reason"] + ")"
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+        stats["renamed"] += 1
+    for f in (dig.get("powertrain_fixes") or []):
+        row = by_id[f["config_id"]]
+        old_pt = row.get("powertrain")
+        row["powertrain"] = f["powertrain"]
+        flag = f"R-INT-032: powertrain {old_pt} -> {f['powertrain']} (vetting rule 4)"
+        if flag not in row["evidence_flags"]:
+            row["evidence_flags"].append(flag)
+    for cid in (dig.get("model_year_fills") or []):
+        row = by_id[cid]
+        if row.get("model_year") is None:
+            row["model_year"] = 2026
+            flag = "R-INT-032: model year 2026 (MY26.2 price list)"
+            if flag not in row["evidence_flags"]:
+                row["evidence_flags"].append(flag)
+
+    # -- 6. safety: no pre-existing config_id may be lost (present or merged_from) -----
+    merged: dict[str, str] = {}
+    for c in inventory["configurations"]:
+        for m in (c.get("merged_from") or []):
+            merged.setdefault(m, c["config_id"])
+    now_ids = {c["config_id"] for c in inventory["configurations"]}
+    lost = [cid for cid in pre_ids if cid not in now_ids and cid not in merged]
+    stats["pre_existing_ids_lost"] = len(lost)
+    if lost:
+        raise ValueError("R-INT-032: config ids lost: " + ", ".join(sorted(lost)[:20]))
+
+    touched = {c["config_id"] for c in (dig.get("configs") or [])}
+    touched |= hist_ids
+    touched |= {r["config_id"] for r in (dig.get("renames") or [])}
+    touched |= {f["config_id"] for f in (dig.get("powertrain_fixes") or [])}
+    touched |= set(dig.get("model_year_fills") or [])
+    for cid in touched:
+        row = by_id.get(cid)
+        if row is not None:
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"])
+    )
+    inventory["summary"]["r_int_032"] = dict(stats)
+    print("R-INT-032 Renault line-up AT:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+def r_int_033_apply_spec(row: dict[str, Any], field: str, meta: dict[str, Any],
+                         stats: dict[str, Any]) -> None:
+    """R-INT-033: one consensus value per spec field, never over an existing value.
+
+    NULL fields are filled; an equal existing value keeps its own provenance (a
+    consensus fill upgrades the confidence to secondary); a differing value is only
+    recorded as a conflict - the row keeps its own value.
+    """
+    value = meta.get("value")
+    prov = row.setdefault("spec_provenance", {})
+    conf = row.setdefault("spec_confidence", {})
+    nr = row.setdefault("needs_research_fields", [])
+    cur = (row.get("specs") or {}).get(field)
+    if cur is not None:
+        if value is not None and abs(float(cur) - float(value)) <= max(0.05, 0.002 * abs(float(cur))):
+            if meta.get("confidence") == "secondary" and conf.get(field) != "verified":
+                conf[field] = "secondary"
+                if field in nr:
+                    nr.remove(field)
+                stats["consensus_upgrades"] += 1
+            return
+        row.setdefault("conflicts", []).append({
+            "field": field,
+            "kept_value": float(cur),
+            "kept_source": prov.get(field) or "existing",
+            "conflicting_value": float(value) if value is not None else None,
+            "conflicting_source": meta.get("provenance"),
+        })
+        stats["spec_conflicts"] += 1
+        return
+    if value is None:
+        return
+    row["specs"][field] = value
+    prov[field] = meta.get("provenance")
+    if meta.get("confidence"):
+        conf[field] = meta["confidence"]
+    if meta.get("basis"):
+        row.setdefault("spec_basis", {})[field] = meta["basis"]
+    if meta.get("needs_research"):
+        if field not in nr:
+            nr.append(field)
+    elif field in nr:
+        nr.remove(field)
+
+
+def r_int_033_promotable(basis: Any) -> str | None:
+    """Gateway tier of an AT price basis: 'list', 'from' or None."""
+    if not basis:
+        return None
+    b = str(basis).strip()
+    if str(basis) in GROSS_LIST_BASES or b in GROSS_LIST_BASES:
+        return "list"
+    lb = b.lower()
+    if any(t in lb for t in ("superseded", "promo", "observed", "netto", "net_",
+                             "leasing", "lager", "dealer")):
+        return None
+    if lb in ("ab", "starting_from") or lb.startswith("ab "):
+        return "from"
+    if lb == "list" or any(t in lb for t in ("uvp", "upe", "richtpreis", "listenpreis",
+                                             "list_price", "listprice", "kaufpreis",
+                                             "list price")):
+        return "list"
+    return None
+
+
+GROSS_LIST_BASES = {"uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur",
+                    "canonical_list_price"}
+
+
+def r_int_033_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-033: round-10 consensus fills for the 224 app-gap configurations.
+
+    The digest (scripts/r_int_033_consensus.py) carries, per config: consensus tech
+    values (own weight, GVW, WLTP, 30-min power, battery, range), AT gross prices
+    (basis list for exact trim rows, ab for model "Preis ab" tiers), sibling
+    fallbacks (inferred) and the historical known facts (Skoda Citigo-e iV, BMW iX
+    xDrive40 pre-facelift, Tesla Model S/X 75D/100D/P100D). Existing values are
+    never overwritten: an equal value upgrades to consensus, a differing value is
+    recorded as a conflict. Older AT list prices of a re-priced config are marked
+    superseded (R-INT-032 rule).
+    """
+    stats: dict[str, Any] = {"present": False, "specs_applied": 0, "prices_added": 0,
+                             "prices_superseded": 0, "prices_kept": 0,
+                             "consensus_upgrades": 0, "spec_conflicts": 0,
+                             "sibling_fills": 0, "sibling_sources_corrected": 0,
+                             "historical": 0,
+                             "pre_existing_ids_lost": 0}
+    dig_path = ROSETTA_R_INT_033_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-033":
+        return stats
+    stats["present"] = True
+    pre_ids = [c["config_id"] for c in inventory["configurations"]]
+    tesla_before = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- fail loud: every digest config must exist -------------------------------------
+    problems = [c["config_id"] for c in (dig.get("configs") or []) if c["config_id"] not in by_id]
+    if problems:
+        raise ValueError("R-INT-033: digest configs missing from the ledger: "
+                         + ", ".join(problems[:10]))
+
+    for c in (dig.get("configs") or []):
+        row = by_id[c["config_id"]]
+        applied = []
+        for field, meta in (c.get("fills") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                applied.append(field)
+                stats["specs_applied"] += 1
+        # -- price -------------------------------------------------------------------
+        p = c.get("price")
+        price_flag = None
+        # reconcile observations this work order added on an earlier run: the digest is
+        # the source of truth, so a withdrawn or re-tiered price must not survive as is
+        mos = row.setdefault("market_observations", [])
+        prior = [m for m in mos
+                 if m.get("market") == "AT"
+                 and not str(m.get("price_basis") or "").startswith("superseded")
+                 and ("R-INT-033" in (m.get("source_ids") or [])
+                      or m.get("source_id") == "R-INT-033")]
+
+        def _retract(m: dict[str, Any], why: str) -> None:
+            m["superseded_by"] = "R-INT-033"
+            if not str(m.get("price_basis") or "").startswith("superseded:"):
+                m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+            m["superseded_reason"] = why
+            stats["prices_superseded"] += 1
+
+        if p is None and not c.get("price_skip") and row.get("market_status") != "historical":
+            for m in prior:
+                _retract(m, "withdrawn by the R-INT-033 consensus digest")
+        elif p:
+            for m in prior:
+                same = abs(float(m.get("price_value") or 0) - float(p["gross_eur"])) <= 0.005
+                if (not same or r_int_033_promotable(m.get("price_basis"))
+                        != r_int_033_promotable(p["basis"])):
+                    _retract(m, "replaced by the R-INT-033 consensus price")
+        if p and row.get("market_status") != "historical":
+            gross = float(p["gross_eur"])
+            existing = [m for m in mos
+                        if m.get("market") == "AT"
+                        and not str(m.get("price_basis") or "").startswith("superseded")
+                        and m.get("kind") != "historical"
+                        and m.get("price_basis") != "historical_list_price"
+                        and r_int_033_promotable(m.get("price_basis"))]
+            equal = [m for m in existing if abs(float(m["price_value"]) - gross) <= 0.005]
+            if equal and r_int_033_promotable(equal[0].get("price_basis")) in ("list", "from"):
+                price_flag = ("R-INT-033: existing AT "
+                              + str(r_int_033_promotable(equal[0].get("price_basis")))
+                              + f" price {gross:,.2f} kept (research value equal, "
+                              + p["row_key"] + ")")
+                stats["prices_kept"] += 1
+            else:
+                if p["basis"] == "list":
+                    for m2 in existing:
+                        if r_int_033_promotable(m2.get("price_basis")) in ("list", "from"):
+                            m2["superseded_by"] = "R-INT-033"
+                            if not str(m2.get("price_basis") or "").startswith("superseded:"):
+                                m2["price_basis"] = "superseded:" + str(m2.get("price_basis") or "unknown")
+                            stats["prices_superseded"] += 1
+                mos.append({
+                    "market": "AT",
+                    "currency": "EUR",
+                    "price_value": gross,
+                    "price_basis": p["basis"],
+                    "price_date": p.get("price_date"),
+                    "vat_status": "brutto_incl_vat",
+                    "source_url": p.get("source_url") or "",
+                    "source_id": "R-INT-033",
+                    "source_ids": ["R-INT-033"],
+                    "note": p["note"],
+                    "kind": "list_price_observation",
+                    "confidence": p.get("confidence"),
+                })
+                _nr = bool(p.get("needs_research", p["basis"] != "list"))
+                price_flag = ("R-INT-033: AT gross " + p["basis"] + " price "
+                              + f"{gross:,.2f} EUR ({p['row_key']}, "
+                              + ("needs_research=true" if _nr
+                                 else "needs_research=false") + ")")
+                stats["prices_added"] += 1
+                applied.append("gross price")
+        elif p and row.get("market_status") == "historical":
+            price_flag = "R-INT-033: research price not applied - config marked historical"
+        elif c.get("price_skip"):
+            price_flag = "R-INT-033: " + c["price_skip"]
+            row.setdefault("conflicts", []).append({
+                "field": "gross price",
+                "kept_source": "existing AT observation",
+                "conflicting_source": c["price_skip"],
+            })
+        # -- sibling fallback ----------------------------------------------------------
+        for field, sib_id in sorted((c.get("sibling") or {}).items()):
+            sib = by_id.get(sib_id)
+            if sib is None:
+                raise ValueError("R-INT-033: sibling row missing: " + sib_id)
+            cur = (row.get("specs") or {}).get(field)
+            if cur is not None:
+                old_prov = str((row.get("spec_provenance") or {}).get(field) or "")
+                old_basis = str(((row.get("spec_basis") or {}).get(field) or {}).get("label") or "")
+                # a circular R-INT-033 sibling chain is re-pointed to the real origin
+                if (old_prov.startswith("inferred:sibling_hardware:")
+                        and old_basis.startswith("sibling:")
+                        and not old_prov.startswith("inferred:sibling_hardware:" + sib_id)):
+                    row["spec_provenance"][field] = "inferred:sibling_hardware:" + sib_id
+                    row["spec_basis"][field] = {"label": "sibling:" + sib_id, "market": "AT"}
+                    applied.append(field + " (sibling source corrected)")
+                    stats["sibling_sources_corrected"] += 1
+                continue
+            if (row.get("specs") or {}).get(field) is None and (sib.get("specs") or {}).get(field) is not None:
+                row["specs"][field] = sib["specs"][field]
+                row.setdefault("spec_provenance", {})[field] = (
+                    "inferred:sibling_hardware:" + sib_id)
+                row.setdefault("spec_confidence", {})[field] = "inferred"
+                row.setdefault("spec_basis", {})[field] = {
+                    "label": "sibling:" + sib_id, "market": "AT"}
+                if field not in row.setdefault("needs_research_fields", []):
+                    row["needs_research_fields"].append(field)
+                applied.append(field + " (sibling)")
+                stats["sibling_fills"] += 1
+        # -- historical known facts ------------------------------------------------------
+        ms = c.get("market_status")
+        if ms:
+            row["market_status"] = ms["status"]
+            row["market_status_reason"] = ms["reason"]
+            stats["historical"] += 1
+            applied.append("market_status historical")
+        if applied or price_flag:
+            flag = ("R-INT-033: " + str(row.get("make")) + " " + str(row.get("model"))
+                    + " " + str(row.get("variant"))[:60]
+                    + "; " + ", ".join(applied)
+                    + (("; " + price_flag) if price_flag else ""))
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+        row["identity_status"] = "RESOLVED_CONFIGURATION"
+        row["research_visibility"] = "INTERNAL_PREVIEW"
+        row.pop("hidden_shell", None)
+
+    # -- safety: no pre-existing config_id may be lost --------------------------------
+    merged: dict[str, str] = {}
+    for c in inventory["configurations"]:
+        for m in (c.get("merged_from") or []):
+            merged.setdefault(m, c["config_id"])
+    now_ids = {c["config_id"] for c in inventory["configurations"]}
+    lost = [cid for cid in pre_ids if cid not in now_ids and cid not in merged]
+    stats["pre_existing_ids_lost"] = len(lost)
+    if lost:
+        raise ValueError("R-INT-033: config ids lost: " + ", ".join(sorted(lost)[:20]))
+    tesla_after = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    if tesla_before != tesla_after or tesla_after != 26:
+        raise ValueError(f"R-INT-033: Tesla baseline changed: {tesla_before} -> {tesla_after}")
+
+    touched = {c["config_id"] for c in (dig.get("configs") or [])}
+    for cid in touched:
+        row = by_id.get(cid)
+        if row is not None:
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"])
+    )
+    inventory["summary"]["r_int_033"] = dict(stats)
+    print("R-INT-033 consensus fills:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
+def r_int_034_observation(row: dict[str, Any], obs: dict[str, Any],
+                          stats: dict[str, Any]) -> str:
+    """Apply one R-INT-034 observation; return a short label for the evidence flag.
+
+    An accepted list/from price follows the R-INT-033 rule: an equal active price
+    is kept, a new list price supersedes older AT list/from observations. Observed,
+    promo, DE-only and historical values are appended (never promoted) and stay
+    out of the prefill through shadow_pack.PROMO_OR_OBSERVED.
+    """
+    mos = row.setdefault("market_observations", [])
+    value = float(obs["gross_eur"])
+    market = obs.get("market") or "AT"
+    basis = str(obs.get("basis") or "observed_gross")
+    kind = obs.get("kind") or "accepted"
+    tier = r_int_033_promotable(basis)
+    label = f"{market} {basis} {value:,.2f}"
+    if kind == "accepted" and tier:
+        active = [m for m in mos
+                  if m.get("market") == market
+                  and not str(m.get("price_basis") or "").startswith("superseded")
+                  and m.get("kind") != "historical"
+                  and m.get("price_basis") != "historical_list_price"
+                  and r_int_033_promotable(m.get("price_basis"))]
+        # price-age rule (owner 2026-12): AT/DE prices dated before 2024-12 are older than
+        # two years and never stay live next to a fresh vetted AT price on the same config;
+        # applied before the equal-price shortcut so it also holds for kept prices
+        stale = [m for m in mos
+                 if m.get("market") in ("AT", "DE")
+                 and not str(m.get("price_basis") or "").startswith("superseded")
+                 and r_int_033_promotable(m.get("price_basis"))
+                 and str(m.get("price_date") or "9999")[:7] < "2024-12"]
+        for m in stale:
+            m["superseded_by"] = "R-INT-034"
+            m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+            stats["prices_superseded"] += 1
+        active = [m for m in active if m not in stale]
+        if obs.get("authoritative"):
+            # official configurator price (round 14): every other live AT price on the
+            # config is superseded; an equal one is kept and takes the stronger basis
+            for m in active:
+                if abs(float(m.get("price_value") or 0) - value) > 0.005:
+                    m["superseded_by"] = "R-INT-034"
+                    m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+                    stats["prices_superseded"] += 1
+            active = [m for m in active
+                      if not str(m.get("price_basis") or "").startswith("superseded")]
+        equal = [m for m in active if abs(float(m.get("price_value") or 0) - value) <= 0.005]
+        if equal:
+            if basis == "list":
+                for m in equal:
+                    if m.get("price_basis") != "list":
+                        m["price_basis"] = "list"
+                        m["note"] = (str(m.get("note") or "") + "; basis upgraded to list by R-INT-034").lstrip("; ")
+            stats["prices_kept"] += 1
+            return label + " kept (equal existing price)"
+        # newest vetted source wins (owner 2026-12-12): a list price replaces every active
+        # price; an older-dated active price is replaced by any newer accepted price
+        new_date = str(obs.get("price_date") or "")
+        to_supersede = active if basis == "list" else [
+            m for m in active
+            if new_date and str(m.get("price_date") or "") and str(m.get("price_date"))[:7] < new_date[:7]]
+        if to_supersede:
+            for m in to_supersede:
+                m["superseded_by"] = "R-INT-034"
+                if not str(m.get("price_basis") or "").startswith("superseded:"):
+                    m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+                stats["prices_superseded"] += 1
+        mos.append({
+            "market": market,
+            "currency": "EUR",
+            "price_value": value,
+            "price_basis": basis,
+            "price_date": obs.get("price_date"),
+            "vat_status": "brutto_incl_vat" if market == "AT" else "unknown",
+            "source_url": obs.get("source_url") or "",
+            "source_id": "R-INT-034",
+            "source_ids": ["R-INT-034"],
+            "note": obs.get("note") or "",
+            "kind": "list_price_observation",
+            "confidence": obs.get("confidence") or "secondary-official",
+        })
+        stats["prices_added"] += 1
+        return label + " added"
+    # never-prefill values: observed / promo / DE-only / historical
+    if any(m.get("market") == market
+           and abs(float(m.get("price_value") or 0) - value) <= 0.005
+           and str(m.get("price_basis") or "") == basis for m in mos):
+        stats["observations_kept"] += 1
+        return label + " kept (equal observation)"
+    mos.append({
+        "market": market,
+        "currency": "EUR",
+        "price_value": value,
+        "price_basis": basis,
+        "price_date": obs.get("price_date"),
+        "vat_status": "brutto_incl_vat" if market == "AT" else "unknown",
+        "source_url": obs.get("source_url") or "",
+        "source_id": "R-INT-034",
+        "source_ids": ["R-INT-034"],
+        "note": obs.get("note") or "",
+        "kind": ("historical_price" if kind == "historical"
+                 else "promo_price" if kind == "promo" else "observed_price"),
+        "confidence": obs.get("confidence") or "secondary",
+    })
+    key = {"promo": "promo_added", "de": "de_added",
+           "historical": "historical_prices"}.get(kind, "observed_added")
+    stats[key] += 1
+    return label + " recorded" + (" (historical)" if kind == "historical" else "")
+
+
+
+# -- R-INT-035: BMW BEV generation / model-year identity (owner 2026-12-14) ------------
+# Pilot rule: fill the best available value, labelled. Generations come from the BMW
+# chassis code (or the facelift note in the config id); model_year is the year of the
+# current AT price list (2026-11) the config's live price comes from. Every filled value
+# is derived, never official, and is flagged needs_research. Existing values are kept.
+R_INT_035_GENERATION = (
+    ("bmw.i4.", "G26"),
+    ("bmw.i5.", "G60"),
+    ("bmw.i7.", "G70"),
+    ("bmw.ix.", "I20"),
+    ("bmw.ix1.", "U11"),
+    ("bmw.ix2.", "U10"),
+    ("bmw.ix3-", "NA5"),
+    ("bmw.x5.i-60", "G65"),
+)
+R_INT_035_FOLDS = (
+    ("bmw.ix1.u11.edrive20.bev", ["bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev"]),
+    ("bmw.ix1.u11.xdrive30.bev", ["bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.awd.bev"]),
+)
+R_INT_035_HISTORICAL = ("bmw.ix.xdrive40-240-kw-326-ps-bev-74-1-kwh-awd-1-gang-vorfacelift",)
+
+
+def r_int_035_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"generation_filled": 0, "model_year_filled": 0, "folded": 0, "historical": 0}
+    for keep_id, merged in R_INT_035_FOLDS:
+        ids = {c["config_id"] for c in inventory["configurations"]}
+        if keep_id in ids and all(m in ids for m in merged):
+            r_int_031_fold(inventory, keep_id, merged)
+            stats["folded"] += len(merged)
+    for c in inventory["configurations"]:
+        cid = c["config_id"]
+        if c.get("make_slug") != "bmw" or c.get("powertrain") != "BEV":
+            continue
+        nrf = c.setdefault("needs_research_fields", [])
+        if any(cid.startswith(h) for h in R_INT_035_HISTORICAL):
+            if c.get("market_status") is None:
+                c["market_status"] = "historical"
+                c["market_status_reason"] = ("R-INT-035: pre-facelift iX (until 03/2025); "
+                                             "not in the current AT price list")
+                stats["historical"] += 1
+        if not c.get("generation"):
+            gen = next((g for pre, g in R_INT_035_GENERATION if cid.startswith(pre)), None)
+            if gen:
+                c["generation"] = gen
+                c["generation_provenance"] = "derived:R-INT-035:bmw_chassis_code"
+                c["generation_confidence"] = "derived"
+                if "generation" not in nrf:
+                    nrf.append("generation")
+                stats["generation_filled"] += 1
+        if not c.get("model_year"):
+            # live = what the calculator would prefill (production rule, shadow_pack)
+            from shadow_pack import list_price_basis as _lpb
+            live = [m for m in c.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and str(m.get("price_date") or "").startswith("2026")
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
+            if live:
+                c["model_year"] = 2026
+                c["model_year_provenance"] = "derived:R-INT-035:current_at_price_list_2026"
+                c["model_year_confidence"] = "derived"
+                if "model_year" not in nrf:
+                    nrf.append("model_year")
+                stats["model_year_filled"] += 1
+    inventory["summary"]["r_int_035"] = {"present": True, **stats}
+    print("R-INT-035 BMW identity:", stats)
+    return stats
+
+
+# -- R-INT-036: model_year for every BEV with a live 2026 AT price (owner 2026-12-14) ---
+# Same rule as R-INT-035 for BMW, for all makes: a config whose live AT prefill price
+# (production rule, shadow_pack.list_price_basis) is dated 2026 is in the current model
+# year. Derived, labelled, needs_research; existing values are never overwritten.
+def r_int_036_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    filled = 0
+    for c in inventory["configurations"]:
+        if c.get("powertrain") != "BEV" or c.get("model_year"):
+            continue
+        if c.get("model_year_from") or c.get("model_year_to"):
+            continue  # a stated year span already drives the calculator's year list
+        if c.get("market_status") in ("historical", "not_sold_new"):
+            continue
+        live = [m for m in c.get("market_observations") or []
+                if m.get("market") == "AT" and m.get("price_value")
+                and str(m.get("price_date") or "").startswith("2026")
+                and not str(m.get("price_basis") or "").startswith("superseded")
+                and _lpb(m.get("price_basis")) is not None]
+        if not live:
+            continue
+        c["model_year"] = 2026
+        c["model_year_provenance"] = "derived:R-INT-036:current_at_price_list_2026"
+        c["model_year_confidence"] = "derived"
+        nrf = c.setdefault("needs_research_fields", [])
+        if "model_year" not in nrf:
+            nrf.append("model_year")
+        filled += 1
+    inventory["summary"]["r_int_036"] = {"present": True, "model_year_filled": filled}
+    print("R-INT-036 model years:", filled)
+    return {"model_year_filled": filled}
+
+
+# -- R-INT-037: fold vetted duplicate BEV configurations (owner 2026-12-14) -------------
+# Candidate groups from a Qwen scan, vetted by Claude against make/model, battery, power,
+# drivetrain, generation and price. Only same-car groups in the same generation are
+# folded; cross-generation or price-conflicting groups (Skoda Enyaq/Elroq, Tesla spans,
+# GLC 250 Oesterreich-Edition, ID.7, ID. Polo (drivetrain conflict FWD/RWD), XPeng L03, G9 previous edition, G9L
+# standard, e-C3 Urban) stay separate. A folded row's live AT price that differs from
+# the survivor's own live price is superseded (the survivor carries the dated price).
+R_INT_037_FOLDS = (
+    ("alfa-romeo.junior.elettrica-115-kw-156-ps.my2026.bev", ["alfa-romeo.junior.elettrica-54-kwh-115-kw-156-ps.bev"]),
+    ("alfa-romeo.junior.elettrica-280-veloce-207-kw-280-ps.my2026.bev", ["alfa-romeo.junior.elettrica-veloce-207-kw-280-ps.bev"]),
+    ("byd.atto-3.design.fwd.bev", ["byd.atto-3.ev-design.bev"]),
+    ("byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev", ["byd.seal.design-rwd.sedan.bev"]),
+    ("byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev", ["byd.seal.excellence-awd.sedan.bev"]),
+    ("byd.sealion-7.eu-2026.comfort-rwd.bev", ["byd.sealion-7.comfort.suv-coupe.bev"]),
+    ("byd.sealion-7.eu-2026.design-awd.bev", ["byd.sealion-7.design.suv-coupe.bev"]),
+    ("byd.sealion-7.eu-2026.excellence-awd.bev", ["byd.sealion-7.excellence.suv-coupe.bev"]),
+    ("citroen.c3-aircross.ii-seit-2025.max-elektro-113-extended-range.fwd.bev",
+     ["citroen.c3-aircross.ii-seit-2025.max-elektromotor-113-extended-range.fwd.bev",
+      "citroen.c3-aircross.elektro-113ps-extended-range.bev"]),
+    ("citroen.c3-aircross.ii-seit-2025.you-elektromotor-113-standard-range.fwd.bev",
+     ["citroen.c3-aircross.elektro-113ps-standard-range.bev"]),
+    ("citroen.c3.iii-seit-2024.you-elektro-113-standard-range.fwd.bev",
+     ["citroen.c3.iii-seit-2024.you-elektromotor-113-standard-range.fwd.bev",
+      "citroen.c3.citro-n-standard-range-you.bev", "citroen.c3.standard-range-you.bev"]),
+    ("citroen.c5-aircross.ii-seit-2025.you-elektromotor-210-komfort-range.fwd.bev",
+     ["citroen.c5-aircross.elektro-210-standard-range.bev"]),
+    ("citroen.c5-aircross.ii-seit-2025.plus-elektromotor-230-long-range.fwd.bev",
+     ["citroen.c5-aircross.elektro-230-long-range.bev"]),
+    ("fiat.grande-panda.elektro.my2026.bev",
+     ["fiat.grande-panda.elektro-pop.bev", "fiat.grande-panda.pop-elektro-44-kwh-lfp.bev"]),
+    ("jaecoo.5.bev-comfort-line.fwd.bev", ["jaecoo.5.bev.bev"]),
+    ("kia.ev3.sv.air-standard-range.suv.my2027.bev", ["kia.ev3.58-3-kwh-air.bev"]),
+    ("mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev", ["mercedes-benz.cla-elektrisch.cla-200-elektrisch.rwd.bev"]),
+    ("mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev", ["mercedes-benz.cla-elektrisch.cla-250-elektrisch.rwd.bev"]),
+    ("mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev", ["mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.awd.bev"]),
+    ("mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.awd.bev", ["mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev"]),
+    ("mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.awd.bev", ["mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev"]),
+    ("peugeot.2008.ii-seit-2020.style-elektro-156.bev",
+     ["peugeot.2008.ii-seit-2020.style-elektromotor-156.fwd.bev", "peugeot.2008.elektro-156-51-kwh.bev"]),
+    ("peugeot.208.ii-seit-2019.style-elektro-136.bev", ["peugeot.208.ii-seit-2019.style-elektromotor-136.fwd.bev"]),
+    ("volkswagen.id-3.neo-50-kwh-life.bev",
+     ["volkswagen.id-3.id-3-neo-50-kwh-life.bev", "volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev"]),
+    ("xpeng.g6.oct-2026-facelift.rwd-standard-range.bev", ["xpeng.g6-facelift.rwd-standard-range.bev"]),
+    ("xpeng.g6.oct-2026-facelift.rwd-long-range.bev", ["xpeng.g6-facelift.rwd-long-range.bev"]),
+    ("xpeng.g6.oct-2026-facelift.awd-performance.bev", ["xpeng.g6-facelift.awd-performance.bev"]),
+    ("xpeng.g9.oct-2026-facelift.rwd-standard-range.bev", ["xpeng.g9-new-generation.rwd-standard-range.bev"]),
+    ("xpeng.g9.oct-2026-facelift.rwd-long-range.bev", ["xpeng.g9-new-generation.rwd-long-range.bev"]),
+    ("xpeng.g9.oct-2026-facelift.awd-performance.bev", ["xpeng.g9-new-generation.awd-performance.bev"]),
+    ("xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.bev", ["xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev"]),
+)
+
+
+def r_int_037_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"groups": 0, "folded": 0, "prices_superseded": 0, "skipped_missing": 0}
+    for keep_id, merged in R_INT_037_FOLDS:
+        by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        present = [m for m in merged if m in by_id]
+        if keep_id not in by_id or not present:
+            stats["skipped_missing"] += 1
+            continue
+        keep = by_id[keep_id]
+        own_ids = {id(m) for m in keep.get("market_observations") or []}
+        own_live = {round(float(m["price_value"]), 2) for m in keep.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and not str(m.get("price_basis") or "").startswith(("superseded", "observed"))}
+        r_int_031_fold(inventory, keep_id, present)
+        keep = next(c for c in inventory["configurations"] if c["config_id"] == keep_id)
+        if own_live:
+            for m in keep.get("market_observations") or []:
+                if id(m) in own_ids or m.get("market") != "AT" or not m.get("price_value"):
+                    continue
+                basis = str(m.get("price_basis") or "")
+                if basis.startswith(("superseded", "observed")):
+                    continue
+                if round(float(m["price_value"]), 2) not in own_live:
+                    m["superseded_by"] = "R-INT-037"
+                    m["price_basis"] = "superseded:" + (basis or "unknown")
+                    stats["prices_superseded"] += 1
+        stats["groups"] += 1
+        stats["folded"] += len(present)
+    # owner 2026-12-14 ("Cupra: no year"): after the folds, a BEV that is offered new now
+    # (not historical / not_sold_new / used-only, no year or span) and carries a live AT
+    # prefill price of any date gets model_year 2026, labelled "currently offered" with
+    # a weaker confidence than R-INT-036's dated rule.
+    from shadow_pack import list_price_basis as _lpb
+    yr = 0
+    for c in inventory["configurations"]:
+        if c.get("powertrain") != "BEV" or c.get("model_year"):
+            continue
+        if c.get("model_year_from") or c.get("model_year_to"):
+            continue
+        if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
+            continue
+        if any(m.get("market") == "AT" and m.get("price_value")
+               and not str(m.get("price_basis") or "").startswith("superseded")
+               and _lpb(m.get("price_basis")) is not None
+               for m in c.get("market_observations") or []):
+            c["model_year"] = 2026
+            c["model_year_provenance"] = "derived:R-INT-037:currently_offered_at"
+            c["model_year_confidence"] = "derived_weak"
+            nrf = c.setdefault("needs_research_fields", [])
+            if "model_year" not in nrf:
+                nrf.append("model_year")
+            yr += 1
+    stats["model_year_currently_offered"] = yr
+
+    # Remaining no-year BEVs: agent research (Qwen, 2026-12-14), vetted by Claude.
+    # YEAR -> model_year (derived_weak, needs_research); HIST -> historical status.
+    # DUP suggestions are NOT applied (several were wrong, e.g. Born e-Boost vs VZ).
+    cls_path = ROOT / "data/inventory/r_int_037_no_year_classification.md"
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    stats["research_year"] = stats["research_hist"] = 0
+    for line in cls_path.read_text(encoding="utf-8").splitlines():
+        parts = [x.strip() for x in line.split("|")]
+        if len(parts) < 3 or parts[0] not in by_id:
+            continue
+        c, verdict = by_id[parts[0]], parts[1]
+        if c.get("model_year") or c.get("model_year_from") or c.get("model_year_to"):
+            continue
+        m = re.fullmatch(r"YEAR (20\d\d)", verdict)
+        if m:
+            c["model_year"] = int(m.group(1))
+            c["model_year_provenance"] = "derived:R-INT-037:agent_research"
+            c["model_year_confidence"] = "derived_weak"
+            nrf = c.setdefault("needs_research_fields", [])
+            if "model_year" not in nrf:
+                nrf.append("model_year")
+            stats["research_year"] += 1
+        elif verdict == "HIST" and c.get("market_status") is None:
+            c["market_status"] = "historical"
+            c["market_status_reason"] = "R-INT-037 agent research: " + parts[2]
+            stats["research_hist"] += 1
+    inventory["summary"]["r_int_037"] = {"present": True, **stats}
+    print("R-INT-037 duplicate folds:", stats)
+    return stats
+
+
+# -- R-INT-038: one-pass gap fill from agent research (owner 2026-12-14) ---------------
+# Qwen / OpenCode / Nemotron researched every missing calculator field; Claude vetted
+# the output (official AT manufacturer domains only for prices, dated 2025+, plausible
+# ranges, valid drivetrain/year). Input: data/inventory/r_int_038_agent_fills.json.
+# Values only fill gaps (never overwrite), every value is labelled agent_research and
+# flagged needs_research. A price fills only a config with no live AT prefill price.
+R_INT_038_SPEC = {"unladen_mass_kg": "at_own_weight_kg", "max_permissible_mass_kg": "gross_vehicle_weight_kg",
+                  "wltp_kwh_100km": "wltp_consumption_kwh_100km", "continuous_power_kw": "electric_continuous_power_kw"}
+
+R_INT_038_REJECT = {
+    ("kia.ev3.58-3-kwh-earth.bev", "at_list_price_eur"),  # price of the 81.4 kWh Long Range
+    ("kia.ev3.standard.bev", "at_list_price_eur"),        # trim mapping guessed by the agent
+}
+
+
+def r_int_038_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    fills = json.loads((ROOT / "data/inventory/r_int_038_agent_fills.json").read_text(encoding="utf-8"))
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for c in inventory["configurations"]:
+        for old in c.get("merged_from") or []:
+            by_id.setdefault(old, c)
+    stats: dict[str, int] = {}
+
+    def bump(k):
+        stats[k] = stats.get(k, 0) + 1
+
+    def flag(c, f):
+        nrf = c.setdefault("needs_research_fields", [])
+        if f not in nrf:
+            nrf.append(f)
+
+    for r in fills:
+        c = by_id.get(r["config_id"])
+        if c is None:
+            bump("unknown_config")
+            continue
+        f, v = r["field"], r["value"]
+        cid = c["config_id"]
+        # old generations never take current prices/years/specs from a research pass
+        if (re.search(r"pre-facelift|previous|first-generation|vorfacelift|historical|gen1-20(1|20|21)", cid)
+                or c.get("market_status") in ("historical", "not_sold_new", "used_market_only")):
+            bump("skipped_old_generation")
+            continue
+        # configs with curated same-hardware copies keep their copies only
+        if f in R_INT_038_SPEC and any("R-INT-034: new current-generation config" in str(e)
+                                       for e in c.get("evidence_flags") or []):
+            bump("skipped_curated_specs")
+            continue
+        # vetting rejections (Claude, 2026-12-14); the former BYD Atto 2 drivetrain
+        # rejection was lifted by the owner decision of 2026-12-15 (R-INT-044: FWD)
+        if (cid, f) in R_INT_038_REJECT:
+            bump("rejected_by_vetting")
+            continue
+        prov = "agent_research:R-INT-038:" + (r.get("source_url") or "")
+        if f == "drivetrain":
+            if not c.get("drivetrain"):
+                c["drivetrain"] = v
+                c["drivetrain_provenance"] = prov
+                c["drivetrain_confidence"] = "agent_research"
+                c["drivetrain_needs_research"] = True
+                flag(c, "drivetrain")
+                bump("drivetrain")
+        elif f == "model_year":
+            if v == "historical":
+                if c.get("market_status") is None:
+                    c["market_status"] = "historical"
+                    c["market_status_reason"] = "R-INT-038 agent research: " + (r.get("note") or "not sold new")
+                    bump("historical")
+            elif not (c.get("model_year") or c.get("model_year_from") or c.get("model_year_to")):
+                c["model_year"] = int(v)
+                c["model_year_provenance"] = prov
+                c["model_year_confidence"] = "derived_weak"
+                flag(c, "model_year")
+                bump("model_year")
+        elif f == "at_list_price_eur":
+            live = [m for m in c.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
+            if not live:
+                c.setdefault("market_observations", []).append({
+                    "market": "AT", "currency": "EUR", "price_value": float(v), "price_basis": "ab",
+                    "price_date": str(r.get("source_date") or "")[:10] or None, "vat_status": "brutto_incl_vat",
+                    "source_url": r.get("source_url") or "", "source_id": "R-INT-038", "source_ids": ["R-INT-038"],
+                    "note": "agent research, official AT source; needs_research. " + (r.get("note") or ""),
+                    "kind": "list_price_observation", "confidence": "agent_research"})
+                flag(c, "price")
+                bump("at_price")
+        elif f in R_INT_038_SPEC:
+            key = R_INT_038_SPEC[f]
+            specs = c.setdefault("specs", {})
+            if specs.get(key) is None:
+                specs[key] = float(v)
+                c.setdefault("spec_provenance", {})[key] = prov
+                c.setdefault("spec_confidence", {})[key] = "agent_research"
+                flag(c, key)
+                bump(key)
+    inventory["summary"]["r_int_038"] = {"present": True, **stats}
+    print("R-INT-038 agent fills:", stats)
+    return stats
+
+
+# -- R-INT-039: derived drivetrains and powertrain fixes (owner 2026-12-14) --
+# (1) Drivetrain for configs with none (gap only, never overwrite): the e Vitara ALLGRIP-e
+# token is AWD; the single-motor Opel/Peugeot EV rows follow their FWD siblings.
+# (2) Powertrain corrections so mislabelled rows leave the BEV lists: the Yaris Cross
+# Teamplayer 1.5L Hybrid is HEV, the Sandero MY26 AT-lineup row is ICE, and any XPeng
+# config tagged EREV in its id/variant is EREV.
+R_INT_039_DRIVETRAIN = {
+    "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026."
+    "e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev": ("AWD", "allgrip-e-token"),
+    "opel.corsa.electric-long-range.bev": ("FWD", "siblings-state-fwd"),
+    "opel.astra.electric-gs.bev": ("FWD", "siblings-state-fwd"),
+    "opel.grandland.electric-long-range-97-kwh-gs.bev": ("FWD", "siblings-state-fwd"),
+    "peugeot.3008.e-210-gt.bev": ("FWD", "siblings-state-fwd"),
+    "peugeot.5008.e-230-long-range-gt-exclusive.bev": ("FWD", "siblings-state-fwd"),
+}
+
+R_INT_039_POWERTRAIN = {
+    "toyota.yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev."
+    "yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev.bev":
+        ("HEV", "id-and-variant-state-1-5l-hybrid"),
+    "dacia.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net."
+    "sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.bev":
+        ("ICE", "at-lineup-row-is-tce-ice"),
+}
+
+
+def _r_int_039_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
+
+def r_int_039_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"drivetrain_filled": 0, "powertrain_corrected": 0}
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for cid, (dt, ev) in R_INT_039_DRIVETRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("drivetrain"):
+            continue  # gap only: an existing value is never overwritten
+        c["drivetrain"] = dt
+        c["drivetrain_provenance"] = "derived:R-INT-039:" + ev
+        c["drivetrain_confidence"] = "derived"
+        c["drivetrain_needs_research"] = True
+        stats["drivetrain_filled"] += 1
+    # The former BYD Atto 2 FWD->RWD correction was removed: owner decision 2026-12-15
+    # (R-INT-044) states the car is front-wheel drive, sourced from the official BYD site.
+    for cid, (pt, ev) in R_INT_039_POWERTRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_039_flag(c, "R-INT-039: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
+    for c in inventory["configurations"]:
+        if c.get("make_slug") != "xpeng" or c.get("powertrain") == "EREV":
+            continue
+        if "erev" not in c["config_id"].lower() and "erev" not in str(c.get("variant") or "").lower():
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = "EREV"
+        _r_int_039_flag(c, "R-INT-039: powertrain corrected %s->EREV (tagged EREV in id/variant)" % old)
+        stats["powertrain_corrected"] += 1
+    inventory["summary"]["r_int_039"] = {"present": True, **stats}
+    print("R-INT-039 drivetrains/powertrains:", stats)
+    return stats
+
+
+# -- R-INT-040: Fiat 600e derived drivetrain, Duster MHEV powertrain fix (owner 2026-12-14) --
+# The aggregate BEV row (POP / ICON / LA PRIMA / SPORT, 54 kWh) carries no drivetrain. The
+# three siblings of the same model state FWD in the R-INT-038 fills, so the row follows them;
+# the value is derived, labelled and flagged for research (gap only, never overwrite).
+R_INT_040_DRIVETRAIN = {
+    "fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev": ("FWD", "fiat.600e siblings state FWD"),
+}
+
+# The Dacia Duster "Expression Mild Hybrid 140" row is tagged BEV, but id and variant state a
+# 1.2-litre mild hybrid petrol (103 kW / 140 PS, 1,199 ccm) with a 6-speed manual.
+R_INT_040_POWERTRAIN = {
+    "dacia.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd."
+    "duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.bev":
+        ("MHEV", "Mild Hybrid 140, 1,199 ccm"),
+}
+
+
+def _r_int_040_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
+
+def r_int_040_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"drivetrain_filled": 0, "powertrain_corrected": 0}
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for cid, (dt, ev) in R_INT_040_DRIVETRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("drivetrain"):
+            continue  # gap only: an existing value is never overwritten
+        c["drivetrain"] = dt
+        c["drivetrain_provenance"] = "derived:R-INT-040:" + ev
+        c["drivetrain_confidence"] = "derived"
+        c["drivetrain_needs_research"] = True
+        stats["drivetrain_filled"] += 1
+    for cid, (pt, ev) in R_INT_040_POWERTRAIN.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_040_flag(c, "R-INT-040: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
+    inventory["summary"]["r_int_040"] = {"present": True, **stats}
+    print("R-INT-040 drivetrains/powertrains:", stats)
+    return stats
+
+
+# -- R-INT-041: Skoda duplicate folds and the Tesla Long Range power error (owner 2026-12-14) --
+# PART A: the same Skoda variant is stored twice under an old and a new id (candidates from
+# the Qwen dup scan, checked row by row against consolidated_vehicle_inventory.json). Only
+# pairs with the same body (SUV never folds with Coupe), the same trim and equipment line,
+# the same battery/power/drivetrain and a live AT price within 3 % are folded. The survivor
+# is the row with the newest generation id (gen2-facelift-2025 / model-period ids) unless
+# that row has clearly fewer filled specs. A "Selection" trim is a separate variant and is
+# never folded into a non-Selection row. r_int_041_integrate repeats the checks at run time
+# and refuses a pair that no longer matches.
+R_INT_041_FOLDS = (
+    # group 16, SUV part: Enyaq 85 SUV. Both rows are non-Selection, 77 kWh / 210 kW / RWD
+    # and carry the same 44,780 ab price; the old Strom-transcribed row has 7 filled specs
+    # against 8 on the survivor. The gen2 row of this group is NOT folded (see the refusal
+    # list: R-INT-034 keeps it price-free on purpose).
+    ("skoda.enyaq.85-suv.bev",
+     ["skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.bev"]),
+)
+
+# Candidate pairs that must stay separate, with the reason that was checked in the ledger.
+R_INT_041_REFUSED = (
+    ("skoda.elroq.85.bev", "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+     "AT price differs > 3 %: 53,850 observed_gross vs 46,620 observed_gross (+15.5 %)"),
+    ("skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev",
+     "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+     "AT price differs > 3 %: 44,780 ab vs 57,890 list (+29.3 %)"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev",
+     "newest-generation row is the R-INT-034 current config, kept price-free by the round-12 "
+     "vetting; folding the priced old row in would invent a current price, folding it away "
+     "would drop the curated row"),
+    ("skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+     "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+     "true duplicate (79 kWh / 250 kW / AWD, 60,390 AT on both), but the newest-generation row "
+     "is the R-INT-034 config whose copied-hardware evidence contract pins copied:same_hardware; "
+     "folded old-generation provenance would break it, so it stays for a separate decision"),
+    ("skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev",
+     "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev",
+     "true duplicate (79 kWh / 250 kW / AWD, 63,090 AT on both), blocked by the same R-INT-034 "
+     "copied-hardware evidence contract on the newest-generation row"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.85-selection-suv.bev",
+     "different trim: Selection is a separate variant"),
+    ("skoda.enyaq.coup-85.bev", "skoda.enyaq.coup-85-selection.bev",
+     "different trim: Selection is a separate variant"),
+    ("skoda.enyaq.85-suv.bev", "skoda.enyaq.coup-85.bev",
+     "different body: Coupe never folds into SUV"),
+    ("skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev", "skoda.enyaq.85x-selection-suv.bev",
+     "different trim: Selection is a separate variant"),
+)
+
+# PART B: the pre-Highland Model 3 Long Range AWD and the pre-Juniper Model Y Long Range AWD
+# (MY2021-2023) carry 338 kW, which is the Performance figure: the nexus observation 281
+# behind both rows is the record the Performance rows use. No repo source states the Long
+# Range AWD power of these two rows; the only Long Range AWD figure in the ledger (255 kW,
+# ROSETTA NX-65-9) belongs to the MY2024-2025 Model Y row, so copying it across the year
+# span would be an invention. The value is cleared and the field marked for research.
+R_INT_041_TESLA_LR = (
+    "tesla.model-3.pre-highland.long-range-awd.bev",
+    "tesla.model-y.pre-juniper.long-range-awd.2021-2023.bev",
+)
+
+
+def _r_int_041_body(c: dict[str, Any]) -> str:
+    text = " ".join(str(x or "") for x in (c["config_id"], c.get("model"), c.get("variant"))).lower()
+    return "coupe" if ("coup" in text or "coup\u00e9" in text) else "suv"
+
+
+def _r_int_041_selection(c: dict[str, Any]) -> bool:
+    text = " ".join(str(x or "") for x in (c["config_id"], c.get("trim"), c.get("variant"))).lower()
+    return "selection" in text
+
+
+def _r_int_041_hardware(c: dict[str, Any]) -> tuple[Any, Any, Any]:
+    sp = c.get("specs") or {}
+    battery = sp.get("battery_usable_kwh") or sp.get("battery_gross_kwh") or sp.get("battery_unspecified_kwh")
+    power = sp.get("electric_peak_power_kw") or sp.get("system_power_kw") or sp.get("electric_continuous_power_kw")
+    return (battery, power, c.get("drivetrain"))
+
+
+def _r_int_041_live_at(c: dict[str, Any]) -> list[float]:
+    return [float(m["price_value"]) for m in c.get("market_observations") or []
+            if m.get("market") == "AT" and m.get("price_value")
+            and not str(m.get("price_basis") or "").startswith("superseded")]
+
+
+def _r_int_041_refusal(keep: dict[str, Any], fold: dict[str, Any]) -> str | None:
+    """The reason a pair must stay separate, or None when the fold is safe."""
+    if _r_int_041_body(keep) != _r_int_041_body(fold):
+        return "different body: %s vs %s" % (_r_int_041_body(keep), _r_int_041_body(fold))
+    if _r_int_041_selection(keep) != _r_int_041_selection(fold):
+        return "different trim: Selection is a separate variant"
+    if _r_int_041_hardware(keep) != _r_int_041_hardware(fold):
+        return "different hardware: %s vs %s" % (_r_int_041_hardware(keep), _r_int_041_hardware(fold))
+    prices = _r_int_041_live_at(keep) + _r_int_041_live_at(fold)
+    if prices and max(prices) > min(prices) * 1.03:
+        return "AT price differs > 3 %%: %s vs %s" % (min(prices), max(prices))
+    return None
+
+
+def r_int_041_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats: dict[str, Any] = {"present": True, "groups": 0, "folded": 0, "refused": 0,
+                             "tesla_cleared": 0, "tesla_kept": 0}
+    for pair in R_INT_041_REFUSED:
+        print("R-INT-041 refuse fold %s <- %s: %s" % pair)
+        stats["refused"] += 1
+    for keep_id, merged in R_INT_041_FOLDS:
+        by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        if keep_id not in by_id:
+            print("R-INT-041 fold skipped: survivor missing:", keep_id)
+            stats["refused"] += 1
+            continue
+        accepted: list[str] = []
+        for m in merged:
+            if m not in by_id:
+                print("R-INT-041 fold skipped: row already gone:", m)
+                continue
+            why = _r_int_041_refusal(by_id[keep_id], by_id[m])
+            if why:
+                print("R-INT-041 refuse fold %s <- %s: %s" % (keep_id, m, why))
+                stats["refused"] += 1
+                continue
+            accepted.append(m)
+        if not accepted:
+            continue
+        r_int_031_fold(inventory, keep_id, accepted)
+        for m in accepted:
+            print("R-INT-041 fold %s <- %s" % (keep_id, m))
+        stats["groups"] += 1
+        stats["folded"] += len(accepted)
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for cid in R_INT_041_TESLA_LR:
+        c = by_id.get(cid)
+        if c is None:
+            continue
+        sp = c.setdefault("specs", {})
+        if sp.get("electric_peak_power_kw") != 338.0:
+            stats["tesla_kept"] += 1
+            continue
+        sp["electric_peak_power_kw"] = None
+        (c.get("spec_provenance") or {}).pop("electric_peak_power_kw", None)
+        (c.get("spec_confidence") or {}).pop("electric_peak_power_kw", None)
+        nrf = c.setdefault("needs_research_fields", [])
+        if "electric_peak_power_kw" not in nrf:
+            nrf.append("electric_peak_power_kw")
+        ef = c.setdefault("evidence_flags", [])
+        note = ("R-INT-041: peak power 338 kW cleared (Performance value copied from the same "
+                "nexus observation 281); no repo source for the Long Range AWD value")
+        if note not in ef:
+            ef.append(note)
+        stats["tesla_cleared"] += 1
+    inventory["summary"]["r_int_041"] = dict(stats)
+    print("R-INT-041 Skoda folds / Tesla power:", stats)
+    return stats
+
+
+# -- R-INT-042: vetted research fills (owner 2026-12-14) --------------------------------
+# 27 vetted research values (20 drivetrains, 7 AT list prices) with source_url and quote,
+# researched by the owner's agents. Values only fill gaps (never overwrite); historical /
+# not_sold_new / used_market_only configs are skipped. Drivetrain provenance is
+# "research:R-INT-042:<source_url>" with drivetrain_confidence from source_type (official
+# or database) and drivetrain_needs_research True. A price fills only a config with no
+# live AT prefill price (same liveness rule as R-INT-038): basis "ab", confidence
+# "research", dated with source_date. Runs after R-INT-041.
+# R-INT-043 reuses the same integration for a second digest (fills_file/tag), running
+# after the R-INT-042 pass; the summary key is the lowercased tag.
+def r_int_042_integrate(inventory: dict[str, Any],
+                        fills_file: str = "r_int_042_research_fills.json",
+                        tag: str = "R-INT-042") -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    fills = json.loads((ROOT / "data/inventory" / fills_file).read_text(encoding="utf-8"))
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    for c in inventory["configurations"]:
+        for old in c.get("merged_from") or []:
+            by_id.setdefault(old, c)
+    stats: dict[str, int] = {}
+
+    def bump(k):
+        stats[k] = stats.get(k, 0) + 1
+
+    def flag(c, f):
+        nrf = c.setdefault("needs_research_fields", [])
+        if f not in nrf:
+            nrf.append(f)
+
+    for r in fills:
+        c = by_id.get(r["config_id"])
+        if c is None:
+            bump("unknown_config")
+            continue
+        f, v = r["field"], r["value"]
+        if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
+            bump("skipped_old_generation")
+            continue
+        prov = "research:" + tag + ":" + (r.get("source_url") or "")
+        if f == "drivetrain":
+            if c.get("drivetrain"):
+                bump("drivetrain_present")
+                continue
+            c["drivetrain"] = v
+            c["drivetrain_provenance"] = prov
+            c["drivetrain_confidence"] = r.get("source_type") or "database"
+            c["drivetrain_needs_research"] = True
+            flag(c, "drivetrain")
+            bump("drivetrain")
+        elif f == "at_list_price_eur":
+            live = [m for m in c.get("market_observations") or []
+                    if m.get("market") == "AT" and m.get("price_value")
+                    and not str(m.get("price_basis") or "").startswith("superseded")
+                    and _lpb(m.get("price_basis")) is not None]
+            if live:
+                bump("price_present")
+                continue
+            c.setdefault("market_observations", []).append({
+                "market": "AT", "currency": "EUR", "price_value": float(v), "price_basis": "ab",
+                "price_date": str(r.get("source_date") or "")[:10] or None, "vat_status": "brutto_incl_vat",
+                "source_url": r.get("source_url") or "", "source_id": tag, "source_ids": [tag],
+                "note": "research fill, official AT source; needs_research",
+                "kind": "list_price_observation", "confidence": "research"})
+            flag(c, "price")
+            bump("at_price")
+    key = tag.lower().replace("-", "_")
+    inventory["summary"][key] = {"present": True, **stats}
+    print(tag, "research fills:", stats)
+    return stats
+
+
+# -- R-INT-044: BYD Atto 2 is front-wheel drive (owner decision 2026-12-15) --------------
+# Owner decision 2026-12-15 based on the official BYD source ("Front-wheel drive"):
+# every byd.atto-2.* config gets drivetrain FWD with official confidence and no research
+# flag. This supersedes the earlier RWD assumption (the R-INT-039 FWD->RWD correction,
+# now removed, and the R-INT-038 vetting rejection of the agent FWD fill, now lifted).
+# Runs after the earlier passes so it overwrites whatever they recorded.
+R_INT_044_SOURCE_URL = "https://www.byd.com/sg/car/atto2"
+R_INT_044_FLAG = ("R-INT-044: owner decision 2026-12-15 - BYD Atto 2 is front-wheel drive "
+                  "(official BYD source states 'Front-wheel drive', " + R_INT_044_SOURCE_URL + "); "
+                  "supersedes the earlier RWD assumption (R-INT-039 FWD->RWD correction, removed)")
+
+
+def r_int_044_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    stats = {"drivetrain_set": 0}
+    for c in inventory["configurations"]:
+        if not c["config_id"].startswith("byd.atto-2."):
+            continue
+        c["drivetrain"] = "FWD"
+        c["drivetrain_provenance"] = "official:R-INT-044:" + R_INT_044_SOURCE_URL
+        c["drivetrain_confidence"] = "official"
+        c["drivetrain_needs_research"] = False
+        nrf = c.get("needs_research_fields") or []
+        if "drivetrain" in nrf:
+            nrf.remove("drivetrain")
+        ef = c.setdefault("evidence_flags", [])
+        if R_INT_044_FLAG not in ef:
+            ef.append(R_INT_044_FLAG)
+        stats["drivetrain_set"] += 1
+    inventory["summary"]["r_int_044"] = {"present": True, **stats}
+    print("R-INT-044 BYD Atto 2 FWD:", stats)
+    return stats
+
+
+# -- R-INT-045: best deterministic price (BDP) from the closest market (owner 2026-12-15) --
+# A current config (not historical / not_sold_new / used_market_only) with NO live Austrian
+# list/ab prefill price takes the closest market's list price as its AT price: Germany first,
+# else Italy. The source price is picked with the same rules as the AT prefill: list/ab bases
+# only (shadow_pack.list_price_basis), not superseded, not historical, at most two years old
+# (owner decision 2026-12, same cutoff as the R-INT-034 price-age rule); the choice among the
+# candidates is delegated to shadow_gateway.Gateway.price_refs, the AT prefill itself, so
+# competing prices the prefill calls ambiguous yield NO BDP; dealer/leasing/stock/promo/
+# marketplace observations never qualify (list_price_basis refuses them). The new AT observation keeps
+# basis "bdp", the source market, the source price date, provenance
+# "bdp:R-INT-045:<original provenance>", confidence "bdp" and needs_research. A config with a
+# real AT price is never touched. Runs after the R-INT-046 replace/drop pass and before the
+# R-INT-046 relabel pass.
+R_INT_045_MIN_MONTH = "2024-12"  # two years before the owner decision (2026-12-15)
+
+
+def r_int_045_pick(observations: list[dict[str, Any]], market: str) -> dict[str, Any] | None:
+    """The best list/ab price observation for one market under the AT-prefill rules, or None.
+
+    The choice itself is delegated to shadow_gateway.Gateway.price_refs — the very function the
+    AT prefill uses — so BDP can never resolve a case the prefill calls ambiguous: competing
+    values in the winning tier yield NO BDP unless the newest numbered NEXUS source carries a
+    single value. Only the candidate set is filtered here (list/ab bases, not superseded, not
+    historical, at most two years old).
+    """
+    from shadow_gateway import Gateway
+    from shadow_pack import list_price_basis as _lpb
+    eligible = []
+    for o in observations or []:
+        if o.get("market") != market or str(o.get("currency") or "EUR") != "EUR":
+            continue
+        v = o.get("price_value")
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) or v <= 0:
+            continue
+        basis = str(o.get("price_basis") or "")
+        if o.get("kind") == "historical" or basis == "historical_list_price" or o.get("superseded_by"):
+            continue
+        if _lpb(basis) is None:  # superseded/dealer/leasing/promo/observed/marketplace never qualify
+            continue
+        d = str(o.get("price_date") or "")
+        if d and d[:7] < R_INT_045_MIN_MONTH:  # older than two years: never a current price
+            continue
+        ids = o.get("source_ids") or ([o["source_id"]] if o.get("source_id") else [])
+        if not isinstance(ids, list):
+            ids = [ids]
+        # price_refs reads o["price_date"] directly; some ledger observations omit the key
+        eligible.append({**o, "price_date": o.get("price_date"), "source_ids_json": json.dumps(ids)})
+    if not eligible:
+        return None
+    res = Gateway.price_refs({"observations": eligible}, market)
+    if res.get("ambiguous") or res.get("prefill") is None:
+        return None
+    best = [o for o in eligible if o["price_value"] == res["prefill"]]
+    dated = [o for o in best if o.get("price_date") == res.get("date")]
+    return (dated or best)[0]
+
+
+def r_int_045_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    from shadow_pack import list_price_basis as _lpb
+    stats = {"de": 0, "it": 0, "none": 0}
+    for c in inventory["configurations"]:
+        if c.get("market_status") in ("historical", "not_sold_new", "used_market_only"):
+            continue
+        mos = c.get("market_observations") or []
+        # a live AT list/ab prefill price (production rule, shadow_pack) means: never touch
+        live_at = [m for m in mos
+                   if m.get("market") == "AT" and m.get("price_value")
+                   and not str(m.get("price_basis") or "").startswith("superseded")
+                   and m.get("kind") != "historical"
+                   and str(m.get("price_basis")) != "historical_list_price"
+                   and _lpb(m.get("price_basis")) is not None]
+        if live_at:
+            continue
+        src_market, src = "DE", r_int_045_pick(mos, "DE")
+        if src is None:
+            src_market, src = "IT", r_int_045_pick(mos, "IT")
+        if src is None:
+            stats["none"] += 1
+            continue
+        orig_prov = str(src.get("source_url") or src.get("source_id") or "unknown")
+        c.setdefault("market_observations", []).append({
+            "market": "AT", "currency": "EUR", "price_value": float(src["price_value"]),
+            "price_basis": "bdp", "price_date": src.get("price_date"),
+            "vat_status": src.get("vat_status") or "unknown",
+            "source_market": src_market,
+            "source_url": src.get("source_url") or "",
+            "source_id": "R-INT-045", "source_ids": ["R-INT-045"],
+            "provenance": "bdp:R-INT-045:" + orig_prov,
+            "note": (f"R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT "
+                     f"list/ab price, so the closest-market ({src_market}) list price is the AT price; "
+                     "needs_research"),
+            "kind": "list_price_observation", "confidence": "bdp",
+            "needs_research": True,
+        })
+        stats[src_market.lower()] += 1
+    inventory["summary"]["r_int_045"] = {"present": True, **stats}
+    print("R-INT-045 best deterministic prices:", stats)
+    return stats
+
+
+# -- R-INT-046: price and spec fixes from the 2026-12-15 copied-price audit --
+# Part A (data/inventory/r_int_046_price_fixes.csv) audits the AT prices that earlier rounds
+# copied from a model base or another market onto BEV rows:
+#   replace - the copied AT price observation is superseded and the row's own trim price
+#             becomes a new AT observation that copies the source/provenance of the config
+#             named in the CSV provenance (basis as stated there), labelled
+#             "R-INT-046: own trim price";
+#   relabel - the copied AT price stays but its basis becomes "ab_model" (a model-level
+#             starting price, NOT a trim price; shadow_pack.list_price_basis returns None
+#             for it, so it can never be a prefill basis);
+#   drop    - the copied AT price is superseded with the audit reason;
+#   keep    - nothing.
+# Rows whose config_id ends in ".ice" or whose inventory powertrain is not BEV are skipped.
+# Replace/drop run BEFORE R-INT-045 so the BDP step is recomputed on the corrected rows (a
+# dropped AT price can fall back to the closest-market BDP). The relabel pass runs AFTER the
+# BDP step: some relabel rows (DS N°4/N°7) carry no AT observation at all until BDP copies
+# the model-level DE price, and the audit wants exactly that copied price relabelled.
+# Part B: clear two implausible spec values (needs_research), correct the KGM Actyon
+# powertrain to HEV and flag the Enyaq 60 weight pair (payload 229 kg) without changing it.
+R_INT_046_CSV = ROOT / "data/inventory/r_int_046_price_fixes.csv"
+
+# (config_id, spec field, implausible value, evidence note)
+R_INT_046_SPEC_CLEARS = (
+    ("bmw.x5.i-60-xdrive-g65-bev.awd.my2027.bev", "battery_usable_kwh", 141.2,
+     "implausible usable battery for a BEV of this class"),
+)
+# config_id prefix match (the audit row names the id with a wildcard suffix)
+R_INT_046_SPEC_CLEAR_PREFIXES = (
+    ("bmw.ix.xdrive45-300-kw-408-ps-bev-94-8-kwh-netto-awd-1-",
+     "wltp_consumption_kwh_100km", 58.9, "implausible WLTP consumption for a 94.8 kWh iX xDrive45"),
+)
+R_INT_046_POWERTRAIN_FIXES = {
+    "kgm.actyon.standard.suv-5-door.bev":
+        ("HEV", "battery 1.83 kWh; official KGM page lists a 1.5 l gasoline engine"),
+}
+# (config_id, fields, evidence note) - flagged needs_research, values unchanged
+R_INT_046_RESEARCH_FLAGS = (
+    ("skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+     ("at_own_weight_kg", "gross_vehicle_weight_kg"),
+     "payload 229 kg (2504 - 2275) is implausibly low; values kept, flagged for research"),
+)
+
+
+def _r_int_046_rows() -> list[dict[str, Any]]:
+    import csv as _csv
+    with R_INT_046_CSV.open(encoding="utf-8", newline="") as fh:
+        return list(_csv.DictReader(fh))
+
+
+def _r_int_046_live_at(m: dict[str, Any]) -> bool:
+    return bool(m.get("market") == "AT"
+                and not str(m.get("price_basis") or "").startswith("superseded")
+                and m.get("kind") != "historical"
+                and m.get("price_basis") != "historical_list_price"
+                and not m.get("superseded_by"))
+
+
+def _r_int_046_flag(c: dict[str, Any], fl: str) -> None:
+    ef = c.setdefault("evidence_flags", [])
+    if fl not in ef:
+        ef.append(fl)
+
+
+def _r_int_046_proposed(prov: str) -> dict[str, Any]:
+    """Parse the "PROPOSED own AT: ..." segment of a CSV provenance cell."""
+    seg = str(prov or "").split(" || CURRENT")[0].replace("PROPOSED own AT: ", "", 1)
+
+    def grab(pattern: str) -> str | None:
+        m = re.search(pattern, seg)
+        return m.group(1).strip() if m else None
+
+    return {
+        "config": grab(r"config=([^;]+)"),
+        "price": grab(r"\bAT ([\d.]+) EUR"),
+        "basis": grab(r"basis=([^;]+)"),
+        "date": grab(r"date=([^;]*)"),
+        "vat": grab(r"vat=([^;]*)"),
+        "source_id": grab(r"source_id=([^;]+)"),
+        "url": grab(r"url=([^;]+)"),
+        "note": grab(r"note=(.*)$"),
+    }
+
+
+def _r_int_046_supersede(m: dict[str, Any]) -> None:
+    m["superseded_by"] = "R-INT-046"
+    if not str(m.get("price_basis") or "").startswith("superseded:"):
+        m["price_basis"] = "superseded:" + str(m.get("price_basis") or "unknown")
+
+
+def _r_int_046_price_targets(c: dict[str, Any], value: float) -> list[dict[str, Any]]:
+    return [m for m in c.get("market_observations") or []
+            if _r_int_046_live_at(m)
+            and abs(float(m.get("price_value") or 0) - value) <= 0.005]
+
+
+def _r_int_046_replace(c: dict[str, Any], row: dict[str, Any],
+                       by_id: dict[str, Any], stats: dict[str, Any]) -> None:
+    cur = float(row["current_price"])
+    new_value = float(row["proposed_price"])
+    mos = c.setdefault("market_observations", [])
+    targets = _r_int_046_price_targets(c, cur)
+    if not targets:
+        stats["unmatched"] += 1
+        print("R-INT-046 replace unmatched: %s has no live AT price %s" % (c["config_id"], cur))
+        return
+    prop = _r_int_046_proposed(row["provenance"])
+    # copy the source/provenance of the config named in the CSV provenance cell
+    src_obs = None
+    src_cfg = by_id.get(prop["config"]) if prop["config"] else None
+    if src_cfg is not None:
+        cands = [m for m in src_cfg.get("market_observations") or []
+                 if m.get("market") == "AT"
+                 and abs(float(m.get("price_value") or 0) - new_value) <= 0.005]
+        src_obs = (cands or [None])[0]
+    if src_obs is not None:
+        new = dict(src_obs)
+    else:
+        new = {"price_date": prop["date"], "vat_status": prop["vat"] or "brutto_incl_vat",
+               "source_url": prop["url"] or "", "source_id": prop["source_id"] or "R-INT-046",
+               "note": prop["note"] or ""}
+    new.update({
+        "market": "AT", "currency": "EUR",
+        "price_value": new_value,
+        "price_basis": row["proposed_basis"],
+        "note": ("R-INT-046: own trim price" + ("; " + str(new.get("note")) if new.get("note") else "")),
+        "kind": "list_price_observation",
+    })
+    new.setdefault("vat_status", "brutto_incl_vat")
+    new.setdefault("source_id", "R-INT-046")
+    new.setdefault("confidence", "secondary-official")
+    ids = new.get("source_ids") or [new["source_id"]]
+    new["source_ids"] = list(ids) + (["R-INT-046"] if "R-INT-046" not in ids else [])
+    for m in targets:
+        _r_int_046_supersede(m)
+    mos.append(new)
+    _r_int_046_flag(c, "R-INT-046: AT price replaced %s -> %s (%s, own trim price from %s)"
+                    % (f"{cur:g}", f"{new_value:g}", row["proposed_basis"], prop["config"] or "?"))
+    stats["replaced"] += 1
+
+
+def _r_int_046_drop(c: dict[str, Any], row: dict[str, Any], stats: dict[str, Any]) -> None:
+    cur = float(row["current_price"])
+    targets = _r_int_046_price_targets(c, cur)
+    if not targets:
+        stats["unmatched"] += 1
+        print("R-INT-046 drop unmatched: %s has no live AT price %s" % (c["config_id"], cur))
+        return
+    for m in targets:
+        _r_int_046_supersede(m)
+        m["note"] = (str(m.get("note") or "") + "; R-INT-046 drop: " + row["reason"]).lstrip("; ")
+    _r_int_046_flag(c, "R-INT-046: copied AT price %s dropped (%s)" % (f"{cur:g}", row["reason"]))
+    stats["dropped"] += 1
+
+
+def _r_int_046_relabel_row(c: dict[str, Any], row: dict[str, Any], stats: dict[str, Any]) -> bool:
+    cur = float(row["current_price"])
+    targets = [m for m in _r_int_046_price_targets(c, cur)
+               if m.get("price_basis") != "ab_model"]
+    if not targets:
+        return False
+    for m in targets:
+        m["price_basis"] = "ab_model"
+        m["note"] = (str(m.get("note") or "")
+                     + "; R-INT-046 relabel: model-level starting price (ab_model), "
+                       "not a trim price").lstrip("; ")
+    _r_int_046_flag(c, "R-INT-046: AT price %s relabelled ab_model (model-level starting "
+                       "price, never a prefill)" % f"{cur:g}")
+    stats["relabelled"] += 1
+    return True
+
+
+def r_int_046_spec_fixes(inventory: dict[str, Any], stats: dict[str, Any]) -> None:
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    def clear(c: dict[str, Any], field: str, value: float, why: str) -> None:
+        sp = c.setdefault("specs", {})
+        if sp.get(field) != value:
+            stats["specs_unmatched"] += 1
+            print("R-INT-046 spec clear skipped: %s.%s != %s" % (c["config_id"], field, value))
+            return
+        sp[field] = None
+        (c.get("spec_provenance") or {}).pop(field, None)
+        (c.get("spec_confidence") or {}).pop(field, None)
+        nrf = c.setdefault("needs_research_fields", [])
+        if field not in nrf:
+            nrf.append(field)
+        _r_int_046_flag(c, "R-INT-046: %s %s cleared (%s); needs_research" % (field, value, why))
+        stats["specs_cleared"] += 1
+
+    for cid, field, value, why in R_INT_046_SPEC_CLEARS:
+        if (c := by_id.get(cid)) is not None:
+            clear(c, field, value, why)
+    for prefix, field, value, why in R_INT_046_SPEC_CLEAR_PREFIXES:
+        for c in inventory["configurations"]:
+            if c["config_id"].startswith(prefix):
+                clear(c, field, value, why)
+    for cid, (pt, ev) in R_INT_046_POWERTRAIN_FIXES.items():
+        c = by_id.get(cid)
+        if c is None or c.get("powertrain") == pt:
+            continue
+        old = c.get("powertrain")
+        c["powertrain"] = pt
+        _r_int_046_flag(c, "R-INT-046: powertrain corrected %s->%s (%s)" % (old, pt, ev))
+        stats["powertrain_corrected"] += 1
+    for cid, fields, why in R_INT_046_RESEARCH_FLAGS:
+        c = by_id.get(cid)
+        if c is None:
+            continue
+        nrf = c.setdefault("needs_research_fields", [])
+        for field in fields:
+            if field not in nrf:
+                nrf.append(field)
+        _r_int_046_flag(c, "R-INT-046: %s flagged needs_research (%s)" % ("/".join(fields), why))
+        stats["research_flagged"] += 1
+
+
+def r_int_046_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-046 part A replace/drop + part B spec fixes. Runs BEFORE r_int_045_integrate.
+
+    Returns the stats dict; r_int_046_relabel (called after the BDP step) finishes the
+    relabel rows and writes the summary entry.
+    """
+    stats: dict[str, Any] = {"rows": 0, "replaced": 0, "dropped": 0, "relabelled": 0,
+                             "kept": 0, "skipped_non_bev": 0, "unmatched": 0,
+                             "specs_cleared": 0, "specs_unmatched": 0,
+                             "powertrain_corrected": 0, "research_flagged": 0}
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    relabel_rows: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for row in _r_int_046_rows():
+        stats["rows"] += 1
+        action = (row.get("action") or "").strip()
+        if action == "keep":
+            stats["kept"] += 1
+            continue
+        cid = row["config_id"]
+        c = by_id.get(cid)
+        if c is None or cid.endswith(".ice") or c.get("powertrain") != "BEV":
+            stats["skipped_non_bev"] += 1
+            continue
+        if action == "replace":
+            _r_int_046_replace(c, row, by_id, stats)
+        elif action == "drop":
+            _r_int_046_drop(c, row, stats)
+        elif action == "relabel":
+            relabel_rows.append((c, row))
+        else:
+            print("R-INT-046 unknown action %r for %s" % (action, cid))
+            stats["unmatched"] += 1
+    r_int_046_spec_fixes(inventory, stats)
+    print("R-INT-046 price/spec fixes (pre-BDP):", stats)
+    inventory["summary"]["r_int_046"] = {"present": True, **stats}
+    global _R_INT_046_PENDING_RELABEL
+    _R_INT_046_PENDING_RELABEL = relabel_rows
+    return stats
+
+
+# relabel rows waiting for the post-BDP pass, filled by r_int_046_integrate
+_R_INT_046_PENDING_RELABEL: list[tuple[dict[str, Any], dict[str, Any]]] = []
+
+
+def r_int_046_relabel(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-046 relabel pass. Runs AFTER r_int_045_integrate (the BDP step): relabel rows
+    whose config had no AT observation before BDP (DS N°4/N°7) relabel the price BDP just
+    copied; the others relabel their pre-existing copied AT price."""
+    global _R_INT_046_PENDING_RELABEL
+    stats = inventory["summary"]["r_int_046"]
+    pending, _R_INT_046_PENDING_RELABEL = _R_INT_046_PENDING_RELABEL, []
+    for c, row in pending:
+        if not _r_int_046_relabel_row(c, row, stats):
+            stats["unmatched"] += 1
+            print("R-INT-046 relabel unmatched: %s has no live AT price %s"
+                  % (c["config_id"], row["current_price"]))
+    print("R-INT-046 price/spec fixes (final):", stats)
+    return stats
+
+
+def r_int_034_integrate(inventory: dict[str, Any]) -> dict[str, Any]:
+    """R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations.
+
+    The digest (scripts/r_int_034_round11.py) carries every accepted vetting row
+    (basis list for exact list rows, ab for from rows, needs_research as vetted),
+    observed-only and DE-only values, the two new current-generation families
+    (Skoda Enyaq / Enyaq Coupe facelift and XPeng G9 MY2026) and the vetted
+    not-sold-new statuses. Existing values are never overwritten: an equal price
+    is kept, a new list price supersedes the older AT list/from observation.
+    """
+    stats: dict[str, Any] = {"present": False, "created": 0, "prices_added": 0,
+                             "prices_kept": 0, "prices_superseded": 0,
+                             "observed_added": 0, "promo_added": 0, "de_added": 0,
+                             "historical_prices": 0, "observations_kept": 0,
+                             "specs_applied": 0, "spec_conflicts": 0,
+                             "consensus_upgrades": 0, "not_sold_new": 0,
+                             "not_sold_new_already_marked": 0, "historical": 0,
+                             "pre_existing_ids_lost": 0}
+    dig_path = ROSETTA_R_INT_034_DIGEST_PATH
+    if not dig_path.exists():
+        return stats
+    dig = json.loads(dig_path.read_text(encoding="utf-8"))
+    if dig.get("work_order") != "R-INT-034":
+        return stats
+    stats["present"] = True
+    pre_ids = [c["config_id"] for c in inventory["configurations"]]
+    tesla_before = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    by_id = {c["config_id"]: c for c in inventory["configurations"]}
+
+    # -- fail loud: every existing digest config must be in the ledger -------------------
+    missing = [e["config_id"] for e in (dig.get("configs") or [])
+               if e["config_id"] not in by_id]
+    for n in (dig.get("not_sold_new") or []):
+        if n["config_id"] not in by_id:
+            missing.append(n["config_id"])
+    if missing:
+        raise ValueError("R-INT-034: digest configs missing from the ledger: "
+                         + ", ".join(missing[:10]))
+
+    # -- 1. create the new current-generation configurations ------------------------------
+    for nc in (dig.get("new_configs") or []):
+        cid = nc["config_id"]
+        if cid in by_id:
+            raise ValueError("R-INT-034: new config already exists: " + cid)
+        row = {
+            "config_id": cid,
+            "identity_status": "RESOLVED_CONFIGURATION",
+            "make": nc["make"],
+            "make_slug": nc["make_slug"],
+            "model": nc["model"],
+            "model_slug": nc["model_slug"],
+            "generation": nc.get("generation"),
+            "variant": nc["variant"],
+            "trim": nc.get("trim"),
+            "model_year": nc.get("model_year"),
+            "powertrain": nc["powertrain"],
+            "drivetrain": nc["drivetrain"],
+            "gearbox": None,
+            "body_style": nc.get("body_style"),
+            "specs": make_empty_specs(),
+            "spec_provenance": {},
+            "spec_confidence": {},
+            "spec_basis": {},
+            "spec_assertions": [],
+            "conflicts": [],
+            "market_observations": [],
+            "provenance": [],
+            "source_kinds": [],
+            "quarantine_notices": [],
+            "evidence_flags": ["R-INT-034: new current-generation config (owner decision "
+                               "2026-12-14); hardware copied from " + nc["hardware_from"]],
+            "needs_research_fields": [],
+            "confidence": "research",
+            "research_visibility": "INTERNAL_PREVIEW",
+            "hidden_shell": False,
+            "merged_from": [],
+        }
+        inventory["configurations"].append(row)
+        by_id[cid] = row
+        stats["created"] += 1
+
+    # -- 2. specs and observations of the new configs -------------------------------------
+    for nc in (dig.get("new_configs") or []):
+        row = by_id[nc["config_id"]]
+        for field, meta in (nc.get("specs") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                stats["specs_applied"] += 1
+        for field in (nc.get("needs_research_fields") or []):
+            if (row.get("specs") or {}).get(field) is None \
+                    and field not in row["needs_research_fields"]:
+                row["needs_research_fields"].append(field)
+        for obs in (nc.get("observations") or []):
+            r_int_034_observation(row, obs, stats)
+
+    # -- 3. existing configs: specs, observations, market status --------------------------
+    for e in (dig.get("configs") or []):
+        row = by_id[e["config_id"]]
+        applied: list[str] = []
+        for field, meta in (e.get("specs") or {}).items():
+            before = (row.get("specs") or {}).get(field)
+            r_int_033_apply_spec(row, field, meta, stats)
+            if before is None and (row.get("specs") or {}).get(field) is not None:
+                applied.append(field)
+                stats["specs_applied"] += 1
+        for obs in (e.get("observations") or []):
+            applied.append(r_int_034_observation(row, obs, stats))
+        ms = e.get("market_status")
+        if ms:
+            row["market_status"] = ms["status"]
+            row["market_status_reason"] = ms["reason"]
+            stats["historical"] += 1
+            applied.append("market_status " + ms["status"])
+        if applied:
+            flag = ("R-INT-034: " + str(row.get("make")) + " " + str(row.get("model"))
+                    + " " + str(row.get("variant"))[:60] + "; " + ", ".join(applied))
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+
+    # -- 4. not sold new: only when no status is set (never overwrite one) ----------------
+    for n in (dig.get("not_sold_new") or []):
+        row = by_id[n["config_id"]]
+        if row.get("market_status") is None:
+            row["market_status"] = "not_sold_new"
+            row["market_status_reason"] = n["reason"]
+            stats["not_sold_new"] += 1
+            flag = "R-INT-034: market_status not_sold_new - " + n["reason"]
+            if flag not in row.setdefault("evidence_flags", []):
+                row["evidence_flags"].append(flag)
+        else:
+            stats["not_sold_new_already_marked"] += 1
+
+    # -- 5. safety: no pre-existing config_id may be lost --------------------------------
+    now_ids = {c["config_id"] for c in inventory["configurations"]}
+    lost = [cid for cid in pre_ids if cid not in now_ids]
+    stats["pre_existing_ids_lost"] = len(lost)
+    if lost:
+        raise ValueError("R-INT-034: config ids lost: " + ", ".join(sorted(lost)[:20]))
+    tesla_after = sum(1 for c in inventory["configurations"] if c.get("make") == "Tesla")
+    if tesla_before != tesla_after or tesla_after != 26:
+        raise ValueError(f"R-INT-034: Tesla baseline changed: {tesla_before} -> {tesla_after}")
+
+    touched = {e["config_id"] for e in (dig.get("configs") or [])}
+    touched |= {nc["config_id"] for nc in (dig.get("new_configs") or [])}
+    touched |= {n["config_id"] for n in (dig.get("not_sold_new") or [])}
+    for cid in touched:
+        row = by_id.get(cid)
+        if row is not None:
+            row["completeness_score"] = compute_completeness_score(row)
+    inventory["configurations"].sort(
+        key=lambda c: (c["make"], c["model"], -c["completeness_score"], c["variant"], c["config_id"]))
+    inventory["summary"]["r_int_034"] = dict(stats)
+    print("R-INT-034 round-11/12/13 prices:", {k: v for k, v in stats.items() if k != "present"})
+    return stats
+
+
 def write_sqlite_db(
     db_path: Path,
     inventory: dict[str, Any],
@@ -3093,6 +5549,9 @@ def write_sqlite_db(
                 variant TEXT NOT NULL,
                 trim TEXT,
                 model_year INTEGER,
+                model_year_from INTEGER,
+                model_year_to INTEGER,
+                merged_from_json TEXT,
                 powertrain TEXT,
                 drivetrain TEXT,
                 body_style TEXT,
@@ -3111,12 +5570,17 @@ def write_sqlite_db(
                 at_own_weight_kg REAL,
                 curb_weight_kg REAL,
                 gross_vehicle_weight_kg REAL,
+                wltp_co2_g_km REAL,
+                wltp_co2_weighted_g_km REAL,
+                fuel_type TEXT,
+                phev_discharged_l_100km REAL,
                 completeness_score INTEGER NOT NULL,
                 source_count INTEGER NOT NULL,
                 conflict_count INTEGER NOT NULL,
                 quarantine_count INTEGER NOT NULL,
                 confidence TEXT NOT NULL,
-                identity_status TEXT NOT NULL
+                identity_status TEXT NOT NULL,
+                market_status TEXT
             );
             CREATE TABLE spec_assertions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3135,7 +5599,8 @@ def write_sqlite_db(
                 price_basis TEXT,
                 price_date TEXT,
                 vat_status TEXT,
-                source_ids_json TEXT NOT NULL
+                source_ids_json TEXT NOT NULL,
+                source_market TEXT
             );
             CREATE TABLE conflicts (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3237,24 +5702,29 @@ def write_sqlite_db(
                 """
                 INSERT INTO configurations (
                     config_id, model_id, make, model, generation, variant, trim, model_year,
+                    model_year_from, model_year_to, merged_from_json,
                     powertrain, drivetrain, body_style,
                     electric_continuous_power_kw, electric_peak_power_kw, system_power_kw, combustion_power_kw,
                     battery_usable_kwh, battery_gross_kwh, battery_unspecified_kwh,
                     wltp_consumption_kwh_100km, measured_consumption_kwh_100km, wltp_consumption_l_100km,
                     wltp_range_km, measured_range_km, at_own_weight_kg, curb_weight_kg, gross_vehicle_weight_kg,
-                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    wltp_co2_g_km, wltp_co2_weighted_g_km, fuel_type, phev_discharged_l_100km,
+                    completeness_score, source_count, conflict_count, quarantine_count, confidence, identity_status, market_status
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     cfg["config_id"], mod_id, cfg["make"], cfg["model"], cfg.get("generation"),
                     cfg["variant"], cfg.get("trim"), cfg.get("model_year"),
+                    cfg.get("model_year_from"), cfg.get("model_year_to"),
+                    json.dumps(cfg["merged_from"], ensure_ascii=False) if cfg.get("merged_from") is not None else None,
                     cfg.get("powertrain"), cfg.get("drivetrain"), cfg.get("body_style"),
                     s["electric_continuous_power_kw"], s["electric_peak_power_kw"], s["system_power_kw"], s["combustion_power_kw"],
                     s["battery_usable_kwh"], s["battery_gross_kwh"], s["battery_unspecified_kwh"],
                     s["wltp_consumption_kwh_100km"], s["measured_consumption_kwh_100km"], s["wltp_consumption_l_100km"],
                     s["wltp_range_km"], s["measured_range_km"], s["at_own_weight_kg"], s["curb_weight_kg"], s["gross_vehicle_weight_kg"],
+                    s.get("wltp_co2_g_km"), s.get("wltp_co2_weighted_g_km"), s.get("fuel_type"), s.get("phev_discharged_l_100km"),
                     cfg["completeness_score"], len(cfg["provenance"]), len(cfg["conflicts"]), len(cfg["quarantine_notices"]),
-                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"),
+                    cfg["confidence"], cfg.get("identity_status", "UNRESOLVED_OBSERVATION"), cfg.get("market_status"),
                 ),
             )
             counts["configurations"] += 1
@@ -3268,11 +5738,12 @@ def write_sqlite_db(
 
             for mo in cfg.get("market_observations", []):
                 conn.execute(
-                    "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, price_date, vat_status, source_ids_json, source_market) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         cfg["config_id"], mo.get("market") or "EU", mo["price_value"], mo.get("currency") or "EUR",
                         mo.get("price_basis"), mo.get("price_date"), mo.get("vat_status"),
                         json.dumps(mo.get("source_ids") or ([mo["source_id"]] if mo.get("source_id") else []), ensure_ascii=False),
+                        mo.get("source_market"),
                     ),
                 )
                 counts["market_observations"] += 1
@@ -3362,6 +5833,28 @@ def write_sqlite_db(
     return dict(counts)
 
 
+
+
+# R-INT-030: at_own_weight_kg may be derived from curb_weight_kg ONLY when the curb
+# value's own source label/provenance explicitly says the value is a driver-less kerb
+# weight (DIN, "ohne Fahrer", Eigengewicht) - then own = curb. Everything else (EU
+# running order, "fahrbereit", "inkl. Fahrer", ADAC "Leergewicht", or a label that
+# does not say) includes the 75 kg driver, so own = curb - 75 with basis
+# "derived:eu_running_order_minus_75:curb_weight"; an unknown label gets confidence
+# "inferred", a known non-DIN label "derived". needs_research stays set either way.
+_DIN_CURB_LABEL_RE = re.compile(r"(?i)(?<![a-z])din(?![a-z])|ohne fahrer|without driver|(?<![a-z])eigengewicht(?![a-z])")
+_RUNNING_ORDER_CURB_LABEL_RE = re.compile(r"(?i)(?<![a-z])(eu|fahrbereit|fahrer|leergewicht|running order|curb)(?![a-z])")
+
+
+def _own_weight_from_curb(curb_kg, curb_label):
+    """R-INT-030 own-weight rule -> (value, provenance, confidence)."""
+    label = " ".join(str(curb_label or "").replace("-", " ").replace("_", " ").split()).lower()
+    if label and _DIN_CURB_LABEL_RE.search(label):
+        return float(curb_kg), "derived:din_leergewicht_without_driver:curb_weight", "derived"
+    value = round(float(curb_kg) - 75.0, 1)
+    if label and _RUNNING_ORDER_CURB_LABEL_RE.search(label):
+        return value, "derived:eu_running_order_minus_75:curb_weight", "derived"
+    return value, "derived:eu_running_order_minus_75:curb_weight", "inferred"
 
 
 def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], str]:
@@ -3640,6 +6133,29 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     extra_code_obs.extend(r16_extra_obs)
     r17_extra_obs, r_int_017_stats = integrate_r_int_017(store, manifest_aliases, raw_counts)
     extra_code_obs.extend(r17_extra_obs)
+    r28_extra_obs, r_int_028_stats = integrate_r_int_028(store, manifest_aliases, raw_counts)
+    extra_code_obs.extend(r28_extra_obs)
+    r29_extra_obs, r_int_029_stats = integrate_r_int_028(
+        store, manifest_aliases, raw_counts,
+        work_order="R-INT-029", digest_path=ROSETTA_R_INT_029_DIGEST_PATH,
+        src_tag="R-INT-029", count_key="r_int_029_records",
+    )
+    extra_code_obs.extend(r29_extra_obs)
+
+    # 4b. One car, one ID: fold per-model-year configs into one config per car with a model-year span.
+    merged_list = list(store.values())
+    for mk in IDENTITY_MERGE_MAKES:
+        merged_list, _ = merge_model_identity.merge_configs(merged_list, mk)
+    store = {c["config_id"]: c for c in merged_list}
+
+    for cid, meta in IDENTITY_NOTES.items():
+        cfg = store.get(cid)
+        if not cfg:
+            continue
+        if meta.get("trim") and not cfg.get("trim"):
+            cfg["trim"] = meta["trim"]
+        if meta["note"] not in cfg["evidence_flags"]:
+            cfg["evidence_flags"].append(meta["note"])
 
     # 5. Map FIRST100 families & identify P1 gaps (0 concrete configurations)
     f100 = json.loads(FIRST100_PATH.read_text(encoding="utf-8"))
@@ -3712,6 +6228,8 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
     rosetta_summary["r_int_015_integration"] = r_int_015_stats
     rosetta_summary["r_int_016_integration"] = r_int_016_stats
     rosetta_summary["r_int_017_integration"] = r_int_017_stats
+    rosetta_summary["r_int_028_integration"] = r_int_028_stats
+    rosetta_summary["r_int_029_integration"] = r_int_029_stats
     by_make = Counter(c["make"] for c in configs_list)
     configs_with_price = sum(1 for c in configs_list if c["market_observations"])
     configs_with_battery = sum(1 for c in configs_list if any(c["specs"][k] is not None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh")))
@@ -3758,6 +6276,1179 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         "identifier_observations": rosetta_json_obs,
         "family_gaps": sorted(family_gaps, key=lambda g: (g["target_rank"] if isinstance(g["target_rank"], int) else 9999, g["canonical_family"])),
     }
+    # R-INT-018 post-processing: apply vetted primary values to the consolidated inventory
+    # (target ids in the digest are raw; map to final config ids by prefix/exact match).
+    try:
+        _dig18 = json.loads((ROOT / "data/inventory/rosetta_r_int_018_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig18 = None
+    if _dig18 is not None and _dig18.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        _final_ids = list(_by_id.keys())
+        def _resolve(raw):
+            if raw in _by_id:
+                return raw
+            cands = [fid for fid in _final_ids if fid == raw or fid.startswith(raw)]
+            # prefer exact raw, then shortest (base) id
+            if raw in cands:
+                return raw
+            if cands:
+                return sorted(cands, key=len)[0]
+            # prefix on core (strip .bev)
+            core = raw[:-4] if raw.endswith(".bev") else raw
+            cands = [fid for fid in _final_ids if fid.startswith(core)]
+            if cands:
+                return sorted(cands, key=len)[0]
+            return None
+        for _patch in (_dig18.get("enrichments") or []):
+            _tcid = _resolve(_patch.get("target_config_id"))
+            if _tcid is None:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-018"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                elif _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            # drivetrain
+            _dt = _patch.get("drivetrain")
+            if _dt is None:
+                _dt = (_patch.get("assertions") or {}).get("drivetrain")
+            if _dt is not None and _cfg.get("drivetrain") is None:
+                # normalize via DRIVETRAIN_ALIASES
+                _norm = None
+                try:
+                    import importlib.util
+                except Exception:
+                    pass
+                _s = str(_dt).strip()
+                if _s.upper() in ("FWD", "RWD", "AWD"):
+                    _norm = _s.upper()
+                else:
+                    # try alias map from consolidator module namespace
+                    try:
+                        _norm = DRIVETRAIN_ALIASES.get(_s.lower())
+                    except Exception:
+                        _norm = None
+                if _norm:
+                    _cfg["drivetrain"] = _norm
+                    _prov["drivetrain"] = _src
+            # assertions -> spec_assertions list
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "drivetrain":
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            # market observations
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            # flags
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+            # notices
+            for _nt in (_patch.get("notices") or []):
+                _cfg.setdefault("quarantine_notices", []).append({"source_id": _src, "reason": _nt})
+        # records (new configs): apply specs/market obs/drivetrain
+            for _rec in (_dig18.get("records") or []):
+                _tcid = _resolve(_rec.get("target_config_id"))
+                if _tcid is None:
+                    continue
+                _cfg = _by_id[_tcid]
+                _specs = _cfg.setdefault("specs", {})
+                _prov = _cfg.setdefault("spec_provenance", {})
+                _src = _rec.get("source_id") or "ROSETTA-R-INT-018"
+                for _k, _v in (_rec.get("specs") or {}).items():
+                    if _v is None:
+                        continue
+                    if _k not in _specs or _specs.get(_k) is None:
+                        _specs[_k] = _v
+                        _prov[_k] = _src
+                _dt = _rec.get("drivetrain")
+                if _dt is not None and _cfg.get("drivetrain") is None:
+                    _s = str(_dt).strip()
+                    _norm = _s.upper() if _s.upper() in ("FWD", "RWD", "AWD") else DRIVETRAIN_ALIASES.get(_s.lower())
+                    if _norm:
+                        _cfg["drivetrain"] = _norm
+                        _prov["drivetrain"] = _src
+                _mos = _cfg.setdefault("market_observations", [])
+                for _mo in (_rec.get("market_observations") or []):
+                    if not _mo or _mo.get("price_value") is None:
+                        continue
+                    _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                    if not _dup:
+                        _mos.append(_mo)
+                for _af, _av in (_rec.get("assertions") or {}).items():
+                    if _af == "drivetrain":
+                        continue
+                    try:
+                        _num = float(_av)
+                    except (TypeError, ValueError):
+                        continue
+                    _sa = _cfg.setdefault("spec_assertions", [])
+                    _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+                for _k, _v in (_rec.get("specs") or {}).items():
+                    if _v is None:
+                        continue
+                    try:
+                        _num = float(_v)
+                    except (TypeError, ValueError):
+                        continue
+                    _sa = _cfg.setdefault("spec_assertions", [])
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+
+# records (new configs) - dolphin active already handled by record path; skip here to avoid dup
+
+
+
+    # R-INT-021 post-processing: extend used_market_only rule (generic)
+    # A config is used_market_only if discontinued (newer generation exists or production_to set)
+    # AND no AT list price dated >= 2025-01-01.
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    # build model -> set of generations
+    _model_gens = {}
+    for _c in inventory["configurations"]:
+        _model_gens.setdefault((_c["make_slug"], _c["model"]), set()).add(_c.get("generation") or "")
+    # determine newest generation per (make, model) by year
+    _gen_year = {}
+    for _c in inventory["configurations"]:
+        g = _c.get("generation") or ""
+        y = _c.get("model_year_from") or _c.get("model_year")
+        if y is not None:
+            key = (_c["make_slug"], _c["model"], g)
+            if key not in _gen_year or y > _gen_year[key]:
+                _gen_year[key] = y
+    # newest generation per model = the one with the highest year
+    _newest_gen = {}
+    for (mk, mod, g), y in _gen_year.items():
+        if mk not in _newest_gen or mod not in _newest_gen.get(mk, {}) or y > _newest_gen[mk].get(mod, (None, -999))[1]:
+            _newest_gen.setdefault(mk, {})[mod] = (g, y)
+    _discontinued_markers = ["pre-highland", "pre-juniper", "facelift-2016", "original-2016",
+                            "oct-2025-historical", "original-2023-2024", "first-generation-pre-facelift",
+                            "2021-2023"]
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("market_status") == "used_market_only":
+            continue
+        _cid = _cfg["config_id"]
+        _prod_to = _cfg.get("model_year_to")
+        _gens = _model_gens.get((_cfg["make_slug"], _cfg["model"]), set())
+        _gen = _cfg.get("generation") or ""
+        # discontinued if: legacy marker (or production_to set)
+        _is_legacy = any(m in _cid.lower() for m in _discontinued_markers) or (_prod_to is not None and _prod_to < 2025)
+        # Only apply to BEV (electric) configs
+        if _cfg.get("powertrain") != "BEV":
+            continue
+        if not _is_legacy:
+            continue
+        # check no AT list price >= 2025-01-01
+        _at = [m for m in (_cfg.get("market_observations") or []) if m.get("market") == "AT"]
+        _has_current = any((m.get("price_date") or "") >= "2025-01-01" for m in _at)
+        if _has_current:
+            continue
+        _cfg["market_status"] = "used_market_only"
+        _cfg["market_status_reason"] = "model discontinued; no current new price"
+
+    # R-INT-023 post-processing: EU5 cleanup
+    import re as _re
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    _brands = {"bmw", "mercedes-benz", "renault", "skoda", "volkswagen"}
+    # wrong row: BMW X1 two cars in one row -> quarantine
+    _x1 = "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev"
+    if _x1 in _by_id:
+        _by_id[_x1].setdefault("quarantine_notices", []).append({"source_id": "R-INT-023", "reason": "mixed two cars in one row"})
+        _by_id[_x1]["market_status"] = "quarantined"
+        _by_id[_x1]["powertrain"] = None
+    # Renault Clio Petrol row labelled BEV -> ICE Petrol
+    _clio = "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev"
+    if _clio in _by_id:
+        _by_id[_clio]["powertrain"] = "ICE Petrol"
+    # name-derived values for EU5 brands
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("make_slug") not in _brands and _cfg.get("make", "").lower() not in ("bmw", "mercedes-benz", "renault", "skoda", "volkswagen"):
+            continue
+        if _cfg.get("powertrain") not in ("BEV", None):
+            continue  # R-INT-023 rule 1 scope: non-BEV rows get label normalisation only;
+                      # never derive electric specs from combustion model names (F04)
+        _cid = _cfg["config_id"]
+        _txt = (_cid + " " + str(_cfg.get("variant") or "")).lower()
+        _specs = _cfg.setdefault("specs", {})
+        _prov = _cfg.setdefault("spec_provenance", {})
+        _src = "derived:name:" + _cid
+        # drivetrain
+        if _cfg.get("drivetrain") is None:
+            _dt = None
+            if any(w in _txt for w in ["4matic", "xdrive", "allrad", "2 elektromotoren", "awd", "4m"]):
+                _dt = "AWD"
+            elif "ix1" in _txt and "edrive" in _txt:
+                _dt = "FWD"
+            elif any(w in _txt for w in ["heck", "1 elektromotor", "sdrive", "rwd"]):
+                _dt = "RWD"
+            elif "edrive" in _txt:
+                _dt = "RWD"
+            if _dt is not None:
+                _cfg["drivetrain"] = _dt
+                _prov["drivetrain"] = _src
+        # battery usable
+        if _specs.get("battery_usable_kwh") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kwh", _txt)
+            if m:
+                try:
+                    _specs["battery_usable_kwh"] = float(m.group(1))
+                    _prov["battery_usable_kwh"] = _src
+                except ValueError:
+                    pass
+        # peak power: pattern "210 kw max" or "210-kw" or "210 kw peak"
+        if _specs.get("electric_peak_power_kw") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kw\s*(?:max|peak)", _txt)
+            if not m:
+                m = _re.search(r"(\d+(?:\.\d+)?)\s*-\s*kw(?![a-z])", _txt)
+            if m:
+                try:
+                    _specs["electric_peak_power_kw"] = float(m.group(1))
+                    _prov["electric_peak_power_kw"] = _src
+                except ValueError:
+                    pass
+        # continuous power: "89 kw 30-min" or "89-kw-30"
+        if _specs.get("electric_continuous_power_kw") is None:
+            m = _re.search(r"(\d+(?:\.\d+)?)\s*-?\s*kw[-\s]*(?:30|min|continuous)", _txt)
+            if m:
+                try:
+                    _specs["electric_continuous_power_kw"] = float(m.group(1))
+                    _prov["electric_continuous_power_kw"] = _src
+                except ValueError:
+                    pass
+    # R-INT-023 (rules 1-3): scoped BEV fold for the five EU5 brands. ONLY BEV rows (or
+    # powertrain-unknown rows that provably duplicate BEV hardware) of BMW, Mercedes-Benz,
+    # Renault, Skoda and Volkswagen may fold, and only when make, model, body, battery AND
+    # power are present and equal on both rows, generation is equal on both rows (generation
+    # is identity per merge_model_identity), and drivetrain is equal or NULL on one side.
+    # Rows with mostly NULL specs are never a hardware match. Petrol, diesel, hybrid and
+    # other-brand rows are never folded or deleted (label normalisation only). Every folded
+    # id is recorded in the survivor's merged_from.
+    _fold_groups: dict[tuple, list] = {}
+    for _cfg in inventory["configurations"]:
+        _mk = (_cfg.get("make_slug") or "").lower()
+        if _mk not in ("bmw", "mercedes-benz", "renault", "skoda", "volkswagen"):
+            continue
+        if _cfg.get("powertrain") not in ("BEV", None):
+            continue
+        _s = _cfg.get("specs") or {}
+        _bu, _bg = _s.get("battery_usable_kwh"), _s.get("battery_gross_kwh")
+        _pk, _ct = _s.get("electric_peak_power_kw"), _s.get("electric_continuous_power_kw")
+        if _cfg.get("model") is None or not _cfg.get("body_style") or _bu is None or _pk is None:
+            continue  # battery AND power (and body) must be present; NULL-heavy rows never match
+        _fold_groups.setdefault((
+            _mk, _cfg["model"], _cfg["body_style"], _bu, _bg, _pk, _ct,
+            _cfg.get("generation") or "",
+        ), []).append(_cfg)
+    for _grp in _fold_groups.values():
+        if len(_grp) < 2:
+            continue
+        if len({c.get("drivetrain") for c in _grp if c.get("drivetrain")}) > 1:
+            continue  # drivetrain must be equal or NULL on one side
+        if not any(c.get("powertrain") == "BEV" for c in _grp):
+            continue  # the group must be a BEV car
+        _keep = sorted(_grp, key=lambda c: (
+            c.get("powertrain") != "BEV",
+            -sum(1 for v in (c.get("specs") or {}).values() if v is not None),
+            c["config_id"],
+        ))[0]
+        r_int_023_fold(
+            inventory,
+            _keep["config_id"],
+            sorted(c["config_id"] for c in _grp if c["config_id"] != _keep["config_id"]),
+        )
+    # R-INT-023 (rule 5): the three "Elroq 85 (77 kWh net ...)" rows are the same car -> fold.
+    r_int_023_fold(
+        inventory,
+        "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+        [
+            "skoda.elroq-85-77-kwh-net-82-kwh-gross-nmc-210-kw-peak-my2026.standard.unknown",
+            "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
+        ],
+    )
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    # R-INT-024 post-processing: EU5 round-6 prices
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    _prices = [
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 27590.0, "2026-11", "Evolution 120 urban"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev", 29690.0, "2026-11", "Techno 120 urban"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev", 32690.0, "2026-11", "Techno 150 comfort"),
+        ("renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev", 36590.0, "2026-11", "Roland Garros 150"),
+        ("renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev", 29690.0, "2026-11", "Evolution 120 urban"),
+        ("renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev", 32690.0, "2026-11", "Evolution 150 comfort"),
+        ("renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev", 38490.0, "2026-08", "Techno 220 comfort"),
+        ("renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev", 41490.0, "2026-08", "Esprit Alpine 220"),
+        ("renault.twingo-e-tech-electric-80-urban-range.standard.fwd.bev", 19990.0, "2026-01", "Evolution"),
+        ("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", 37780.0, "2026-12", "Essence 50"),
+        ("skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev", 42660.0, "2026-12", "Selection 60"),
+        ("skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev", 46620.0, "2026-12", "Selection 85"),
+        ("skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev", 49220.0, "2026-12", "Selection 85x"),
+        ("skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev", 55460.0, "2026-12", "RS"),
+        ("skoda.enyaq.60-suv.bev", 44780.0, "2026-12", "60"),
+        ("skoda.enyaq.rs-suv.bev", 60390.0, "2026-12", "RS"),
+        ("volkswagen.id-7.pure-150-kw-59-kwh.rwd.bev", 52490.0, "2026-12", "Pure"),
+        ("volkswagen.id-7.pro-210-kw-77-kwh.rwd.bev", 58890.0, "2026-12", "Pro"),
+        ("volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.bev", 62890.0, "2026-12", "Pro S"),
+        ("volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.bev", 70890.0, "2026-12", "GTX"),
+        ("volkswagen.id-3.neo-125-kw-50-kwh.rwd.bev", 36690.0, "2026-12", "Life 125 kW 50 kWh"),
+        ("volkswagen.id-3.neo-170-kw-79-kwh.rwd.bev", 40090.0, "2026-12", "Style 170 kW 79 kWh"),
+        ("bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev", 70900.0, "2026-07", "iX3 50 xDrive"),
+    ]
+    for _cid, _pv, _pd, _trim in _prices:
+        if _cid not in _by_id:
+            continue
+        _cfg = _by_id[_cid]
+        _mos = _cfg.setdefault("market_observations", [])
+        _mo = {"market":"AT","currency":"EUR","price_value":_pv,"price_basis":"uvp_gross","price_date":_pd,"vat_status":"brutto_incl_vat","source_url":"","source_id":"R-INT-024","source_ids":["R-INT-024"],"note":f"from {_trim}, {_pd}"}
+        _dup = any(m.get("price_value")==_pv and m.get("price_date")==_pd for m in _mos)
+        if not _dup:
+            _mos.append(_mo)
+    # petrol rows not BEV (D): give them the powertrain their name states
+    _petrol_ice = ["skoda.koda-karoq-selection-85-110-kw-115-150-ps.koda-karoq-selection-85-110-kw-115-150-ps.bev",
+                   "volkswagen.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.bev",
+                   "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev"]
+    for _pcid in _petrol_ice:
+        if _pcid in _by_id:
+            _by_id[_pcid]["powertrain"] = "ICE Petrol"
+            _s = _by_id[_pcid].setdefault("specs", {})
+            _s["electric_peak_power_kw"] = None
+            _s["electric_continuous_power_kw"] = None
+            _s["system_power_kw"] = None
+    _tig = "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev"
+    if _tig in _by_id:
+        _by_id[_tig]["powertrain"] = "MHEV"
+    # Group 2: not offered in AT
+    for _cid in ("byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.bev",
+                 "byd.sealion-7.eu-2026.design-awd.bev"):
+        if _cid in _by_id:
+            _by_id[_cid]["market_status"] = "not_offered_in_AT"
+            _by_id[_cid]["market_status_reason"] = "not offered in AT"
+    # R-INT-022 post-processing: BEV round-5 ingest
+    try:
+        _dig22 = json.loads((ROOT / "data/inventory/rosetta_r_int_022_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig22 = None
+    if _dig22 is not None and _dig22.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _patch in (_dig22.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-022"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "fuel_type":
+                    _specs[_af] = _av
+                    _prov[_af] = _src
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+        for _rec in (_dig22.get("records") or []):
+            _tcid = _rec.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _rec.get("source_id") or "ROSETTA-R-INT-022"
+            for _k, _v in (_rec.get("specs") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+            for _mo in (_rec.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _mos = _cfg.setdefault("market_observations", [])
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+        # at_own_weight prefill (secondary exception)
+        for _pw in (_dig22.get("at_own_weight_prefill") or []):
+            _cid = _pw.get("config_id")
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            if _specs.get("at_own_weight_kg") is None:
+                _specs["at_own_weight_kg"] = _pw.get("value")
+            _prov["at_own_weight_kg"] = _pw.get("label") or "ROSETTA-R-INT-022"
+        for _exc in (_dig22.get("market_status_exceptions") or []):
+            _cid = _exc.get("config_id")
+            if _cid in _by_id:
+                _by_id[_cid]["market_status"] = "not_offered_in_AT"
+                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
+    # R-INT-024 post-processing: derived own weights (EU running order - 75)
+    try:
+        _dig24 = json.loads((ROOT / "data/inventory/rosetta_r_int_024_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig24 = None
+    if _dig24 is not None and _dig24.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _pw in (_dig24.get("at_own_weight_prefill") or []):
+            _cid = _pw.get("config_id")
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            if _specs.get("at_own_weight_kg") is None:
+                _specs["at_own_weight_kg"] = _pw.get("value")
+            # never overwrite existing; only set provenance if we derived
+            if _specs.get("at_own_weight_kg") == _pw.get("value"):
+                _prov["at_own_weight_kg"] = _pw.get("provenance") or _pw.get("label") or "derived:eu_running_order_minus_75:R-INT-024"
+        # primary continuous power (round 7)
+        for _mt, _vt, _pv in (_dig24.get("primary_power") or []):
+            for _cfg in inventory["configurations"]:
+                if _cfg.get("powertrain") != "BEV":
+                    continue
+                _cid = _cfg["config_id"]
+                if _mt not in _cid:
+                    continue
+                if _vt not in _cid:
+                    continue
+                _specs = _cfg.setdefault("specs", {})
+                _prov = _cfg.setdefault("spec_provenance", {})
+                if _specs.get("electric_continuous_power_kw") is None:
+                    _specs["electric_continuous_power_kw"] = float(_pv)
+                    _prov["electric_continuous_power_kw"] = "R-INT-024:primary:" + _mt + ":" + _vt
+                # list conflicts (do not overwrite)
+                elif _specs.get("electric_continuous_power_kw") != float(_pv):
+                    _cfg.setdefault("conflicts", []).append({"field": "electric_continuous_power_kw", "existing": _specs.get("electric_continuous_power_kw"), "proposed": _pv, "source": "R-INT-024"})
+    try:
+        _dig19 = json.loads((ROOT / "data/inventory/rosetta_r_int_019_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig19 = None
+    if _dig19 is not None and _dig19.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        # Part A: locked XPeng AT prices
+        for _patch in (_dig19.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            _cfg.setdefault("evidence_flags", [])
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg["evidence_flags"]:
+                    _cfg["evidence_flags"].append(_fl)
+            _cfg["price_lock"] = _patch.get("price_lock") or _dig19.get("price_lock")
+        # Part B: used-market-only flag
+        for _cid in (_dig19.get("used_market_configs") or []):
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _cfg["market_status"] = "used_market_only"
+            _cfg["market_status_reason"] = "model discontinued; no current new price"
+            _rec = next((r for r in (_dig19.get("records") or []) if r.get("target_config_id") == _cid), None)
+            if _rec and _rec.get("historical_price"):
+                _hp = _rec["historical_price"]
+                _mos = _cfg.setdefault("market_observations", [])
+                _hmo = {
+                    "market": "AT",
+                    "currency": "EUR",
+                    "price_value": _hp["value"],
+                    "price_basis": "historical",
+                    "price_date": _hp["price_date"],
+                    "vat_status": "brutto_incl_vat",
+                    "source_url": "",
+                    "source_id": "R-INT-019",
+                    "source_ids": ["R-INT-019"],
+                    "kind": "historical",
+                    "note": "historical list price {} EUR ({})".format(_hp["value"], _hp["price_date"]),
+                }
+                _dup = any(m.get("price_value") == _hmo["price_value"] and m.get("price_date") == _hmo["price_date"] and m.get("kind") == "historical" for m in _mos)
+                if not _dup:
+                    _mos.append(_hmo)
+        # price-outdated (still sold, needs current price)
+        for _cid in (_dig19.get("price_outdated_configs") or []):
+            if _cid not in _by_id:
+                continue
+            _cfg = _by_id[_cid]
+            _cfg["market_status"] = "price_outdated"
+            _cfg["market_status_reason"] = "price outdated, needs a current price"
+
+    # R-INT-020 post-processing: hybrid/ICE research
+    try:
+        _dig20 = json.loads((ROOT / "data/inventory/rosetta_r_int_020_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig20 = None
+    if _dig20 is not None and _dig20.get("independent_of_submitter") is True:
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for _patch in (_dig20.get("enrichments") or []):
+            _tcid = _patch.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _patch.get("source_id") or "ROSETTA-R-INT-020"
+            _sa = _cfg.setdefault("spec_assertions", [])
+            for _k, _v in (_patch.get("specs_fill") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+                try:
+                    _num = float(_v)
+                except (TypeError, ValueError):
+                    _num = None
+                if _num is not None:
+                    _a = {"field": _k, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+            for _af, _av in (_patch.get("assertions") or {}).items():
+                if _af == "fuel_type":
+                    _specs[_af] = _av
+                    _prov[_af] = _src
+                    continue
+                try:
+                    _num = float(_av)
+                except (TypeError, ValueError):
+                    continue
+                _a = {"field": _af, "value": _num, "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                if _a not in _sa:
+                    _sa.append(_a)
+            _mos = _cfg.setdefault("market_observations", [])
+            for _mo in (_patch.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+            for _fl in (_patch.get("flags") or []):
+                if _fl not in _cfg.setdefault("evidence_flags", []):
+                    _cfg["evidence_flags"].append(_fl)
+        for _rec in (_dig20.get("records") or []):
+            _tcid = _rec.get("target_config_id")
+            if _tcid not in _by_id:
+                continue
+            _cfg = _by_id[_tcid]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _src = _rec.get("source_id") or "ROSETTA-R-INT-020"
+            for _k, _v in (_rec.get("specs") or {}).items():
+                if _v is None:
+                    continue
+                if _k not in _specs or _specs.get(_k) is None:
+                    _specs[_k] = _v
+                    _prov[_k] = _src
+            for _mo in (_rec.get("market_observations") or []):
+                if not _mo or _mo.get("price_value") is None:
+                    continue
+                _mos = _cfg.setdefault("market_observations", [])
+                _dup = any(m.get("market") == _mo.get("market") and m.get("price_value") == _mo.get("price_value") and m.get("price_date") == _mo.get("price_date") for m in _mos)
+                if not _dup:
+                    _mos.append(_mo)
+        for _exc in (_dig20.get("market_status_exceptions") or []):
+            _cid = _exc.get("config_id")
+            if _cid in _by_id:
+                _by_id[_cid]["market_status"] = "not_offered_in_AT"
+                _by_id[_cid]["market_status_reason"] = _exc.get("reason", "not offered in AT")
+    # R-INT-025: fill the ledger with best available data (pilot mode).
+    _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+    import re as _re25
+
+    def _infer_drivetrain(cfg):
+        cid = (cfg.get("config_id") or "").lower()
+        make = (cfg.get("make") or "").lower()
+        model = (cfg.get("model") or "").lower()
+        variant = (str(cfg.get("variant") or "") + " " + str(cfg.get("trim") or "")).lower()
+        text = cid + " " + variant
+        # explicit token in id
+        m = _re25.search(r"(?:^|[.\-_])(rwd|fwd|awd)(?:[.\-_]|$)", cid)
+        if m:
+            return m.group(1).upper(), "inferred:id_token:drivetrain"
+        if any(t in text for t in ("4motion", "xdrive", "4matic", "awd", "dual motor", "dual-motor", "85x")):
+            return "AWD", "inferred:name:awd_marker"
+        if make in ("renault",):
+            if any(t in (model + " " + cid) for t in ("r5", "r4", "megane", "scenic", "twingo")):
+                return "FWD", "inferred:name:renault_fwd"
+        if make in ("mercedes-benz", "mercedes"):
+            if "cla" in model or "cla" in cid:
+                if "4matic" not in text:
+                    return "RWD", "inferred:name:cla_eq_rwd"
+            if "gla" in model or "glb" in model or "gla" in cid or "glb" in cid:
+                if "4matic" not in text:
+                    return "FWD", "inferred:name:glx_fwd"
+        if make in ("volkswagen", "skoda", "cupra", "seat", "vw"):
+            if "4motion" not in text and "4matic" not in text and "xdrive" not in text:
+                return "RWD", "inferred:name:meb_rwd"
+        return None, None
+
+    for _cfg in inventory["configurations"]:
+        if _cfg.get("drivetrain") is None:
+            _dt, _basis = _infer_drivetrain(_cfg)
+            if _dt is not None:
+                _cfg["drivetrain"] = _dt
+                _cfg["drivetrain_confidence"] = "inferred"
+                _cfg["drivetrain_basis"] = _basis
+                _cfg["drivetrain_needs_research"] = True
+        else:
+            _cfg.setdefault("drivetrain_confidence", "verified")
+            _cfg.setdefault("drivetrain_basis", "source:existing")
+            _cfg.setdefault("drivetrain_needs_research", False)
+
+    # spec fills
+    def _sib(cfg, field):
+        s = cfg.get("specs") or {}
+        for o in inventory["configurations"]:
+            if o is cfg or o.get("config_id") == cfg.get("config_id"):
+                continue
+            os_ = o.get("specs") or {}
+            if o.get("make") != cfg.get("make"):
+                continue
+            if o.get("model") != cfg.get("model"):
+                continue
+            if o.get("drivetrain") != cfg.get("drivetrain"):
+                continue
+            if s.get("electric_peak_power_kw") is not None and os_.get("electric_peak_power_kw") is not None and s.get("electric_peak_power_kw") != os_.get("electric_peak_power_kw"):
+                continue
+            if os_.get(field) is not None:
+                return o.get("config_id"), os_.get(field)
+        return None, None
+
+    for _cfg in inventory["configurations"]:
+        _specs = _cfg.setdefault("specs", {})
+        _prov = _cfg.setdefault("spec_provenance", {})
+        _conf = _cfg.setdefault("spec_confidence", {})
+        _nr = _cfg.setdefault("needs_research_fields", [])
+        # at_own_weight_kg (R-INT-030 rule, see _own_weight_from_curb: the derivation
+        # only fills a missing value, so verified own weights are never touched)
+        if _specs.get("at_own_weight_kg") is None:
+            if _specs.get("curb_weight_kg") is not None:
+                _ow_val, _ow_prov, _ow_conf = _own_weight_from_curb(_specs.get("curb_weight_kg"), _prov.get("curb_weight_kg"))
+                _specs["at_own_weight_kg"] = _ow_val
+                _prov["at_own_weight_kg"] = _ow_prov
+                _conf["at_own_weight_kg"] = _ow_conf
+                if "at_own_weight_kg" not in _nr:
+                    _nr.append("at_own_weight_kg")
+            else:
+                _dc, _dv = _sib(_cfg, "at_own_weight_kg")
+                if _dv is not None:
+                    _specs["at_own_weight_kg"] = _dv
+                    _prov["at_own_weight_kg"] = "inferred:sibling_hardware:{}:range_lower_end".format(_dc)
+                    _conf["at_own_weight_kg"] = "inferred"
+                    if "at_own_weight_kg" not in _nr:
+                        _nr.append("at_own_weight_kg")
+        else:
+            _conf.setdefault("at_own_weight_kg", "verified" if str(_prov.get("at_own_weight_kg", "")).startswith(("catalog:", "atlas:", "primary")) else "secondary")
+            # mark derived if provenance says derived
+            if str(_prov.get("at_own_weight_kg", "")).startswith("derived:"):
+                _conf["at_own_weight_kg"] = "derived"
+            if str(_prov.get("at_own_weight_kg", "")).startswith("inferred:"):
+                _conf["at_own_weight_kg"] = "inferred"
+        # gross_vehicle_weight_kg
+        if _specs.get("gross_vehicle_weight_kg") is None:
+            _base = _specs.get("at_own_weight_kg") or _specs.get("curb_weight_kg")
+            if _base is not None:
+                _specs["gross_vehicle_weight_kg"] = round(float(_base) + 480.0, 1)
+                _prov["gross_vehicle_weight_kg"] = "derived:own_weight_plus_typical_payload_480kg"
+                _conf["gross_vehicle_weight_kg"] = "derived"
+                if "gross_vehicle_weight_kg" not in _nr:
+                    _nr.append("gross_vehicle_weight_kg")
+            else:
+                _dc, _dv = _sib(_cfg, "gross_vehicle_weight_kg")
+                if _dv is not None:
+                    _specs["gross_vehicle_weight_kg"] = _dv
+                    _prov["gross_vehicle_weight_kg"] = "inferred:sibling_hardware:{}".format(_dc)
+                    _conf["gross_vehicle_weight_kg"] = "inferred"
+                    if "gross_vehicle_weight_kg" not in _nr:
+                        _nr.append("gross_vehicle_weight_kg")
+        else:
+            _conf.setdefault("gross_vehicle_weight_kg", "verified")
+            if str(_prov.get("gross_vehicle_weight_kg", "")).startswith("derived:"):
+                _conf["gross_vehicle_weight_kg"] = "derived"
+            if str(_prov.get("gross_vehicle_weight_kg", "")).startswith("inferred:"):
+                _conf["gross_vehicle_weight_kg"] = "inferred"
+        # max permissible from sibling already handled; curb fill own-75? leave
+        # needs_research flag for all non-verified spec fields
+        for _f, _v in list(_specs.items()):
+            if _v is None:
+                continue
+            if _f not in _prov:
+                continue
+            if str(_prov.get(_f, "")).startswith(("derived:", "inferred:", "secondary")):
+                if _f not in _nr:
+                    _nr.append(_f)
+
+    # empty shells: hide from selector
+    for _cfg in inventory["configurations"]:
+        _specs = _cfg.get("specs") or {}
+        _all_null = all(_specs.get(k) is None for k in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh",
+                                                       "electric_continuous_power_kw", "electric_peak_power_kw",
+                                                       "at_own_weight_kg", "curb_weight_kg", "gross_vehicle_weight_kg"))
+        if _all_null and not (_cfg.get("market_observations") or []):
+            _cfg["research_visibility"] = "HIDDEN_SHELL"
+            _cfg["hidden_shell"] = True
+        else:
+            _cfg.setdefault("research_visibility", "INTERNAL_PREVIEW")
+            _cfg.setdefault("hidden_shell", False)
+
+    # fold true duplicates (identical make+model+body+battery+peak power+drivetrain), keep fullest
+    _groups = {}
+    for _cfg in inventory["configurations"]:
+        _s = _cfg.get("specs") or {}
+        _bat = _s.get("battery_usable_kwh") or _s.get("battery_gross_kwh") or _s.get("battery_unspecified_kwh")
+        _pk = _s.get("electric_peak_power_kw")
+        if _bat is None and _pk is None:
+            # Fold only exact duplicate records (identical specs) sharing the same
+            # make/model/variant/drivetrain/powertrain/generation/body_style.
+            _key2 = (_cfg.get("make"), _cfg.get("model"), _cfg.get("variant"),
+                     _cfg.get("drivetrain"), _cfg.get("powertrain"), _cfg.get("body_style"),
+                     _cfg.get("generation"), _cfg.get("trim"),
+                     json.dumps(_s, sort_keys=True))
+            _groups.setdefault(_key2, []).append(_cfg)
+            continue
+        if not _cfg.get("body_style"):
+            _groups.setdefault(("__nodedup__", _cfg["config_id"]), []).append(_cfg)
+            continue
+        _key = (_cfg.get("make"), _cfg.get("model"), _cfg.get("body_style"), _bat, _pk, _cfg.get("drivetrain"), _cfg.get("trim"), _cfg.get("variant"), _cfg.get("generation"))
+        _groups.setdefault(_key, []).append(_cfg)
+    _LOCKED_IDS = {
+        "xpeng.g6.oct-2026-facelift.rwd-long-range.bev",
+        "xpeng.g6.oct-2026-facelift.awd-performance.bev",
+        "xpeng.l03.d03v.long-range.rwd.bev",
+        "xpeng.l03.d03v.performance.awd.bev",
+        "xpeng.l03.d03v.performance-ultra.awd.bev",
+        "xpeng.g9.oct-2026-facelift.rwd-long-range.bev",
+        "xpeng.g9.oct-2026-facelift.awd-performance.bev",
+    }
+    _new_configs = []
+    for _key, _grp in _groups.items():
+        if len(_grp) <= 1:
+            _new_configs.extend(_grp)
+            continue
+        if any((_c.get("config_id") in _LOCKED_IDS) for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any((str(_c.get("make_slug") or "").lower() == "tesla") for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any((_c.get("market_status") == "used_market_only") for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        if any("vollhybrid" in str(_c.get("config_id") or "").lower() for _c in _grp):
+            _new_configs.extend(_grp)
+            continue
+        def _score(c):
+            s = c.get("specs") or {}
+            return (c.get("completeness_score") or 0,
+                    sum(1 for v in s.values() if v is not None),
+                    len(c.get("market_observations") or []))
+        _survivor = max(_grp, key=_score)
+        _survivor.setdefault("merged_from", [])
+        for _c in _grp:
+            if _c is _survivor:
+                continue
+            if _c["config_id"] not in _survivor["merged_from"]:
+                _survivor["merged_from"].append(_c["config_id"])
+        _new_configs.append(_survivor)
+    inventory["configurations"] = _new_configs
+    # R-INT-026: ingest research round 8 (Qwen) for Renault / Skoda / VW / BMW / Mercedes-Benz BEV
+    # under the R-INT-025 pilot rules. Research answers are never "verified": a class-primary value
+    # quoted from an official AT/EU site and a class-secondary value both land as confidence
+    # "secondary" (official source ranked above a database site), and every applied field is flagged
+    # needs_research. A verified value is never touched; a filled non-verified value is replaced only
+    # by a strictly better source (official > database site > inferred). Runs after folding so a
+    # config_id the ledger no longer keeps as its own row is applied to the row it was folded into.
+    try:
+        _dig26 = json.loads((ROOT / "data/inventory/rosetta_r_int_026_digest.json").read_text(encoding="utf-8"))
+    except Exception:
+        _dig26 = None
+    if _dig26 is not None and _dig26.get("work_order") == "R-INT-026":
+        _by_id26 = {c["config_id"]: c for c in inventory["configurations"]}
+        _merged26 = {}
+        for _c in inventory["configurations"]:
+            for _m in (_c.get("merged_from") or []):
+                _merged26[_m] = _c["config_id"]
+        _OFFICIAL26 = ("bmw.at", "mercedes-benz.at", "volkswagen.at", "vw-nutzfahrzeuge.at", "skoda.at",
+                       "cdn.skoda-storyboard.com", "skoda-storyboard.com", "cdn.group.renault.com",
+                       "group.renault.com", "renault.at", "volkswagen-newsroom.com", "skoda-auto.com",
+                       "mercedes-benz.com", "bmw.com", "volkswagen.com", "renault.com")
+        _EU_MARKERS26 = ("(eu)", "(eg)", "fahrbereit", "inkl. fahrer", "mit fahrer", "tatsächliche masse",
+                         "running order", "eu-leergewicht", "leergewicht eu", "weight unladen (eu)")
+        _ASIS_MARKERS26 = ("din", "ohne fahrer", "eigengewicht")
+
+        def _source_rank26(meta):
+            _url = (meta.get("url") or "").lower()
+            if meta.get("class") == "primary" and any(_d in _url for _d in _OFFICIAL26):
+                return 3, "official"
+            return 2, "database"
+
+        def _existing_rank26(cfg, field):
+            _cv = (cfg.get("spec_confidence") or {}).get(field)
+            if _cv == "verified":
+                return 99
+            if _cv == "secondary":
+                return 2
+            if _cv == "derived":
+                return 1
+            if _cv == "inferred":
+                return 0
+            _pv = str((cfg.get("spec_provenance") or {}).get(field, ""))
+            if _pv.startswith("inferred:"):
+                return 0
+            if _pv.startswith("derived:"):
+                return 1
+            return 2
+
+        def _weight_value26(meta):
+            _v = float(meta["value"])
+            _lab = (meta.get("label") or "").lower()
+            if any(_m in _lab for _m in _ASIS_MARKERS26):
+                return _v
+            if any(_m in _lab for _m in _EU_MARKERS26):
+                return _v - 75.0
+            return _v
+
+        _r26 = Counter()
+        for _entry in (_dig26.get("configs") or []):
+            _cid = _entry.get("config_id")
+            _surv_id = _cid if _cid in _by_id26 else _merged26.get(_cid)
+            if _surv_id is None:
+                _r26["skipped_missing_config"] += len(_entry.get("values") or {})
+                continue
+            _cfg = _by_id26[_surv_id]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _conf = _cfg.setdefault("spec_confidence", {})
+            _basis = _cfg.setdefault("spec_basis", {})
+            _nr = _cfg.setdefault("needs_research_fields", [])
+            _sa = _cfg.setdefault("spec_assertions", [])
+            _mos = _cfg.setdefault("market_observations", [])
+            for _f, _meta in (_entry.get("values") or {}).items():
+                if _meta is None or _meta.get("value") is None:
+                    _r26["skipped_no_value"] += 1
+                    continue
+                if _f == "at_gross_list_price_eur":
+                    _lab = (_meta.get("label") or "")
+                    _mo = {"market": _meta.get("market") or "AT", "currency": "EUR",
+                           "price_value": float(_meta["value"]),
+                           "price_basis": ("configurator_gross" if "konfigurator" in _lab.lower() else "uvp_gross"),
+                           "price_date": _meta.get("date"), "vat_status": "brutto_incl_vat",
+                           "source_url": _meta.get("url") or "", "source_id": "R-INT-026",
+                           "source_ids": ["R-INT-026"], "note": _lab, "kind": "list_price_observation"}
+                    _dup = any(m.get("market") == _mo["market"] and m.get("price_value") == _mo["price_value"]
+                               and m.get("price_date") == _mo["price_date"] for m in _mos)
+                    if not _dup:
+                        _mos.append(_mo)
+                        _r26["prices_applied"] += 1
+                    else:
+                        _r26["prices_duplicate"] += 1
+                    continue
+                _new_rank, _rank_name = _source_rank26(_meta)
+                _cur = _specs.get(_f)
+                if _cur is not None:
+                    if _conf.get(_f) == "verified":
+                        _r26["skipped_verified"] += 1
+                        continue
+                    if _new_rank <= _existing_rank26(_cfg, _f):
+                        _r26["skipped_not_better_source"] += 1
+                        continue
+                _val = _weight_value26(_meta) if _f == "at_own_weight_kg" else float(_meta["value"])
+                _specs[_f] = _val
+                _prov[_f] = "R-INT-026:" + str(_meta.get("class")) + ":" + (_meta.get("url") or "")
+                _conf[_f] = "secondary"
+                _basis[_f] = {"class": _meta.get("class"), "source_rank": _rank_name,
+                              "url": _meta.get("url"), "quote": _meta.get("quote"),
+                              "label": _meta.get("label"), "market": _meta.get("market"),
+                              "date": _meta.get("date")}
+                if _f not in _nr:
+                    _nr.append(_f)
+                _a = {"field": _f, "value": float(_val), "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+                      "source_id": "R-INT-026"}
+                if _a not in _sa:
+                    _sa.append(_a)
+                _r26["specs_applied"] += 1
+        inventory["summary"]["r_int_026"] = dict(_r26)
+        print("R-INT-026 round-8 ingest:", dict(_r26))
+
+    # R-INT-028/029: pilot fills for existing configs from the top-200 research batches.
+    # Values are pre-parsed and weight-adjusted by scripts/audit_and_digest_r_int_028.py
+    # and scripts/audit_and_digest_r_int_029.py. Research answers are never "verified"; a
+    # filled non-verified value is replaced only by a strictly better source (official >
+    # database > derived > inferred). Applied post-fold so a folded config_id lands on its
+    # surviving row.
+    for _dig_name, _dig_path in (
+        ("r_int_028", ROOT / "data/inventory/rosetta_r_int_028_digest.json"),
+        ("r_int_029", ROOT / "data/inventory/rosetta_r_int_029_digest.json"),
+    ):
+        _src = _dig_name.upper().replace("R_INT_", "R-INT-")
+        try:
+            _dig = json.loads(_dig_path.read_text(encoding="utf-8"))
+        except Exception:
+            _dig = None
+        if _dig is None or _dig.get("work_order") != _src:
+            continue
+        _by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        _merged = {}
+        for _c in inventory["configurations"]:
+            for _m in (_c.get("merged_from") or []):
+                _merged[_m] = _c["config_id"]
+
+        def _existing_rank(cfg, field):
+            _cv = (cfg.get("spec_confidence") or {}).get(field)
+            if _cv == "verified":
+                return 99
+            if _cv in ("secondary", "secondary-low"):
+                return 2
+            if _cv == "derived":
+                return 1
+            if _cv == "inferred":
+                return 0
+            _pv = str((cfg.get("spec_provenance") or {}).get(field, ""))
+            if _pv.startswith("inferred:"):
+                return 0
+            if _pv.startswith("derived:"):
+                return 1
+            return 2
+
+        _rxx = Counter()
+        _touched = set()
+        for _entry in (_dig.get("fills") or []):
+            _cid = _entry.get("config_id")
+            _surv_id = _cid if _cid in _by_id else _merged.get(_cid)
+            if _surv_id is None:
+                _rxx["skipped_missing_config"] += len(_entry.get("values") or {})
+                continue
+            _cfg = _by_id[_surv_id]
+            _specs = _cfg.setdefault("specs", {})
+            _prov = _cfg.setdefault("spec_provenance", {})
+            _conf = _cfg.setdefault("spec_confidence", {})
+            _basis = _cfg.setdefault("spec_basis", {})
+            _nr = _cfg.setdefault("needs_research_fields", [])
+            _sa = _cfg.setdefault("spec_assertions", [])
+            _mos = _cfg.setdefault("market_observations", [])
+            for _f, _meta in (_entry.get("values") or {}).items():
+                if _meta is None or _meta.get("value") is None:
+                    _rxx["skipped_no_value"] += 1
+                    continue
+                _kind = _meta.get("kind")
+                if _kind == "price":
+                    _market = {"price_at_eur": "AT", "price_de_eur": "DE", "price_ch_chf": "CH"}.get(_f)
+                    if _market is None:
+                        continue
+                    _cur = "CHF" if _f == "price_ch_chf" else "EUR"
+                    _lab = (_meta.get("label") or "")
+                    _basis_price = "ab" if re.search(r"\\bab\\b|ab-preis|start|ab ", _lab.lower()) else "list"
+                    _mo = {"market": _market, "currency": _cur, "price_value": float(_meta["value"]),
+                           "price_basis": _basis_price, "price_date": _meta.get("date"),
+                           "vat_status": "brutto_incl_vat", "source_url": _meta.get("url") or "",
+                           "source_id": _src, "source_ids": [_src],
+                           "note": _lab, "kind": "list_price_observation"}
+                    _dup = any(m.get("market") == _mo["market"] and m.get("price_value") == _mo["price_value"]
+                               and m.get("price_date") == _mo["price_date"] for m in _mos)
+                    if not _dup:
+                        _mos.append(_mo)
+                        _rxx["prices_applied"] += 1
+                        _touched.add(_surv_id)
+                    else:
+                        _rxx["prices_duplicate"] += 1
+                    continue
+                if _kind == "assertion":
+                    _a = {"field": _f, "value": float(_meta["value"]),
+                          "source_kind": "RESEARCH PACKET PUBLIC_ONLY", "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+                        _rxx["assertions_applied"] += 1
+                        _touched.add(_surv_id)
+                    continue
+                # spec field
+                # F04: never put electric power on a row the ledger labels pure ICE.
+                if _f in ("electric_continuous_power_kw", "electric_peak_power_kw") and _cfg.get("powertrain") in ("ICE Petrol", "ICE Diesel", "ICE"):
+                    _rxx["skipped_ice_electric_power"] += 1
+                    continue
+                _new_rank = int(_meta.get("source_rank") or 2)
+                _cur = _specs.get(_f)
+                if _cur is not None:
+                    if _conf.get(_f) == "verified":
+                        _rxx["skipped_verified"] += 1
+                        continue
+                    if _new_rank <= _existing_rank(_cfg, _f):
+                        _rxx["skipped_not_better_source"] += 1
+                        continue
+                _val = _meta["value"] if _f == "fuel_type" else float(_meta["value"])
+                _specs[_f] = _val
+                _prov[_f] = _src + ":" + str(_meta.get("class")) + ":" + (_meta.get("url") or "")
+                _conf[_f] = _meta.get("confidence") or "secondary-low"
+                _basis[_f] = {"class": _meta.get("class"), "source_rank": _meta.get("source_rank_name"),
+                              "url": _meta.get("url"), "quote": _meta.get("quote"),
+                              "label": _meta.get("label"), "market": _meta.get("market"),
+                              "date": _meta.get("date")}
+                if _f not in _nr:
+                    _nr.append(_f)
+                if _f != "fuel_type":
+                    _a = {"field": _f, "value": float(_val), "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
+                          "source_id": _src}
+                    if _a not in _sa:
+                        _sa.append(_a)
+                _rxx["specs_applied"] += 1
+                _touched.add(_surv_id)
+        # unhide shells that now carry data so they appear in the selector
+        for _cid in _touched:
+            _cfg = _by_id[_cid]
+            _s = _cfg.get("specs") or {}
+            _has = any(_s.get(k) is not None for k in ("battery_usable_kwh", "battery_gross_kwh",
+                       "battery_unspecified_kwh", "electric_continuous_power_kw", "electric_peak_power_kw",
+                       "at_own_weight_kg", "curb_weight_kg", "gross_vehicle_weight_kg")) or (_cfg.get("market_observations") or [])
+            if _has:
+                _cfg["research_visibility"] = "INTERNAL_PREVIEW"
+                _cfg["hidden_shell"] = False
+        inventory["summary"][_dig_name] = dict(_rxx)
+        print(_src, "top-200 fills:", dict(_rxx))
+
+    # R-INT-031: Renault 5 E-Tech - the owner supplied the official AT price list; the 13
+    # overlapping R5 rows fold into exactly five canonical MY2026 BEV FWD trims with one AT
+    # list-price observation each (older AT prices marked superseded, history kept).
+    r_int_031_integrate(inventory)
+
+    # R-INT-032: Renault line-up AT - canonical identities and official price-list
+    # prices from the round-9 vetting (folds, historical rows, HEV/MHEV/PHEV rules);
+    # the R-INT-031 Renault 5 rows are protected and stay untouched.
+    r_int_032_integrate(inventory)
+
+    # R-INT-033: round-10 consensus fills for the 224 app-gap configurations
+    # (tech consensus, AT list/ab prices, sibling fallbacks, historical known facts);
+    # existing values are never overwritten, differing ones recorded as conflicts.
+    r_int_033_integrate(inventory)
+
+    # R-INT-034: round-11/12/13 AT prices and the current Enyaq/G9 configurations
+    # (accepted list/from prices, observed-only and DE-only values, not-sold-new
+    # statuses); existing values are never overwritten.
+    r_int_034_integrate(inventory)
+
+    # R-INT-035: BMW BEV generation / model-year identity (derived, labelled) and the
+    # two duplicate iX1 rows folded into their U11 survivors.
+    r_int_035_integrate(inventory)
+
+    # R-INT-036: model_year 2026 (derived, labelled) for every BEV whose live AT price
+    # comes from a 2026 price list, so the calculator's year filter shows them.
+    r_int_036_integrate(inventory)
+
+    # R-INT-037: fold vetted same-car duplicate BEV configurations (ids kept in merged_from).
+    r_int_037_integrate(inventory)
+
+    # R-INT-038: one-pass gap fill from vetted agent research (labelled, needs_research).
+    r_int_038_integrate(inventory)
+
+    # R-INT-039: derived drivetrains for gap configs and powertrain fixes (HEV/ICE/EREV)
+    # so mislabelled rows leave the BEV lists.
+    r_int_039_integrate(inventory)
+
+    # R-INT-040: derived drivetrain (FWD, gap only) for the Fiat 600e aggregate BEV row, and the
+    # Duster Mild Hybrid 140 powertrain fix (BEV->MHEV).
+    r_int_040_integrate(inventory)
+
+    # R-INT-041: fold the true Skoda duplicates (SUV/Coupe never mixed, Selection kept apart,
+    # AT price within 3 %) and clear the copied Performance peak power on the two pre-facelift
+    # Tesla Long Range AWD rows. Runs after R-INT-040.
+    r_int_041_integrate(inventory)
+
+    # R-INT-042: vetted research fills (20 drivetrains, 7 AT list prices), gap only,
+    # labelled research with needs_research. Runs after R-INT-041.
+    r_int_042_integrate(inventory)
+
+    # R-INT-043: 14 more vetted AT list prices through the same gap-only integration.
+    # Runs after R-INT-042.
+    r_int_042_integrate(inventory, "r_int_043_research_fills.json", "R-INT-043")
+
+    # R-INT-044: owner decision 2026-12-15 - every BYD Atto 2 config is front-wheel drive
+    # (official source), official confidence and no research flag.
+    r_int_044_integrate(inventory)
+
+    # R-INT-046: 2026-12-15 copied-price audit - replace/drop the audited copied AT prices
+    # and apply the spec fixes BEFORE the BDP step, so R-INT-045 recomputes on the corrected
+    # rows and a dropped AT price can fall back to the closest-market BDP.
+    r_int_046_integrate(inventory)
+
+    # R-INT-045: owner decision 2026-12-15 (best deterministic price) - a current config with
+    # no live AT list/ab prefill price takes the closest market's list price (DE first, else
+    # IT) as its AT price, labelled bdp with the source market and needs_research.
+    r_int_045_integrate(inventory)
+
+    # R-INT-046 relabel pass, after the BDP step: the audited copied AT prices become
+    # ab_model (a model-level starting price, never a prefill basis). Rows whose config had
+    # no AT observation before BDP (DS N°4/N°7) relabel the price BDP just copied. Runs last.
+    r_int_046_relabel(inventory)
+
+    # The summary snapshot was taken before every post-processing fold; report the FINAL
+    # configuration count so the JSON summary matches the produced artifact (same rule as
+    # the R-INT-030 console summary fix).
+    inventory["summary"]["unique_configurations"] = len(inventory["configurations"])
 
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
@@ -3972,7 +7663,23 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
 
     report_text = "\n".join(lines) + "\n"
     OUT_REPORT.write_text(report_text, encoding="utf-8")
-    print(f"Consolidated {len(configs_list)} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
+    # R-INT-030: report the FINAL configuration count (after the duplicate fold and every
+    # post-processing block), not the pre-fold configs_list snapshot (printed 1351 while
+    # the produced inventory had 1348). Also print the own-weight rule counts.
+    _own_rule = Counter()
+    for _c in inventory["configurations"]:
+        _p = (_c.get("spec_provenance") or {}).get("at_own_weight_kg") or ""
+        if _p == "derived:din_leergewicht_without_driver:curb_weight":
+            _own_rule["din"] += 1
+        elif _p == "derived:eu_running_order_minus_75:curb_weight":
+            _own_rule["minus75"] += 1
+            if (_c.get("spec_confidence") or {}).get("at_own_weight_kg") == "inferred":
+                _own_rule["minus75_inferred"] += 1
+    print(
+        f"R-INT-030 own-weight rule: {_own_rule['din']} din_equal / "
+        f"{_own_rule['minus75']} minus75 / {_own_rule['minus75_inferred']} inferred (unknown label)."
+    )
+    print(f"Consolidated {len(inventory['configurations'])} unique configurations across {len(by_make)} makes; {len(family_gaps)} FIRST100 family gaps.")
     return inventory, report_text
 
 

@@ -641,6 +641,13 @@ def extract_record(
     if make == "Tesla" and model == "Model Y" and cons_meas_kwh == 16.4 and re.search(r"standard|hinterradantrieb", str(variant or ""), flags=re.I):
         cons_meas_kwh = None
 
+    # F06: #148 (ÖAMTC gold batch 2) submitted the BYD Atto 2 Active EU Leergewicht (1570 kg per
+    # BYD DE brochure ATTO 2-0125 p.7, corroborated by #336) under the key eigengewicht_kg. ÖAMTC
+    # Autotests state Leergewicht, not the AT statutory Eigengewicht: keep the value as curb only.
+    if issue_num == 148 and make == "BYD" and model == "Atto 2" and at_own_kg == 1570.0:
+        curb_kg = curb_kg or 1570.0
+        at_own_kg = None
+
     has_signal = any(
         x is not None
         for x in (
