@@ -221,6 +221,18 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(rejected), 136)
         self.assertEqual(len(bridge.engine_cases(adapted)), 12)
         self.assertEqual({item["row"]["market"] for item in accepted}, {"AT", "DE"})
+        # DACH-010-R1: the same population under the explicitly opted-in
+        # research operating mode accepts every pair (WLTP fallback disclosed,
+        # DE continuous-power exemption); strict counts above are unchanged.
+        research = [bridge.adapt_case(data["configurations"][row["config_id"]], row, AS_OF,
+                                      research_operating=True)
+                    for row in selected]
+        self.assertEqual(sum(1 for i in research if i["report"]["accepted"]), 148)
+        self.assertEqual(len(bridge.engine_cases(research)), 148)
+        self.assertEqual(sum(1 for i in research
+                             if i["report"]["consumption_basis"] == "measured_real_world"), 12)
+        self.assertEqual(sum(1 for i in research
+                             if i["report"]["consumption_basis"] == "wltp_combined_fallback"), 136)
 
     def test_deterministic_replay(self):
         data, selected, _ = bridge.load_population(ROOT, AS_OF)

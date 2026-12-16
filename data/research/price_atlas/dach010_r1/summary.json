@@ -1,0 +1,137 @@
+{
+  "adapter": {
+    "accepted_after": 148,
+    "accepted_before": 12,
+    "accepted_before_dach009_adapter_flag": 0,
+    "accepted_before_strict": 12,
+    "by_market": {
+      "AT": {
+        "ACCEPTED": 92,
+        "ENGINE_OK": 92
+      },
+      "DE": {
+        "ACCEPTED": 56,
+        "ENGINE_OK": 56
+      }
+    },
+    "rejected_after": 0,
+    "research_operating": true
+  },
+  "as_of": "2026-12-16",
+  "consumption": {
+    "by_market": {
+      "AT": {
+        "measured_real_world": 9,
+        "wltp_combined_fallback": 83
+      },
+      "DE": {
+        "measured_real_world": 3,
+        "wltp_combined_fallback": 53
+      }
+    },
+    "evidence_quality": {
+      "approximate": 148
+    },
+    "measured_real_world": 12,
+    "none": 0,
+    "note": "WLTP fallback stays in wltp_combined and is never populated into real_world; measured evidence is preferred when present.",
+    "wltp_combined_fallback": 136
+  },
+  "engine": {
+    "cases": 148,
+    "env": {
+      "engine_version": "0.5.0",
+      "module_paths": {
+        "engine.countries": "engine/countries/__init__.py",
+        "engine.countries.at": "engine/countries/at.py",
+        "engine.countries.de": "engine/countries/de.py",
+        "engine.valuation.depreciation": "engine/valuation/depreciation.py",
+        "tco_engine": "scripts/tco_engine.py"
+      }
+    },
+    "operating_error": 0,
+    "operating_not_run": 0,
+    "operating_ok": 148,
+    "operating_ok_by_market": {
+      "AT": 92,
+      "DE": 56
+    }
+  },
+  "engine_head": "b42d8d9347782f9b9f4b104bedde8bb36444d1e7",
+  "financial_comparison": {
+    "comparable": 148,
+    "discrepancies_over_1_cent": 0,
+    "max_component_delta_cents": {
+      "energy": 0,
+      "inspection": 0,
+      "insurance": 0,
+      "maintenance": 0,
+      "motor_tax_horizon": 0,
+      "nova": 0,
+      "tyres": 0
+    },
+    "max_monthly_delta_cents": 0,
+    "max_total_delta_cents": 0,
+    "max_total_delta_eur": 0.0
+  },
+  "input_hashes": {
+    "dach009_baseline_results_sha256": "b7ab36e8e68def4defe6fb3b1b7fa5ec2cc6ad4a19d663554d610e4f3054b6ae",
+    "inventory_lf_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98"
+  },
+  "ledger_head": "93f02831a12b0a61c34d83d093906ac92fa6ac3a",
+  "market_isolation": {
+    "market_leaks": 0,
+    "pack_mismatches": 0
+  },
+  "owner_decision_diagnostics": {
+    "blocking": {
+      "by_field": {},
+      "field_instances": 0,
+      "records": 0
+    },
+    "legacy_all": {
+      "by_field": {
+        "provenance.confidence": 148
+      },
+      "field_instances": 148
+    },
+    "note": "All 148 baseline records carried adapter_owner_decision=[\"provenance.confidence\"]; that is optional metadata, non-blocking, and reported here (not zero, not erased).",
+    "optional_metadata": {
+      "by_field": {
+        "provenance.confidence": 148
+      },
+      "field_instances": 148,
+      "records": 148
+    }
+  },
+  "ownership": {
+    "AT": {
+      "BLOCKED": 10,
+      "OK": 82
+    },
+    "DE": {
+      "BLOCKED": 56
+    }
+  },
+  "population": {
+    "by_market_cohort": {
+      "AT/MONTH": 53,
+      "AT/STRICT": 29,
+      "AT/bdp_foreign_reference": 10,
+      "DE/MONTH": 39,
+      "DE/STRICT": 12,
+      "DE/historical_price": 5
+    },
+    "input_pairs": 612,
+    "matches_dach009_baseline": true,
+    "selected_pairs": 148,
+    "shared_ca_ids": 24,
+    "unique_ca_ids": 124
+  },
+  "publication": {
+    "authorized": false,
+    "reason": "draft country packs; research only; no publication gate called"
+  },
+  "schema_version": "dach010-r1-bridge-summary-v2",
+  "top_field_blockers": []
+}

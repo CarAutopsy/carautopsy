@@ -20,6 +20,14 @@ Evidence rules (never weakened):
 Scenario assumptions (registration date, horizon, mileage, tariff) are kept
 apart from observed vehicle evidence and are labelled as scenario data.
 Nothing here authorises publication; both country packs remain draft.
+
+DACH-010-R1: ``run`` explicitly opts in to the standard adapter's research
+operating mode by default (``--no-research-operating`` reproduces the strict
+baseline). Measured consumption is preferred; evidence-backed WLTP combined
+consumption is the disclosed fallback and is never relabelled real-world.
+DE BEV operating calculations do not require continuous power in this mode;
+AT still does. Ownership (depreciation) remains AT-only; no DE ownership is
+implemented here.
 """
 from __future__ import annotations
 
@@ -462,10 +470,19 @@ def _market_offer(record, config, market, price_row):
     return {"local_offer": offer, "foreign_reference": foreign}
 
 
-def adapt_case(config, row, as_of=AS_OF_DEFAULT):
-    """Bridge one selected pair and run the standard adapter on it."""
+def adapt_case(config, row, as_of=AS_OF_DEFAULT, research_operating=False):
+    """Bridge one selected pair and run the standard adapter on it.
+
+    Default strict behaviour is preserved for existing callers. The replay
+    driver (``run``) explicitly opts in with ``research_operating=True``
+    (DACH-010-R1): measured consumption is preferred, evidence-backed WLTP
+    combined consumption is the disclosed fallback where measured is
+    absent, and DE BEV operating calculations do not require continuous
+    power (AT still does). WLTP is never relabelled as real-world.
+    """
     built = build_catalogue_record(config, row["market"], row, as_of)
-    report = adapt_record(built["record"], row["market"])
+    report = adapt_record(built["record"], row["market"],
+                          research_operating=research_operating)
     return {
         "row": row,
         "record": built["record"],
@@ -473,7 +490,24 @@ def adapt_case(config, row, as_of=AS_OF_DEFAULT):
         "scenario_field": built["scenario_field"],
         "reference_price": built["reference_price"],
         "report": report,
+        "research_operating": bool(research_operating),
     }
+
+
+def _consumption_method(report, adapted_item=None):
+    """Disclosed consumption method for one row, taken from the adapter report.
+
+    ``measured_real_world`` only for genuine measured evidence,
+    ``wltp_combined_fallback`` only for the research WLTP basis (never
+    relabelled measured), otherwise an explicit rejected/none marker so
+    every row carries a method.
+    """
+    basis = report.get("consumption_basis") if isinstance(report, dict) else None
+    if basis:
+        return basis
+    if isinstance(report, dict) and not report.get("accepted"):
+        return "none_rejected"
+    return "unknown"
 
 
 def engine_case(adapted):
@@ -703,7 +737,15 @@ def load_population(ledger_root, as_of):
     return data, selected, checks
 
 
-def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
+def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None,
+        research_operating=True):
+    """Replay the full selected population through the standard adapter.
+
+    The replay driver explicitly opts in to the adapter's research operating
+    mode by default (DACH-010-R1); pass ``research_operating=False`` for the
+    strict DACH-010 baseline (12 accepted). No minimal-input fallback is
+    ever used: only adapter-accepted pairs reach the engine.
+    """
     ledger_root, engine_root = Path(ledger_root), Path(engine_root)
     out_dir = Path(out_dir or ledger_root / "data/research/price_atlas/dach010")
     ledger_head, engine_head = d009._git_head(ledger_root), d009._git_head(engine_root)
@@ -715,14 +757,25 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
         raise BridgeError(
             "POPULATION_DRIFT: DACH-009 baseline %d keys, DACH-010 selection %d keys"
             % (len(baseline_rows), len(population)))
+    # Legacy DACH-009 adapter flag (its replay used a minimal-input path, so
+    # the standard adapter accepted none there). Kept for traceability; the
+    # comparable strict baseline is recomputed below with the same adapter.
     accepted_before = sum(1 for row in baseline_rows.values() if row.get("adapter_accepted") is True)
 
     adapted = []
+    strict_accepted = 0
     for row in selected:
         config = data["configurations"].get(row["config_id"])
         if config is None:
             raise BridgeError(f"MISSING_INVENTORY_CONFIG: {row['config_id']}")
-        adapted.append(adapt_case(config, row, as_of))
+        if research_operating:
+            strict_report = adapt_case(config, row, as_of,
+                                       research_operating=False)["report"]
+            strict_accepted += 1 if strict_report["accepted"] else 0
+        adapted.append(adapt_case(config, row, as_of,
+                                  research_operating=research_operating))
+    if not research_operating:
+        strict_accepted = sum(1 for item in adapted if item["report"]["accepted"])
 
     cases = engine_cases(adapted)
     if any(case.get("vehicle") is None for case in cases):
@@ -746,7 +799,22 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
             },
             "adapter_status": "ACCEPTED" if report["accepted"] else "REJECTED",
             "adapter_missing": report["missing_mandatory_inputs"],
+            # Legacy all-owner-decision list (unchanged semantics), plus the
+            # DACH-010-R1 blocking / optional-metadata split. The optional
+            # provenance.confidence diagnostic is reported here for every
+            # row it applies to -- it is not erased and does not block.
             "adapter_owner_decision": report["owner_decision_fields"],
+            "adapter_blocking_owner_decision": report.get(
+                "blocking_owner_decision_fields", []),
+            "adapter_optional_metadata_diagnostics": report.get(
+                "optional_metadata_diagnostics", []),
+            "adapter_non_blocking_owner_decision": report.get(
+                "non_blocking_owner_decision_fields", []),
+            "research_operating": bool(report.get("research_operating")),
+            "consumption_basis": report.get("consumption_basis"),
+            "consumption_evidence_quality": report.get(
+                "consumption_evidence_quality"),
+            "consumption_method": _consumption_method(report, item),
             "adapter_unavailable": report["unavailable_fields"],
             "adapter_validation_failures": report["validation_failures"],
             "adapter_approximate": report["approximate_fields"],
@@ -804,11 +872,25 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
         base = baseline_by_key.get(outcome["key"]) or {}
         row = {
             "key": outcome["key"], "market": outcome["market"], "cohort": outcome["cohort"],
+            "ca_id": outcome.get("ca_id"), "config_id": outcome.get("config_id"),
+            "consumption_method": outcome.get("consumption_method"),
+            "consumption_basis": outcome.get("consumption_basis"),
+            "consumption_evidence_quality": outcome.get(
+                "consumption_evidence_quality"),
             "comparable": outcome["engine_status"] == "OK" and base.get("status") == "OK",
             "dach009_total_cents": base.get("total_cents"),
             "dach010_total_cents": outcome["total_cents"],
+            "dach010_r1_total_cents": outcome["total_cents"],
             "total_delta_cents": None,
             "component_deltas_cents": None,
+            "nova_delta_cents": None,
+            "motor_tax_delta_cents": None,
+            "electricity_delta_cents": None,
+            "energy_delta_cents": None,
+            "insurance_delta_cents": None,
+            "maintenance_delta_cents": None,
+            "tyres_delta_cents": None,
+            "inspection_delta_cents": None,
             "monthly_delta_cents": None,
             "per_km_delta_eur": None,
             "discrepancy_over_1_cent": False,
@@ -823,6 +905,15 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
             }
             row["monthly_delta_cents"] = outcome["monthly_cents"] - int(base.get("monthly_cents") or 0)
             row["per_km_delta_eur"] = (float(outcome["per_km_eur"]) - float(base.get("per_km_eur") or 0.0))
+            deltas = row["component_deltas_cents"]
+            row["nova_delta_cents"] = deltas.get("nova")
+            row["motor_tax_delta_cents"] = deltas.get("motor_tax_horizon")
+            row["electricity_delta_cents"] = deltas.get("energy")
+            row["energy_delta_cents"] = deltas.get("energy")
+            row["insurance_delta_cents"] = deltas.get("insurance")
+            row["maintenance_delta_cents"] = deltas.get("maintenance")
+            row["tyres_delta_cents"] = deltas.get("tyres")
+            row["inspection_delta_cents"] = deltas.get("inspection")
             over = (abs(row["total_delta_cents"]) > 1
                     or any(abs(delta) > 1 for delta in row["component_deltas_cents"].values())
                     or abs(row["monthly_delta_cents"]) > 1)
@@ -833,11 +924,13 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
                 discrepancies.append(row)
         comparison.append(row)
 
-    census = build_census(adapted)
-    gaps = build_gaps(outcomes)
+    census = build_census(adapted, research_operating=research_operating)
+    gaps = build_gaps(outcomes, research_operating=research_operating)
     summary = build_summary(outcomes, comparison, discrepancies,
                             selection_checks, engine_data, ledger_head, engine_head,
-                            accepted_before, ledger_root, as_of)
+                            accepted_before, ledger_root, as_of,
+                            research_operating=research_operating,
+                            accepted_before_strict=strict_accepted)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_jsonl(out_dir / "adapter_results.jsonl", outcomes)
@@ -855,10 +948,54 @@ def run(ledger_root, engine_root, as_of=AS_OF_DEFAULT, out_dir=None):
             "gaps": gaps, "summary": summary, "checksums": checksums}
 
 
-def build_census(adapted):
+def _owner_decision_diagnostics(adapted):
+    """Blocking vs optional-metadata owner-decision counts from adapter reports."""
+    blocking = Counter()
+    optional = Counter()
+    legacy = Counter()
+    blocking_records = 0
+    optional_records = 0
+    for item in adapted:
+        report = item.get("report") or {}
+        block = list(report.get("blocking_owner_decision_fields") or [])
+        opt = list(report.get("optional_metadata_diagnostics")
+                   or report.get("non_blocking_owner_decision_fields") or [])
+        all_owner = list(report.get("owner_decision_fields") or [])
+        blocking.update(block)
+        optional.update(opt)
+        legacy.update(all_owner)
+        blocking_records += 1 if block else 0
+        optional_records += 1 if opt else 0
+    return {
+        "blocking": {
+            "records": blocking_records,
+            "field_instances": sum(blocking.values()),
+            "by_field": dict(sorted(blocking.items())),
+        },
+        "optional_metadata": {
+            "records": optional_records,
+            "field_instances": sum(optional.values()),
+            "by_field": dict(sorted(optional.items())),
+        },
+        "legacy_all_owner_decision_fields": {
+            "field_instances": sum(legacy.values()),
+            "by_field": dict(sorted(legacy.items())),
+        },
+        "note": (
+            "provenance.confidence is optional metadata: the adapter reports it "
+            "as an owner_decision_required diagnostic (no per-field source_url in "
+            "the bridged record), drops it from the engine input, and does not "
+            "block the calculation. Required fields with the same status are "
+            "blocking and reject the record. Neither class is erased."
+        ),
+    }
+
+
+def build_census(adapted, research_operating=False):
     per_field = {}
     order = (list(ADAPTER_MANDATORY[:1]) + ["identity.vehicle_class"] + list(ADAPTER_MANDATORY[2:])
-             + ["offers.0.list_price_minor", "energy.consumption_wh_km.wltp_combined"])
+             + ["offers.0.list_price_minor", "energy.consumption_wh_km.wltp_combined",
+                "provenance.confidence"])
     seen = set()
     for field in order:
         if field in seen:
@@ -884,6 +1021,34 @@ def build_census(adapted):
         elif field == "registration.first_registration_date":
             if levels.get("scenario"):
                 causes["supported_scenario_mapping"] += levels["scenario"]
+        elif field == "energy.consumption_wh_km.real_world" and research_operating:
+            measured = sum(1 for item in adapted
+                           if (item.get("report") or {}).get("consumption_basis")
+                           == "measured_real_world")
+            fallback = sum(1 for item in adapted
+                           if (item.get("report") or {}).get("consumption_basis")
+                           == "wltp_combined_fallback")
+            if measured:
+                causes["measured_real_world_present"] += measured
+            if fallback:
+                causes["wltp_combined_fallback_research_operating"] += fallback
+            remaining = len(adapted) - measured - fallback
+            if remaining:
+                causes["genuine_missing_technical_data"] += remaining
+        elif (field == "performance.electric_motor_continuous_power_w"
+              and research_operating):
+            de_absent = sum(1 for item in adapted
+                            if item["row"].get("market") == "DE"
+                            and any(e["field"] == field and e["status"] == "unavailable"
+                                    for e in item["fields"]))
+            at_absent = status.get("unavailable", 0) - de_absent
+            if de_absent:
+                causes["not_required_for_de_bev_operating_research"] += de_absent
+            if at_absent:
+                causes["genuine_missing_technical_data"] += at_absent
+        elif field == "provenance.confidence":
+            # Synthesised just below from the adapter reports.
+            pass
         elif status.get("unavailable"):
             causes["genuine_missing_technical_data"] += status["unavailable"]
         if status.get("owner_decision_required"):
@@ -897,17 +1062,69 @@ def build_census(adapted):
             "rejection_causes": dict(sorted(causes.items())),
             "markets": {market: dict(sorted(markets[market].items())) for market in MARKETS},
         }
+        if field == "provenance.confidence":
+            # The bridge carries provenance.confidence as record metadata
+            # without a per-field annotation, so the adapter reports it as
+            # owner_decision_required. It is optional metadata: count it
+            # here from the adapter reports, classified non-blocking, and
+            # keep the genuine diagnostic visible (148 in the real run).
+            opt_by_market = {market: 0 for market in MARKETS}
+            blocking_by_market = {market: 0 for market in MARKETS}
+            present_count = 0
+            for item in adapted:
+                report = item.get("report") or {}
+                if _get(item.get("record") or {}, "provenance.confidence") is not None:
+                    present_count += 1
+                market_name = item["row"].get("market")
+                if "provenance.confidence" in (report.get("optional_metadata_diagnostics") or []):
+                    opt_by_market[market_name] = opt_by_market.get(market_name, 0) + 1
+                if "provenance.confidence" in (report.get("blocking_owner_decision_fields") or []):
+                    blocking_by_market[market_name] = blocking_by_market.get(market_name, 0) + 1
+            optional_count = sum(opt_by_market.values())
+            per_field[field] = {
+                "cases": len(adapted),
+                "present": present_count,
+                "absent": len(adapted) - present_count,
+                "status": {
+                    "verified": 0,
+                    "approximate": 0,
+                    "owner_decision_required": optional_count + sum(blocking_by_market.values()),
+                    "unavailable": len(adapted) - present_count,
+                },
+                "evidence_levels": {"none": optional_count + sum(blocking_by_market.values())}
+                if (optional_count or blocking_by_market) else {},
+                "rejection_causes": {
+                    "optional_metadata_diagnostic_non_blocking": optional_count,
+                } if optional_count else {},
+                "markets": {
+                    market_name: {
+                        "owner_decision_required": opt_by_market.get(market_name, 0)
+                        + blocking_by_market.get(market_name, 0),
+                    } for market_name in MARKETS
+                },
+                "blocking_owner_decision": dict(sorted(blocking_by_market.items())),
+                "optional_metadata_diagnostic": dict(sorted(opt_by_market.items())),
+            }
     totals = Counter()
     for entry in per_field.values():
         totals.update(entry["rejection_causes"])
+    consumption_by_market = {
+        market_name: dict(sorted(Counter(
+            (item.get("report") or {}).get("consumption_basis") or "none"
+            for item in adapted if item["row"].get("market") == market_name).items()))
+        for market_name in MARKETS
+    }
     return {
-        "schema_version": "dach010-field-rejection-census-v1",
+        "schema_version": "dach010-r1-field-rejection-census-v2",
         "as_of": AS_OF_DEFAULT,
         "population": len(adapted),
+        "research_operating": bool(research_operating),
+        "consumption_by_market": consumption_by_market,
+        "owner_decision_diagnostics": _owner_decision_diagnostics(adapted),
         "rules": {
             "verified": "primary official per-field basis with URL, quote, ISO date and spec confidence 'verified'",
             "approximate": "traceable but not verified; the limitation states what the evidence does not prove",
-            "owner_decision_required": "value without any source evidence; the adapter refuses it",
+            "owner_decision_required": "value without any source evidence; the adapter refuses it (blocking only when the field is required and applicable; otherwise an optional-metadata diagnostic)",
             "unavailable": "no value in the inventory",
         },
         "fields": per_field,
@@ -930,7 +1147,17 @@ def build_census(adapted):
     }
 
 
-def build_gaps(outcomes):
+def build_gaps(outcomes, research_operating=False):
+    """Remaining evidence gaps.
+
+    Blocking gaps (adapter rejections / engine errors) keep their original
+    shape plus ``blocking: true``. In research operating mode, genuine
+    evidence that remains unavailable but does not block the operating
+    calculation is listed non-blocking instead of being erased: measured
+    consumption replaced by a disclosed WLTP fallback, DE continuous power
+    (not read by the DE engine path), and optional-metadata diagnostics
+    such as provenance.confidence.
+    """
     gaps = []
     for outcome in outcomes:
         if outcome["adapter_status"] == "REJECTED":
@@ -939,16 +1166,60 @@ def build_gaps(outcomes):
                 gaps.append({
                     "key": outcome["key"], "market": outcome["market"], "field": field,
                     "reason": "adapter rejected the field", "adapter_status": "REJECTED",
-                    "engine_status": "NOT_RUN",
+                    "engine_status": "NOT_RUN", "blocking": True,
                     "smallest_corrective_action": _corrective_action(field),
                 })
         elif outcome["engine_status"] != "OK":
             gaps.append({
                 "key": outcome["key"], "market": outcome["market"], "field": "engine",
                 "reason": outcome["reason"], "adapter_status": outcome["adapter_status"],
-                "engine_status": outcome["engine_status"],
+                "engine_status": outcome["engine_status"], "blocking": True,
                 "smallest_corrective_action": "Inspect the engine receipt; fix the input mapping or report the engine defect.",
             })
+        elif research_operating:
+            if outcome.get("consumption_basis") == "wltp_combined_fallback":
+                gaps.append({
+                    "key": outcome["key"], "market": outcome["market"],
+                    "field": "energy.consumption_wh_km.real_world",
+                    "reason": ("measured real-world consumption unavailable; evidence-backed "
+                               "WLTP combined consumption used as the disclosed research "
+                               "operating basis and kept in wltp_combined (never relabelled "
+                               "as real-world)"),
+                    "adapter_status": outcome["adapter_status"],
+                    "engine_status": outcome["engine_status"], "blocking": False,
+                    "consumption_method": outcome.get("consumption_method"),
+                    "smallest_corrective_action": _corrective_action(
+                        "energy.consumption_wh_km.real_world"),
+                })
+            if (outcome["market"] == "DE"
+                    and "performance.electric_motor_continuous_power_w"
+                    in (outcome.get("adapter_unavailable") or [])):
+                gaps.append({
+                    "key": outcome["key"], "market": outcome["market"],
+                    "field": "performance.electric_motor_continuous_power_w",
+                    "reason": ("continuous power unavailable but not required for a DE BEV "
+                               "operating calculation in research mode (the DE engine path "
+                               "does not read it; AT would require it); peak power never "
+                               "substituted"),
+                    "adapter_status": outcome["adapter_status"],
+                    "engine_status": outcome["engine_status"], "blocking": False,
+                    "smallest_corrective_action": (
+                        "Obtain continuous electric power if an AT calculation or a "
+                        "strict-mode calculation is ever required."),
+                })
+            for field in outcome.get("adapter_optional_metadata_diagnostics") or []:
+                gaps.append({
+                    "key": outcome["key"], "market": outcome["market"], "field": field,
+                    "reason": ("optional metadata diagnostic: owner_decision_required "
+                               "evidence status, reported accurately and dropped from the "
+                               "engine input; non-blocking (not a required input)"),
+                    "adapter_status": outcome["adapter_status"],
+                    "engine_status": outcome["engine_status"], "blocking": False,
+                    "smallest_corrective_action": (
+                        "Attach per-field source evidence for this optional metadata "
+                        "field if it is ever to be used; do not treat the diagnostic "
+                        "as blocking evidence."),
+                })
     gaps.sort(key=lambda row: (row["market"], row["key"], row["field"]))
     return gaps
 
@@ -958,7 +1229,8 @@ def _corrective_action(field):
         return ("Obtain measured real-world consumption in kWh/100 km; WLTP must not be relabelled as real-world.")
     if field == "performance.electric_motor_continuous_power_w":
         return ("Obtain continuous electric power; peak power must never be substituted. "
-                "For DE the adapter requires it although the DE engine path does not read it.")
+                "Strict mode requires it for every BEV; research operating mode requires "
+                "it for AT but not for DE (the DE engine path does not read it).")
     if field == "dimensions.max_permissible_mass_kg":
         return "Obtain the permissible gross mass for the configuration."
     if field == "dimensions.own_weight_kg":
@@ -971,7 +1243,8 @@ def _corrective_action(field):
 
 
 def build_summary(outcomes, comparison, discrepancies, selection_checks,
-                  engine_data, ledger_head, engine_head, accepted_before, ledger_root, as_of):
+                  engine_data, ledger_head, engine_head, accepted_before, ledger_root, as_of,
+                  research_operating=False, accepted_before_strict=None):
     accepted = [o for o in outcomes if o["adapter_status"] == "ACCEPTED"]
     rejected = [o for o in outcomes if o["adapter_status"] == "REJECTED"]
     by_market = defaultdict(Counter)
@@ -981,11 +1254,47 @@ def build_summary(outcomes, comparison, discrepancies, selection_checks,
         by_market[outcome["market"]]["ENGINE_" + outcome["engine_status"]] += 1
         ownership[outcome["market"]][outcome["ownership_status"]] += 1
     blockers = Counter()
-    for gap in build_gaps(outcomes):
-        blockers[gap["field"]] += 1
+    for gap in build_gaps(outcomes, research_operating=research_operating):
+        if gap.get("blocking", gap.get("adapter_status") == "REJECTED"):
+            blockers[gap["field"]] += 1
     deltas = [abs(row["total_delta_cents"]) for row in comparison if row["comparable"]]
+    component_max = {}
+    for field in ("nova", "motor_tax_horizon", "energy", "maintenance",
+                  "insurance", "tyres", "inspection"):
+        vals = [abs((row.get("component_deltas_cents") or {}).get(field, 0))
+                for row in comparison if row["comparable"]]
+        component_max[field] = max(vals, default=0)
+    consumption_counts = Counter(o.get("consumption_basis") or "none" for o in outcomes)
+    consumption_by_market = {
+        market_name: dict(sorted(Counter(
+            o.get("consumption_basis") or "none" for o in outcomes
+            if o["market"] == market_name).items()))
+        for market_name in MARKETS
+    }
+    evidence_quality = Counter(o.get("consumption_evidence_quality") or "none"
+                               for o in outcomes)
+    blocking_owner = Counter()
+    optional_owner = Counter()
+    legacy_owner = Counter()
+    for outcome in outcomes:
+        blocking_owner.update(outcome.get("adapter_blocking_owner_decision") or [])
+        optional_owner.update(
+            outcome.get("adapter_optional_metadata_diagnostics") or [])
+        legacy_owner.update(outcome.get("adapter_owner_decision") or [])
+    pack_mismatches = 0
+    market_leaks = 0
+    for outcome in outcomes:
+        if outcome.get("engine_status") != "OK":
+            continue
+        if not str(outcome.get("country_pack") or "").startswith(outcome["market"] + "@"):
+            pack_mismatches += 1
+        merged = {**outcome, **(outcome.get("price_disclosure") or {})}
+        if d009.price_provenance_flags(merged).get("market_leak"):
+            market_leaks += 1
+    if accepted_before_strict is None:
+        accepted_before_strict = accepted_before
     return {
-        "schema_version": "dach010-bridge-summary-v1",
+        "schema_version": "dach010-r1-bridge-summary-v2",
         "as_of": as_of,
         "ledger_head": ledger_head,
         "engine_head": engine_head,
@@ -999,23 +1308,73 @@ def build_summary(outcomes, comparison, discrepancies, selection_checks,
             "matches_dach009_baseline": True,
         },
         "adapter": {
-            "accepted_before": accepted_before,
+            # accepted_before_strict is the comparable DACH-010 strict replay
+            # count recomputed with the same standard adapter (12). The legacy
+            # DACH-009 adapter flag was 0 (minimal-input replay); both are
+            # reported so neither baseline is silently replaced.
+            "accepted_before": accepted_before_strict,
+            "accepted_before_strict": accepted_before_strict,
+            "accepted_before_dach009_adapter_flag": accepted_before,
             "accepted_after": len(accepted),
             "rejected_after": len(rejected),
+            "research_operating": bool(research_operating),
             "by_market": {market: dict(sorted(by_market[market].items())) for market in MARKETS},
+        },
+        "consumption": {
+            "measured_real_world": consumption_counts.get("measured_real_world", 0),
+            "wltp_combined_fallback": consumption_counts.get("wltp_combined_fallback", 0),
+            "none": consumption_counts.get("none", 0),
+            "evidence_quality": dict(sorted(evidence_quality.items())),
+            "by_market": consumption_by_market,
+            "note": ("WLTP fallback stays in wltp_combined and is never populated into "
+                     "real_world; measured evidence is preferred when present."),
+        },
+        "owner_decision_diagnostics": {
+            "blocking": {
+                "records": sum(1 for o in outcomes if o.get("adapter_blocking_owner_decision")),
+                "field_instances": sum(blocking_owner.values()),
+                "by_field": dict(sorted(blocking_owner.items())),
+            },
+            "optional_metadata": {
+                "records": sum(1 for o in outcomes
+                               if o.get("adapter_optional_metadata_diagnostics")),
+                "field_instances": sum(optional_owner.values()),
+                "by_field": dict(sorted(optional_owner.items())),
+            },
+            "legacy_all": {
+                "field_instances": sum(legacy_owner.values()),
+                "by_field": dict(sorted(legacy_owner.items())),
+            },
+            "note": ("All 148 baseline records carried adapter_owner_decision="
+                     "[\"provenance.confidence\"]; that is optional metadata, "
+                     "non-blocking, and reported here (not zero, not erased)."),
         },
         "engine": {
             "cases": sum(1 for outcome in outcomes if outcome["engine_called"]),
             "operating_ok": sum(1 for o in outcomes if o["engine_status"] == "OK"),
+            "operating_ok_by_market": {
+                market_name: sum(1 for o in outcomes
+                                 if o["market"] == market_name and o["engine_status"] == "OK")
+                for market_name in MARKETS
+            },
             "operating_error": sum(1 for o in outcomes if o["engine_status"] == "ERROR"),
             "operating_not_run": sum(1 for o in outcomes if o["engine_status"] == "NOT_RUN"),
             "env": engine_data.get("env") or {},
+        },
+        "market_isolation": {
+            "market_leaks": market_leaks,
+            "pack_mismatches": pack_mismatches,
         },
         "ownership": {market: dict(sorted(ownership[market].items())) for market in MARKETS},
         "financial_comparison": {
             "comparable": sum(1 for row in comparison if row["comparable"]),
             "max_total_delta_cents": max(deltas, default=0),
             "max_total_delta_eur": max(deltas, default=0) / 100.0,
+            "max_component_delta_cents": component_max,
+            "max_monthly_delta_cents": max(
+                [abs(row["monthly_delta_cents"]) for row in comparison
+                 if row["comparable"] and row["monthly_delta_cents"] is not None],
+                default=0),
             "discrepancies_over_1_cent": len(discrepancies),
         },
         "top_field_blockers": [{"field": field, "count": count}
@@ -1024,8 +1383,11 @@ def build_summary(outcomes, comparison, discrepancies, selection_checks,
         "input_hashes": {
             "inventory_lf_sha256": _sha256_bytes(
                 (Path(ledger_root) / "data/inventory/consolidated_vehicle_inventory.json").read_bytes().replace(b"\r\n", b"\n")),
-            "dach009_baseline_results_sha256": _sha256_file(
-                Path(ledger_root) / "data/research/price_atlas/dach009/results.jsonl"),
+            # LF-normalised (like the inventory hash) so the value is the
+            # committed blob hash on both LF and CRLF checkouts.
+            "dach009_baseline_results_sha256": _sha256_bytes(
+                (Path(ledger_root) / "data/research/price_atlas/dach009/results.jsonl"
+                 ).read_bytes().replace(b"\r\n", b"\n")),
         },
     }
 
@@ -1045,22 +1407,32 @@ def main(argv=None):
     parser.add_argument("--as-of", default=AS_OF_DEFAULT)
     parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--expect-engine-head", default=None)
+    parser.add_argument("--research-operating", action=argparse.BooleanOptionalAction,
+                        default=True,
+                        help="DACH-010-R1 research operating mode (default; "
+                             "use --no-research-operating for the strict baseline)")
     args = parser.parse_args(argv)
     try:
         if args.expect_engine_head and d009._git_head(args.engine_root) != args.expect_engine_head:
             raise BridgeError("ENGINE_HEAD_DRIFT: %s != %s"
                               % (d009._git_head(args.engine_root), args.expect_engine_head))
         out_dir = args.out_dir or (args.ledger_root / "data/research/price_atlas/dach010")
-        outcome = run(args.ledger_root, args.engine_root, args.as_of, out_dir)
+        outcome = run(args.ledger_root, args.engine_root, args.as_of, out_dir,
+                      research_operating=args.research_operating)
     except BridgeError as exc:
         print(f"DACH010_BRIDGE_FAILED: {exc}", file=sys.stderr)
         return 2
     summary = outcome["summary"]
     print(json.dumps({
         "adapter_accepted": summary["adapter"]["accepted_after"],
+        "accepted_before_strict": summary["adapter"]["accepted_before_strict"],
+        "research_operating": summary["adapter"]["research_operating"],
+        "consumption": summary["consumption"],
         "by_market": summary["adapter"]["by_market"],
         "operating_ok": summary["engine"]["operating_ok"],
+        "operating_ok_by_market": summary["engine"]["operating_ok_by_market"],
         "ownership": summary["ownership"],
+        "market_leaks": summary["market_isolation"]["market_leaks"],
         "max_total_delta_cents": summary["financial_comparison"]["max_total_delta_cents"],
     }, sort_keys=True))
     return 0

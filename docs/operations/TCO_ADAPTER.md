@@ -53,6 +53,26 @@ A record is accepted only when all applicable mandatory inputs are present,
 valid, and not withheld for owner decision. Approximate values are labelled,
 never promoted to verified. Missing values are never defaulted.
 
+`owner_decision_fields` keeps its original meaning (every field withheld as
+`owner_decision_required`). DACH-010-R1 splits it: required-and-applicable
+fields are `blocking_owner_decision_fields`; optional fields (e.g.
+`provenance.confidence` metadata) are dropped from the engine input and
+reported as `non_blocking_owner_decision_fields` /
+`optional_metadata_diagnostics` — visible diagnostics, not blockers.
+
+## Research operating mode (DACH-010-R1, opt-in)
+
+`adapt_record(..., research_operating=True)` / `--research-operating` /
+`generate(..., research_operating=True)` — default strict behaviour is
+unchanged. In research mode only: genuine measured BEV consumption is
+preferred; where absent, positive finite evidence-backed WLTP combined
+consumption is the disclosed basis (`consumption_basis`,
+`consumption_evidence_quality`) and stays in `wltp_combined`, never in
+`real_world`; present-but-invalid consumption (bool/NaN/infinity/zero/
+negative) still fails closed; DE BEV calculations do not require
+continuous power (AT still does; DE permissible mass still required).
+Unsupported explicit markets fail closed in both modes.
+
 ## Dry-run report
 
 The deterministic report lists, per record:
