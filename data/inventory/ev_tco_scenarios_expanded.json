@@ -500,7 +500,10 @@
       },
       "source_ids": [
         "NEXUS-329:KIA_EV6_CVPE_AIR_63KWH_RWD_AT_DE",
-        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev"
+        "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+        "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "R-INT-018:KIA_IT_EV6_LISTINO_082026",
+        "R-INT-018:EU_COC_ASTRA_EV6"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
