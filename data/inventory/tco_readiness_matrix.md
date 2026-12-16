@@ -19,8 +19,8 @@ Total configurations evaluated: **1316**
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
-| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
+| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |

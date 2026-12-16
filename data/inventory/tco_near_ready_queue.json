@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 248,
+    "total_entries": 249,
     "by_market": {
-      "AT": 124,
+      "AT": 125,
       "DE": 124
     },
     "by_missing_count": {
-      "1": 122,
-      "2": 126
+      "1": 124,
+      "2": 125
     },
-    "one_field_away": 122,
-    "two_fields_away": 126
+    "one_field_away": 124,
+    "two_fields_away": 125
   },
   "at_near_ready": [
     {
@@ -1072,6 +1072,56 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix1.u11.edrive20.bev",
+      "make": "BMW",
+      "model": "iX1",
+      "variant": "eDrive20",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix1.u11.xdrive30.bev",
+      "make": "BMW",
+      "model": "iX1",
+      "variant": "xDrive30",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
       "research_priority": "P1"
     },
     {
@@ -2698,70 +2748,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix1.u11.edrive20.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "eDrive20",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 9,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "bmw.ix1.u11.xdrive30.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "xDrive30",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 9,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -3111,6 +3097,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 19,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "smart.1.pure.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pure",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 22,
       "research_priority": "P2"
     },
     {
@@ -8161,6 +8179,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix1.u11.edrive20.bev",
+      "make": "BMW",
+      "model": "iX1",
+      "variant": "eDrive20",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix1.u11.xdrive30.bev",
+      "make": "BMW",
+      "model": "iX1",
+      "variant": "xDrive30",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "citroen.c3.citro-n-standard-range-you.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -11434,70 +11502,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix1.u11.edrive20.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "eDrive20",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 9,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "bmw.ix1.u11.xdrive30.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "xDrive30",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 9,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -11847,6 +11851,38 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 19,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "smart.1.pure.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pure",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 22,
       "research_priority": "P2"
     },
     {
