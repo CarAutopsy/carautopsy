@@ -14068,12 +14068,27 @@
           "source_ids": [
             "R-INT-042:CITROEN_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 23450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://business.citroen.de/content/dam/citroen/germany/b2c/pricelists/09-26/Preisliste_C3_24-09-2026.pdf",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Citroen DE e-C3 Standard-Range YOU €23,450.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
         "R-INT-042:CITROEN_AT_DE_2026",
-        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -14081,7 +14096,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_042",
-        "ROSETTA_R_INT_043"
+        "ROSETTA_R_INT_043",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14187,12 +14203,27 @@
           "source_ids": [
             "R-INT-042:CITROEN_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 23450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://business.citroen.de/content/dam/citroen/germany/b2c/pricelists/09-26/Preisliste_C3_24-09-2026.pdf",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Citroen DE e-C3 Standard-Range YOU €23,450.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
         "R-INT-042:CITROEN_AT_DE_2026",
-        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -14200,7 +14231,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_042",
-        "ROSETTA_R_INT_043"
+        "ROSETTA_R_INT_043",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14362,12 +14394,27 @@
           "source_ids": [
             "R-INT-042:CITROEN_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 23450.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://business.citroen.de/content/dam/citroen/germany/b2c/pricelists/09-26/Preisliste_C3_24-09-2026.pdf",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Citroen DE e-C3 Standard-Range YOU €23,450.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
         "R-INT-042:CITROEN_AT_DE_2026",
-        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -14375,7 +14422,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_042",
-        "ROSETTA_R_INT_043"
+        "ROSETTA_R_INT_043",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -22125,19 +22173,35 @@
           "source_ids": [
             "R-INT-049:DACIA_AT_DE_SPRING_2025_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 17900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/preise-und-versionen.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Dacia DE Spring Expression Electric 80 €17,900.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
-        "R-INT-049:DACIA_AT_DE_SPRING_2025_2026"
+        "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_049"
+        "ROSETTA_R_INT_049",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -22309,19 +22373,35 @@
           "source_ids": [
             "R-INT-049:DACIA_AT_DE_SPRING_2025_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 19400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.dacia.de/hybrid-und-elektromodelle/spring/preise-und-versionen.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Dacia DE Spring Journey Electric 80 €19,400.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-journey-electric-80",
-        "R-INT-049:DACIA_AT_DE_SPRING_2025_2026"
+        "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_049"
+        "ROSETTA_R_INT_049",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69107,18 +69187,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "catalog:renault.5.etech.52kwh-150.json",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "Canonical catalogue"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69865,18 +69961,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69980,18 +70092,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -70076,18 +70204,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -70329,19 +70473,35 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26/konfigurator.html",
+          "source_id": "R-INT-060:DE_AT_ONLY_SWEEP",
+          "note": "Renault DE R5 Techno 150 Comfort Range €31,490.",
+          "source_ids": [
+            "R-INT-060:DE_AT_ONLY_SWEEP"
+          ]
         }
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
         "136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_060"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
