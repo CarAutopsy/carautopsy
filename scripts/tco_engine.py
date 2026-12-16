@@ -228,6 +228,27 @@ def calculate_tco(
     period_end = anniversary(start, years)
     period_tax = adapter.recurring_tax_for_period(calc_v, t, start, period_end)
     mt = monthly_tax * 12 * years if period_tax is None else period_tax
+    # Continuous insurance coverage disclosure for AT BEV motor tax: the engine
+    # has no insurance-interval model, so coverage is assumed continuous over
+    # the ownership period and prorated against the VersStG 1953 § 6(5) onset.
+    motor_tax_coverage = None
+    try:
+        if pt == "bev" and country == "AT":
+            effective = date.fromisoformat(t["motorbezogene_versicherungssteuer"]["bev_m1"]["effective_from"])
+            if start >= effective:
+                motor_tax_coverage = {"mode": "full_ownership_period", "covered_from": start.isoformat(),
+                                      "covered_to": period_end.isoformat(), "prorated": False,
+                                      "continuous_coverage_assumed": True}
+            elif period_end <= effective:
+                motor_tax_coverage = {"mode": "none", "covered_from": None, "covered_to": None,
+                                      "prorated": False, "continuous_coverage_assumed": True}
+            else:
+                motor_tax_coverage = {"mode": "prorated_from_effective_date",
+                                      "covered_from": effective.isoformat(),
+                                      "covered_to": period_end.isoformat(), "prorated": True,
+                                      "continuous_coverage_assumed": True}
+    except (KeyError, TypeError, ValueError):
+        motor_tax_coverage = None
     if pt == "bev":
         cons = (calc_v.get("energy") or {}).get("consumption_wh_km") or {}
         raw_consumption = cons.get("real_world") or cons.get("wltp_combined")
@@ -358,6 +379,7 @@ def calculate_tco(
         "inspection_unit_cost_min_eur": i["defaults"].get("average_cost_min_eur"),
         "inspection_unit_cost_max_eur": i["defaults"].get("average_cost_max_eur"),
         "total_5y_eur": round(total, 2),
+        "motor_tax_coverage": motor_tax_coverage,
         "monthly_eur": round(total / (years * 12), 2),
         "operating_eur_per_km": round(total, 2) / (km * years),
         "country_pack": adapter.pack_label(t.get("version", "unknown")),

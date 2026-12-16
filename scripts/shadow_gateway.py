@@ -376,6 +376,8 @@ class Gateway:
         try:
             nums = {k: float(inputs[k]) for k in NUMERIC}
             sc = req.get("scenario") or {}
+            if sc.get("insurance_start") not in (None, "") or sc.get("insurance_end") not in (None, ""):
+                raise Refused(422, "insurance_start/insurance_end are not supported; use ownership_start")
             reg = str(sc.get("registration_date") or "")
             start = str(sc.get("ownership_start") or reg)
             date.fromisoformat(reg); date.fromisoformat(start)
@@ -419,14 +421,15 @@ class Gateway:
             return "operator-supplied, not marked as confirmed"
         origins = {k: origin(k) for k in NUMERIC}
         receipt = {"label": "USER_ASSUMPTION — NOT VERIFIED — ILLUSTRATIVE, NOT A BINDING QUOTATION", "ca_id": ca,
-                   "electricity_tariff_origin": "USER_ASSUMPTION" if "electricity_tariff" in scenario else "ENGINE_DEFAULT",
+                   "electricity_tariff_origin": "USER_ASSUMPTION" if "electricity_tariff" in scenario else "UNSOURCED_DEFAULT",
                    "inventory_config_id": side["inventory_config_id"], "market": market, "request": payload,
                    "request_sha256": hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(), "input_origins": origins,
                    "operator_acknowledged_uncertain_inputs": True, "statutory_evidence_accepted": [],
                    "selector_at_consumption": {k: row[k] for k in ("discovered", "inventory_mapped", "exact_identity", "commercial",
                                                                   "statutory_complete", "assumption_calculable", "verified_eligible")},
                    "engine": {"commit": health.get("engine_commit"), "version": health.get("engine_version"),
-                              "country_pack_status": health.get("country_pack_status")}, "as_of": self.as_of.isoformat()}
+                              "country_pack_status": health.get("country_pack_status")}, "as_of": self.as_of.isoformat(),
+                    "motor_tax_coverage": resp.get("tco", {}).get("motor_tax_coverage")}
         if status != 200:
             raise Refused(422 if status < 500 else 502, resp.get("error", "engine refused"), receipt=receipt, engine_status=status)
         failed = self.contract_failures(resp, health, market, nums, scenario, fin, reg, start)
@@ -442,6 +445,7 @@ class Gateway:
                                                   "depreciationEur", "horizonMonths", "horizonKm", "interestEur", "feesEur", "effectiveAprPct")},
                 "consistency": [{"check": c, "ok": True} for c in checks]}
         body["tco"]["electricity_tariff_origin"] = receipt["electricity_tariff_origin"]
+        body["tco"]["motor_tax_coverage"] = receipt.get("motor_tax_coverage")
         fl = resp["finance"]["flows"]
         inst = [x["amount_cents"] for x in fl if x.get("kind") == "instalment"]
         down = [x["amount_cents"] for x in fl if x.get("kind") == "down_payment"]
@@ -628,6 +632,10 @@ class Gateway:
                          ("Interest paid during the ownership period", eur(f["interestEur"])), ("Fees", eur(f["feesEur"] or 0))]
         ops = [(f"Electricity ({per['annual_km']:,} km a year at EUR {q['electricity_tariff']:.4g}/kWh)" if q.get("electricity_tariff") is not None else f"Electricity ({per['annual_km']:,} km a year, engine default tariff)", eur(t["energy_5y_eur"])), ("Insurance", eur(t["insurance_5y_eur"])), ("Maintenance", eur(t["maintenance_5y_eur"])),
                ("Tyres", eur(t["tyres_5y_eur"])), ("Inspection", eur(t["inspection_5y_eur"])), ("Motor-related tax", eur(t["motor_tax_horizon_eur"]))]
+        coverage = r.get("motor_tax_coverage") or {}
+        coverage_note = ("Motor tax: " + str(coverage.get("mode", "continuous coverage assumed")) +
+                         (" (prorated " + str(coverage.get("covered_from")) + " to " + str(coverage.get("covered_to")) + ")" if coverage.get("prorated") else "") +
+                         ". Policy dates are not modelled; continuous coverage during ownership is assumed.")
         specs = [("Purchase price assumed", eur(q["gross_price_eur"])), ("Unladen weight assumed", f"{q['own_weight_kg']:g} kg"), ("Maximum permissible mass assumed", f"{q['maximum_mass_kg']:g} kg"),
                  ("Continuous motor power assumed", f"{q['continuous_power_kw']:g} kW"), ("WLTP consumption assumed", f"{q['consumption_kwh_100km']:g} kWh/100 km")]
         css = ("@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:9.5pt/1.3 system-ui,Segoe UI,sans-serif;color:#111;margin:0}h1{font-size:16pt;margin:0}h2{font-size:10.5pt;margin:8px 0 3px;border-bottom:1px solid #999}"
@@ -637,6 +645,7 @@ class Gateway:
         body = (f"<p class='noprint'><button onclick='window.print()'>Print / save as PDF</button></p><h1>Ownership cost summary</h1>"
                 f"<div class='sub'><b>{esc(q['identity']['make'])} {esc(ident)}</b> &middot; {esc(r['market'])} &middot; ownership from {esc(q['ownership_start'])} for {yrs} years ({mo} months) &middot; first registration {esc(q['registration_date'])} &middot; {per['annual_km']:,} km a year ({per['km_total']:,} km in total)</div>"
                 f"<div class='warn'>ILLUSTRATIVE ESTIMATE, NOT A QUOTATION. Vehicle data are the operator's unverified assumptions; no statutory value or availability is confirmed.</div>"
+                 f"<p class='sub'><small>Motor tax coverage: {esc(coverage_note)}</small></p>"
                 f"<div class='kpi'><div>Total economic cost over {yrs} years<b>{eur(f['completeTotalEur'])}</b></div><div>Economic cost per month ({mo} months)<b>{eur(f['monthlyEur'])}</b></div><div>Cost per kilometre<b>{km(f['eurPerKm'])}</b></div></div>"
                 f"<div class='cols'><div><h2>Acquisition and value</h2><table>{rows([('Purchase price', eur(f['acquisitionEur'])), (f'Residual value after {yrs} years ({rp:g}% of price)', eur(f['residualEur'])), ('Depreciation (price minus residual)', eur(f['depreciationEur']))])}</table>"
                 f"<h2>Financing</h2><table>{rows(fin_rows)}</table></div>"
@@ -658,6 +667,7 @@ class Gateway:
                         "Registration date": q["registration_date"], "Ownership start": q["ownership_start"], "Annual km": q["annual_km"],
                         "Years": q["years"], "Electricity tariff EUR/kWh": q.get("electricity_tariff", "engine default"),
                         "Electricity tariff origin": r["electricity_tariff_origin"],
+                        "Motor tax coverage": json.dumps(r.get("motor_tax_coverage")),
                         "Finance": json.dumps(q["finance"]), "Request SHA-256": r["request_sha256"], "Engine": eng}
         origin_rows = {k: f"{q[k]} - {r['input_origins'][k]}" for k in NUMERIC}
         result_rows = {**t, **{"finance." + k: v for k, v in f.items()}}
