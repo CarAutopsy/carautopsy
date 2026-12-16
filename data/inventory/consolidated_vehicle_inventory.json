@@ -50308,7 +50308,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -50415,7 +50415,8 @@
         "215:G22-MB-001",
         "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
         "R-INT-046:MERCEDES_AT_DE_2026",
-        "R-INT-072:MB_CLA_AT_DE_PRICES"
+        "R-INT-072:MB_CLA_AT_DE_PRICES",
+        "R-INT-073:MB_CLA_GLB_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -50433,7 +50434,8 @@
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_046",
-        "ROSETTA_R_INT_072"
+        "ROSETTA_R_INT_072",
+        "ROSETTA_R_INT_073"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -50455,7 +50457,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -50626,7 +50628,8 @@
         "215:G22-MB-002",
         "215:G22-MB-003",
         "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-        "R-INT-072:MB_CLA_AT_DE_PRICES"
+        "R-INT-072:MB_CLA_AT_DE_PRICES",
+        "R-INT-073:MB_CLA_GLB_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -50643,7 +50646,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_072"
+        "ROSETTA_R_INT_072",
+        "ROSETTA_R_INT_073"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -50665,7 +50669,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 200.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -50778,7 +50782,8 @@
       "provenance": [
         "215:G22-MB-004",
         "NEXUS-334+335:mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
-        "R-INT-072:MB_CLA_AT_DE_PRICES"
+        "R-INT-072:MB_CLA_AT_DE_PRICES",
+        "R-INT-073:MB_CLA_GLB_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -50795,7 +50800,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_072"
+        "ROSETTA_R_INT_072",
+        "ROSETTA_R_INT_073"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -53721,7 +53727,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -53733,9 +53739,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 430.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2110,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2690
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-7",
@@ -53788,14 +53794,16 @@
       ],
       "provenance": [
         "215:NX-215-7",
-        "R-INT-046:MERCEDES_AT_DE_2026"
+        "R-INT-046:MERCEDES_AT_DE_2026",
+        "R-INT-073:MB_CLA_GLB_SPECS"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_046"
+        "ROSETTA_R_INT_046",
+        "ROSETTA_R_INT_073"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

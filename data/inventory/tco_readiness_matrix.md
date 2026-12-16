@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 981, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 13, 'TCO_READY_DE': 120}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 133, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 980, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 14, 'TCO_READY_DE': 120}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 134, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 

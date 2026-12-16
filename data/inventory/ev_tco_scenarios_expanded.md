@@ -1,6 +1,6 @@
 # Expanded European EV TCO Scenarios (R-INT-010 Wave 2)
 
-Scenarios: **20** · Markets: `{'AT': 12, 'DE': 8}` · Visibility: `{'INTERNAL': 8, 'PUBLIC_ONLY': 12}` · Distinct make+model families: **20**
+Scenarios: **20** · Markets: `{'AT': 13, 'DE': 7}` · Visibility: `{'INTERNAL': 8, 'PUBLIC_ONLY': 12}` · Distinct make+model families: **20**
 
 Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow_draft=True, country=market, scenario_registration_date="2026-01-15")` from evidenced inventory specs and offers only (zero fabrication).
 
@@ -18,13 +18,13 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 8 | `AT` | PUBLIC_ONLY | Kia EV4 Hatchback 58.3 kWh FWD Air (150 kW) (AT) | €39,590 | €0.00 | €1,204.80 | €3,858.75 | €7,344.00 | €12,407.55 | €206.79 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
 | 9 | `AT` | PUBLIC_ONLY | Kia EV5 81.4 kWh FWD Air (158 kW) (AT) | €45,590 | €0.00 | €1,669.20 | €4,436.25 | €7,344.00 | €13,449.45 | €224.16 | `wltp_combined` (`16.9`) | `AT@1.2.0-draft` |
 | 10 | `AT` | INTERNAL | Kia Niro EV 150 kW (64.8 kWh) (AT) | €46,740 | €0.00 | €1,167.60 | €4,252.50 | €7,344.00 | €12,764.10 | €212.74 | `wltp_combined` (`16.2`) | `AT@1.2.0-draft` |
-| 11 | `AT` | PUBLIC_ONLY | BYD Atto 2 Active (AT) | €27,480 | €0.00 | €1,056.00 | €4,200.00 | €7,344.00 | €12,600.00 | €210.00 | `wltp_combined` (`16.0`) | `AT@1.2.0-draft` |
-| 12 | `AT` | PUBLIC_ONLY | BYD Atto 3 EV Design (AT) | €35,990 | €0.00 | €1,380.00 | €5,171.25 | €7,344.00 | €13,895.25 | €231.59 | `real_world` (`19.7`) | `AT@1.2.0-draft` |
-| 13 | `DE` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (DE) | €49,990 | €0.00 | €0.00 | €3,690.36 | €7,416.90 | €11,107.26 | €185.12 | `wltp_combined` (`13.6`) | `DE@0.1.0-draft` |
-| 14 | `DE` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (DE) | €35,250 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
-| 15 | `DE` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (DE) | €27,690 | €0.00 | €0.00 | €3,988.85 | €7,416.90 | €11,405.75 | €190.10 | `wltp_combined` (`14.7`) | `DE@0.1.0-draft` |
-| 16 | `DE` | PUBLIC_ONLY | Skoda Enyaq Coupe 85 (DE) | €53,690 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
-| 17 | `DE` | INTERNAL | Kia EV6 Air 62.9 kWh RWD (125 kW) (DE) | €44,990 | €0.00 | €0.00 | €4,450.14 | €7,416.90 | €11,867.04 | €197.78 | `wltp_combined` (`16.4`) | `DE@0.1.0-draft` |
-| 18 | `DE` | PUBLIC_ONLY | Kia EV9 76.1 kWh RWD Air (160 kW) (DE) | €63,690 | €0.00 | €0.00 | €5,291.33 | €7,416.90 | €12,708.23 | €211.80 | `wltp_combined` (`19.5`) | `DE@0.1.0-draft` |
-| 19 | `DE` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (DE) | €40,700 | €0.00 | €0.00 | €4,151.65 | €7,416.90 | €11,568.55 | €192.81 | `wltp_combined` (`15.3`) | `DE@0.1.0-draft` |
-| 20 | `DE` | PUBLIC_ONLY | Peugeot 3008 / E-3008 e- 210 GT (DE) | €54,080 | €0.00 | €0.00 | €5,454.14 | €7,416.90 | €12,871.03 | €214.52 | `real_world` (`20.1`) | `DE@0.1.0-draft` |
+| 11 | `AT` | PUBLIC_ONLY | Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch (AT) | €52,911 | €0.00 | €3,597.00 | €4,068.75 | €7,344.00 | €15,009.75 | €250.16 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
+| 12 | `AT` | PUBLIC_ONLY | BYD Atto 2 Active (AT) | €27,480 | €0.00 | €1,056.00 | €4,200.00 | €7,344.00 | €12,600.00 | €210.00 | `wltp_combined` (`16.0`) | `AT@1.2.0-draft` |
+| 13 | `AT` | PUBLIC_ONLY | BYD Atto 3 EV Design (AT) | €35,990 | €0.00 | €1,380.00 | €5,171.25 | €7,344.00 | €13,895.25 | €231.59 | `real_world` (`19.7`) | `AT@1.2.0-draft` |
+| 14 | `DE` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (DE) | €49,990 | €0.00 | €0.00 | €3,690.36 | €7,416.90 | €11,107.26 | €185.12 | `wltp_combined` (`13.6`) | `DE@0.1.0-draft` |
+| 15 | `DE` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (DE) | €35,250 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
+| 16 | `DE` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (DE) | €27,690 | €0.00 | €0.00 | €3,988.85 | €7,416.90 | €11,405.75 | €190.10 | `wltp_combined` (`14.7`) | `DE@0.1.0-draft` |
+| 17 | `DE` | PUBLIC_ONLY | Skoda Enyaq Coupe 85 (DE) | €53,690 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
+| 18 | `DE` | INTERNAL | Kia EV6 Air 62.9 kWh RWD (125 kW) (DE) | €44,990 | €0.00 | €0.00 | €4,450.14 | €7,416.90 | €11,867.04 | €197.78 | `wltp_combined` (`16.4`) | `DE@0.1.0-draft` |
+| 19 | `DE` | PUBLIC_ONLY | Kia EV9 76.1 kWh RWD Air (160 kW) (DE) | €63,690 | €0.00 | €0.00 | €5,291.33 | €7,416.90 | €12,708.23 | €211.80 | `wltp_combined` (`19.5`) | `DE@0.1.0-draft` |
+| 20 | `DE` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (DE) | €40,700 | €0.00 | €0.00 | €4,151.65 | €7,416.90 | €11,568.55 | €192.81 | `wltp_combined` (`15.3`) | `DE@0.1.0-draft` |
