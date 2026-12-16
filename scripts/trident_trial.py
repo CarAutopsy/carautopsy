@@ -19,8 +19,10 @@ from __future__ import annotations
 import argparse
 import contextlib
 import hashlib
+import math
 import os
 import stat
+import tarfile
 import json
 import shutil
 import socket
@@ -125,26 +127,44 @@ def _call(port: int, path: str, payload: dict | None = None):
         return error.code, json.loads(error.read() or b"{}")
 
 
+def _materialize_pin(chronos_root: Path, head: str, tree: Path) -> None:
+    """Extract the declared commit itself into ``tree`` (never worktree bytes).
+
+    A tracked file edited locally (even one hidden from ``git status`` such as via
+    ``assume-unchanged``) therefore cannot reach the throwaway engine copy: what runs
+    is byte-for-byte the pinned revision ``git archive`` emits.
+    """
+    tree.mkdir(parents=True, exist_ok=True)
+    archive = subprocess.Popen(["git", "-C", str(chronos_root), "archive", head],
+                               stdout=subprocess.PIPE, env=evidence.git_env())
+    try:
+        with tarfile.open(fileobj=archive.stdout, mode="r|") as tar:
+            tar.extractall(tree, filter="data")
+    finally:
+        if archive.stdout is not None:
+            archive.stdout.close()
+    if archive.wait() != 0:
+        raise Trial(f"could not materialize the pinned revision {head[:12]} from {chronos_root}")
+
+
 @contextlib.contextmanager
 def engine(chronos_root: Path, records: list[dict], work: Path):
     """A throwaway copy of the pinned engine serving exactly ``records`` as its catalogue.
 
     Refuses (HOLD) any tree that is not the clean declared pin, so a wrong checkout can never be mistaken for it.
+    The copy is materialized from the declared commit, not copied from the worktree.
     """
-    evidence.verify_pin(chronos_root)
+    head = evidence.verify_pin(chronos_root)
     tree = work / "engine"
-    tree.mkdir(parents=True, exist_ok=True)
-    # Tracked files only: untracked or ignored local files can never reach the engine copy.
-    tracked = subprocess.run(["git", "-C", str(chronos_root), "ls-files", "-z"], capture_output=True, check=True).stdout
-    for name in filter(None, tracked.decode("utf-8").split("\0")):
-        source = Path(chronos_root) / name
-        if source.is_file():
-            (tree / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source, tree / name)
+    _materialize_pin(Path(chronos_root), head, tree)
+    if not (tree / "apps" / "api" / "engine_service.py").is_file():
+        raise Trial("pinned tree has no engine service to run")
     # The service asks git for its commit: point it at the pin's own git dir, so it reports the real pinned head.
     git_dir = subprocess.run(["git", "-C", str(chronos_root), "rev-parse", "--absolute-git-dir"], capture_output=True,
-                             text=True, check=True).stdout.strip()
-    env = {**os.environ, "GIT_DIR": git_dir, "GIT_WORK_TREE": str(tree), "GIT_OPTIONAL_LOCKS": "0"}  # read-only for the pin
+                             text=True, check=True, env=evidence.git_env()).stdout.strip()
+    # Sanitized base environment first (no inherited repository selectors), then only
+    # the engine's intended Git overrides.
+    env = evidence.git_env(GIT_DIR=git_dir, GIT_WORK_TREE=str(tree))  # read-only for the pin
     variants = tree / "catalog" / "variants"
     shutil.rmtree(variants)
     variants.mkdir(parents=True)
@@ -248,11 +268,14 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     exporter.build_synthetic_selector_index(master, selector, as_of=AS_OF, chronos_root=chronos_root,
                                             register_path=register, artifact_root=art)
     sel = sqlite3.connect(selector)
-    sel.row_factory = sqlite3.Row
-    result["selector_row"] = dict(sel.execute("SELECT * FROM selector WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone())
-    result["projection"] = sel.execute("SELECT kind FROM projection").fetchone()[0]
-    result["synthetic_gate_passed"] = sel.execute(
-        "SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone()[0]
+    try:
+        sel.row_factory = sqlite3.Row
+        result["selector_row"] = dict(sel.execute("SELECT * FROM selector WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone())
+        result["projection"] = sel.execute("SELECT kind FROM projection").fetchone()[0]
+        result["synthetic_gate_passed"] = sel.execute(
+            "SELECT passed FROM synthetic_gate_result WHERE ca_id = ? AND market = 'AT'", (ca_id,)).fetchone()[0]
+    finally:
+        sel.close()
     if findings or not result["synthetic_gate_passed"]:
         return result
     # Handoff: the engine is given the record the SELECTOR ROW points at (its ca_id and market), read from the
@@ -260,11 +283,19 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     row = result["selector_row"]
     published = exporter.index_publish.load(out) / "variants" / row["market"] / f"{row['ca_id']}.json"
     record = json.loads(published.read_text())
+    published_digest = exporter.record_digest(record)
     result["handoff"] = {"selector_ca_id": row["ca_id"], "record_file": published.relative_to(out).as_posix(),
-                         "record_sha256_matches_verdict": exporter.record_digest(record) == verdict["record_sha256"],
+                         "record_sha256_matches_verdict": published_digest == verdict["record_sha256"],
+                         "published_record_sha256": published_digest,
                          "record_price_minor": record["offers"][0]["list_price_minor"],
                          "selector_price_minor": row["price_minor"]}
     record["verification_status"] = "verified"
+    # The verdict covers the published record; the engine receives that record plus
+    # exactly this one labelled flag. Record both digests so the distinction is explicit.
+    result["handoff"]["engine_record_sha256"] = exporter.record_digest(record)
+    result["handoff"]["engine_record_matches_published_except_status"] = (
+        exporter.record_digest({k: v for k, v in record.items() if k != "verification_status"}) == published_digest)
+    result["handoff"]["verdict_covers"] = "published record only (before verification_status is added for the engine)"
     # The pinned engine reads the register from its own tree; the throwaway copy gets the proposed one.
     with engine(chronos_root, [record], work) as port:
         tree = work / "engine"
@@ -286,17 +317,40 @@ def synthetic_control(chronos_root: Path, work: Path) -> dict:
     return result
 
 
+MANDATORY_CHECKS = (
+    "all_http_200",
+    "engine_used_the_selector_record",
+    "record_matches_verdict",
+    "engine_record_is_published_plus_verification_status",
+    "price_selector_equals_record",
+    "finance_depreciation_is_price_minus_resale",
+    "finance_operating_equals_scenario_total",
+    "more_km_costs_more",
+    "dearer_electricity_costs_more",
+    "report_is_conditional_not_verified",
+)
+
+
 def validate_control(result: dict) -> dict:
-    """Product-level checks on the control's engine output; a 200 alone proves nothing."""
+    """Product-level checks on the control's engine output; a 200 alone proves nothing.
+
+    HTTP statuses are judged first: on any failure every check is recorded False (the
+    failed steps and their bodies stay in the transcript) instead of raising KeyError
+    while reading success-only fields.
+    """
     steps, handoff = result["engine"], result["handoff"]
+    if not all(step["http"] == 200 for step in steps.values()):
+        return {name: False for name in MANDATORY_CHECKS}
     scenario = steps["scenario"]["body"]
     operating = steps["finance"]["body"]["finance"]["components"]["operating"]
     depreciation = steps["finance"]["body"]["finance"]["components"]["depreciation"]
     total = scenario["tco"]["total_5y_eur"]
     checks = {
-        "all_http_200": all(step["http"] == 200 for step in steps.values()),
+        "all_http_200": True,
         "engine_used_the_selector_record": scenario["variant_id"] == handoff["selector_ca_id"],
         "record_matches_verdict": handoff["record_sha256_matches_verdict"],
+        "engine_record_is_published_plus_verification_status":
+            bool(handoff.get("engine_record_matches_published_except_status")),
         "price_selector_equals_record": handoff["record_price_minor"] == handoff["selector_price_minor"],
         "finance_depreciation_is_price_minus_resale": depreciation == handoff["selector_price_minor"] - round(
             handoff["selector_price_minor"] * FINANCE_ASSUMPTIONS["residual_pct"] / 100),
@@ -306,6 +360,20 @@ def validate_control(result: dict) -> dict:
         "report_is_conditional_not_verified": steps["report"]["body"]["mode"] == "CONDITIONAL_SCENARIO",
     }
     return checks
+
+
+def control_failures(report: dict) -> list[str]:
+    """Acceptance failures for the synthetic control: gate findings, or an incomplete/false check set."""
+    control = report.get("synthetic_control") or {}
+    failures = []
+    checks = control.get("checks")
+    if not isinstance(checks, dict) or set(checks) != set(MANDATORY_CHECKS):
+        failures.append("control: incomplete engine checks")
+    else:
+        failures += [name for name, ok in checks.items() if not ok]
+    if control.get("gate_findings"):
+        failures.append("control: gate findings")
+    return failures
 
 
 LIST_PRICE_BASES = ("canonical_list_price", "uvp_gross", "uvp_incl_mwst", "oem_list_price_brutto_eur")  # gross, VAT-inclusive
@@ -319,8 +387,17 @@ def single_list_price(candidate: dict) -> tuple[float | None, str]:
         return None, f"inventory holds no {market} price observation (it holds: {sorted({o['market'] for o in candidate['observations_all_markets']}) or 'none'})"
     listed = [o for o in found if o["price_basis"] in LIST_PRICE_BASES and o["currency"] == "EUR"]
     if len(listed) != len(found):
-        return None, "a price observation is not a gross EUR list price: " + ", ".join(sorted({o["price_basis"] for o in found}))
-    values = {o["price_value"] for o in listed}
+        bases = sorted({o["price_basis"] if o["price_basis"] is not None else "<missing>" for o in found})
+        return None, "a price observation is not a gross EUR list price: " + ", ".join(bases)
+    values = set()
+    for o in listed:
+        try:
+            value = float(o["price_value"])
+        except (TypeError, ValueError):
+            return None, f"invalid price value {o['price_value']!r} for {market}"
+        if not math.isfinite(value) or value <= 0:
+            return None, f"invalid price value {o['price_value']!r} for {market}"
+        values.add(value)
     if len(values) != 1:
         return None, f"competing {market} list prices {sorted(values)}"
     return float(values.pop()), f"{len(listed)} agreeing observation(s), bases {sorted({o['price_basis'] for o in listed})}"
@@ -351,12 +428,27 @@ def estimate_journey(chronos_root: Path, work: Path, candidate: dict, *, country
             "body": body}
 
 
+def _same_file(a: Path, b: Path) -> bool:
+    """True when two paths name the same file: by identity (hard links, aliases) when
+    both exist, otherwise by resolved absolute path (case-normalized on Windows)."""
+    a, b = Path(a), Path(b)
+    if a.exists() and b.exists():
+        try:
+            if os.path.samefile(a, b):
+                return True
+        except OSError:
+            pass
+    return os.path.normcase(str(a.resolve())) == os.path.normcase(str(b.resolve()))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chronos-root", required=True, type=Path)
     parser.add_argument("--inventory", type=Path, default=Path(__file__).resolve().parents[1] / "data/inventory/carautopsy.db")
     parser.add_argument("--out", type=Path, default=None, help="write the full JSON transcript here")
     args = parser.parse_args(argv)
+    if args.out is not None and _same_file(args.out, args.inventory):
+        raise SystemExit(f"--out must not overwrite the input inventory: {args.out} is the same file as {args.inventory}")
     evidence.verify_pin(args.chronos_root)
     tmp = tempfile.mkdtemp(prefix="trident-")
     try:
@@ -381,10 +473,7 @@ def main(argv=None) -> int:
                                       "after": hashlib.sha256(Path(args.inventory).read_bytes()).hexdigest()}
     finally:
         rmtree(Path(tmp))
-    control = report["synthetic_control"]
-    failures = [name for name, ok in control.get("checks", {}).items() if not ok]
-    if control.get("gate_findings") or "checks" not in control:
-        failures.append("control: gate findings or no engine run")
+    failures = control_failures(report)
     if report["inventory_sha256"]["before"] != report["inventory_sha256"]["after"]:
         failures.append("inventory changed")
     if any(j.get("http") not in (200, None) for j in report["user_assumption_journeys"]):

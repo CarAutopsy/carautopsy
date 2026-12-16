@@ -99,7 +99,7 @@ class Export(unittest.TestCase):
         result = self.export()
         self.assertEqual(self.exported(), {good})
         self.assertEqual(len(result["excluded"]), 6)
-        self.assertNotIn(good, self.selector()[0] - {good})
+        self.assertIn(good, self.selector()[0])
 
     def everything(self):
         return b"".join(self.files().values())
@@ -365,11 +365,23 @@ class ArtifactRights(unittest.TestCase):
                 self.bound(ref)
 
     def test_a_narrower_assertion_is_allowed_and_update_cannot_widen_it(self):
+        # Rights backstop in isolation: widening past the artifact's rights must fail
+        # with the rights trigger's error specifically. The older immutability trigger
+        # (trg_sa_update, 0002) fires first on these columns, so drop it in this
+        # disposable fixture to prove the 0006 backstop independently; ordinary
+        # immutability is covered by the other immutability tests on fresh masters.
+        self.conn.execute("DROP TRIGGER trg_sa_update")
         self.artifact("t/ok.txt", "attribution", 0)
         assertion_id = self.bound("t/ok.txt", rights_status="restricted", local_only=1)
-        for column, value in (("rights_status", "open"), ("local_only", 0)):
-            with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact|immutable"):
-                self.conn.execute(f"UPDATE source_assertions SET {column} = ? WHERE assertion_id = ?", (value, assertion_id))
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact"):
+            self.conn.execute("UPDATE source_assertions SET rights_status = ? WHERE assertion_id = ?",
+                              ("open", assertion_id))
+        # Locality backstop in isolation: a local-only artifact admits only local-only
+        # assertions, and updating one to nonlocal must fail the same specific check.
+        self.artifact("t/local.txt", "open", 1)
+        local_id = self.bound("t/local.txt", rights_status="restricted", local_only=1)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact"):
+            self.conn.execute("UPDATE source_assertions SET local_only = 0 WHERE assertion_id = ?", (local_id,))
 
     def test_exporter_clamps_even_when_the_triggers_were_removed(self):
         self.artifact("t/x.txt", "restricted", 1)

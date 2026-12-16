@@ -27,7 +27,7 @@ import build_canonical_index as exporter  # noqa: E402
 import index_db  # noqa: E402
 
 PROPOSAL_NOTICE = "PROPOSED receipts. Not accepted until a reviewer other than the author adds them to the register."
-from chronos_gate import CHRONOS_HEAD, GATE_SHA256, EvidenceError, load_gate, verify_pin  # noqa: E402,F401
+from chronos_gate import CHRONOS_HEAD, GATE_SHA256, EvidenceError, git_env, load_gate, verify_pin  # noqa: E402,F401
 
 
 def _inside(root: Path, ref: str) -> Path:
@@ -106,7 +106,12 @@ def register_with(base_register: Path, entries: dict, target: Path, *, synthetic
     """
     base_register, target = Path(base_register).resolve(), Path(target).resolve()
     temp = Path(tempfile.gettempdir()).resolve()
+    # ``base_register`` lives in the CHRONOS checkout, whose root is parents[2]; this
+    # repository's own root is parents[1] of this file. Both checkouts are refused,
+    # whichever of them happens to sit under the temp directory.
+    repo_root = Path(__file__).resolve().parents[1]
     if (target == base_register or target.is_relative_to(base_register.parents[2])
+            or target.is_relative_to(repo_root)
             or not target.is_relative_to(temp)):
         raise EvidenceError("a synthetic or proposed register may only be written inside the repository-external "
                             "temporary directory, never inside the repository tree")
@@ -136,12 +141,16 @@ def issue_verdict(gate, master: Path, ca_id: str, market: str, *, chronos_root: 
     """
     conn = index_db.connect(master, readonly=True)
     try:
+        conn.execute("BEGIN")  # record + snapshot refs describe one master snapshot (exporter pattern)
         row = conn.execute("SELECT * FROM vehicle_config WHERE ca_id = ?", (ca_id,)).fetchone()
+        if row is None:
+            raise EvidenceError(f"no configuration {ca_id} in the master")
         record, reason = exporter._engine_record(conn, row, market, mode, local, as_of)
         snapshots = sorted(r[0] for r in conn.execute(
             "SELECT DISTINCT snapshot_sha256 FROM snapshot_refs WHERE ca_id = ? AND mapping_status = 'accepted'",
             (ca_id,)))
     finally:
+        conn.rollback()
         conn.close()
     if record is None:
         raise EvidenceError(f"no record to verify: {reason}")
