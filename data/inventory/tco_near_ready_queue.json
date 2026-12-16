@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 255,
+    "total_entries": 264,
     "by_market": {
-      "AT": 131,
-      "DE": 124
+      "AT": 132,
+      "DE": 132
     },
     "by_missing_count": {
-      "1": 127,
-      "2": 128
+      "1": 130,
+      "2": 134
     },
-    "one_field_away": 127,
-    "two_fields_away": 128
+    "one_field_away": 130,
+    "two_fields_away": 134
   },
   "at_near_ready": [
     {
@@ -2727,6 +2727,38 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -4542,6 +4574,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -6139,10 +6246,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -6171,25 +6278,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "eDrive40 250 kW (340 PS) AT",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -6199,29 +6306,29 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 9,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -6231,7 +6338,167 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 9,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
@@ -9575,6 +9842,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -11652,6 +11994,38 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "dacia.spring.expression-electric-45.bev",
       "make": "Dacia",
       "model": "Spring",
@@ -13412,10 +13786,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -13444,25 +13818,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "eDrive40 250 kW (340 PS) AT",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -13472,29 +13846,29 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 9,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -13504,7 +13878,167 @@
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 9,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
