@@ -41119,6 +41119,10 @@
         {
           "source_id": "R-INT-020:KIA_AT_EV6GT_ENTDECKEN",
           "reason": "RESOLVED: GT WLTP 450 km / 20.9 kWh/100km confirmed (Kia IT listino 08/2026, EU CoC F5E64-E12D11, Kia AT EV6 GT page); 424 km is the stale pre-facelift legal footer."
+        },
+        {
+          "source_id": "R-INT-022:KIA_DE_EV6GT_PREISLISTE_20260608",
+          "reason": "LOCKED (owner 2026-12-16): electric_peak_power_kw 478 kW (650 PS) as homologated on EU CoC F5E64-E12D11 and Kia IT/AT. Note: Kia DE Preisliste Stand 2026-06-08 lists 448 kW (609 PS) with 478 kW under Launch Control; 448 kW kept as note only, not a spec field. config_id/variant label keep legacy '448'."
         }
       ],
       "evidence_flags": [
