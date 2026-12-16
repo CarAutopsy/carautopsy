@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1011, 'TCO_READY_AT': 9, 'TCO_READY_AT_AND_DE': 7, 'TCO_READY_DE': 92}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 103, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1009, 'TCO_READY_AT': 9, 'TCO_READY_AT_AND_DE': 7, 'TCO_READY_DE': 94}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 105, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -30,6 +30,8 @@ Total configurations evaluated: **1316**
 | `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
 | `jaecoo.5.bev.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev3.58-3-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
@@ -47,5 +49,3 @@ Total configurations evaluated: **1316**
 | `kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
