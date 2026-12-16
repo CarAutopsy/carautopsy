@@ -23,7 +23,7 @@ TESTS: test_rosetta_policy 35 passed
 REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16
 
 OUTPUT_SHA256:
-dach007_readiness_projection.json: f1b5325ba485bb94c64ce2bd9c467e0bf777f2714926bf24b9cebed0ab950d5b
+dach007_readiness_projection.json: 97fffd93423fd530035f1601f5a3cdf02768e573da9eac0a2671d283a478f208
 policy_reconciliation.json: d3a54da999f9b53cd45b43e5461f72ef9a09ec2c7589ddb05af4ce9e1c612a7e
 configuration_readiness.jsonl: cfa5a10af8a3c8ee023eda9fff81d2be78903a00b770724f0a0ed542d7a5d21c
 unresolved_fields.jsonl: 5f0bcf46ffcd88bc876bfbba195c88848c7801ef45394dac32927ed6e3454d77

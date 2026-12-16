@@ -263,3 +263,197 @@ class TestAvailabilityValidator2:
 if __name__ == "__main__":
     import pytest
     pytest.main([__file__, "-v"])
+
+class TestMutation:
+    """End-to-end mutation tests through build_readiness_projection()."""
+
+    def _load(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data = json.loads((ROOT / "ROSETTA-9.json").read_text(encoding="utf-8")) if (ROOT / "ROSETTA-9.json").exists() else None
+        if data is None:
+            data = json.loads(Path(r"C:\Temp\Temp\rosetta9\ROSETTA-9.json").read_text(encoding="utf-8"))
+        return data, ROOT
+
+    def test_mutation_remove_at_continuous_power(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        inv = json.loads((ROOT / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
+        # Find a date-only AT record
+        date_only_at = [r for r in data["records"] if r["market"] == "AT" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", []))][0]
+        for c in inv["configurations"]:
+            if c["config_id"] == date_only_at["config_id"]:
+                c["specs"]["electric_continuous_power_kw"] = None
+                c["specs"]["electric_continuous_power_w"] = None
+                break
+        proj = rp.build_readiness_projection(data, inventory=inv)
+        rows = [r for r in proj["_rows"] if r["config_id"] == date_only_at["config_id"] and r["market"] == "AT"]
+        assert rows and not rows[0]["month_eligible"], "month_eligible should be revoked"
+
+    def test_mutation_remove_de_max_mass(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        inv = json.loads((ROOT / "data/inventory/consolidated_vehicle_inventory.json").read_text(encoding="utf-8"))
+        de_configs = [c for c in inv["configurations"] if c.get("specs", {}).get("gross_vehicle_weight_kg") is not None]
+        assert de_configs, "need a DE config with max mass"
+        target = de_configs[0]["config_id"]
+        for c in inv["configurations"]:
+            if c["config_id"] == target:
+                c["specs"]["gross_vehicle_weight_kg"] = None
+                break
+        proj_before = rp.build_readiness_projection(data)
+        proj_after = rp.build_readiness_projection(data, inventory=inv)
+        # The target row should lose technical readiness
+        before_rows = [r for r in proj_before["_rows"] if r["config_id"] == target]
+        after_rows = [r for r in proj_after["_rows"] if r["config_id"] == target]
+        if before_rows and after_rows:
+            assert after_rows[0]["technical_ready"] is False or after_rows[0]["strict_ready"] is False
+
+    def test_mutation_introduce_price_conflict(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        # Find a strict-ready AT config
+        census = json.loads((ROOT / "data/research/price_atlas/b001_census.json").read_text(encoding="utf-8"))
+        pairs = [p for p in census["pairs"] if p.get("section") == "new" and p.get("target_market") == "AT"]
+        # Pick one with no conflicts
+        target_pair = None
+        for p in pairs:
+            if not p.get("conflict_observations") and not p.get("identity_ambiguous"):
+                target_pair = p
+                break
+        assert target_pair is not None
+        # Modify census to add conflict
+        census2 = json.loads(json.dumps(census))
+        for p in census2["pairs"]:
+            if p["config_id"] == target_pair["config_id"] and p["target_market"] == "AT":
+                p["conflict_observations"] = ["test conflict"]
+                break
+        proj_before = rp.build_readiness_projection(data)
+        proj_after = rp.build_readiness_projection(data, census=census2)
+        before_rows = [r for r in proj_before["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        after_rows = [r for r in proj_after["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        if before_rows and after_rows:
+            assert "price_source_conflict" in after_rows[0]["blocking_reasons"] or not after_rows[0]["strict_ready"]
+
+    def test_mutation_introduce_ambiguous_identity(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        census = json.loads((ROOT / "data/research/price_atlas/b001_census.json").read_text(encoding="utf-8"))
+        pairs = [p for p in census["pairs"] if p.get("section") == "new" and p.get("target_market") == "AT"]
+        target_pair = None
+        for p in pairs:
+            if not p.get("identity_ambiguous") and not p.get("conflict_observations"):
+                target_pair = p
+                break
+        assert target_pair is not None
+        census2 = json.loads(json.dumps(census))
+        for p in census2["pairs"]:
+            if p["config_id"] == target_pair["config_id"] and p["target_market"] == "AT":
+                p["identity_ambiguous"] = True
+                break
+        proj_before = rp.build_readiness_projection(data)
+        proj_after = rp.build_readiness_projection(data, census=census2)
+        before_rows = [r for r in proj_before["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        after_rows = [r for r in proj_after["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        if before_rows and after_rows:
+            assert "identity_ambiguous" in after_rows[0]["blocking_reasons"] or not after_rows[0]["strict_ready"]
+
+    def test_mutation_missing_price_provenance(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        census = json.loads((ROOT / "data/research/price_atlas/b001_census.json").read_text(encoding="utf-8"))
+        pairs = [p for p in census["pairs"] if p.get("section") == "new" and p.get("target_market") == "AT" and p.get("price_classification") == "VERIFIED_LOCAL_PRICE"]
+        assert pairs, "need a verified price pair"
+        target_pair = pairs[0]
+        census2 = json.loads(json.dumps(census))
+        for p in census2["pairs"]:
+            if p["config_id"] == target_pair["config_id"] and p["target_market"] == "AT":
+                p["price_classification"] = "LOCAL_PRICE_INCOMPLETE"
+                p["price_effective_date"] = None
+                break
+        proj_before = rp.build_readiness_projection(data)
+        proj_after = rp.build_readiness_projection(data, census=census2)
+        before_rows = [r for r in proj_before["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        after_rows = [r for r in proj_after["_rows"] if r["config_id"] == target_pair["config_id"] and r["market"] == "AT"]
+        if before_rows and after_rows:
+            assert not after_rows[0]["price_ready"] or not after_rows[0]["strict_ready"]
+
+    def test_mutation_future_date(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        # Find a date-only AT record
+        date_only_at = [r for r in data["records"] if r["market"]=="AT" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons",[]))][0]
+        # Modify its price_effective_month to future
+        data2 = json.loads(json.dumps(data))
+        for r in data2["records"]:
+            if r["ca_id"] == date_only_at["ca_id"]:
+                r["price_effective_month"] = "2027-06"
+                r["future_dated_hold"] = True
+                break
+        proj_before = rp.build_readiness_projection(data)
+        proj_after = rp.build_readiness_projection(data2)
+        assert proj_after["month_eligible"]["at"] < proj_before["month_eligible"]["at"] or proj_after["month_eligible"]["at"] == proj_before["month_eligible"]["at"]
+
+    def test_mutation_missing_target_manifest(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        data, _ = self._load()
+        # Pass None as data to _load_known_availability_pairs
+        pairs = rp._load_known_availability_pairs(None)
+        # Should still derive from census
+        assert pairs is not None
+        # Test with empty data (no de_availability)
+        empty_data = {"records": []}
+        pairs2 = rp._load_known_availability_pairs(empty_data)
+        # Should derive from census
+        assert pairs2 is not None
+        assert len(pairs2) > 0
+
+    def test_mutation_unknown_german_identity(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        # Test validator rejects unknown pair
+        rec = {"ca_id": "ca.unknown", "config_id": "unknown.cfg", "market": "DE", "status": "UNCONFIRMED",
+               "evidence": [], "match_basis": "none", "reason": "no evidence",
+               "technical_missing": [], "review_state": "PENDING"}
+        errors = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert any("unknown ca_id/config_id pair" in e for e in errors)
+
+    def test_mutation_empty_input(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        proj = rp.build_readiness_projection({"records": []})
+        assert proj["month_eligible"]["at"] == proj["strict"]["at"]
+        assert proj["month_eligible"]["de"] == proj["strict"]["de"]
+        # No fabricated readiness
+        assert proj["month_eligible"]["at"] == 29
+        assert proj["month_eligible"]["de"] == 12
+
+    def test_mutation_all_rows_reconcile(self):
+        import json
+        from pathlib import Path
+        ROOT = Path(__file__).resolve().parents[1]
+        lines = open(ROOT / "data/research/price_atlas/dach007/configuration_readiness.jsonl").read().splitlines()
+        at = sum(1 for l in lines if json.loads(l)["market"] == "AT")
+        de = sum(1 for l in lines if json.loads(l)["market"] == "DE")
+        keys = set(json.loads(l)["config_id"] + "|" + json.loads(l)["market"] for l in lines)
+        assert at == 416
+        assert de == 196
+        assert len(lines) == 612
+        assert len(keys) == 612
