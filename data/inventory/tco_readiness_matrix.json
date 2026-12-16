@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1009,
-    "TCO_READY_AT": 9,
-    "TCO_READY_AT_AND_DE": 7,
-    "TCO_READY_DE": 94
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1004,
+    "TCO_READY_AT": 8,
+    "TCO_READY_AT_AND_DE": 9,
+    "TCO_READY_DE": 98
   },
   "tco_ready_by_powertrain": {
-    "BEV": 105,
+    "BEV": 110,
     "HEV": 4,
     "ICE": 1
   },
@@ -3202,16 +3202,13 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -3403,13 +3400,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3492,19 +3487,16 @@
       "variant": "Comfort (RWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
@@ -3513,19 +3505,16 @@
       "variant": "Design (AWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
@@ -3534,19 +3523,16 @@
       "variant": "Excellence (AWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "byd.shark-dmo.standard.phev",
@@ -3579,17 +3565,14 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "chery.tiggo-4.hybrid-comfort-unique.hev",
@@ -27498,14 +27481,12 @@
       "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
@@ -27537,14 +27518,12 @@
       "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",

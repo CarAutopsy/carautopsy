@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 278,
+    "total_entries": 271,
     "by_market": {
-      "AT": 125,
-      "DE": 153
+      "AT": 124,
+      "DE": 147
     },
     "by_missing_count": {
-      "1": 146,
-      "2": 132
+      "1": 142,
+      "2": 129
     },
-    "one_field_away": 146,
-    "two_fields_away": 132
+    "one_field_away": 142,
+    "two_fields_away": 129
   },
   "at_near_ready": [
     {
@@ -1375,31 +1375,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.atto-2.standard.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "byd.atto-3.ev-design.bev",
       "make": "BYD",
       "model": "Atto 3",
@@ -1446,6 +1421,31 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "make": "BYD",
+      "model": "Tang",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 28,
       "research_priority": "P1"
     },
@@ -3338,38 +3338,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.tang.standard.bev",
-      "make": "BYD",
-      "model": "Tang",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
       "make": "XPeng",
       "model": "G6",
@@ -4385,31 +4353,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
       "make": "Kia",
       "model": "EV4",
@@ -4439,31 +4382,6 @@
       "make": "Kia",
       "model": "EV4",
       "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -5510,6 +5428,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "byd.atto-2.standard.bev",
+      "make": "BYD",
+      "model": "Atto 2",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "byd.atto-3.ev-design.bev",
       "make": "BYD",
       "model": "Atto 3",
@@ -5585,6 +5528,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Comfort (RWD 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
       "make": "BYD",
       "model": "Seal",
@@ -5628,106 +5596,6 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.tang.standard.bev",
-      "make": "BYD",
-      "model": "Tang",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -7475,70 +7343,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 25,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.atto-2.standard.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
       "research_priority": "P2"
     },
     {
@@ -9253,31 +9057,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.atto-2.standard.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "byd.atto-3.ev-design.bev",
       "make": "BYD",
       "model": "Atto 3",
@@ -9324,6 +9103,31 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "make": "BYD",
+      "model": "Tang",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 28,
       "research_priority": "P1"
     },
@@ -10053,31 +9857,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
       "make": "Kia",
       "model": "EV4",
@@ -10107,31 +9886,6 @@
       "make": "Kia",
       "model": "EV4",
       "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "TCO_READY_AT",
@@ -11178,6 +10932,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "byd.atto-2.standard.bev",
+      "make": "BYD",
+      "model": "Atto 2",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "byd.atto-3.ev-design.bev",
       "make": "BYD",
       "model": "Atto 3",
@@ -11253,6 +11032,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Comfort (RWD 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
       "make": "BYD",
       "model": "Seal",
@@ -11296,106 +11100,6 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.tang.standard.bev",
-      "make": "BYD",
-      "model": "Tang",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -13466,38 +13170,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.tang.standard.bev",
-      "make": "BYD",
-      "model": "Tang",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
       "make": "XPeng",
       "model": "G6",
@@ -15351,70 +15023,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 25,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.atto-2.standard.bev",
-      "make": "BYD",
-      "model": "Atto 2",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
       "research_priority": "P2"
     },
     {

@@ -351,7 +351,7 @@
       "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 14.7,
       "consumption_basis": "wltp_combined",
       "list_price_eur": 39590.0,
@@ -379,7 +379,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "R-INT-057:BYD_KIA_DE_2026"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -392,7 +393,7 @@
       "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 16.9,
       "consumption_basis": "wltp_combined",
       "list_price_eur": 45590.0,
@@ -421,7 +422,8 @@
       },
       "source_ids": [
         "R-INT-025:KIA_AT_EV5_PRICELIST",
-        "R-INT-026:KIA_AT_EV5_PRICELIST"
+        "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "R-INT-057:BYD_KIA_DE_2026"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -505,7 +507,8 @@
       },
       "source_ids": [
         "148:NX-148-9",
-        "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        "R-INT-029:BYD_AT_ATTO2_FOLDER",
+        "R-INT-057:BYD_KIA_DE_2026"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },

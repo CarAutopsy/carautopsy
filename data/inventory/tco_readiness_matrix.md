@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1009, 'TCO_READY_AT': 9, 'TCO_READY_AT_AND_DE': 7, 'TCO_READY_DE': 94}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 105, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1004, 'TCO_READY_AT': 8, 'TCO_READY_AT_AND_DE': 9, 'TCO_READY_DE': 98}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 110, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -22,8 +22,13 @@ Total configurations evaluated: **1316**
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, at_own_weight_kg | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `byd.tang.standard.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
@@ -43,9 +48,4 @@ Total configurations evaluated: **1316**
 | `kia.ev3.81-4-kwh-gt-line.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
