@@ -92776,16 +92776,33 @@
           "source_ids": [
             "NEXUS #159"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://webkiosk.suzuki.at/document/download/70907951/acd0f-73763-80b51-db734-cfae0-97856-10dc1-05642",
+          "source_id": "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
+          "note": "Suzuki AT e VITARA 61 kWh 2WD shine €36,590.",
+          "source_ids": [
+            "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
+          ]
         }
       ],
       "provenance": [
-        "159:NX-159-1"
+        "159:NX-159-1",
+        "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_053"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -92852,16 +92869,33 @@
           "source_ids": [
             "NEXUS #159"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://webkiosk.suzuki.at/document/download/70907951/acd0f-73763-80b51-db734-cfae0-97856-10dc1-05642",
+          "source_id": "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
+          "note": "Suzuki AT e VITARA 61 kWh ALLGRIP-e shine €39,990.",
+          "source_ids": [
+            "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
+          ]
         }
       ],
       "provenance": [
-        "159:NX-159-2"
+        "159:NX-159-2",
+        "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_053"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
