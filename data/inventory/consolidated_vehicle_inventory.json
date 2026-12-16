@@ -109125,21 +109125,23 @@
         "battery_usable_kwh": 84.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 582.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2495.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_RWD_AT_DE",
         "system_power_kw": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
         "wltp_range_km": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "wltp_consumption_kwh_100km": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+        "gross_vehicle_weight_kg": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
       },
       "spec_assertions": [
         {
@@ -109177,6 +109179,18 @@
           "value": 56.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.9,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2495.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
         }
       ],
       "conflicts": [],
@@ -109199,7 +109213,8 @@
       "provenance": [
         "R-INT-018:EU_COC_ASTRA_EV6",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS"
+        "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
+        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -109208,11 +109223,16 @@
         {
           "source_id": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
           "reason": "New Air Plus row. Consumption, GVW, weights left NULL: no public Air Plus source; not copied from Air/GT-Line. Continuous power from same motor/battery (Kia IT listino + CoC F5E22-E11B11)."
+        },
+        {
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+          "reason": "Powertrain+wheel binding (same precedent as Air/GT-Line AT rows): Kia DE Preisliste Stand 2026-06-08 gives per-powertrain zulaessiges Gesamtgewicht 2495 kg and 19in consumption 15.9; Air Plus is 19in standard in AT (AT MY27 Preisliste). Air Plus is not named in the DE list. EG-Leergewicht/at_own_weight_kg NOT filled (no -75 kg derivation). https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_019",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_021"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -109241,21 +109261,23 @@
         "battery_usable_kwh": 84.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 546.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2600.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
         "battery_usable_kwh": "NEXUS-329:KIA_EV6_CVPE_AIR_84KWH_AWD_AT_DE",
         "system_power_kw": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
         "wltp_range_km": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "wltp_consumption_kwh_100km": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+        "gross_vehicle_weight_kg": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
       },
       "spec_assertions": [
         {
@@ -109293,6 +109315,18 @@
           "value": 81.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2600.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
         }
       ],
       "conflicts": [],
@@ -109315,7 +109349,8 @@
       "provenance": [
         "R-INT-018:EU_COC_ASTRA_EV6",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS"
+        "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
+        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -109328,11 +109363,16 @@
         {
           "source_id": "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
           "reason": "AT system 240 kW vs peak 239 kW (DE) kept in separate fields."
+        },
+        {
+          "source_id": "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+          "reason": "Powertrain+wheel binding (same precedent as Air/GT-Line AT rows): Kia DE Preisliste Stand 2026-06-08 gives per-powertrain zulaessiges Gesamtgewicht 2600 kg and 19in consumption 17.0; Air Plus is 19in standard in AT (AT MY27 Preisliste). Air Plus is not named in the DE list. EG-Leergewicht/at_own_weight_kg NOT filled (no -75 kg derivation). https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV6_Pricelist.pdf"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_019",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_021"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
