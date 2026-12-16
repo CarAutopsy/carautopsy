@@ -22,6 +22,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts")]
 
+import index_db  # noqa: E402
 import rosetta_master_load as loader  # noqa: E402
 import shadow_gateway, shadow_pack  # noqa: E402
 import test_shadow  # noqa: E402  (stub engine; its module-level setUpModule does not run here)
@@ -36,6 +37,7 @@ def setUpModule():
     raw = loader.INVENTORY.read_bytes()
     rows = loader.build_rows(json.loads(raw.decode("utf-8")), hashlib.sha256(raw).hexdigest())
     MASTER = TMP / "carautopsy_master.sqlite3"
+    index_db.provision_issuer_authority(MASTER, scope="isolated_test")
     loader.load_master(rows, MASTER)
     test_shadow.STUB["mode"] = "ok"
     ROSETTA = shadow_gateway.RosettaGateway("http://127.0.0.1:1", csv_path=loader.CSV_PATH, master=MASTER,
@@ -224,11 +226,12 @@ class UsedDayPrecisePriceIsNoSelectorPrice(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix="rosetta-used-test-"))
         rows = loader.build_rows(cls.INVENTORY, "ab" * 32)
+        cls.master = cls.tmp / "carautopsy_master.sqlite3"
+        index_db.provision_issuer_authority(cls.master, scope="isolated_test")
+        loader.load_master(rows, cls.master)
         cls.row = rows[0]
         cls.csv = cls.tmp / "rosetta_cars.csv"
         cls.csv.write_text(loader.csv_text(rows), encoding="utf-8", newline="\n")
-        cls.master = cls.tmp / "carautopsy_master.sqlite3"
-        loader.load_master(rows, cls.master)
         cls.selector = cls.tmp / "rosetta_selector.sqlite3"
         cls.gateway = shadow_gateway.RosettaGateway("http://127.0.0.1:1", csv_path=cls.csv, master=cls.master,
                                                     selector=cls.selector, expected_commit="stub")

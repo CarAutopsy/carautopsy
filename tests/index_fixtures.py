@@ -32,6 +32,7 @@ def insert(conn, table, **values):
 def master(directory) -> Path:
     path = Path(directory) / "master.sqlite3"
     index_db.migrate(path)
+    index_db.provision_issuer_authority(path, scope="isolated_test")
     return path
 
 

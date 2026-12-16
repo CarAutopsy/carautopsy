@@ -12,10 +12,12 @@ listed too, in a separate ``used`` section of the CSV; every other car is
 ``new``. A used car's price stays a historical price with its stated date and
 never becomes a current list price.
 
-The ca_id is a stable function of the inventory ``config_id`` (SHA-256 prefix), so
-a reload of the same input issues the same ids. This is a deliberate deviation
-from the purely sequential issuance documented in docs/index/BOUNDARIES.md; the
-inventory id is the only key the ledger itself guarantees to be permanent.
+Identity (OPERATION FINGERPRINT, R-IDENTITY-002): existing configurations resolve to
+their grandfathered or previously bound ``ca_id`` from the permanent registry
+(``data/master/ca_id_registry.jsonl`` and ``ca_identity_bindings``); genuinely new
+configurations receive a sequential ``ca.v2.<12-dec>`` identity minted exclusively
+through ``index_db.mint`` on the designated issuer. Configurations never receive
+a newly minted identity by hashing ``config_id``.
 
 A reload is not a skip. An id already in the master is compared with the ledger:
 a changed value becomes a new selected assertion (the old one stays as history)
@@ -48,6 +50,7 @@ INVENTORY = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
 MASTER_DIR = ROOT / "data" / "master"
 CSV_PATH = MASTER_DIR / "rosetta_cars.csv"
 MASTER_PATH = MASTER_DIR / "carautopsy_master.sqlite3"
+DEFAULT_REGISTRY = MASTER_DIR / "ca_id_registry.jsonl"
 
 # The three non-current states: listed in the CSV's "used" section. Every other state
 # (absent, not_offered_in_AT, price_outdated, quarantined) is "new"; its reason is exported beside it.
@@ -126,9 +129,56 @@ def number(value) -> str:
     return f"{as_float:.3f}".rstrip("0").rstrip(".")
 
 
-def ca_id_for(config_id: str) -> str:
-    """Permanent, deterministic id for an inventory configuration."""
-    return "ca." + hashlib.sha256(config_id.encode("utf-8")).hexdigest()[:12]
+def _load_registry_lookup(
+    registry_path: Path | None,
+    master: Path | None,
+) -> tuple[dict[str, str], set[str], set[str]]:
+    """Load active config_id -> ca_id mappings, reserved config_ids, and non-active ca_ids."""
+    active_by_config: dict[str, str] = {}
+    config_by_ca: dict[str, str] = {}
+    reserved_configs: set[str] = set()
+    non_active_ids: set[str] = set()
+
+    if registry_path is not None and Path(registry_path).exists():
+        for entry in index_db._parse_registry_jsonl_rows(Path(registry_path)):
+            ca_id = entry["ca_id"]
+            origin = entry["origin"]
+            init_cfg = entry.get("initial_config_id")
+            cur_cfg = entry.get("current_config_id")
+            if origin in index_db.RESERVED_OR_RETIRED_CONFIG_ORIGINS and init_cfg:
+                reserved_configs.add(init_cfg)
+            if origin not in index_db.ACTIVE_ISSUANCE_ORIGINS or entry.get("status") != "active":
+                non_active_ids.add(ca_id)
+            elif cur_cfg:
+                active_by_config[cur_cfg] = ca_id
+                config_by_ca[ca_id] = cur_cfg
+
+    if master is not None and Path(master).exists():
+        conn = index_db.connect(Path(master), readonly=True)
+        try:
+            if index_db._has_fingerprint_schema(conn):
+                for row in conn.execute("SELECT ca_id, origin, initial_config_id FROM ca_issuance").fetchall():
+                    if row["origin"] in index_db.RESERVED_OR_RETIRED_CONFIG_ORIGINS and row["initial_config_id"]:
+                        reserved_configs.add(row["initial_config_id"])
+                    if row["origin"] not in index_db.ACTIVE_ISSUANCE_ORIGINS:
+                        non_active_ids.add(row["ca_id"])
+                for row in conn.execute(
+                    "SELECT ca_id, config_id FROM ca_identity_bindings WHERE binding_status = 'active'"
+                ).fetchall():
+                    ca_id, cfg = row["ca_id"], row["config_id"]
+                    if cfg in active_by_config and active_by_config[cfg] != ca_id:
+                        raise index_db.MasterError(
+                            f"ambiguous config_id mapping for {cfg}: {active_by_config[cfg]} vs {ca_id}"
+                        )
+                    old_cfg = config_by_ca.get(ca_id)
+                    if old_cfg and old_cfg != cfg:
+                        active_by_config.pop(old_cfg, None)
+                    active_by_config[cfg] = ca_id
+                    config_by_ca[ca_id] = cfg
+        finally:
+            conn.close()
+
+    return active_by_config, reserved_configs, non_active_ids
 
 
 def drivetrain(record) -> str | None:
@@ -210,20 +260,32 @@ def section_for(record) -> str:
 
 
 # ------------------------------------------------------------------ rows
-def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
-    """One deterministic row per selected configuration, sorted by ca_id."""
+def build_rows(
+    inventory: dict,
+    snapshot_sha256: str = "",
+    *,
+    registry_path: Path | None = DEFAULT_REGISTRY,
+    master: Path | None = None,
+) -> list[dict]:
+    """One deterministic row per selected configuration, resolving known permanent ca_ids."""
+    active_by_config, reserved_configs, _ = _load_registry_lookup(registry_path, master)
     rows = []
     for record in sorted(inventory.get("configurations") or [], key=lambda item: item["config_id"]):
         if not selection(record):
             continue
+        cid = record["config_id"]
+        if cid in reserved_configs:
+            raise index_db.MasterError(
+                f"configuration matches a retired or legacy-reserved entry and cannot be loaded: {cid}"
+            )
         specs = record.get("specs") or {}
         confidence = record.get("spec_confidence") or {}
         provenance = record.get("spec_provenance") or {}
         identity_label = str(record.get("confidence") or UNLABELLED)
         stated_drive = drivetrain(record)
         row = {
-            "config_id": record["config_id"],
-            "ca_id": ca_id_for(record["config_id"]),
+            "config_id": cid,
+            "ca_id": active_by_config.get(cid, ""),
             "make": record.get("make") or "",
             "make_label": identity_label,
             "model": record.get("model") or "",
@@ -281,7 +343,7 @@ def build_rows(inventory: dict, snapshot_sha256: str = "") -> list[dict]:
         row["blocked_reason"] = ("" if stated_drive
                                  else "no stated drivetrain (schema requires RWD/FWD/AWD)")
         rows.append(row)
-    rows.sort(key=lambda item: item["ca_id"])
+    rows.sort(key=lambda item: (item["ca_id"] == "", item["ca_id"], item["config_id"]))
     return rows
 
 
@@ -460,11 +522,8 @@ def _master_state(conn) -> dict[str, dict]:
     return state
 
 
-def _insert_row(conn, row, high_water: int) -> tuple[int, int]:
-    """Issue the id and write the projection, the assertions and the offers."""
-    high_water += 1
-    conn.execute("INSERT INTO ca_issuance (seq, ca_id, origin) VALUES (?, ?, 'minted')",
-                 (high_water, row["ca_id"]))
+def _insert_row(conn, row) -> int:
+    """Write the projection, the assertions and the offers for a durably issued ca_id."""
     projection = _projection(row)
     # Fields the ledger does not state get the schema's explicit unknown marker,
     # never an invented or borrowed value.
@@ -497,7 +556,7 @@ def _insert_row(conn, row, high_water: int) -> tuple[int, int]:
             price = row[f"{market.lower()}_price"]
             if price is not None and not _offer(conn, row, market, price):
                 offers_without_day += 1
-    return high_water, offers_without_day
+    return offers_without_day
 
 
 def _active(offer) -> bool:
@@ -644,31 +703,118 @@ def _retire_left_selection(conn, state: dict[str, dict], current: set[str]) -> i
     return retired
 
 
-def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
-    """Load the selection into the v2.1 master: new ids, changed values, retired cars.
+def _resolve_or_mint_row_identity(
+    conn,
+    master: Path,
+    row: dict,
+    *,
+    registry_path: Path | None,
+    export_registry: bool,
+) -> str:
+    """Resolve an existing permanent identity or mint a new ca.v2.<12-dec> via index_db."""
+    cid = row["config_id"]
+    supplied = str(row.get("ca_id") or "")
+    if supplied.startswith("ca.tmp."):
+        raise index_db.MasterError(f"temporary ca.tmp.* identifier rejected by production loader: {supplied}")
 
-    An id already in the master is never reissued and never renumbered. Its values are
-    compared with the ledger; a difference is written as a new selected assertion plus the
-    projection row, and a car that left the selection is retired, never deleted.
+    if supplied:
+        ca_rec = index_db.resolve_identifier(conn, supplied)
+        if ca_rec is not None:
+            if ca_rec["origin"] not in index_db.ACTIVE_ISSUANCE_ORIGINS:
+                raise index_db.MasterError(
+                    f"refusing {ca_rec['origin']} ca_id {supplied} for configuration {cid}"
+                )
+            if ca_rec["active_config_id"] is not None and ca_rec["active_config_id"] != cid:
+                raise index_db.MasterError(
+                    f"ambiguous ca_id {supplied}: bound to {ca_rec['active_config_id']}, not {cid}"
+                )
+
+    resolved = index_db.resolve_identifier(conn, cid)
+    if resolved is not None:
+        if resolved["origin"] not in index_db.ACTIVE_ISSUANCE_ORIGINS:
+            raise index_db.MasterError(
+                f"configuration {cid} resolved to non-active origin {resolved['origin']}"
+            )
+        if supplied and supplied != resolved["ca_id"]:
+            raise index_db.MasterError(
+                f"unauthorized ca_id change for {cid}: {supplied} != {resolved['ca_id']}"
+            )
+        row["ca_id"] = resolved["ca_id"]
+        return resolved["ca_id"]
+
+    if supplied:
+        raise index_db.MasterError(
+            f"unissued or unauthorized ca_id {supplied} supplied for unbound configuration {cid}"
+        )
+
+    minted = index_db.mint(
+        master,
+        config_id=cid,
+        authorized_by="rosetta_master_load",
+        evidence_ref=f"inventory:{row['inventory_snapshot_sha256'][:12]}:{cid}",
+        registry_path=Path(registry_path) if (export_registry and registry_path is not None) else None,
+    )
+    row["ca_id"] = minted
+    return minted
+
+
+def load_master(
+    rows: list[dict],
+    master: Path = MASTER_PATH,
+    *,
+    registry_path: Path | None = DEFAULT_REGISTRY,
+    export_registry: bool = False,
+) -> dict:
+    """Load the selection into the v2.1 master: resolve permanent ids, mint new ones via index_db, update and retire.
+
+    Existing configurations always resolve to their permanent ``ca_id``; newly
+    introduced configurations mint ``ca.v2.<12-dec>`` exclusively through the
+    authorized issuer. Direct SQL writes to ``ca_issuance`` and SHA-256 minting
+    are prohibited.
     """
     master = Path(master)
     index_db.migrate(master)
+    index_db.verify_issuer_authority(master)
+
+    conn = index_db.connect(master)
+    seeded_initial = False
+    try:
+        index_db._assert_production_master(conn)
+        halted = index_db._issuance_halt_reason(conn)
+        if halted:
+            raise index_db.MasterError(f"issuance halted pending manual recovery: {halted}")
+        empty_issuance = index_db.high_water(conn) == 0
+    finally:
+        conn.close()
+
+    if empty_issuance and registry_path is not None and Path(registry_path).exists():
+        index_db.seed_from_registry(master, Path(registry_path))
+        seeded_initial = True
+
     conn = index_db.connect(master)
     stats = {"rows": len(rows), "loaded": 0, "already_loaded": 0, "blocked": 0,
              "unchanged": 0, "updated": 0, "updated_fields": {}, "retired": 0,
-             "inactive": 0, "identity_locked": 0, "offers_without_stated_day": 0}
-    high_water = index_db.high_water(conn)
+             "inactive": 0, "identity_locked": 0, "offers_without_stated_day": 0,
+             "seeded_initial": seeded_initial}
     try:
+        index_db._assert_production_master(conn)
         state = _master_state(conn)
         for row in rows:
             # The v2.1 schema needs a drivetrain on every configuration; never invent one.
             if row["blocked_reason"]:
                 stats["blocked"] += 1
                 continue
-            item = state.get(row["ca_id"])
+            ca_id = _resolve_or_mint_row_identity(
+                conn,
+                master,
+                row,
+                registry_path=registry_path,
+                export_registry=export_registry,
+            )
+            item = state.get(ca_id)
             if item is None:
                 with index_db.transaction(conn):
-                    high_water, without_day = _insert_row(conn, row, high_water)
+                    without_day = _insert_row(conn, row)
                 stats["loaded"] += 1
                 stats["offers_without_stated_day"] += without_day
                 continue
@@ -687,15 +833,13 @@ def load_master(rows: list[dict], master: Path = MASTER_PATH) -> dict:
             stats["updated"] += 1
             for column in changed:
                 stats["updated_fields"][column] = stats["updated_fields"].get(column, 0) + 1
-        stats["retired"] = _retire_left_selection(conn, state, {row["ca_id"] for row in rows})
+        stats["retired"] = _retire_left_selection(conn, state, {row["ca_id"] for row in rows if row.get("ca_id")})
+        stats["high_water"] = index_db.high_water(conn)
     finally:
         conn.close()
-    if high_water > index_db._logged_high_water(master):
-        # The sidecar log must cover every issued number, or a later mint could reuse one.
-        # An unchanged mark is not appended again.
-        index_db._log_high_water(master, high_water)
-    stats["high_water"] = high_water
     return stats
+
+
 # ------------------------------------------------------------------ report
 def gap_report(rows: list[dict], stats: dict | None = None) -> list[str]:
     """Text lines: row counts, empty fields, and values the ledger leaves unlabelled."""
@@ -733,15 +877,26 @@ def main(argv=None) -> None:
     parser.add_argument("--inventory", type=Path, default=INVENTORY)
     parser.add_argument("--csv", type=Path, default=CSV_PATH)
     parser.add_argument("--master", type=Path, default=MASTER_PATH)
+    parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
     parser.add_argument("--skip-master", action="store_true", help="write the CSV only")
     args = parser.parse_args(argv)
 
     raw = args.inventory.read_bytes()
     inventory = json.loads(raw.decode("utf-8"))
-    rows = build_rows(inventory, hashlib.sha256(raw).hexdigest())
+    rows = build_rows(inventory, hashlib.sha256(raw).hexdigest(), registry_path=args.registry,
+                      master=args.master if args.master.exists() else None)
+    if args.skip_master:
+        missing = [row["config_id"] for row in rows if not row.get("ca_id")]
+        if missing:
+            raise index_db.MasterError(
+                f"--skip-master cannot emit unbound configurations without permanent ca_ids: {missing[:5]}"
+            )
+        stats = None
+    else:
+        stats = load_master(rows, args.master, registry_path=args.registry)
+        rows.sort(key=lambda item: (item["ca_id"] == "", item["ca_id"], item["config_id"]))
     args.csv.parent.mkdir(parents=True, exist_ok=True)
     args.csv.write_text(csv_text(rows), encoding="utf-8", newline="\n")
-    stats = None if args.skip_master else load_master(rows, args.master)
     for line in gap_report(rows, stats):
         print(line)
 

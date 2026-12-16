@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from index_fixtures import AS_OF, ROOT, assertion, complete, digest, index_db, insert, master, offer
+from index_fixtures import (AS_OF, ORDERABLE, ROOT, SOURCE, assertion, complete, config, digest, index_db,
+                            insert, master, offer)
 import build_canonical_index as exporter  # noqa: E402
 
 
@@ -99,7 +100,7 @@ class Export(unittest.TestCase):
         result = self.export()
         self.assertEqual(self.exported(), {good})
         self.assertEqual(len(result["excluded"]), 6)
-        self.assertNotIn(good, self.selector()[0] - {good})
+        self.assertIn(good, self.selector()[0])
 
     def everything(self):
         return b"".join(self.files().values())
@@ -365,11 +366,23 @@ class ArtifactRights(unittest.TestCase):
                 self.bound(ref)
 
     def test_a_narrower_assertion_is_allowed_and_update_cannot_widen_it(self):
+        # Rights backstop in isolation: widening past the artifact's rights must fail
+        # with the rights trigger's error specifically. The older immutability trigger
+        # (trg_sa_update, 0002) fires first on these columns, so drop it in this
+        # disposable fixture to prove the 0006 backstop independently; ordinary
+        # immutability is covered by the other immutability tests on fresh masters.
+        self.conn.execute("DROP TRIGGER trg_sa_update")
         self.artifact("t/ok.txt", "attribution", 0)
         assertion_id = self.bound("t/ok.txt", rights_status="restricted", local_only=1)
-        for column, value in (("rights_status", "open"), ("local_only", 0)):
-            with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact|immutable"):
-                self.conn.execute(f"UPDATE source_assertions SET {column} = ? WHERE assertion_id = ?", (value, assertion_id))
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact"):
+            self.conn.execute("UPDATE source_assertions SET rights_status = ? WHERE assertion_id = ?",
+                              ("open", assertion_id))
+        # Locality backstop in isolation: a local-only artifact admits only local-only
+        # assertions, and updating one to nonlocal must fail the same specific check.
+        self.artifact("t/local.txt", "open", 1)
+        local_id = self.bound("t/local.txt", rights_status="restricted", local_only=1)
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "exceed its artifact"):
+            self.conn.execute("UPDATE source_assertions SET local_only = 0 WHERE assertion_id = ?", (local_id,))
 
     def test_exporter_clamps_even_when_the_triggers_were_removed(self):
         self.artifact("t/x.txt", "restricted", 1)
@@ -401,6 +414,108 @@ class ExactIdentity(unittest.TestCase):
         ident(late, code="Y9", effective_from="2027-01-01")
         conn.close()
         self.assertEqual(self.flags(one, two, late), {one: 0, two: 0, late: 0})
+
+
+class HistoricalOrderability(unittest.TestCase):
+    """Historical rows keep every observation; the flag applies full cash prerequisites."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.master = master(self.tmp)
+        self.count = 0
+
+    def insert_offer(self, **overrides):
+        self.count += 1
+        ca_id = index_db.mint(self.master)
+        conn = index_db.connect(self.master)
+        try:
+            config(conn, ca_id, f"hist{self.count}")
+            offer(conn, ca_id, **{**ORDERABLE, **overrides})
+        finally:
+            conn.close()
+        return ca_id
+
+    def history(self, ca_id):
+        conn = index_db.connect(self.master, readonly=True)
+        try:
+            rows = exporter._indicative(conn, ca_id, "AT", "public", False, AS_OF, exclude_chosen=False)
+        finally:
+            conn.close()
+        self.assertEqual(len(rows), 1)
+        return rows[0]
+
+    def flag(self, **overrides):
+        return self.history(self.insert_offer(**overrides))["confirmed_orderable"]
+
+    def test_confirmed_requires_cash_eur_and_valid_current_dates(self):
+        self.assertTrue(self.flag())
+        self.assertTrue(self.flag(observed_at="2026-12-11"))
+        for change in ({"offer_kind": "financing_linked"}, {"offer_kind": "promotion"},
+                       {"offer_kind": "used_asking"}, {"currency": "USD"},
+                       {"observed_at": "2027-01-01"}, {"valid_to": "2026-01-31"},
+                       {"valid_from": "2027-01-01", "valid_to": "2027-02-01"},
+                       {"availability": "used_only"}, {"availability": "discontinued"},
+                       {"availability": "in_stock_only"}, {"availability": "unknown"},
+                       {"valid_from_basis": "observation_date"}):
+            self.assertFalse(self.flag(**change), change)
+
+    def test_unsupported_leasing_enum_is_rejected_at_ingestion(self):
+        ca_id = index_db.mint(self.master)
+        conn = index_db.connect(self.master)
+        self.addCleanup(conn.close)
+        config(conn, ca_id, "hist-leasing")
+        with self.assertRaises(sqlite3.IntegrityError):
+            offer(conn, ca_id, **{**ORDERABLE, "offer_kind": "leasing_linked"})
+
+    def test_impossible_or_missing_dates_are_rejected_and_never_confirmed(self):
+        ca_ids = [index_db.mint(self.master) for _ in range(3)]
+        conn = index_db.connect(self.master)
+        self.addCleanup(conn.close)
+        for number, (ca_id, change) in enumerate(zip(ca_ids, ({"observed_at": "2026-02-30"},
+                                                               {"valid_from": None},
+                                                               {"valid_to": "2026-02-30"}))):
+            config(conn, ca_id, f"datecheck{number}")
+            with self.assertRaises(sqlite3.IntegrityError, msg=str(change)):
+                offer(conn, ca_id, **{**ORDERABLE, **change})
+        base = dict(offer_kind="list_cash", currency="EUR", observed_at="2026-02-30",
+                    valid_from_basis="stated", availability="orderable",
+                    valid_from="2026-01-01", valid_to="2026-12-31")
+        self.assertFalse(index_db.confirmed_orderable(base, AS_OF))
+        self.assertFalse(index_db.confirmed_orderable({**base, "observed_at": None,
+                                                       "valid_from": "2026-02-30"}, AS_OF))
+
+    def test_failed_observation_is_retained_with_original_source_and_amount(self):
+        ca_id = self.insert_offer(offer_kind="financing_linked", list_price_gross_minor=4123400,
+                                  source_url="https://example.test/offer")
+        row = self.history(ca_id)
+        self.assertEqual((row["offer_kind"], row["availability"], row["confirmed_orderable"]),
+                         ("financing_linked", "orderable", False))
+        self.assertEqual((row["list_price_minor"], row["source_url"], row["license"]),
+                         (4123400, "https://example.test/offer", "CC0 1.0"))
+
+    def test_valid_cash_selection_is_unchanged_and_history_excludes_chosen(self):
+        good = complete(self.master, "cashgood")
+        financing = complete(self.master, "cashfin", offers=({"offer_kind": "financing_linked"},))
+        out = self.tmp / "out"
+        exporter.build_v21(self.master, out, mode="public", as_of=AS_OF)
+        published = exporter.index_publish.load(out)
+        record = json.loads((published / "variants" / "AT" / f"{good}.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["offers"][0]["list_price_minor"], 4000000)
+        self.assertFalse((published / "indicative" / "AT" / f"{good}.json").exists())
+        history = json.loads((published / "indicative" / "AT" / f"{financing}.json").read_text(encoding="utf-8"))
+        self.assertEqual((history[0]["offer_kind"], history[0]["confirmed_orderable"],
+                          history[0]["list_price_minor"]), ("financing_linked", False, 4000000))
+        selector = self.tmp / "selector.sqlite3"
+        exporter.build_selector_index(self.master, selector, as_of=AS_OF)
+        conn = sqlite3.connect(selector)
+        try:
+            rows = {row[0]: (row[1], row[2]) for row in conn.execute(
+                "SELECT ca_id, commercial, price_minor FROM selector WHERE market = 'AT'")}
+        finally:
+            conn.close()
+        self.assertEqual(rows[good], ("confirmed_orderable", 4000000))
+        self.assertEqual(rows[financing], ("none", None))
 
 
 class OfferAmbiguity(unittest.TestCase):

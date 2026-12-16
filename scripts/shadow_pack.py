@@ -155,8 +155,8 @@ def build(work: Path, chronos_root: Path | None = None) -> dict:
     scope = [r for r in bev if drive(r)]
     omitted = [r for r in bev if not drive(r)]
     master = work / "shadow_master.sqlite3"
-    index_db.migrate(master)
-    ca = {r["config_id"]: index_db.mint(master) for r in scope}
+    index_db.init_shadow(master)
+    ca = {r["config_id"]: index_db.mint_ephemeral(master) for r in scope}
     conn = index_db.connect(master)
     for r in scope:
         cid = r["config_id"]; parts = cid.split(".")

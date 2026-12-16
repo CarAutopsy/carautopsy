@@ -19,6 +19,7 @@ import tempfile
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent)]
+import index_db  # noqa: E402
 import rosetta_master_load  # noqa: E402
 import shadow_gateway  # noqa: E402
 import shadow_pack  # noqa: E402
@@ -52,6 +53,7 @@ def build_rosetta_master(directory: Path):
                                           hashlib.sha256(raw).hexdigest())
     csv_path = directory / "rosetta_cars.csv"
     master = directory / "carautopsy_master.sqlite3"
+    index_db.provision_issuer_authority(master, scope="isolated_test")
     csv_path.write_text(rosetta_master_load.csv_text(rows), encoding="utf-8", newline="\n")
     rosetta_master_load.load_master(rows, master)
     return csv_path, master
