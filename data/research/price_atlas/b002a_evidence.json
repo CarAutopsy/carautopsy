@@ -1,0 +1,420 @@
+{
+  "schema_version": "price-atlas-evidence-1",
+  "operation": "OPERATION PRICE ATLAS",
+  "batch": "B002-A",
+  "created_at": "2026-12-15",
+  "scope": "Official Austrian manufacturer price-list PDFs for exact BEV configurations already present in ROSETTA. Promotional bonus-inclusive action prices are excluded from standard list prices.",
+  "sources": [
+    {
+      "source_id": "byd-seal-at-2026-09-30",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe09d3e758121d1fc2d814_BYD_Preisliste_SEAL_MY26.pdf",
+      "document_title": "BYD SEAL 2026 Preise (in Euro, brutto)",
+      "publisher": "BYD Austria",
+      "market": "AT",
+      "publication_date": "2026-09-30",
+      "effective_date": "2026-09-30",
+      "retrieved_at": "2026-12-15T23:12:26+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/byd_seal_at_2026.pdf",
+      "sha256": "4a8b85b8c62c48a6b9ce9678a2d9526454473c21e82a5fab1ed386adcf6706ed",
+      "extracted_text_path": "data/research/price_atlas/extracted/byd_seal_at_2026.pdf.txt",
+      "extracted_text_sha256": "59959a771aba50437fcb57a5696a0076d0504f86716025bb2727e5321df276a1",
+      "pdf_page": 2,
+      "section": "BYD SEAL 2026 Preise (in Euro, brutto)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Unverbindlicher, nicht kartellierter Richtpreis inkl. NoVA und MwSt.; unconditional Listenpreis. Optional Ö-Paket (690 EUR) and conditional bonuses (E-Mobilitätsbonus Plus, Lease, Eintausch, Versicherung) are excluded.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.bydauto.at/modelle/seal"
+    },
+    {
+      "source_id": "byd-sealion7-at-2026-09-30",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe094b0723d054baad2ec5_BYD_Preisliste_SEALION%207.pdf",
+      "document_title": "BYD SEALION 7 Preise (in Euro, brutto)",
+      "publisher": "BYD Austria",
+      "market": "AT",
+      "publication_date": "2026-09-30",
+      "effective_date": "2026-09-30",
+      "retrieved_at": "2026-12-15T23:12:26+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/byd_sealion7_at_2026.pdf",
+      "sha256": "eb9b9cd995003d90e72ba7d09b18b183a027fc9488f2762d5f91c58620fea3f7",
+      "extracted_text_path": "data/research/price_atlas/extracted/byd_sealion7_at_2026.pdf.txt",
+      "extracted_text_sha256": "cad509296ac9d0c596247d5a1b57368f94fd71df9791ff70442595ddc08ffb89",
+      "pdf_page": 2,
+      "section": "BYD SEALION 7 Preise (in Euro, brutto)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.bydauto.at/modelle/sealion-7"
+    },
+    {
+      "source_id": "byd-dolphin-surf-at-2026-11-13",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6b044da73a0cb410359a05df_BYD_Folder_DOLPHIN%20SURF%20MY26%201.pdf",
+      "document_title": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+      "publisher": "BYD Austria",
+      "market": "AT",
+      "publication_date": "2026-11-13",
+      "effective_date": "2026-11-13",
+      "retrieved_at": "2026-12-15T23:19:56+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/byd_dolphinsurf_at_2026.pdf",
+      "sha256": "6f16b6b11b9e46ba866b7853b405782e482644d4166c2a83c47f2b768aa815db",
+      "extracted_text_path": "data/research/price_atlas/extracted/byd_dolphinsurf_at_2026.pdf.txt",
+      "extracted_text_sha256": "edcd04ad47f89e2211347abd6eae1d47ed2666043a81c51d1103f5a9c662ba39",
+      "pdf_page": 2,
+      "section": "BYD DOLPHIN SURF MY26 Preise (in Euro, brutto)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price. Optional Ö-Paket (690 EUR) and conditional bonuses are excluded.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.bydauto.at/modelle/dolphin-surf"
+    },
+    {
+      "source_id": "byd-tang-at-2026-07-01",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6a467c2d5d45ab4207131398_BYD_Folder_TANG.pdf",
+      "document_title": "BYD TANG Preise (in Euro, brutto)",
+      "publisher": "BYD Austria",
+      "market": "AT",
+      "publication_date": "2026-07-01",
+      "effective_date": "2026-07-01",
+      "retrieved_at": "2026-12-15T23:19:56+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/byd_tang_at_2026.pdf",
+      "sha256": "8a3b91e04bc6c2ab76a4ddb2c8bcf1e9dbea2e62d12a350d516b8d1a380373e6",
+      "extracted_text_path": "data/research/price_atlas/extracted/byd_tang_at_2026.pdf.txt",
+      "extracted_text_sha256": "366c36b1f36ed337e6866344b2e5f7ce882bff223aab943b1b2efef42bad0240",
+      "pdf_page": 2,
+      "section": "BYD TANG Preise (in Euro, brutto)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Listenpreis inkl. NoVA und MwSt.; unconditional gross list price for the single Flagship variant. Conditional bonuses and optional Ö-Paket are excluded.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.bydauto.at/modelle/tang"
+    },
+    {
+      "source_id": "xpeng-x9-at-2026-10",
+      "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+      "document_title": "XPENG X9 Preisliste und technische Daten",
+      "publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+      "market": "AT",
+      "publication_date": "2026-11-05",
+      "effective_date": "2026-10",
+      "price_date_source": "Stand: Oktober 2026 (month precision only; no day stated)",
+      "retrieved_at": "2026-12-15T23:12:28+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/xpeng_x9_at_2026-11.pdf",
+      "sha256": "496f1a5589041f6bb5537ea135fc110bac02295e679b5d10a34e0b1ef4016592",
+      "extracted_text_path": "data/research/price_atlas/extracted/xpeng_x9_at_2026-11.pdf.txt",
+      "extracted_text_sha256": "b59b9741762bff8f7ca8e1fbec666276956e338e4ae8fdefec0fd53de613849e",
+      "pdf_page": 2,
+      "section": "X9 PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_vat_20pct",
+      "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.xpeng.com/at/model/x9",
+      "retrieval_note": "PDF footer states: Alle Preise sind unverbindliche Preisempfehlungen für den österreichischen Markt."
+    },
+    {
+      "source_id": "xpeng-p7plus-at-2026-10",
+      "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+      "document_title": "XPENG P7+ Preisliste und technische Daten",
+      "publisher": "XPENG Austria / XPeng Motors (Germany) GmbH",
+      "market": "AT",
+      "publication_date": "2026-11-05",
+      "effective_date": "2026-10",
+      "price_date_source": "Stand: Oktober 2026 (month precision only; no day stated)",
+      "retrieved_at": "2026-12-15T23:12:29+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/xpeng_p7plus_at_2026-11.pdf",
+      "sha256": "9bb98335f5735fdfc755329adc53ddb25a2e8a0a18ac2072c98dea81d70b0e44",
+      "extracted_text_path": "data/research/price_atlas/extracted/xpeng_p7plus_at_2026-11.pdf.txt",
+      "extracted_text_sha256": "31f555d646d977d6047252b788e4ec2e2cee6463a29664d3cead924ef3151c38",
+      "pdf_page": 2,
+      "section": "P7+ PREISE & DATEN / Preis UVP inkl. MwSt. (Euro)",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_vat_20pct",
+      "price_conditions": "Unverbindliche Preisempfehlung inkl. MwSt. für den österreichischen Markt; conditional leasing promotion excluded. Document notes provisional technical data pending homologation; prices are stated UVP.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "source_page_url": "https://www.xpeng.com/at/model/p7plus",
+      "retrieval_note": "PDF footer states: Alle Preise sind unverbindliche Preisempfehlungen für den österreichischen Markt."
+    }
+  ],
+  "observations": [
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.bev",
+      "source_id": "byd-seal-at-2026-09-30",
+      "variant_exact": "Design RWD",
+      "market": "AT",
+      "price_value": "50990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.bev",
+      "source_id": "byd-seal-at-2026-09-30",
+      "variant_exact": "Excellence AWD",
+      "market": "AT",
+      "price_value": "53990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.bev",
+      "source_id": "byd-sealion7-at-2026-09-30",
+      "variant_exact": "Comfort RWD",
+      "market": "AT",
+      "price_value": "49990",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.bev",
+      "source_id": "byd-sealion7-at-2026-09-30",
+      "variant_exact": "Excellence AWD",
+      "market": "AT",
+      "price_value": "56490",
+      "price_date": "2026-09-30"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.fwd.bev",
+      "source_id": "byd-dolphin-surf-at-2026-11-13",
+      "variant_exact": "Active",
+      "market": "AT",
+      "price_value": "22890",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-43-2-kwh.fwd.bev",
+      "source_id": "byd-dolphin-surf-at-2026-11-13",
+      "variant_exact": "Boost",
+      "market": "AT",
+      "price_value": "25890",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.dolphin-surf.comfort-43-2-kwh.fwd.bev",
+      "source_id": "byd-dolphin-surf-at-2026-11-13",
+      "variant_exact": "Comfort",
+      "market": "AT",
+      "price_value": "28390",
+      "price_date": "2026-11-13"
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "source_id": "byd-tang-at-2026-07-01",
+      "variant_exact": "Flagship",
+      "market": "AT",
+      "price_value": "72000",
+      "price_date": "2026-07-01"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.bev",
+      "source_id": "xpeng-x9-at-2026-10",
+      "variant_exact": "Standard Range (FWD)",
+      "market": "AT",
+      "price_value": "78600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.bev",
+      "source_id": "xpeng-x9-at-2026-10",
+      "variant_exact": "Long Range (FWD)",
+      "market": "AT",
+      "price_value": "82600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.bev",
+      "source_id": "xpeng-x9-at-2026-10",
+      "variant_exact": "Performance (AWD)",
+      "market": "AT",
+      "price_value": "87600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.bev",
+      "source_id": "xpeng-p7plus-at-2026-10",
+      "variant_exact": "RWD Standard Range",
+      "market": "AT",
+      "price_value": "47600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.bev",
+      "source_id": "xpeng-p7plus-at-2026-10",
+      "variant_exact": "RWD Long Range",
+      "market": "AT",
+      "price_value": "50600",
+      "price_date": "2026-10"
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.bev",
+      "source_id": "xpeng-p7plus-at-2026-10",
+      "variant_exact": "AWD Performance",
+      "market": "AT",
+      "price_value": "54600",
+      "price_date": "2026-10"
+    }
+  ],
+  "rejected_sources": [
+    {
+      "source_id": "xpeng-l03-at-2026-10",
+      "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+      "market": "AT",
+      "reason": "IDENTITY_AMBIGUOUS",
+      "detail": "Four BEV variants exist twice in ROSETTA with the same commercial identity (xpeng.l03.d03v.* and xpeng.l03-d03v.*); prices 36,600 / 39,600 / 42,600 / 47,600 are rejected fail-closed until identity review. PowerX Long Range (39,600) is EREV, not BEV.",
+      "price_rows": [
+        {
+          "variant_exact": "Standard Range",
+          "price_value": "36600"
+        },
+        {
+          "variant_exact": "Long Range",
+          "price_value": "39600"
+        },
+        {
+          "variant_exact": "Performance",
+          "price_value": "42600"
+        },
+        {
+          "variant_exact": "Performance Ultra",
+          "price_value": "47600"
+        },
+        {
+          "variant_exact": "PowerX Long Range (EREV)",
+          "price_value": "39600"
+        }
+      ]
+    },
+    {
+      "source_id": "xpeng-g6-at-2026-10",
+      "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+      "market": "AT",
+      "reason": "MARKET_MISMATCH_GERMAN_MARKET",
+      "detail": "PDF footer states 'Alle Preise sind unverbindliche Preisempfehlungen für den deutschen Markt'; it is not AT-specific evidence despite the Germany_Austria filename.",
+      "price_rows": [
+        {
+          "variant_exact": "RWD Standard Range",
+          "price_value": "43600"
+        },
+        {
+          "variant_exact": "RWD Long Range",
+          "price_value": "47600"
+        },
+        {
+          "variant_exact": "AWD Performance",
+          "price_value": "51600"
+        }
+      ]
+    },
+    {
+      "source_id": "xpeng-g9-at-2026-10",
+      "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+      "market": "AT",
+      "reason": "MARKET_MISMATCH_GERMAN_MARKET",
+      "detail": "PDF footer states 'Alle Preise sind unverbindliche Preisempfehlungen für den deutschen Markt'; it is not AT-specific evidence despite the Germany_Austria filename.",
+      "price_rows": [
+        {
+          "variant_exact": "RWD Standard Range",
+          "price_value": "59600"
+        },
+        {
+          "variant_exact": "RWD Long Range",
+          "price_value": "63600"
+        },
+        {
+          "variant_exact": "AWD Performance",
+          "price_value": "72600"
+        }
+      ]
+    },
+    {
+      "source_id": "byd-atto3evo-at-2026-09-30",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe0878ce8dcb60d8ecedab_BYD_Preisliste_ATTO%203%20EVO.pdf",
+      "market": "AT",
+      "reason": "UNMATCHED_VARIANT",
+      "detail": "Official ATTO 3 EVO is a distinct commercial version from the existing ROSETTA 'ATTO 3' configuration; not mapped without identity review.",
+      "price_rows": [
+        {
+          "variant_exact": "Design",
+          "price_value": "42990"
+        },
+        {
+          "variant_exact": "Excellence",
+          "price_value": "45990"
+        }
+      ]
+    },
+    {
+      "source_id": "byd-sealu-at-2026-09-30",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe09bd5f8962159245853a_BYD_Preisliste_SEAL%20U%20MY26.pdf",
+      "market": "AT",
+      "reason": "UNMATCHED_VARIANT",
+      "detail": "SEAL U BEV configurations are absent from the current 475-configuration BEV ROSETTA catalogue; recorded for identity review only.",
+      "price_rows": [
+        {
+          "variant_exact": "Comfort",
+          "price_value": "44990"
+        },
+        {
+          "variant_exact": "Design",
+          "price_value": "47990"
+        }
+      ]
+    },
+    {
+      "source_id": "byd-atto2-comfort-at-2026-09-30",
+      "url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6abe093532f0e6aafb54a01d_BYD_Preisliste_ATTO%202%20Comfort.pdf",
+      "market": "AT",
+      "reason": "UNMATCHED_VARIANT",
+      "detail": "ATTO 2 Comfort (38,990) is not one of the existing ROSETTA ATTO 2 Active/Standard configurations; recorded for identity review only.",
+      "price_rows": [
+        {
+          "variant_exact": "Comfort",
+          "price_value": "38990"
+        }
+      ]
+    }
+  ],
+  "unmatched_variants_for_identity_review": [
+    {
+      "make": "BYD",
+      "model": "ATTO 3 EVO",
+      "variants": [
+        "Design 42,990",
+        "Excellence 45,990"
+      ],
+      "source_id": "byd-atto3evo-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "SEAL U",
+      "variants": [
+        "Comfort 44,990",
+        "Design 47,990"
+      ],
+      "source_id": "byd-sealu-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "ATTO 2",
+      "variants": [
+        "Comfort 38,990"
+      ],
+      "source_id": "byd-atto2-comfort-at-2026-09-30"
+    },
+    {
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variants": [
+        "merged Boost / Comfort 43.2 kWh variant is not mapped from per-trim prices"
+      ],
+      "source_id": "byd-dolphin-surf-at-2026-11-13"
+    },
+    {
+      "make": "XPENG",
+      "model": "L03",
+      "variants": [
+        "Standard Range 36,600",
+        "Long Range 39,600",
+        "Performance 42,600",
+        "Performance Ultra 47,600"
+      ],
+      "source_id": "xpeng-l03-at-2026-10"
+    }
+  ]
+}

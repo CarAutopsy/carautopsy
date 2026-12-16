@@ -1,0 +1,154 @@
+{
+  "operation": "OPERATION PRICE ATLAS",
+  "batch": "B002-C",
+  "inventory_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+  "csv_sha256": "2c054e4bc76743f5c68c831b7fb3d950217aea1ecd254f7ee7166b26a8c3d933",
+  "sqlite_sha256": "1ac37500fafe299060cb25539d8234245bf2a95b729b84923e14fa0289e14064",
+  "sources_verified": 5,
+  "accepted_observations": 5,
+  "added_observations": 5,
+  "duplicates_rejected": 0,
+  "new_bdp_references": 1,
+  "coverage_before": {
+    "report_date": "2026-12-15",
+    "canonical_configurations": 475,
+    "vehicle_market_pairs": 707,
+    "verified_current_local_prices": 166,
+    "verified_current_local_prices_all_markets": 225,
+    "verified_historical_prices": 6,
+    "accepted_bdp_estimates": 28,
+    "accepted_bdp_estimates_all_markets": 28,
+    "missing_prices": 103,
+    "missing_prices_all_markets": 117,
+    "ambiguous_identities": 8,
+    "unresolved_source_conflicts": 6,
+    "unresolved_source_conflicts_all_markets": 13,
+    "calculation_ready_configurations": 77,
+    "publication_authorized_configurations": 0,
+    "at_market": {
+      "vehicle_market_pairs": 475,
+      "verified_current_local_prices": 166,
+      "local_price_incomplete": 154,
+      "local_price_stale": 4,
+      "verified_historical_prices": 6,
+      "accepted_bdp_estimates": 28,
+      "missing_prices": 103,
+      "ambiguous_identities": 8,
+      "unresolved_source_conflicts": 6
+    }
+  },
+  "coverage_after": {
+    "report_date": "2026-12-16",
+    "canonical_configurations": 475,
+    "vehicle_market_pairs": 707,
+    "verified_current_local_prices": 171,
+    "verified_current_local_prices_all_markets": 230,
+    "verified_historical_prices": 6,
+    "accepted_bdp_estimates": 29,
+    "accepted_bdp_estimates_all_markets": 29,
+    "missing_prices": 98,
+    "missing_prices_all_markets": 112,
+    "ambiguous_identities": 8,
+    "unresolved_source_conflicts": 6,
+    "unresolved_source_conflicts_all_markets": 13,
+    "calculation_ready_configurations": 81,
+    "publication_authorized_configurations": 0,
+    "at_market": {
+      "vehicle_market_pairs": 475,
+      "verified_current_local_prices": 171,
+      "local_price_incomplete": 153,
+      "local_price_stale": 4,
+      "verified_historical_prices": 6,
+      "accepted_bdp_estimates": 29,
+      "missing_prices": 98,
+      "ambiguous_identities": 8,
+      "unresolved_source_conflicts": 6
+    }
+  },
+  "added": [
+    {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "price_value": "78064",
+      "price_date": "2026-11-17",
+      "source_id": "audi-a6-avant-etron-at-2026-11-17"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "price_value": "37900",
+      "price_date": "2026-12-01",
+      "source_id": "fiat-600-at-2026-12-01"
+    },
+    {
+      "config_id": "leapmotor.c10.design-pro-69-9-kwh.bev",
+      "price_value": "42490",
+      "price_date": "2026-12",
+      "source_id": "leapmotor-c10-at-2026-12"
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "price_value": "55260",
+      "price_date": "2026-12-01",
+      "source_id": "opel-grandland-at-2026-12-01"
+    },
+    {
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+      "price_value": "42270",
+      "price_date": "2026-12-01",
+      "source_id": "opel-corsa-at-2026-12-01"
+    }
+  ],
+  "bdp_references": [
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "price_value": "39900",
+      "price_date": "2026-11-20",
+      "source_market": "DE",
+      "source_id": "R-INT-045",
+      "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+      "reason": "Exact DE MY27.75 Style Standard Range 58 kWh RWD 140 kW row; authorized R-INT-045 closest-market reference; no AT normalization applied."
+    }
+  ],
+  "superseded": [
+    {
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+      "superseded_source_id": "R-INT-034",
+      "superseded_price_value": "41490",
+      "superseded_price_date": "2026-08",
+      "superseded_by": "pa-b2c37235caf4b1efb46b9ae6",
+      "reason": "Official Opel Austria price list MYK0-04 dated 2026-12-01 lists the Corsa GSE at 42.270 EUR gross. The older 2026-08 secondary observation is retained for audit and marked superseded."
+    }
+  ],
+  "notes": [
+    "Four missing AT list prices recovered: Audi A6 Avant e-tron performance, Fiat 600e LaPrima, Leapmotor C10 Design Pro and Opel Grandland Electric Long Range 97 kWh GS.",
+    "One incomplete/conflicting AT observation resolved: Opel Corsa GSE. The prior 41.490 EUR observation is superseded, not deleted.",
+    "One new authorized BDP reference: Ford Explorer MY27.75 Style Standard Range 58 kWh RWD, DE 39.900 EUR gross (19% DE VAT), recorded as a foreign reference, not an AT local price.",
+    "Leapmotor C10 is month-dated (12/2026), so it is verified but not full-date calculation-ready.",
+    "Publication remains unauthorized (0). No financial-engine code was changed."
+  ],
+  "countries_searched": [
+    "AT",
+    "DE"
+  ],
+  "manufacturers_searched": [
+    "Audi",
+    "Fiat",
+    "Leapmotor",
+    "Opel",
+    "Ford",
+    "Hyundai",
+    "Skoda",
+    "MG",
+    "smart",
+    "Mercedes-Benz"
+  ],
+  "official_documents_verified": 6,
+  "missing_prices_recovered": 4,
+  "bdp_rejection_reasons": [
+    "Hyundai IONIQ 5 63 kWh: DE base 45.750 EUR matches the existing verified AT 45.750 observation; no new BDP reference needed and AT trim remains unstated.",
+    "Skoda Enyaq 85 SUV: DE Selection 50.990 vs Sportline 54.470; AT config has no trim identity.",
+    "Skoda Enyaq 85x SUV: DE Selection 53.790 vs Sportline 57.270; AT config has no trim identity.",
+    "No AT normalization formula was applied; foreign-market classification is preserved."
+  ],
+  "remote_ci": "push Validate Catalog 49727072360 success; PR Validate Catalog 49727081276 success; PR Repository Audit 49727081295 queued at time of writing",
+  "exact_head": "reported in issue #422 / PR #423 comment after commit"
+}

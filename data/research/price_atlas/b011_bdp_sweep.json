@@ -1,0 +1,53 @@
+{
+  "schema_version": "price-atlas-bdp-sweep-1",
+  "operation": "OPERATION PRICE ATLAS",
+  "batch": "B002-C",
+  "generated_at": "2026-12-16",
+  "countries_searched": ["AT", "DE"],
+  "countries_pending": [
+    "FR", "NL", "BE", "IT", "ES", "PT", "LU", "IE", "PL", "CZ", "SK", "HU",
+    "SI", "HR", "DK", "SE", "FI", "RO", "BG", "GR", "EE", "LV", "LT", "CY", "MT",
+    "NO", "CH", "GB", "IS", "LI"
+  ],
+  "manufacturers_searched": [
+    "Audi", "Fiat", "Leapmotor", "Opel", "Ford", "Hyundai", "Skoda", "MG", "smart", "Mercedes-Benz"
+  ],
+  "official_documents_verified": 6,
+  "new_bdp_references": 1,
+  "bdp_references": [
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "source_market": "DE",
+      "source_id": "R-INT-045",
+      "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+      "document_title": "Der vollelektrische Ford Explorer, Preisliste DE20261120",
+      "effective_date": "2026-11-20",
+      "price_value": "39900",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_vat_19pct_de",
+      "identity": "Explorer Style Standard Range 58 kWh RWD 140 kW (190 PS), MY27.75",
+      "eligibility": "AUTHORIZED_R_INT_045_CLOSEST_MARKET_REFERENCE",
+      "normalization": "none"
+    }
+  ],
+  "bdp_eligible_remaining": [
+    {
+      "config_id": "hyundai.ioniq-5.63-kwh-125-kw-170-ps-rwd-reduktionsgetriebe.bev",
+      "reason": "DE 63 kWh IONIQ 5 base is 45.750 EUR (July 2026), matching the existing verified AT 45.750 observation; no new BDP reference is needed and the AT trim remains unstated."
+    },
+    {
+      "config_id": "skoda.enyaq.85-suv.bev",
+      "reason": "DE Enyaq 85 SUV is trim-split: Selection 50.990 EUR, Sportline 54.470 EUR. The AT config has no trim identity, so no exact BDP reference is authorized."
+    },
+    {
+      "config_id": "skoda.enyaq.85x-suv.bev",
+      "reason": "DE Enyaq 85x SUV is trim-split: Selection 53.790 EUR, Sportline 57.270 EUR. The AT config has no trim identity, so no exact BDP reference is authorized."
+    }
+  ],
+  "rejection_reasons": [
+    "No AT normalization formula was applied to any foreign price.",
+    "Foreign-market classification is preserved: the Ford reference is recorded as market AT with source_market DE and price_basis bdp, not as a verified local AT list price.",
+    "Skoda 85/85x and Hyundai 63 kWh remain fail-closed because the AT configs lack a trim identity or already carry a verified AT price.",
+    "The remaining 24 requested countries were not searched in this pass; they are listed in countries_pending rather than claimed as searched."
+  ]
+}

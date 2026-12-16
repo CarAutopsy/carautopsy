@@ -74,7 +74,12 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # Enyaq 60 weight pair flagged (payload 229 kg); BDP recomputed after the fixes: 365 DE /
 # 0 IT / 660 none); no config_id lost, Tesla baseline intact (26). DB bytes change on every
 # consolidator run via ingestion_runs.run_id.
-INVENTORY = "09a518b78b04e2634d1902ca63311ad5d379b27f508ba9b94a1e43a3115c4439"  # ROSETTA final consolidation
+# Re-pinned 2026-12-16 for OPERATION PRICE ATLAS B002-A/B002-B (official AT price
+# observations added to the tracked research ledger, R-INT-031 Renault 5 rows keep one
+# current owner-verified observation with official Renault provenance, B002-B duplicate
+# equal-price rows superseded; no config_id lost, Tesla baseline intact (26)). DB bytes
+# change on every consolidator run via ingestion_runs.run_id.
+INVENTORY = "008427d29b15bc91c4c0b690cbda424ff8cdd29679f8aa9f48cd3ba39d500e02"  # PRICE ATLAS B002-C + EO3-02 SQLite canonical provenance reconciliation
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -114,7 +119,12 @@ INVENTORY = "09a518b78b04e2634d1902ca63311ad5d379b27f508ba9b94a1e43a3115c4439"  
 # spec clears BMW X5 i60 battery / iX xDrive45 WLTP, KGM Actyon BEV->HEV, Enyaq 60 weights
 # flagged; BDP recomputed: 365 DE / 0 IT / 660 none); no config_id lost, Tesla baseline
 # intact (26). DB bytes change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "09a518b78b04e2634d1902ca63311ad5d379b27f508ba9b94a1e43a3115c4439"  # ROSETTA final consolidation
+# Re-pinned 2026-12-16 for OPERATION PRICE ATLAS B002-A/B002-B (official AT price
+# observations added to the tracked research ledger, R-INT-031 Renault 5 rows keep one
+# current owner-verified observation with official Renault provenance, B002-B duplicate
+# equal-price rows superseded; no config_id lost, Tesla baseline intact (26)). DB bytes
+# change on every consolidator run via ingestion_runs.run_id.
+INVENTORY = "008427d29b15bc91c4c0b690cbda424ff8cdd29679f8aa9f48cd3ba39d500e02"  # PRICE ATLAS B002-C + EO3-02 SQLite canonical provenance reconciliation
 
 
 def get(url):

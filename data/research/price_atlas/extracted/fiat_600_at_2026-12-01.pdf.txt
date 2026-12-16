@@ -1,0 +1,791 @@
+                   FIAT 600
+
+                                     PREISE
+                              AUSSTATTUNGEN
+                            TECHNISCHE DATEN
+
+DATENSTAND
+01.12.2026
+FAHRZEUGPREISE mit NoVA 2027
+
+600 Benziner
+
+Version Code        Motor    Getriebe  Kraftstof Abgas- Systemlei CO2 sung kW g/km*  NoVA  Listenpreis Listenpreis
+                                             f Norm (PS) *                            %**   netto in € brutto in €
+                       1,2l
+POP      364B29300  T-Gen3   6-Gang Schaltgetriebe Benzin E6e-bis 74 (100) 128         8%  € 19.843,75 € 25.050
+                0
+
+ICON 364J29300 1,2l 0 T-Gen3 6-Gang Schaltgetriebe Benzin E6e-bis 74 (100) 128       8% € 21.015,63 € 26.550
+
+STREET 364J293JN 1,2l W T-Gen3 6-Gang Schaltgetriebe Benzin E6e-bis 74 (100) 128     8% € 21.015,63 € 26.550
+
+LA 364S29300 1,2l PRIMA 0 T-Gen3 6-Gang Schaltgetriebe Benzin E6e-bis 74 (100) 127   8% € 23.359,38 € 29.550
+
+SPORT 364T29300 1,2l 0 T-Gen3 6-Gang Schaltgetriebe Benzin E6e-bis 74 (100) 128      8% € 23.359,38 € 29.550
+
+600 Hybrid
+
+Version  Code       Motor Getriebe     Kraft- Abgas- System- leistung CO2 NoVA Listenpreis                                             Listenpreis
+                                        stoff Norm kW (PS) g/km** %** netto in €                                                       brutto in €
+
+POP 364B233000 Hybrid 1) Automatik2) Benzin E6e-bis 81 (110)3)       109             4% € 22.096,77 € 27.050
+
+POP 364B243000 Hybrid 1) Automatik2) Benzin E6e-bis 107 (145)4) 109                  4% € 22.903,23 € 28.050
+
+ICON 364J233000 Hybrid 1) Automatik2) Benzin E6e-bis 81 (110)3)      109             4% € 23.306,45 € 28.550
+
+ICON 364J243000 Hybrid 1) Automatik2) Benzin E6e-bis 107 (145)4) 109                 4% € 24.112,90 € 29.550
+
+LA PRIMA 364S233000 Hybrid 1) Automatik2) Benzin E6e-bis 81 (110)3)  109             4% € 25.725,81 € 31.550
+
+LA PRIMA 364S243000 Hybrid 1) Automatik2) Benzin E6e-bis 107 (145)4) 109             4% € 26.532,26 € 32.550
+
+SPORT 364T233000 Hybrid 1) Automatik2) Benzin E6e-bis 81 (110)3)     110             4% € 25.725,81 € 31.550
+
+SPORT 364T243000 Hybrid 1) Automatik2) Benzin E6e-bis 107 (145)4)    110             4% € 26.532,26 € 32.550
+
+1) Mild-Hybrid Motor (T-Gen3). Der Verbrennungsmotor wird durch zwei Elektromotoren unterstützt. Die Aufladung der Batterie erfolgt über Rekuperation
+
+beim Verzögern des Fahrzeuges. Es ist keine externe Stromquelle erforderlich, um das Fahrzeug aufzuladen
+2) eDCT6 6-Gang Doppelkupplungsautomatikgetriebe
+3) Systemleistung bestehend aus einem 74 kW (100 PS) starken Verbrennungsmotor und einem 21kW (28 PS) Elektromotor.
+4) Systemleistung bestehend aus einem 100 kW (136 PS) starken Verbrennungsmotor und einem 21kW (28 PS) Elektromotor.
+
+* Die angegebenen Werte zu Reichweite und Stromverbrauch basieren auf dem WLTP-Testverfahren. Die tatsächliche Reichweite kann aufgrund
+
+zahlreicher Faktoren wie persönlicher Fahrstil, Topographie, Außentemperatur, Verwendung von Heizung bzw. Klimaanlage, dem Ladestand der Batterie
+
+sowie Zustand, Gebrauch und Ausstattung des Fahrzeugs variieren.
+
+** Die CO2-Angaben sind nicht Bestandteil des Angebotes, sondern dienen allein Vergleichszwecken zwischen den verschiedenen Fahrzeugtypen. Bei den
+
+Angaben zu den CO2- und Verbrauchswerten handelt es sich um Werte, die im Rahmen der Vorabdatenkonfiguration für das Kraftfahrzeug berechnet
+
+wurden. Es ist nicht ausgeschlossen, dass es im Zuge des Produktionsprozesses zu Abweichungen dieser CO2- und Verbrauchswerte kommt und daher die
+
+im Rahmen der Vorabdatenkonfiguration errechneten CO2- und Verbrauchswerte nicht den CO2- und Verbrauchswerten des ausgelieferten Kraftfahrzeugs
+
+entsprechen. Auch bei ähnlich oder gleich ausgestatteten Lagerfahrzeugen können die CO2- und Verbrauchswerte aufgrund eines früheren
+
+Produktionstermins abweichen. Derartige Änderungen der CO2- und Verbrauchswerte sind für die Berechnung der NoVA, des Sachbezugs bei privat
+
+genutzten Dienstwägen sowie bei der motorbezogenen Versicherungssteuer relevant. Insbesondere können sich durch Mehrausstattungen (z.B. breitere
+
+Reifen mit einer anderen Effizienzklasse, Schiebedach etc.) relevante Fahrzeugparameter, wie z. B. Gewicht, Rollwiderstand und Aerodynamik verändern
+
+und sich dadurch abweichende Verbrauchswerte und CO2-Emissionen ergeben. Die Normverbrauchsabgabe (NoVA) sowie der Sachbezug berechnen sich
+
+nach den in der EG-Typgenehmigung angeführten Werten. Dieser NoVA-Satz basiert auf der ab 1.7.2021 gültigen Gesetzeslage und wurde auf Basis des
+
+kombinierten WLTP-CO2-Wertes errechnet. Alle genannten Preise sind unverbindliche, nicht kartellierte Richtpreise inkl. NoVA, 20% MwSt., Frachtkosten
+
+und unter Berücksichtigung der NoVA lt. §6 NoVAG, sofern nicht anders angegeben. In seltenen Ausnahmefällen ist es möglich, dass diese Preisangaben
+
+nicht tagaktuell sind. Änderungen in Modellvarianten, Konstruktion, Ausstattung, technischen Daten, Preis sowie Eingabefehler sind vorbehalten. Bitte
+
+erkundigen Sie sich vor Abschluss des Kaufvertrags über den genauen Ausstattungs- bzw. Serienumfang sowie den Preis Ihres Fahrzeuges.                  2
+FAHRZEUGPREISE
+
+600 Elektro
+
+Version  Code        Elektromotor Batterie- Leistung kapazität Reichweite km CO2 NoVA  Listenpreis  Listenpreis
+                                     WLTP*  g/km** %**                                  netto in €  brutto in €
+                     kW (PS)    kWh
+                                                                                       € 27.833,33   € 33.400
+POP 365B2E3000       115 (156)  54   400    0  0
+
+ICON 365J2E3000      115 (156)  54   400    0  0 € 29.083,33 € 34.900
+
+LA PRIMA 365S2E3000  115 (156)  54   400    0  0                                       € 31.583,33  € 37.900
+
+SPORT 365T2E3000     115 (156)  54   400    0  0                                       € 31.583,33  € 37.900
+
+* Die angegebenen Werte zu Reichweite und Stromverbrauch basieren auf dem WLTP-Testverfahren. Die tatsächliche Reichweite kann aufgrund
+zahlreicher Faktoren wie persönlicher Fahrstil, Topographie, Außentemperatur, Verwendung von Heizung bzw. Klimaanlage, dem Ladestand der Batterie
+sowie Zustand, Gebrauch und Ausstattung des Fahrzeugs variieren.
+** Die CO2-Angaben sind nicht Bestandteil des Angebotes, sondern dienen allein Vergleichszwecken zwischen den verschiedenen Fahrzeugtypen. Bei den
+Angaben zu den CO2- und Verbrauchswerten handelt es sich um Werte, die im Rahmen der Vorabdatenkonfiguration für das Kraftfahrzeug berechnet
+wurden. Es ist nicht ausgeschlossen, dass es im Zuge des Produktionsprozesses zu Abweichungen dieser CO2- und Verbrauchswerte kommt und daher die
+im Rahmen der Vorabdatenkonfiguration errechneten CO2- und Verbrauchswerte nicht den CO2- und Verbrauchswerten des ausgelieferten Kraftfahrzeugs
+entsprechen. Auch bei ähnlich oder gleich ausgestatteten Lagerfahrzeugen können die CO2- und Verbrauchswerte aufgrund eines früheren
+Produktionstermins abweichen. Derartige Änderungen der CO2- und Verbrauchswerte sind für die Berechnung der NoVA, des Sachbezugs bei privat
+genutzten Dienstwägen sowie bei der motorbezogenen Versicherungssteuer relevant. Insbesondere können sich durch Mehrausstattungen (z.B. breitere
+Reifen mit einer anderen Effizienzklasse, Schiebedach etc.) relevante Fahrzeugparameter, wie z. B. Gewicht, Rollwiderstand und Aerodynamik verändern
+und sich dadurch abweichende Verbrauchswerte und CO2-Emissionen ergeben. Die Normverbrauchsabgabe (NoVA) sowie der Sachbezug berechnen sich
+nach den in der EG-Typgenehmigung angeführten Werten. Dieser NoVA-Satz basiert auf der ab 1.7.2021 gültigen Gesetzeslage und wurde auf Basis des
+kombinierten WLTP-CO2-Wertes errechnet. Alle genannten Preise sind unverbindliche, nicht kartellierte Richtpreise inkl. NoVA, 20% MwSt., Frachtkosten
+und unter Berücksichtigung der NoVA lt. §6 NoVAG, sofern nicht anders angegeben. In seltenen Ausnahmefällen ist es möglich, dass diese Preisangaben
+nicht tagaktuell sind. Änderungen in Modellvarianten, Konstruktion, Ausstattung, technischen Daten, Preis sowie Eingabefehler sind vorbehalten. Bitte
+erkundigen Sie sich vor Abschluss des Kaufvertrags über den genauen Ausstattungs- bzw. Serienumfang sowie den Preis Ihres Fahrzeuges.
+
+                                                                                                                                                                                                                        3
+SERIENAUSSTATTUNG 600 POP
+
+                             EXTERIEUR                                                INFOTAINMENT
+
+− 16“ Stahlräder mit Bi-Color Radabdeckungen                − 10“ Infotainment, Kabelloses Apple CarPlay1 & Android
+   215/65 R16 (1MW)                                            Auto2, iVm. U-Connect Services (RDP + RTK),
+
+− Außenspiegelgehäuse mattschwarz                           − 7“ TFT Kombiinstrument (JAL)
+− LED Hauptscheinwerfer mit Tagfahrlicht in der Motorhaube  − USB Type-A & C-Anschlüsse vorne
+                                                            − 4 Lautsprecher vorne (RCD)
+   (LPX)
+− LED Rückleuchten (LAY)
+− Halogen Blinklicht
+− B Säule glanzschwarz (33G)
+
+                INTERIEUR                               SICHERHEIT                                  TECHNIK
+
+− Lenkrad mit hochwertigem Soft-         − 6 Airbags                               − Elektrische Fensterheber vorne und
+   Touch-Bezug (318)                                                                  hinten mit Express Up/Down-Funktion
+                                         − Dämmerungs- und Regensensor                (3IG)
+− Jacquard-Stoffsitze „Fiat                 (347)
+   Monogramm“ in Schwarz/Elfenbein                                                 − Elektrisch verstellbare Außenspiegel
+   (7QJ)                                 − Tempomat mit                               (GT8)
+                                            Geschwindigkeitsbegrenzer (416)
+− Armaturenbretteinlage Ice Grau                                                   − Klimaautomatik (140)
+− Türgriffe mattschwarz                  − ESC Elektronische Stabilitätskontrolle
+− Rückbank umklappbar 60/40 (CFN)                                                  Bei Elektro Version
+− 6-fach verstellbarer Fahrersitz (JTM)  − Rückfahrsensoren hinten (508)           − Keyless Go (schlüsselloses
+− 4-fach verstellbarer Beifahrersitz
+                                         − Autonomer Notbremsassistent mit            Startsystem (GX4)) (Elektro )
+   (JWA)                                    Fußgänger- und Radfahrererkennung      − 11W On Board Charger AC-Ladung 3-
+− Dachhimmelbeleuchtung                     (9S8)
+                                                                                      phasig (CP4)
+Bei Elektro Version                      − E-Call: Automatischer Notruf & SOS-     − Ladekabel Mode 3 Typ 2 (3-phasig,
+− Smarte Mittelkonsole mit Armlehne         Taste (RTR)
+                                                                                      32A, Länge 6 Meter) (17C)
+   (132)                                 − Manuell abblendender Innenspiegel       − 3 Fahrmodi (ECO, Normal, Sport)
+                                            (GNA)
+                                                                                      (XG8)
+                                         − Feststellbremse mechanisch
+                                            (Benziner & Hybrid)
+
+                                         − Reifenpannen-Kit Fix & Go (499)
+
+                                         Bei Elektro Version
+                                         − Acoustic Vehicle Alert System (AVAS)
+                                         − Elektrische Feststellbremse (XC4)
+
+Fahrzeug zeigt optionale Sonderausstattung. Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+
+1) Um Apple CarPlay auf dem Fahrzeugdisplay verwenden zu können benötigen Sie ein kompatibles iPhone 5 oder höher und einen aktiven Datentarif. Für eine
+optimale Leistung empfehlen wir die aktuelle iOS Version. Weitere Informationen finden Sie auf www.apple.com/de/ios/carplay.
+2) Um Android Auto auf dem Fahrzeug Display verwenden zu können, benötigen Sie ein kompatibles Android-Smartphone mit Android 6.0 oder höher, einen
+aktiven Datentarif und die neueste Version der Android Auto App. 4
+SERIENAUSSTATTUNG 600 STREET
+
+(LIMITIERTE SONDEREDITION BENZINER)
+
+                             EXTERIEUR                                                 INFOTAINMENT
+
+− 18" Leichtmetallräder mit Diamant-Finish 215/60 R17 (CW5)  − 10“ Infotainment, Kabelloses Apple CarPlay1 & Android
+− Außenspiegelgehäuse glanzschwarz (88Q)                        Auto2, iVm. U-Connect Services (RDP + RTK),
+− B Säule glanzschwarz (33G)
+− LED Hauptscheinwerfer mit Tagfahrlicht in der Motorhaube   − 7“ TFT Kombiinstrument (JAL)
+                                                             − 4 Lautsprecher vorne (RCD)
+   (LPX)                                                     − USB Type A & C-Anschlüsse vorne; Typ C in zweiter Sitzreihe
+− LED Rückleuchten (LAY)
+− LED Blinklichter (3U1)                                        (RS4)
+− LED Nebelleuchten mit Abbiegefunktion (LNT)
+− Exklusive Bicolore-Lackierung (schwarz/weiß oder
+
+   schwarz/rot)
+− Street Badge (0L5)
+− Exterieur Highlights in schwarz (JNM)
+
+                  INTERIEUR                               SICHERHEIT                              TECHNIK
+
+− Smarte Mittelkonsole mit Armlehne (132)   − 6 Airbags                          − Klimaautomatik (140)
+
+− Jacquard-Stoffsitze „Fiat Monogramm“      − Automatischer Fernlicht-Assistent  − Elektrische Fensterheber vorne und
+   in Schwarz                                  (1H2)                                hinten mit Express Up/Down-Funktion
+                                                                                    (3IG)
+− Armaturenbretteinlage in Schwarz          − Dämmerungs- und Regensensor
+                                               (347)                             − Elektrisch verstellbare Außenspiegel
+− Lenkrad mit hochwertigem Soft-Touch-                                              (GT8)
+   Bezug (318)                              − ESC Elektronische
+                                               Stabilitätskontrolle              − Keyless Go (schlüsselloses Startsystem
+− Rahmenloser, selbst dimmender                                                     (GX4))
+   Rückspiegel (410)                        − Tempomat mit
+                                               Geschwindigkeitsbegrenzer (416)
+− Winterpaket (6R7) (Sitzheizung (452),
+   Beheizte Windschutzscheibe im Bereich    − Autonomer Notbremsassistent mit
+   der Scheibenwischer (253))                  Fußgänger- und
+                                               Radfahrererkennung (9S8)
+− 3. Kopfstütze Rückbank (511)
+                                            − E-Call: Automatischer Notruf &
+− Rückbank umklappbar 60/40 (CFN)              SOS-Taste (RTR)
+
+− Höhenverstellbar Kofferraumboden          − Elektrische Feststellbremse (XC4)
+   (256)
+                                            − Rückfahrsensoren (508)
+− Colour Therapy (LED
+   Ambientbeleuchtung, 8 Farben zur         − Reifenpannen-Kit Fix & Go (499)
+   Auswahl) (LHA)
+
+− LED Dachhimmelbeleuchtung (LN7)
+
+− 6-fach verstellbarer Fahrersitz (JTM)
+
+− 4-fach verstellbarer Beifahrersitz (JWA)
+
+− Schwarzer Dachhimmel
+
+Fahrzeug zeigt optionale Sonderausstattung. Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+
+1) Um Apple CarPlay auf dem Fahrzeugdisplay verwenden zu können benötigen Sie ein kompatibles iPhone 5 oder höher und einen aktiven Datentarif. Für eine
+optimale Leistung empfehlen wir die aktuelle iOS Version. Weitere Informationen finden Sie auf www.apple.com/de/ios/carplay.
+2) Um Android Auto auf dem Fahrzeug Display verwenden zu können, benötigen Sie ein kompatibles Android-Smartphone mit Android 6.0 oder höher, einen
+aktiven Datentarif und die neueste Version der Android Auto App. 5
+SERIENAUSSTATTUNG 600 ICON
+
+                             EXTERIEUR                                                 INFOTAINMENT
+
+− 17" Leichtmetallräder mit Diamant-Finish 215/60 R17 (1M2)  − 10“ Infotainment, Kabelloses Apple CarPlay1 & Android
+− Außenspiegelgehäuse glanzschwarz (88Q)                        Auto2, iVm. U-Connect Services (RDP + RTK),
+− B Säule glanzschwarz (33G)
+− LED Hauptscheinwerfer mit Tagfahrlicht in der Motorhaube   − 7“ TFT Kombiinstrument (JAL)
+                                                             − 4 Lautsprecher vorne (RCD)
+   (LPX)                                                     − USB Type A & C-Anschlüsse vorne; Typ C in zweiter Sitzreihe
+− LED Rückleuchten (LAY)
+− LED Blinklichter (3U1)                                        (RS4)
+− LED Nebelleuchten mit Abbiegefunktion (LNT)
+
+                  INTERIEUR                               SICHERHEIT                              TECHNIK
+
+− Smarte Mittelkonsole mit Armlehne (132)   − 6 Airbags                          − Klimaautomatik (140)
+− Jacquard-Stoffsitze „Fiat Monogramm“      − Automatischer Fernlicht-Assistent  − Elektrische Fensterheber vorne und
+
+   in Schwarz/Elfenbein (7QJ)                  (1H2)                                hinten mit Express Up/Down-Funktion
+− Armaturenbretteinlage in Wagenfarbe       − Dämmerungs- und Regensensor           (3IG)
+                                                                                 − Elektrisch verstellbare Außenspiegel
+   (7Q4)                                       (347)                                (GT8)
+− Lenkrad mit hochwertigem Soft-Touch-      − ESC Elektronische                  − Keyless Go (schlüsselloses Startsystem
+                                                                                    (GX4))
+   Bezug (318)                                 Stabilitätskontrolle
+− Automatisch abblendender Innenspiegel     − Tempomat mit                       Bei Elektro Version
+                                                                                 − 11W On Board Charger AC-Ladung 3-
+   mit Rahmen)                                 Geschwindigkeitsbegrenzer (416)
+− 3. Kopfstütze Rückbank (511)              − Autonomer Notbremsassistent mit       phasig (CP4)
+− Rückbank umklappbar 60/40 (CFN)                                                − Ladekabel Mode 3 Typ 2 (3-phasig, 32A,
+− Höhenverstellbar Kofferraumboden             Fußgänger- und
+                                               Radfahrererkennung (9S8)             Länge 6 Meter) (17C)
+   (256)                                    − E-Call: Automatischer Notruf &     − 3 Fahrmodi (ECO, Normal, Sport) (XG8)
+− Colour Therapy (LED                          SOS-Taste (RTR)
+                                            − Elektrische Feststellbremse (XC4)
+   Ambientbeleuchtung, 8 Farben zur         − Rückfahrsensoren (508)
+   Auswahl) (LHA)                           − Reifenpannen-Kit Fix & Go (499)
+− LED Dachhimmelbeleuchtung (LN7)
+− 6-fach verstellbarer Fahrersitz (JTM)     Bei Elektro Version
+− 4-fach verstellbarer Beifahrersitz (JWA)  − Acoustic Vehicle Alert System
+
+Bei Elektro & Hybrid Version                   (AVAS)
+− Abdeckung Mittelkonsole(5Z7)/(5Z6)
+
+Fahrzeug zeigt optionale Sonderausstattung. Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+
+1) Um Apple CarPlay auf dem Fahrzeugdisplay verwenden zu können benötigen Sie ein kompatibles iPhone 5 oder höher und einen aktiven Datentarif. Für eine
+optimale Leistung empfehlen wir die aktuelle iOS Version. Weitere Informationen finden Sie auf www.apple.com/de/ios/carplay.
+2) Um Android Auto auf dem Fahrzeug Display verwenden zu können, benötigen Sie ein kompatibles Android-Smartphone mit Android 6.0 oder höher, einen
+aktiven Datentarif und die neueste Version der Android Auto App. 6
+SERIENAUSSTATTUNG 600 LA PRIMA
+
+                             EXTERIEUR                                               INFOTAINMENT
+
+− 18“ Leichtmetallräder mit Diamant-Finish                  − 10“ Infotainment inkl. On Board-Navigation, Kabelloses1
+   215/55 R18 (1M5)                                                                         2
+                                                            Apple CarPlay & Android Auto , iVm. U-Connect Services
+− Außenspiegelgehäuse glanzschwarz (88Q)
+− LED Hauptscheinwerfer mit Tagfahrlicht in der Motorhaube                             ,
+                                                            (RDQ + RTK)
+   (LPX)
+− LED Blinklichter (3U1)                                    − 7“ TFT Kombiinstrument (JAL)
+− LED Nebelleuchten mit Abbiegefunktion (LNT)
+− LED Rückleuchten (LAY)                                    − USB Typ A & C-Anschlüsse vorne; Typ C in zweiter Sitzreihe
+− Chrom Highlights (5IF)                                       (RS4)
+− La Prima Badge an der B-Säule
+− B Säule glanzschwarz (33G)                                − Audiosystem mit 6 Lautsprechern (RCG)
+
+                                                            − Kabellose Smartphone-Ladestation (RFX)
+
+                INTERIEUR                                 SICHERHEIT                                  TECHNIK
+
+− Velours Fußmatten (0YB)                  − 6 Airbags                               − Klimaautomatik (140)
+− Smarte Mittelkonsole mit Armlehne                                                  − Keyless Go (schlüsselloses Startsystem
+                                           − Verkehrszeichenerkennung (0XR)
+   (132)                                                                                (GX4)) und Keyless Entry mit
+− Stoffsitze „Style“ in Schwarz/Elfenbein  − Automatischer Fernlicht-Assistent          Näherungssensor (9Z0)
+                                              (1H2)                                  − Elektrische Fensterheber vorne und
+   (212)                                                                                hinten mit Express Up/Down-Funktion
+− Höhenverstellbar Kofferraumboden         − Dämmerungs- und Regensensor                (3IG)
+                                              (347)                                  − Elektrisch verstellbare, anklappbare und
+   (256)                                                                                beheizbare Außenspiegel (GTD)
+− Lenkrad mit hochwertigem Soft-           − Assistiertes Fahren Level 2: Adaptiver  − Sensorgesteuerte, elektronische
+                                              Tempomat mit                              Heckklappe (JK2)
+   Touch-Bezug (318)                          Geschwindigkeitsbegrenzer (412)
+− Rahmenloser, selbst dimmender                                                      Bei Elektro Version
+                                           − Autonomer Notbremsassistent mit         − 11W On Board Charger AC-Ladung 3-
+   Rückspiegel (410)                          Fußgänger- und Radfahrererkennung
+− Winterpaket (6R7) (Sitzheizung (452),       (9S8)                                     phasig (CP4)
+                                                                                     − Ladekabel Mode 3 Typ 2 (3-phasig, 32A,
+   Beheizte Windschutzscheibe im           − Rückfahrkamera 180°- Perspektive
+   Bereich der Scheibenwischer (253))         (9YN)                                     Länge 6 Meter) (17C)
+− 6-fach verstellbarer Fahrersitz (JTM)                                              − 3 Fahrmodi (ECO, Normal, Sport) (XG8)
+− 4-fach verstellbarer Beifahrersitz       − Toter-Winkel-Assistent (GPB)            − Wärmepumpe (BBV)
+   (JWA)
+− 3. Kopfstütze Rückbank (511)             − E-Call: Automatischer Notruf & SOS-
+− Türgriffe innen verchromt (5MT)             Taste (RTR)
+− Armaturenbretteinlage Elfenbein
+   (7Q4)                                   − Einparksensoren vorne, seitlich &
+− Rückbank umklappbar 60/40 (CFN)             hinten (XAH)
+− Tasche in der Rückenlehne (CSM)
+− Abgedunkelte Heck- und                   − Elektrische Feststellbremse (XC4)
+   Seitenscheiben (GEG)
+− Colour Therapy (LED                      − Reifenpannen-Kit Fix & Go (499)
+   Ambientbeleuchtung, 8 Farben zur
+   Auswahl) (LHA)                          Bei Elektro Version                       1) Um Apple CarPlay auf dem Fahrzeugdisplay
+− LED Dachhimmelbeleuchtung (LN7)          − Acoustic Vehicle Alert System (AVAS)    verwenden zu können benötigen Sie ein
+                                                                                     kompatibles iPhone 5 oder höher und einen
+Bei Elektro & Hybrid Version                                                         aktiven Datentarif. Für eine optimale Leistung
+− Abdeckung Mittelkonsole La Prima                                                   empfehlen wir die aktuelle iOS Version. Weitere
+                                                                                     Informationen finden Sie auf
+   (B2B)                                                                             www.apple.com/de/ios/carplay.
+
+                                                                                     2) Um Android Auto auf dem Fahrzeug Display
+                                                                                     verwenden zu können, benötigen Sie ein
+                                                                                     kompatibles Android-Smartphone mit Android 6.0
+                                                                                     oder höher, einen aktiven Datentarif und die
+                                                                                     neueste Version der Android Auto App.
+
+                                                                                                                                                                                                                               7
+
+Fahrzeug zeigt optionale Sonderausstattung. Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+SERIENAUSSTATTUNG 600 SPORT
+
+                             EXTERIEUR                                               INFOTAINMENT
+
+− 18" Leichtmetallräder SPORT 215/55R18(CW5)                      − 10“ Infotainment inkl. On Board-Navigation, Kabelloses1
+− Exterieur Highlights in Schwarz (CW9)                                                           2
+− Außenspiegelgehäuse glanzschwarz (88Q)                          Apple CarPlay & Android Auto , iVm. U-Connect Services
+− LED Hauptscheinwerfer mit Tagfahrlicht in der Motorhaube
+                                                                                             ,
+   (LPX)                                                          (RDQ + RTK)
+− LED Blinklichter (3U1)
+− LED Nebelleuchten mit Abbiegefunktion (LNT)                     − 7“ TFT Kombiinstrument (JAL)
+− LED Rückleuchten (LAY)
+− Sport Badge                                                     − USB Typ A & C-Anschlüsse vorne; Typ C in zweiter Sitzreihe
+− B Säule glanzschwarz (33G)                                         (RS4)
+− Auspuff in chrom (NEC)
+                                                                  − Audiosystem mit 6 Lautsprechern (RCG)
+
+                                                                  − Kabellose Smartphone-Ladestation (RFX)
+
+                INTERIEUR                                 SICHERHEIT                                  TECHNIK
+
+− Velours Fußmatten (0YB)                  − 6 Airbags                               − Klimaautomatik (140)
+                                           − Verkehrszeichenerkennung (0XR)          − Keyless Go (schlüsselloses Startsystem
+− Smarte Mittelkonsole mit Armlehne        − Automatischer Fernlicht-Assistent
+   (132)                                                                                (GX4)) und Keyless Entry mit
+                                              (1H2)                                     Näherungssensor (9Z0)
+− Eco-Leder-/Stoffsitze „Sport“ in         − Dämmerungs- und Regensensor             − Elektrische Fensterheber vorne und
+   Schwarz (C8L)                                                                        hinten mit Express Up/Down-Funktion
+                                              (347)                                     (3IG)
+− Höhenverstellbar Kofferraumboden         − Assistiertes Fahren Level 2: Adaptiver  − Elektrisch verstellbare, anklappbare und
+   (256)                                                                                beheizbare Außenspiegel (GTD)
+                                              Tempomat mit                           − Sensorgesteuerte, elektronische
+− Lenkrad mit hochwertigem Soft-              Geschwindigkeitsbegrenzer(412)            Heckklappe (JK2)
+   Touch-Bezug (318)                       − Autonomer Notbremsassistent mit
+                                              Fußgänger- und Radfahrererkennung      Bei Elektro Version
+− Rahmenloser, selbst dimmender               (9S8)                                  − 11W On Board Charger AC-Ladung 3-
+   Rückspiegel (410)                       − Rückfahrkamera 180°- Perspektive
+                                              (9YN)                                     phasig (CP4)
+− Elektr. 6-fach verstellbarer Fahrersitz  − Toter-Winkel-Assistent (GPB)            − Ladekabel Mode 3 Typ 2 (3-phasig, 32A,
+   mit Massagefunktion, manuell 6-fach     − E-Call: Automatischer Notruf & SOS-
+   verstellbarer Beifahrersitz (33S)          Taste (RTR)                               Länge 6 Meter) (17C)
+                                           − Einparksensoren vorne, seitlich &       − 3 Fahrmodi (ECO, Normal, Sport) (XG8)
+− Sitzheizung (452)                           hinten (XAH)                           − Wärmepumpe (BBV)
+                                           − Elektrische Feststellbremse (XC4)
+− 3. Kopfstütze Rückbank (511)             − Reifenpannen-Kit Fix & Go (499)
+
+− Türgriffe innen verchromt (5MT)          Bei Elektro Version
+                                           − Acoustic Vehicle Alert System (AVAS)
+− Armaturenbretteinlage in schwarz
+   (7Q4)
+
+− Rückbank umklappbar 60/40 (CFN)
+
+− Tasche in der Rückenlehne (CSM)
+
+− Abgedunkelte Heck- und
+   Seitenscheiben (GEG)
+
+− Colour Therapy (LED
+   Ambientbeleuchtung, 8 Farben zur
+   Auswahl) (LHA)
+
+− LED Dachhimmelbeleuchtung (LN7)
+
+Bei Elektro & Hybrid Version
+− Abdeckung Mittelkonsole(5Z7)/(5Z6)
+
+Fahrzeug zeigt optionale Sonderausstattung. Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+
+1) Um Apple CarPlay auf dem Fahrzeugdisplay verwenden zu können benötigen Sie ein kompatibles iPhone 5 oder höher und einen aktiven Datentarif. Für eine
+
+optimale Leistung empfehlen wir die aktuelle iOS Version. Weitere Informationen finden Sie auf www.apple.com/de/ios/carplay.
+
+2) Um Android Auto auf dem Fahrzeug Display verwenden zu können, benötigen Sie ein kompatibles Android-Smartphone mit Android 6.0 oder höher, einen       8
+
+aktiven Datentarif und die neueste Version der Android Auto App.
+FIAT 600 OPTIONEN
+
+                                                   Bestellcode POP        ICON LA PRIMA SPORT
+                                                                                 Preise exkl. NoVA u. MwSt.
+
+SITZE „CANNELLONI“                                       B9G          -   -      500,-  -
+                                                           +
+Sitze “Cannelloni” in Dunkelbraun/Elfenbein inkl.                  325,-  325,-  ■      -
+elektr. 6-fach verstellbarer Fahrersitz mit                33S
+Massagefunktion, manuell 6-fach verstellbarer                         -   815,-  -      -
+Beifahrersitz                                            6R7       200,-
+                                                                   500,-  200,-  200,-  200,-
+WINTER PAKET                                                +      235,-  500,-           ■
+                                                          CSM             235,-     ■     -
+452 – Sitzheizung (Vordersitze)                    (Tasche in der
+253 – Beheizte Windschutzscheibe im Bereich        Rückenlehne)                  235,-
+der Scheibenwischer
+                                                            +
+KOMFORT PAKET                                              511
+                                                   (3. Kopfstütze
+XPN – Parksensoren vorne und hinten                  Rückbank)
+RCG – Audiosystem mit 6 Lautsprechern
+9YN – Rückfahrkamera 180°- Perspektive                   B0F
+9Z0 – Keyless Entry mit Näherungssensor
+RDQ – On Board-Navigation                                B5K
+0XR – Verkehrszeichenerkennung
+RFX - Kabellose Smartphone-Ladestation                   BBV
+
+Ladekabel MODE 2 für Haussteckdose (230V                 1M4
+13A 3,0 kW)
+(Elektro)
+
+Wärmepumpe
+(Elektro)
+
+17"-Leichtmetallräder Ganzjahresreifen
+
+■ = Serienausstattung, – = nicht verfügbar; Alle Preise exkl. NoVA und 20% MwSt.
+Pakete, deren Inhalte sich überschneiden, sind nicht miteinander kombinierbar.
+
+                                                                                                                                                                                                                    9
+FIAT 600 OPTIONEN                                                                Interieur, Felgen & Reifen
+
+INTERIEUR
+
+                POP                ICON               LA PRIMA                LA PRIMA            SPORT
+                                    J**                    S**                     S**               T**
+Versionscode    B**                  611                   022                    569                619
+
+Interieurcode   822
+
+Polsterung      Jacquard-          Jacquard-          Stoffsitze           Eco-Ledersitze         Eco-Leder-
+                 Stoffsitze         Stoffsitze                                                     /Stoffsitze
+
+Sitzbezug       „Fiat Monogramm“   „Fiat Monogramm“      Sitze “Style” in  Sitze “Cannelloni” in  Sitze “Sport” in
+                            in                 in     Schwarz/Elfenbein    Dunkelbraun/Elfen          Schwarz
+
+                Schwarz/Elfenbein  Schwarz/Elfenbein                                  bein            Schwarz
+
+Armaturenbrett   Ice Grau          Wagenfarbe         Elfenbein matt       Elfenbein matt
+                granuliert-
+
+FELGEN & REIFEN                    Bestell-           POP                  ICON  LA PRIMA         SPORT
+                                     code               ■
+                 Bezeichnung                            -
+                                                        -
+16“ Stahlräder mit Bi-Color        1MW                  -                  -               -      -
+Radabdeckungen
+215/65 R16
+
+17“ Leichtmetallräder mit
+
+Diamant-Finish                     1M2                                     ■               -      -
+
+215/60 R17
+
+18“ Leichtmetallräder mit
+
+Diamant-Finish                     1M5                                     -               ■      -
+
+215/55 R18
+
+18" Leichtmetallräder              CW5                                     -               -      ■
+SPORT 215/55R18
+
+■ = Serienausstattung, – = nicht verfügbar; Alle Preise exkl. NoVA und 20% MwSt.
+Pakete, deren Inhalte sich überschneiden, sind nicht miteinander kombinierbar.
+
+                                                                                                                                                                                                                   10
+LACKFARBEN
+
+                       Optionscode                                        POP          ICON   LA PRIMA  SPORT
+                                                                          B**           J**       S**     T**
+
+UNI-LACKIERUNGEN       5CA                                                350,-        350,-     350,-   350,-
+                                                                                       350,-     350,-   350,-
+268 Gelato Weiß                                                                        350,-     350,-   350,-
+
+601 Cinema Schwarz     5DL                                                350,-           ■         ■   500,-
+                                                                                       500,-     500,-  500,-
+111 Passione Rot       5CB                                                350,-        500,-     500,-  500,-
+                                                                                       500,-     500,-  500,-
+METALLIC-LACKIERUNGEN
+                                                                                          -         -       ■
+572 Sole Orange        52T                                                ■
+                                                                                          -      750,-   750,-
+688 Mare Grün          52U                                                500,-           -      750,-   750,-
+                                                                                          -      750,-   750,-
+636 Cappuccino Beige   3YS                                                500,-           -      750,-   750,-
+                                                                                          -      750,-   750,-
+959 Acqua Blau         5DN                                                500,-           -      750,-   750,-
+                                                                                          -              750,-
+352 Acid Grün          AJ3                                                -                         -
+
+BI-COLORE LACKIERUNGEN (DACH SCHWARZ)
+
+946 Passione Rot /     5FA                                                -
+schwarzes Dach
+
+934 Gelato Weiss /     5EZ                                                -
+schwarzes Dach
+
+524 Sole Orange /      5ZA                                                -
+schwarzes Dach
+
+522 Mare Grün /        5SH                                                -
+schwarzes Dach
+
+640 Cappuccino Beige   9LP                                                -
+/ schwarzes Dach
+
+960 Acqua Blau /       5ZW                                                -
+schwarzes Dach
+
+846 Acid Grün /        BCK                                                -
+schwarzes Dach
+
+■ = Serienausstattung, – = nicht verfügbar; alle Preise exkl. 20% MwSt.)                                        11
+
+Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+LACKFARBEN
+
+ UNI-LACKIERUNGEN
+
+Passione Rot       Gelato Weiß                                                         Cinema Schwarz
+
+METALLIC-LACKIERUNGEN
+
+Sole Orange        Acqua Blau                                                          Mare Grün       Cappuccino Beige
+
+            Acid Grün
+
+BI-COLORE LACKIERUNGEN (DACH SCHWARZ)
+
+Passione Rot       Gelato Weiß                                                         Acid Grün
+
+Sole Orange        Acqua Blau                                                          Mare Grün       Cappuccino Beige
+
+FIAT (600)RED – AUS AMORE ZUR ZUKUNFT
+
+              Wer die Außenfarbe ‚Passione Rot‘ wählt, entscheidet sich automatisch
+              für (RED).
+
+              Werden Sie gesehen: Wer (RED) fährt, fällt auf – sei es durch die markante
+
+              Farbe oder das exklusive (RED) Badge.
+
+                                                                                                                                             *nicht für Sport verfügbar
+
+Die Farbdarstellung kann durch Bildschirm- und Druckereinstellung beeinflusst werden.
+TECHNISCHE DATEN – 600 HYBRID
+
+                                                                     600 Hybrid
+
+KAROSSERIE                                                                         5
+Türen                                                                              5
+Anzahl der Sitzplätze                                                            4.178
+Länge (mm)                                                     1.781 (mit Außenspiegel 1.981)
+Breite (mm)                                                                      1.592
+Höhe (inkl. Antenne)                                                            2.557
+Radstand (mm)                                                                846 / 768
+Überhang vorne / hinten                                                          1.280
+Masse des Fahrzeugs minimal (kg)                                                 0,77
+Batteriekapazität (kWh)                                                          1.100
+Höchstzul. Anhängelast gebremst (kg)                                        385 / 1256
+Kofferraumvolumen min. / max. (Sitzreihe umgeklappt) in Liter                     44
+Kraftstofftankinhalt (l)
+ANTRIEB / MOTOR / GETRIEBE                                     Mild Hybrid Motor (T-Gen3)
+Motorart
+                                                               1.2l 3-Zylinder-Turbo Benzinmotor mit Start & Stopp
+Verbrennungsmotor                                                  Automatik, Direkt-Einspritzung, Turbolader mit
+                                                                  variabler Geometrie, Ladeluftkühler, Steuerkette
+Elektromotor
+Hubraum (cm3)                                                  48V Elektromotor, Batterie 0,876kWh, 12V    Riemen-
+                                                                                        Starter-Generator
+Leistung kW (PS) bei U/min
+                                                                                                  1.199
+Max. Drehmoment (Nm) bei U/min
+Abgasklasse                                                    Systemleistung: 81 (110)  Systemleistung: 107(145)
+FAHRLEISTUNGEN UND VERBRAUCH
+Höchstgeschwindigkeit km/h                                     Verbrennungsmotor: 74     Verbrennungsmotor: 100 (136)
+Beschleunigung 0-100 km/h in Sek.                              (100)                     Elektromotor: 21 (28)
+                                                               Elektromotor: 21 (28)
+Verbrauch auf 100 km kombiniert (l) WLTP*                                                            230 @ 1750
+                                                                         205 @ 1750
+CO2-Emissionen kombiniert WLTP*
+KRAFTÜBERTRAGUNG UND FAHRWERK                                                            E6e-bis
+Antrieb
+Getriebe                                                       184                                   200
+Vorderradaufhängung
+Hinterradaufhängung                                            10,5                                  8,5
+Bremsen: Scheibenbremsen (Ø mm)
+                                                                                          4,8 - 4,9
+Serienbereifung                                                                          109 g/km
+
+                                                                                       Vorderräder
+                                                                6-Gang Doppelkupplungautomatik (eDCT)
+
+                                                                       MacPherson Einzelradaufhängung
+                                                                           Twist Beam mit Panhard Bar
+
+                                                               Vorne: Ø 302 x 26mm // Hinten: Ø 249 x 10mm
+
+                                                                                          215/65 R16
+                                                                                          215/60 R17
+                                                                                          215/55 R18
+
+                                                                                                                       13
+TECHNISCHE DATEN – 600 BENZINER
+
+KAROSSERIE                                                                             600 Benziner
+Türen
+Anzahl der Sitzplätze                                                                               5
+Länge (mm)                                                                                          5
+Breite (mm)                                                                                      4.178
+Höhe (inkl. Antenne)                                                           1.779 (mit Außenspiegel 1.981)
+Radstand (mm)                                                                                    1.592
+Überhang vorne / hinten                                                                          2.557
+Masse des Fahrzeugs minimal (kg)                                                             846 / 768
+Höchstzul. Anhängelast gebremst (kg)                                                             1.190
+Kofferraumvolumen min. / max. (Sitzreihe umgeklappt) in Liter                                    1.100
+Kraftstofftankinhalt (l)                                                                     385 / 1256
+ANTRIEB / MOTOR / GETRIEBE                                                                         44
+
+Verbrennungsmotor                                              1.2l 3-Zylinder-Turbo Benzinmotor Generation 3 mit
+                                                                                       DirektEinspritzung
+Hubraum (cm3)                                                                                    1.199
+Leistung kW (PS) bei U/min                                                                     74 (100)
+Max. Drehmoment (Nm) bei U/min                                                              205 @ 1750
+Abgasklasse                                                                                    E6e-bis
+FAHRLEISTUNGEN UND VERBRAUCH
+Höchstgeschwindigkeit km/h                                                                        184
+Beschleunigung 0-100 km/h in Sek.                                                                 10,9
+                                                                                                5,6-5,7
+Verbrauch auf 100 km kombiniert (l) WLTP*
+                                                                                            127-128 g/km
+CO2-Emissionen kombiniert WLTP*
+KRAFTÜBERTRAGUNG UND FAHRWERK                                                              Vorderräder
+Antrieb                                                                             6-Gang Schaltgetriebe
+Getriebe                                                                   MacPherson Einzelradaufhängung
+Vorderradaufhängung                                                            Twist Beam mit Panhard Bar
+Hinterradaufhängung                                               Vorne: Ø 302 x 26mm // Hinten: Ø 249 x 10mm
+
+Bremsen: Scheibenbremsen (Ø mm)                                                              215/65 R16
+                                                                                              215/60 R17
+Serienbereifung                                                                               215/55 R18
+
+                                                                                                                   14
+TECHNISCHE DATEN – 600 ELEKTRO
+
+                                       600 Elektro POP 600 Elektro ICON              600 Elektro LA     600 Elektro SPORT
+                                                                                          PRIMA
+
+KAROSSERIE
+
+Türen                                                                        5
+Anzahl der Sitzplätze                                                        5
+Länge (mm)                                                                 4.178
+Breite (mm)                                               1.779 (mit Außenspiegel 1.981)
+Höhe (inkl. Antenne)                                                       1.577
+Radstand (mm)                                                             2.557
+Überhang vorne / hinten                                                846 / 763
+Masse des Fahrzeugs minimal                                             1.520 kg
+Gewicht Batterie                                                         339 kg
+Höchstzul. Anhängelast gebremst /
+ungebremst                                                       nicht zugelassen
+
+Kofferraumvolumen min. / max.                                         360 / 1231
+(Sitzreihe umgeklappt) in Liter
+
+ELEKTROANTRIEB
+
+Motortyp                                                  Permanentmagneterregter Synchronmotor
+Höchstleistung                                                                 115 kW (156 PS)
+
+Elektrische Nenndauerleistung 30 min.                                                       62 kW
+Max. Drehmoment                                                                            260 Nm
+On-Board-Charger                                                                   11 kW (CCS Typ 2)
+Batteriekapazität brutto / netto                                                        54 / 51 kWh
+Ladeleistung max. DC / AC*                                100 kW (DC Gleichstrom) / 11 kW (AC Wechselstrom)
+Ladedauer AC 3,7kW 0-100%**                                                           16:10 Stunden
+Ladedauer AC 11kW 0-100%**                                                            5:45 Stunden
+Ladedauer DC 100kW 20-80%**                                                             27 Minuten
+
+FAHRLEISTUNGEN UND VERBRAUCH
+
+Höchstgeschwindigkeit km/h                                            150 km/h
+Beschleunigung 0-100 km/h in Sek.
+Stromverbrauch kombiniert WLTP***                                            9,0
+CO2-Emissionen kombiniert WLTP
+Reichweite kombiniert WLTP***          15,1 kWh / 100 km  15,1 kWh / 100 km          15,2 kWh / 100 km  15,2 kWh / 100 km
+                                             406 km                                                           406 km
+                                                                             0 g/km
+
+                                                          409 km                     406 km
+
+Reichweite Stadtverkehr WLTP***        591 km             604 km                     591 km                  591 km
+KRAFTÜBERTRAGUNG UND FAHRWERK
+
+Antrieb                                                               Vorderräder
+Vorderradaufhängung
+Hinterradaufhängung                                       MacPherson Einzelradaufhängung
+Bremsen: Scheibenbremsen (mm)
+Serienbereifung                                           Twist Beam mit Panhard Bar
+
+                                                          Vorne: Ø 302 x 26mm // Hinten: Ø 268 x 12mm
+
+                                       215/65 R16         215/60 R17                 215/55 R18              215/55 R18
+
+* Ganz allgemein beeinflussen die Umgebungs- und Batterietemperaturen sowie der Ladezustand der Batterie (SOC, State of Charge) die maximal mögliche Ladeleistung. Die angegebene
+maximale Ladeleistung wurde bei Temperaturen über 20°C und einem niedrigen Ladezustand der Batterie (SOC, State of Charge) bis zu 20 Prozent ermittelt („Rahmenbedingungen“) und
+nimmt mit fortschreitendem Ladezustand der Batterie, aber auch bei Temperaturen unter 20°C stark ab. Außerhalb der Rahmenbedingungen wird die Ladeleistung von der genannten Angabe
+abweichen. Zudem können sich Ladestationen auch bei gleicher kW-Leistung in ihrem Ladeverhalten unterscheiden und hat auch der maximale Ladestrom der Ladestation einen Einfluss auf
+die fließende Energiemenge und damit die maximal mögliche Ladeleistung. (DC: Direct Current, Gleichstrom; AC: Alternating Current, dh Wechselstrom)
+** Die angegeben Ladezeiten sind lediglich als Richtwerte zu verstehen und können von verschiedenen Faktoren nachteilig beeinflusst werden, wie etwa von Stromschwankungen im Netz
+bzw an der Ladesäule, den technischen Zustand der Ladesäule und der verwendeten Ladekabel sowie den Temperatur- und Wetterverhältnissen.
+*** Die angegebenen Werte zu Reichweite und Stromverbrauch basieren auf dem WLTP-Testverfahren. Die tatsächliche Reichweite kann aufgrund zahlreicher Faktoren wie persönlicher
+Fahrstil, Topographie, Außentemperatur, Verwendung von Heizung bzw. Klimaanlage, dem Ladestand der Batterie sowie Zustand, Gebrauch und Ausstattung des Fahrzeugs variieren. Die
+Verbrauchs- und Reichweitenangaben sind nicht Bestandteil des Angebotes, sondern dienen allein Vergleichszwecken zwischen den verschiedenen Fahrzeugtypen. Bei den Angaben zu
+Verbrauch und Reichweite handelt es sich um Werte, die im Rahmen der Vorabdatenkonfiguration für das Kraftfahrzeug berechnet wurden. Es ist nicht ausgeschlossen, dass es im Zuge des
+Produktionsprozesses zu Abweichungen kommt und daher die im Rahmen der Vorabdatenkonfiguration errechneten Verbrauchs- und Reichweitenangaben nicht denen des ausgelieferten
+Kraftfahrzeugs entsprechen. Auch bei ähnlich oder gleich ausgestatteten Lagerfahrzeugen können die Verbrauchs- und reichweitenangaben aufgrund eines früheren Produktionstermins
+abweichen. Insbesondere können sich durch Mehrausstattungen (z.B. breitere Reifen mit einer anderen Effizienzklasse, Schiebedach etc.) relevante Fahrzeugparameter, wie z. B. Gewicht,
+
+Rollwiderstand und Aerodynamik verändern und sich dadurch abweichende Verbrauchs- und Reichweitenangaben ergeben.
+
+                                                                                                                                                                                                                           15
+Unverbindlich empfohlene, nicht kartellierte Richtpreise ab Vertriebspartner. Abbildungen sind Symbolfotos.
+Änderungen, Satzfehler vorbehalten. FCA Austria GmbH, 1120 Wien, Schönbrunner Straße 297
+

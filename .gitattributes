@@ -2,3 +2,4 @@ data/research/captures/b013/*.pdf binary
 data/research/captures/b013/*.html -text
 data/research/first100/*.json text eol=lf
 data/research/first100/*.md text eol=lf
+data/research/price_atlas/extracted/*.txt text eol=lf

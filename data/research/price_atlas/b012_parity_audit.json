@@ -1,0 +1,301 @@
+{
+  "reconciliation": {
+    "inserted": 0,
+    "updated": 5,
+    "unchanged": 2098,
+    "ambiguous": 8,
+    "ambiguous_collisions": [
+      {
+        "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "AT",
+        "price_value": "46634.81",
+        "price_date": "2026-12",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1003,
+          1006
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "AT",
+        "price_value": "50690",
+        "price_date": "2026-12",
+        "source_ids_json": "[\"R-INT-034\"]",
+        "matched_row_ids": [
+          1005,
+          1007
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "AT",
+        "price_value": "46634.81",
+        "price_date": "2026-12",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1003,
+          1006
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "AT",
+        "price_value": "50690",
+        "price_date": "2026-12",
+        "source_ids_json": "[\"R-INT-034\"]",
+        "matched_row_ids": [
+          1005,
+          1007
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "DE",
+        "price_value": "52872",
+        "price_date": "2026-03",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1010,
+          1012
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+        "market": "DE",
+        "price_value": "52872",
+        "price_date": "2026-03",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1010,
+          1012
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+        "market": "DE",
+        "price_value": "60285",
+        "price_date": "2026-03",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1014,
+          1016
+        ]
+      },
+      {
+        "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+        "market": "DE",
+        "price_value": "60285",
+        "price_date": "2026-03",
+        "source_ids_json": "[\"R-INT-026\"]",
+        "matched_row_ids": [
+          1014,
+          1016
+        ]
+      }
+    ],
+    "updated_fields": [
+      {
+        "config_id": "renault.r5.evolution-120-ps-urban-range.fwd.my2026.bev",
+        "row_id": 1500,
+        "source_market": "AT",
+        "vat_status": "brutto_incl_vat"
+      },
+      {
+        "config_id": "renault.r5.iconic-five-150-ps-comfort-range.fwd.my2026.bev",
+        "row_id": 1501,
+        "source_market": "AT",
+        "vat_status": "brutto_incl_vat"
+      },
+      {
+        "config_id": "renault.r5.roland-garros-150-ps-comfort-range.fwd.my2026.bev",
+        "row_id": 1504,
+        "source_market": "AT",
+        "vat_status": "brutto_incl_vat"
+      },
+      {
+        "config_id": "renault.r5.techno-120-ps-urban-range.fwd.my2026.bev",
+        "row_id": 1508,
+        "source_market": "AT",
+        "vat_status": "brutto_incl_vat"
+      },
+      {
+        "config_id": "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev",
+        "row_id": 1515,
+        "source_market": "AT",
+        "vat_status": "brutto_incl_vat"
+      }
+    ]
+  },
+  "parity_audit": {
+    "TOTAL_JSON_OBSERVATIONS": 2111,
+    "TOTAL_SQLITE_OBSERVATIONS": 2111,
+    "MISSING_SQLITE_ROWS": 0,
+    "UNEXPECTED_SQLITE_ROWS": 0,
+    "AMBIGUOUS_MATCHES": 4,
+    "FIELD_MISMATCHES": 0,
+    "UNEXPLAINED_NULL_VALUES": 0,
+    "DUPLICATE_ACTIVE_OBSERVATIONS": 10,
+    "duplicate_active_groups": 5,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "schema_projection_fields": [
+      "config_id",
+      "market",
+      "price_value",
+      "currency",
+      "price_basis",
+      "price_date",
+      "vat_status",
+      "source_ids_json",
+      "source_market"
+    ],
+    "legitimate_projection_rules": {
+      "vat_status": "JSON vat_status, else tax_treatment; NULL when neither is stated",
+      "source_market": "JSON source_market; NULL when absent (foreign/local market not inferred from market)",
+      "source_ids_json": "JSON source_ids, else [source_id]"
+    },
+    "details": {
+      "missing": [],
+      "unexpected": [],
+      "ambiguous": [
+        {
+          "key": [
+            "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+            "AT",
+            "46634.81",
+            "EUR",
+            "configurator_gross",
+            "2026-12",
+            "[\"R-INT-026\"]"
+          ],
+          "json_count": 2,
+          "sqlite_count": 2
+        },
+        {
+          "key": [
+            "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+            "AT",
+            "50690",
+            "EUR",
+            "ab",
+            "2026-12",
+            "[\"R-INT-034\"]"
+          ],
+          "json_count": 2,
+          "sqlite_count": 2
+        },
+        {
+          "key": [
+            "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+            "DE",
+            "52872",
+            "EUR",
+            "uvp_gross",
+            "2026-03",
+            "[\"R-INT-026\"]"
+          ],
+          "json_count": 2,
+          "sqlite_count": 2
+        },
+        {
+          "key": [
+            "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+            "DE",
+            "60285",
+            "EUR",
+            "uvp_gross",
+            "2026-03",
+            "[\"R-INT-026\"]"
+          ],
+          "json_count": 2,
+          "sqlite_count": 2
+        }
+      ],
+      "field_mismatches": [],
+      "unexplained_nulls": [],
+      "duplicate_active_groups": [
+        {
+          "identity": [
+            "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+            "AT",
+            "46634.81",
+            "EUR",
+            "configurator_gross",
+            "2026-12",
+            null
+          ],
+          "count": 2,
+          "source_ids": [
+            "[\"R-INT-026\"]",
+            "[\"R-INT-026\"]"
+          ]
+        },
+        {
+          "identity": [
+            "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+            "AT",
+            "50690",
+            "EUR",
+            "ab",
+            "2026-12",
+            null
+          ],
+          "count": 2,
+          "source_ids": [
+            "[\"R-INT-034\"]",
+            "[\"R-INT-034\"]"
+          ]
+        },
+        {
+          "identity": [
+            "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+            "DE",
+            "52872",
+            "EUR",
+            "uvp_gross",
+            "2026-03",
+            null
+          ],
+          "count": 2,
+          "source_ids": [
+            "[\"R-INT-026\"]",
+            "[\"R-INT-026\"]"
+          ]
+        },
+        {
+          "identity": [
+            "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+            "DE",
+            "60285",
+            "EUR",
+            "uvp_gross",
+            "2026-03",
+            null
+          ],
+          "count": 2,
+          "source_ids": [
+            "[\"R-INT-026\"]",
+            "[\"R-INT-026\"]"
+          ]
+        },
+        {
+          "identity": [
+            "volkswagen.id-3.neo-50-kwh-life.bev",
+            "AT",
+            "36690",
+            "EUR",
+            "uvp_gross",
+            "2026-12",
+            null
+          ],
+          "count": 2,
+          "source_ids": [
+            "[\"R-INT-026\"]",
+            "[\"R-INT-024\"]"
+          ]
+        }
+      ]
+    }
+  }
+}
