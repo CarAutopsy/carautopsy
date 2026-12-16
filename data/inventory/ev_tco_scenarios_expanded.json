@@ -135,7 +135,7 @@
       "variant": "Techno 150 Comfort Range",
       "powertrain": "BEV",
       "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 17.3,
       "consumption_basis": "real_world",
       "list_price_eur": 32690.0,
@@ -164,7 +164,8 @@
       },
       "source_ids": [
         "catalog:renault.5.etech.52kwh-150.json",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-060:DE_AT_ONLY_SWEEP"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },

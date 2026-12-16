@@ -2,15 +2,15 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 992, 'TCO_READY_AT': 7, 'TCO_READY_AT_AND_DE': 10, 'TCO_READY_DE': 110}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 122, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 987, 'TCO_READY_AT': 6, 'TCO_READY_AT_AND_DE': 11, 'TCO_READY_DE': 115}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 127, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
 | Config ID | Segment | Tier | AT Ready | DE Ready | Missing AT | Missing DE |
 |---|---|---|---|---|---|---|
 | `kia.ev3.sv.air-standard-range.suv.my2027.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.60.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.85.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -31,6 +31,9 @@ Total configurations evaluated: **1316**
 | `byd.tang.standard.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c3.citro-n-standard-range-you.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c3.elektromotor-113-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `citroen.c3.standard-range-you.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
@@ -46,6 +49,3 @@ Total configurations evaluated: **1316**
 | `kia.ev3.81-4-kwh-awd-gt.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev3.81-4-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `kia.ev3.81-4-kwh-gt-line.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
