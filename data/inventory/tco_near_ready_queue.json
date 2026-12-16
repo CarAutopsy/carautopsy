@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 275,
+    "total_entries": 277,
     "by_market": {
       "AT": 115,
-      "DE": 160
+      "DE": 162
     },
     "by_missing_count": {
-      "1": 129,
+      "1": 131,
       "2": 146
     },
-    "one_field_away": 129,
+    "one_field_away": 131,
     "two_fields_away": 146
   },
   "at_near_ready": [
@@ -4614,6 +4614,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "opel.corsa.electric-long-range.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric Long Range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 13,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "make": "Opel",
+      "model": "Grandland",
+      "variant": "Electric Long Range (97 kWh) GS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 13,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -6573,25 +6623,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "opel.corsa.electric-long-range.bev",
+      "config_id": "opel.corsa.electric-136-ps.bev",
       "make": "Opel",
       "model": "Corsa",
-      "variant": "Electric Long Range",
+      "variant": "Electric 136 PS",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -6605,25 +6655,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
       "make": "Opel",
-      "model": "Grandland",
-      "variant": "Electric Long Range (97 kWh) GS",
+      "model": "Corsa",
+      "variant": "Electric 156 PS / 115 kW",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -10398,6 +10448,56 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 12,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "opel.corsa.electric-long-range.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric Long Range",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 13,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "make": "Opel",
+      "model": "Grandland",
+      "variant": "Electric Long Range (97 kWh) GS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 13,
       "research_priority": "P1"
     },
     {
@@ -14472,25 +14572,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "opel.corsa.electric-long-range.bev",
+      "config_id": "opel.corsa.electric-136-ps.bev",
       "make": "Opel",
       "model": "Corsa",
-      "variant": "Electric Long Range",
+      "variant": "Electric 136 PS",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -14504,25 +14604,25 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
       "make": "Opel",
-      "model": "Grandland",
-      "variant": "Electric Long Range (97 kWh) GS",
+      "model": "Corsa",
+      "variant": "Electric 156 PS / 115 kW",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
           "field": "gross_vehicle_weight_kg",
