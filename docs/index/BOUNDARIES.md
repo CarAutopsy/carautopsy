@@ -65,7 +65,9 @@ configuration that supersedes the old one.
   the WO-1d states below): an indicated price is never `confirmed_orderable`, and
   an observation is not routed to `indicative/` solely for lacking confirmed
   orderability. `confirmed_orderable` requires a stated start and end covering
-  the export date, availability `orderable`, `list_cash`, EUR.
+  the export date, availability `orderable`, `list_cash`, EUR. Historical rows in `indicative/`
+  keep every usable observation; their `confirmed_orderable` flag also requires `list_cash`, EUR,
+  real validity dates and, when present, a real non-future observation date (`observed_at`).
 - One record per market (AT, DE). BEV only. No currency conversion, no registration date.
 - Internal: `--allow-internal`; LOCAL_ONLY also needs `--allow-local-only`.
 - Nothing is written under `catalog/`. `<out>/CURRENT` names the active
@@ -90,6 +92,11 @@ PR #354 is not merged. Nothing here imports it. WO-1d must pin head
 - `0003` (owner GO 2026-12-11) rebuilds `vehicle_config` so `prod_from` may be NULL,
   only with `prod_span_status = 'unknown'`. No placeholder dates.
 - `0004` adds `local_only` to offers and production intervals.
+- `0008` is additive and recreates `trg_mo_dates_i` / `trg_mo_dates_u` with strict
+  calendar validation. `0002` stays byte-identical to the merge base so existing
+  masters keep their stored checksum; `0007` is reserved for the downstream
+  `0007_fingerprint_ca_issuance.sql` migration. The runner applies pending migrations
+  by version, so an existing master with `0008` applies a later `0007` cleanly.
 - `market_offer.valid_from` is still required; `valid_from_basis` says whether it
   was stated or is only the observation date.
 - No production cutover: synthetic and shadow copies only.
