@@ -20,7 +20,7 @@ const vehicleNameHtml = (make, label) => {
   const full = String(label ?? "");
   return full.startsWith(name) ? `${brandNameHtml(name)}${escape(full.slice(name.length))}` : `${brandLogoHtml(name)}${escape(full)}`;
 };
-const css = `*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#172623;font:15px/1.5 system-ui,sans-serif}header{background:#142323;color:#fff;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:700}.tagline{font-size:13px;color:#b8d4cc}main{max-width:1220px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}p{margin:0 0 12px}.muted{color:#536762}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #b6cac3;text-decoration:none;font-size:13px;font-weight:600;color:#172623}.pill.active{background:#142323;border-color:#142323;color:#fff}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto;gap:10px;padding:16px;background:white;border:1px solid #d5e0dc;border-radius:12px;margin:16px 0}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid #b6cac3;border-radius:6px;padding:9px;min-width:0;width:100%;background:#fff;color:#172623}button{background:#48b395;cursor:pointer;font-weight:700;align-self:end}a{color:#1b6a58}.tco-panel{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:18px 0}.tco-panel summary{cursor:pointer;font-weight:700;font-size:16px}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid #e6eeec;text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.make{margin:28px 0 8px;font-size:23px;border-bottom:2px solid #d5e0dc;padding-bottom:4px}.model-head{margin:16px 0 6px;font-size:16px;color:#245247}details.card{background:#fff;border:1px solid #d5e0dc;border-radius:8px;margin:7px 0;overflow:hidden}details.card>summary{cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}summary::-webkit-details-marker{display:none}details.card>summary strong::before{content:"+ ";color:#287961}details.card[open]>summary strong::before{content:"− "}summary span{font-size:13px;color:#536762}.details{border-top:1px solid #e0e9e5;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}dt{font-size:12px;color:#536762}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.audit{border-top:1px dashed #d5e0dc;background:#f8fbfa;padding:8px 16px;font-size:12px;color:#536762}.audit summary{cursor:pointer;font-weight:600}.audit dl{margin:8px 0 0;display:grid;gap:6px}.audit dt{font-size:11px;color:#536762}.audit dd{font-weight:500}.note{padding:10px 12px;border-left:3px solid #48b395;background:#e8f4ef}.result{margin:16px 0;font-weight:650}.comparator h2{margin:0 0 6px;font-size:18px}.km-buttons{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.km-btn,.mkt-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.km-btn.active,.mkt-btn.active{background:#142323;color:#fff;border-color:#142323}.is-hidden-market{display:none}.cmp-mkt{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:12px;font-weight:600;color:#245247}.badge-assumption{display:inline-block;background:#8a4b00;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:#e8f4ef;color:#245247;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.cmp-toggle{width:auto;margin-right:6px}.best{color:#1b6a58;font-weight:700}.table-scroll{overflow-x:auto;max-width:100%}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b6a58;outline-offset:2px}.empty-state{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:20px;margin:16px 0}.empty-state h2{margin:0 0 8px;font-size:20px}.empty-state ul{margin:0 0 14px;padding-left:20px}.reset-filters{display:inline-block;font-weight:700;padding:8px 14px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.cost-bar{display:flex;width:100%;max-width:260px;height:12px;border:1px solid #172623;border-radius:3px;overflow:hidden;margin-top:6px;background:#fff}.cb-seg{display:block;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cb-tax{background:#8a4b00}.cb-energy{background:#1b6a58}.cb-tyres{background:#34558b}.cb-other{background:#7d938c}.cb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 0}.cb-key{display:inline-block;width:10px;height:10px;border:1px solid #172623;margin-right:4px;vertical-align:-1px}.tariff-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.tariff-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.tariff-btn.active{background:#142323;color:#fff;border-color:#142323}.tariff-custom{max-width:170px}.clear-selection{width:auto;background:#fff;border:1px solid #1b6a58;color:#1b6a58;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}.clear-selection:disabled{opacity:.5;cursor:default}.pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;font-weight:600}.pagination a{padding:6px 12px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.pagination .disabled{padding:6px 12px;border:1px solid #d5e0dc;border-radius:6px;color:#7d938c}.pagination .current{padding:6px 0}@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:768px){.filters{grid-template-columns:1fr}.km-buttons{flex-direction:column;align-items:stretch}.km-btn{width:100%}.mkt-btn{width:100%}main{padding:16px 12px 48px}.pills{gap:6px}.pill{font-size:12px;padding:5px 10px}}@media(max-width:700px){.filters{grid-template-columns:1fr}details.card>summary{grid-template-columns:1fr;gap:3px}.details{grid-template-columns:1fr 1fr}}@media print{.no-print,.cmp-toggle{display:none!important}body{background:#fff;color:#000}header{background:#fff;color:#000;padding:10px 0}.tagline{color:#333}main{max-width:none;padding:0}a{color:#000;text-decoration:none}.tco-panel,details.card{border:1px solid #999;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:11px}.note{border-left:3px solid #000;background:#fff}.badge-assumption{background:#fff;color:#000;border:1px solid #000}.badge-baseline{background:#fff;color:#000;border:1px solid #666}.cost-bar{border:1px solid #000;background:#fff}.cb-seg{border:1px solid #000}.cb-key{border:1px solid #000}.cb-legend{color:#000}}`;
+const css = `*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#172623;font:15px/1.5 system-ui,sans-serif}header{background:#142323;color:#fff;padding:18px max(20px,calc((100vw - 1220px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:20px;font-weight:700}.tagline{font-size:13px;color:#b8d4cc}main{max-width:1220px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}p{margin:0 0 12px}.muted{color:#536762}.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #b6cac3;text-decoration:none;font-size:13px;font-weight:600;color:#172623}.pill.active{background:#142323;border-color:#142323;color:#fff}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 1fr auto;gap:10px;padding:16px;background:white;border:1px solid #d5e0dc;border-radius:12px;margin:16px 0}label{display:grid;gap:5px;font-weight:600;font-size:13px;min-width:0}input,select,button{font:inherit;border:1px solid #b6cac3;border-radius:6px;padding:9px;min-width:0;width:100%;background:#fff;color:#172623}button{background:#48b395;cursor:pointer;font-weight:700;align-self:end}a{color:#1b6a58}.tco-panel{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:16px;margin:18px 0}.tco-panel summary{cursor:pointer;font-weight:700;font-size:16px}.tco-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.tco-table th,.tco-table td{padding:8px 10px;border-bottom:1px solid #e6eeec;text-align:left}.tco-table th.num,.tco-table td.num{text-align:right}.make{margin:28px 0 8px;font-size:23px;border-bottom:2px solid #d5e0dc;padding-bottom:4px}.model-head{margin:16px 0 6px;font-size:16px;color:#245247}details.card{background:#fff;border:1px solid #d5e0dc;border-radius:8px;margin:7px 0;overflow:hidden}details.card>summary{cursor:pointer;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}summary::-webkit-details-marker{display:none}details.card>summary strong::before{content:"+ ";color:#287961}details.card[open]>summary strong::before{content:"− "}summary span{font-size:13px;color:#536762}.details{border-top:1px solid #e0e9e5;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}dt{font-size:12px;color:#536762}dd{margin:0;font-weight:600;overflow-wrap:anywhere}.audit{border-top:1px dashed #d5e0dc;background:#f8fbfa;padding:8px 16px;font-size:12px;color:#536762}.audit summary{cursor:pointer;font-weight:600}.audit dl{margin:8px 0 0;display:grid;gap:6px}.audit dt{font-size:11px;color:#536762}.audit dd{font-weight:500}.note{padding:10px 12px;border-left:3px solid #48b395;background:#e8f4ef}.result{margin:16px 0;font-weight:650}.comparator h2{margin:0 0 6px;font-size:18px}.km-buttons{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.km-btn,.mkt-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.km-btn.active,.mkt-btn.active{background:#142323;color:#fff;border-color:#142323}.is-hidden-market{display:none}.cmp-mkt{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:12px;font-weight:600;color:#245247}.badge-assumption{display:inline-block;background:#8a4b00;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:700}.badge-baseline{display:inline-block;background:#e8f4ef;color:#245247;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}.cmp-toggle{width:auto;margin-right:6px}.best{color:#1b6a58;font-weight:700}.table-scroll{overflow-x:auto;max-width:100%}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1b6a58;outline-offset:2px}.empty-state{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:20px;margin:16px 0}.empty-state h2{margin:0 0 8px;font-size:20px}.empty-state ul{margin:0 0 14px;padding-left:20px}.reset-filters{display:inline-block;font-weight:700;padding:8px 14px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.cost-bar{display:flex;width:100%;max-width:260px;height:12px;border:1px solid #172623;border-radius:3px;overflow:hidden;margin-top:6px;background:#fff}.cb-seg{display:block;height:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.cb-tax{background:#8a4b00}.cb-energy{background:#1b6a58}.cb-tyres{background:#34558b}.cb-other{background:#7d938c}.cb-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0 0}.cb-key{display:inline-block;width:10px;height:10px;border:1px solid #172623;margin-right:4px;vertical-align:-1px}.tariff-controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.tariff-btn{width:auto;padding:7px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:13px}.tariff-btn.active{background:#142323;color:#fff;border-color:#142323}.tariff-custom{max-width:170px}.clear-selection{width:auto;background:#fff;border:1px solid #1b6a58;color:#1b6a58;padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}.clear-selection:disabled{opacity:.5;cursor:default}.pagination{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0;font-weight:600}.pagination a{padding:6px 12px;border:1px solid #1b6a58;border-radius:6px;text-decoration:none}.pagination .disabled{padding:6px 12px;border:1px solid #d5e0dc;border-radius:6px;color:#7d938c}.pagination .current{padding:6px 0}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#e8f4ef;color:#14532d;border:1px solid #9fc9b8}.badge.warn{background:#fff7e6;color:#7c4a00;border-color:#e3c07a}.badge.blocked{background:#fdecec;color:#7a1f1f;border-color:#e5a3a3}.badge.research{background:#eef1f5;color:#334155;border-color:#b6c2d2}.ledger-group{background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:14px 16px;margin:14px 0}.ledger-group h2{margin:0 0 4px;font-size:19px}.ledger-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:10px}.ledger-pair{border:1px solid #d5e0dc;border-radius:8px;padding:10px 12px;background:#fbfdfc}.ledger-pair h3{margin:2px 0 8px;font-size:15px}.ledger-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#fff;border:1px solid #d5e0dc;border-radius:12px;padding:14px;margin:14px 0}.ledger-form label{display:grid;gap:5px;font-weight:600;font-size:13px}.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.calc-grid label{display:grid;gap:5px;font-weight:600;font-size:13px}.calc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.calc-actions button{width:auto}.blocked-note{background:#fdecec;border-left:3px solid #b42318;padding:10px 12px}.calc-error{background:#fdecec;border-left:3px solid #b42318;padding:10px 12px;font-weight:600}.compare-vehicle{display:flex;flex-wrap:wrap;gap:10px;align-items:end;border:1px solid #d5e0dc;border-radius:8px;padding:8px 10px;margin:8px 0;background:#fbfdfc}.compare-vehicle label{display:grid;gap:4px;font-size:12px;font-weight:600}.compare-vehicle input,.compare-vehicle select{width:auto}@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:768px){.filters{grid-template-columns:1fr}.km-buttons{flex-direction:column;align-items:stretch}.km-btn{width:100%}.mkt-btn{width:100%}main{padding:16px 12px 48px}.pills{gap:6px}.pill{font-size:12px;padding:5px 10px}}@media(max-width:700px){.filters{grid-template-columns:1fr}details.card>summary{grid-template-columns:1fr;gap:3px}.details{grid-template-columns:1fr 1fr}}@media print{.no-print,.cmp-toggle{display:none!important}body{background:#fff;color:#000}header{background:#fff;color:#000;padding:10px 0}.tagline{color:#333}main{max-width:none;padding:0}a{color:#000;text-decoration:none}.tco-panel,details.card{border:1px solid #999;break-inside:avoid}.table-scroll{overflow:visible}.tco-table{font-size:11px}.note{border-left:3px solid #000;background:#fff}.badge-assumption{background:#fff;color:#000;border:1px solid #000}.badge-baseline{background:#fff;color:#000;border:1px solid #666}.cost-bar{border:1px solid #000;background:#fff}.cb-seg{border:1px solid #000}.cb-key{border:1px solid #000}.cb-legend{color:#000}}`;
 
 function buildUrl(paramsObj) {
   const sp = new URLSearchParams();
@@ -201,6 +201,166 @@ function renderCatalogueCard(row, open) {
   return `<details class="card" data-entry-id="${escape(row.id)}"${open ? " open" : ""}><summary><strong>${renderCardCompareControls(row)}${vehicleNameHtml(row.make, row.name)}</strong><span>${escape(row.status)}</span></summary><dl class="details">${row.fields.length ? row.fields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("") : "<div><dt>Specifications</dt><dd>Not available in this record</dd></div>"}</dl>${row.auditFields?.length ? `<details class="audit"><summary>Provenance, conflicts &amp; safeguards (${row.auditFields.length})</summary><dl>${row.auditFields.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join("")}</dl></details>` : ""}</details>`;
 }
 
+const LEDGER_API_URL = (process.env.DACH012_API_URL || "http://127.0.0.1:3212").replace(/\/+$/, "");
+const AVAILABILITY_LABELS = {
+  available_existing: ["Ownership available", ""],
+  customer_acquisition_price_required: ["Customer acquisition price required", " warn"],
+  customer_resale_value_required: ["Customer resale value required", " warn"],
+  customer_acquisition_and_resale_required: ["Customer acquisition + resale required", " warn"],
+  not_available: ["Research only — missing technical information", " research"],
+};
+const fmtMoney = value => value === null || value === undefined || value === ""
+  ? "—" : "€" + Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtDate = pair => {
+  if (!pair.price_date) return "date unknown";
+  return pair.price_date_precision === "MONTH" ? `${pair.price_date} (month precision)` : String(pair.price_date);
+};
+
+function pairBadges(pair) {
+  const badges = [];
+  badges.push(pair.operating_available
+    ? `<span class="badge">Operating calculation available</span>`
+    : `<span class="badge research">Research only</span>`);
+  const [label, cls] = AVAILABILITY_LABELS[pair.ownership_availability] || [String(pair.ownership_availability || ""), ""];
+  if (label) badges.push(`<span class="badge${cls}">${escape(label)}</span>`);
+  if (pair.historical) badges.push(`<span class="badge warn">Historical price</span>`);
+  if (pair.consumption_basis === "measured_real_world") badges.push(`<span class="badge">Measured consumption</span>`);
+  if (pair.consumption_basis === "wltp_combined_fallback") badges.push(`<span class="badge warn">WLTP fallback</span>`);
+  return badges.join(" ");
+}
+
+function renderLedgerPair(pair, url) {
+  const calcParams = new URLSearchParams(url.searchParams);
+  calcParams.set("calc", pair.key);
+  const calcHref = `/ledger?${calcParams.toString()}`;
+  const fields = [
+    ["Market", pair.market], ["ca_id", pair.ca_id], ["config_id", pair.config_id],
+    ["Powertrain", pair.powertrain], ["Drivetrain", pair.drivetrain],
+    ["Battery", pair.battery_kwh ? `${pair.battery_kwh} kWh (${escape(pair.battery_basis || "basis unspecified")})` : null],
+    ["Ledger price", `${fmtMoney(pair.price_eur)} · ${escape(pair.source_market || "")} · ${escape(pair.price_origin || "")}`],
+    ["Price date", fmtDate(pair)],
+    ["Consumption basis", pair.consumption_basis],
+    ["Missing technical information", pair.missing_fields?.length ? pair.missing_fields.join(", ") : null],
+  ].filter(([, v]) => v !== null && v !== undefined && v !== "");
+  return `<article class="ledger-pair" data-pair-key="${escape(pair.key)}">
+    <h3>${escape(pair.market)} — ${escape(pair.variant || pair.model || "")} ${pair.historical ? `<span class="badge warn">Historical</span>` : ""}</h3>
+    <p>${pairBadges(pair)}</p>
+    <dl class="details">${fields.map(([k, v]) => `<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join("")}</dl>
+    <p><label><input type="checkbox" class="ledger-compare-toggle" data-pair-key="${escape(pair.key)}"
+      data-label="${escape(`${pair.make || ""} ${pair.model || ""} (${pair.market})`)}"
+      data-price="${escape(pair.price_eur ?? "")}" ${pair.operating_available ? "" : "disabled"} style="width:auto">
+      Compare ${escape(pair.market)}</label>
+    <a href="${escape(calcHref)}">Calculate ${escape(pair.market)} →</a></p>
+  </article>`;
+}
+
+function renderCalcPanel(pair) {
+  const warnings = [];
+  if (pair.historical) warnings.push("Historical price: current ownership requires an explicit customer acquisition price; the historical price is never promoted to a current offer.");
+  if (pair.ownership_availability === "customer_resale_value_required") warnings.push("German ownership requires a customer resale value, or choose a labelled hypothetical 30/40/50% residual scenario (not a market forecast).");
+  if (pair.ownership_availability === "customer_acquisition_price_required") warnings.push("Austrian ownership for this foreign-reference pair requires an explicit Austrian customer acquisition price; the German reference price is never converted.");
+  if (pair.ownership_availability === "customer_acquisition_and_resale_required") warnings.push("Current German ownership requires both a customer acquisition price and a resale basis.");
+  if (pair.ownership_availability === "available_existing") warnings.push("Austrian ownership is available; without a resale value the existing labelled AT depreciation assumption is used.");
+  if (!pair.operating_available) warnings.push("Research-only pair: calculation will be refused by the API with the missing-information reasons.");
+  return `<section class="tco-panel" id="calculator" aria-label="Live calculation">
+    <h2>Live calculation — ${escape(pair.make || "")} ${escape(pair.model || "")} (${escape(pair.market)})</h2>
+    <p>${pairBadges(pair)}</p>
+    <p class="muted">Ledger price ${fmtMoney(pair.price_eur)} · source market ${escape(pair.source_market || "—")} · ${escape(pair.price_origin || "")} · ${escape(fmtDate(pair))}.
+    Every figure below is calculated fresh by the Python engine when you press Calculate; nothing is precomputed in the browser.</p>
+    ${warnings.map(w => `<p class="note">${escape(w)}</p>`).join("")}
+    <form id="calc-form" data-pair-key="${escape(pair.key)}" onsubmit="return false">
+      <div class="calc-grid">
+        <label>Annual kilometres<input id="calc-annual-km" type="number" min="1" step="1" value="15000"></label>
+        <label>Ownership duration (years)<input id="calc-years" type="number" min="1" max="50" step="1" value="5"></label>
+        <label>Ownership start<input id="calc-start" type="date" value="2026-12-16"></label>
+        <label>Electricity tariff (€/kWh)<input id="calc-tariff" type="number" min="0" step="0.01" value="0.30"></label>
+        <label>Customer acquisition price (€, optional)<input id="calc-customer-acquisition" type="number" min="0" step="0.01" placeholder="only if required above"></label>
+        <label>Customer resale value (€, optional)<input id="calc-customer-resale" type="number" min="0" step="0.01" placeholder="DE ownership / AT override"></label>
+        <label>Hypothetical residual scenario<select id="calc-residual-pct"><option value="">none</option><option value="30">30% (hypothetical)</option><option value="40">40% (hypothetical)</option><option value="50">50% (hypothetical)</option></select></label>
+      </div>
+      <div class="calc-actions">
+        <button type="button" id="calc-operating">Calculate operating</button>
+        <button type="button" id="calc-ownership">Calculate ownership</button>
+      </div>
+    </form>
+    <p id="calc-error" class="calc-error" role="alert" hidden></p>
+    <div id="calc-results" aria-live="polite"></div>
+  </section>`;
+}
+
+export function renderLedgerPage(payload, url, calcPairOverride = null) {
+  const pairs = payload.pairs || [];
+  const counts = payload.counts || {};
+  const facets = payload.facets || {};
+  const get = name => url.searchParams.get(name) || "";
+  const market = get("market"), make = get("make"), model = get("model"), variant = get("variant");
+  const drivetrain = get("drivetrain"), availability = get("availability"), priceClass = get("price_class");
+  const calcKey = get("calc");
+  const calcPair = calcPairOverride || pairs.find(p => p.key === calcKey) || null;
+  const makes = facets.makes?.length ? facets.makes : [...new Set(pairs.map(p => p.make).filter(Boolean))].sort();
+  const drivetrains = facets.drivetrains?.length ? facets.drivetrains : [...new Set(pairs.map(p => p.drivetrain).filter(Boolean))].sort();
+  const groups = new Map();
+  for (const pair of pairs) {
+    if (!groups.has(pair.ca_id)) groups.set(pair.ca_id, { ca_id: pair.ca_id, make: pair.make, model: pair.model, pairs: [] });
+    groups.get(pair.ca_id).pairs.push(pair);
+  }
+  const groupHtml = [...groups.values()].map(group => `
+    <section class="ledger-group" data-ca-id="${escape(group.ca_id)}">
+      <h2>${escape(group.make || "")} ${escape(group.model || "")} <small class="muted">ca_id ${escape(group.ca_id)}</small></h2>
+      <div class="ledger-pairs">${group.pairs.map(p => renderLedgerPair(p, url)).join("")}</div>
+    </section>`).join("");
+  const empty = pairs.length ? "" : `<div class="empty-state" role="status"><h2>No matching ledger pairs</h2><p>No assessed pairs match the active filters.</p><a href="/ledger" class="reset-filters">Reset all filters</a></div>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CarAutopsy — Live vehicle ledger</title><style>${css}</style></head><body>
+  <header><span class="brand">CarAutopsy</span><span class="tagline">Live ledger · local owner research mode · freshly calculated by the Python engine</span></header>
+  <main>
+    <h1>Vehicle ledger</h1>
+    <p class="muted">612 assessed configuration–market pairs from the consolidated ledger (AT ${counts.total_AT ?? 416} · DE ${counts.total_DE ?? 196} · ${counts.total_unique_ca_ids ?? 416} vehicle identities grouped by ca_id). Only ${counts.operating || 0} shown pairs are DACH-010-R1 operating candidates; the rest are research-only with their missing information shown. Draft packs, publishable=false, loopback only.</p>
+    <form class="ledger-form no-print" id="ledger-filters" method="get" action="/ledger" aria-label="Ledger filters">
+      <label>Market<select name="market"><option value="">AT + DE</option>${option("AT", market)}${option("DE", market)}</select></label>
+      <label>Manufacturer<select name="make"><option value="">All manufacturers</option>${makes.map(m => option(m, make)).join("")}</select></label>
+      <label>Model<input name="model" value="${escape(model)}" placeholder="e.g. Model 3"></label>
+      <label>Variant<input name="variant" value="${escape(variant)}" placeholder="variant text"></label>
+      <label>Drivetrain<select name="drivetrain"><option value="">All drivetrains</option>${drivetrains.map(d => option(d, drivetrain)).join("")}</select></label>
+      <label>Battery min (kWh)<input name="battery_min" type="number" min="0" step="0.1" value="${escape(get("battery_min"))}"></label>
+      <label>Price min (€)<input name="price_min" type="number" min="0" step="1" value="${escape(get("price_min"))}"></label>
+      <label>Price max (€)<input name="price_max" type="number" min="0" step="1" value="${escape(get("price_max"))}"></label>
+      <label>Calculation availability<select name="availability">
+        <option value="">All</option>${option("operating", availability, "Operating available")}${option("ownership", availability, "Ownership available (existing)")}${option("customer_price", availability, "Customer acquisition price required")}${option("customer_resale", availability, "Customer resale required")}${option("historical", availability, "Historical price")}${option("research_only", availability, "Research only")}${option("missing_info", availability, "Missing technical information")}</select></label>
+      <label>Price kind<select name="price_class"><option value="">New + historical</option>${option("new", priceClass, "New (current)")}${option("historical", priceClass, "Historical")}</select></label>
+      <label>Text search<input name="q" value="${escape(get("q"))}" placeholder="make, model, config_id, ca_id…"></label>
+      <button type="submit">Apply filters</button>
+      <a href="/ledger" class="reset-filters">Reset filters</a>
+    </form>
+    <p class="result" id="ledger-count" role="status">${counts.pairs ?? pairs.length} matching pairs · ${counts.groups_unique_ca_ids ?? groups.size} vehicles · AT ${counts.AT ?? 0} · DE ${counts.DE ?? 0} · ${counts.operating ?? 0} operating candidates</p>
+    ${calcPair ? renderCalcPanel(calcPair) : ""}
+    <section class="tco-panel comparator" id="ledger-compare" aria-label="Vehicle comparison">
+      <h2>Compare 2–6 vehicles</h2>
+      <p class="muted">Tick “Compare” on operating-eligible pairs above. Common mileage, duration and tariff apply to all; acquisition and resale assumptions stay per vehicle. Incomplete ownership is never ranked as cheaper.</p>
+      <div class="calc-grid">
+        <label>Common annual km<input id="cmp-annual-km" type="number" min="1" step="1" value="15000"></label>
+        <label>Common years<input id="cmp-years" type="number" min="1" max="50" step="1" value="5"></label>
+        <label>Common tariff (€/kWh)<input id="cmp-tariff" type="number" min="0" step="0.01" value="0.30"></label>
+        <label>Common start<input id="cmp-start" type="date" value="2026-12-16"></label>
+      </div>
+      <div id="compare-vehicle-inputs"></div>
+      <p><button type="button" id="compare-run">Compare selected (API)</button> <span id="compare-status" class="muted"></span></p>
+      <p id="compare-error" class="calc-error" role="alert" hidden></p>
+      <div id="compare-results" aria-live="polite"></div>
+    </section>
+    ${groupHtml}${empty}
+  </main>
+  <script type="module" src="/ledger-client.mjs"></script>
+  </body></html>`;
+}
+
+async function fetchLedgerJson(pathname, options = {}) {
+  const res = await fetch(`${LEDGER_API_URL}${pathname}`, options);
+  const text = await res.text();
+  let data = null;
+  try { data = JSON.parse(text); } catch { data = { error: { code: "BAD_API_RESPONSE", message: text.slice(0, 200) } }; }
+  return { status: res.status, data };
+}
+
 const CATALOGUE_PAGE_SIZE = 120;
 
 export function page(data, url) {
@@ -311,8 +471,72 @@ if (isMain) {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
-    if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405, { Allow: "GET, HEAD" }); res.end(); return; }
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
+    if (url.pathname === "/ledger") {
+      // Live ledger page: allow same-origin fetch to the proxied Python API.
+      res.setHeader("Content-Security-Policy", "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+    }
+    const isCalculatePost = req.method === "POST" && url.pathname === "/api/ledger/calculate";
+    if (req.method !== "GET" && req.method !== "HEAD" && !isCalculatePost) { res.writeHead(405, { Allow: "GET, HEAD, POST" }); res.end(); return; }
+    if (url.pathname === "/ledger-client.mjs") {
+      res.setHeader("Content-Type", "text/javascript; charset=utf-8");
+      res.writeHead(200);
+      res.end(req.method === "HEAD" ? "" : await readFile(new URL("./ledger-client.mjs", import.meta.url), "utf8"));
+      return;
+    }
+    if (url.pathname.startsWith("/api/ledger/")) {
+      try {
+        let apiPath = url.pathname + url.search;
+        let fetchOptions = { method: req.method, headers: { "Content-Type": "application/json" } };
+        if (isCalculatePost) {
+          const chunks = [];
+          let total = 0;
+          for await (const chunk of req) {
+            total += chunk.length;
+            if (total > 64000) { res.writeHead(413, { "Content-Type": "application/json" }); res.end(JSON.stringify({ error: { code: "INVALID_BODY", message: "request body too large" } })); return; }
+            chunks.push(chunk);
+          }
+          fetchOptions.body = Buffer.concat(chunks).toString("utf8");
+        }
+        const upstream = await fetch(`${LEDGER_API_URL}${apiPath}`, fetchOptions);
+        const body = await upstream.text();
+        res.writeHead(upstream.status, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(req.method === "HEAD" ? "" : body);
+      } catch {
+        res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
+        res.end(JSON.stringify({ error: { code: "API_UNAVAILABLE", message: "live ledger API unavailable; start both services with npm run live" }, publishable: false }));
+      }
+      return;
+    }
+    if (url.pathname === "/ledger") {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      try {
+        const filterParams = new URLSearchParams(url.searchParams);
+        const calcKey = filterParams.get("calc") || "";
+        filterParams.delete("calc");
+        const qs = filterParams.toString();
+        const { status, data } = await fetchLedgerJson(`/api/ledger/pairs${qs ? `?${qs}` : ""}`);
+        if (status !== 200 || !data || !Array.isArray(data.pairs)) {
+          const message = data?.error?.message || "live ledger API returned an error";
+          res.writeHead(status === 404 ? 404 : 503);
+          res.end(req.method === "HEAD" ? "" : `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Live ledger unavailable</title></head><body><h1>Live ledger unavailable</h1><p>${escape(message)}</p><p>Start both services with <code>npm run live</code> in apps/web, then reload this page.</p></body></html>`);
+          return;
+        }
+        let calcPair = null;
+        if (calcKey && !data.pairs.some(p => p.key === calcKey)) {
+          const all = await fetchLedgerJson("/api/ledger/pairs");
+          if (all.status === 200 && Array.isArray(all.data.pairs)) {
+            calcPair = all.data.pairs.find(p => p.key === calcKey) || null;
+          }
+        }
+        res.writeHead(200);
+        res.end(req.method === "HEAD" ? "" : renderLedgerPage(data, url, calcPair));
+      } catch {
+        res.writeHead(503);
+        res.end(req.method === "HEAD" ? "" : "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Live ledger unavailable</title></head><body><h1>Live ledger unavailable</h1><p>Start both services with <code>npm run live</code> in apps/web, then reload this page.</p></body></html>");
+      }
+      return;
+    }
     if (url.pathname === "/favicon.ico") { res.writeHead(204); res.end(); return; }
     if (url.pathname === "/tco-compare.mjs") {
       res.setHeader("Content-Type", "text/javascript; charset=utf-8");

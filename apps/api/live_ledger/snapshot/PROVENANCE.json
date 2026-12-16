@@ -1,0 +1,103 @@
+{
+  "assessed_pairs": {
+    "AT": 416,
+    "DE": 196,
+    "total": 612,
+    "unique_ca_ids": 416,
+    "unique_config_ids": 416
+  },
+  "code_files_vendored_from_ledger_head": [
+    {
+      "path": "scripts/tco_adapter.py",
+      "sha256_lf": "15777e07f49ab31db11bef393f4e62fca9bad0040c648a22f5a6c7f68212525b",
+      "source_ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e"
+    },
+    {
+      "path": "scripts/rosetta_engine_bridge.py",
+      "sha256_lf": "d13485a3569e6c17c099c69c019bb631a77280654b2057ad2333c82ce6b1efdc",
+      "source_ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e"
+    },
+    {
+      "path": "scripts/dach009_replay.py",
+      "sha256_lf": "b7ab8958b788d97e8b7b5829f118714ee575e91bab4f7a9423170d780b9aea6d",
+      "source_ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e"
+    }
+  ],
+  "files": [
+    {
+      "bytes_lf": 929513,
+      "snapshot_path": "data/research/price_atlas/b001_census.json",
+      "snapshot_sha256_lf": "c81adcde1d988a39e402a308a85aa0703a5008d9db6344d179e32a71b7b87cb0",
+      "source_path": "data/research/price_atlas/b001_census.json",
+      "source_sha256_lf": "c81adcde1d988a39e402a308a85aa0703a5008d9db6344d179e32a71b7b87cb0"
+    },
+    {
+      "bytes_lf": 385648,
+      "snapshot_path": "data/research/price_atlas/dach007/configuration_readiness.jsonl",
+      "snapshot_sha256_lf": "51fc68a6bbf4254abb7f4707c09ad34fb770da2538bb6a0b3786a0e52652e259",
+      "source_path": "data/research/price_atlas/dach007/configuration_readiness.jsonl",
+      "source_sha256_lf": "51fc68a6bbf4254abb7f4707c09ad34fb770da2538bb6a0b3786a0e52652e259"
+    },
+    {
+      "bytes_lf": 307220,
+      "snapshot_path": "data/research/price_atlas/dach007/pricing_resolution.jsonl",
+      "snapshot_sha256_lf": "5dbf510dcb8eb6b89cf7309258cc50ed97e6bc6e6fb2831dab002c53879c7592",
+      "source_path": "data/research/price_atlas/dach007/pricing_resolution.jsonl",
+      "source_sha256_lf": "5dbf510dcb8eb6b89cf7309258cc50ed97e6bc6e6fb2831dab002c53879c7592"
+    },
+    {
+      "bytes_lf": 183495,
+      "snapshot_path": "data/research/price_atlas/dach007/unresolved_fields.jsonl",
+      "snapshot_sha256_lf": "6a98abecc5e94be4eeefc723668b74312a3feb575d3860987d76b927a2cbbcc3",
+      "source_path": "data/research/price_atlas/dach007/unresolved_fields.jsonl",
+      "source_sha256_lf": "6a98abecc5e94be4eeefc723668b74312a3feb575d3860987d76b927a2cbbcc3"
+    },
+    {
+      "bytes_lf": 269778,
+      "snapshot_path": "data/research/price_atlas/dach_readiness.json",
+      "snapshot_sha256_lf": "e59bf40776bf717a8ee65cc406eed4981eacab6fa9ad280d7eeab266ed2826f5",
+      "source_path": "data/research/price_atlas/dach_readiness.json",
+      "source_sha256_lf": "e59bf40776bf717a8ee65cc406eed4981eacab6fa9ad280d7eeab266ed2826f5"
+    },
+    {
+      "bytes_lf": 382047,
+      "snapshot_path": "data/research/price_atlas/dach010_r1/adapter_results.jsonl",
+      "snapshot_sha256_lf": "9757989cf3b421f977f34fb0b44df4dc7b859fde785b024fbb0caf6ab6661d65",
+      "source_path": "data/research/price_atlas/dach010_r1/adapter_results.jsonl",
+      "source_sha256_lf": "9757989cf3b421f977f34fb0b44df4dc7b859fde785b024fbb0caf6ab6661d65"
+    },
+    {
+      "bytes_lf": 3558,
+      "snapshot_path": "data/research/price_atlas/dach010_r1/summary.json",
+      "snapshot_sha256_lf": "524d27f7516adc1531f2a30099759ab2af35f8bacf36b2a1a750a908ec186c95",
+      "source_path": "data/research/price_atlas/dach010_r1/summary.json",
+      "source_sha256_lf": "524d27f7516adc1531f2a30099759ab2af35f8bacf36b2a1a750a908ec186c95"
+    },
+    {
+      "bytes_lf": 532760,
+      "snapshot_path": "ROSETTA-9.json",
+      "snapshot_sha256_lf": "13bc47ce099fb4ad7543fa9f784305cfc5b177332ee8b34c8c06b12577b0f1d4",
+      "source_path": "ROSETTA-9.json",
+      "source_sha256_lf": "13bc47ce099fb4ad7543fa9f784305cfc5b177332ee8b34c8c06b12577b0f1d4"
+    },
+    {
+      "bytes_lf": 2971948,
+      "snapshot_path": "data/inventory/consolidated_vehicle_inventory.json",
+      "snapshot_sha256_lf": "ec49b4cc9e07173becb35231b3efab124540e49d1234993dc4310e11736389a8",
+      "source_configurations": 1763,
+      "source_path": "data/inventory/consolidated_vehicle_inventory.json",
+      "source_sha256_lf": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+      "subset_configurations": 416
+    }
+  ],
+  "generated_by": "scripts/dach012_vendor_ledger.py",
+  "ledger_branch": "fix/dach007-owner-policy (PR #432)",
+  "ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e",
+  "ledger_repository": "CarAutopsy/carautopsy",
+  "notes": [
+    "Research-only local snapshot; publishable=false for every record.",
+    "Inventory is subset to the 612 assessed pairs; config objects are unchanged.",
+    "Snapshot files are server-side only and are never served as static assets."
+  ],
+  "schema_version": "dach012-ledger-snapshot-provenance-v1"
+}
