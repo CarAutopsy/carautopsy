@@ -1,7 +1,9 @@
 import unittest
+from datetime import date
 from unittest.mock import patch
 
 from apps.api import engine_service as api
+from engine.countries.at import prorated_motor_tax_eur, prorated_30_day_units
 from scripts.shadow_gateway import Gateway, Refused
 import test_tco_engine as fixtures
 
@@ -27,11 +29,36 @@ class Calibration(unittest.TestCase):
                 self.assertEqual(t['operating_eur_per_km'], op/100/km)
 
     def test_effective_date(self):
+        # VersStG § 6 Abs. 5 / KfzBStR Rz 1696: 30-unit daily proration across 2025-04-01 onset.
         self.v['registration']['first_registration_date'] = '2023-01-01'
-        for start, months in [('2024-01-01', 0), ('2025-01-01', 9), ('2025-01-15', 9),
-                              ('2025-04-01', 12), ('2026-01-01', 12)]:
+        for start, expected in [
+            ('2024-01-01', 0.00),
+            ('2025-01-01', 114.75),  # 270/30 * 12.75 (Apr..Dec)
+            ('2025-01-15', 120.70),  # 284/30 * 12.75 (9 mo + 14 d)
+            ('2025-03-15', 146.20),  # 344/30 * 12.75 (11 mo + 14 d)
+            ('2025-04-01', 153.00),  # 12 full months
+            ('2026-01-01', 153.00),  # 12 full months
+            ('2026-01-15', 153.00),  # 12 full months post-onset
+        ]:
             t = self.scenario(ownership_start=start, years=1)
-            self.assertEqual(t['motor_tax_horizon_eur'], months * 12.75)
+            self.assertEqual(t['motor_tax_horizon_eur'], expected, f"start={start}")
+
+    def test_rz_1696_proration_boundaries(self):
+        # Direct statutory 30-unit boundary vectors (monthly rate EUR 12.75, half-open [start, end)).
+        vectors = [
+            ("onset_partial_2025_03_15_to_05_20", date(2025, 4, 1), date(2025, 5, 20), 49, 20.83),
+            ("rz1696_start_day_20", date(2025, 4, 20), date(2025, 5, 1), 11, 4.68),
+            ("rz1696_end_day_25", date(2025, 4, 1), date(2025, 4, 26), 25, 10.63),
+            ("day_31_alone_zero_units", date(2025, 5, 31), date(2025, 6, 1), 0, 0.00),
+            ("feb_non_leap_full_month", date(2026, 2, 1), date(2026, 3, 1), 30, 12.75),
+            ("feb_non_leap_last_day", date(2026, 2, 28), date(2026, 3, 1), 3, 1.28),
+            ("feb_leap_20_to_29", date(2028, 2, 20), date(2028, 3, 1), 11, 4.68),
+            ("inside_one_month_20_to_25", date(2025, 5, 20), date(2025, 5, 26), 6, 2.55),
+        ]
+        for name, start, end, exp_units, exp_eur in vectors:
+            with self.subTest(name=name):
+                self.assertEqual(prorated_30_day_units(start, end), exp_units)
+                self.assertEqual(prorated_motor_tax_eur(12.75, start, end), exp_eur)
 
     def test_tariff(self):
         self.assertEqual(self.scenario(electricity_tariff=.35)['cost_provenance']['energy'], 'USER_ASSUMPTION')
@@ -76,9 +103,8 @@ class Calibration(unittest.TestCase):
                               cash_price_cents=2400000, resale_cents=1200000, operating_cents=1))
 
     def test_insurance_dates_not_silently_ignored_at_api(self):
-        # The current AT BEV model counts whole ownership months from the onset
-        # date (no insurance-interval proration); the customer API must refuse
-        # the keys rather than accept and ignore them.
+        # Continuous insurance coverage is assumed for the ownership period;
+        # unsupported insurance_start/insurance_end must be refused explicitly.
         with self.assertRaisesRegex(ValueError, 'insurance'):
             self.scenario(years=1, ownership_start='2026-01-01',
                           insurance_start='2026-04-20', insurance_end='2026-04-30')
@@ -87,15 +113,14 @@ class Calibration(unittest.TestCase):
                               cash_price_cents=2400000, resale_cents=1200000, operating_cents=1))
 
     def test_full_year_motor_tax_is_153_not_153_43(self):
-        # Regression guard for the EUR 153.00 vs EUR 153.43 discrepancy seen
-        # against the retired daily-proration build: twelve whole ownership
-        # months at EUR 12.75 are exactly EUR 153.00, with no extra day unit.
+        # Post-onset anniversary year is 12 * 12.75 = EUR 153.00 (not 153.43);
+        # pre-onset 2025-03-15 -> 2026-03-15 is 344/30 * 12.75 = EUR 146.20.
         self.v['registration']['first_registration_date'] = '2023-01-01'
         for start in ('2025-04-01', '2026-01-15'):
             t = self.scenario(ownership_start=start, years=1)
             self.assertEqual(t['motor_tax_horizon_eur'], 153.00)
             self.assertNotEqual(t['motor_tax_horizon_eur'], 153.43)
-        self.assertEqual(self.scenario(ownership_start='2025-03-15', years=1)['motor_tax_horizon_eur'], 140.25)
+        self.assertEqual(self.scenario(ownership_start='2025-03-15', years=1)['motor_tax_horizon_eur'], 146.20)
 
     def test_bad_distance(self):
         for value in (0, -1, 10000.5, None, False, 'bad'):
