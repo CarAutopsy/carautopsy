@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 998,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 992,
     "TCO_READY_AT": 7,
     "TCO_READY_AT_AND_DE": 10,
-    "TCO_READY_DE": 104
+    "TCO_READY_DE": 110
   },
   "tco_ready_by_powertrain": {
-    "BEV": 116,
+    "BEV": 122,
     "HEV": 4,
     "ICE": 1
   },
@@ -27126,18 +27126,16 @@
       "variant": "Premium",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.1.pro.bev",
@@ -27146,18 +27144,16 @@
       "variant": "Pro+",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.1.pure.bev",
@@ -27166,18 +27162,16 @@
       "variant": "Pure",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.3.pro.rwd.my2026.bev",
@@ -27196,7 +27190,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -27224,17 +27217,15 @@
       "variant": "Premium",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.5.pro.rwd.my2026.bev",
@@ -27243,17 +27234,15 @@
       "variant": "Pro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.5.pulse.awd.my2026.bev",
@@ -27262,17 +27251,15 @@
       "variant": "Pulse",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",

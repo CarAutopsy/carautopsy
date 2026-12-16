@@ -112523,17 +112523,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/customizer/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #1 Premium €47,990.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
+        }
+      ],
       "provenance": [
         "195:NX-195-19",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -112604,17 +112621,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 44490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/customizer/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #1 Pro+ €44,490.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
+        }
+      ],
       "provenance": [
         "195:NX-195-18",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -112725,18 +112759,35 @@
           "conflicting_source": "195:NX-195-17"
         }
       ],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/customizer/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #1 Pure €36,990.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
+        }
+      ],
       "provenance": [
         "195:NX-195-16",
         "195:NX-195-17",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -112818,16 +112869,33 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41140.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/product-details/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #3 Pro €41,140.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
         }
       ],
       "provenance": [
-        "197:G13-LS-004"
+        "197:G13-LS-004",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_059"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -113029,18 +113097,34 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 55400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/stock-search/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #5 Premium €55,400.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-007",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -113154,19 +113238,35 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 51400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/stock-search/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #5 Pro €51,400.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-005",
         "197:G13-LS-006",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -113255,18 +113355,34 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 55400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://de.smart.com/de/stock-search/",
+          "source_id": "R-INT-059:SMART_DE_LIST_PRICES",
+          "note": "smart DE #5 Pulse €55,400.",
+          "source_ids": [
+            "R-INT-059:SMART_DE_LIST_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-008",
-        "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "R-INT-059:SMART_DE_LIST_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_038"
+        "ROSETTA_R_INT_038",
+        "ROSETTA_R_INT_059"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
