@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 254,
+    "total_entries": 255,
     "by_market": {
-      "AT": 130,
+      "AT": 131,
       "DE": 124
     },
     "by_missing_count": {
       "1": 127,
-      "2": 127
+      "2": 128
     },
     "one_field_away": 127,
-    "two_fields_away": 127
+    "two_fields_away": 128
   },
   "at_near_ready": [
     {
@@ -2955,6 +2955,38 @@
       "make": "Nissan",
       "model": "Leaf",
       "variant": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+ 75 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -11848,6 +11880,38 @@
       "make": "Nissan",
       "model": "Leaf",
       "variant": "Advance 75 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 17,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+ 75 kWh",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",

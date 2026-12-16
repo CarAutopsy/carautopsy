@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **254** · By market: `{'AT': 130, 'DE': 124}` · 1 field away: **127** · 2 fields away: **127**
+Queue entries: **255** · By market: `{'AT': 131, 'DE': 124}` · 1 field away: **127** · 2 fields away: **128**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -113,31 +113,32 @@ Queue entries: **254** · By market: `{'AT': 130, 'DE': 124}` · 1 field away: *
 | 103 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Extended Range 79 kWh AWD (250 kW) | `ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev` | no | P2 |
 | 104 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Ford Explorer EV Style Standard Range 52 kWh RWD (125 kW) | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | yes | P2 |
 | 105 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Advance 75 kWh | `nissan.leaf.gen3-2026.advance-75-kwh.fwd.my2026.bev` | yes | P2 |
-| 106 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Evolve 75 kWh | `nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev` | yes | P2 |
-| 107 | 2 | `at_own_weight_kg`, `gross_vehicle_weight_kg` | Cupra Born VZ | `cupra.born.vz.bev` | no | P2 |
-| 108 | 2 | `at_own_weight_kg`, `gross_vehicle_weight_kg` | Cupra Born e-Boost (58 kWh) | `cupra.born.e-boost-58-kwh.bev` | no | P2 |
-| 109 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #1 Pure | `smart.1.pure.bev` | yes | P2 |
-| 110 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | yes | P2 |
-| 111 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | yes | P2 |
-| 112 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | yes | P2 |
-| 113 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | yes | P2 |
-| 114 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Dolphin Comfort (60.4 kWh) | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | yes | P2 |
-| 115 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | yes | P2 |
-| 116 | 2 | `at_eur_price`, `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P2 |
-| 117 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 118 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 119 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | yes | P2 |
-| 120 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | yes | P2 |
-| 121 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | yes | P2 |
-| 122 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 123 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
-| 124 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | yes | P2 |
-| 125 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.my2026.bev` | yes | P2 |
-| 126 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | yes | P2 |
-| 127 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev` | yes | P2 |
-| 128 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | yes | P2 |
-| 129 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | yes | P2 |
-| 130 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | yes | P2 |
+| 106 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Engage+ 75 kWh | `nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev` | yes | P2 |
+| 107 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | Nissan Leaf Evolve 75 kWh | `nissan.leaf.gen3-2026.evolve-75-kwh.fwd.my2026.bev` | yes | P2 |
+| 108 | 2 | `at_own_weight_kg`, `gross_vehicle_weight_kg` | Cupra Born VZ | `cupra.born.vz.bev` | no | P2 |
+| 109 | 2 | `at_own_weight_kg`, `gross_vehicle_weight_kg` | Cupra Born e-Boost (58 kWh) | `cupra.born.e-boost-58-kwh.bev` | no | P2 |
+| 110 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #1 Pure | `smart.1.pure.bev` | yes | P2 |
+| 111 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 BRABUS | `smart.5.brabus.awd.my2026.bev` | yes | P2 |
+| 112 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Premium | `smart.5.premium.rwd.my2026.bev` | yes | P2 |
+| 113 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pro | `smart.5.pro.rwd.my2026.bev` | yes | P2 |
+| 114 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | smart #5 Pulse | `smart.5.pulse.awd.my2026.bev` | yes | P2 |
+| 115 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Dolphin Comfort (60.4 kWh) | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | yes | P2 |
+| 116 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | yes | P2 |
+| 117 | 2 | `at_eur_price`, `consumption_kwh_100km` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P2 |
+| 118 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 119 | 2 | `at_eur_price`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 120 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | yes | P2 |
+| 121 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | yes | P2 |
+| 122 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | yes | P2 |
+| 123 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G6 RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
+| 124 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng G9 RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | yes | P2 |
+| 125 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng L03 Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | yes | P2 |
+| 126 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ AWD Performance | `xpeng.p7-plus.oct-2026.awd-performance.my2026.bev` | yes | P2 |
+| 127 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Long Range | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | yes | P2 |
+| 128 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng P7+ RWD Standard Range | `xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev` | yes | P2 |
+| 129 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | yes | P2 |
+| 130 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | yes | P2 |
+| 131 | 2 | `electric_continuous_power_kw`, `at_own_weight_kg` | XPeng X9 Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | yes | P2 |
 
 ## DE near-ready (Germany) — acquiring these exact fields closes the DE gap
 
