@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 961,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 947,
     "TCO_READY_AT": 5,
-    "TCO_READY_AT_AND_DE": 16,
-    "TCO_READY_DE": 137
+    "TCO_READY_AT_AND_DE": 17,
+    "TCO_READY_DE": 150
   },
   "tco_ready_by_powertrain": {
-    "BEV": 153,
+    "BEV": 167,
     "HEV": 4,
     "ICE": 1
   },
@@ -24382,18 +24382,14 @@
       "variant": "GTI",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
@@ -24402,17 +24398,14 @@
       "variant": "Trend 37 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
@@ -24495,19 +24488,14 @@
       "variant": "Neo (50 kWh) Life",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
@@ -24521,7 +24509,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -24533,19 +24520,14 @@
       "variant": "ID.3 Neo (50 kWh) Life",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
@@ -24554,19 +24536,14 @@
       "variant": "ID.4 Pro Performance (77 kWh) Max",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-4-id-tiguan.id-4-01-24-03-26-id-tiguan-2026-at-lineup.id-tiguan-life-bev.unknown",
@@ -24712,19 +24689,12 @@
       "variant": "ID.7 Pro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
@@ -24733,18 +24703,14 @@
       "variant": "GTX 4MOTION KR (250 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
@@ -24753,18 +24719,14 @@
       "variant": "GTX 4MOTION LR (250 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
@@ -24773,18 +24735,14 @@
       "variant": "Pro 79 kWh KR (210 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
@@ -24793,18 +24751,14 @@
       "variant": "Pro LR 86 kWh (210 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
@@ -24813,18 +24767,14 @@
       "variant": "Pure 58 kWh KR (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.passat.variant-business-tdi-dsg-90-kw.ice-diesel",
@@ -25089,18 +25039,14 @@
       "variant": "ID. Life 155 kW (211 PS) 52 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
@@ -25109,18 +25055,14 @@
       "variant": "ID. Life 85 kW (115 PS) 37 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
@@ -25129,18 +25071,14 @@
       "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.polo.life-tsi-dsg-70-kw-95-ps.ice-petrol",
