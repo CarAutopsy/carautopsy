@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 263,
+    "total_entries": 265,
     "by_market": {
-      "AT": 107,
+      "AT": 109,
       "DE": 156
     },
     "by_missing_count": {
-      "1": 110,
+      "1": 112,
       "2": 153
     },
-    "one_field_away": 110,
+    "one_field_away": 112,
     "two_fields_away": 153
   },
   "at_near_ready": [
@@ -2195,6 +2195,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "bmw.ix1.u11.edrive20.bev",
       "make": "BMW",
       "model": "iX1",
@@ -4039,6 +4103,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "peugeot.208.e-156-gt.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "e- 156 GT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -5810,17 +5924,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "peugeot.208.e-156-gt.bev",
+      "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
-      "variant": "e- 156 GT",
+      "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -5830,75 +5944,11 @@
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
-      "make": "Peugeot",
-      "model": "308 / E-308",
-      "variant": "Style Elektro 156 (55.4 kWh)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -9575,6 +9625,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "peugeot.208.e-156-gt.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "e- 156 GT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -11570,6 +11670,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 7,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "bmw.ix1.u11.edrive20.bev",
       "make": "BMW",
       "model": "iX1",
@@ -13458,17 +13622,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "peugeot.208.e-156-gt.bev",
+      "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
-      "variant": "e- 156 GT",
+      "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -13478,75 +13642,11 @@
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
-      "make": "Peugeot",
-      "model": "308 / E-308",
-      "variant": "Style Elektro 156 (55.4 kWh)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,

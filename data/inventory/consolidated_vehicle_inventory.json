@@ -61750,11 +61750,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
-        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW"
+        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -61780,19 +61781,28 @@
           "value": 16.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
-        "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW"
+        "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -61887,20 +61897,32 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612"
+      },
+      "spec_assertions": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        }
+      ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:137:7"
+        "curated:137:7",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -62433,17 +62455,19 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2720.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "93:B015-005:e-3008-dual-motor-320-awd"
+        "electric_peak_power_kw": "93:B015-005:e-3008-dual-motor-320-awd",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -62451,18 +62475,33 @@
           "value": 240.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "93:B015-005:e-3008-dual-motor-320-awd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2720.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "93:B015-005:e-3008-dual-motor-320-awd"
+        "93:B015-005:e-3008-dual-motor-320-awd",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -62490,17 +62529,19 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2600.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "93:B015-003:e-3008-electric-210-allure-gt"
+        "electric_peak_power_kw": "93:B015-003:e-3008-electric-210-allure-gt",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -62508,18 +62549,48 @@
           "value": 157.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "93:B015-003:e-3008-electric-210-allure-gt"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2600.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.9,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 54080.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_3008.pdf",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612",
+          "note": "Peugeot DE E-3008 210.",
+          "source_ids": [
+            "R-INT-039:PEUGEOT_AT_DE_202612"
+          ]
+        }
+      ],
       "provenance": [
-        "93:B015-003:e-3008-electric-210-allure-gt"
+        "93:B015-003:e-3008-electric-210-allure-gt",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -62547,17 +62618,19 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2690.0
       },
       "spec_provenance": {
-        "electric_peak_power_kw": "93:B015-004:e-3008-long-range-230"
+        "electric_peak_power_kw": "93:B015-004:e-3008-long-range-230",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -62565,18 +62638,48 @@
           "value": 170.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "93:B015-004:e-3008-long-range-230"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2690.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.2,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 54190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_3008.pdf",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612",
+          "note": "Peugeot DE E-3008 230 Long Range €54,190.",
+          "source_ids": [
+            "R-INT-039:PEUGEOT_AT_DE_202612"
+          ]
+        }
+      ],
       "provenance": [
-        "93:B015-004:e-3008-long-range-230"
+        "93:B015-004:e-3008-long-range-230",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -62611,11 +62714,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2600.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
-        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW"
+        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -62629,18 +62733,42 @@
           "value": 20.1,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2600.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 54080.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_3008.pdf",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612",
+          "note": "Peugeot DE E-3008 210.",
+          "source_ids": [
+            "R-INT-039:PEUGEOT_AT_DE_202612"
+          ]
+        }
+      ],
       "provenance": [
-        "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW"
+        "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_039"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -63096,20 +63224,22 @@
         "battery_usable_kwh": 55.4,
         "battery_gross_kwh": 58.4,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2190.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "electric_peak_power_kw": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "battery_usable_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
-        "battery_gross_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT"
+        "battery_gross_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -63141,6 +63271,18 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2190.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.6,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
@@ -63161,7 +63303,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT"
+        "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -63175,7 +63318,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_014",
         "PUBLIC_ONLY_UNVERIFIED",
-        "STATUTORY_30MIN_KW_CONFIRMED"
+        "STATUTORY_30MIN_KW_CONFIRMED",
+        "ROSETTA_R_INT_039"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -64425,20 +64569,22 @@
         "battery_usable_kwh": 55.4,
         "battery_gross_kwh": 58.4,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2200.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
         "electric_peak_power_kw": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
         "battery_usable_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
-        "battery_gross_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE"
+        "battery_gross_kwh": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
       },
       "spec_assertions": [
         {
@@ -64470,12 +64616,25 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2200.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE"
+        "NEXUS-330:PEUGEOT_E308SW_P52_ELEKTRO156_AT_DE",
+        "R-INT-039:PEUGEOT_AT_DE_202612"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -64489,7 +64648,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_014",
         "PUBLIC_ONLY_UNVERIFIED",
-        "STATUTORY_30MIN_KW_CONFIRMED"
+        "STATUTORY_30MIN_KW_CONFIRMED",
+        "ROSETTA_R_INT_039"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
