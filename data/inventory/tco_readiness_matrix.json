@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 981,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 980,
     "TCO_READY_AT": 5,
-    "TCO_READY_AT_AND_DE": 13,
+    "TCO_READY_AT_AND_DE": 14,
     "TCO_READY_DE": 120
   },
   "tco_ready_by_powertrain": {
-    "BEV": 133,
+    "BEV": 134,
     "HEV": 4,
     "ICE": 1
   },
@@ -11952,7 +11952,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -11969,7 +11968,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -11986,7 +11984,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -12604,18 +12601,12 @@
       "variant": "GLB 200 elektrisch",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",

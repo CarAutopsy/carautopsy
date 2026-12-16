@@ -11,8 +11,8 @@
   "selection_rule": "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) family in the first pass, remaining slots filled with the next unused pairs.",
   "scenarios_count": 20,
   "markets": {
-    "AT": 12,
-    "DE": 8
+    "AT": 13,
+    "DE": 7
   },
   "visibility_counts": {
     "INTERNAL": 8,
@@ -28,8 +28,8 @@
     "Kia EV6",
     "Kia EV9",
     "Kia Niro",
+    "Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB)",
     "Peugeot 2008 / E-2008",
-    "Peugeot 3008 / E-3008",
     "Renault Megane E-Tech",
     "Renault Renault 4 E-Tech",
     "Renault Renault 5 E-Tech",
@@ -473,6 +473,49 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
+      "config_id": "mercedes-benz.glb-electric-200-250-350-4matic-replaces-eqb.glb-200-elektrisch.bev",
+      "market": "AT",
+      "label": "Mercedes-Benz GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB) GLB 200 elektrisch (AT)",
+      "make": "Mercedes-Benz",
+      "model": "GLB Electric (200 / 250+ / 350 4MATIC, replaces EQB)",
+      "variant": "GLB 200 elektrisch",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 15.5,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 52911.05,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 59.95,
+      "motor_tax_horizon_eur": 3597.0,
+      "energy_5y_eur": 4068.75,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 15009.75,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 250.16,
+      "operating_5y_excl_list_eur": 15009.75,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "215:NX-215-7",
+        "R-INT-046:MERCEDES_AT_DE_2026",
+        "R-INT-073:MB_CLA_GLB_SPECS"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
       "config_id": "byd.atto-2.active.bev",
       "market": "AT",
       "label": "BYD Atto 2 Active (AT)",
@@ -857,49 +900,6 @@
       "source_ids": [
         "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
         "NEXUS-334:peugeot.2008.elektro-156-51-kwh.bev:de_uvp",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "market": "DE",
-      "label": "Peugeot 3008 / E-3008 e- 210 GT (DE)",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 20.1,
-      "consumption_basis": "real_world",
-      "list_price_eur": 54080.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 6.17,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 5454.14,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 12871.03,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 214.52,
-      "operating_5y_excl_list_eur": 12871.04,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
-        "R-INT-039:PEUGEOT_AT_DE_202612",
         "R-INT-063:PEUGEOT_BYD_AT_PRICES"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
