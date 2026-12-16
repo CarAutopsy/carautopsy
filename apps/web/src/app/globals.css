@@ -322,3 +322,19 @@ a { color: var(--accent); }
 /* falling snow overlay (Snowy Navy theme only) */
 .snow-stage { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
 .desk { position: relative; z-index: 2; }
+
+/* ── Find a vehicle ─────────────────────────────────────── */
+.finder-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; align-items: end; margin: 8px 0; }
+.finder-range { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+.finder-range legend { padding: 0; margin-bottom: 4px; font-size: 13px; }
+.finder-range input { width: 100%; min-width: 0; }
+.finder-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 10px; }
+.finder-bar .ack { margin: 0; }
+.finder-table-wrap { overflow-x: auto; }
+.finder-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.finder-table th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.finder-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.finder-table tbody tr { cursor: pointer; }
+.finder-table tbody tr:hover, .finder-table tbody tr:focus-visible { background: color-mix(in srgb, var(--accent) 14%, transparent); outline: none; }
+.finder-table .medal { width: 34px; text-align: center; font-size: 16px; }
+.finder-name { display: inline-flex; align-items: center; gap: 6px; }

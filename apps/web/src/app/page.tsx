@@ -2,6 +2,7 @@
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { MakePicker } from "../components/MakePicker";
 import { VehicleSearch } from "./vehicle-search";
+import { VehicleFinder } from "./vehicle-finder";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
@@ -162,6 +163,16 @@ export default function Calculator() {
         <h1>Vehicle ownership cost</h1>
         <p className="tag" data-testid="catalogue-count">{items.length} research configurations across {new Set(items.map((i) => i.make)).size} brands ({items.filter((i) => i.in_master).length} can be estimated, {items.filter((i) => !i.in_master).length} blocked and shown with the reason). {items.length} configurations in all.</p>
       </div>
+      <div className="windows">
+        <Win id="finder" title="Find a vehicle" icon="🔎" accent="teal" wide testid="finder-window">
+          <VehicleFinder items={items} market={market} tariff={tariff} onPick={(it) => {
+            const full = items.find((x) => x.inventory_config_id === it.inventory_config_id);
+            if (!full) return;
+            setMake(full.make); setModel(full.model); setYear(yk(full, latest)); setId(full.inventory_config_id);
+            requestAnimationFrame(() => document.getElementById("win-vehicle")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+          }} />
+        </Win>
+      </div>
       <form onSubmit={calculate} data-testid="form" className="windows">
         <Win id="vehicle" title="Vehicle" icon="🚗" accent="orange" wide>
         <fieldset><legend className="sr-only">Vehicle</legend>
@@ -247,7 +258,7 @@ export default function Calculator() {
       </Win>)}
       </main>
       <Dock items={[
-        { id: "vehicle", icon: "🚗", label: "Vehicle" }, { id: "scenario", icon: "🗺️", label: "Scenario" },
+        { id: "finder", icon: "🔎", label: "Find a vehicle" }, { id: "vehicle", icon: "🚗", label: "Vehicle" }, { id: "scenario", icon: "🗺️", label: "Scenario" },
         { id: "money", icon: "💶", label: "Purchase and financing" }, { id: "inputs", icon: "⚙️", label: "Engine inputs", show: !!cfg?.in_master },
         { id: "result", icon: "📊", label: "Result", show: !!result },
       ]} />

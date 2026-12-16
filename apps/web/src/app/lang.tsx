@@ -85,6 +85,25 @@ export const DE_EXACT: Record<string, string> = {
   "Purchase and financing": "Kauf und Finanzierung",
   "Engine inputs": "Berechnungsdaten",
   "Result": "Ergebnis",
+  "Find a vehicle": "Fahrzeug finden",
+  "Price": "Preis",
+  "Battery": "Batterie",
+  "Consumption": "Verbrauch",
+  "Power": "Leistung",
+  "Rank by": "Reihung nach",
+  "Energy cost per km (lowest)": "Energiekosten pro km (niedrigste)",
+  "Price (lowest)": "Preis (niedrigster)",
+  "Efficiency (lowest kWh/100 km)": "Effizienz (niedrigste kWh/100 km)",
+  "Battery (largest)": "Batterie (größte)",
+  "Estimated range (longest)": "Geschätzte Reichweite (längste)",
+  "Price per battery kWh (lowest)": "Preis pro Batterie-kWh (niedrigster)",
+  "Power (highest)": "Leistung (höchste)",
+  "Only vehicles that can be calculated": "Nur berechenbare Fahrzeuge",
+  "Reset filters": "Filter zurücksetzen",
+  "Range (est.)": "Reichweite (geschätzt)",
+  "Energy / km": "Energie / km",
+  "Energy / 100 km": "Energie / 100 km",
+  "No vehicle matches these filters. Widen a range or reset the filters.": "Kein Fahrzeug passt zu diesen Filtern. Bereich erweitern oder Filter zurücksetzen.",
 };
 
 export const DE_PATTERNS: [RegExp, string][] = [
@@ -98,6 +117,10 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^Load (.+)$/, "$1 laden"],
   [/^reference scenario (.+), unverified assumption$/, "Referenzszenario $1, ungeprüfte Annahme"],
   [/^Price: (.*)$/, "Preis: $1"],
+  [/^(\d+) matching$/, "$1 Treffer"],
+  [/^Show (\d+) more$/, "$1 weitere anzeigen"],
+  [/^Filter the (\d+) configurations by what matters to you\. Prices are the (AT|DE) research reference prices; energy cost per km uses your electricity tariff \((.+) EUR\/kWh\) and the WLTP consumption\. Range is estimated from usable battery and WLTP consumption\. All values are unverified research data\.$/,
+    "Filtern Sie die $1 Konfigurationen nach dem, was Ihnen wichtig ist. Preise sind die $2-Recherche-Referenzpreise; die Energiekosten pro km nutzen Ihren Stromtarif ($3 EUR/kWh) und den WLTP-Verbrauch. Die Reichweite ist aus nutzbarer Batterie und WLTP-Verbrauch geschätzt. Alle Werte sind ungeprüfte Recherchedaten."],
   [/^No vehicle matches “(.*)”\.$/, "Kein Fahrzeug passt zu „$1“."],
 ];
 
