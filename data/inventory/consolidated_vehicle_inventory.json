@@ -73860,13 +73860,28 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 85 Selection €46,890.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.elroq.gen1-2024.85",
         "285:skoda.elroq.gen1-2024.85:m1",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -73874,7 +73889,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74123,12 +74139,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 85x Selection €49,190.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.elroq.gen1-2024.85x",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -74141,7 +74172,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74234,13 +74266,28 @@
           "source_ids": [
             "NEXUS-334:skoda.elroq.rs.bev:de_uvp"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55460.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda AT Elroq RS €55,460.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "140:FIRST100-QWEN-A-SKODA-ELROQ-RS-AWD",
         "NEXUS-334:skoda.elroq.rs.bev:de_uvp",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -74262,7 +74309,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74435,12 +74483,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 60 Essence €37,890.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "153:FIRST100-QWEN-Q01-SKODA-ELROQ-60-150KW-HIST",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -74448,7 +74511,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74540,12 +74604,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 85 Selection €46,890.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "153:FIRST100-QWEN-Q01-SKODA-ELROQ-85-210KW-EIGENGEWICHT",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -74553,7 +74632,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74656,12 +74736,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 60 Essence €37,890.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.elroq.gen1-2024.60",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -74669,7 +74764,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -74769,13 +74865,42 @@
           "source_ids": [
             "NEXUS #285"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 55240.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq RS €55,240.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55460.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda AT Elroq RS €55,460.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.elroq.gen1-2024.rs",
         "285:skoda.elroq.gen1-2024.rs:m1",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -74792,7 +74917,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75079,12 +75205,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Elroq 85 Selection €46,890.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -75092,7 +75233,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -76069,12 +76211,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 43490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 60.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.facelift-2025.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -76082,7 +76239,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -76385,13 +76543,28 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.facelift-2025.85",
         "NEXUS-334+335:skoda.enyaq.85.at",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -76409,7 +76582,8 @@
         "P1_AT_EIGENGEWICHT_NOT_PUBLIC",
         "EDITION_MISMATCH_HELD",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -77354,12 +77528,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 59440.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq RS.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.facelift-2025.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77372,7 +77561,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -77713,12 +77903,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 43490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 60.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.gen1-2021.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77726,7 +77931,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -77981,12 +78187,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.gen1-2021.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77994,7 +78215,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78100,12 +78322,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85x Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.facelift-2025.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -78118,7 +78355,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78217,12 +78455,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85x Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.gen1-2021.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -78235,7 +78488,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78334,12 +78588,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 59440.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq RS.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq.gen1-2021.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -78352,7 +78621,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78462,12 +78732,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "165:SKODA-AT-005",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -78475,7 +78760,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78578,12 +78864,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85x Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "165:SKODA-AT-006",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -78596,7 +78897,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79100,12 +79402,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 62140.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq RS.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.gen1-2021.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79118,7 +79435,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79221,12 +79539,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 60.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.facelift-2025.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79234,7 +79567,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79337,12 +79671,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.facelift-2025.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79350,7 +79699,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79453,12 +79803,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 62140.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq RS.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.facelift-2025.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79471,7 +79836,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79705,12 +80071,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.gen1-2021.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79718,7 +80099,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79810,12 +80192,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85x Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.facelift-2025.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79828,7 +80225,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79920,12 +80318,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 56490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85x Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "285:skoda.enyaq-coupe.gen1-2021.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79938,7 +80351,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -80030,12 +80444,27 @@
           "source_ids": [
             "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "note": "Skoda DE Enyaq 85 Selection.",
+          "source_ids": [
+            "R-INT-055:SKODA_DE_202610"
+          ]
         }
       ],
       "provenance": [
         "165:SKODA-AT-007",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80043,7 +80472,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_055"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -88896,7 +89326,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-055:SKODA_DE_202610",
+          "reason": "Undated stub row (live page, undated); superseded by canonical Elroq RS / Enyaq RS rows."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
