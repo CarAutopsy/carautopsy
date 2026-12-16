@@ -41,7 +41,7 @@ test("responsive and print media rules are present in rendered page CSS", () => 
 
 test("filter pills expose toggle semantics with aria-pressed", () => {
   const nav = scenarioPage.split('<nav class="pills no-print"')[1].split("</nav>")[0];
-  const pills = nav.match(/<a class="pill[^"]*>/g) ?? [];
+  const pills = nav.match(/<a class="pill[^>]*>/g) ?? [];
   assert.equal(pills.length, 10);
   for (const pill of pills) {
     assert.ok(pill.includes('role="button"'));
@@ -58,7 +58,7 @@ test("filter pills expose toggle semantics with aria-pressed", () => {
 test("mileage buttons are semantic buttons with aria-pressed and descriptive labels", () => {
   for (const km of [10000, 15000, 20000]) {
     const html = renderMileageButtons(km);
-    const buttons = html.match(/<button[^"]*>/g) ?? [];
+    const buttons = html.match(/<button[^>]*>/g) ?? [];
     assert.equal(buttons.length, 3);
     for (const btn of buttons) {
       assert.ok(btn.includes('type="button"'));
