@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 265,
+    "total_entries": 272,
     "by_market": {
-      "AT": 109,
-      "DE": 156
+      "AT": 112,
+      "DE": 160
     },
     "by_missing_count": {
-      "1": 112,
+      "1": 119,
       "2": 153
     },
-    "one_field_away": 112,
+    "one_field_away": 119,
     "two_fields_away": 153
   },
   "at_near_ready": [
@@ -125,56 +125,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60 (150 kW / 204 PS)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85 (210 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.elroq.85x.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -196,6 +146,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 4,
       "research_priority": "P1"
     },
@@ -300,31 +275,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.85-rwd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85 RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.85-selection-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -400,10 +350,60 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.enyaq.85x-awd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "85x Selection (SUV)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x Sportline",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -521,6 +521,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.85.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 4,
       "research_priority": "P1"
     },
@@ -1939,6 +1964,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "skoda.elroq.rs.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -1971,49 +2060,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.elroq.koda-85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
-      "model": "Elroq",
-      "variant": "Škoda 85",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85x-awd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x AWD",
+      "model": "Enyaq Coupe",
+      "variant": "60",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -2024,42 +2081,10 @@
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85x-sportline.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x Sportline",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -2067,7 +2092,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.enyaq-coupe.85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "85",
@@ -2076,22 +2101,86 @@
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
         {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": false,
@@ -3778,6 +3867,131 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "60 (150 kW / 204 PS)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85 (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -3828,6 +4042,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.enyaq.85-rwd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85 RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -3853,24 +4092,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
-      "variant": "85x Sportline",
+      "variant": "RS",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -3878,10 +4117,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "config_id": "skoda.enyaq-coupe.85.bev",
       "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "RS",
+      "model": "Enyaq Coupe",
+      "variant": "85",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -5700,177 +5939,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60 (150 kW / 204 PS)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85 (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.koda-85.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "Škoda 85",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85-rwd.bev",
+      "config_id": "skoda.enyaq.85x-awd.bev",
       "make": "Skoda",
       "model": "Enyaq",
-      "variant": "85 RWD",
+      "variant": "85x AWD",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -5881,10 +5960,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -5892,7 +5971,39 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.enyaq-coupe.85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "60",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "85",
@@ -5902,7 +6013,7 @@
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -5913,10 +6024,74 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -7825,56 +8000,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60 (150 kW / 204 PS)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85 (210 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.elroq.85x.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -7896,6 +8021,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 4,
       "research_priority": "P1"
     },
@@ -8000,31 +8150,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.85-rwd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85 RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "skoda.enyaq.85-selection-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -8100,10 +8225,60 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.enyaq.85x-awd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.85x-selection-suv.bev",
       "make": "Skoda",
       "model": "Enyaq",
       "variant": "85x Selection (SUV)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x Sportline",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -8221,6 +8396,31 @@
         }
       ],
       "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.85.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 4,
       "research_priority": "P1"
     },
@@ -9300,6 +9500,131 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "60 (150 kW / 204 PS)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85 (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -9350,6 +9675,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "skoda.enyaq.85-rwd.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85 RWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 4,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
@@ -9375,24 +9725,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq",
-      "variant": "85x Sportline",
+      "variant": "RS",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -9400,10 +9750,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "config_id": "skoda.enyaq-coupe.85.bev",
       "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "RS",
+      "model": "Enyaq Coupe",
+      "variant": "85",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -11414,6 +11764,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "skoda.elroq.rs.bev",
       "make": "Skoda",
       "model": "Elroq",
@@ -11446,49 +11860,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.elroq.koda-85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
       "make": "Skoda",
-      "model": "Elroq",
-      "variant": "Škoda 85",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85x-awd.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x AWD",
+      "model": "Enyaq Coupe",
+      "variant": "60",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -11499,42 +11881,10 @@
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85x-sportline.bev",
-      "make": "Skoda",
-      "model": "Enyaq",
-      "variant": "85x Sportline",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -11542,7 +11892,7 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.enyaq-coupe.85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "85",
@@ -11551,22 +11901,86 @@
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
         {
           "field": "at_own_weight_kg",
           "blocks_market": "AT",
           "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
           "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": false,
@@ -13398,177 +13812,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "60 (150 kW / 204 PS)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85 (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "85x",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "RS",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.elroq.koda-85.bev",
-      "make": "Skoda",
-      "model": "Elroq",
-      "variant": "Škoda 85",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "skoda.enyaq.85-rwd.bev",
+      "config_id": "skoda.enyaq.85x-awd.bev",
       "make": "Skoda",
       "model": "Enyaq",
-      "variant": "85 RWD",
+      "variant": "85x AWD",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -13579,10 +13833,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -13590,7 +13844,39 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "skoda.enyaq-coupe.85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "60",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
       "make": "Skoda",
       "model": "Enyaq Coupe",
       "variant": "85",
@@ -13600,7 +13886,7 @@
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -13611,10 +13897,74 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 4,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,

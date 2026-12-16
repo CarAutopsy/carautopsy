@@ -316,7 +316,8 @@
         "140:FIRST100-QWEN-A-SKODA-ELROQ-60-LFP",
         "165:SKODA-AT-002",
         "NEXUS-334:skoda.elroq.60.bev:de_uvp",
-        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+        "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
