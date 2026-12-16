@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 import json
 import sys
@@ -307,8 +308,232 @@ class Dach008R3BmwGermanyTests(unittest.TestCase):
             self.assertEqual(row["evidence"][0]["sha256"], sha)
 
     def test_other_dispositions_preserved(self):
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "OFFICIAL_NEW"), 6)
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "UNCONFIRMED"), 214)
+        # R3-verified baseline is retained and 22 new exact German findings were added.
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "OFFICIAL_NEW"), 28)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "UNCONFIRMED"), 192)
+
+
+class Dach008R3GermanyResearchTests(unittest.TestCase):
+    """DACH-008-R3: exact German official evidence, prices, worklist and attempts."""
+
+    NEW = {
+        "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev": (39990.0, "2026-12-15", "Cupra"),
+        "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.rwd.bev": (45990.0, "2026-12-15", "Cupra"),
+        "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.rwd.bev": (50990.0, "2026-12-15", "Cupra"),
+        "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.rwd.bev": (49900.0, "2026-10-02", "Cupra"),
+        "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.rwd.bev": (54400.0, "2026-10-02", "Cupra"),
+        "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.awd.bev": (58950.0, "2026-10-02", "Cupra"),
+        "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev": (46890.0, "2026-10-15", "Skoda"),
+        "skoda.elroq.bev-210-kw-286-ps-heck-85.rwd.bev": (46890.0, "2026-10-15", "Skoda"),
+        "skoda.elroq.bev-220-kw-299-ps-allrad-85x.awd.bev": (49190.0, "2026-10-15", "Skoda"),
+        "skoda.elroq.bev-250-kw-340-ps-allrad-rs.awd.bev": (55240.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.bev": (43490.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.85-rwd.bev": (50990.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.85x-awd.bev": (53790.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev": (59440.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev": (50990.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev": (59440.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.bev": (48990.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.bev": (53690.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.bev": (56490.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.bev": (62140.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev": (53690.0, "2026-10-15", "Skoda"),
+        "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev": (62140.0, "2026-10-15", "Skoda"),
+    }
+    ARTIFACTS = {
+        "artifacts/cupra_born_preisliste_2026-12-15.pdf": "79b5b7ad96eb0f7e5473b4eecdea1833137bddcabef90b846fff0e83906c4973",
+        "artifacts/cupra_tavascan_preisliste_2026-10-02.pdf": "c722cb88551c26bced01030df53e676993e934b1a2710800e8a329fc16d39bc5",
+        "artifacts/skoda_elroq_preisliste_2026-10-15.pdf": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
+        "artifacts/skoda_enyaq_preisliste_2026-10-15.pdf": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_rows()
+        cls.by_id = {r["config_id"]: r for r in cls.rows}
+        cls.prices = [json.loads(line) for line in (OUT / "de_price_observations.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        cls.price_by_id = {p["config_id"]: p for p in cls.prices}
+        cls.worklist = load_json(OUT / "unresolved_worklist.json")
+        cls.attempts = load_json(OUT / "de_research_attempts.json")
+        cls.recovery = load_json(OUT / "evidence_recovery.json")
+        cls.run_meta = load_json(OUT / "run_meta.json")
+        cls.evidence_index = load_json(OUT / "evidence_index.json")
+
+    def test_twenty_two_new_official_findings_and_existing_preserved(self):
+        self.assertEqual(len(self.NEW), 22)
+        for config_id, (price, date, make) in self.NEW.items():
+            row = self.by_id[config_id]
+            self.assertEqual(row["status"], "OFFICIAL_NEW")
+            self.assertEqual(row["review_state"], "CHECKED")
+            self.assertTrue(row["evidence"])
+            ev = row["evidence"][0]
+            self.assertEqual(ev["source_market"], "DE")
+            self.assertEqual(ev["evidence_kind"], "official_manufacturer_new_sale")
+            self.assertEqual(ev["effective_date"], date)
+            self.assertEqual(ev["date_precision"], "DAY")
+            self.assertRegex(ev["sha256"], r"^[0-9a-f]{64}$")
+            self.assertIn(make.lower(), ev["source_url"].lower() if make == "Skoda" else "cupra.com")
+            self.assertEqual(self.price_by_id[config_id]["gross_list_price_eur"], price)
+        # Existing six confirmations and their evidence are unchanged.
+        self.assertEqual(self.by_id["opel.corsa.electric-156-ps-115-kw.bev"]["evidence"][0]["sha256"], "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d")
+        self.assertEqual(self.by_id["peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"]["evidence"][0]["sha256"], "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7")
+        for cid in self.by_id:
+            if cid.startswith("bmw.i4.") and self.by_id[cid]["status"] == "OFFICIAL_NEW":
+                self.assertEqual(self.by_id[cid]["evidence"][0]["sha256"], "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f")
+
+    def test_new_artifacts_exist_and_hashes_match_evidence(self):
+        for rel, expected in self.ARTIFACTS.items():
+            path = OUT / rel
+            self.assertTrue(path.exists(), rel)
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+        shas = {e["sha256"] for r in self.rows for e in r["evidence"]}
+        for expected in self.ARTIFACTS.values():
+            self.assertIn(expected, shas)
+        self.assertEqual(len(self.ARTIFACTS), self.run_meta["research"]["new_official_documents_verified"])
+        self.assertEqual(self.run_meta["research"]["official_documents_supporting_evidence_total"], 7)
+
+    def test_price_sidecar_schema_precision_and_no_cross_market_leakage(self):
+        self.assertEqual(len(self.prices), 26)
+        self.assertEqual(len(self.price_by_id), 26)
+        required = {
+            "ca_id", "config_id", "market", "currency", "gross_list_price_eur", "vat_included", "vat_rate",
+            "price_type", "effective_date", "date_precision", "source_url", "source_sha256", "page_or_locator",
+            "supporting_excerpt", "manufacturer", "model", "trim", "power_kw", "battery_gross_kwh",
+            "battery_usable_kwh", "drivetrain", "identity_match_basis", "review_state",
+        }
+        for p in self.prices:
+            self.assertTrue(required.issubset(p.keys()))
+            self.assertEqual(p["market"], "DE")
+            self.assertEqual(p["source_market"], "DE")
+            self.assertEqual(p["currency"], "EUR")
+            self.assertTrue(p["vat_included"])
+            self.assertEqual(p["vat_rate"], 19)
+            self.assertEqual(p["review_state"], "CHECKED")
+            self.assertRegex(p["source_sha256"], r"^[0-9a-f]{64}$")
+            self.assertNotIn(".at/", p["source_url"].lower())
+            self.assertNotIn("leasing", p["price_type"].lower())
+            self.assertNotIn("finanzierung", p["price_type"].lower())
+            self.assertGreater(p["gross_list_price_eur"], 0)
+            if p["date_precision"] == "MONTH":
+                self.assertRegex(p["effective_date"], r"^2026-11$")
+            else:
+                self.assertEqual(p["date_precision"], "DAY")
+                self.assertRegex(p["effective_date"], r"^2026-(10|12)-\d{2}$")
+        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "MONTH"), 4)
+        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "DAY"), 22)
+        self.assertEqual(sum(1 for p in self.prices if p["config_id"] in self.NEW), 22)
+        # no price for any config that is not CHECKED/OFFICIAL_NEW
+        for p in self.prices:
+            self.assertEqual(self.by_id[p["config_id"]]["status"], "OFFICIAL_NEW")
+            self.assertEqual(p["review_state"], self.by_id[p["config_id"]]["review_state"])
+        self.assertEqual(self.run_meta["prices"]["new_german_prices"], 22)
+        self.assertEqual(self.run_meta["prices"]["month_precision_prices"], 4)
+        self.assertEqual(self.run_meta["prices"]["day_precision_prices"], 22)
+
+    def test_rejected_mismatches_remain_unconfirmed_with_official_notes(self):
+        rejected = {
+            "cupra.born.vz.bev": "70 kW",
+            "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev": "Elroq 50",
+            "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev": "150 kW",
+            "skoda.enyaq-coupe.85.bev": "79 kWh",
+            "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev": "58 kWh",
+            "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev": "150 kW",
+            "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev": "MY2025",
+            "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev": "MY2025",
+            "kia.ev3.standard.bev": "no trim named Standard",
+            "kia.ev3.sv1.long-range-fwd.my2025.bev": "MY2025",
+            "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev": "404",
+        }
+        for config_id, needle in rejected.items():
+            row = self.by_id[config_id]
+            self.assertEqual(row["status"], "UNCONFIRMED")
+            self.assertEqual(row["evidence"], [])
+            self.assertEqual(row["review_state"], "PENDING")
+            self.assertIn(needle, row["reason"])
+            self.assertIn("Official DE research attempt", row["reason"])
+
+    def test_worklist_grouping_priorities_and_attempt_ledger(self):
+        self.assertEqual(self.worklist["count"], 192)
+        items = self.worklist["items"]
+        self.assertEqual(len(items), 192)
+        self.assertEqual(sum(self.worklist["priority_counts"].values()), 192)
+        self.assertEqual(self.worklist["priority_counts"], {"1": 25, "2": 109, "3": 6, "4": 52})
+        self.assertEqual(len(self.worklist["groups"]), 92)
+        self.assertEqual(len({i["manufacturer"] for i in items}), 37)
+        self.assertEqual({i["config_id"] for i in items}, {r["config_id"] for r in self.rows if r["status"] == "UNCONFIRMED"})
+        # priority order then manufacturer/family/generation/config_id
+        keys = [(i["priority"], i["manufacturer"], i["model_family"], i.get("generation") or "", i["config_id"]) for i in items]
+        self.assertEqual(keys, sorted(keys))
+        for item in items:
+            for key in ("ca_id", "config_id", "manufacturer", "model_family", "generation", "priority", "priority_label", "attempted_sources"):
+                self.assertIn(key, item)
+            self.assertTrue(item["attempted_sources"])
+            self.assertTrue(item["reason"])
+            self.assertEqual(item["status"], "UNCONFIRMED")
+            self.assertEqual(item["review_state"], "PENDING")
+            p1 = bool(item["german_market_hints"])
+            self.assertEqual(item["priority"] == 1, p1)
+        groups = self.worklist["groups"]
+        self.assertEqual(sum(g["count"] for g in groups), 192)
+        for g in groups:
+            self.assertEqual(g["count"], len(g["config_ids"]))
+            self.assertEqual(g["config_ids"], sorted(g["config_ids"]))
+        summary = self.attempts["summary"]
+        self.assertEqual(summary["manufacturers_processed"], 37)
+        self.assertEqual(summary["network_blocked_manufacturers"], 20)
+        self.assertEqual(summary["reachable_manufacturers"], 17)
+        self.assertEqual(len(self.attempts["attempts"]), 37)
+        blocked = [a["manufacturer"] for a in self.attempts["attempts"] if a["network_blocked"]]
+        self.assertEqual(len(blocked), 20)
+        for make in ("Abarth", "Audi", "BMW", "Citroen", "DS Automobiles", "EXEED", "Fiat", "Ford", "JAECOO", "Jeep", "KGM", "Lancia", "Leapmotor", "MINI", "Mercedes-Benz", "Opel", "Peugeot", "Porsche", "Rolls-Royce", "Tesla"):
+            self.assertIn(make, blocked)
+        for a in self.attempts["attempts"]:
+            self.assertTrue(a["outcome"])
+            self.assertTrue(a["outcome_label"])
+            self.assertTrue(a["note"])
+            self.assertEqual(a["attempted_at"], "2026-12-16")
+        self.assertEqual(self.run_meta["research"]["manufacturers_processed"], 37)
+        self.assertEqual(self.run_meta["research"]["network_blocked_manufacturers"], 20)
+
+    def test_evidence_recovery_manifest_and_at_exclusion(self):
+        self.assertEqual(self.recovery["schema_version"], "dach008-evidence-recovery-1")
+        self.assertEqual(self.recovery["recovery_summary"]["existing_verified_source_records_retained"], 6)
+        self.assertEqual(self.recovery["recovery_summary"]["new_official_documents"], 4)
+        self.assertEqual(self.recovery["recovery_summary"]["new_official_artifact_files"], 4)
+        self.assertGreaterEqual(self.recovery["recovery_summary"]["excluded_at_pdfs"], 9)
+        self.assertGreaterEqual(self.recovery["recovery_summary"]["excluded_at_extracted_texts"], 1)
+        self.assertEqual(self.recovery["recovery_summary"]["additional_german_documents_recovered_from_repo_archives"], 0)
+        for item in self.recovery["excluded_existing_at_pdfs"]:
+            self.assertEqual(item["market"], "AT")
+            self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+        for item in self.recovery["new_official_de_artifacts"]:
+            self.assertEqual(item["market"], "DE")
+            self.assertEqual(hashlib.sha256((ROOT / item["artifact_path"]).read_bytes()).hexdigest(), item["sha256"])
+        self.assertEqual(len(self.recovery["retained_existing_official_de"]), 6)
+        self.assertEqual(self.run_meta["research"]["new_official_findings"], 22)
+        self.assertEqual(self.run_meta["research"]["new_official_findings_manufacturers"], ["Cupra", "Skoda"])
+        self.assertEqual(self.run_meta["class_counts"]["OFFICIAL_NEW"], 28)
+        self.assertEqual(self.run_meta["class_counts"]["UNCONFIRMED"], 192)
+        self.assertEqual(len(self.evidence_index["items"]), 28)
+
+    def test_identity_validator_rejects_wrong_power_and_variant(self):
+        mod = load_module()
+        inv = load_json(ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json")
+        by_id = {c["config_id"]: c for c in inv["configurations"]}
+        cid = "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.rwd.bev"
+        rec = dict(mod.NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG[cid])
+        mod.validate_new_official_record(rec, by_id[cid])
+        bad = dict(rec, power_kw=170)
+        with self.assertRaises(SystemExit):
+            mod.validate_new_official_record(bad, by_id[cid])
+        bad_variant = dict(rec, variant_designation="RS")
+        with self.assertRaises(SystemExit):
+            mod.validate_new_official_record(bad_variant, by_id[cid])
+        bad_year = dict(rec, min_model_year=2027)
+        with self.assertRaises(SystemExit):
+            mod.validate_new_official_record(bad_year, by_id[cid])
+        self.assertNotIn("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", mod.NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG)
+        self.assertNotIn("cupra.born.vz.bev", mod.NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG)
 
 
 class Dach007ContractIntegrationTests(unittest.TestCase):

@@ -1,0 +1,308 @@
+{
+  "as_of": "2026-12-16",
+  "excluded_existing_at_extracted_texts": [
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/audi_a6_avant_etron_at_2026-11-17.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "3436c59d136b7550a59e7ee48503c035d514153e39f3088792414aafdaaef344"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/audi_etron_gt_at_2026-11-17.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "bebf8467a95f013c3d342f714cddbdfd2019701b03253327658608d80f1d0da2"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/audi_q4_etron_at_2026-11-17.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "13581decf5e1c9519919f44e8cbf258dae2431cbb8bf0a5f94925a66b9ad7890"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/audi_q6_etron_at_2026-11-17.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "381813a2f8ffb6d1c79554817a3fd61e802a813486a3a58baa42bde98edf497c"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_atto2_comfort_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "aa6a72794a95c776a6c1af0827d9e65884b829777284564b83045ed149a2547d"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_atto3evo_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "c17c6cb57b2aee60ffa57820efaa3920719fdc29a438cd90d707965eb4688f57"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_dolphinsurf_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "edcd04ad47f89e2211347abd6eae1d47ed2666043a81c51d1103f5a9c662ba39"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_seal_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "59959a771aba50437fcb57a5696a0076d0504f86716025bb2727e5321df276a1"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_sealion7_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "cad509296ac9d0c596247d5a1b57368f94fd71df9791ff70442595ddc08ffb89"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_sealu_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "cfd83b90d70a2f7e986f3068863af0f4439180c30a30f2fcd5a37b8274c3bc52"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/byd_tang_at_2026.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "366c36b1f36ed337e6866344b2e5f7ce882bff223aab943b1b2efef42bad0240"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/citroen_c4_at_2026-07.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "ac8cbdbbeed9f153e96b48dd02dcf474c56ff72ce9d3b7ae823331d674e5fe34"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/fiat_600_at_2026-12-01.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "62278897b22d5c4731a8be002c17361aac418532e9a29c51297cb7bddec73e96"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/kia_ev3_at_2026-03.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "cd8d58f05802264e23dce7aaa4c5c25c73009d88693b3a3d58efa3898d42c114"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/leapmotor_c10_at_2026-12.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "00e4c6fe76f588b979164950f99a8957ac7b27cc02356121837c830a8218b4e8"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/opel_corsa_at_2026-12-01.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "2a89014c92fec326453576b8c5b335652ef4b86fd806aa02eb70f9be8a1ffeb6"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/opel_grandland_at_2026-12-01.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "9342d9371786a74d5d7c43de001b09080defaac883f82dca4f23596ad5d0ac16"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/renault5_at_2026-11-04.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "e4b3ba923a3105b7b7235cf6c01cfb240206339b6e3b308892a773b94dfbb383"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/xpeng_g6_at_2026-11.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "2f1bfafa2452f2dc6431dcb7a9efe3d138f03b082e5586e7d69fc99f92188c2f"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/xpeng_g9_at_2026-11.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "1c8f05638d9574b82a8c238c19902b4650c61f7f407f2ec71c9f6d5b48d0d0ad"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/xpeng_l03_at_2026-11.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "3c0b414e7a473f2d852b5a776b7c488fc2343a7bffac3875395c9dec1a77cd87"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/xpeng_p7plus_at_2026-11.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "31f555d646d977d6047252b788e4ec2e2cee6463a29664d3cead924ef3151c38"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/price_atlas/extracted/xpeng_x9_at_2026-11.pdf.txt",
+      "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
+      "sha256": "b59b9741762bff8f7ca8e1fbec666276956e338e4ae8fdefec0fd53de613849e"
+    }
+  ],
+  "excluded_existing_at_pdfs": [
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/a3-sportback.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "22d4998ef6694fc896cec71eecf4964caeba635cb84a62e891acac0187b90891"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/a5-avant.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "144f4dfec4949440977b972a4d3a1d72b396cb467f7d457f92ba1320a49afff1"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/a6-avant.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "0795efef3b974e0aedcc77a110dd52f16306c751d1045995424b256c694dc207"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/e-tron-gt.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "d66214aac993568cf0d15d561c761f1a2f744fb3bbcdc86ea5c36e4c35679431"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/q3.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "3940872751eb0a6e28127511ff2558a39ba37837f9b2b97a629f983ef159a5a8"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/q4-e-tron.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "e4f84c60ea634875f5236988d40442522ffd09977bd4d0c197f4904c6720cecd"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/q5.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "3af9c8fbc6e71ba2392242688a60c98caaa521d76c9c8133e07d4ebf38a75c63"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/q6-e-tron.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "fd9c52d70c94df6ed089f57eee75f44ed965584912c26a249b96e308a09a5d5e"
+    },
+    {
+      "market": "AT",
+      "path": "data/research/captures/b013/q7.pdf",
+      "reason": "Austrian-market Audi price list (contains Oesterreichpaket); excluded from German availability and price evidence.",
+      "sha256": "f1958ba5237bbe915474a8c68225468bb7773ef5c7c57e86d73ab6b995679c68"
+    }
+  ],
+  "new_official_de_artifacts": [
+    {
+      "artifact_path": "data/research/price_atlas/dach008/artifacts/cupra_born_preisliste_2026-12-15.pdf",
+      "bytes": 857235,
+      "effective_date": "2026-12-15",
+      "market": "DE",
+      "sha256": "79b5b7ad96eb0f7e5473b4eecdea1833137bddcabef90b846fff0e83906c4973",
+      "source_key": "cupra_born_de_preisliste_2026_12_15",
+      "source_url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf",
+      "status": "downloaded_hash_verified_used"
+    },
+    {
+      "artifact_path": "data/research/price_atlas/dach008/artifacts/cupra_tavascan_preisliste_2026-10-02.pdf",
+      "bytes": 755304,
+      "effective_date": "2026-10-02",
+      "market": "DE",
+      "sha256": "c722cb88551c26bced01030df53e676993e934b1a2710800e8a329fc16d39bc5",
+      "source_key": "cupra_tavascan_de_preisliste_2026_10_02",
+      "source_url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf",
+      "status": "downloaded_hash_verified_used"
+    },
+    {
+      "artifact_path": "data/research/price_atlas/dach008/artifacts/skoda_elroq_preisliste_2026-10-15.pdf",
+      "bytes": 755582,
+      "effective_date": "2026-10-15",
+      "market": "DE",
+      "sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
+      "source_key": "skoda_elroq_de_preisliste_2026_10_15",
+      "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+      "status": "downloaded_hash_verified_used"
+    },
+    {
+      "artifact_path": "data/research/price_atlas/dach008/artifacts/skoda_enyaq_preisliste_2026-10-15.pdf",
+      "bytes": 917315,
+      "effective_date": "2026-10-15",
+      "market": "DE",
+      "sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
+      "source_key": "skoda_enyaq_de_preisliste_2026_10_15",
+      "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+      "status": "downloaded_hash_verified_used"
+    }
+  ],
+  "recovery_summary": {
+    "additional_german_documents_recovered_from_repo_archives": 0,
+    "excluded_at_extracted_texts": 23,
+    "excluded_at_pdfs": 9,
+    "existing_verified_source_records_retained": 6,
+    "new_official_artifact_files": 4,
+    "new_official_documents": 4
+  },
+  "retained_existing_official_de": [
+    {
+      "bytes": 3594376,
+      "content_type": "application/pdf",
+      "source_key": "bmw_i4_edrive35_de_preisliste_2026_11",
+      "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+      "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+      "status": "retained_existing_verified_evidence"
+    },
+    {
+      "bytes": 3594376,
+      "content_type": "application/pdf",
+      "source_key": "bmw_i4_edrive40_de_preisliste_2026_11",
+      "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+      "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+      "status": "retained_existing_verified_evidence"
+    },
+    {
+      "bytes": 3594376,
+      "content_type": "application/pdf",
+      "source_key": "bmw_i4_m60_xdrive_de_preisliste_2026_11",
+      "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+      "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+      "status": "retained_existing_verified_evidence"
+    },
+    {
+      "bytes": 3594376,
+      "content_type": "application/pdf",
+      "source_key": "bmw_i4_xdrive40_de_preisliste_2026_11",
+      "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+      "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+      "status": "retained_existing_verified_evidence"
+    },
+    {
+      "bytes": 109769,
+      "content_type": "text/html",
+      "source_key": "opel_corsa_my26_de",
+      "source_sha256": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+      "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
+      "status": "retained_existing_verified_evidence"
+    },
+    {
+      "bytes": 6662252,
+      "content_type": "application/pdf",
+      "source_key": "peugeot_308_308sw_preisliste_2026_12_01",
+      "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+      "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf",
+      "status": "retained_existing_verified_evidence"
+    }
+  ],
+  "schema_version": "dach008-evidence-recovery-1",
+  "searched_archives": [
+    "data/research/price_atlas (b001_census, dach_readiness, evidence and extracted text)",
+    "data/research/motor_atlas_* (technical AT/global atlas records; not German official availability evidence)",
+    "ROSETTA-9.json (de_availability targets and hints; hints are leads only)",
+    "data/inventory/nexus_public_observations.json (80 DE observations; none newly identity-matched to the 214 targets)",
+    "data/research/captures/b013 (Audi PDF price lists; AT market, excluded)",
+    "data/research/price_atlas/artifacts (AT PDF artifacts; not committed, all file names are *_at_*)"
+  ]
+}

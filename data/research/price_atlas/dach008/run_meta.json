@@ -1,33 +1,97 @@
 {
+  "as_of": "2026-12-16",
   "class_counts": {
     "AT_EXCLUSIVE": 0,
     "DISCONTINUED": 0,
     "EQUIVALENT_LOCAL": 0,
     "IMPORT_ONLY": 0,
-    "OFFICIAL_NEW": 6,
-    "UNCONFIRMED": 214
+    "OFFICIAL_NEW": 28,
+    "UNCONFIRMED": 192
   },
-  "evidence_index_items": 6,
+  "evidence_index_items": 28,
   "existing_de_pair_records_count": 223,
+  "existing_official_document_manufacturers": [
+    "BMW",
+    "Opel",
+    "Peugeot"
+  ],
   "hashes": {
     "b001_census": "faf80fe04ac06103cc0d663c765d72fb7cfb7e65e987c8b8d84361b3c6cdb847",
-    "inventory": "c5cc11ccd9b9a119e5619c661d414a383b05c3fbd01a584637e525fdb0a74640",
+    "inventory": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
     "nexus_public_observations": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
     "rosetta_9_json": "13bc47ce099fb4ad7543fa9f784305cfc5b177332ee8b34c8c06b12577b0f1d4"
   },
   "overlap_with_existing_de_pair_records": 0,
+  "prices": {
+    "day_precision_prices": 22,
+    "month_precision_prices": 4,
+    "new_german_prices": 22,
+    "total_observations": 26
+  },
   "recovered_source_hashes": {
     "bmw_i4_edrive35_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
     "bmw_i4_edrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
     "bmw_i4_m60_xdrive_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
     "bmw_i4_xdrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "cupra_born_de_preisliste_2026_12_15": "79b5b7ad96eb0f7e5473b4eecdea1833137bddcabef90b846fff0e83906c4973",
+    "cupra_tavascan_de_preisliste_2026_10_02": "c722cb88551c26bced01030df53e676993e934b1a2710800e8a329fc16d39bc5",
     "opel_corsa_my26_de": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
-    "peugeot_308_308sw_preisliste_2026_12_01": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7"
+    "peugeot_308_308sw_preisliste_2026_12_01": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+    "skoda_elroq_de_preisliste_2026_10_15": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
+    "skoda_enyaq_de_preisliste_2026_10_15": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19"
+  },
+  "research": {
+    "as_of": "2026-12-16",
+    "manufacturers_processed": 37,
+    "network_blocked_manufacturer_names": [
+      "Abarth",
+      "Audi",
+      "BMW",
+      "Citroen",
+      "DS Automobiles",
+      "EXEED",
+      "Fiat",
+      "Ford",
+      "JAECOO",
+      "Jeep",
+      "KGM",
+      "Lancia",
+      "Leapmotor",
+      "MINI",
+      "Mercedes-Benz",
+      "Opel",
+      "Peugeot",
+      "Porsche",
+      "Rolls-Royce",
+      "Tesla"
+    ],
+    "network_blocked_manufacturers": 20,
+    "network_blocked_unresolved_rows": 104,
+    "new_official_documents_verified": 4,
+    "new_official_findings": 22,
+    "new_official_findings_manufacturers": [
+      "Cupra",
+      "Skoda"
+    ],
+    "official_documents_supporting_evidence_total": 7,
+    "reachable_manufacturers": 17,
+    "unresolved_manufacturers": 37
   },
   "rows_total": 220,
-  "rows_unconfirmed": 214,
-  "rows_with_evidence": 6,
+  "rows_unconfirmed": 192,
+  "rows_with_evidence": 28,
   "sorted_by_config_id": true,
   "targets_total": 220,
-  "unique_config_ids": 220
+  "unique_config_ids": 220,
+  "worklist": {
+    "count": 192,
+    "manufacturers": 37,
+    "model_family_groups": 92,
+    "priority_counts": {
+      "1": 25,
+      "2": 109,
+      "3": 6,
+      "4": 52
+    }
+  }
 }

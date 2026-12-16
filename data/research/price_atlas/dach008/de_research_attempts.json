@@ -1,0 +1,582 @@
+{
+  "as_of": "2026-12-16",
+  "attempts": [
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.abarth.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Abarth",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.abarth.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.alpinecars.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Alpine",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.alpinecars.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.audi.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Audi",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403; repository b013 Audi PDFs are Austrian-market lists and are excluded.",
+      "official_german_url": "https://www.audi.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.bmw.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "BMW",
+      "network_blocked": true,
+      "note": "Official German site/PDF fetch timed out; existing four BMW i4 German records and evidence retained.",
+      "official_german_url": "https://www.bmw.de/",
+      "outcome": "network_timeout",
+      "outcome_label": "network timeout"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.byd.com/de"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "BYD",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.byd.com/de",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.citroen.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Citroen",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.citroen.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.cupra.com/de-de/services/kataloge-preislisten",
+        "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf",
+        "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf"
+      ],
+      "documents_checked": [
+        {
+          "effective_date": "2026-12-15",
+          "result": "used_for_exact_identity_matches",
+          "source_key": "cupra_born_de_preisliste_2026_12_15",
+          "source_sha256": "79b5b7ad96eb0f7e5473b4eecdea1833137bddcabef90b846fff0e83906c4973",
+          "source_url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf"
+        },
+        {
+          "effective_date": "2026-10-02",
+          "result": "used_for_exact_identity_matches",
+          "source_key": "cupra_tavascan_de_preisliste_2026_10_02",
+          "source_sha256": "c722cb88551c26bced01030df53e676993e934b1a2710800e8a329fc16d39bc5",
+          "source_url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Tavascan_doppel_cars-models-pricelist-KR1-NA.pdf"
+        }
+      ],
+      "http_status": 200,
+      "manufacturer": "Cupra",
+      "network_blocked": false,
+      "note": "Official Cupra Germany price-list page reachable; Born and Tavascan German price lists retrieved and SHA256-verified.",
+      "official_german_url": "https://www.cupra.com/de-de/services/kataloge-preislisten",
+      "outcome": "official_german_price_list_verified",
+      "outcome_label": "official German price list retrieved and verified"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.dsautomobiles.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "DS Automobiles",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.dsautomobiles.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.dongfeng-global.com/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Dongfeng",
+      "network_blocked": false,
+      "note": "Global site reachable; no German official model/price document verified.",
+      "official_german_url": "https://www.dongfeng-global.com/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.exeed.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "EXEED",
+      "network_blocked": true,
+      "note": "TLS handshake error contacting official German site.",
+      "official_german_url": "https://www.exeed.de/",
+      "outcome": "tls_error",
+      "outcome_label": "TLS handshake error"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.fiat.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Fiat",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.fiat.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.ford.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "Ford",
+      "network_blocked": true,
+      "note": "Official German site timed out.",
+      "official_german_url": "https://www.ford.de/",
+      "outcome": "network_timeout",
+      "outcome_label": "network timeout"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.jaecoo.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "JAECOO",
+      "network_blocked": true,
+      "note": "TLS handshake failure contacting official German site.",
+      "official_german_url": "https://www.jaecoo.de/",
+      "outcome": "tls_error",
+      "outcome_label": "TLS handshake error"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.jeep.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Jeep",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.jeep.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.kgm-motors.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "KGM",
+      "network_blocked": true,
+      "note": "DNS lookup failed for official German domain.",
+      "official_german_url": "https://www.kgm-motors.de/",
+      "outcome": "dns_error",
+      "outcome_label": "DNS error"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.kia.de/",
+        "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
+        "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+      ],
+      "documents_checked": [
+        {
+          "effective_date": "2026-10-01",
+          "result": "no_exact_identity_match_for_remaining_ev3_records",
+          "source_key": "kia_ev3_de_preisliste_2026_10_01",
+          "source_sha256": "e5d504504071c0b9bae5b05e6036d3721c7ba7e37f3341b71d3377b83832ab36",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
+        },
+        {
+          "effective_date": null,
+          "result": "http_404_not_found",
+          "source_key": "kia_niro_ev_de_preisliste",
+          "source_sha256": null,
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+        }
+      ],
+      "http_status": 200,
+      "manufacturer": "Kia",
+      "network_blocked": false,
+      "note": "Kia Germany EV3 price list (Stand 1. Oktober 2026) retrieved and checked; Niro EV PDF URL returned HTTP 404; no exact identity match for the three remaining records.",
+      "official_german_url": "https://www.kia.de/",
+      "outcome": "official_german_price_list_no_exact_identity_match",
+      "outcome_label": "official German price list retrieved, no exact identity match"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.lancia.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Lancia",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.lancia.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.leapmotor.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "Leapmotor",
+      "network_blocked": true,
+      "note": "TLS handshake failure contacting official German site.",
+      "official_german_url": "https://www.leapmotor.de/",
+      "outcome": "tls_error",
+      "outcome_label": "TLS handshake error"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.lotuscars.com/de-de"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Lotus",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.lotuscars.com/de-de",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.mgmotor.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "MG",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.mgmotor.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.mini.de/"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "MINI",
+      "network_blocked": true,
+      "note": "Official German site timed out.",
+      "official_german_url": "https://www.mini.de/",
+      "outcome": "network_timeout",
+      "outcome_label": "network timeout"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.mercedes-benz.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Mercedes-Benz",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.mercedes-benz.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.nissan.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Nissan",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.nissan.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.opel.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Opel",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403; existing Opel Corsa German evidence retained.",
+      "official_german_url": "https://www.opel.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.peugeot.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Peugeot",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403; existing Peugeot 308 SW German evidence retained.",
+      "official_german_url": "https://www.peugeot.de/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.polestar.com/de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Polestar",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved record.",
+      "official_german_url": "https://www.polestar.com/de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.porsche.com/germany/"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Porsche",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.porsche.com/germany/",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.renault.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Renault",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.renault.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.rimac-automobili.com/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Rimac",
+      "network_blocked": false,
+      "note": "Official site reachable; no German official model/price document verified.",
+      "official_german_url": "https://www.rimac-automobili.com/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.rolls-roycemotorcars.com/de-de"
+      ],
+      "documents_checked": [],
+      "http_status": null,
+      "manufacturer": "Rolls-Royce",
+      "network_blocked": true,
+      "note": "Official German site timed out.",
+      "official_german_url": "https://www.rolls-roycemotorcars.com/de-de",
+      "outcome": "network_timeout",
+      "outcome_label": "network timeout"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.skoda-auto.de/service/pdf-broschueren",
+        "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
+        "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+      ],
+      "documents_checked": [
+        {
+          "effective_date": "2026-10-15",
+          "result": "used_for_exact_identity_matches",
+          "source_key": "skoda_elroq_de_preisliste_2026_10_15",
+          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
+          "source_url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+        },
+        {
+          "effective_date": "2026-10-15",
+          "result": "used_for_exact_identity_matches",
+          "source_key": "skoda_enyaq_de_preisliste_2026_10_15",
+          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
+          "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        }
+      ],
+      "http_status": 200,
+      "manufacturer": "Skoda",
+      "network_blocked": false,
+      "note": "Official Skoda Germany price list page reachable; Elroq and Enyaq/Enyaq Coupe German price lists (Stand 15.10.2026) retrieved and SHA256-verified.",
+      "official_german_url": "https://www.skoda-auto.de/service/pdf-broschueren",
+      "outcome": "official_german_price_list_verified",
+      "outcome_label": "official German price list retrieved and verified"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.suzuki.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Suzuki",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.suzuki.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.tesla.com/de_de"
+      ],
+      "documents_checked": [],
+      "http_status": 403,
+      "manufacturer": "Tesla",
+      "network_blocked": true,
+      "note": "Official German site returned HTTP 403.",
+      "official_german_url": "https://www.tesla.com/de_de",
+      "outcome": "http_403",
+      "outcome_label": "HTTP 403 blocked"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.toyota.de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Toyota",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.toyota.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.volkswagen.de/",
+        "https://www.volkswagen.de/de/modelle.html",
+        "https://www.volkswagen.de/de/modelle/id-polo.html"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "Volkswagen",
+      "network_blocked": false,
+      "note": "Official German site reachable; model pages show line-ups/prices but no exact-variant price-list document was verified for the unresolved records.",
+      "official_german_url": "https://www.volkswagen.de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.xpeng.com/de"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "XPeng",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.xpeng.com/de",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    },
+    {
+      "attempted_at": "2026-12-16",
+      "attempted_urls": [
+        "https://www.smart.com/de/de/"
+      ],
+      "documents_checked": [],
+      "http_status": 200,
+      "manufacturer": "smart",
+      "network_blocked": false,
+      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "official_german_url": "https://www.smart.com/de/de/",
+      "outcome": "http_200_reachable_no_verified_variant_evidence",
+      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+    }
+  ],
+  "schema_version": "dach008-research-attempts-1",
+  "summary": {
+    "manufacturers_processed": 37,
+    "network_blocked_manufacturers": 20,
+    "reachable_manufacturers": 17
+  }
+}
