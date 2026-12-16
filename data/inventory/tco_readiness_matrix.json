@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1028,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1027,
     "TCO_READY_AT": 9,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 80
+    "TCO_READY_DE": 81
   },
   "tco_ready_by_powertrain": {
-    "BEV": 88,
+    "BEV": 89,
     "HEV": 4,
     "ICE": 1
   },
@@ -15758,7 +15758,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -15774,7 +15773,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -16260,7 +16258,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -16537,7 +16534,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -16612,7 +16608,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -16633,7 +16628,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -16677,7 +16671,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -16805,17 +16798,15 @@
       "variant": "Techno E-Tech elektrisch 220 Comfort Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
@@ -16911,14 +16902,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]

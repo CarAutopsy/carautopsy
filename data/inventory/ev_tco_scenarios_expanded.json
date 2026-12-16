@@ -163,7 +163,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.5.etech.52kwh-150.json"
+        "catalog:renault.5.etech.52kwh-150.json",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -204,7 +205,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:renault.scenic.etech.220-long-range-iconic.json"
+        "catalog:renault.scenic.etech.220-long-range-iconic.json",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -542,7 +544,8 @@
       },
       "source_ids": [
         "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
-        "NEXUS-334+335:renault.megane.de.techno220"
+        "NEXUS-334+335:renault.megane.de.techno220",
+        "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -584,7 +587,8 @@
       },
       "source_ids": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
-        "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp"
+        "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp",
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
