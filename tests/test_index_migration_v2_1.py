@@ -138,10 +138,16 @@ class MigrationIntegrity(Case):
         self.assertEqual(self.migrate_with([2, 3, 4], path), [1, 2, 3, 4])
         return path
 
+    def issue(self, conn):
+        seq = conn.execute("SELECT COALESCE(MAX(seq), 0) + 1 FROM ca_issuance").fetchone()[0]
+        ca_id = f"ca.{seq:012d}"
+        conn.execute("INSERT INTO ca_issuance (seq, ca_id, origin) VALUES (?, ?, 'backfill')", (seq, ca_id))
+        return ca_id
+
     def populate(self, path):
-        ca_id = index_db.mint(path)
         conn = index_db.connect(path)
         try:
+            ca_id = self.issue(conn)
             config(conn, ca_id, "rwd")
             conn.execute("INSERT INTO research_snapshots (snapshot_sha256, label, reviewed_by) VALUES (?, ?, ?)",
                          ("5" * 64, "legacy snapshot", "reviewer"))
@@ -197,7 +203,7 @@ class MigrationIntegrity(Case):
         self.assertEqual(index_db.checksum(self.migration_dir([2]) / "0002_index_v2_1.sql"), ORIGINAL_0002_SHA256)
         for name, rows in before["rows"].items():
             self.assertEqual(after["rows"][name], rows, name)
-        self.assertEqual([tuple(row[:3]) for row in after["rows"]["ca_issuance"]], [(1, ca_id, "minted")])
+        self.assertEqual([tuple(row[:3]) for row in after["rows"]["ca_issuance"]], [(1, ca_id, "backfill")])
         for name, sql in before["objects"].items():
             if name in ("trg_mo_dates_i", "trg_mo_dates_u"):
                 continue
@@ -213,7 +219,6 @@ class MigrationIntegrity(Case):
             conn.close()
 
     def behaviour(self, path):
-        ca_id = index_db.mint(path)
         conn = index_db.connect(path)
         results = {}
         cases = (("valid_ordinary", {"valid_from": "2026-12-11"}, True),
@@ -233,6 +238,7 @@ class MigrationIntegrity(Case):
                  ("null_valid_to", {"valid_to": None}, True),
                  ("null_observed", {"observed_at": None}, True))
         try:
+            ca_id = self.issue(conn)
             config(conn, ca_id, "behaviour")
             for name, change, expected in cases:
                 values = {"valid_from": "2026-01-01", **change}
@@ -287,7 +293,13 @@ class MigrationIntegrity(Case):
     def test_downstream_0007_applies_after_0008_gap(self):
         path = self.tmp / "gap.sqlite3"
         self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], path), [1, 2, 3, 4, 5, 6, 8])
-        ca_id = complete(path, "rwd")
+        conn = index_db.connect(path)
+        try:
+            ca_id = self.issue(conn)
+            config(conn, ca_id, "rwd")
+            offer(conn, ca_id, offer_label="legacy", valid_to="2026-12-31")
+        finally:
+            conn.close()
         target = self.migration_dir([2, 3, 4, 5, 6, 8])
         actual = ROOT / "db" / "migrations" / "0007_fingerprint_ca_issuance.sql"
         if actual.exists():
