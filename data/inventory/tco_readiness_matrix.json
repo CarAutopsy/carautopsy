@@ -25801,7 +25801,7 @@
       "make": "Volkswagen",
       "model": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
       "variant": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25809,15 +25809,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -25970,7 +25970,7 @@
       "make": "Volkswagen",
       "model": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
       "variant": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -25978,15 +25978,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -26886,7 +26886,7 @@
       "make": "Volkswagen",
       "model": "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
       "variant": "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
-      "powertrain": "BEV",
+      "powertrain": "MHEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -26894,15 +26894,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "supported_powertrain"
       ]
     },
     {
