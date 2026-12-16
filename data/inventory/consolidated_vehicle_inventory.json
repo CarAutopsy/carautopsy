@@ -27321,13 +27321,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2675.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334:ford.explorer.at.77rwd",
         "battery_usable_kwh": "NEXUS-334:ford.explorer.at.77rwd",
         "wltp_consumption_kwh_100km": "NEXUS-334:ford.explorer.at.77rwd",
-        "wltp_range_km": "NEXUS-334:ford.explorer.at.77rwd"
+        "wltp_range_km": "NEXUS-334:ford.explorer.at.77rwd",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -27365,6 +27366,12 @@
           "value": 89.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:ford.explorer.at.77rwd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2675.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -27386,7 +27393,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-334:ford.explorer.at.77rwd"
+        "NEXUS-334:ford.explorer.at.77rwd",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -27400,7 +27408,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "GEMINI_334_FORD_AT_PDF"
+        "GEMINI_334_FORD_AT_PDF",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -27436,12 +27445,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2740.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334:ford.explorer.at.79awd",
         "battery_usable_kwh": "NEXUS-334:ford.explorer.at.79awd",
-        "wltp_consumption_kwh_100km": "NEXUS-334:ford.explorer.at.79awd"
+        "wltp_consumption_kwh_100km": "NEXUS-334:ford.explorer.at.79awd",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -27473,6 +27483,12 @@
           "value": 119.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:ford.explorer.at.79awd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2740.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -27494,7 +27510,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-334:ford.explorer.at.79awd"
+        "NEXUS-334:ford.explorer.at.79awd",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -27508,7 +27525,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "GEMINI_334_FORD_AT_PDF"
+        "GEMINI_334_FORD_AT_PDF",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -27544,12 +27562,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2740.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -27599,6 +27618,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2740.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -27620,7 +27645,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
+        "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -27644,7 +27670,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -27680,12 +27707,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2675.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -27735,6 +27763,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2675.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -27756,7 +27790,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
+        "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -27780,7 +27815,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -27816,12 +27852,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2550.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -27871,6 +27908,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2550.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -27892,7 +27935,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
+        "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -27916,7 +27960,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -27952,12 +27997,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2740.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -28007,6 +28053,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2740.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -28028,7 +28080,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
+        "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28052,7 +28105,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -28088,12 +28142,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2675.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -28143,6 +28198,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2675.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -28164,7 +28225,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
+        "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28188,7 +28250,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -28224,11 +28287,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2550.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334:ford.explorer.at.52rwd",
-        "battery_usable_kwh": "NEXUS-334:ford.explorer.at.52rwd"
+        "battery_usable_kwh": "NEXUS-334:ford.explorer.at.52rwd",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -28248,6 +28312,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:ford.explorer.at.52rwd"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2550.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -28269,7 +28339,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-334:ford.explorer.at.52rwd"
+        "NEXUS-334:ford.explorer.at.52rwd",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28283,7 +28354,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "GEMINI_334_FORD_AT_PDF"
+        "GEMINI_334_FORD_AT_PDF",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -28319,12 +28391,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2550.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
-        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       },
       "spec_assertions": [
         {
@@ -28374,6 +28447,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2550.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         }
       ],
       "conflicts": [],
@@ -28395,7 +28474,8 @@
         }
       ],
       "provenance": [
-        "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
+        "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28419,7 +28499,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "FORD_DE_PDF_DE20261120",
         "MY27_75_EDITION",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -28498,7 +28579,8 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "NEXUS-335:ford.explorer.my27_25.58rwd"
+        "NEXUS-335:ford.explorer.my27_25.58rwd",
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28512,7 +28594,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "QWEN_335_FORD_MY27_TD"
+        "QWEN_335_FORD_MY27_TD",
+        "ROSETTA_R_INT_031"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -30470,6 +30553,20 @@
           "source_ids": [
             "NEXUS-320:row-32"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_Puma_Gen-E_2026.pdf",
+          "source_id": "R-INT-031:FORD_DE_PUMA_GENE_2026",
+          "note": "Ford DE Puma Gen-E MY26.75: BlueCruise Edition €42,400.",
+          "source_ids": [
+            "R-INT-031:FORD_DE_PUMA_GENE_2026"
+          ]
         }
       ],
       "provenance": [
@@ -30553,6 +30650,20 @@
           "source_ids": [
             "NEXUS-320:row-30"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_Puma_Gen-E_2026.pdf",
+          "source_id": "R-INT-031:FORD_DE_PUMA_GENE_2026",
+          "note": "Ford DE Puma Gen-E MY26.75: Gen-E €36,900.",
+          "source_ids": [
+            "R-INT-031:FORD_DE_PUMA_GENE_2026"
+          ]
         }
       ],
       "provenance": [
@@ -30635,6 +30746,20 @@
           "note": "Qwen #320 row 31 AT UVP gross (net omitted pending tax-basis proof)",
           "source_ids": [
             "NEXUS-320:row-31"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/PL_Ford_Puma_Gen-E_2026.pdf",
+          "source_id": "R-INT-031:FORD_DE_PUMA_GENE_2026",
+          "note": "Ford DE Puma Gen-E MY26.75: Premium €39,400.",
+          "source_ids": [
+            "R-INT-031:FORD_DE_PUMA_GENE_2026"
           ]
         }
       ],
