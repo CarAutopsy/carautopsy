@@ -842,8 +842,11 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
             origin = "bdp_foreign_reference"
             evidence_grade = "C"
             official_local = False
-            indicative_only = True
+            # Undated BDP references are not promoted to indicative.
+            indicative_only = bool(source_date)
             customer_required = False
+            if not source_date:
+                blocking.append("undated_bdp_reference")
         elif cls == "LOCAL_PRICE_STALE":
             year = None
             if eff_date:
@@ -946,7 +949,7 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
         )
 
     bdp_evaluated = sum(1 for r in rows if r["price_origin"] == "bdp_foreign_reference")
-    bdp_accepted = sum(1 for r in rows if r["price_origin"] == "bdp_foreign_reference" and r["technical_ready"])
+    bdp_accepted = sum(1 for r in rows if r["price_origin"] == "bdp_foreign_reference" and r["technical_ready"] and r.get("indicative_only"))
     bdp_rejected = bdp_evaluated - bdp_accepted
     historical_accepted = sum(1 for r in rows if r["price_origin"] == "historical_price")
     customer_required = sum(1 for r in rows if r["customer_price_required"])
@@ -955,15 +958,16 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
     for r in rows:
         if not r["technical_ready"]:
             continue
-        if r["price_origin"] in ("verified_local", "bdp_foreign_reference", "historical_price"):
-            # future hold check from readiness
-            rr = rmap.get((r["config_id"], r["market"]))
-            if rr and rr.get("future_hold"):
-                continue
-            # no identity/conflict blockers
-            if any("identity_ambiguous" in b or "price_source_conflict" in b for b in r["blocking_reasons"]):
-                continue
-            indicative_ready_rows.append(r)
+        if r["price_origin"] not in ("verified_local", "bdp_foreign_reference", "historical_price"):
+            continue
+        if r["price_origin"] != "verified_local" and not r.get("indicative_only"):
+            continue
+        rr = rmap.get((r["config_id"], r["market"]))
+        if rr and rr.get("future_hold"):
+            continue
+        if any("identity_ambiguous" in b or "price_source_conflict" in b for b in r["blocking_reasons"]):
+            continue
+        indicative_ready_rows.append(r)
 
     return {
         "schema_version": "dach007-pricing-resolution-v1",

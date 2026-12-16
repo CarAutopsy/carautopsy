@@ -712,8 +712,8 @@ class TestPricingResolution:
         assert len(bdp) == 29
         for r in bdp:
             assert r["official_local_price"] is False
-            assert r["indicative_only"] is True
             assert r["source_market"] != r["market"] or r["source_market"] == "DE"
+        assert sum(1 for r in bdp if r["indicative_only"] and r["technical_ready"]) == 10
 
     def test_missing_provenance_prevents_promotion(self):
         data = _load()
