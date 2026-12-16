@@ -17219,7 +17219,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 89.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -17237,7 +17237,8 @@
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW",
-        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW"
+        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW",
+        "electric_continuous_power_kw": "R-INT-050:CUPRA_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -17251,18 +17252,56 @@
           "value": 17.8,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611",
+          "note": "CUPRA AT Born VZ 79 (240 kW) €50,500, 89 kW cont.",
+          "source_ids": [
+            "R-INT-050:CUPRA_AT_DE_202611"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.cupraofficial.de/content/dam/countries/de/cupra-website/pdf/preisliste/cars-models-pricelist-K11-NA-NA-NA.pdf",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611",
+          "note": "CUPRA DE Born VZ 240 kW €50,990.",
+          "source_ids": [
+            "R-INT-050:CUPRA_AT_DE_202611"
+          ]
+        }
+      ],
       "provenance": [
-        "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW"
+        "138:FIRST100-QWEN-A-CUPRA-BORN-VZ-RW",
+        "R-INT-050:CUPRA_AT_DE_202611"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_050"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -17283,7 +17322,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -17301,7 +17340,8 @@
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW",
-        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW"
+        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW",
+        "electric_continuous_power_kw": "R-INT-050:CUPRA_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -17315,18 +17355,56 @@
           "value": 21.2,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.cupraofficial.at/dam/files/7a260cd32acb7aaa63d82cda0d2473f28060a9d1/31b2ba05ffa0c11c6db7bdbdd0630623/3ed3dd77-85ee-44d5-abf0-43ebca4472d6/CUPRA-Preisliste_11_2026.pdf",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611",
+          "note": "CUPRA AT Born PLUS 58 (140 kW) €39,900, 70 kW cont.",
+          "source_ids": [
+            "R-INT-050:CUPRA_AT_DE_202611"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.cupraofficial.de/content/dam/countries/de/cupra-website/pdf/preisliste/cars-models-pricelist-K11-NA-NA-NA.pdf",
+          "source_id": "R-INT-050:CUPRA_AT_DE_202611",
+          "note": "CUPRA DE Born 140 kW €39,990.",
+          "source_ids": [
+            "R-INT-050:CUPRA_AT_DE_202611"
+          ]
+        }
+      ],
       "provenance": [
-        "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW"
+        "138:FIRST100-QWEN-A-CUPRA-BORN-EBOOST-58-RW",
+        "R-INT-050:CUPRA_AT_DE_202611"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_050"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
