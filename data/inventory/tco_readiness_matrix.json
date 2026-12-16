@@ -3994,7 +3994,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
@@ -4015,7 +4014,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -4059,7 +4057,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
@@ -4120,7 +4117,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -4137,7 +4133,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -4332,7 +4327,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -4349,7 +4343,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []

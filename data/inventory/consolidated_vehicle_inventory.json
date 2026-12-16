@@ -13991,15 +13991,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29110.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C3 Produktblatt 2026.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW"
+        "135:FIRST100-QWEN-B-CITROEN-C3-EC3-STDRANGE-RW",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_042"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -14076,15 +14094,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29110.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C3 Produktblatt 2026.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        "curated:136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_042"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -14217,15 +14253,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29110.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/12-26/E-C3_und_C3_Produktblatt_2026_12.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C3 Produktblatt 2026.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW"
+        "136:FIRST100-QWEN-B-CITROEN-C3-EC3-SR-YOU-RW",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_042"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -14601,11 +14655,26 @@
           "source_ids": [
             "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32640.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/11-26/NEUER_C3_AIRCROSS_Produktblatt_2026_11.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C3 Aircross Extended Range PLUS €32,640.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
-        "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp"
+        "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -14621,7 +14690,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_042"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -14714,11 +14784,26 @@
           "source_ids": [
             "NEXUS-334:citroen.c3-aircross.elektro-113ps-standard-range.bev:de_uvp"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27880.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/11-26/NEUER_C3_AIRCROSS_Produktblatt_2026_11.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C3 Aircross Standard Range YOU €27,880.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
-        "NEXUS-334:citroen.c3-aircross.elektro-113ps-standard-range.bev:de_uvp"
+        "NEXUS-334:citroen.c3-aircross.elektro-113ps-standard-range.bev:de_uvp",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -14734,7 +14819,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_042"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -15806,11 +15892,26 @@
           "source_ids": [
             "R17:citroen.e-c5.de.pdf:210"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/2026/04/NEUER_C5_Aircross_Produktblatt_2026_03.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C5 Aircross Produktblatt 03/2026.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E210-SR",
-        "R17:citroen.e-c5.de.pdf:210"
+        "R17:citroen.e-c5.de.pdf:210",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -15830,7 +15931,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "CITROEN_DE_PDF_2026_10",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_042"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -15961,11 +16063,26 @@
           "source_ids": [
             "R17:citroen.e-c5.de.pdf:230"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.citroen.at/content/dam/citroen/austria/downloads/preislisten/2026/04/NEUER_C5_Aircross_Produktblatt_2026_03.pdf",
+          "source_id": "R-INT-042:CITROEN_AT_DE_2026",
+          "note": "Citroen AT e-C5 Aircross Produktblatt 03/2026.",
+          "source_ids": [
+            "R-INT-042:CITROEN_AT_DE_2026"
+          ]
         }
       ],
       "provenance": [
         "135:FIRST100-QWEN-B-CITROEN-C5AIRCROSS-E230-LR",
-        "R17:citroen.e-c5.de.pdf:230"
+        "R17:citroen.e-c5.de.pdf:230",
+        "R-INT-042:CITROEN_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -15985,7 +16102,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "CITROEN_DE_PDF_2026_10",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_042"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
