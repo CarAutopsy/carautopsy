@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 264,
+    "total_entries": 263,
     "by_market": {
-      "AT": 132,
-      "DE": 132
+      "AT": 133,
+      "DE": 130
     },
     "by_missing_count": {
-      "1": 130,
-      "2": 134
+      "1": 137,
+      "2": 126
     },
-    "one_field_away": 130,
-    "two_fields_away": 134
+    "one_field_away": 137,
+    "two_fields_away": 126
   },
   "at_near_ready": [
     {
@@ -1603,6 +1603,38 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 1,
       "research_priority": "P2"
     },
@@ -3899,24 +3931,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
-      "variant": "ID.3 Neo Trend",
+      "variant": "ID.3 Neo (50 kWh) Life",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "gross_vehicle_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
+          "field": "gross_vehicle_weight_kg",
           "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -3924,27 +3956,202 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
-      "variant": "Style 79 kWh",
+      "variant": "Neo (50 kWh) Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price"
+        "gross_vehicle_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "variant": "ID.4 Pro Performance (77 kWh) Max",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-7.id-7-pro.bev",
+      "make": "Volkswagen",
+      "model": "ID.7",
+      "variant": "ID.7 Pro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION KR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION LR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro 79 kWh KR (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro LR 86 kWh (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pure 58 kWh KR (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -5572,294 +5779,6 @@
       "other_market_ready": false,
       "brand_popularity_rank": 40,
       "research_priority": "P1"
-    },
-    {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
-      "make": "Volkswagen",
-      "model": "ID.4",
-      "variant": "ID.4 Pro Performance (77 kWh) Max",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-7.id-7-pro.bev",
-      "make": "Volkswagen",
-      "model": "ID.7",
-      "variant": "ID.7 Pro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "GTX 4MOTION KR (250 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "GTX 4MOTION LR (250 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pro 79 kWh KR (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pro LR 86 kWh (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pure 58 kWh KR (140 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
     },
     {
       "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
@@ -9167,24 +9086,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
-      "variant": "ID.3 Neo Trend",
+      "variant": "ID.3 Neo (50 kWh) Life",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "gross_vehicle_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
+          "field": "gross_vehicle_weight_kg",
           "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -9192,27 +9111,202 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
       "make": "Volkswagen",
       "model": "ID.3",
-      "variant": "Style 79 kWh",
+      "variant": "Neo (50 kWh) Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price"
+        "gross_vehicle_weight_kg"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "variant": "ID.4 Pro Performance (77 kWh) Max",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-7.id-7-pro.bev",
+      "make": "Volkswagen",
+      "model": "ID.7",
+      "variant": "ID.7 Pro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION KR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION LR (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro 79 kWh KR (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro LR 86 kWh (210 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pure 58 kWh KR (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
       "brand_popularity_rank": 1,
       "research_priority": "P1"
     },
@@ -10870,6 +10964,38 @@
         }
       ],
       "other_market_ready": false,
+      "brand_popularity_rank": 1,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
       "brand_popularity_rank": 1,
       "research_priority": "P2"
     },
@@ -13111,294 +13237,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "ID.3 Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
-      "make": "Volkswagen",
-      "model": "ID.3",
-      "variant": "Neo (50 kWh) Life",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
-      "make": "Volkswagen",
-      "model": "ID.4",
-      "variant": "ID.4 Pro Performance (77 kWh) Max",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-7.id-7-pro.bev",
-      "make": "Volkswagen",
-      "model": "ID.7",
-      "variant": "ID.7 Pro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "GTX 4MOTION KR (250 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "GTX 4MOTION LR (250 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pro 79 kWh KR (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pro LR 86 kWh (210 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
-      "make": "Volkswagen",
-      "model": "ID.Buzz",
-      "variant": "Pure 58 kWh KR (140 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 1,
       "research_priority": "P2"
     },
     {
