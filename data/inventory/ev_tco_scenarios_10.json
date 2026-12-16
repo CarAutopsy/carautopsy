@@ -193,7 +193,8 @@
         "136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "140:FIRST100-QWEN-A-SKODA-ELROQ-85-NMC",
         "165:SKODA-AT-003",
-        "R17:skoda.de.pdf:skoda.elroq.85.bev"
+        "R17:skoda.de.pdf:skoda.elroq.85.bev",
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
@@ -312,7 +313,8 @@
       "source_ids": [
         "140:FIRST100-QWEN-A-SKODA-ELROQ-60-LFP",
         "165:SKODA-AT-002",
-        "NEXUS-334:skoda.elroq.60.bev:de_uvp"
+        "NEXUS-334:skoda.elroq.60.bev:de_uvp",
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },

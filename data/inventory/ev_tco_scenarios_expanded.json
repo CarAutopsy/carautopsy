@@ -247,7 +247,8 @@
       "source_ids": [
         "140:FIRST100-QWEN-A-SKODA-ELROQ-60-LFP",
         "165:SKODA-AT-002",
-        "NEXUS-334:skoda.elroq.60.bev:de_uvp"
+        "NEXUS-334:skoda.elroq.60.bev:de_uvp",
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -626,7 +627,8 @@
       "source_ids": [
         "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
-        "NEXUS-334:skoda.enyaq.60-suv.bev:de_uvp"
+        "NEXUS-334:skoda.enyaq.60-suv.bev:de_uvp",
+        "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
