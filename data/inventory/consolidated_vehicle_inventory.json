@@ -10124,7 +10124,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10138,12 +10138,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1570.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1980.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "148:NX-148-9",
         "wltp_range_km": "148:NX-148-9",
-        "at_own_weight_kg": "148:NX-148-9"
+        "at_own_weight_kg": "R-INT-029:BYD_AT_ATTO2_FOLDER",
+        "electric_continuous_power_kw": "R-INT-029:BYD_AT_ATTO2_FOLDER",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_ATTO2_FOLDER"
       },
       "spec_assertions": [
         {
@@ -10163,6 +10165,24 @@
           "value": 1570.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "148:NX-148-9"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1570.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1980.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
         }
       ],
       "conflicts": [],
@@ -10180,13 +10200,16 @@
         }
       ],
       "provenance": [
-        "148:NX-148-9"
+        "148:NX-148-9",
+        "R-INT-029:BYD_AT_ATTO2_FOLDER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_029"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
@@ -10207,7 +10230,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10219,12 +10242,35 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1570.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1980.0
       },
-      "spec_provenance": {},
-      "spec_assertions": [],
+      "spec_provenance": {
+        "electric_continuous_power_kw": "R-INT-029:BYD_AT_ATTO2_FOLDER",
+        "at_own_weight_kg": "R-INT-029:BYD_AT_ATTO2_FOLDER",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1570.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1980.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO2_FOLDER"
+        }
+      ],
       "conflicts": [],
       "market_observations": [
         {
@@ -10240,13 +10286,16 @@
         }
       ],
       "provenance": [
-        "193:G10-BYD-004"
+        "193:G10-BYD-004",
+        "R-INT-029:BYD_AT_ATTO2_FOLDER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_029"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
@@ -10327,7 +10376,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10339,13 +10388,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1750.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2160.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
-        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW"
+        "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
+        "electric_continuous_power_kw": "R-INT-029:BYD_AT_ATTO3_FOLDER",
+        "at_own_weight_kg": "R-INT-029:BYD_AT_ATTO3_FOLDER",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_ATTO3_FOLDER"
       },
       "spec_assertions": [
         {
@@ -10371,19 +10423,40 @@
           "value": 19.7,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO3_FOLDER"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1750.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO3_FOLDER"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2160.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_ATTO3_FOLDER"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
         "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
-        "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW"
+        "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
+        "R-INT-029:BYD_AT_ATTO3_FOLDER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_029"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -10411,18 +10484,20 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 60.4,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2068.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-333:byd.dolphin.comfort",
-        "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.comfort"
+        "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.comfort",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
+        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
       },
       "spec_assertions": [
         {
@@ -10454,6 +10529,18 @@
           "value": 21240.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-333:byd.dolphin.comfort"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2068.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.9,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
         }
       ],
       "conflicts": [],
@@ -10474,7 +10561,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-333:byd.dolphin.comfort"
+        "NEXUS-333:byd.dolphin.comfort",
+        "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -10488,7 +10576,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_015",
         "PUBLIC_ONLY_UNVERIFIED",
-        "QWEN_333_BYD_BASELINE"
+        "QWEN_333_BYD_BASELINE",
+        "ROSETTA_R_INT_029"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -10517,18 +10606,20 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 60.4,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2068.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-333:byd.dolphin.design",
-        "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.design"
+        "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.design",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
+        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
       },
       "spec_assertions": [
         {
@@ -10548,6 +10639,18 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-333:byd.dolphin.design"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2068.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.9,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
         }
       ],
       "conflicts": [],
@@ -10568,7 +10671,8 @@
         }
       ],
       "provenance": [
-        "NEXUS-333:byd.dolphin.design"
+        "NEXUS-333:byd.dolphin.design",
+        "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -10582,7 +10686,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_015",
         "PUBLIC_ONLY_UNVERIFIED",
-        "QWEN_333_BYD_BASELINE"
+        "QWEN_333_BYD_BASELINE",
+        "ROSETTA_R_INT_029"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -10876,6 +10981,20 @@
           "note": "BYD DE Preisliste Q4 2026: Dolphin Surf MY26 Active UPE brutto €23,490.",
           "source_ids": [
             "R-INT-027:BYD_DE_PRICELIST_Q4_2026"
+          ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 22390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/686525d3a054ecdf52efc4bd_BYD_Folder_DOLPHIN%20SURF.pdf",
+          "source_id": "R-INT-029:BYD_AT_DOLPHIN_SURF_FOLDER",
+          "note": "BYD AT Dolphin Surf Folder: Active brutto €22,390.",
+          "source_ids": [
+            "R-INT-029:BYD_AT_DOLPHIN_SURF_FOLDER"
           ]
         }
       ],
@@ -11808,12 +11927,14 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 530.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2630.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3205.0
       },
       "spec_provenance": {
-        "wltp_range_km": "193:G10-BYD-012"
+        "wltp_range_km": "193:G10-BYD-012",
+        "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_TANG_FOLDER",
+        "at_own_weight_kg": "R-INT-029:BYD_AT_TANG_FOLDER"
       },
       "spec_assertions": [
         {
@@ -11821,6 +11942,18 @@
           "value": 530.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "193:G10-BYD-012"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3205.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_TANG_FOLDER"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2630.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-029:BYD_AT_TANG_FOLDER"
         }
       ],
       "conflicts": [],
@@ -11838,18 +11971,34 @@
           "source_ids": [
             "R-INT-027:BYD_DE_PRICELIST_Q4_2026"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72000.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6a467c2d5d45ab4207131398_BYD_Folder_TANG.pdf",
+          "source_id": "R-INT-029:BYD_AT_TANG_FOLDER",
+          "note": "BYD AT Tang Folder: Flagship brutto €72,000.",
+          "source_ids": [
+            "R-INT-029:BYD_AT_TANG_FOLDER"
+          ]
         }
       ],
       "provenance": [
         "193:G10-BYD-012",
-        "R-INT-027:BYD_DE_PRICELIST_Q4_2026"
+        "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
+        "R-INT-029:BYD_AT_TANG_FOLDER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_027"
+        "ROSETTA_R_INT_027",
+        "ROSETTA_R_INT_029"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
