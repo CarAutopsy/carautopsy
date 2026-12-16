@@ -1,17 +1,22 @@
 """WO-1d: selector -> engine -> report, end to end. Needs CARAUTOPSY_CHRONOS_ROOT (pinned #354 checkout)."""
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_canonical_index as exporter  # noqa: E402
 import chronos_gate  # noqa: E402
 import index_evidence as evidence  # noqa: E402
 import trident_trial as trial  # noqa: E402
+from index_fixtures import AS_OF, complete, master  # noqa: E402
 
 ROOT = os.environ.get("CARAUTOPSY_CHRONOS_ROOT")
 INVENTORY = Path(__file__).resolve().parents[1] / "data" / "inventory" / "carautopsy.db"
@@ -30,9 +35,11 @@ class Candidates(unittest.TestCase):
 
 
 def _git(repo: Path, *args):
-    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
-           "GIT_COMMITTER_EMAIL": "t@t"}
-    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
+    """Every temporary-repo Git command gets a sanitized environment plus test identity."""
+    env = evidence.git_env(GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t",
+                           GIT_COMMITTER_EMAIL="t@t")
+    done = subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env)
+    return done.stdout
 
 
 class GatePinningSkills(unittest.TestCase):
@@ -68,6 +75,7 @@ class GatePinningSkills(unittest.TestCase):
             _git(repo, "commit", "-qm", "pin")
             register.write_text('{"v": 2}', encoding="utf-8")  # dirty worktree edit after the pin
             snapshot, digest = chronos_gate.register_snapshot(repo, "register.json", rev="HEAD")
+            self.addCleanup(lambda: snapshot.unlink(missing_ok=True))
             self.assertEqual(snapshot.read_text(encoding="utf-8"), '{"v": 1}')
             self.assertEqual(digest, hashlib.sha256(b'{"v": 1}').hexdigest())
 
@@ -99,6 +107,148 @@ class GatePinningSkills(unittest.TestCase):
             a.write_text("x"); os.link(a, b)
             self.assertTrue(trial._same_file(a, b))
             self.assertFalse(trial._same_file(a, Path(tmp) / "c.json"))
+
+
+class GitEnvironmentIsolation(unittest.TestCase):
+    """Regression: inherited Git selectors cannot redirect temporary repository setup."""
+
+    def _init(self, path: Path) -> Path:
+        path.mkdir()
+        _git(path, "init", "-q")
+        return path
+
+    def _index_sha256(self, repo: Path) -> str:
+        git_dir = Path(_git(repo, "rev-parse", "--absolute-git-dir").strip())
+        return hashlib.sha256((git_dir / "index").read_bytes()).hexdigest()
+
+    def _state(self, repo: Path) -> dict:
+        files = {path.relative_to(repo).as_posix(): path.read_bytes()
+                 for path in sorted(repo.rglob("*"))
+                 if path.is_file() and ".git" not in path.relative_to(repo).parts}
+        return {"head": _git(repo, "rev-parse", "HEAD").strip(),
+                "index": self._index_sha256(repo), "files": files,
+                "status": _git(repo, "status", "--porcelain", "--untracked-files=all")}
+
+    def test_inherited_repository_selectors_cannot_redirect_a_disposable_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            sentinel = self._init(root / "sentinel")
+            (sentinel / "tracked.txt").write_text("sentinel\n", encoding="utf-8")
+            _git(sentinel, "add", "-A")
+            _git(sentinel, "commit", "-qm", "sentinel")
+            before = self._state(sentinel)
+
+            fixture = self._init(root / "fixture")
+            git_dir = Path(_git(sentinel, "rev-parse", "--absolute-git-dir").strip())
+            inherited = {"GIT_DIR": str(git_dir), "GIT_WORK_TREE": str(sentinel),
+                         "GIT_INDEX_FILE": str(git_dir / "index")}
+            with mock.patch.dict(os.environ, inherited, clear=False):
+                (fixture / "fixture.txt").write_text("fixture\n", encoding="utf-8")
+                _git(fixture, "config", "user.name", "ignored")
+                _git(fixture, "add", "-A")
+                _git(fixture, "commit", "-qm", "fixture")
+                fixture_head = _git(fixture, "rev-parse", "HEAD").strip()
+                identity = _git(fixture, "log", "-1", "--format=%an|%ae|%cn|%ce").strip()
+                fixture_status = _git(fixture, "status", "--porcelain", "--untracked-files=all")
+            after = self._state(sentinel)
+            self.assertNotEqual(fixture_head, before["head"])
+            self.assertEqual(identity, "t|t@t|t|t@t")
+            self.assertEqual(fixture_status, "")
+            self.assertEqual(after, before)
+
+
+class SnapshotCleanup(unittest.TestCase):
+    """Regression: each PinnedGate owns and releases its temporary register snapshot."""
+
+    def setUp(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        self.root = tmp / "chronos"
+        (self.root / "artifacts").mkdir(parents=True)
+        self.register = self.root / "data" / "register.json"
+        self.register.parent.mkdir(parents=True)
+        self.register.write_bytes(b'{"accepted_fields": {}}\n')
+        self.leaks = tmp / "leaks"
+        self.leaks.mkdir()
+        module = types.SimpleNamespace(REGISTER=str(self.register), ARTIFACT_ROOT=str(self.root / "artifacts"),
+                                       evidence_findings=lambda record, **kwargs: [])
+        patches = [mock.patch.object(chronos_gate, "verify_pin", return_value=chronos_gate.CHRONOS_HEAD),
+                   mock.patch.object(chronos_gate, "load_gate", return_value=module),
+                   mock.patch.object(chronos_gate, "_committed_blob", return_value=self.register.read_bytes()),
+                   mock.patch.object(tempfile, "tempdir", str(self.leaks))]
+        for patch in patches:
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.before_bytes = self.register.read_bytes()
+
+    def snapshots(self):
+        return sorted(self.leaks.glob("chronos-register-*.json"))
+
+    def test_close_removes_only_the_owned_snapshot_and_is_idempotent(self):
+        first = chronos_gate.PinnedGate(self.root)
+        second = chronos_gate.PinnedGate(self.root)
+        first_path, second_path = Path(first.register_path), Path(second.register_path)
+        self.assertNotEqual(first_path, second_path)
+        self.assertTrue(first_path.is_file() and second_path.is_file())
+        first.close()
+        self.assertFalse(first_path.exists())
+        self.assertTrue(second_path.is_file())
+        first.close()
+        self.assertTrue(second_path.is_file())
+        second.close()
+        self.assertFalse(second_path.exists())
+        self.assertEqual(self.register.read_bytes(), self.before_bytes)
+        self.assertEqual(self.snapshots(), [])
+
+    def test_constructor_failure_after_snapshot_creation_leaves_no_snapshot(self):
+        real_is_file = Path.is_file
+
+        def fail_on_snapshot(path):
+            if "chronos-register-" in path.name:
+                raise OSError("simulated post-creation failure")
+            return real_is_file(path)
+
+        with mock.patch.object(Path, "is_file", fail_on_snapshot):
+            with self.assertRaises(OSError):
+                chronos_gate.PinnedGate(self.root)
+        self.assertEqual(self.snapshots(), [])
+
+    def test_successful_selector_build_removes_snapshot(self):
+        master_path = master(self.leaks.parent / "master-ok")
+        complete(master_path)
+        selector = self.leaks.parent / "selector-ok.sqlite3"
+        rows = exporter.build_selector_index(master_path, selector, as_of=AS_OF, chronos_root=self.root)
+        self.assertGreater(rows, 0)
+        self.assertEqual(self.snapshots(), [])
+
+    def test_failed_selector_build_removes_snapshot(self):
+        master_path = master(self.leaks.parent / "master-fail")
+        complete(master_path)
+        selector = self.leaks.parent / "not-a-selector.sqlite3"
+        selector.write_bytes(b"keep me")
+        with self.assertRaisesRegex(ValueError, "not a selector"):
+            exporter.build_selector_index(master_path, selector, as_of=AS_OF, chronos_root=self.root)
+        self.assertEqual(selector.read_bytes(), b"keep me")
+        self.assertEqual(self.snapshots(), [])
+
+    def test_no_chronos_gate_configured_is_supported(self):
+        master_path = master(self.leaks.parent / "master-none")
+        complete(master_path)
+        selector = self.leaks.parent / "selector-none.sqlite3"
+        self.assertGreater(exporter.build_selector_index(master_path, selector, as_of=AS_OF), 0)
+        self.assertEqual(self.snapshots(), [])
+
+    def test_repeated_current_selector_row_lookups_do_not_leak(self):
+        master_path = master(self.leaks.parent / "master-row")
+        ca_id = complete(master_path)
+        selector = self.leaks.parent / "selector-row.sqlite3"
+        exporter.build_selector_index(master_path, selector, as_of=AS_OF, chronos_root=self.root)
+        self.assertEqual(self.snapshots(), [])
+        for _ in range(3):
+            row = exporter.current_selector_row(master_path, selector, ca_id, "AT", as_of=AS_OF,
+                                                chronos_root=self.root)
+            self.assertEqual(row["ca_id"], ca_id)
+        self.assertEqual(self.snapshots(), [])
 
 
 class ControlAcceptance(unittest.TestCase):

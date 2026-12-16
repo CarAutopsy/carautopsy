@@ -388,7 +388,10 @@ def _indicative(conn, ca_id: str, market: str, mode: str, local: bool, as_of: da
         "availability": row["availability"], "observed_at": row["observed_at"],
         "valid_from": row["valid_from"] if row["valid_from_basis"] == "stated" else None,
         "valid_to": row["valid_to"], "price_tier": row["price_tier"], "source_url": row["source_url"],
-        "license": row["source_licence"], "confirmed_orderable": index_db.confirmed_orderable(row, as_of),
+        "license": row["source_licence"],
+        # History keeps every usable observation; the flag applies the full cash
+        # prerequisites, so a financing-linked or non-EUR offer stays false.
+        "confirmed_orderable": index_db.confirmed_orderable(row, as_of),
     } for row in conn.execute("SELECT * FROM market_offer WHERE ca_id = ? AND market = ? ORDER BY offer_id",
                               (ca_id, market))
         if _usable(row, mode, local) and not (chosen is not None and row["offer_id"] == chosen["offer_id"])]
@@ -721,7 +724,11 @@ def build_selector_index(master: Path, index_path: Path, *, as_of: date, mode: s
     """
     import chronos_gate
     gate = chronos_gate.PinnedGate(chronos_root) if chronos_root is not None else None
-    return _build_selector(master, index_path, as_of, mode, allow_internal, allow_local_only, gate)
+    try:
+        return _build_selector(master, index_path, as_of, mode, allow_internal, allow_local_only, gate)
+    finally:
+        if gate is not None:
+            gate.close()  # release this gate's own temporary register snapshot
 
 
 def build_synthetic_selector_index(master: Path, index_path: Path, *, as_of: date, chronos_root: Path,
