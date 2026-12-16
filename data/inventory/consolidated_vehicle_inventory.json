@@ -55400,11 +55400,26 @@
           "source_ids": [
             "NEXUS-320:row-18"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.nissan.at/fahrzeuge/neuwagen/leaf.html",
+          "source_id": "R-INT-065:XPENG_NISSAN_AT_DE_PRICES",
+          "note": "Nissan AT LEAF 75 kWh €48,750.",
+          "source_ids": [
+            "R-INT-065:XPENG_NISSAN_AT_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-320:Nissan:Leaf:gen3-2026:Engage+ 75 kWh",
-        "NEXUS-334:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev"
+        "NEXUS-334:nissan.leaf.gen3-2026.engage-75-kwh.fwd.my2026.bev",
+        "R-INT-065:XPENG_NISSAN_AT_DE_PRICES"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -55422,7 +55437,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_NISSAN_DE_PDF",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_065"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -112005,6 +112021,20 @@
           "source_ids": [
             "CARAUTOPSY-PR323:b004a-p7plus"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.xpeng.com/at/model/p7plus",
+          "source_id": "R-INT-065:XPENG_NISSAN_AT_DE_PRICES",
+          "note": "XPeng AT P7+ RWD Standard Range €47,600.",
+          "source_ids": [
+            "R-INT-065:XPENG_NISSAN_AT_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
@@ -112013,7 +112043,8 @@
         "NEXUS-301:p7plus-de-2026-11",
         "NEXUS-301:p7plus-at-2026-11",
         "NEXUS-301:p7plus-at-2026-07",
-        "CARAUTOPSY-PR323:b004a-p7plus:RWD Standard Range"
+        "CARAUTOPSY-PR323:b004a-p7plus:RWD Standard Range",
+        "R-INT-065:XPENG_NISSAN_AT_DE_PRICES"
       ],
       "source_kinds": [
         "Approximate candidate",
@@ -112078,7 +112109,8 @@
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
         "ROSETTA_R_INT_013",
-        "PR323_XPENG_B004"
+        "PR323_XPENG_B004",
+        "ROSETTA_R_INT_065"
       ],
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
