@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/CarAutopsy/carautopsy/blob/research/gulf-b001/research/gulf/schema/gcc-submission.schema.json",
+  "title": "OPERATION GULF research submission record",
+  "description": "One Qwen/DeepSeek GCC research record (FALCON B002 / OASIS B003 / GULF B001) before intake. Shape only: completeness, official-source and identity-equivalence decisions are made by scripts/gulf_intake.py (quarantine, not silent acceptance). Missing research values are null, never invented.",
+  "type": "object",
+  "required": ["submission_id", "batch", "producer", "record_type", "market", "provenance"],
+  "additionalProperties": false,
+  "properties": {
+    "submission_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"},
+    "batch": {"type": "string", "minLength": 1, "description": "Producer batch code, e.g. FALCON-B002, OASIS-B003, GULF-B001."},
+    "producer": {"type": "string", "minLength": 1},
+    "record_type": {"enum": ["vehicle_market_observation", "statutory_cost_pack"]},
+    "test_only": {"type": "boolean", "default": false, "description": "Synthetic fixture flag. Intake never accepts test_only records as evidence."},
+    "market": {"enum": ["AE", "SA", "QA", "KW", "BH", "OM"], "description": "GCC market. Currency must match gcc_markets.json (enforced by intake, not only by this schema)."},
+    "vehicle": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["make", "model", "powertrain"],
+      "properties": {
+        "make": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "generation": {"type": ["string", "null"]},
+        "local_trim": {"type": ["string", "null"], "description": "Exact local distributor trim label. Market observation only; never a canonical variant proof."},
+        "variant": {"type": ["string", "null"]},
+        "model_year": {"type": ["integer", "null"], "minimum": 1990, "maximum": 2035},
+        "powertrain": {"type": ["string", "null"], "description": "ICE, HEV, PHEV, BEV (charter); MHEV/EREV also normalised by intake. Free text is normalised, unknown values quarantine."},
+        "drivetrain": {"type": ["string", "null"], "enum": ["RWD", "FWD", "AWD", null]},
+        "body_style": {"type": ["string", "null"]},
+        "regional_variant": {"type": "boolean", "default": false, "description": "True when the GCC-market specification differs from the proven canonical identity. Intake quarantines regional variants; the market observation stays separate."},
+        "canonical_config_id": {"type": ["string", "null"], "description": "Existing ROSETTA/consolidated-inventory config_id claimed by the producer. Reused only when intake proves equivalence."},
+        "ca_id": {"type": ["string", "null"], "description": "Existing FINGERPRINT ca_id reference (#423 registry). Intake never mints ca_ids; ca.tmp.* is quarantined."},
+        "specs": {
+          "type": ["object", "null"],
+          "description": "Claimed technical specifications. Canonical-comparable keys only; see FIELD_MAPPING.md. Consumption must carry its standard and is never merged across standards.",
+          "properties": {
+            "battery_usable_kwh": {"type": ["number", "null"], "minimum": 0},
+            "battery_gross_kwh": {"type": ["number", "null"], "minimum": 0},
+            "battery_kwh": {"type": ["number", "null"], "minimum": 0, "description": "Unspecified usable/gross battery capacity; mapped to battery_unspecified_kwh."},
+            "electric_peak_power_kw": {"type": ["number", "null"], "minimum": 0},
+            "electric_continuous_power_kw": {"type": ["number", "null"], "minimum": 0},
+            "system_power_kw": {"type": ["number", "null"], "minimum": 0},
+            "combustion_power_kw": {"type": ["number", "null"], "minimum": 0},
+            "engine_displacement_cm3": {"type": ["integer", "null"], "minimum": 0},
+            "consumption_value": {"type": ["number", "null"], "minimum": 0},
+            "consumption_unit": {"enum": ["kwh_100km", "l_100km", null]},
+            "consumption_standard": {"type": ["string", "null"], "description": "e.g. WLTP, EPA, CLTC, NEDC. Only WLTP maps to canonical wltp_* fields."},
+            "range_km": {"type": ["number", "null"], "minimum": 0},
+            "range_standard": {"type": ["string", "null"]},
+            "curb_weight_kg": {"type": ["number", "null"], "minimum": 0},
+            "gross_vehicle_weight_kg": {"type": ["number", "null"], "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "market_observation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {"type": ["string", "null"], "minLength": 3, "maxLength": 3},
+        "price_major": {"type": ["string", "number", "null"], "description": "Decimal price in major currency units. String preferred. At most the market exponent decimal places; excess precision is rejected by intake."},
+        "price_minor": {"type": ["integer", "null"], "minimum": 0, "description": "Integer minor units (1/100 AED/SAR/QAR; 1/1000 KWD/BHD/OMR). If both major and minor are given they must agree exactly."},
+        "price_basis": {"enum": ["list_price", "promotional", "financing", "transaction", "other", null], "description": "List price is kept distinct from promotions and financing-linked amounts."},
+        "vat_inclusion": {"enum": ["incl_vat", "excl_vat", "mixed", "unknown", null], "description": "Stated VAT treatment of the price. No VAT rate is asserted by this schema or intake."},
+        "effective_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "distributor": {"type": ["string", "null"]},
+        "promotion_conditions": {"type": ["string", "null"]},
+        "warranty": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "years": {"type": ["number", "null"], "minimum": 0},
+            "km": {"type": ["number", "null"], "minimum": 0},
+            "basis": {"type": ["string", "null"], "description": "Local distributor warranty basis. Market observation only, never canonical spec."}
+          }
+        }
+      }
+    },
+    "cost_pack": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "currency": {"type": ["string", "null"], "minLength": 3, "maxLength": 3},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item_type"],
+            "additionalProperties": false,
+            "properties": {
+              "item_type": {"enum": ["registration_fee", "annual_vehicle_tax", "purchase_tax", "inspection_fee", "fuel_price", "electricity_price", "charging_fee", "insurance_proxy", "other"]},
+              "amount_major": {"type": ["string", "number", "null"]},
+              "amount_minor": {"type": ["integer", "null"], "minimum": 0},
+              "unit": {"type": ["string", "null"], "description": "e.g. per_vehicle_year, per_litre, per_kwh, one_off. Required for fuel/electricity prices by intake worklist."},
+              "effective_from": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+              "effective_to": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+              "authority": {"type": ["string", "null"]},
+              "estimate": {"type": "boolean", "default": false, "description": "True when the value is an estimate, not a statutory fact (#425). Estimates are never labelled statutory."}
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source_id"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_url": {"type": ["string", "null"]},
+        "source_page_url": {"type": ["string", "null"]},
+        "retrieval_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "source_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "publisher": {"type": ["string", "null"]},
+        "document_title": {"type": ["string", "null"]},
+        "evidence_classification": {"type": ["string", "null"], "description": "Must start with official_ to be accepted; other classifications quarantine (fail-closed, mirrors PRICE ATLAS)."},
+        "language": {"type": ["string", "null"], "description": "Source language, e.g. en, ar. Arabic source text is preserved verbatim in source_text."},
+        "source_text": {"type": ["string", "null"], "description": "Verbatim relevant source excerpt (may be Arabic). Intake preserves it unchanged."}
+      }
+    },
+    "notes": {"type": ["string", "null"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"record_type": {"const": "vehicle_market_observation"}}},
+      "then": {"required": ["vehicle"]}
+    },
+    {
+      "if": {"properties": {"record_type": {"const": "statutory_cost_pack"}}},
+      "then": {"required": ["cost_pack"]}
+    }
+  ]
+}

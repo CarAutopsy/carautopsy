@@ -1,0 +1,18 @@
+{
+  "schema_version": "gulf-markets-1",
+  "description": "GCC market and currency table for OPERATION GULF research intake. Minor-unit exponents are ISO 4217 exponents. No tax rates, fees or prices are asserted here; those are per-record research observations with provenance (see FIELD_MAPPING.md).",
+  "markets": {
+    "AE": {"name": "United Arab Emirates", "currency": "AED", "minor_exponent": 2},
+    "SA": {"name": "Saudi Arabia", "currency": "SAR", "minor_exponent": 2},
+    "QA": {"name": "Qatar", "currency": "QAR", "minor_exponent": 2},
+    "KW": {"name": "Kuwait", "currency": "KWD", "minor_exponent": 3},
+    "BH": {"name": "Bahrain", "currency": "BHD", "minor_exponent": 3},
+    "OM": {"name": "Oman", "currency": "OMR", "minor_exponent": 3}
+  },
+  "rules": {
+    "currency_must_match_market": true,
+    "currency_conversion": "never",
+    "amounts": "decimal major units in, integer minor units out; excess precision is rejected, never rounded",
+    "vat_rates_asserted": null
+  }
+}

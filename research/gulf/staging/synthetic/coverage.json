@@ -1,0 +1,249 @@
+{
+  "canonical_index": {
+    "configurations": 1305,
+    "gcc_market_observations": 0,
+    "manufacturers": 51
+  },
+  "inputs": [
+    {
+      "path": "research\\gulf\\fixtures\\falcon_b002_synthetic.md",
+      "records": 7,
+      "sha256": "1eb6096ba6860c49af9a7b7dff49d02f768b29fc8cab6297d6b3bba2568dd1da"
+    },
+    {
+      "path": "research\\gulf\\fixtures\\oasis_b003_synthetic.jsonl",
+      "records": 5,
+      "sha256": "8f22fc5da59e31e8d975db2f116348ae7eb6f9eea81669264f19b48cf757d065"
+    },
+    {
+      "path": "research\\gulf\\fixtures\\duplicate_conflict_synthetic.jsonl",
+      "records": 2,
+      "sha256": "ef08270b9b5707c991ae8bb639bd651123a96db4228b441eb55c3a6363670adb"
+    }
+  ],
+  "manufacturers_by_market": {
+    "AE": {
+      "Tesla": {
+        "accepted": 0,
+        "missing_price": 2,
+        "quarantined": 0,
+        "records": 3,
+        "rejected": 2,
+        "test_only": 1,
+        "with_price": 1
+      }
+    },
+    "BH": {
+      "Tesla": {
+        "accepted": 0,
+        "missing_price": 0,
+        "quarantined": 0,
+        "records": 1,
+        "rejected": 0,
+        "test_only": 1,
+        "with_price": 1
+      }
+    },
+    "KW": {
+      "Tesla": {
+        "accepted": 0,
+        "missing_price": 0,
+        "quarantined": 0,
+        "records": 1,
+        "rejected": 0,
+        "test_only": 1,
+        "with_price": 1
+      }
+    },
+    "OM": {
+      "Tesla": {
+        "accepted": 0,
+        "missing_price": 0,
+        "quarantined": 0,
+        "records": 1,
+        "rejected": 0,
+        "test_only": 1,
+        "with_price": 1
+      }
+    },
+    "QA": {
+      "Toyota": {
+        "accepted": 0,
+        "missing_price": 0,
+        "quarantined": 0,
+        "records": 1,
+        "rejected": 0,
+        "test_only": 1,
+        "with_price": 1
+      }
+    }
+  },
+  "markets": {
+    "AE": {
+      "accepted": 0,
+      "currency": "AED",
+      "diagnostic_quarantined": 0,
+      "manufacturers": [
+        "Tesla"
+      ],
+      "minor_exponent": 2,
+      "quarantined": 0,
+      "records": 4,
+      "rejected": 3,
+      "test_only": 1,
+      "with_price": 1
+    },
+    "BH": {
+      "accepted": 0,
+      "currency": "BHD",
+      "diagnostic_quarantined": 1,
+      "manufacturers": [
+        "Tesla"
+      ],
+      "minor_exponent": 3,
+      "quarantined": 0,
+      "records": 2,
+      "rejected": 1,
+      "test_only": 1,
+      "with_price": 1
+    },
+    "KW": {
+      "accepted": 0,
+      "currency": "KWD",
+      "diagnostic_quarantined": 1,
+      "manufacturers": [
+        "Tesla"
+      ],
+      "minor_exponent": 3,
+      "quarantined": 0,
+      "records": 2,
+      "rejected": 0,
+      "test_only": 2,
+      "with_price": 1
+    },
+    "OM": {
+      "accepted": 0,
+      "currency": "OMR",
+      "diagnostic_quarantined": 1,
+      "manufacturers": [
+        "Tesla"
+      ],
+      "minor_exponent": 3,
+      "quarantined": 0,
+      "records": 2,
+      "rejected": 0,
+      "test_only": 2,
+      "with_price": 1
+    },
+    "QA": {
+      "accepted": 0,
+      "currency": "QAR",
+      "diagnostic_quarantined": 1,
+      "manufacturers": [
+        "Toyota"
+      ],
+      "minor_exponent": 2,
+      "quarantined": 0,
+      "records": 3,
+      "rejected": 1,
+      "test_only": 2,
+      "with_price": 1
+    },
+    "SA": {
+      "accepted": 0,
+      "currency": "SAR",
+      "diagnostic_quarantined": 0,
+      "manufacturers": [],
+      "minor_exponent": 2,
+      "quarantined": 0,
+      "records": 1,
+      "rejected": 0,
+      "test_only": 1,
+      "with_price": 0
+    }
+  },
+  "missing_field_worklist": [
+    {
+      "count": 1,
+      "manufacturer": "Tesla",
+      "market": "AE",
+      "missing_field": "market_observation.price",
+      "submission_ids": [
+        "SYN-FALCON-AE-006"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].authority",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].effective_from",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].unit",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "market_observation.warranty.years",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.generation",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.specs.battery_gross_kwh",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.specs.battery_usable_kwh",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    }
+  ],
+  "schema_version": "gulf-coverage-1",
+  "test_only_fixtures": true,
+  "totals": {
+    "accepted": 0,
+    "diagnostic_quarantined": 4,
+    "quarantined": 0,
+    "records": 14,
+    "rejected": 5,
+    "test_only": 9
+  }
+}
