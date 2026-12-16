@@ -65844,18 +65844,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE R4 Iconic 150 €34,690.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "104:MOTOR-ATLAS-B022-REN-R4-002",
-        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -68871,18 +68887,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE R4 Techno 150 €32,690.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
-        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69543,18 +69575,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE R5 Roland-Garros 150 €34,490.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -69672,18 +69720,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/r5-e-tech-elektrisch-my26.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE R5 Techno 120 €28,490.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -70568,18 +70632,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 45050.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE Scenic Esprit Alpine 220 €45,050.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
-        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -70696,18 +70776,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE Scenic Iconic 220 €46,250.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "catalog:renault.scenic.etech.220-long-range-iconic.json",
-        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "Canonical catalogue"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -70818,18 +70914,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 46250.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE Scenic Iconic 220 €46,250.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
-        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -71084,18 +71196,34 @@
           "source_ids": [
             "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37850.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/scenic-e-tech-electric.html",
+          "source_id": "R-INT-058:RENAULT_DE_MY26_UPE",
+          "note": "Renault DE Scenic Techno €37,850.",
+          "source_ids": [
+            "R-INT-058:RENAULT_DE_MY26_UPE"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
-        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_058"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
