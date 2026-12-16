@@ -42,11 +42,11 @@
       "DE": 162
     },
     "by_missing_count": {
-      "1": 143,
-      "2": 140
+      "1": 144,
+      "2": 139
     },
-    "one_field_away": 143,
-    "two_fields_away": 140
+    "one_field_away": 144,
+    "two_fields_away": 139
   },
   "at_near_ready": [
     {
@@ -5435,6 +5435,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "mini.cooper.e-classic-trim.bev",
+      "make": "MINI",
+      "model": "Cooper",
+      "variant": "E Classic Trim",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 23,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "byd.atto-2.active.bev",
       "make": "BYD",
       "model": "Atto 2",
@@ -7560,38 +7585,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 22,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mini.cooper.e-classic-trim.bev",
-      "make": "MINI",
-      "model": "Cooper",
-      "variant": "E Classic Trim",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 23,
       "research_priority": "P2"
     },
     {
@@ -11281,6 +11274,31 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mini.cooper.e-classic-trim.bev",
+      "make": "MINI",
+      "model": "Cooper",
+      "variant": "E Classic Trim",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 23,
       "research_priority": "P1"
     },
     {
@@ -15617,38 +15635,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 22,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mini.cooper.e-classic-trim.bev",
-      "make": "MINI",
-      "model": "Cooper",
-      "variant": "E Classic Trim",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 23,
       "research_priority": "P2"
     },
     {
