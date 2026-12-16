@@ -739,7 +739,11 @@ class Gateway:
     def serve(self, port: int, host: str = "127.0.0.1", allow_non_local: bool = False):
         if host not in LOOPBACK and not allow_non_local:
             raise SystemExit(f"refusing to bind the shadow gateway to {host}: it serves unaccepted research data and is loopback-only")
-        return ThreadingHTTPServer((host, port), self.handler())
+
+        class _Server(ThreadingHTTPServer):
+            allow_reuse_address = False  # a second gateway on this port must fail loudly, not share the bind
+
+        return _Server((host, port), self.handler())
 
 
 def _number(text):
