@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 945, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 19, 'TCO_READY_DE': 152}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 169, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 940, 'TCO_READY_AT_AND_DE': 24, 'TCO_READY_DE': 155}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 174, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -33,19 +33,19 @@ Total configurations evaluated: **1316**
 | `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
-| `byd.atto-3.ev-design.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.atto-3.ev-design.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.dolphin-surf.active-30-kwh.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.tang.standard.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `byd.tang.standard.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c3.citro-n-standard-range-you.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c3.elektromotor-113-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c3.standard-range-you.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |

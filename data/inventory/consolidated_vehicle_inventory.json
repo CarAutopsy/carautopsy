@@ -10651,12 +10651,27 @@
           "source_ids": [
             "NEXUS #148"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/",
+          "source_id": "R-INT-078:BYD_TESLA_ADAC",
+          "note": "BYD DE Atto 2 Active €31,990.",
+          "source_ids": [
+            "R-INT-078:BYD_TESLA_ADAC"
+          ]
         }
       ],
       "provenance": [
         "148:NX-148-9",
         "R-INT-029:BYD_AT_ATTO2_FOLDER",
-        "R-INT-057:BYD_KIA_DE_2026"
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -10664,7 +10679,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_057"
+        "ROSETTA_R_INT_057",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -10746,12 +10762,27 @@
           "source_ids": [
             "NEXUS #193"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/",
+          "source_id": "R-INT-078:BYD_TESLA_ADAC",
+          "note": "BYD DE Atto 2 Active €31,990.",
+          "source_ids": [
+            "R-INT-078:BYD_TESLA_ADAC"
+          ]
         }
       ],
       "provenance": [
         "193:G10-BYD-004",
         "R-INT-029:BYD_AT_ATTO2_FOLDER",
-        "R-INT-057:BYD_KIA_DE_2026"
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -10759,7 +10790,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_057"
+        "ROSETTA_R_INT_057",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -10923,13 +10955,28 @@
           "source_ids": [
             "R-INT-063:PEUGEOT_BYD_AT_PRICES"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/",
+          "source_id": "R-INT-078:BYD_TESLA_ADAC",
+          "note": "BYD DE Atto 3 Design €40,990.",
+          "source_ids": [
+            "R-INT-078:BYD_TESLA_ADAC"
+          ]
         }
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
         "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
         "R-INT-029:BYD_AT_ATTO3_FOLDER",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -10937,7 +10984,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11324,7 +11372,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 43.2,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 322.0,
@@ -11392,7 +11440,8 @@
       "provenance": [
         "195:NX-195-1",
         "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
-        "R-INT-028:BYD_AT_DOLPHIN_SURF_FOLDER"
+        "R-INT-028:BYD_AT_DOLPHIN_SURF_FOLDER",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -11400,7 +11449,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_027",
-        "ROSETTA_R_INT_028"
+        "ROSETTA_R_INT_028",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11429,7 +11479,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 30.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -11515,7 +11565,8 @@
       "provenance": [
         "195:NX-195-0",
         "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
-        "R-INT-028:BYD_AT_DOLPHIN_SURF_FOLDER"
+        "R-INT-028:BYD_AT_DOLPHIN_SURF_FOLDER",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -11523,7 +11574,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_027",
-        "ROSETTA_R_INT_028"
+        "ROSETTA_R_INT_028",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11559,7 +11611,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2055.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2501
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-333:byd.seal.design",
@@ -11644,7 +11696,8 @@
       ],
       "provenance": [
         "NEXUS-333:byd.seal.design",
-        "R-INT-028:BYD_AT_SEAL_FOLDER"
+        "R-INT-028:BYD_AT_SEAL_FOLDER",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -11659,7 +11712,8 @@
         "ROSETTA_R_INT_015",
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
-        "ROSETTA_R_INT_028"
+        "ROSETTA_R_INT_028",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11695,7 +11749,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2185.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2631
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-333:byd.seal.excellence",
@@ -11774,7 +11828,8 @@
       ],
       "provenance": [
         "NEXUS-333:byd.seal.excellence",
-        "R-INT-028:BYD_AT_SEAL_FOLDER"
+        "R-INT-028:BYD_AT_SEAL_FOLDER",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -11784,7 +11839,8 @@
         "ROSETTA_R_INT_015",
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
-        "ROSETTA_R_INT_028"
+        "ROSETTA_R_INT_028",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11818,9 +11874,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1895,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2380
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "NEXUS-333:byd.seal.comfort",
@@ -11871,7 +11927,8 @@
       ],
       "provenance": [
         "NEXUS-333:byd.seal.comfort",
-        "R-INT-057:BYD_KIA_DE_2026"
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -11886,7 +11943,8 @@
         "ROSETTA_R_INT_015",
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
-        "ROSETTA_R_INT_057"
+        "ROSETTA_R_INT_057",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -12088,7 +12146,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -12182,7 +12240,8 @@
         "NEXUS-333:byd.sealion-7.comfort",
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12199,7 +12258,8 @@
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -12221,7 +12281,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -12303,7 +12363,8 @@
         "NEXUS-333:byd.sealion-7.design",
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12315,7 +12376,8 @@
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -12337,7 +12399,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 145.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -12419,7 +12481,8 @@
         "NEXUS-333:byd.sealion-7.excellence",
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12431,7 +12494,8 @@
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -12513,7 +12577,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 130.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -12596,7 +12660,8 @@
         "193:G10-BYD-012",
         "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
         "R-INT-029:BYD_AT_TANG_FOLDER",
-        "R-INT-057:BYD_KIA_DE_2026"
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -12605,7 +12670,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_027",
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_057"
+        "ROSETTA_R_INT_057",
+        "ROSETTA_R_INT_078"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

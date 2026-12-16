@@ -1,6 +1,6 @@
 # Expanded European EV TCO Scenarios (R-INT-010 Wave 2)
 
-Scenarios: **20** · Markets: `{'AT': 15, 'DE': 5}` · Visibility: `{'INTERNAL': 8, 'PUBLIC_ONLY': 12}` · Distinct make+model families: **20**
+Scenarios: **20** · Markets: `{'AT': 17, 'DE': 3}` · Visibility: `{'INTERNAL': 8, 'PUBLIC_ONLY': 12}` · Distinct make+model families: **20**
 
 Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow_draft=True, country=market, scenario_registration_date="2026-01-15")` from evidenced inventory specs and offers only (zero fabrication).
 
@@ -23,8 +23,8 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 13 | `AT` | INTERNAL | BMW i5 xDrive40 290 kW (394 PS) AT (AT) | €73,452 | €0.00 | €4,434.00 | €4,278.75 | €7,344.00 | €16,056.75 | €267.61 | `wltp_combined` (`16.3`) | `AT@1.2.0-draft` |
 | 14 | `AT` | PUBLIC_ONLY | BYD Atto 2 Active (AT) | €27,480 | €0.00 | €1,056.00 | €4,200.00 | €7,344.00 | €12,600.00 | €210.00 | `wltp_combined` (`16.0`) | `AT@1.2.0-draft` |
 | 15 | `AT` | PUBLIC_ONLY | BYD Atto 3 EV Design (AT) | €35,990 | €0.00 | €1,380.00 | €5,171.25 | €7,344.00 | €13,895.25 | €231.59 | `real_world` (`19.7`) | `AT@1.2.0-draft` |
-| 16 | `DE` | INTERNAL | Volkswagen ID. Polo GTI (DE) | €39,995 | €0.00 | €0.00 | €3,853.17 | €7,416.90 | €11,270.07 | €187.83 | `wltp_combined` (`14.2`) | `DE@0.1.0-draft` |
-| 17 | `DE` | PUBLIC_ONLY | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max (DE) | €40,580 | €0.00 | €0.00 | €6,186.78 | €7,416.90 | €13,603.68 | €226.73 | `real_world` (`22.8`) | `DE@0.1.0-draft` |
-| 18 | `DE` | INTERNAL | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) (DE) | €68,223 | €0.00 | €0.00 | €5,128.51 | €7,416.90 | €12,545.41 | €209.09 | `wltp_combined` (`18.9`) | `DE@0.1.0-draft` |
-| 19 | `DE` | PUBLIC_ONLY | Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh (DE) | €33,795 | €0.00 | €0.00 | €3,608.96 | €7,416.90 | €11,025.85 | €183.76 | `wltp_combined` (`13.3`) | `DE@0.1.0-draft` |
-| 20 | `DE` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (DE) | €49,990 | €0.00 | €0.00 | €3,690.36 | €7,416.90 | €11,107.26 | €185.12 | `wltp_combined` (`13.6`) | `DE@0.1.0-draft` |
+| 16 | `AT` | PUBLIC_ONLY | BYD Dolphin Surf Active 30 kWh (AT) | €17,990 | €0.00 | €504.60 | €4,068.75 | €7,344.00 | €11,917.35 | €198.62 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
+| 17 | `AT` | PUBLIC_ONLY | BYD Tang Standard (AT) | €72,000 | €0.00 | €4,866.00 | €6,300.00 | €7,344.00 | €18,510.00 | €308.50 | `wltp_combined` (`24.0`) | `AT@1.2.0-draft` |
+| 18 | `DE` | INTERNAL | Volkswagen ID. Polo GTI (DE) | €39,995 | €0.00 | €0.00 | €3,853.17 | €7,416.90 | €11,270.07 | €187.83 | `wltp_combined` (`14.2`) | `DE@0.1.0-draft` |
+| 19 | `DE` | PUBLIC_ONLY | Volkswagen ID.4 ID.4 Pro Performance (77 kWh) Max (DE) | €40,580 | €0.00 | €0.00 | €6,186.78 | €7,416.90 | €13,603.68 | €226.73 | `real_world` (`22.8`) | `DE@0.1.0-draft` |
+| 20 | `DE` | INTERNAL | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) (DE) | €68,223 | €0.00 | €0.00 | €5,128.51 | €7,416.90 | €12,545.41 | €209.09 | `wltp_combined` (`18.9`) | `DE@0.1.0-draft` |
