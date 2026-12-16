@@ -149,12 +149,19 @@ def classify_availability(status):
 # ---------------------------------------------------------------------------
 # Availability validator (DACH-008 contract)
 # ---------------------------------------------------------------------------
-def validate_availability_jsonl(records):
+def validate_availability_jsonl(records, known_pairs=None):
     errors = []
     seen_ids = set()
     seen_config_market = set()
     valid_classes = set(AVAILABILITY_CLASSES.keys())
     valid_review_states = {"CHECKED", "ACCESS_BLOCKED", "PENDING"}
+    iso_date_re = __import__("re").compile(r"^\d{4}-\d{2}-\d{2}$")
+
+    if known_pairs is None:
+        known_pairs = _load_known_availability_pairs()
+
+    known_set = set(known_pairs) if known_pairs else None
+
     for i, rec in enumerate(records):
         for key in ("ca_id", "config_id", "market", "status", "evidence", "match_basis",
                     "reason", "technical_missing", "review_state"):
@@ -166,14 +173,27 @@ def validate_availability_jsonl(records):
             errors.append("row %d: invalid status %s" % (i, rec.get("status")))
         if rec.get("review_state") not in valid_review_states:
             errors.append("row %d: invalid review_state %s" % (i, rec.get("review_state")))
+        if known_set is not None:
+            pair = (rec.get("ca_id"), rec.get("config_id"))
+            if pair not in known_set:
+                errors.append("row %d: unknown ca_id/config_id pair %s" % (i, pair))
         if rec.get("review_state") == "CHECKED":
             if not rec.get("evidence"):
                 errors.append("row %d: CHECKED requires evidence" % i)
-            for ev in (rec.get("evidence") or []):
-                if not (ev.get("source_url") or ev.get("archive_id")):
-                    errors.append("row %d: evidence missing source_url or archive_id" % i)
-                if not ev.get("sha256"):
-                    errors.append("row %d: evidence missing sha256" % i)
+        for ev in (rec.get("evidence") or []):
+            if not (ev.get("source_url") or ev.get("archive_id")):
+                errors.append("row %d: evidence missing source_url or archive_id" % i)
+            sha = ev.get("sha256") or ev.get("source_sha256")
+            if not sha:
+                errors.append("row %d: evidence missing sha256/source_sha256" % i)
+            elif not __import__("re").fullmatch(r"[0-9a-f]{64}", str(sha)):
+                errors.append("row %d: invalid sha256 format (expected 64 hex chars)" % i)
+            src_market = ev.get("market") or ev.get("source_market")
+            if src_market is not None and src_market != "DE":
+                errors.append("row %d: evidence source market must be DE, got %s" % (i, src_market))
+            app_date = ev.get("applicable_date") or ev.get("effective_date")
+            if app_date is not None and not iso_date_re.fullmatch(str(app_date)):
+                errors.append("row %d: invalid applicable/effective date %s" % (i, app_date))
         cid = rec.get("config_id")
         if cid in seen_config_market:
             errors.append("row %d: duplicate config_id+market %s" % (i, cid))
@@ -187,6 +207,24 @@ def validate_availability_jsonl(records):
         if rec.get("status") in ("OFFICIAL_NEW", "EQUIVALENT_LOCAL") and rec.get("review_state") != "CHECKED":
             errors.append("row %d: positive classification requires CHECKED review_state" % i)
     return errors
+
+
+def _load_known_availability_pairs():
+    import json as _json
+    import os
+    candidates = [
+        ROOT / "data" / "research" / "price_atlas" / "dach008" / "availability.jsonl",
+    ]
+    for path in candidates:
+        if path.exists():
+            pairs = []
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    if line.strip():
+                        rec = _json.loads(line)
+                        pairs.append((rec.get("ca_id"), rec.get("config_id")))
+            return pairs
+    return None
 
 
 def run_availability_validator_tests():
