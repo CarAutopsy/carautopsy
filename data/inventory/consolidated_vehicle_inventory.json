@@ -109775,6 +109775,624 @@
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
       "identifiers": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV9",
+      "model_slug": "ev9",
+      "generation": "MV1 (2024-2027)",
+      "variant": "76.1 kWh RWD Air (160 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 160.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 76.1,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 19.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 443.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 2312.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2960.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "battery_usable_kwh": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_range_km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 160.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 76.1,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 19.5,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 443.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2960.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2312.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 61790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV9.pdf",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST",
+          "note": "Kia AT EV9 76.1 kWh RWD Air (160 kW) (€61,790).",
+          "source_ids": [
+            "R-INT-025:KIA_AT_EV9_PRICELIST"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 63690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "note": "Kia DE EV9 76.1 kWh RWD Air (160 kW) (€63,690).",
+          "source_ids": [
+            "R-INT-025:KIA_DE_EV9_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "R-INT-025:KIA_AT_EV9_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "reason": "AT at_own_weight_kg 2,312 kg from Kia-Pricelist-EV9.pdf; electric_continuous_power_kw NULL pending CoC."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV9",
+      "model_slug": "ev9",
+      "generation": "MV1 (2024-2027)",
+      "variant": "99.8 kWh RWD Air (150 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 99.8,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 20.2,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 563.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 2426.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 3070.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "battery_usable_kwh": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_range_km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 99.8,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 20.2,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 563.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3070.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2426.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 68990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV9.pdf",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST",
+          "note": "Kia AT EV9 99.8 kWh RWD Air (150 kW) (€68,990).",
+          "source_ids": [
+            "R-INT-025:KIA_AT_EV9_PRICELIST"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 66690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "note": "Kia DE EV9 99.8 kWh RWD Air (150 kW) (€66,690).",
+          "source_ids": [
+            "R-INT-025:KIA_DE_EV9_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "R-INT-025:KIA_AT_EV9_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "reason": "AT at_own_weight_kg 2,426 kg from Kia-Pricelist-EV9.pdf; electric_continuous_power_kw NULL pending CoC."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV9",
+      "model_slug": "ev9",
+      "generation": "MV1 (2024-2027)",
+      "variant": "99.8 kWh AWD Earth (283 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 283.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 99.8,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 22.8,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 521.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 2550.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 3240.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "battery_usable_kwh": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "wltp_range_km": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 283.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 99.8,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 22.8,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 521.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3240.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2550.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 81490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV9.pdf",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST",
+          "note": "Kia AT EV9 99.8 kWh AWD Earth (283 kW) (€81,490).",
+          "source_ids": [
+            "R-INT-025:KIA_AT_EV9_PRICELIST"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 78190.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-Preisliste.pdf",
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "note": "Kia DE EV9 99.8 kWh AWD Earth (283 kW) (€78,190).",
+          "source_ids": [
+            "R-INT-025:KIA_DE_EV9_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-025:KIA_DE_EV9_PRICELIST",
+        "R-INT-025:KIA_AT_EV9_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-025:KIA_DE_EV9_PRICELIST",
+          "reason": "AT at_own_weight_kg 2,550 kg (7-seat) from Kia-Pricelist-EV9.pdf; electric_continuous_power_kw NULL pending CoC."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV9",
+      "model_slug": "ev9",
+      "generation": "MV1 (2024-2027)",
+      "variant": "99.8 kWh AWD GT (374 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 374.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 99.8,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 21.7,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 505.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 3280.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "battery_usable_kwh": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "wltp_range_km": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 374.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 99.8,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 21.7,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 505.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3280.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 87890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV9.pdf",
+          "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST",
+          "note": "Kia AT EV9 99.8 kWh AWD GT (374 kW) (€87,890).",
+          "source_ids": [
+            "R-INT-025:KIA_AT_EV9_PRICELIST"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 90490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV9-GT-Preisliste.pdf",
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+          "note": "Kia DE EV9 99.8 kWh AWD GT (374 kW) (€90,490).",
+          "source_ids": [
+            "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+          "reason": "EV9 GT 374 kW (508 PS); AT own weight & electric_continuous_power_kw NULL pending AT GT sheet / CoC."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV5",
+      "model_slug": "ev5",
+      "generation": "OV (2026-)",
+      "variant": "81.4 kWh FWD Air (158 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": null,
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 158.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 530.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-025:KIA_AT_EV5_PRICELIST",
+        "battery_usable_kwh": "R-INT-025:KIA_AT_EV5_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-025:KIA_AT_EV5_PRICELIST",
+        "wltp_range_km": "R-INT-025:KIA_AT_EV5_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 158.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.9,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 530.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.emcaustria.at/wp-content/uploads/2026/03/Kia-Pricelist-EV5.pdf",
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST",
+          "note": "Kia AT EV5 81.4 kWh FWD Air (158 kW) (€45,590).",
+          "source_ids": [
+            "R-INT-025:KIA_AT_EV5_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-025:KIA_AT_EV5_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST",
+          "reason": "Kia AT EV5 MY26 Pricelist (Air €45,590; Earth €48,190; GT-Line €54,590). GVW, at_own_weight_kg & continuous power NULL pending technical table/CoC."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
     }
   ],
   "identifier_observations": [],
