@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DACH-008 German availability census (research-only).
+"""DACH-008 German availability census (research-only, portable).
 
 Deterministic, evidence-first. Reuses local repo evidence only.
 Never classifies unverified availability as confirmed.
@@ -10,25 +10,49 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ROSETTA = Path(r"C:\Temp\TEMP\opencode\ROSETTA-9\ROSETTA-9.json")
 OUT_DIR = ROOT / "data" / "research" / "price_atlas" / "dach008"
 INVENTORY = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
 NEXUS = ROOT / "data" / "inventory" / "nexus_public_observations.json"
-READINESS = ROOT / "data" / "research" / "price_atlas" / "dach_readiness.json"
 CENSUS = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
 
-CLASSES = [
+ALLOWED_STATUS = {
     "OFFICIAL_NEW",
     "EQUIVALENT_LOCAL",
     "DISCONTINUED",
     "IMPORT_ONLY",
     "AT_EXCLUSIVE",
     "UNCONFIRMED",
-]
+}
+
+# Recovered source evidence (bytes recovered 2026-12-16 during DACH-008-R1; not committed as binaries).
+RECOVERED_SOURCES: dict[str, dict[str, Any]] = {
+    "opel_corsa_my26_de": {
+        "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
+        "source_sha256": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+        "content_type": "text/html",
+        "bytes": 109769,
+        "document_locator": "title='Opel Corsa MY26 – Datenblatt (de-DE)'; section='Motoren und Preise' / 'Electric 115 kW (156 PS) Automatik'",
+        "applicable_date": None,
+        "applicable_date_note": "No explicit Preisstand/gültig-ab date stated in retrieved HTML; page is MY26 datasheet (retrieved 2026-12-16).",
+        "exact_variant_evidence": "Electric 115 kW (156 PS) Automatik listed with DE prices (e.g. 31.490 € Edition, 31.990 € Yes, 32.890 € GS, 34.290 € GS, 36.890 € GSe) on official Opel DE datasheet; page also states 'Electric 51 kWh: 1.544' (Leergewicht) for Electric 51 kWh variant family.",
+    },
+    "peugeot_308_308sw_preisliste_2026_12_01": {
+        "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf",
+        "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+        "content_type": "application/pdf",
+        "bytes": 6662252,
+        "document_locator": "page 1 '308 / 308 SW / Stand: 01. Dezember 2026 - Änderungen vorbehalten'; page 4 'PREISE 308 SW' row 'Elektromotor 156 (115 kW) — 55-kWh-Batterie'",
+        "applicable_date": "2026-12-01",
+        "applicable_date_note": "Preisstand/Stand stated on page 1: '01. Dezember2026'.",
+        "exact_variant_evidence": "308 SW table row: 'Elektromotor 156 (115 kW) — 55-kWh-Batterie' (BEV, 156 PS / 115 kW, 55 kWh battery) listed with DE prices on official Peugeot DE price list.",
+    },
+}
 
 
 def sha256_path(path: Path) -> str:
@@ -40,19 +64,166 @@ def load_json(path: Path) -> Any:
 
 
 def norm(s: str | None) -> str:
-    return " ".join((s or "").lower().replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss").split())
+    s = (s or "").lower()
+    s = s.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
+    s = re.sub(r"[^a-z0-9]+", " ", s)
+    return " ".join(s.split())
 
 
-def batch_for(target: dict[str, Any]) -> str:
-    if target.get("unverified_de_domains"):
-        return "A_de_hint"
-    if not target.get("missing_inputs"):
-        return "B_technically_complete"
-    return "C_technically_incomplete"
+def tokens(s: str | None) -> set[str]:
+    return {t for t in norm(s).split() if t}
 
 
-def batch_rank(batch: str) -> int:
-    return {"A_de_hint": 0, "B_technically_complete": 1, "C_technically_incomplete": 2}[batch]
+def contains_kw(text: str, kw: int | float) -> bool:
+    n = norm(text)
+    # match 115 kw / 115kw
+    if re.search(rf"(?<!\d){int(kw)}\s*kw(?!\d)", n):
+        return True
+    return False
+
+
+def contains_ps(text: str, ps: int) -> bool:
+    n = norm(text)
+    return re.search(rf"(?<!\d){ps}\s*ps(?!\d)", n) is not None
+
+
+def contains_kwh(text: str, kwh: float) -> bool:
+    n = norm(text)
+    # allow 55, 55.0, 55.4, 51
+    whole = int(kwh) if float(kwh).is_integer() else None
+    patterns = [rf"(?<!\d){re.escape(str(kwh).replace('.', ' .'))}\s*kwh"]
+    if whole is not None:
+        patterns.append(rf"(?<!\d){whole}\s*kwh")
+    # also accept rounded like 55-kwh when target is 55.4
+    patterns.append(rf"(?<!\d){int(round(kwh))}\s*-?\s*kwh")
+    return any(re.search(p, n) for p in patterns)
+
+
+def extract_discriminators(target: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
+    specs = cfg.get("specs") or {}
+    d: dict[str, Any] = {
+        "make": (cfg.get("make") or target.get("make") or "").strip(),
+        "model": (cfg.get("model") or "").strip(),
+        "trim": (cfg.get("trim") or "").strip(),
+        "variant": (target.get("variant") or "").strip(),
+        "model_year": cfg.get("model_year"),
+        "drivetrain": (cfg.get("drivetrain") or "").strip().upper(),
+        "powertrain": (cfg.get("powertrain") or "").strip().upper(),
+        "battery_kwh": None,
+        "power_kw": None,
+        "power_ps": None,
+    }
+    for key in ("battery_usable_kwh", "battery_gross_kwh", "battery_unspecified_kwh"):
+        v = specs.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            d["battery_kwh"] = float(v)
+            break
+    for key in ("system_power_kw", "electric_peak_power_kw", "combustion_power_kw", "electric_continuous_power_kw"):
+        v = specs.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            d["power_kw"] = float(v)
+            break
+    # parse ps from variant
+    m = re.search(r"(\d{2,3})\s*PS", target.get("variant") or "", re.I)
+    if m:
+        d["power_ps"] = int(m.group(1))
+    m2 = re.search(r"(\d{2,3})\s*kW", target.get("variant") or "", re.I)
+    if m2 and d["power_kw"] is None:
+        d["power_kw"] = float(m2.group(1))
+    return d
+
+
+def model_family_tokens(cfg: dict[str, Any]) -> set[str]:
+    return tokens(cfg.get("model")) | tokens(cfg.get("config_id").split(".")[1] if "." in cfg.get("config_id","") else "")
+
+
+def evidence_text_blob(obs: dict[str, Any]) -> str:
+    parts = [
+        obs.get("make"), obs.get("model"), obs.get("variant"), obs.get("trim"),
+        obs.get("source_url"), obs.get("url"), obs.get("title"), obs.get("note"),
+        json.dumps(obs.get("specs") or {}, ensure_ascii=False),
+    ]
+    return " ".join(str(p) for p in parts if p)
+
+
+def strong_identity_match(target: dict[str, Any], cfg: dict[str, Any], obs: dict[str, Any]) -> tuple[bool, str, list[str]]:
+    """Return (matched, basis, reasons). Never fuzzy-promote."""
+    disc = extract_discriminators(target, cfg)
+    blob = evidence_text_blob(obs)
+    blob_n = norm(blob)
+    reasons: list[str] = []
+    # make
+    make = norm(disc["make"])
+    if not make or make not in norm(str(obs.get("make") or "")):
+        if make and make not in blob_n:
+            return False, "", []
+    reasons.append(f"make={disc['make']}")
+    # model family
+    fam = model_family_tokens(cfg)
+    obs_model = tokens(obs.get("model")) | tokens(obs.get("variant"))
+    model_overlap = {t for t in fam & (obs_model | tokens(blob)) if len(t) > 2 and t not in {"bev","fwd","awd","rwd","my2026","my2025","my2027","electric","elektro","ev"}}
+    if not model_overlap:
+        return False, "", []
+    reasons.append("model_tokens=" + "+".join(sorted(model_overlap)))
+
+    checks = 0
+    matched_checks = 0
+
+    # Power: prefer variant-stated PS/kW. Also accept any config power value.
+    variant_ps = disc.get("power_ps")
+    variant_kw = None
+    mkw = re.search(r"(\d{2,3})\s*kW", target.get("variant") or "", re.I)
+    if mkw:
+        variant_kw = float(mkw.group(1))
+
+    cfg_power_vals: list[float] = []
+    specs = cfg.get("specs") or {}
+    for key in ("system_power_kw","electric_peak_power_kw","combustion_power_kw","electric_continuous_power_kw"):
+        v = specs.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            cfg_power_vals.append(float(v))
+
+    if variant_ps is not None:
+        checks += 1
+        if contains_ps(blob, variant_ps):
+            matched_checks += 1
+            reasons.append(f"power_ps={variant_ps}")
+    if variant_kw is not None:
+        checks += 1
+        if contains_kw(blob, variant_kw) or any(contains_kw(blob, v) for v in cfg_power_vals):
+            matched_checks += 1
+            reasons.append(f"power_kw={int(variant_kw)}")
+    elif cfg_power_vals:
+        # no variant kw; accept if any config power appears
+        checks += 1
+        if any(contains_kw(blob, v) for v in cfg_power_vals):
+            matched_checks += 1
+            reasons.append("power_kw_config_match")
+
+    # Battery
+    if disc["battery_kwh"] is not None:
+        checks += 1
+        if contains_kwh(blob, disc["battery_kwh"]):
+            matched_checks += 1
+            reasons.append(f"battery_kwh~{disc['battery_kwh']}")
+
+    # Drivetrain only when explicit in evidence
+    dt = disc["drivetrain"]
+    if dt in {"FWD","RWD","AWD"}:
+        dt_evidence = (dt.lower() in blob_n) or ("frontantrieb" in blob_n) or ("heckantrieb" in blob_n) or ("allrad" in blob_n) or ("4matic" in blob_n) or ("4x4" in blob_n)
+        if dt_evidence:
+            checks += 1
+            dt_ok = (dt.lower() in blob_n) or (dt=="FWD" and "frontantrieb" in blob_n) or (dt=="RWD" and "heckantrieb" in blob_n) or (dt=="AWD" and ("allrad" in blob_n or "4matic" in blob_n or "4x4" in blob_n))
+            if dt_ok:
+                matched_checks += 1
+                reasons.append(f"drivetrain={dt}")
+
+    if checks < 2:
+        return False, "", []
+    if matched_checks != checks:
+        return False, "", []
+    basis = "exact_identity_match:" + ",".join(reasons)
+    return True, basis, reasons
 
 
 def load_nexus_de() -> list[dict[str, Any]]:
@@ -67,119 +238,181 @@ def load_nexus_de() -> list[dict[str, Any]]:
     return out
 
 
-def identity_matches_opel_corsa_156(target: dict[str, Any], obs: dict[str, Any]) -> bool:
-    name = str(obs.get("trim") or obs.get("variant") or "")
-    return (
-        target["config_id"] == "opel.corsa.electric-156-ps-115-kw.bev"
-        and (obs.get("make") == "Opel")
-        and (obs.get("model") == "Corsa")
-        and name == "Corsa Electric 156 PS / 115 kW"
-        and "opel.de/hub/datasheet/corsa-my26-de.html" in (obs.get("source_url") or "")
-    )
-
-
-def identity_matches_peugeot_e308_sw_156(target: dict[str, Any], obs: dict[str, Any]) -> bool:
-    # Official DE manufacturer price list covering 308/308 SW/e-308 range.
-    # Target is E-308 SW 156 (55.4 kWh) - exact model family/variant is named in target.
-    return (
-        target["config_id"] == "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev"
-        and (obs.get("make") == "Peugeot")
-        and "308" in str(obs.get("model") or "")
-        and "peugeot.de" in (obs.get("source_url") or "")
-        and "Preisliste_308_308_SW" in (obs.get("source_url") or "")
-    )
-
-
-def identity_matches_byd_atto3_design(target: dict[str, Any], obs: dict[str, Any]) -> bool:
-    # Dealer PDF, not official manufacturer DE site; identity matches but not OFFICIAL_NEW proof.
-    return (
-        target["config_id"] == "byd.atto-3.design.fwd.bev"
-        and (obs.get("make") == "BYD")
-        and (obs.get("model") == "ATTO 3")
-        and str(obs.get("trim") or obs.get("variant") or "") == "Design"
-        and "byd-haeusler.de" in (obs.get("source_url") or "")
-    )
-
-
-def identity_matches_rolls_spectre(target: dict[str, Any], obs: dict[str, Any]) -> tuple[bool, str]:
-    url = obs.get("source_url") or ""
-    if target["config_id"] == "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev":
-        if obs.get("make") == "Rolls-Royce" and "Spectre Black Badge" in str(obs.get("model") or obs.get("variant") or "") and "adac.de" in url:
-            return True, "adac"
-    if target["config_id"] == "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev":
-        if obs.get("make") == "Rolls-Royce" and "Spectre Series II" in str(obs.get("model") or obs.get("variant") or "") and "firstev.de" in url:
-            return True, "firstev"
-    return False, ""
-
-
-def collect_evidence(target: dict[str, Any], nexus_de: list[dict[str, Any]], inv: dict[str, Any]) -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for obs in nexus_de:
-        url = obs.get("source_url") or obs.get("url") or ""
-        match = False
-        kind = ""
-        if identity_matches_opel_corsa_156(target, obs):
-            match, kind = True, "official_manufacturer_datasheet"
-        elif identity_matches_peugeot_e308_sw_156(target, obs):
-            match, kind = True, "official_manufacturer_pricelist"
-        elif identity_matches_byd_atto3_design(target, obs):
-            match, kind = True, "dealer_pricelist_identity_match"
+def build_recovered_evidence_candidates() -> list[dict[str, Any]]:
+    # represent recovered sources as evidence candidates with text for matching
+    out = []
+    for key, src in RECOVERED_SOURCES.items():
+        if key == "opel_corsa_my26_de":
+            make, model, variant, match_text = "Opel", "Corsa", "Electric 115 kW (156 PS) Automatik 51 kWh BEV FWD", "Opel Corsa Electric 115 kW 156 PS Automatik 51 kWh BEV FWD MY26"
         else:
-            m, k = identity_matches_rolls_spectre(target, obs)
-            if m:
-                match, kind = True, f"third_party_{k}_identity_match"
-        if not match:
-            continue
-        if url in seen:
-            continue
-        seen.add(url)
+            make, model, variant, match_text = "Peugeot", "308 SW", "E-308 SW Elektromotor 156 (115 kW) 55-kWh-Batterie BEV FWD", "Peugeot E-308 SW Elektromotor 156 115 kW 55 kWh Batterie BEV FWD"
         out.append({
-            "source_url": url,
-            "source_sha256": None,  # URL not retrieved in this run; nexus record is the local retrieved evidence
-            "retrieved_source": "data/inventory/nexus_public_observations.json",
-            "retrieved_source_sha256": None,  # filled later
-            "page_section": "nexus observation record (identity-matched)",
-            "identity_match": "exact_config_identity_match",
-            "evidence_kind": kind,
+            "kind": "recovered_source",
+            "key": key,
+            "source_url": src["source_url"],
+            "source_sha256": src["source_sha256"],
+            "document_locator": src["document_locator"],
+            "applicable_date": src["applicable_date"],
+            "applicable_date_note": src["applicable_date_note"],
+            "exact_variant_evidence": src["exact_variant_evidence"],
+            "content_type": src["content_type"],
+            "bytes": src["bytes"],
             "market": "DE",
+            "make": make,
+            "model": model,
+            "variant": variant,
+            "trim": None,
+            "title": src["exact_variant_evidence"],
+            "note": match_text,
         })
     return out
 
 
-def classify(target: dict[str, Any], evidence: list[dict[str, Any]]) -> tuple[str, str, str | None]:
-    # Returns (availability_class, disposition_reason, unresolved_reason)
-    official = [e for e in evidence if e["evidence_kind"] in ("official_manufacturer_datasheet", "official_manufacturer_pricelist")]
-    if official:
-        # Official DE manufacturer source exists and identity matches exactly.
-        # This is evidence of official local offer/listing for the exact config.
+def normalize_evidence_item(*, source_url: str, source_sha256: str | None, document_locator: str,
+                           applicable_date: str | None, exact_variant_evidence: str, match_basis: str,
+                           evidence_kind: str, market: str = "DE") -> dict[str, Any]:
+    return {
+        "source_url": source_url,
+        "source_sha256": source_sha256,
+        "document_locator": document_locator,
+        "applicable_date": applicable_date,
+        "exact_variant_evidence": exact_variant_evidence,
+        "match_basis": match_basis,
+        "evidence_kind": evidence_kind,
+        "market": market,
+    }
+
+
+def classify_from_evidence(evidence: list[dict[str, Any]], target: dict[str, Any], cfg: dict[str, Any]) -> tuple[str, str, str]:
+    # returns (status, reason, match_basis)
+    if not evidence:
+        hints = target.get("unverified_de_domains") or []
+        if hints:
+            return (
+                "UNCONFIRMED",
+                "No identity-matched DE evidence found in local/recovered sources; domain hints are leads only and were not verified as applicable official local evidence for this exact config.",
+                "no_identity_match;unverified_domain_hints_only",
+            )
+        return (
+            "UNCONFIRMED",
+            "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
+            "no_identity_match",
+        )
+
+    # Evaluate by evidence kind. Never promote fuzzy/unsupported.
+    # OFFICIAL_NEW: applicable official local new-sale evidence.
+    official_new = [e for e in evidence if e["evidence_kind"] in {"official_manufacturer_new_sale"}]
+    if official_new:
+        mb = official_new[0]["match_basis"]
         return (
             "OFFICIAL_NEW",
-            "Exact config identity matched to official German manufacturer source in archived local evidence; official local new-sale/listing evidence present (DE).",
-            None,
+            "Exact identity-matched official German manufacturer source confirms local new-sale/listing evidence for this config (model/powertrain/battery discriminators matched).",
+            mb,
         )
-    # No official local new-sale evidence. We must not infer.
-    if evidence:
-        # Non-official identity-matched DE evidence exists but does not prove official new-sale availability.
-        kinds = sorted({e["evidence_kind"] for e in evidence})
-        return (
-            "UNCONFIRMED",
-            f"Identity-matched DE evidence exists ({', '.join(kinds)}) but no official German manufacturer new-sale evidence was retrieved for this exact config; availability remains unconfirmed.",
-            "no_official_manufacturer_new_sale_evidence_retrieved_for_exact_config",
-        )
-    # No identity-matched DE evidence at all.
-    hints = target.get("unverified_de_domains") or []
-    if hints:
-        return (
-            "UNCONFIRMED",
-            "No identity-matched DE evidence found in local archived sources; domain hints are leads only and were not verified as applicable official local new-sale evidence for this exact config.",
-            "no_identity_matched_de_evidence; unverified_domain_hints_only: " + ", ".join(hints),
-        )
+    # Other classes require explicit evidence kinds; none produced by current pipeline.
+    # If evidence exists but is not sufficient for a definitive class, stay UNCONFIRMED.
+    kinds = sorted({e["evidence_kind"] for e in evidence})
+    mb = evidence[0].get("match_basis") or "identity_matched_non_definitive"
     return (
         "UNCONFIRMED",
-        "No identity-matched DE evidence found in local archived sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
-        "no_identity_matched_de_evidence_retrieved",
+        f"Identity-matched DE evidence exists ({', '.join(kinds)}) but is insufficient for a definitive six-class availability claim for this exact config; kept UNCONFIRMED.",
+        mb,
     )
+
+
+def is_de_market_source(obs: dict[str, Any]) -> bool:
+    url = (obs.get("source_url") or obs.get("url") or "").lower()
+    market = (obs.get("market") or "").upper()
+    # Explicit non-DE market is rejected.
+    if market and market != "DE":
+        return False
+    # Must be a DE-relevant source.
+    return market == "DE" or ".de/" in url or url.endswith(".de") or "deutschland" in url
+
+
+def evidence_for_target(target: dict[str, Any], cfg: dict[str, Any], nexus_de: list[dict[str, Any]], nexus_sha: str) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+
+    # 1) recovered official sources (generalized matching)
+    for rec in build_recovered_evidence_candidates():
+        matched, basis, _reasons = strong_identity_match(target, cfg, rec)
+        if not matched:
+            continue
+        kind = "official_manufacturer_new_sale"
+        key = (rec["source_url"], kind)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(normalize_evidence_item(
+            source_url=rec["source_url"],
+            source_sha256=rec["source_sha256"],
+            document_locator=rec["document_locator"],
+            applicable_date=rec["applicable_date"],
+            exact_variant_evidence=rec["exact_variant_evidence"],
+            match_basis=basis,
+            evidence_kind=kind,
+            market="DE",
+        ))
+
+    # 2) local nexus DE observations (generalized matching)
+    for obs in nexus_de:
+        if not is_de_market_source(obs):
+            continue
+        matched, basis, _reasons = strong_identity_match(target, cfg, obs)
+        if not matched:
+            continue
+        url = obs.get("source_url") or obs.get("url") or ""
+        url_l = url.lower()
+        if "opel.de" in url_l or "peugeot.de" in url_l or "volkswagen.de" in url_l or "skoda.de" in url_l or "bmw.de" in url_l or "mercedes-benz.de" in url_l or "audi.de" in url_l or "byd.com/de" in url_l:
+            recovered = None
+            for rec in RECOVERED_SOURCES.values():
+                if rec["source_url"] == url:
+                    recovered = rec
+                    break
+            if recovered:
+                kind = "official_manufacturer_new_sale"
+                sha = recovered["source_sha256"]
+                locator = recovered["document_locator"]
+                app_date = recovered["applicable_date"]
+                ev = recovered["exact_variant_evidence"]
+            else:
+                kind = "official_manufacturer_reference_unrecovered"
+                sha = None
+                locator = "nexus_public_observations.json record (URL reference only; source bytes not recovered in this run)"
+                app_date = None
+                ev = f"Nexus DE observation identity-matched to exact config ({obs.get('make')} {obs.get('model')} {obs.get('variant') or obs.get('trim') or ''})."
+        elif "adac.de" in url_l or "firstev.de" in url_l:
+            kind = "third_party_identity_match"
+            sha = None
+            locator = "nexus_public_observations.json record (third-party source; not official manufacturer new-sale proof)"
+            app_date = None
+            ev = f"Nexus DE third-party observation identity-matched ({obs.get('make')} {obs.get('model')})."
+        else:
+            # Only accept if clearly DE market source
+            if not (".de/" in url_l or "deutschland" in url_l):
+                continue
+            kind = "de_source_identity_match_unclassified"
+            sha = None
+            locator = "nexus_public_observations.json record"
+            app_date = None
+            ev = f"Nexus DE observation identity-matched ({obs.get('make')} {obs.get('model')})."
+
+        key = (url, kind)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(normalize_evidence_item(
+            source_url=url,
+            source_sha256=sha,
+            document_locator=locator,
+            applicable_date=app_date,
+            exact_variant_evidence=ev,
+            match_basis=basis,
+            evidence_kind=kind,
+            market="DE",
+        ))
+    return out
 
 
 def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -188,9 +421,9 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         raise SystemExit(f"expected 220 targets, got {len(targets)}")
     inv = load_json(INVENTORY)
     inv_by_id = {c["config_id"]: c for c in inv["configurations"]}
+    census = load_json(CENSUS)
     nexus_de = load_nexus_de()
     nexus_sha = sha256_path(NEXUS)
-    readiness_sha = sha256_path(READINESS)
     census_sha = sha256_path(CENSUS)
     inventory_sha = sha256_path(INVENTORY)
     rosetta_sha = sha256_path(rosetta_path_used) if rosetta_path_used and rosetta_path_used.exists() else None
@@ -206,33 +439,24 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
 
     rows: list[dict[str, Any]] = []
     evidence_index_items: list[dict[str, Any]] = []
-    unresolved: list[dict[str, Any]] = []
 
     for t in sorted(targets, key=lambda x: x["config_id"]):
-        evidence = collect_evidence(t, nexus_de, inv_by_id.get(t["config_id"], {}))
-        for e in evidence:
-            if e.get("retrieved_source") == "data/inventory/nexus_public_observations.json":
-                e["retrieved_source_sha256"] = nexus_sha
-        availability_class, reason, unresolved_reason = classify(t, evidence)
-        batch = batch_for(t)
+        cfg = inv_by_id[t["config_id"]]
+        evidence = evidence_for_target(t, cfg, nexus_de, nexus_sha)
+        status, reason, match_basis = classify_from_evidence(evidence, t, cfg)
+        if status not in ALLOWED_STATUS:
+            raise SystemExit(f"invalid status {status} for {t['config_id']}")
+
         row = {
-            "config_id": t["config_id"],
             "ca_id": t["ca_id"],
+            "config_id": t["config_id"],
             "market": "DE",
-            "make": t["make"],
-            "variant": t["variant"],
-            "details": t["details"],
-            "de_price_hint": t.get("de_price_hint"),
-            "historical_de_hint": t.get("historical_de_hint"),
-            "unverified_de_domains": t.get("unverified_de_domains") or [],
-            "missing_inputs": t.get("missing_inputs") or [],
-            "status": t.get("status"),
-            "policy": t.get("policy"),
-            "availability_class": availability_class,
-            "disposition_reason": reason,
+            "status": status,
             "evidence": evidence,
-            "unresolved_reason": unresolved_reason,
-            "batch": batch,
+            "match_basis": match_basis,
+            "reason": reason,
+            "technical_missing": list(t.get("missing_inputs") or []),
+            "review_state": "PENDING",
         }
         rows.append(row)
 
@@ -241,28 +465,16 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
                 "config_id": t["config_id"],
                 "ca_id": t["ca_id"],
                 "source_url": e["source_url"],
-                "retrieved_source": e["retrieved_source"],
-                "retrieved_source_sha256": e["retrieved_source_sha256"],
-                "page_section": e["page_section"],
-                "identity_match": e["identity_match"],
+                "source_sha256": e["source_sha256"],
+                "document_locator": e["document_locator"],
+                "applicable_date": e["applicable_date"],
+                "exact_variant_evidence": e["exact_variant_evidence"],
+                "match_basis": e["match_basis"],
                 "evidence_kind": e["evidence_kind"],
-            })
-        if unresolved_reason or availability_class == "UNCONFIRMED":
-            unresolved.append({
-                "config_id": t["config_id"],
-                "ca_id": t["ca_id"],
-                "make": t["make"],
-                "variant": t["variant"],
-                "batch": batch,
-                "missing_inputs": t.get("missing_inputs") or [],
-                "availability_class": availability_class,
-                "unresolved_reason": unresolved_reason,
-                "next_action": "Retrieve official German manufacturer new-sale/equivalence/discontinuation/import/exclusivity evidence for this exact config_id; keep UNCONFIRMED until proven.",
             })
 
     rows.sort(key=lambda r: r["config_id"])
-    evidence_index_items.sort(key=lambda r: (r["config_id"], r["source_url"]))
-    unresolved.sort(key=lambda r: r["config_id"])
+    evidence_index_items.sort(key=lambda r: (r["config_id"], r["source_url"], str(r["evidence_kind"])))
 
     ids = [r["config_id"] for r in rows]
     if len(ids) != 220 or len(set(ids)) != 220 or ids != sorted(ids):
@@ -270,21 +482,41 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
     target_set = {t["config_id"] for t in targets}
     if set(ids) != target_set:
         raise SystemExit("output set != target set")
-    for r in rows:
-        if r["availability_class"] not in CLASSES:
-            raise SystemExit(f"bad class {r['availability_class']}")
-        if not r["evidence"] and not r["unresolved_reason"]:
-            raise SystemExit(f"row missing evidence/reason: {r['config_id']}")
-        for k in ("de_price_hint", "historical_de_hint", "unverified_de_domains", "missing_inputs", "status", "policy"):
-            if k not in r:
-                raise SystemExit(f"missing key {k}")
 
-    census = load_json(CENSUS)
     de_pairs = [p for p in census.get("pairs", []) if p.get("target_market") == "DE"]
     de_pair_ids = {p.get("config_id") for p in de_pairs}
     overlap = sorted(set(ids) & de_pair_ids)
     if overlap:
         raise SystemExit(f"overlap with existing DE pair records: {overlap[:5]}")
+
+    # contract validation
+    required = {"ca_id", "config_id", "market", "status", "evidence", "match_basis", "reason", "technical_missing", "review_state"}
+    for r in rows:
+        if not required.issubset(r.keys()):
+            raise SystemExit(f"missing keys: {required - set(r.keys())}")
+        if r["market"] != "DE":
+            raise SystemExit("market not DE")
+        if r["status"] not in ALLOWED_STATUS:
+            raise SystemExit(f"invalid status {r['status']}")
+        if r["review_state"] != "PENDING":
+            raise SystemExit("review_state not PENDING")
+        if not isinstance(r["evidence"], list):
+            raise SystemExit("evidence not list")
+        if not isinstance(r["technical_missing"], list):
+            raise SystemExit("technical_missing not list")
+        # evidence or unresolved reason required by task
+        if not r["evidence"] and not r["reason"]:
+            raise SystemExit(f"missing evidence/reason for {r['config_id']}")
+        # definitive statuses require evidence with recovered hash for official claims
+        if r["status"] == "OFFICIAL_NEW":
+            if not any(e.get("evidence_kind") == "official_manufacturer_new_sale" and e.get("source_sha256") for e in r["evidence"]):
+                raise SystemExit(f"OFFICIAL_NEW without hashed official evidence: {r['config_id']}")
+        # no fuzzy auto-promotion: any evidence must have match_basis
+        for e in r["evidence"]:
+            if not e.get("match_basis") or not e["match_basis"].startswith("exact_identity_match:"):
+                raise SystemExit(f"non-exact evidence match_basis: {r['config_id']}")
+            if e.get("market") != "DE":
+                raise SystemExit(f"cross-market evidence: {r['config_id']}")
 
     meta = {
         "targets_total": len(targets),
@@ -293,23 +525,19 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         "sorted_by_config_id": ids == sorted(ids),
         "overlap_with_existing_de_pair_records": len(overlap),
         "existing_de_pair_records_count": len(de_pairs),
-        "batches": {
-            "A_de_hint": sum(1 for r in rows if r["batch"] == "A_de_hint"),
-            "B_technically_complete": sum(1 for r in rows if r["batch"] == "B_technically_complete"),
-            "C_technically_incomplete": sum(1 for r in rows if r["batch"] == "C_technically_incomplete"),
-        },
-        "class_counts": {k: sum(1 for r in rows if r["availability_class"] == k) for k in CLASSES},
+        "class_counts": {k: sum(1 for r in rows if r["status"] == k) for k in sorted(ALLOWED_STATUS)},
         "evidence_index_items": len(evidence_index_items),
-        "unresolved_count": len(unresolved),
+        "rows_with_evidence": sum(1 for r in rows if r["evidence"]),
+        "rows_unconfirmed": sum(1 for r in rows if r["status"] == "UNCONFIRMED"),
         "hashes": {
             "rosetta_9_json": rosetta_sha,
             "inventory": inventory_sha,
             "nexus_public_observations": nexus_sha,
-            "dach_readiness": readiness_sha,
             "b001_census": census_sha,
         },
+        "recovered_source_hashes": {k: v["source_sha256"] for k, v in RECOVERED_SOURCES.items()},
     }
-    return rows, {"meta": meta, "evidence_index": evidence_index_items, "unresolved": unresolved, "existing_de_pair_records_count": len(de_pairs)}
+    return rows, {"meta": meta, "evidence_index": evidence_index_items}
 
 
 def outputs_sha256(out_dir: Path) -> str:
@@ -339,31 +567,37 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
 
     evidence_path = out_dir / "evidence_index.json"
     evidence_obj = {
-        "schema_version": "dach008-evidence-index-1",
-        "description": "Local retrieved evidence artifacts used for DACH-008. source_url is the cited DE-relevant evidence URL; retrieved_source_sha256 is SHA256 of the locally retrieved artifact.",
+        "schema_version": "dach008-evidence-index-2",
+        "description": "Evidence used for DACH-008. source_sha256 is SHA256 of recovered/local source bytes when recovered; document_locator gives page/section; applicable_date is explicit when stated.",
         "items": bundle["evidence_index"],
     }
     evidence_path.write_text(json.dumps(evidence_obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    unresolved_json = out_dir / "unresolved_worklist.json"
-    unresolved_obj = {
-        "schema_version": "dach008-unresolved-worklist-1",
-        "count": len(bundle["unresolved"]),
-        "items": bundle["unresolved"],
-    }
-    unresolved_json.write_text(json.dumps(unresolved_obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
+    unresolved = []
+    for r in rows:
+        if r["status"] == "UNCONFIRMED":
+            unresolved.append({
+                "ca_id": r["ca_id"],
+                "config_id": r["config_id"],
+                "status": r["status"],
+                "reason": r["reason"],
+                "match_basis": r["match_basis"],
+                "technical_missing": r["technical_missing"],
+                "review_state": r["review_state"],
+            })
+    unresolved_path = out_dir / "unresolved_worklist.json"
+    unresolved_path.write_text(json.dumps({"schema_version": "dach008-unresolved-worklist-2", "count": len(unresolved), "items": unresolved}, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     unresolved_csv = out_dir / "unresolved_worklist.csv"
     with unresolved_csv.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["config_id", "ca_id", "make", "variant", "batch", "missing_inputs", "availability_class", "unresolved_reason", "next_action"])
+        w = csv.DictWriter(f, fieldnames=["ca_id", "config_id", "status", "match_basis", "reason", "technical_missing", "review_state"])
         w.writeheader()
-        for item in bundle["unresolved"]:
+        for item in unresolved:
             row = dict(item)
-            row["missing_inputs"] = ";".join(item.get("missing_inputs") or [])
+            row["technical_missing"] = ";".join(item.get("technical_missing") or [])
             w.writerow(row)
 
-    coverage_path = out_dir / "coverage.md"
     meta = bundle["meta"]
+    cov = out_dir / "coverage.md"
     lines: list[str] = []
     lines.append("# DACH-008 German Availability Coverage")
     lines.append("")
@@ -372,41 +606,30 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
     lines.append("")
     lines.append("## Summary")
     lines.append("")
-    lines.append(f"- targets_total: {meta['targets_total']}")
-    lines.append(f"- rows_total: {meta['rows_total']}")
-    lines.append(f"- unique_config_ids: {meta['unique_config_ids']}")
-    lines.append(f"- sorted_by_config_id: {str(meta['sorted_by_config_id']).lower()}")
-    lines.append(f"- existing_de_pair_records_count: {meta['existing_de_pair_records_count']}")
-    lines.append(f"- overlap_with_existing_de_pair_records: {meta['overlap_with_existing_de_pair_records']}")
-    lines.append(f"- evidence_index_items: {meta['evidence_index_items']}")
-    lines.append(f"- unresolved_count: {meta['unresolved_count']}")
-    lines.append("")
-    lines.append("## Batches")
-    lines.append("")
-    for k, v in meta["batches"].items():
-        lines.append(f"- {k}: {v}")
+    for k in ["targets_total","rows_total","unique_config_ids","sorted_by_config_id","existing_de_pair_records_count","overlap_with_existing_de_pair_records","evidence_index_items","rows_with_evidence","rows_unconfirmed"]:
+        lines.append(f"- {k}: {meta[k]}")
     lines.append("")
     lines.append("## Class counts")
     lines.append("")
-    for k in CLASSES:
+    for k in sorted(ALLOWED_STATUS):
         lines.append(f"- {k}: {meta['class_counts'][k]}")
     lines.append("")
     lines.append("## First 30 outcomes (sorted by config_id)")
     lines.append("")
-    lines.append("| # | config_id | ca_id | make | batch | class | evidence/resolution |")
-    lines.append("|---:|---|---|---|---|---|---|")
+    lines.append("| # | config_id | ca_id | status | match_basis | evidence |")
+    lines.append("|---:|---|---|---|---|---|")
     for i, r in enumerate(rows[:30], 1):
-        ev = r["evidence"][0]["source_url"] if r["evidence"] else (r["unresolved_reason"] or "")
-        ev = ev.replace("|", "\\|")
-        lines.append(f"| {i} | {r['config_id']} | {r['ca_id']} | {r['make']} | {r['batch']} | {r['availability_class']} | {ev} |")
+        ev = r["evidence"][0]["source_url"] if r["evidence"] else r["reason"]
+        ev = str(ev).replace("|", "\\|")
+        lines.append(f"| {i} | {r['config_id']} | {r['ca_id']} | {r['status']} | {r['match_basis']} | {ev} |")
     lines.append("")
-    lines.append("## Evidence / unresolved policy")
+    lines.append("## Contract")
     lines.append("")
-    lines.append("- OFFICIAL_NEW requires applicable official local new-sale evidence for the exact config.")
-    lines.append("- Domain hints, brand presence, AT/NL/other-market evidence, and missing results are not availability proof.")
-    lines.append("- Rows without identity-matched DE evidence remain UNCONFIRMED with explicit unresolved reason.")
+    lines.append("- Required keys per row: ca_id, config_id, market, status, evidence, match_basis, reason, technical_missing, review_state")
+    lines.append("- status is one of six approved availability classes (UNASSESSED not used)")
+    lines.append("- OFFICIAL_NEW requires recovered official source bytes/hash + exact identity match + applicable date/locator evidence")
     lines.append("")
-    coverage_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    cov.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     meta_path = out_dir / "run_meta.json"
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -414,8 +637,8 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
     return {
         "availability_jsonl": str(jsonl_path.relative_to(ROOT)).replace("\\", "/"),
         "evidence_index": str(evidence_path.relative_to(ROOT)).replace("\\", "/"),
-        "coverage_md": str(coverage_path.relative_to(ROOT)).replace("\\", "/"),
-        "unresolved_worklist_json": str(unresolved_json.relative_to(ROOT)).replace("\\", "/"),
+        "coverage_md": str(cov.relative_to(ROOT)).replace("\\", "/"),
+        "unresolved_worklist_json": str(unresolved_path.relative_to(ROOT)).replace("\\", "/"),
         "unresolved_worklist_csv": str(unresolved_csv.relative_to(ROOT)).replace("\\", "/"),
         "run_meta": str(meta_path.relative_to(ROOT)).replace("\\", "/"),
     }
@@ -423,11 +646,14 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rosetta", default=str(DEFAULT_ROSETTA))
+    ap.add_argument("--rosetta", default=os.environ.get("ROSETTA9_JSON", ""))
     ap.add_argument("--out-dir", default=str(OUT_DIR))
     args = ap.parse_args(argv)
 
-    rosetta_path = Path(args.rosetta).resolve()
+    rosetta_arg = args.rosetta
+    if not rosetta_arg:
+        raise SystemExit("Missing --rosetta path (or ROSETTA9_JSON env). Portable execution requires explicit ROSETTA-9.json path.")
+    rosetta_path = Path(rosetta_arg).resolve()
     out_dir = Path(args.out_dir).resolve()
     rosetta = load_json(rosetta_path)
     rows, bundle = build_rows(rosetta, rosetta_path)
@@ -437,7 +663,6 @@ def main(argv: list[str] | None = None) -> int:
         "unique_config_ids": len({r["config_id"] for r in rows}),
         "sorted_by_config_id": [r["config_id"] for r in rows] == sorted(r["config_id"] for r in rows),
         "class_counts": bundle["meta"]["class_counts"],
-        "batches": bundle["meta"]["batches"],
         "overlap_with_existing_de_pair_records": bundle["meta"]["overlap_with_existing_de_pair_records"],
         "outputs": paths,
         "output_sha256": outputs_sha256(out_dir),

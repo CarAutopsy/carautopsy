@@ -1,56 +1,28 @@
 {
-  "description": "Local retrieved evidence artifacts used for DACH-008. source_url is the cited DE-relevant evidence URL; retrieved_source_sha256 is SHA256 of the locally retrieved artifact.",
+  "description": "Evidence used for DACH-008. source_sha256 is SHA256 of recovered/local source bytes when recovered; document_locator gives page/section; applicable_date is explicit when stated.",
   "items": [
     {
-      "ca_id": "ca.8220bd20cc31",
-      "config_id": "byd.atto-3.design.fwd.bev",
-      "evidence_kind": "dealer_pricelist_identity_match",
-      "identity_match": "exact_config_identity_match",
-      "page_section": "nexus observation record (identity-matched)",
-      "retrieved_source": "data/inventory/nexus_public_observations.json",
-      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
-      "source_url": "https://www.byd-haeusler.de/fileadmin/user_upload/byd/preisliste/Preisliste_BYD_ATTO3.pdf"
-    },
-    {
+      "applicable_date": null,
       "ca_id": "ca.92b9c2cd6960",
       "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
-      "evidence_kind": "official_manufacturer_datasheet",
-      "identity_match": "exact_config_identity_match",
-      "page_section": "nexus observation record (identity-matched)",
-      "retrieved_source": "data/inventory/nexus_public_observations.json",
-      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "document_locator": "title='Opel Corsa MY26 – Datenblatt (de-DE)'; section='Motoren und Preise' / 'Electric 115 kW (156 PS) Automatik'",
+      "evidence_kind": "official_manufacturer_new_sale",
+      "exact_variant_evidence": "Electric 115 kW (156 PS) Automatik listed with DE prices (e.g. 31.490 € Edition, 31.990 € Yes, 32.890 € GS, 34.290 € GS, 36.890 € GSe) on official Opel DE datasheet; page also states 'Electric 51 kWh: 1.544' (Leergewicht) for Electric 51 kWh variant family.",
+      "match_basis": "exact_identity_match:make=Opel,model_tokens=corsa,power_ps=156,power_kw=115,battery_kwh~51.0,drivetrain=FWD",
+      "source_sha256": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
       "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html"
     },
     {
+      "applicable_date": "2026-12-01",
       "ca_id": "ca.9d18b312bbc4",
       "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
-      "evidence_kind": "official_manufacturer_pricelist",
-      "identity_match": "exact_config_identity_match",
-      "page_section": "nexus observation record (identity-matched)",
-      "retrieved_source": "data/inventory/nexus_public_observations.json",
-      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "document_locator": "page 1 '308 / 308 SW / Stand: 01. Dezember 2026 - Änderungen vorbehalten'; page 4 'PREISE 308 SW' row 'Elektromotor 156 (115 kW) — 55-kWh-Batterie'",
+      "evidence_kind": "official_manufacturer_new_sale",
+      "exact_variant_evidence": "308 SW table row: 'Elektromotor 156 (115 kW) — 55-kWh-Batterie' (BEV, 156 PS / 115 kW, 55 kWh battery) listed with DE prices on official Peugeot DE price list.",
+      "match_basis": "exact_identity_match:make=Peugeot,model_tokens=308,power_kw_config_match,battery_kwh~55.4,drivetrain=FWD",
+      "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
       "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf"
-    },
-    {
-      "ca_id": "ca.f75a6ec176a5",
-      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
-      "evidence_kind": "third_party_adac_identity_match",
-      "identity_match": "exact_config_identity_match",
-      "page_section": "nexus observation record (identity-matched)",
-      "retrieved_source": "data/inventory/nexus_public_observations.json",
-      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
-      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/rolls-royce/spectre/series-ii-facelift/351358/"
-    },
-    {
-      "ca_id": "ca.11550aa29652",
-      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
-      "evidence_kind": "third_party_firstev_identity_match",
-      "identity_match": "exact_config_identity_match",
-      "page_section": "nexus observation record (identity-matched)",
-      "retrieved_source": "data/inventory/nexus_public_observations.json",
-      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
-      "source_url": "https://firstev.de/rolls-royce/spectre/"
     }
   ],
-  "schema_version": "dach008-evidence-index-1"
+  "schema_version": "dach008-evidence-index-2"
 }
