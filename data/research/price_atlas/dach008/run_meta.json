@@ -1,0 +1,260 @@
+{
+  "as_of": "2026-12-16",
+  "calculation_candidates": {
+    "operating_candidates": 37,
+    "ownership_candidates": 0,
+    "price_ready": 43,
+    "technical_ready": 37,
+    "technically_blocked": 6,
+    "total": 43
+  },
+  "class_counts": {
+    "AT_EXCLUSIVE": 0,
+    "DISCONTINUED": 0,
+    "EQUIVALENT_LOCAL": 0,
+    "IMPORT_ONLY": 0,
+    "OFFICIAL_NEW": 43,
+    "UNCONFIRMED": 177
+  },
+  "evidence_index_items": 43,
+  "existing_de_pair_records_count": 223,
+  "existing_official_document_manufacturers": [
+    "BMW",
+    "Opel",
+    "Peugeot"
+  ],
+  "hashes": {
+    "b001_census": "faf80fe04ac06103cc0d663c765d72fb7cfb7e65e987c8b8d84361b3c6cdb847",
+    "inventory": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+    "nexus_public_observations": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+    "rosetta_9_json": "13bc47ce099fb4ad7543fa9f784305cfc5b177332ee8b34c8c06b12577b0f1d4"
+  },
+  "identity_reconciliation": {
+    "cases": 20,
+    "conflicts": 3,
+    "kept_unconfirmed": 9,
+    "outcomes": {
+      "DOCUMENTED_EQUIVALENCE": 1,
+      "EXACT_MATCH": 0,
+      "HISTORICAL_MATCH": 10,
+      "IDENTITY_CONFLICT": 3,
+      "INSUFFICIENT_EVIDENCE": 0,
+      "POSSIBLE_DUPLICATE": 6
+    },
+    "possible_duplicates": 6,
+    "promoted": 11
+  },
+  "overlap_with_existing_de_pair_records": 0,
+  "prices": {
+    "day_precision_prices": 35,
+    "mission_a_recovered_prices": 2,
+    "month_precision_prices": 7,
+    "new_german_prices": 17,
+    "r3_new_german_prices": 22,
+    "r4_new_german_prices": 17,
+    "total_observations": 43,
+    "undated_prices": 1
+  },
+  "r4": {
+    "as_of": "2026-12-16",
+    "base_head": "7368919adc1b70b1815002a344de8a389f04f128",
+    "mission_a": {
+      "opel": {
+        "ca_id": "ca.92b9c2cd6960",
+        "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+        "date_precision": null,
+        "effective_date": null,
+        "gross_list_price_eur": 31490.0,
+        "source_sha256": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+        "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html",
+        "trim": "Start"
+      },
+      "peugeot": {
+        "ca_id": "ca.9d18b312bbc4",
+        "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+        "date_precision": "DAY",
+        "effective_date": "2026-12-01",
+        "gross_list_price_eur": 43635.0,
+        "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+        "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf",
+        "trim": "Style"
+      }
+    },
+    "mission_b": {
+      "cases_processed": 20,
+      "conflicts": [
+        "cupra.born.vz.bev",
+        "skoda.enyaq-coupe.85.bev",
+        "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev"
+      ],
+      "duplicates_recorded_not_merged": [
+        "kia.ev3.standard.bev",
+        "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+        "skoda.elroq.50.bev",
+        "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+        "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+        "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev"
+      ],
+      "outcomes": {
+        "DOCUMENTED_EQUIVALENCE": 1,
+        "EXACT_MATCH": 0,
+        "HISTORICAL_MATCH": 10,
+        "IDENTITY_CONFLICT": 3,
+        "INSUFFICIENT_EVIDENCE": 0,
+        "POSSIBLE_DUPLICATE": 6
+      },
+      "promoted_configs": [
+        "kia.ev3.sv1.long-range-fwd.my2025.bev",
+        "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+        "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+        "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+        "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+        "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+        "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+        "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev"
+      ],
+      "unpromoted_configs": [
+        "cupra.born.vz.bev",
+        "kia.ev3.standard.bev",
+        "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+        "skoda.elroq.50.bev",
+        "skoda.enyaq-coupe.85.bev",
+        "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev",
+        "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev",
+        "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev",
+        "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev"
+      ]
+    },
+    "mission_c": {
+      "confirmed_configs": [
+        "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+        "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+        "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+        "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev"
+      ],
+      "confirmed_count": 4,
+      "excluded_mission_b_targets": 20,
+      "network_blocked_after": 104,
+      "network_blocked_baseline": 104,
+      "reachable_baseline": 88,
+      "reachable_makes_count": 14,
+      "reachable_makes_processed": [
+        "Alpine",
+        "BYD",
+        "Dongfeng",
+        "Lotus",
+        "MG",
+        "Nissan",
+        "Polestar",
+        "Renault",
+        "Rimac",
+        "Suzuki",
+        "Toyota",
+        "Volkswagen",
+        "XPeng",
+        "smart"
+      ],
+      "reachable_processed": 68,
+      "unresolved_after": 177,
+      "unresolved_baseline": 192
+    },
+    "mission_d": {
+      "candidates": 43,
+      "contract_basis": "#432 read-only ledger head 443fed8fe8f33d35cfe00a02967b704bb8eab41e; DE operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power not required for DE BEV",
+      "operating_candidates": 37,
+      "output": "data/research/price_atlas/dach008/de_calculation_candidates.jsonl",
+      "ownership_blocker": "RESIDUAL_VALUE_REQUIRED",
+      "ownership_candidates": 0,
+      "price_ready": 43,
+      "technical_ready": 37,
+      "technically_blocked": 6
+    },
+    "operation": "OPERATION DACH-008-R4",
+    "read_only_ledger_head": "443fed8fe8f33d35cfe00a02967b704bb8eab41e"
+  },
+  "recovered_source_hashes": {
+    "bmw_i4_edrive35_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_edrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_m60_xdrive_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_xdrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "cupra_born_de_preisliste_2026_12_15": "79b5b7ad96eb0f7e5473b4eecdea1833137bddcabef90b846fff0e83906c4973",
+    "cupra_tavascan_de_preisliste_2026_10_02": "c722cb88551c26bced01030df53e676993e934b1a2710800e8a329fc16d39bc5",
+    "kia_ev3_de_preisliste_my2025_2025_05_21": "069f97dd249f175728faa1ccf57d33557a68c8776d92eb819224d34cf2dc777d",
+    "kia_niro_ev_de_preisliste_my2024_2024_02_05": "87f8835a3dc3e33cb7e15df8b947877ab1ccdeb7b26904f755dd9dc781e11d4e",
+    "nissan_leaf_de_preisliste_2026_11_03": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
+    "opel_corsa_my26_de": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+    "peugeot_308_308sw_preisliste_2026_12_01": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+    "skoda_elroq_de_preisliste_2025_08_18": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+    "skoda_elroq_de_preisliste_2026_10_15": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
+    "skoda_elroq_de_press_2024_12_20": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+    "skoda_enyaq_de_preisliste_2026_10_15": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
+    "skoda_enyaq_de_press_2025_01_09": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+    "skoda_enyaq_rs_de_press_2025_05_13": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+    "toyota_bz4x_de_preisliste_2026_08": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b"
+  },
+  "research": {
+    "as_of": "2026-12-16",
+    "manufacturers_processed": 37,
+    "network_blocked_manufacturer_names": [
+      "Abarth",
+      "Audi",
+      "BMW",
+      "Citroen",
+      "DS Automobiles",
+      "EXEED",
+      "Fiat",
+      "Ford",
+      "JAECOO",
+      "Jeep",
+      "KGM",
+      "Lancia",
+      "Leapmotor",
+      "MINI",
+      "Mercedes-Benz",
+      "Opel",
+      "Peugeot",
+      "Porsche",
+      "Rolls-Royce",
+      "Tesla"
+    ],
+    "network_blocked_manufacturers": 20,
+    "network_blocked_unresolved_rows": 104,
+    "new_official_documents_verified": 12,
+    "new_official_findings": 37,
+    "new_official_findings_manufacturers": [
+      "Cupra",
+      "Kia",
+      "Nissan",
+      "Skoda",
+      "Toyota"
+    ],
+    "official_documents_supporting_evidence_total": 15,
+    "r3_new_official_documents_verified": 4,
+    "r3_official_findings": 22,
+    "r4_new_official_documents_verified": 8,
+    "r4_official_findings": 15,
+    "reachable_manufacturers": 17,
+    "unresolved_after_r4": 177,
+    "unresolved_manufacturers": 37
+  },
+  "rows_total": 220,
+  "rows_unconfirmed": 177,
+  "rows_with_evidence": 43,
+  "sorted_by_config_id": true,
+  "targets_total": 220,
+  "unique_config_ids": 220,
+  "worklist": {
+    "count": 177,
+    "manufacturers": 37,
+    "model_family_groups": 85,
+    "priority_counts": {
+      "1": 20,
+      "2": 100,
+      "3": 6,
+      "4": 51
+    }
+  }
+}
