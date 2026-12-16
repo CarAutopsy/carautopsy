@@ -57,7 +57,7 @@ class Migration(Case):
     def test_at1_lossless_idempotent_and_verified(self):
         path = self.legacy()
         before = self.counts(path)
-        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [1, 2, 3, 4, 5, 6, 8])
         self.assertEqual(index_db.migrate(path), [])
         self.assertEqual(self.counts(path), before)
         conn = self.open(path)
@@ -113,6 +113,214 @@ class Migration(Case):
                 index_db.connect(path)
 
 
+ORIGINAL_0002_SHA256 = "32a4c2af6e4da8391c7b622738a760319247418741beb812c57c9b0decb67be1"
+
+
+class MigrationIntegrity(Case):
+    """Upgrade path: original 0002 keeps its checksum; additive 0008 adds strict dates."""
+
+    def migration_dir(self, versions):
+        target = self.tmp / ("migrations-" + "-".join(map(str, versions)))
+        target.mkdir(parents=True, exist_ok=True)
+        source = ROOT / "db" / "migrations"
+        for version in versions:
+            files = sorted(source.glob(f"{version:04d}_*.sql"))
+            self.assertEqual(len(files), 1, version)
+            (target / files[0].name).write_bytes(files[0].read_bytes())
+        return target
+
+    def migrate_with(self, versions, path):
+        with mock.patch.object(index_db, "MIGRATIONS", self.migration_dir(versions)):
+            return index_db.migrate(path)
+
+    def merge_base_db(self):
+        path = self.tmp / "mergebase.sqlite3"
+        self.assertEqual(self.migrate_with([2, 3, 4], path), [1, 2, 3, 4])
+        return path
+
+    def populate(self, path):
+        ca_id = index_db.mint(path)
+        conn = index_db.connect(path)
+        try:
+            config(conn, ca_id, "rwd")
+            conn.execute("INSERT INTO research_snapshots (snapshot_sha256, label, reviewed_by) VALUES (?, ?, ?)",
+                         ("5" * 64, "legacy snapshot", "reviewer"))
+            conn.execute("INSERT INTO snapshot_refs (snapshot_sha256, config_id, row_sha256, mapping_status, ca_id,"
+                         " rights_status) VALUES (?, 'legacy.1', ?, 'accepted', ?, 'open')",
+                         ("5" * 64, "6" * 64, ca_id))
+            offer(conn, ca_id, offer_label="legacy", valid_to="2026-12-31")
+            insert(conn, "source_assertions", ca_id=ca_id, field_name="dimensions.own_weight_kg",
+                   value_text="1800", status="approximate", confidence="official_manufacturer",
+                   source_url="https://example.test", rights_status="open", source_licence="CC0 1.0",
+                   is_selected=1, snapshot_sha256="5" * 64, config_id="legacy.1")
+            insert(conn, "source_assertions", ca_id=ca_id, field_name="energy.battery_usable_wh",
+                   value_text="60000", status="approximate", confidence="official_manufacturer",
+                   source_url="https://example.test", rights_status="open", source_licence="CC0 1.0",
+                   is_selected=0, artifact_ref="legacy/a.txt", artifact_sha256="a" * 64, edition="e1",
+                   locator="p1", measurement_basis="test", acceptance_receipt="r1")
+        finally:
+            conn.close()
+        return ca_id
+
+    def state(self, path):
+        conn = sqlite3.connect(path)
+        try:
+            tables = ("vehicle_config", "snapshot_refs", "research_snapshots", "market_offer",
+                      "source_assertions", "ca_issuance")
+            return {
+                "migrations": conn.execute("SELECT version, name, sha256, applied_utc FROM schema_migrations"
+                                           " ORDER BY version").fetchall(),
+                "objects": dict(conn.execute("SELECT name, sql FROM sqlite_master"
+                                             " WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%'")),
+                "rows": {name: conn.execute(f'SELECT * FROM "{name}" ORDER BY rowid').fetchall() for name in tables},
+            }
+        finally:
+            conn.close()
+
+    def triggers(self, conn):
+        return {name: " ".join(sql.split()) for name, sql in conn.execute(
+            "SELECT name, sql FROM sqlite_master WHERE type = 'trigger'"
+            " AND name IN ('trg_mo_dates_i', 'trg_mo_dates_u')")}
+
+    def test_original_0002_unchanged_and_merge_base_master_upgrades_losslessly(self):
+        self.assertEqual(index_db.checksum(ROOT / "db" / "migrations" / "0002_index_v2_1.sql"),
+                         ORIGINAL_0002_SHA256)
+        path = self.merge_base_db()
+        ca_id = self.populate(path)
+        before = self.state(path)
+        self.assertEqual([row[0] for row in before["migrations"]], [1, 2, 3, 4])
+        self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], path), [5, 6, 8])
+        after = self.state(path)
+        versions = [row[0] for row in after["migrations"]]
+        self.assertEqual(versions, [1, 2, 3, 4, 5, 6, 8])
+        self.assertEqual(after["migrations"][1], before["migrations"][1])  # 0002 untouched and not reapplied
+        self.assertEqual(index_db.checksum(self.migration_dir([2]) / "0002_index_v2_1.sql"), ORIGINAL_0002_SHA256)
+        for name, rows in before["rows"].items():
+            self.assertEqual(after["rows"][name], rows, name)
+        self.assertEqual([tuple(row[:3]) for row in after["rows"]["ca_issuance"]], [(1, ca_id, "minted")])
+        for name, sql in before["objects"].items():
+            if name in ("trg_mo_dates_i", "trg_mo_dates_u"):
+                continue
+            self.assertEqual(after["objects"].get(name), sql, name)
+        second = self.state(path)
+        self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], path), [])
+        self.assertEqual(self.state(path), second)
+        conn = sqlite3.connect(path)
+        try:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+        finally:
+            conn.close()
+
+    def behaviour(self, path):
+        ca_id = index_db.mint(path)
+        conn = index_db.connect(path)
+        results = {}
+        cases = (("valid_ordinary", {"valid_from": "2026-12-11"}, True),
+                 ("valid_leap_day", {"valid_from": "2024-02-29"}, True),
+                 ("invalid_leap_day", {"valid_from": "2025-02-29"}, False),
+                 ("feb_30", {"valid_from": "2026-02-30"}, False),
+                 ("apr_31", {"valid_from": "2026-04-31"}, False),
+                 ("month_00", {"valid_from": "2026-00-10"}, False),
+                 ("month_13", {"valid_from": "2026-13-10"}, False),
+                 ("day_00", {"valid_from": "2026-01-00"}, False),
+                 ("invalid_text", {"valid_from": "not-a-date"}, False),
+                 ("valid_observed", {"observed_at": "2026-12-11"}, True),
+                 ("invalid_observed", {"observed_at": "2025-02-29"}, False),
+                 ("valid_window", {"valid_from": "2026-01-01", "valid_to": "2026-12-31"}, True),
+                 ("invalid_window", {"valid_from": "2026-01-01", "valid_to": "2026-02-30"}, False),
+                 ("inverted_window", {"valid_from": "2026-12-31", "valid_to": "2026-01-01"}, False),
+                 ("null_valid_to", {"valid_to": None}, True),
+                 ("null_observed", {"observed_at": None}, True))
+        try:
+            config(conn, ca_id, "behaviour")
+            for name, change, expected in cases:
+                values = {"valid_from": "2026-01-01", **change}
+                try:
+                    offer(conn, ca_id, offer_label=name, **values)
+                    inserted = True
+                except REFUSED:
+                    inserted = False
+                results[("insert", name)] = (inserted, expected)
+                label = "upd-" + name
+                insert(conn, "market_offer", ca_id=ca_id, market="AT", offer_label=label, currency="EUR",
+                       list_price_gross_minor=4000000, price_tier="approximate", valid_from="2026-01-01",
+                       valid_to="2026-12-31", source_url="https://example.test", source_licence="CC0 1.0",
+                       rights_status="open", tco_ready=1)
+                columns = ", ".join(f"{key} = ?" for key in change)
+                try:
+                    conn.execute(f"UPDATE market_offer SET {columns} WHERE ca_id = ? AND offer_label = ?",
+                                 (*change.values(), ca_id, label))
+                    updated = True
+                except REFUSED:
+                    updated = False
+                results[("update", name)] = (updated, expected)
+                if not updated:
+                    row = conn.execute("SELECT valid_from, valid_to, observed_at FROM market_offer"
+                                       " WHERE ca_id = ? AND offer_label = ?", (ca_id, label)).fetchone()
+                    self.assertEqual(tuple(row), ("2026-01-01", "2026-12-31", None), name)
+            try:
+                offer(conn, ca_id, offer_label="missing-mandatory", valid_from=None)
+                missing_rejected = False
+            except REFUSED:
+                missing_rejected = True
+            results["missing_mandatory_date"] = (missing_rejected, True)
+            return results
+        finally:
+            conn.close()
+
+    def test_upgraded_and_fresh_databases_enforce_the_same_strict_triggers(self):
+        upgraded = self.merge_base_db()
+        self.populate(upgraded)
+        self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], upgraded), [5, 6, 8])
+        fresh = self.tmp / "fresh.sqlite3"
+        self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], fresh), [1, 2, 3, 4, 5, 6, 8])
+        up_conn, fresh_conn = index_db.connect(upgraded), index_db.connect(fresh)
+        try:
+            self.assertEqual(self.triggers(up_conn), self.triggers(fresh_conn))
+            self.assertEqual(set(self.triggers(fresh_conn)), {"trg_mo_dates_i", "trg_mo_dates_u"})
+        finally:
+            up_conn.close()
+            fresh_conn.close()
+        self.assertEqual(self.behaviour(upgraded), self.behaviour(fresh))
+
+    def test_downstream_0007_applies_after_0008_gap(self):
+        path = self.tmp / "gap.sqlite3"
+        self.assertEqual(self.migrate_with([2, 3, 4, 5, 6, 8], path), [1, 2, 3, 4, 5, 6, 8])
+        ca_id = complete(path, "rwd")
+        target = self.migration_dir([2, 3, 4, 5, 6, 8])
+        actual = ROOT / "db" / "migrations" / "0007_fingerprint_ca_issuance.sql"
+        if actual.exists():
+            (target / actual.name).write_bytes(actual.read_bytes())
+            expected_table = "ca_identity_bindings"
+        else:
+            (target / "0007_gap_probe.sql").write_text(
+                "CREATE TABLE downstream_0007_probe (id INTEGER PRIMARY KEY);\n", encoding="utf-8")
+            expected_table = "downstream_0007_probe"
+        with mock.patch.object(index_db, "MIGRATIONS", target):
+            self.assertEqual(index_db.migrate(path), [7])
+        conn = sqlite3.connect(path)
+        try:
+            self.assertIsNotNone(conn.execute("SELECT 1 FROM sqlite_master WHERE name = ?",
+                                              (expected_table,)).fetchone())
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(conn.execute("PRAGMA foreign_key_check").fetchall(), [])
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM vehicle_config WHERE ca_id = ?",
+                                          (ca_id,)).fetchone()[0], 1)
+        finally:
+            conn.close()
+
+    def test_unrelated_historical_migration_checksum_mismatch_is_rejected(self):
+        path = self.tmp / "tamper.sqlite3"
+        self.migrate_with([2, 3, 4, 5, 6, 8], path)
+        conn = sqlite3.connect(path)
+        conn.execute("UPDATE schema_migrations SET sha256 = ? WHERE version = 3", ("0" * 64,))
+        conn.commit()
+        conn.close()
+        with self.assertRaisesRegex(index_db.MasterError, "applied migration 3"):
+            self.migrate_with([2, 3, 4, 5, 6, 8], path)
+
+
 class UnknownStart(Case):
     """0003 (M5): controlled rebuild so a production start may be unknown."""
 
@@ -147,7 +355,7 @@ class UnknownStart(Case):
     def test_every_row_reference_and_history_entry_survives(self):
         path, active = self.before_0003()
         objects, rows, history = self.dump(path)
-        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6, 8])
         after_objects, after_rows, after_history = self.dump(path)
         self.assertLessEqual(set(objects), set(after_objects))
         for table, values in rows.items():  # 0004 only appends defaulted columns
@@ -204,7 +412,7 @@ class UnknownStart(Case):
         objects, rows, history = self.dump(path)
         self.assertEqual((objects, history), (state[0], state[2]))
         self.assertEqual(rows["vehicle_config"], state[1]["vehicle_config"])
-        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6])
+        self.assertEqual(index_db.migrate(path), [3, 4, 5, 6, 8])
         self.assertNotEqual(index_db.mint(path), issued)
 
 
@@ -380,10 +588,15 @@ class Data(Case):
         self.refused(conn, "DELETE FROM generations")
 
     def test_only_a_stated_current_window_is_orderable(self):
-        base = dict(valid_from_basis="stated", availability="orderable", valid_from="2026-01-01", valid_to="2026-12-31")
+        base = dict(offer_kind="list_cash", currency="EUR", observed_at=None,
+                    valid_from_basis="stated", availability="orderable",
+                    valid_from="2026-01-01", valid_to="2026-12-31")
         self.assertTrue(index_db.confirmed_orderable(base, AS_OF))
         for change in (dict(valid_to=None), dict(valid_from_basis="observation_date"),
-                       dict(availability="unknown"), dict(valid_to="2026-01-31")):
+                       dict(availability="unknown"), dict(valid_to="2026-01-31"),
+                       dict(offer_kind="financing_linked"), dict(currency="USD"),
+                       dict(observed_at="2027-01-01"), dict(observed_at="2026-02-30"),
+                       dict(valid_from="2026-02-30")):
             self.assertFalse(index_db.confirmed_orderable({**base, **change}, AS_OF), change)
 
 
