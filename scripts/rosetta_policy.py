@@ -552,8 +552,11 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         strict_blocking_reasons = list(blocking_reasons)
         # effective_blocking_reasons: after month precision approval
         effective_blocking_reasons = list(blocking_reasons)
-        if month_accepted and "price_effective_date_incomplete" in effective_blocking_reasons:
-            effective_blocking_reasons = [b for b in effective_blocking_reasons if b != "price_effective_date_incomplete"]
+        if month_accepted:
+            effective_blocking_reasons = [
+                b for b in effective_blocking_reasons
+                if b.partition(":")[0] != "price_effective_date_incomplete"
+            ]
         if future_hold and "future_dated_hold" not in effective_blocking_reasons:
             effective_blocking_reasons.append("future_dated_hold")
 
@@ -670,7 +673,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
             receipt += "REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16\n\n"
             receipt += "OUTPUT_SHA256:\ndach007_readiness_projection.json: %s\npolicy_reconciliation.json: %s\nconfiguration_readiness.jsonl: %s\nunresolved_fields.jsonl: %s\n\n" % (proj_sha, recon_sha, cfg_sha, unres_sha)
             receipt += "PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.\n\n"
-            receipt += "BLOCKERS: (1) Inventory hash mismatch (pre-existing). (2) OpenCode 2 (DACH-008) not yet delivered.\n\n"
+            receipt += "BLOCKERS: (1) Inventory hash mismatch (pre-existing, LF-normalized hash matches).\n\n"
             (out_dir / "execution_receipt.md").write_text(receipt, encoding="utf-8", newline="\n")
 
     return {

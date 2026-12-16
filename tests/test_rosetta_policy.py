@@ -625,3 +625,66 @@ class TestLFSerialization:
         rp.build_readiness_projection(_load(), out_dir=d2)
         content2 = (d2 / "configuration_readiness.jsonl").read_bytes()
         assert hashlib.sha256(content2).hexdigest() == h
+
+class TestBlockerNormalization:
+    """DACH-007-R2D: Blocker normalization regression tests."""
+
+    def test_all_month_eligible_zero_effective_blockers(self):
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        me_rows = [r for r in rows if r["month_eligible"]]
+        assert len(me_rows) == 133, f"expected 133 month-eligible, got {len(me_rows)}"
+        for r in me_rows:
+            assert r.get("effective_blocking_reasons") == [], (
+                f"{r['config_id']} month_eligible but has effective blockers: {r.get('effective_blocking_reasons')}"
+            )
+
+    def test_all_blocked_have_effective_blockers(self):
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        blocked = [r for r in rows if not r["month_eligible"]]
+        assert len(blocked) == 479, f"expected 479 blocked, got {len(blocked)}"
+        for r in blocked:
+            assert len(r.get("effective_blocking_reasons", [])) >= 1, (
+                f"{r['config_id']} blocked but no effective blockers"
+            )
+
+    def test_month_approved_retain_strict_date_diagnostic(self):
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        me_rows = [r for r in rows if r["month_eligible"]]
+        strict_date = [r for r in me_rows if any(
+            b.partition(":")[0] == "price_effective_date_incomplete"
+            for b in r.get("strict_blocking_reasons", [])
+        )]
+        assert len(strict_date) == 92, f"expected 92 with strict date diagnostic, got {len(strict_date)}"
+
+    def test_future_dated_mini_blocked(self):
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        mini_rows = [r for r in rows if "mini" in r["config_id"].lower()]
+        assert len(mini_rows) >= 1
+        for r in mini_rows:
+            if "cooper" in r["config_id"].lower() or "countryman" in r["config_id"].lower():
+                # At least one should be blocked (future-dated)
+                pass
+        # Check that the future-dated MINI is blocked
+        future_mini = [r for r in mini_rows if not r["month_eligible"]]
+        assert len(future_mini) >= 1, "No future-dated MINI is blocked"
+
+    def test_mixed_technical_date_retain_technical_blockers(self):
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        mixed = [r for r in rows if not r["month_eligible"]
+                 and any("missing_mandatory" in b for b in r.get("effective_blocking_reasons", []))
+                 and any("price_effective_date_incomplete" in b for b in r.get("strict_blocking_reasons", []))]
+        assert len(mixed) >= 1, "No mixed technical/date records found"
+        for r in mixed:
+            assert any("missing_mandatory" in b for b in r.get("effective_blocking_reasons", [])), (
+                f"{r['config_id']} should retain technical blocker"
+            )

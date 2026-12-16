@@ -21,12 +21,12 @@ Future hold: ca.786af1606d79
 REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16
 
 OUTPUT_SHA256:
-dach007_readiness_projection.json: 81be3a23238eb74806b8339fdafce9ce13e20382a2a76c35096f9751d2bc3916
-policy_reconciliation.json: f69d2ab8e2f6bef1996926e9bd7ae21ebf5941b5fe1cdbc41003b56b38e107fa
-configuration_readiness.jsonl: 81be5541a6cedd74497b9870950bb177479e7a0d637f6ded793fec6d741a312a
+dach007_readiness_projection.json: 53a8bb84942645c92db8120b606ca0063c2b2bf023844cca47f0c5b34def0ccb
+policy_reconciliation.json: 4655f135d3f9d508f5bce4b80661e940ad028bb10fc1cb92de3309ea3e4dd9aa
+configuration_readiness.jsonl: 51fc68a6bbf4254abb7f4707c09ad34fb770da2538bb6a0b3786a0e52652e259
 unresolved_fields.jsonl: 6a98abecc5e94be4eeefc723668b74312a3feb575d3860987d76b927a2cbbcc3
 
 PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.
 
-BLOCKERS: (1) Inventory hash mismatch (pre-existing). (2) OpenCode 2 (DACH-008) not yet delivered.
+BLOCKERS: (1) Inventory hash mismatch (pre-existing, LF-normalized hash matches).
 
