@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -265,8 +265,11 @@ test("renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping
 });
 
 test("preview page wires comparator, checkboxes, hash script without starting a server", async () => {
+  // Publication firewall: the panel renders PUBLIC_ONLY scenarios only (13 of the 20 committed).
+  const publicExpanded = expandedScenarios.filter(s => s.visibility === "PUBLIC_ONLY");
+  assert.equal(publicExpanded.length, 13);
   const panel = renderTcoScenariosPanel(expandedScenarios, true);
-  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, 20);
+  assert.equal((panel.match(/cmp-toggle/g) ?? []).length, publicExpanded.length);
   assert.ok(panel.includes(`data-config-id="${r5Expanded.config_id}"`));
   assert.ok(panel.includes(`data-scenario-key="${r5Expanded.config_id}::AT"`));
   assert.ok(panel.includes('id="tco-market-filter"'));
@@ -292,7 +295,8 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 20);
+  assert.equal(JSON.parse(jsonBlock).length, publicExpanded.length);
+  assert.ok(JSON.parse(jsonBlock).every(s => s.visibility === "PUBLIC_ONLY"));
 });
 
 test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
@@ -327,12 +331,24 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     for (const fname of ["consolidated_vehicle_inventory.json", "tco_readiness_matrix.json", "ev_tco_scenarios_10.json"]) {
       await copyFile(path.join(ROOT, "data", "inventory", fname), path.join(invDir, fname));
     }
+    // Publication firewall: the committed fallback scenarios carry no visibility
+    // metadata, so the public export fail-closes to zero exported scenarios.
     const fallbackData = await loadInventory(tmpDir);
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 10);
-    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    assert.equal(fallbackData.tcoScenarios.length, 0);
+    assert.equal(fallbackData.counts.tco_scenario_count, 0);
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(!html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    // Explicit owner-internal opt-in (with matching artifact scope) keeps all ten
+    // locally reviewable: visibility filtering is lifted, nothing is dropped.
+    const invDoc = JSON.parse(await readFile(path.join(invDir, "consolidated_vehicle_inventory.json"), "utf8"));
+    invDoc.scope = "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
+    await writeFile(path.join(invDir, "consolidated_vehicle_inventory.json"), JSON.stringify(invDoc), "utf8");
+    const ownerData = await loadInventory(tmpDir, { allowOwnerInternal: true });
+    assert.equal(ownerData.ownerInternal, true);
+    assert.equal(ownerData.tcoScenarioSource, "fallback_10");
+    assert.equal(ownerData.tcoScenarios.length, 10);
+    assert.equal(ownerData.counts.tco_scenario_count, 10);
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }
