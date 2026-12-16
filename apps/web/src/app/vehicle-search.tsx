@@ -2,7 +2,7 @@
 // Keyword search over every configuration: make, model, variant, generation and
 // model year. Each word typed must match somewhere; spaces, hyphens and dots
 // are ignored, so "model3", "model 3" and "e-5"/"e5" all match.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 export type Searchable = { inventory_config_id: string; make: string; model: string; variant: string | null; generation?: string | null; model_year: number | null; model_year_from?: number | null; model_year_to?: number | null; in_master: boolean };
 
@@ -33,10 +33,20 @@ export function searchConfigs<T extends Searchable>(items: T[], query: string, l
 export function VehicleSearch<T extends Searchable>({ items, onPick }: { items: T[]; onPick: (item: T) => void }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // A click or tap anywhere outside the search closes the results (the typed text stays).
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | TouchEvent) => { if (!rootRef.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("touchstart", close);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("touchstart", close); };
+  }, [open]);
   const hits = useMemo(() => searchConfigs(items, q), [items, q]);
-  const pick = (item: T) => { onPick(item); setQ(""); setActive(0); };
+  const pick = (item: T) => { onPick(item); setQ(""); setActive(0); setOpen(false); };
   return (
-    <div className="vehicle-search" data-testid="vehicle-search">
+    <div className="vehicle-search" data-testid="vehicle-search" ref={rootRef}>
       <input
         type="search"
         name="vehicle_search"
@@ -45,15 +55,17 @@ export function VehicleSearch<T extends Searchable>({ items, onPick }: { items: 
         aria-controls="vehicle-search-results"
         autoComplete="off"
         value={q}
-        onChange={(e) => { setQ(e.target.value); setActive(0); }}
+        onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); }}
+        onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, hits.length - 1)); }
           else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
           else if (e.key === "Enter") { e.preventDefault(); if (hits[active]) pick(hits[active]); }
-          else if (e.key === "Escape") setQ("");
+          else if (e.key === "Escape") setOpen(false);
+          else if (e.key === "Tab") setOpen(false);
         }}
       />
-      {q.trim() && (
+      {open && q.trim() && (
         <ul id="vehicle-search-results" className="vehicle-search-results">
           {hits.length ? hits.map((h, i) => (
             <li key={h.inventory_config_id}>
