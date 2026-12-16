@@ -51,7 +51,7 @@
       "variant": "Style 79 kWh",
       "powertrain": "BEV",
       "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 18.0,
       "consumption_basis": "real_world",
       "list_price_eur": 48490.0,
@@ -79,7 +79,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:volkswagen.id3.neo.79-style.json"
+        "catalog:volkswagen.id3.neo.79-style.json",
+        "R-INT-068:VW_OPEL_DE_PRICES"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },

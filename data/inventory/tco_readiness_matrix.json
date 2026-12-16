@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 983,
-    "TCO_READY_AT": 6,
-    "TCO_READY_AT_AND_DE": 12,
-    "TCO_READY_DE": 118
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 982,
+    "TCO_READY_AT": 5,
+    "TCO_READY_AT_AND_DE": 13,
+    "TCO_READY_DE": 119
   },
   "tco_ready_by_powertrain": {
-    "BEV": 131,
+    "BEV": 132,
     "HEV": 4,
     "ICE": 1
   },
@@ -24569,14 +24569,12 @@
       "variant": "Style 79 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": true,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
@@ -24656,7 +24654,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24667,18 +24664,15 @@
       "variant": "ID.3 Neo Trend",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
@@ -24698,7 +24692,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24720,7 +24713,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24879,7 +24871,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24895,13 +24886,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24917,13 +24906,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24939,13 +24926,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24961,13 +24946,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -24983,13 +24966,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
