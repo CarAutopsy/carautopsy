@@ -110457,12 +110457,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2370.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-20",
         "wltp_consumption_kwh_100km": "195:NX-195-20",
-        "wltp_range_km": "195:NX-195-20"
+        "wltp_range_km": "195:NX-195-20",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110482,18 +110483,27 @@
           "value": 400.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-20"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2370.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-20"
+        "195:NX-195-20",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -110528,12 +110538,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2270.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-19",
         "wltp_consumption_kwh_100km": "195:NX-195-19",
-        "wltp_range_km": "195:NX-195-19"
+        "wltp_range_km": "195:NX-195-19",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110553,18 +110564,27 @@
           "value": 440.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-19"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2270.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-19"
+        "195:NX-195-19",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -110599,12 +110619,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2258.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-18",
         "wltp_consumption_kwh_100km": "195:NX-195-18",
-        "wltp_range_km": "195:NX-195-18"
+        "wltp_range_km": "195:NX-195-18",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110624,18 +110645,27 @@
           "value": 420.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-18"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2258.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "195:NX-195-18"
+        "195:NX-195-18",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -110670,12 +110700,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2205.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-16",
         "wltp_consumption_kwh_100km": "195:NX-195-16",
-        "wltp_range_km": "195:NX-195-16"
+        "wltp_range_km": "195:NX-195-16",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110713,6 +110744,12 @@
           "value": 420.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-17"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2205.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [
@@ -110741,13 +110778,16 @@
       "market_observations": [],
       "provenance": [
         "195:NX-195-16",
-        "195:NX-195-17"
+        "195:NX-195-17",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -110872,13 +110912,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2880.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "197:G13-LS-009",
         "battery_unspecified_kwh": "197:G13-LS-009",
         "wltp_consumption_kwh_100km": "197:G13-LS-009",
-        "wltp_range_km": "197:G13-LS-009"
+        "wltp_range_km": "197:G13-LS-009",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110904,6 +110945,12 @@
           "value": 540.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "197:G13-LS-009"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2880.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -110918,16 +110965,33 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 60900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://media.smart.com/en-INT/260949-made-to-stand-out-world-premiere-of-the-smart-5-brabus/",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026",
+          "note": "smart Newsroom DE: smart #5 BRABUS €60,900.",
+          "source_ids": [
+            "R-INT-038:SMART_EUROPE_SPECS_2026"
+          ]
         }
       ],
       "provenance": [
-        "197:G13-LS-009"
+        "197:G13-LS-009",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -110962,13 +111026,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2760.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "197:G13-LS-007",
         "battery_unspecified_kwh": "197:G13-LS-007",
         "wltp_consumption_kwh_100km": "197:G13-LS-007",
-        "wltp_range_km": "197:G13-LS-007"
+        "wltp_range_km": "197:G13-LS-007",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -110994,6 +111059,12 @@
           "value": 590.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "197:G13-LS-007"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2760.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -111011,13 +111082,16 @@
         }
       ],
       "provenance": [
-        "197:G13-LS-007"
+        "197:G13-LS-007",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -111052,13 +111126,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2700.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "197:G13-LS-005",
         "battery_unspecified_kwh": "197:G13-LS-005",
         "wltp_consumption_kwh_100km": "197:G13-LS-005",
-        "wltp_range_km": "197:G13-LS-005"
+        "wltp_range_km": "197:G13-LS-005",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -111090,6 +111165,12 @@
           "value": 18.4,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "197:G13-LS-006"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2700.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [
@@ -111127,13 +111208,16 @@
       ],
       "provenance": [
         "197:G13-LS-005",
-        "197:G13-LS-006"
+        "197:G13-LS-006",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -111168,13 +111252,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2845.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "197:G13-LS-008",
         "battery_unspecified_kwh": "197:G13-LS-008",
         "wltp_consumption_kwh_100km": "197:G13-LS-008",
-        "wltp_range_km": "197:G13-LS-008"
+        "wltp_range_km": "197:G13-LS-008",
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -111200,6 +111285,12 @@
           "value": 540.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "197:G13-LS-008"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2845.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -111217,13 +111308,16 @@
         }
       ],
       "provenance": [
-        "197:G13-LS-008"
+        "197:G13-LS-008",
+        "R-INT-038:SMART_EUROPE_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_038"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,

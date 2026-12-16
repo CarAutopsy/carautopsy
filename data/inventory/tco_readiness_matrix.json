@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1025,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1024,
     "TCO_READY_AT": 9,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 81
+    "TCO_READY_DE": 82
   },
   "tco_ready_by_powertrain": {
-    "BEV": 89,
+    "BEV": 90,
     "HEV": 4,
     "ICE": 1
   },
@@ -27333,12 +27333,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27355,12 +27353,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27377,12 +27373,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27399,12 +27393,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27435,19 +27427,15 @@
       "variant": "BRABUS",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.5.premium.rwd.my2026.bev",
@@ -27462,12 +27450,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27483,12 +27469,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -27504,12 +27488,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
