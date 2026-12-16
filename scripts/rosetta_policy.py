@@ -20,6 +20,48 @@ def _full_iso_date(value):
     import re
     return re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")) is not None
 
+def _valid_month_date(value):
+    import re
+    if not re.fullmatch(r"\d{4}-\d{2}", str(value or "")):
+        return False
+    try:
+        y, m = int(value[:4]), int(value[5:7])
+        return 1 <= m <= 12 and y >= 1
+    except (ValueError, TypeError):
+        return False
+
+def _valid_day_date(value):
+    import re
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")):
+        return False
+    try:
+        from datetime import date
+        y, m, d = int(value[:4]), int(value[5:7]), int(value[8:10])
+        date(y, m, d)
+        return True
+    except (ValueError, TypeError):
+        return False
+
+def _validate_evidence_date(ev):
+    # Returns (valid, precision) where precision is MONTH, DAY, or UNKNOWN
+    date_precision = ev.get("date_precision")
+    app_date = ev.get("applicable_date")
+    eff_date = ev.get("effective_date")
+    # Use effective_date if applicable_date is None
+    date_val = app_date if app_date is not None else eff_date
+    if date_val is None:
+        return True, "UNKNOWN"
+    if date_precision == "MONTH" or (date_precision is None and len(str(date_val)) == 7):
+        return _valid_month_date(date_val), "MONTH"
+    if date_precision == "DAY" or (date_precision is None and len(str(date_val)) == 10):
+        return _valid_day_date(date_val), "DAY"
+    # Try both
+    if _valid_day_date(date_val):
+        return True, "DAY"
+    if _valid_month_date(date_val):
+        return True, "MONTH"
+    return False, None
+
 # DACH technical requirements (from price_atlas.py)
 DACH_TECHNICAL_REQUIREMENTS = {
     "AT": ("performance.electric_motor_continuous_power_w", "dimensions.own_weight_kg",
@@ -34,9 +76,35 @@ DACH_INVENTORY_SOURCES = {
 }
 
 
+PHYSICAL_CONSTRAINTS = {
+    "performance.electric_motor_continuous_power_w": {"min": 0, "max": 1000000},
+    "dimensions.own_weight_kg": {"min": 1, "max": 100000},
+    "dimensions.max_permissible_mass_kg": {"min": 1, "max": 100000},
+    "energy.consumption_wh_km": {"min": 0, "max": 10000},
+}
+
 def _has_spec(specs, path):
     keys = DACH_INVENTORY_SOURCES[path]
-    return any(specs.get(key) is not None for key in keys)
+    for key in keys:
+        val = specs.get(key)
+        if val is None:
+            continue
+        # Reject booleans (bool is subclass of int in Python)
+        if isinstance(val, bool):
+            continue
+        # Validate numeric
+        res = validate_numeric_input(val, key)
+        if not res.get("valid"):
+            continue
+        num = res["value"]
+        # Physical constraints
+        c = PHYSICAL_CONSTRAINTS.get(path, {})
+        if "min" in c and num < c["min"]:
+            continue
+        if "max" in c and num > c["max"]:
+            continue
+        return True
+    return False
 
 # ---------------------------------------------------------------------------
 # Policy 1 & 2: month_policy
@@ -221,9 +289,13 @@ def validate_availability_jsonl(records, known_pairs=None, data=None):
             src_market = ev.get("market") or ev.get("source_market")
             if src_market is not None and src_market != "DE":
                 errors.append("row %d: evidence source market must be DE, got %s" % (i, src_market))
-            app_date = ev.get("applicable_date") or ev.get("effective_date")
-            if app_date is not None and not iso_date_re.fullmatch(str(app_date)):
-                errors.append("row %d: invalid applicable/effective date %s" % (i, app_date))
+            app_date = ev.get("applicable_date")
+            eff_date = ev.get("effective_date")
+            date_val = app_date if app_date is not None else eff_date
+            if date_val is not None:
+                valid, prec = _validate_evidence_date(ev)
+                if not valid:
+                    errors.append("row %d: invalid applicable/effective date %s" % (i, date_val))
         cid = rec.get("config_id")
         if cid in seen_config_market:
             errors.append("row %d: duplicate config_id+market %s" % (i, cid))
@@ -400,7 +472,18 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         missing_fields = [path for path in DACH_TECHNICAL_REQUIREMENTS[market] if not _has_spec(specs, path)]
 
         verified_source = pair.get("price_classification") == "VERIFIED_LOCAL_PRICE"
-        price_ready = verified_source and _full_iso_date(pair.get("price_effective_date"))
+        raw_date = pair.get("price_effective_date")
+        # Apply as-of check to full ISO dates
+        full_date_future = False
+        if _full_iso_date(raw_date):
+            try:
+                from datetime import date as _d
+                y, m, dd = int(raw_date[:4]), int(raw_date[5:7]), int(raw_date[8:10])
+                if _d(y, m, dd) > as_of:
+                    full_date_future = True
+            except (ValueError, TypeError):
+                pass
+        price_ready = verified_source and _full_iso_date(raw_date) and not full_date_future
         identity_ambiguous = bool(pair.get("identity_ambiguous"))
         conflict_observations = bool(pair.get("conflict_observations"))
 
@@ -453,7 +536,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
 
         # month_eligible: requires accepted month AND technical readiness AND verified source
         # AND no identity ambiguity AND no unresolved conflicts AND no future hold
-        has_accepted_date = month_accepted or _full_iso_date(pair.get("price_effective_date"))
+        has_accepted_date = month_accepted or (_full_iso_date(pair.get("price_effective_date")) and not full_date_future)
         month_eligible = (has_accepted_date
                           and not other_br
                           and len(missing_fields) == 0
@@ -464,6 +547,15 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
 
         if rec and rec.get("future_dated_hold"):
             future_hold = True
+
+        # strict_blocking_reasons: original blockers (exact-day required)
+        strict_blocking_reasons = list(blocking_reasons)
+        # effective_blocking_reasons: after month precision approval
+        effective_blocking_reasons = list(blocking_reasons)
+        if month_accepted and "price_effective_date_incomplete" in effective_blocking_reasons:
+            effective_blocking_reasons = [b for b in effective_blocking_reasons if b != "price_effective_date_incomplete"]
+        if future_hold and "future_dated_hold" not in effective_blocking_reasons:
+            effective_blocking_reasons.append("future_dated_hold")
 
         row = {
             "ca_id": ca_id,
@@ -476,6 +568,8 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
             "future_hold": future_hold,
             "missing_fields": missing_fields,
             "blocking_reasons": blocking_reasons,
+            "strict_blocking_reasons": strict_blocking_reasons,
+            "effective_blocking_reasons": effective_blocking_reasons,
         }
         rows.append(row)
 
@@ -487,7 +581,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         out_dir.mkdir(parents=True, exist_ok=True)
     rows_sorted = sorted(rows, key=lambda x: (x["config_id"], x["market"]))
     if write_files:
-        with open(out_dir / "configuration_readiness.jsonl", "w", encoding="utf-8") as f:
+        with open(out_dir / "configuration_readiness.jsonl", "w", encoding="utf-8", newline="\n") as f:
             for row in rows_sorted:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -547,7 +641,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         "_rows": rows,
     }
     if write_files:
-        (out_dir / "policy_reconciliation.json").write_text(json.dumps(recon, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (out_dir / "policy_reconciliation.json").write_text(json.dumps(recon, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     # unresolved_fields.jsonl
     unresolved = []
@@ -561,11 +655,12 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
                 unresolved.append({"ca_id": row["ca_id"], "config_id": row["config_id"], "market": row["market"], "blocker": br})
     unresolved.sort(key=lambda x: x["config_id"])
     if write_files:
-        (out_dir / "unresolved_fields.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in unresolved), encoding="utf-8")
+        (out_dir / "unresolved_fields.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in unresolved), encoding="utf-8", newline="\n")
 
     # execution_receipt.md
     if write_files:
-            proj_sha = __import__("hashlib").sha256((out_dir / "dach007_readiness_projection.json").read_bytes()).hexdigest()
+            _proj_path = out_dir / "dach007_readiness_projection.json"
+            proj_sha = __import__("hashlib").sha256(_proj_path.read_bytes()).hexdigest() if _proj_path.exists() else "n/a"
             recon_sha = __import__("hashlib").sha256((out_dir / "policy_reconciliation.json").read_bytes()).hexdigest()
             cfg_sha = __import__("hashlib").sha256((out_dir / "configuration_readiness.jsonl").read_bytes()).hexdigest()
             unres_sha = __import__("hashlib").sha256((out_dir / "unresolved_fields.jsonl").read_bytes()).hexdigest()
@@ -576,7 +671,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
             receipt += "OUTPUT_SHA256:\ndach007_readiness_projection.json: %s\npolicy_reconciliation.json: %s\nconfiguration_readiness.jsonl: %s\nunresolved_fields.jsonl: %s\n\n" % (proj_sha, recon_sha, cfg_sha, unres_sha)
             receipt += "PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.\n\n"
             receipt += "BLOCKERS: (1) Inventory hash mismatch (pre-existing). (2) OpenCode 2 (DACH-008) not yet delivered.\n\n"
-            (out_dir / "execution_receipt.md").write_text(receipt, encoding="utf-8")
+            (out_dir / "execution_receipt.md").write_text(receipt, encoding="utf-8", newline="\n")
 
     return {
         "schema_version": "dach007-readiness-projection-v1",
@@ -709,7 +804,7 @@ def main(argv=None):
     args.out_dir.mkdir(parents=True, exist_ok=True)
     projection = build_readiness_projection(data, as_of, out_dir=args.out_dir)
     (args.out_dir / "dach007_readiness_projection.json").write_text(
-        json.dumps(projection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        json.dumps(projection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(projection["counts"], indent=2))
     print(json.dumps(projection["strict"], indent=2))
     print(json.dumps(projection["month_eligible"], indent=2))

@@ -21,10 +21,10 @@ Future hold: ca.786af1606d79
 REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16
 
 OUTPUT_SHA256:
-dach007_readiness_projection.json: 97fffd93423fd530035f1601f5a3cdf02768e573da9eac0a2671d283a478f208
-policy_reconciliation.json: 71ff10852350d828e470c03b51a11171957a0c991ade8b22a63038dbf781036d
-configuration_readiness.jsonl: cfa5a10af8a3c8ee023eda9fff81d2be78903a00b770724f0a0ed542d7a5d21c
-unresolved_fields.jsonl: 5f0bcf46ffcd88bc876bfbba195c88848c7801ef45394dac32927ed6e3454d77
+dach007_readiness_projection.json: 81be3a23238eb74806b8339fdafce9ce13e20382a2a76c35096f9751d2bc3916
+policy_reconciliation.json: f69d2ab8e2f6bef1996926e9bd7ae21ebf5941b5fe1cdbc41003b56b38e107fa
+configuration_readiness.jsonl: 81be5541a6cedd74497b9870950bb177479e7a0d637f6ded793fec6d741a312a
+unresolved_fields.jsonl: 6a98abecc5e94be4eeefc723668b74312a3feb575d3860987d76b927a2cbbcc3
 
 PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.
 

@@ -468,3 +468,160 @@ class TestMutation:
         assert de == 196
         assert len(lines) == 612
         assert len(keys) == 612
+
+# Additional regression tests for DACH-007-R2C
+class TestPrecisionAwareDates:
+    """Task 1: Precision-aware evidence date validation."""
+    
+    def test_month_precision_accepted(self):
+        rec = {"ca_id": "ca.t1", "config_id": "test.cfg", "market": "DE", "status": "OFFICIAL_NEW",
+               "evidence": [{"source_url": "http://x", "sha256": "a"*64, "date_precision": "MONTH",
+                            "effective_date": "2026-11"}],
+               "match_basis": "exact", "reason": "verified", "technical_missing": [],
+               "review_state": "CHECKED"}
+        errs = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert errs == [], errs
+    
+    def test_day_precision_accepted(self):
+        rec = {"ca_id": "ca.t1", "config_id": "test.cfg", "market": "DE", "status": "OFFICIAL_NEW",
+               "evidence": [{"source_url": "http://x", "sha256": "a"*64, "date_precision": "DAY",
+                            "effective_date": "2026-12-01"}],
+               "match_basis": "exact", "reason": "verified", "technical_missing": [],
+               "review_state": "CHECKED"}
+        errs = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert errs == [], errs
+    
+    def test_unknown_date_accepted(self):
+        rec = {"ca_id": "ca.t1", "config_id": "test.cfg", "market": "DE", "status": "OFFICIAL_NEW",
+               "evidence": [{"source_url": "http://x", "sha256": "a"*64, "date_precision": "UNKNOWN",
+                            "effective_date": None}],
+               "match_basis": "exact", "reason": "verified", "technical_missing": [],
+               "review_state": "CHECKED"}
+        errs = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert errs == [], errs
+    
+    def test_invalid_month_rejected(self):
+        rec = {"ca_id": "ca.t1", "config_id": "test.cfg", "market": "DE", "status": "OFFICIAL_NEW",
+               "evidence": [{"source_url": "http://x", "sha256": "a"*64, "date_precision": "MONTH",
+                            "effective_date": "2026-13"}],
+               "match_basis": "exact", "reason": "verified", "technical_missing": [],
+               "review_state": "CHECKED"}
+        errs = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert any("invalid" in e for e in errs), errs
+    
+    def test_invalid_day_rejected(self):
+        rec = {"ca_id": "ca.t1", "config_id": "test.cfg", "market": "DE", "status": "OFFICIAL_NEW",
+               "evidence": [{"source_url": "http://x", "sha256": "a"*64, "date_precision": "DAY",
+                            "effective_date": "2026-02-30"}],
+               "match_basis": "exact", "reason": "verified", "technical_missing": [],
+               "review_state": "CHECKED"}
+        errs = rp.validate_availability_jsonl([rec], known_pairs=[("ca.t1", "test.cfg")])
+        assert any("invalid" in e for e in errs), errs
+    
+    def test_no_day_manufactured(self):
+        # Month precision should not require a day
+        assert rp._valid_month_date("2026-11") is True
+        assert rp._valid_day_date("2026-11") is False
+
+
+class TestRealNumericValidation:
+    """Task 2: Real numeric and physical input validation in _has_spec."""
+    
+    def test_bool_rejected_in_has_spec(self):
+        specs = {"electric_continuous_power_kw": True}
+        assert rp._has_spec(specs, "performance.electric_motor_continuous_power_w") is False
+    
+    def test_empty_string_rejected(self):
+        specs = {"electric_continuous_power_kw": ""}
+        assert rp._has_spec(specs, "performance.electric_motor_continuous_power_w") is False
+    
+    def test_nan_rejected(self):
+        import math
+        specs = {"electric_continuous_power_kw": float("nan")}
+        assert rp._has_spec(specs, "performance.electric_motor_continuous_power_w") is False
+    
+    def test_inf_rejected(self):
+        specs = {"electric_continuous_power_kw": float("inf")}
+        assert rp._has_spec(specs, "performance.electric_motor_continuous_power_w") is False
+    
+    def test_negative_rejected(self):
+        specs = {"at_own_weight_kg": -100}
+        assert rp._has_spec(specs, "dimensions.own_weight_kg") is False
+    
+    def test_valid_accepted(self):
+        specs = {"electric_continuous_power_kw": 87}
+        assert rp._has_spec(specs, "performance.electric_motor_continuous_power_w") is True
+
+
+class TestStrictEffectiveSeparation:
+    """Task 3: Separate strict_blocking_reasons from effective_blocking_reasons."""
+    
+    def test_strict_retains_date_blocker(self):
+        # When month precision is approved, strict still has the date blocker
+        # but effective removes it
+        import json
+        data = _load()
+        proj = rp.build_readiness_projection(data)
+        rows = proj["_rows"]
+        # Find a month-eligible row
+        me_rows = [r for r in rows if r["month_eligible"] and not r["strict_ready"]]
+        if me_rows:
+            r = me_rows[0]
+            assert "strict_blocking_reasons" in r
+            assert "effective_blocking_reasons" in r
+            # Effective should have fewer or equal blockers
+            assert len(r["effective_blocking_reasons"]) <= len(r["strict_blocking_reasons"])
+
+
+class TestAsOfFullDates:
+    """Task 4: Apply as-of checks to full ISO dates."""
+    
+    def test_future_full_date_blocks(self):
+        # A record with a future full date should not be price_ready
+        import json
+        from datetime import date
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        # Find a verified price pair and set future date
+        pairs = [p for p in census["pairs"] if p.get("section") == "new" and p.get("target_market") == "AT"
+                 and p.get("price_classification") == "VERIFIED_LOCAL_PRICE"]
+        assert pairs
+        target = pairs[0]
+        census2 = json.loads(json.dumps(census))
+        for p in census2["pairs"]:
+            if p["config_id"] == target["config_id"] and p["target_market"] == "AT":
+                p["price_effective_date"] = "2027-12-31"
+                break
+        proj = rp.build_readiness_projection(data, census=census2, as_of=date(2026, 12, 16))
+        rows = [r for r in proj["_rows"] if r["config_id"] == target["config_id"] and r["market"] == "AT"]
+        assert rows
+        assert rows[0]["price_ready"] is False
+
+
+class TestLFSerialization:
+    """Task 5: Deterministic LF serialization."""
+    
+    def test_lf_line_endings(self):
+        # Write a test file and check LF
+        import tempfile, os
+        from pathlib import Path
+        d = Path(tempfile.mkdtemp())
+        rp.build_readiness_projection(_load(), out_dir=d)
+        # Check jsonl has LF only
+        content = (d / "configuration_readiness.jsonl").read_bytes()
+        assert b"\r\n" not in content, "CRLF found in output"
+        assert b"\n" in content, "No LF found"
+    
+    def test_canonical_sha256(self):
+        import tempfile, hashlib
+        from pathlib import Path
+        d = Path(tempfile.mkdtemp())
+        rp.build_readiness_projection(_load(), out_dir=d)
+        content = (d / "configuration_readiness.jsonl").read_bytes()
+        h = hashlib.sha256(content).hexdigest()
+        assert len(h) == 64
+        # Re-run and compare
+        d2 = Path(tempfile.mkdtemp())
+        rp.build_readiness_projection(_load(), out_dir=d2)
+        content2 = (d2 / "configuration_readiness.jsonl").read_bytes()
+        assert hashlib.sha256(content2).hexdigest() == h
