@@ -20177,7 +20177,7 @@
       "variant": "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "MHEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -20202,13 +20202,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:137:6"
+        "curated:137:6",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "Dacia Duster mild-hybrid 140 reclassified from BEV to MHEV."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -20785,7 +20793,7 @@
       "variant": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -20810,13 +20818,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:137:0"
+        "curated:137:0",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "Dacia Sandero petrol/HEV lineup reclassified from BEV to ICE."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -66583,7 +66599,7 @@
       "variant": "Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -66608,13 +66624,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:137:1"
+        "curated:137:1",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "Renault Clio TCe 115 petrol reclassified from BEV to ICE."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -71626,7 +71650,7 @@
       "variant": "Ibiza entry (AT promo page located; unbundled list-price PDF pending)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -71651,13 +71675,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:142:1"
+        "curated:142:1",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "SEAT Ibiza petrol reclassified from BEV to ICE."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -91544,7 +91576,7 @@
       "variant": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -91569,13 +91601,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:142:2"
+        "curated:142:2",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "Skoda Karoq petrol reclassified from BEV to ICE."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
@@ -97649,7 +97689,7 @@
       "variant": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "HEV",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -97674,13 +97714,21 @@
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "curated:137:4"
+        "curated:137:4",
+        "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
-      "evidence_flags": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
+          "reason": "Toyota Yaris Cross 1.5L Hybrid reclassified from BEV to HEV."
+        }
+      ],
+      "evidence_flags": [
+        "ROSETTA_R_INT_040"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
