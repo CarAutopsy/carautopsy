@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1318,
+  "total_configurations": 1316,
   "counts_by_segment": {
-    "European commercial": 1121,
+    "European commercial": 1119,
     "Historical research": 186,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1027,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1025,
     "TCO_READY_AT": 9,
     "TCO_READY_AT_AND_DE": 4,
     "TCO_READY_DE": 81
@@ -2501,7 +2501,7 @@
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive18i",
-      "powertrain": "ICE Petrol",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -2524,7 +2524,7 @@
       "make": "BMW",
       "model": "X1",
       "variant": "sDrive18i 100 kW (136 PS) 7-Gang Steptronic DKG",
-      "powertrain": "ICE Petrol",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -2825,7 +2825,7 @@
       "make": "BMW",
       "model": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
       "variant": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
@@ -2833,15 +2833,15 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "combustion_power_kw",
+        "co2_wltp_gpkm"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "fuel_consumption_l_100km",
+        "co2_wltp_gpkm",
+        "engine_displacement_cm3"
       ]
     },
     {
@@ -2972,15 +2972,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -2996,15 +2993,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3020,15 +3014,12 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3139,54 +3130,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "eDrive20 150 kW (204 PS) 1-Stufen Getriebe",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
-      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev",
-      "make": "BMW",
-      "model": "iX1",
-      "variant": "xDrive30 225 kW (306 PS) 1-Stufen Getriebe",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
-    },
-    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "make": "BMW",
       "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
@@ -3203,7 +3146,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3224,7 +3166,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -3240,14 +3181,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },

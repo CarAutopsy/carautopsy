@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 251,
+    "total_entries": 255,
     "by_market": {
       "AT": 103,
-      "DE": 148
+      "DE": 152
     },
     "by_missing_count": {
-      "1": 93,
-      "2": 158
+      "1": 96,
+      "2": 159
     },
-    "one_field_away": 93,
-    "two_fields_away": 158
+    "one_field_away": 96,
+    "two_fields_away": 159
   },
   "at_near_ready": [
     {
@@ -3911,6 +3911,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "make": "BMW",
+      "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -5513,10 +5588,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
-      "variant": "Standard",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -5545,10 +5620,42 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
       "make": "BMW",
-      "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
-      "variant": "Standard",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -9310,6 +9417,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "make": "BMW",
+      "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -12896,10 +13078,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
-      "variant": "Standard",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -12928,10 +13110,42 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
       "make": "BMW",
-      "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
-      "variant": "Standard",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "xDrive40 290 kW (394 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
