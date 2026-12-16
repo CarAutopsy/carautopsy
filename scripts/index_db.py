@@ -1361,10 +1361,37 @@ def lookup_identifier(conn, namespace: str, market: str, *, code=None, hsn=None,
     return {"selected": candidates[0] if exact else None, "candidates": candidates}
 
 
+def _valid_calendar_date(value) -> bool:
+    """True only for a real ``YYYY-MM-DD`` calendar date."""
+    if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def confirmed_orderable(offer, on: date) -> bool:
-    """Only a stated current window with stated availability."""
-    return (offer["valid_from_basis"] == "stated" and offer["availability"] == "orderable"
-            and offer["valid_to"] is not None and offer["valid_from"] <= on.isoformat() <= offer["valid_to"])
+    """Full commercial prerequisites for a confirmed orderable offer on ``on``.
+
+    Requires a EUR ``list_cash`` offer with a stated current validity window,
+    orderable availability and, when present, a real observation date not later
+    than ``on``. Evidence and publication rights are checked by the caller.
+    """
+    observed_at = offer["observed_at"]
+    return (
+        offer["offer_kind"] == "list_cash"
+        and offer["currency"] == "EUR"
+        and offer["valid_from_basis"] == "stated"
+        and offer["availability"] == "orderable"
+        and offer["valid_to"] is not None
+        and _valid_calendar_date(offer["valid_from"])
+        and _valid_calendar_date(offer["valid_to"])
+        and offer["valid_from"] <= on.isoformat() <= offer["valid_to"]
+        and (observed_at is None
+             or (_valid_calendar_date(observed_at) and observed_at <= on.isoformat()))
+    )
 
 
 # ------------------------------------------------------------------ backup & binding-preserving restore

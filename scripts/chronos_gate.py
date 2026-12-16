@@ -96,11 +96,17 @@ def register_snapshot(root: Path, register_rel: str, rev: str | None = None) -> 
     The gate is handed the snapshot path, so neither a later worktree edit nor a swap
     between hashing and the gate's own read can change the bytes it verifies against.
     """
-    data = _committed_blob(Path(root), register_rel, rev)
-    with tempfile.NamedTemporaryFile("wb", suffix=".json", delete=False, prefix="chronos-register-") as fh:
-        fh.write(data)
-        snapshot = Path(fh.name)
-    return snapshot, hashlib.sha256(data).hexdigest()
+    snapshot = None
+    try:
+        data = _committed_blob(Path(root), register_rel, rev)
+        with tempfile.NamedTemporaryFile("wb", suffix=".json", delete=False, prefix="chronos-register-") as fh:
+            fh.write(data)
+            snapshot = Path(fh.name)
+        return snapshot, hashlib.sha256(data).hexdigest()
+    except BaseException:
+        if snapshot is not None:
+            snapshot.unlink(missing_ok=True)
+        raise
 
 
 
@@ -118,6 +124,7 @@ class PinnedGate:
         verify_pin(chronos_root)
         self.root = Path(chronos_root).resolve()
         self.module = load_gate(self.root)
+        self.register_path = None
         register_path, self.artifact_root = self.module.REGISTER, self.module.ARTIFACT_ROOT
         if not (Path(register_path).resolve().is_relative_to(self.root)
                 and Path(self.artifact_root).resolve().is_relative_to(self.root)):
@@ -126,12 +133,32 @@ class PinnedGate:
         # tracked-but-edited (or swapped-after-check) worktree copy must not become
         # the gate's input. The gate receives a private snapshot of the blob bytes.
         rel = Path(register_path).resolve().relative_to(self.root).as_posix()
-        self.register_path, self.register_sha256 = register_snapshot(self.root, rel)
-        self.head = CHRONOS_HEAD
+        try:
+            self.register_path, self.register_sha256 = register_snapshot(self.root, rel)
+            if not Path(self.register_path).is_file():
+                raise EvidenceError("HOLD: the temporary register snapshot was not created")
+            self.head = CHRONOS_HEAD
+        except BaseException:
+            self.close()
+            raise
 
     def findings(self, record: dict, market: str) -> list[str]:
         return self.module.evidence_findings(record, verified=True, market=market, register_path=self.register_path,
                                              artifact_root=self.artifact_root)
+
+    def close(self) -> None:
+        """Delete only this gate's own temporary register snapshot; safe to call twice."""
+        path = getattr(self, "register_path", None)
+        if path is None:
+            return
+        self.register_path = None
+        Path(path).unlink(missing_ok=True)
+
+    def __enter__(self) -> "PinnedGate":
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.close()
 
 
 class SyntheticGate:
