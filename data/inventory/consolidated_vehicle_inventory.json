@@ -41559,7 +41559,7 @@
       "drivetrain": "FWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 58.3,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -41571,15 +41571,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 460.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1682.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2200.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
         "battery_usable_kwh": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
         "wltp_consumption_kwh_100km": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
-        "wltp_range_km": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH"
+        "wltp_range_km": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
+        "electric_continuous_power_kw": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+        "at_own_weight_kg": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
       },
       "spec_assertions": [
         {
@@ -41611,12 +41614,46 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 58.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1682.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2200.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46740.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.boehm-ottenschlag.at/wp-content/uploads/2022/10/Preisliste-Kia-Niro-EV-Modelljahr-23.pdf",
+          "source_id": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+          "note": "Kia AT Niro EV MY23 Preisliste (Titan base €46,740; Silber €49,940, Gold €52,240, Platin €55,740), NoVA 0%, Nenndauerleistung 58.3 kW, Leergewicht 1,682-1,739 kg, GVW 2,200 kg.",
+          "source_ids": [
+            "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
+          ]
+        }
+      ],
       "provenance": [
-        "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH"
+        "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
+        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -41625,12 +41662,17 @@
         {
           "source_id": "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
           "reason": "Niro EV SG2 historical/AT-delisted preserved."
+        },
+        {
+          "source_id": "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+          "reason": "AT TCO_READY_AT unlocked via official Kia AT Niro EV MY23 Preisliste (p.4, p.11). DE price withheld (only secondary ev-database.org €45,690 cited; no official DE PDF fetched)."
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_014",
         "PUBLIC_ONLY_UNVERIFIED",
-        "HISTORICAL_DISCONTINUED"
+        "HISTORICAL_DISCONTINUED",
+        "ROSETTA_R_INT_024"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

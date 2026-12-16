@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1307**
 - **By segment:** `{'European commercial': 1110, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1031, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 72}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 74, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1030, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 72}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 75, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -44,8 +44,8 @@ Total configurations evaluated: **1307**
 | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `mg.im5.100-kwh-premium-awd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `mg.im5.100-kwh-premium.rwd.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
