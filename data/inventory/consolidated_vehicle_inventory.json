@@ -7853,7 +7853,7 @@
       "variant": "sDrive18i",
       "trim": null,
       "model_year": null,
-      "powertrain": "ICE Petrol",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -7899,7 +7899,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "reason": "Reclassified from BEV to ICE (X1 sDrive18i petrol)."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -7917,7 +7922,7 @@
       "variant": "sDrive18i 100 kW (136 PS) 7-Gang Steptronic DKG",
       "trim": null,
       "model_year": null,
-      "powertrain": "ICE Petrol",
+      "powertrain": "ICE",
       "drivetrain": "sDrive",
       "body_style": null,
       "specs": {
@@ -7956,7 +7961,12 @@
       "source_kinds": [
         "MOTOR ATLAS"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "reason": "Reclassified from BEV to ICE (X1 sDrive18i petrol)."
+        }
+      ],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE"
       ],
@@ -8712,7 +8722,7 @@
       "variant": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
       "trim": null,
       "model_year": null,
-      "powertrain": "BEV",
+      "powertrain": "ICE",
       "drivetrain": null,
       "body_style": null,
       "specs": {
@@ -8742,7 +8752,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "reason": "Reclassified from BEV to ICE (X1 sDrive18i petrol)."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9073,7 +9088,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 535.0,
@@ -9085,7 +9100,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -9105,19 +9121,42 @@
           "value": 535.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 17.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-035:BMW_AT_DE_202611"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 99360.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT i5 M60 xDrive €99,360.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        }
+      ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_035"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9146,7 +9185,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 601.0,
@@ -9158,7 +9197,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -9178,19 +9218,42 @@
           "value": 601.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 15.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-035:BMW_AT_DE_202611"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 67860.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT i5 eDrive40 €67,860.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        }
+      ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_035"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9219,7 +9282,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 564.0,
@@ -9231,7 +9294,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -9251,19 +9315,42 @@
           "value": 564.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-035:BMW_AT_DE_202611"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 73452.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_5er_Limousine.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT i5 xDrive40 €73,452.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        }
+      ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive"
+        "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
+        "NOT_INDEPENDENTLY_AUDITABLE",
+        "ROSETTA_R_INT_035"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9736,152 +9823,6 @@
       "identifiers": []
     },
     {
-      "config_id": "bmw.ix1.edrive20-150-kw-204-ps-1-stufen-getriebe.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BMW",
-      "make_slug": "bmw",
-      "model": "iX1",
-      "model_slug": "ix1",
-      "generation": null,
-      "variant": "eDrive20 150 kW (204 PS) 1-Stufen Getriebe",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": null,
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 150.0,
-        "system_power_kw": 150.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 516.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 150.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        },
-        {
-          "field": "system_power_kw",
-          "value": 150.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 516.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-204"
-      ],
-      "source_kinds": [
-        "MOTOR ATLAS"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
-      "identifiers": []
-    },
-    {
-      "config_id": "bmw.ix1.xdrive30-225-kw-306-ps-1-stufen-getriebe.allrad-xdrive.bev",
-      "identity_status": "UNRESOLVED_OBSERVATION",
-      "make": "BMW",
-      "make_slug": "bmw",
-      "model": "iX1",
-      "model_slug": "ix1",
-      "generation": null,
-      "variant": "xDrive30 225 kW (306 PS) 1-Stufen Getriebe",
-      "trim": null,
-      "model_year": null,
-      "powertrain": "BEV",
-      "drivetrain": "Allrad (xDrive)",
-      "body_style": null,
-      "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 225.0,
-        "system_power_kw": 225.0,
-        "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
-        "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
-        "measured_consumption_kwh_100km": null,
-        "wltp_consumption_l_100km": null,
-        "wltp_range_km": 468.0,
-        "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
-      },
-      "spec_provenance": {
-        "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
-      },
-      "spec_assertions": [
-        {
-          "field": "electric_peak_power_kw",
-          "value": 225.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
-        },
-        {
-          "field": "system_power_kw",
-          "value": 225.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 468.0,
-          "source_kind": "MOTOR ATLAS",
-          "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
-        }
-      ],
-      "conflicts": [],
-      "market_observations": [],
-      "provenance": [
-        "atlas:motor_atlas_mistral_b014_20261204.json:ix1-at-bev-306"
-      ],
-      "source_kinds": [
-        "MOTOR ATLAS"
-      ],
-      "quarantine_notices": [],
-      "evidence_flags": [
-        "NOT_INDEPENDENTLY_AUDITABLE"
-      ],
-      "confidence": "research",
-      "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
-      "identifiers": []
-    },
-    {
       "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
       "identity_status": "UNRESOLVED_OBSERVATION",
       "make": "BMW",
@@ -9942,16 +9883,47 @@
           "source_ids": [
             "NEXUS #215"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63399.6,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT iX3 40 sDrive €63,399.60.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 63400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwiX3-50-xdrive.pdf.coredownload.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW DE iX3 40 sDrive €63,400.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
         }
       ],
       "provenance": [
-        "215:G22-BMW-001"
+        "215:G22-BMW-001",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_035"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -10018,16 +9990,47 @@
           "source_ids": [
             "NEXUS #215"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 65900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT iX3 40 xDrive €65,900.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 65900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwiX3-50-xdrive.pdf.coredownload.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW DE iX3 40 xDrive €65,900.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
         }
       ],
       "provenance": [
-        "215:G22-BMW-002"
+        "215:G22-BMW-002",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_035"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -10055,10 +10058,10 @@
         "battery_usable_kwh": 108.7,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": null,
+        "wltp_range_km": 790.0,
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": 2360.0,
@@ -10066,7 +10069,9 @@
       },
       "spec_provenance": {
         "battery_usable_kwh": "215:G22-BMW-003",
-        "curb_weight_kg": "215:G22-BMW-003"
+        "curb_weight_kg": "215:G22-BMW-003",
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611",
+        "wltp_range_km": "R-INT-035:BMW_AT_DE_202611"
       },
       "spec_assertions": [
         {
@@ -10080,6 +10085,18 @@
           "value": 2360.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:G22-BMW-003"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-035:BMW_AT_DE_202611"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 790.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-035:BMW_AT_DE_202611"
         }
       ],
       "conflicts": [],
@@ -10094,16 +10111,47 @@
           "source_ids": [
             "NEXUS #215"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 70900.4,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW AT iX3 50 xDrive €70,900.40.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 70900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmwiX3-50-xdrive.pdf.coredownload.pdf",
+          "source_id": "R-INT-035:BMW_AT_DE_202611",
+          "note": "BMW DE iX3 50 xDrive €70,900.",
+          "source_ids": [
+            "R-INT-035:BMW_AT_DE_202611"
+          ]
         }
       ],
       "provenance": [
-        "215:G22-BMW-003"
+        "215:G22-BMW-003",
+        "R-INT-035:BMW_AT_DE_202611"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_035"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
