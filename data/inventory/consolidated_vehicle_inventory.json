@@ -5264,11 +5264,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q4-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q4 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5276,7 +5291,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5347,11 +5363,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q4-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q4 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5359,7 +5390,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5430,11 +5462,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q4-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q4 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-299-quattro",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5442,7 +5489,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5513,11 +5561,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q4-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q4 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5525,7 +5588,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5832,11 +5896,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 63500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q6-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q6 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5844,7 +5923,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5915,11 +5995,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 63500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q6-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q6 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5927,7 +6022,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5998,11 +6094,26 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 63500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.audi.de/de/neuwagen/q6-e-tron/",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "Audi DE Q6 e-tron",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
-        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
+        "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6010,7 +6121,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_036"
+        "ROSETTA_R_INT_036",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9312,11 +9424,26 @@
           "source_ids": [
             "R-INT-035:BMW_AT_DE_202611"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 100200.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw5er2026.pdf.coredownload.inline.pdf",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "BMW DE i5 M60 xDrive",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9324,7 +9451,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9409,11 +9537,26 @@
           "source_ids": [
             "R-INT-035:BMW_AT_DE_202611"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 70900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw5er2026.pdf.coredownload.inline.pdf",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "BMW DE i5 eDrive40",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9421,7 +9564,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9443,7 +9587,7 @@
       "drivetrain": "Allrad (xDrive)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 150.0,
         "electric_peak_power_kw": 290.0,
         "system_power_kw": 290.0,
         "combustion_power_kw": null,
@@ -9506,11 +9650,26 @@
           "source_ids": [
             "R-INT-035:BMW_AT_DE_202611"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 76300.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/new-vehicles/pricelists/preisliste-bmw5er2026.pdf.coredownload.inline.pdf",
+          "source_id": "R-INT-067:BMW_AUDI_DE_PRICES",
+          "note": "BMW DE i5 xDrive40",
+          "source_ids": [
+            "R-INT-067:BMW_AUDI_DE_PRICES"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-394-xdrive",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-067:BMW_AUDI_DE_PRICES"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9518,7 +9677,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_067"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9693,7 +9853,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 20.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 686.0,
