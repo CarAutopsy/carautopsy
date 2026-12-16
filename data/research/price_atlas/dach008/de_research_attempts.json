@@ -18,13 +18,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.alpinecars.de/",
         "https://www.alpinecars.de/"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Alpine",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official site and repository archives rechecked; no exact-variant German price list/technical document verified for the 1 unresolved target.",
       "official_german_url": "https://www.alpinecars.de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -60,13 +61,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.byd.com/de"
+        "https://www.byd.com/de",
+        "https://www.byd.com/de/model/atto2"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "BYD",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official BYD DE model page inspected; available pricing was promotional/financing-led and no clean official gross list-price edition matched the 8 unresolved configurations; none promoted.",
       "official_german_url": "https://www.byd.com/de",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -111,7 +113,7 @@
       "http_status": 200,
       "manufacturer": "Cupra",
       "network_blocked": false,
-      "note": "Official Cupra Germany price-list page reachable; Born and Tavascan German price lists retrieved and SHA256-verified.",
+      "note": "R4 identity reconciliation processed 1 unresolved Cupra target (Born VZ): official 15.12.2026 list VZ 240 kW (326 PS)/79-84 kWh conflicts with canonical 59 kWh/70 kW identity -> IDENTITY_CONFLICT; kept UNCONFIRMED.",
       "official_german_url": "https://www.cupra.com/de-de/services/kataloge-preislisten",
       "outcome": "official_german_price_list_verified",
       "outcome_label": "official German price list retrieved and verified"
@@ -133,13 +135,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.dongfeng-global.com/",
         "https://www.dongfeng-global.com/"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Dongfeng",
       "network_blocked": false,
-      "note": "Global site reachable; no German official model/price document verified.",
+      "note": "R4 global site rechecked; no German official model/price document verified for the 1 unresolved target.",
       "official_german_url": "https://www.dongfeng-global.com/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -233,7 +236,9 @@
       "attempted_urls": [
         "https://www.kia.de/",
         "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf",
-        "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+        "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf",
+        "https://www.autohaus-dorn.de/wp-content/uploads/2026/01/Kia-Germany-EV3-Preisliste.pdf",
+        "https://www.perras.de/wp-content/uploads/2024/02/Kia-Germany-Niro-EV-Preisliste-1.pdf"
       ],
       "documents_checked": [
         {
@@ -249,15 +254,29 @@
           "source_key": "kia_niro_ev_de_preisliste",
           "source_sha256": null,
           "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+        },
+        {
+          "effective_date": "2025-05-21",
+          "result": "used_for_R4_documented_equivalence_EV3_Long_Range_MY2025",
+          "source_key": "kia_ev3_de_preisliste_my2025_2025_05_21",
+          "source_sha256": "069f97dd249f175728faa1ccf57d33557a68c8776d92eb819224d34cf2dc777d",
+          "source_url": "https://www.autohaus-dorn.de/wp-content/uploads/2026/01/Kia-Germany-EV3-Preisliste.pdf"
+        },
+        {
+          "effective_date": "2024-02-05",
+          "result": "used_for_R4_historical_match_Niro_EV_MY2024",
+          "source_key": "kia_niro_ev_de_preisliste_my2024_2024_02_05",
+          "source_sha256": "87f8835a3dc3e33cb7e15df8b947877ab1ccdeb7b26904f755dd9dc781e11d4e",
+          "source_url": "https://www.perras.de/wp-content/uploads/2024/02/Kia-Germany-Niro-EV-Preisliste-1.pdf"
         }
       ],
       "http_status": 200,
       "manufacturer": "Kia",
       "network_blocked": false,
-      "note": "Kia Germany EV3 price list (Stand 1. Oktober 2026) retrieved and checked; Niro EV PDF URL returned HTTP 404; no exact identity match for the three remaining records.",
+      "note": "R4 processed 3 Kia identity cases: EV3 Long Range MY2025 DOCUMENTED_EQUIVALENCE promoted (Air 41,390 EUR, Stand 21.05.2025), Niro EV MY2025 HISTORICAL_MATCH via MY2024 edition (Vision 45,690 EUR, Stand 05.02.2024), EV3 Standard POSSIBLE_DUPLICATE (kept UNCONFIRMED). Current kia.com Niro EV URL returned 404; MY2024/MY2025 PDFs are official Kia Deutschland documents stored via authorized dealer mirrors.",
       "official_german_url": "https://www.kia.de/",
-      "outcome": "official_german_price_list_no_exact_identity_match",
-      "outcome_label": "official German price list retrieved, no exact identity match"
+      "outcome": "official_german_price_list_verified",
+      "outcome_label": "official German price list retrieved and verified"
     },
     {
       "attempted_at": "2026-12-16",
@@ -290,13 +309,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.lotuscars.com/de-de",
         "https://www.lotuscars.com/de-de"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Lotus",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official German site and repository archives rechecked; no exact-variant German price list/technical document verified for the 3 unresolved targets.",
       "official_german_url": "https://www.lotuscars.com/de-de",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -304,13 +324,16 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.mgmotor.de/"
+        "https://www.mgmotor.de/",
+        "https://www.mgmotor.de/configurator/mg4-urban",
+        "https://www.mgmotor.de/configurator/mgs5-ev",
+        "https://www.mgmotor.de/model/mgs5"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "MG",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official MG DE configurator/model pages inspected; MGS5 variants/battery/power do not match the 4 unresolved target identities and MG4 is a different model; none promoted.",
       "official_german_url": "https://www.mgmotor.de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -346,16 +369,26 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.nissan.de/"
+        "https://www.nissan.de/",
+        "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf",
+        "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Townstar-Kombi/townstar-ev-kombi-preisliste.pdf"
       ],
-      "documents_checked": [],
+      "documents_checked": [
+        {
+          "effective_date": "2026-11-03",
+          "result": "used_for_R4_exact_identity_match_Leaf_Engage_plus",
+          "source_key": "nissan_leaf_de_preisliste_2026_11_03",
+          "source_sha256": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
+          "source_url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf"
+        }
+      ],
       "http_status": 200,
       "manufacturer": "Nissan",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 retrieved official Nissan Leaf price list (Stand 03.11.2026) and confirmed Leaf Engage+ 75 kWh (42,700 EUR); official Townstar EV Kombi price list (Stand 03.11.2026) was also inspected but lists separate L1 5-seater/L2 7-seater variants (gross 2,370/2,635 kg) while the target combines Kombi/Evalia designation and cannot be assigned uniquely without merging variants; Townstar remains UNCONFIRMED.",
       "official_german_url": "https://www.nissan.de/",
-      "outcome": "http_200_reachable_no_verified_variant_evidence",
-      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+      "outcome": "official_german_price_list_verified",
+      "outcome_label": "official German price list retrieved and verified"
     },
     {
       "attempted_at": "2026-12-16",
@@ -388,13 +421,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.polestar.com/de/",
         "https://www.polestar.com/de/"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Polestar",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved record.",
+      "note": "R4 official German site and repository archives rechecked; no archived official German price list matching the 1 unresolved target.",
       "official_german_url": "https://www.polestar.com/de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -416,13 +450,16 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.renault.de/"
+        "https://www.renault.de/",
+        "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html",
+        "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html",
+        "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Renault",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official Renault DE version/price pages inspected (R4, Scenic, Megane) together with repository archives; no archived official German PDF edition or trim/technical match verified for 13 unresolved configurations; none promoted.",
       "official_german_url": "https://www.renault.de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -430,13 +467,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.rimac-automobili.com/",
         "https://www.rimac-automobili.com/"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Rimac",
       "network_blocked": false,
-      "note": "Official site reachable; no German official model/price document verified.",
+      "note": "R4 official site rechecked; no German official model/price document verified for the 2 unresolved targets.",
       "official_german_url": "https://www.rimac-automobili.com/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -460,7 +498,11 @@
       "attempted_urls": [
         "https://www.skoda-auto.de/service/pdf-broschueren",
         "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848",
-        "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38",
+        "https://www.skoda-media.de/model_optional/genpdf/117/23/276",
+        "https://www.skoda-media.de/press/detail/4405",
+        "https://www.skoda-media.de/press/detail/4408",
+        "https://www.skoda-media.de/press/detail/4463"
       ],
       "documents_checked": [
         {
@@ -476,12 +518,40 @@
           "source_key": "skoda_enyaq_de_preisliste_2026_10_15",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "source_url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "effective_date": "2025-08-18",
+          "result": "used_for_R4_historical_match_Elroq_50",
+          "source_key": "skoda_elroq_de_preisliste_2025_08_18",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "source_url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "effective_date": "2024-12-20",
+          "result": "used_for_R4_historical_match_Elroq_60",
+          "source_key": "skoda_elroq_de_press_2024_12_20",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "source_url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "effective_date": "2025-01-09",
+          "result": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_key": "skoda_enyaq_de_press_2025_01_09",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "source_url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "effective_date": "2025-05-13",
+          "result": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_key": "skoda_enyaq_rs_de_press_2025_05_13",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "source_url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "http_status": 200,
       "manufacturer": "Skoda",
       "network_blocked": false,
-      "note": "Official Skoda Germany price list page reachable; Elroq and Enyaq/Enyaq Coupe German price lists (Stand 15.10.2026) retrieved and SHA256-verified.",
+      "note": "R4 identity reconciliation processed 16 Skoda targets: 9 HISTORICAL_MATCH promoted, 5 POSSIBLE_DUPLICATE, 2 IDENTITY_CONFLICT; 2024/2025 official editions recovered and hashed; current 15.10.2026 list retained for conflict evidence.",
       "official_german_url": "https://www.skoda-auto.de/service/pdf-broschueren",
       "outcome": "official_german_price_list_verified",
       "outcome_label": "official German price list retrieved and verified"
@@ -489,13 +559,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.suzuki.de/"
+        "https://www.suzuki.de/",
+        "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Suzuki",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 retrieved official Suzuki Deutschland e-Vitara price press PDF (17.12.2025): German trims are Club, Comfort, Comfort+; the unresolved inventory targets specify trim Shine, which is not a German trim designation; no exact match promoted (both targets remain UNCONFIRMED).",
       "official_german_url": "https://www.suzuki.de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -517,29 +588,48 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.toyota.de/"
+        "https://www.toyota.de/",
+        "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf",
+        "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
       ],
-      "documents_checked": [],
+      "documents_checked": [
+        {
+          "effective_date": "2026-08",
+          "result": "used_for_R4_exact_identity_matches_bZ4X_3_configs",
+          "source_key": "toyota_bz4x_de_preisliste_2026_08",
+          "source_sha256": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b",
+          "source_url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf"
+        },
+        {
+          "effective_date": null,
+          "result": "http_404_not_found",
+          "source_key": "toyota_proace_de_preisliste",
+          "source_sha256": null,
+          "source_url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
+        }
+      ],
       "http_status": 200,
       "manufacturer": "Toyota",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 retrieved official German Toyota bZ4X price list (Stand August 2026); 3 bZ4X configurations confirmed (Comfort/Teamplayer base trims; AT-derived variant trim suffixes are not DE designations). Proace Electric price-list URLs returned HTTP 404; 2 Proace targets remain UNCONFIRMED.",
       "official_german_url": "https://www.toyota.de/",
-      "outcome": "http_200_reachable_no_verified_variant_evidence",
-      "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
+      "outcome": "official_german_price_list_verified",
+      "outcome_label": "official German price list retrieved and verified"
     },
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
         "https://www.volkswagen.de/",
         "https://www.volkswagen.de/de/modelle.html",
-        "https://www.volkswagen.de/de/modelle/id-polo.html"
+        "https://www.volkswagen.de/de/modelle/id-polo.html",
+        "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html",
+        "https://www.volkswagen.de/de/modelle/id7.html"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "Volkswagen",
       "network_blocked": false,
-      "note": "Official German site reachable; model pages show line-ups/prices but no exact-variant price-list document was verified for the unresolved records.",
+      "note": "R4 official VW DE ID.3 Neo/ID.7/ID. Polo model pages inspected; pages show from-prices/model line-ups but no archived official price list edition matching the 12 unresolved configurations; none promoted.",
       "official_german_url": "https://www.volkswagen.de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -547,13 +637,14 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
+        "https://www.xpeng.com/de",
         "https://www.xpeng.com/de"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "XPeng",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official German site and repository archives rechecked; no exact-variant German price list/technical document verified for the 5 unresolved targets.",
       "official_german_url": "https://www.xpeng.com/de",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
@@ -561,22 +652,69 @@
     {
       "attempted_at": "2026-12-16",
       "attempted_urls": [
-        "https://www.smart.com/de/de/"
+        "https://www.smart.com/de/de/",
+        "https://de.smart.com/de/models/"
       ],
       "documents_checked": [],
       "http_status": 200,
       "manufacturer": "smart",
       "network_blocked": false,
-      "note": "Official German site reachable; no exact-variant German price list/technical document verified for the unresolved records.",
+      "note": "R4 official smart DE model/specification pages inspected; no archived official German price list edition verified for 9 unresolved configurations; none promoted.",
       "official_german_url": "https://www.smart.com/de/de/",
       "outcome": "http_200_reachable_no_verified_variant_evidence",
       "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved"
     }
   ],
-  "schema_version": "dach008-research-attempts-1",
+  "operation": "OPERATION DACH-008-R4",
+  "schema_version": "dach008-research-attempts-2",
   "summary": {
     "manufacturers_processed": 37,
+    "mission_c": {
+      "confirmed_configs": [
+        "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+        "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+        "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+        "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev"
+      ],
+      "confirmed_count": 4,
+      "excluded_mission_b_targets": 20,
+      "network_blocked_after": 104,
+      "network_blocked_baseline": 104,
+      "reachable_baseline": 88,
+      "reachable_makes_count": 14,
+      "reachable_makes_processed": [
+        "Alpine",
+        "BYD",
+        "Dongfeng",
+        "Lotus",
+        "MG",
+        "Nissan",
+        "Polestar",
+        "Renault",
+        "Rimac",
+        "Suzuki",
+        "Toyota",
+        "Volkswagen",
+        "XPeng",
+        "smart"
+      ],
+      "reachable_processed": 68,
+      "unresolved_after": 177,
+      "unresolved_baseline": 192
+    },
+    "mission_d": {
+      "candidates": 43,
+      "contract_basis": "#432 read-only ledger head 443fed8fe8f33d35cfe00a02967b704bb8eab41e; DE operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power not required for DE BEV",
+      "operating_candidates": 37,
+      "output": "data/research/price_atlas/dach008/de_calculation_candidates.jsonl",
+      "ownership_blocker": "RESIDUAL_VALUE_REQUIRED",
+      "ownership_candidates": 0,
+      "price_ready": 43,
+      "technical_ready": 37,
+      "technically_blocked": 6
+    },
     "network_blocked_manufacturers": 20,
-    "reachable_manufacturers": 17
+    "reachable_manufacturers": 17,
+    "unresolved_after_r4": 177
   }
 }

@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-16",
-  "count": 192,
-  "group_count": 92,
+  "count": 177,
+  "group_count": 85,
   "groups": [
     {
       "ca_ids": [
@@ -596,36 +596,6 @@
     },
     {
       "ca_ids": [
-        "ca.9c1a05eaac1c"
-      ],
-      "config_ids": [
-        "kia.ev3.sv1.long-range-fwd.my2025.bev"
-      ],
-      "count": 1,
-      "generation": "SV1",
-      "manufacturer": "Kia",
-      "model_family": "EV3",
-      "priorities": [
-        4
-      ]
-    },
-    {
-      "ca_ids": [
-        "ca.afa5dd45d247"
-      ],
-      "config_ids": [
-        "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev"
-      ],
-      "count": 1,
-      "generation": "SG2",
-      "manufacturer": "Kia",
-      "model_family": "Niro",
-      "priorities": [
-        2
-      ]
-    },
-    {
-      "ca_ids": [
         "ca.0eec994161fd",
         "ca.2d062f9d21f0"
       ],
@@ -901,21 +871,6 @@
       "model_family": "Sprinter",
       "priorities": [
         1
-      ]
-    },
-    {
-      "ca_ids": [
-        "ca.1ca3e9f48c0d"
-      ],
-      "config_ids": [
-        "nissan.leaf.gen3-2026.engage.fwd.my2026.bev"
-      ],
-      "count": 1,
-      "generation": "gen3-2026",
-      "manufacturer": "Nissan",
-      "model_family": "Leaf",
-      "priorities": [
-        2
       ]
     },
     {
@@ -1213,23 +1168,6 @@
     },
     {
       "ca_ids": [
-        "ca.4255cca0cac4",
-        "ca.181bb3ce2c7d"
-      ],
-      "config_ids": [
-        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
-        "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev"
-      ],
-      "count": 2,
-      "generation": "I",
-      "manufacturer": "Skoda",
-      "model_family": "Elroq",
-      "priorities": [
-        2
-      ]
-    },
-    {
-      "ca_ids": [
         "ca.45f3cf14071b"
       ],
       "config_ids": [
@@ -1240,26 +1178,6 @@
       "manufacturer": "Skoda",
       "model_family": "Enyaq",
       "priorities": [
-        2
-      ]
-    },
-    {
-      "ca_ids": [
-        "ca.1630f3aad2c7",
-        "ca.7b06b14144e5",
-        "ca.50b0de923f31"
-      ],
-      "config_ids": [
-        "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-        "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
-        "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev"
-      ],
-      "count": 3,
-      "generation": "facelift-2025",
-      "manufacturer": "Skoda",
-      "model_family": "Enyaq",
-      "priorities": [
-        1,
         2
       ]
     },
@@ -1293,28 +1211,6 @@
       "model_family": "Enyaq Coupe",
       "priorities": [
         1
-      ]
-    },
-    {
-      "ca_ids": [
-        "ca.ce3f88e4bd2d",
-        "ca.c9fbf8ba10c0",
-        "ca.6ae1884220f4",
-        "ca.4f77ab342820"
-      ],
-      "config_ids": [
-        "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
-        "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
-        "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
-        "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev"
-      ],
-      "count": 4,
-      "generation": "facelift-2025",
-      "manufacturer": "Skoda",
-      "model_family": "Enyaq Coupe",
-      "priorities": [
-        1,
-        2
       ]
     },
     {
@@ -1413,25 +1309,6 @@
       "generation": null,
       "manufacturer": "Toyota",
       "model_family": "Proace",
-      "priorities": [
-        2
-      ]
-    },
-    {
-      "ca_ids": [
-        "ca.73e1b0fb0c66",
-        "ca.ebc58264c696",
-        "ca.baecfb3227ae"
-      ],
-      "config_ids": [
-        "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
-        "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
-        "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev"
-      ],
-      "count": 3,
-      "generation": null,
-      "manufacturer": "Toyota",
-      "model_family": "bZ4X",
       "priorities": [
         2
       ]
@@ -2052,6 +1929,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.polestar.com/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.polestar.com/de/"
         }
       ],
       "body_style": "Coupé",
@@ -2084,6 +1968,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "SUV",
@@ -2116,6 +2021,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "SUV",
@@ -2148,6 +2074,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -2198,6 +2145,34 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
           "outcome": "used_for_exact_identity_matches",
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
@@ -2210,6 +2185,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV",
@@ -2226,7 +2233,7 @@
       "model_year": 2026,
       "priority": 1,
       "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda Elroq price list (Stand 15.10.2026) lists Elroq 60/85/85x/RS only; no Elroq 50 row was found. A missing current row is not proof of discontinuation; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: official Elroq 2025 price list lists Elroq 50 125 kW (170 PS) at 33.900 EUR; this canonical record is a likely duplicate of the generation-I Elroq 50 target skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev; not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
@@ -2260,64 +2267,30 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.1630f3aad2c7",
-      "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
-      "drivetrain": "RWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [
-        "https://www.angurten.de"
-      ],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match;unverified_domain_hints_only",
-      "model_family": "Enyaq",
-      "model_year": 2025,
-      "priority": 1,
-      "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "60 (facelift-2025, 59 kWh)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "url": "https://www.skoda-media.de/press/detail/4405"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         },
         {
           "attempted_at": "2026-12-16",
@@ -2334,68 +2307,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.7b06b14144e5",
-      "config_id": "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
-      "drivetrain": "RWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [
-        "https://www.angurten.de"
-      ],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match;unverified_domain_hints_only",
-      "model_family": "Enyaq",
-      "model_year": 2025,
-      "priority": 1,
-      "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "85 (facelift-2025, 77 kWh)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV Coupé",
@@ -2412,199 +2355,13 @@
       "model_year": 2026,
       "priority": 1,
       "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda Enyaq Coupe price list (Stand 15.10.2026) lists Enyaq Coupe 85 as 210 kW (286 PS); the inventory record's 79 kWh usable battery does not match the documented 85 variant battery identity; exact identity not established; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 IDENTITY_CONFLICT: official Skoda Enyaq Coupe price list (Stand 15.10.2026) and 2025 edition list Enyaq Coupe 85 as 210 kW (286 PS) with 77 kWh netto / 82 kWh brutto; canonical record carries 79 kWh usable (>82 gross family and not the 85 battery) and no peak power; exact identity not established; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
       "technical_missing": [],
       "trim": null,
       "variant": "85 (79 kWh)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.ce3f88e4bd2d",
-      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
-      "drivetrain": "RWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [
-        "https://www.angurten.de"
-      ],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match;unverified_domain_hints_only",
-      "model_family": "Enyaq Coupe",
-      "model_year": 2025,
-      "priority": 1,
-      "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "60"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.c9fbf8ba10c0",
-      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
-      "drivetrain": "RWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [
-        "https://www.angurten.de"
-      ],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match;unverified_domain_hints_only",
-      "model_family": "Enyaq Coupe",
-      "model_year": 2025,
-      "priority": 1,
-      "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "85 (facelift-2025, 77 kWh)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.6ae1884220f4",
-      "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
-      "drivetrain": "AWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [
-        "https://assets.adac.de"
-      ],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match;unverified_domain_hints_only",
-      "model_family": "Enyaq Coupe",
-      "model_year": 2025,
-      "priority": 1,
-      "priority_label": "existing_german_market_hints",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "85x (facelift-2025, 77 kWh)"
     },
     {
       "attempted_sources": [
@@ -3184,6 +2941,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3214,6 +2978,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3244,6 +3015,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3274,6 +3052,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3304,6 +3089,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3334,6 +3126,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3364,6 +3163,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3394,6 +3200,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.byd.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.byd.com/de/model/atto2"
         }
       ],
       "body_style": null,
@@ -3498,7 +3311,7 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "Official CUPRA Born price list (Stand 15.12.2026) lists the VZ as 240 kW (326 PS) with 79/84 kWh battery and 50.990,- EUR; the inventory record carries 70 kW continuous power and 59 kWh battery and no matching peak power, so exact identity is not established; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.cupra.com/de-de/services/kataloge-preislisten -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 IDENTITY_CONFLICT: official CUPRA Born price list (Stand 15.12.2026) lists Born VZ as 240 kW (326 PS), 79 kWh netto / 84 kWh brutto; canonical record carries 59 kWh usable, 70 kW continuous and no peak power, which conflicts with the VZ identity; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.cupra.com/de-de/services/kataloge-preislisten -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
@@ -4021,23 +3834,37 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.kia.de/"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.autohaus-dorn.de/wp-content/uploads/2026/01/Kia-Germany-EV3-Preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.perras.de/wp-content/uploads/2024/02/Kia-Germany-Niro-EV-Preisliste-1.pdf"
         },
         {
           "attempted_at": "2026-12-16",
@@ -4054,6 +3881,22 @@
           "outcome_label": "http_404_not_found",
           "source_sha256": null,
           "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_documented_equivalence_EV3_Long_Range_MY2025",
+          "outcome_label": "used_for_R4_documented_equivalence_EV3_Long_Range_MY2025",
+          "source_sha256": "069f97dd249f175728faa1ccf57d33557a68c8776d92eb819224d34cf2dc777d",
+          "url": "https://www.autohaus-dorn.de/wp-content/uploads/2026/01/Kia-Germany-EV3-Preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Niro_EV_MY2024",
+          "outcome_label": "used_for_R4_historical_match_Niro_EV_MY2024",
+          "source_sha256": "87f8835a3dc3e33cb7e15df8b947877ab1ccdeb7b26904f755dd9dc781e11d4e",
+          "url": "https://www.perras.de/wp-content/uploads/2024/02/Kia-Germany-Niro-EV-Preisliste-1.pdf"
         }
       ],
       "body_style": "SUV",
@@ -4068,73 +3911,13 @@
       "model_year": 2027,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "Official Kia EV3 price list (Stand 1.10.2026) lists Air/Earth/GT-Line trims with 58.3/81.4 kWh batteries; no trim named Standard and no exact match to the inventory record's 50 kW continuous power identity was found; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.kia.de/ -> official German price list retrieved, no exact identity match; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: official Kia EV3 price list (Stand 01.10.2026) lists MY2027 58,3-kWh FWD Air/Earth at 35.990/38.290 EUR and 81,4-kWh FWD Air/Earth/GT-line at 41.390/43.690/48.690 EUR; canonical target carries 50 kW continuous and no battery/peak value and is a likely duplicate of kia.ev3.sv.air-standard-range.suv.my2027.bev; not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.kia.de/ -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
       "technical_missing": [],
       "trim": null,
       "variant": "Standard"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.de/"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "no_exact_identity_match_for_remaining_ev3_records",
-          "outcome_label": "no_exact_identity_match_for_remaining_ev3_records",
-          "source_sha256": "e5d504504071c0b9bae5b05e6036d3721c7ba7e37f3341b71d3377b83832ab36",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "http_404_not_found",
-          "outcome_label": "http_404_not_found",
-          "source_sha256": null,
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
-        }
-      ],
-      "body_style": "Crossover SUV",
-      "ca_id": "ca.afa5dd45d247",
-      "config_id": "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
-      "drivetrain": "FWD",
-      "generation": "SG2",
-      "german_market_hints": [],
-      "manufacturer": "Kia",
-      "match_basis": "no_identity_match",
-      "model_family": "Niro",
-      "model_year": 2025,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "Official Kia Germany EV3 price list retrieved; the current Kia Germany Niro price list is Niro HEV only and the Niro EV PDF URL returned HTTP 404; no applicable MY2025 Niro EV primary document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.kia.de/ -> official German price list retrieved, no exact identity match; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "EV 150 kW (64.8 kWh)"
     },
     {
       "attempted_sources": [
@@ -4204,6 +3987,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.mgmotor.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mg4-urban"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mgs5-ev"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/model/mgs5"
         }
       ],
       "body_style": null,
@@ -4234,6 +4038,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.mgmotor.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mg4-urban"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mgs5-ev"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/model/mgs5"
         }
       ],
       "body_style": null,
@@ -4264,6 +4089,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.mgmotor.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mg4-urban"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mgs5-ev"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/model/mgs5"
         }
       ],
       "body_style": null,
@@ -4294,6 +4140,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.mgmotor.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mg4-urban"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/configurator/mgs5-ev"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.mgmotor.de/model/mgs5"
         }
       ],
       "body_style": null,
@@ -4531,39 +4398,31 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.nissan.de/"
-        }
-      ],
-      "body_style": "Crossover",
-      "ca_id": "ca.1ca3e9f48c0d",
-      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
-      "drivetrain": "FWD",
-      "generation": "gen3-2026",
-      "german_market_hints": [],
-      "manufacturer": "Nissan",
-      "match_basis": "no_identity_match",
-      "model_family": "Leaf",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.nissan.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "Engage+"
-    },
-    {
-      "attempted_sources": [
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
-          "url": "https://www.nissan.de/"
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Townstar-Kombi/townstar-ev-kombi-preisliste.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_exact_identity_match_Leaf_Engage_plus",
+          "outcome_label": "used_for_R4_exact_identity_match_Leaf_Engage_plus",
+          "source_sha256": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
+          "url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf"
         }
       ],
       "body_style": "MPV",
@@ -4578,7 +4437,7 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.nissan.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "Official Nissan Townstar EV Kombi price list (Stand 03.11.2026) inspected: separate L1 5-seater (Acenta 36.490 EUR, gross 2.370 kg, WLTP 19,3-20,1) and L2 7-seater (Acenta 41.820 EUR, gross 2.635 kg) variants; canonical target combines Kombi/Evalia designation and cannot be uniquely assigned without merging variants; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.nissan.de/ -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
@@ -4744,6 +4603,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -4774,6 +4654,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -4804,6 +4705,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -4834,6 +4756,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -4864,6 +4807,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "Hatchback",
@@ -4894,6 +4858,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "Hatchback",
@@ -4924,6 +4909,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "Hatchback",
@@ -4954,6 +4960,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "SUV",
@@ -4984,6 +5011,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": "SUV",
@@ -5014,6 +5062,27 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.renault.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html"
         }
       ],
       "body_style": null,
@@ -5092,6 +5161,34 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
           "outcome": "used_for_exact_identity_matches",
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
@@ -5104,6 +5201,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": null,
@@ -5118,7 +5247,7 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "Official Skoda Elroq price list (Stand 15.10.2026) lists Elroq 60/85/85x/RS only; no Elroq 50 (125 kW, 52-55 kWh) row was found. A missing current row is not proof of discontinuation; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: official Elroq 2025 price list lists Elroq 50 125 kW (170 PS) at 33.900 EUR; this canonical record is a likely duplicate of the generation-I Elroq 50 target skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev; not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
@@ -5152,62 +5281,30 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.4255cca0cac4",
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
-      "drivetrain": "RWD",
-      "generation": "I",
-      "german_market_hints": [],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match",
-      "model_family": "Elroq",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "Official Skoda Elroq price list (Stand 15.10.2026) lists Elroq 60/85/85x/RS only; no Elroq 50 (125 kW / 170 PS) row was found. A missing current row is not proof of discontinuation; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "50 (125 kW / 170 PS)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "url": "https://www.skoda-media.de/press/detail/4405"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
           "outcome": "official_german_price_list_verified",
           "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         },
         {
           "attempted_at": "2026-12-16",
@@ -5224,66 +5321,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.181bb3ce2c7d",
-      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
-      "drivetrain": "RWD",
-      "generation": "I",
-      "german_market_hints": [],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match",
-      "model_family": "Elroq",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "Official Skoda Elroq price list (Stand 15.10.2026) lists Elroq 60 as 140 kW (190 PS), not 150 kW (204 PS); power mismatch prevents exact identity match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "60 (150 kW / 204 PS)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
         },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV",
@@ -5298,133 +5367,13 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "Official Skoda Enyaq price list (Stand 15.10.2026) row Enyaq 85x is 220 kW (299 PS); the inventory record carries a 58 kWh usable battery, conflicting with the 85x variant identity; exact identity not established; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 IDENTITY_CONFLICT: official Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 85x as 220 kW (299 PS) with 77 kWh netto / 82 kWh brutto; canonical record carries 58 kWh usable, conflicting with the 85x battery identity; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
       "technical_missing": [],
       "trim": null,
       "variant": "220 kW (299 PS) (85x)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.50b0de923f31",
-      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
-      "drivetrain": "AWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match",
-      "model_family": "Enyaq",
-      "model_year": 2025,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "RS (facelift-2025, 79 kWh)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/service/pdf-broschueren"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_verified",
-          "outcome_label": "official German price list retrieved and verified",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
-          "url": "https://www.skoda-auto.de/_doc/0bba92d6-fb41-4dbe-b44b-cf4e0edd8848"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "used_for_exact_identity_matches",
-          "outcome_label": "used_for_exact_identity_matches",
-          "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
-          "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.4f77ab342820",
-      "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
-      "drivetrain": "AWD",
-      "generation": "facelift-2025",
-      "german_market_hints": [],
-      "manufacturer": "Skoda",
-      "match_basis": "no_identity_match",
-      "model_family": "Enyaq Coupe",
-      "model_year": 2025,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "Official Skoda price list (Stand 15.10.2026) covers current 2026 model variants; this MY2025 facelift-2025 configuration has no matching applicable-model-year document retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "RS (facelift-2025, 79 kWh)"
     },
     {
       "attempted_sources": [
@@ -5611,9 +5560,39 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.toyota.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_exact_identity_matches_bZ4X_3_configs",
+          "outcome_label": "used_for_R4_exact_identity_matches_bZ4X_3_configs",
+          "source_sha256": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_404_not_found",
+          "outcome_label": "http_404_not_found",
+          "source_sha256": null,
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
         }
       ],
       "body_style": null,
@@ -5628,7 +5607,7 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 official Toyota Proace Electric price-list URLs returned HTTP 404; no applicable current German price list retrieved; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
@@ -5641,9 +5620,39 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
           "url": "https://www.toyota.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_exact_identity_matches_bZ4X_3_configs",
+          "outcome_label": "used_for_R4_exact_identity_matches_bZ4X_3_configs",
+          "source_sha256": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b",
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_404_not_found",
+          "outcome_label": "http_404_not_found",
+          "source_sha256": null,
+          "url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf"
         }
       ],
       "body_style": null,
@@ -5658,103 +5667,13 @@
       "model_year": 2026,
       "priority": 2,
       "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": true,
       "technical_missing": [],
       "trim": null,
       "variant": "Electric 75 kWh 100 kW/136 PS (-, FWD)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
-          "url": "https://www.toyota.de/"
-        }
-      ],
-      "body_style": null,
-      "ca_id": "ca.73e1b0fb0c66",
-      "config_id": "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
-      "drivetrain": "FWD",
-      "generation": null,
-      "german_market_hints": [],
-      "manufacturer": "Toyota",
-      "match_basis": "no_identity_match",
-      "model_family": "bZ4X",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "123 kW/167 PS (58 kWh, FWD, Active)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
-          "url": "https://www.toyota.de/"
-        }
-      ],
-      "body_style": null,
-      "ca_id": "ca.ebc58264c696",
-      "config_id": "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
-      "drivetrain": "FWD",
-      "generation": null,
-      "german_market_hints": [],
-      "manufacturer": "Toyota",
-      "match_basis": "no_identity_match",
-      "model_family": "bZ4X",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "165 kW/224 PS (73 kWh, FWD, Active Drive/Lounge)"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "http_200_reachable_no_verified_variant_evidence",
-          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
-          "url": "https://www.toyota.de/"
-        }
-      ],
-      "body_style": null,
-      "ca_id": "ca.baecfb3227ae",
-      "config_id": "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
-      "drivetrain": "AWD",
-      "generation": null,
-      "german_market_hints": [],
-      "manufacturer": "Toyota",
-      "match_basis": "no_identity_match",
-      "model_family": "bZ4X",
-      "model_year": 2026,
-      "priority": 2,
-      "priority_label": "technically_complete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.toyota.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": true,
-      "technical_missing": [],
-      "trim": null,
-      "variant": "252 kW/343 PS AWD (73 kWh, E-Motor vorn 165 kW + hinten 88 kW, Active Drive/Lounge)"
     },
     {
       "attempted_sources": [
@@ -5778,6 +5697,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -5822,6 +5755,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -5866,6 +5813,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -5910,6 +5871,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -5954,6 +5929,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": null,
@@ -5998,6 +5987,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": null,
@@ -6042,6 +6045,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": null,
@@ -6086,6 +6103,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": null,
@@ -6130,6 +6161,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": null,
@@ -6174,6 +6219,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -6218,6 +6277,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -6262,6 +6335,20 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.volkswagen.de/de/modelle/id-polo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.volkswagen.de/de/modelle/id7.html"
         }
       ],
       "body_style": "Hatchback",
@@ -6286,6 +6373,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.xpeng.com/de"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -6706,6 +6800,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.alpinecars.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.alpinecars.de/"
         }
       ],
       "body_style": null,
@@ -6863,6 +6964,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.dongfeng-global.com/"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -7088,69 +7196,6 @@
       ],
       "trim": null,
       "variant": "73.4 kWh FWD"
-    },
-    {
-      "attempted_sources": [
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.de/"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "official_german_price_list_no_exact_identity_match",
-          "outcome_label": "official German price list retrieved, no exact identity match",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "no_exact_identity_match_for_remaining_ev3_records",
-          "outcome_label": "no_exact_identity_match_for_remaining_ev3_records",
-          "source_sha256": "e5d504504071c0b9bae5b05e6036d3721c7ba7e37f3341b71d3377b83832ab36",
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf"
-        },
-        {
-          "attempted_at": "2026-12-16",
-          "network_blocked": false,
-          "outcome": "http_404_not_found",
-          "outcome_label": "http_404_not_found",
-          "source_sha256": null,
-          "url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-Niro-EV-Preisliste.pdf"
-        }
-      ],
-      "body_style": "SUV",
-      "ca_id": "ca.9c1a05eaac1c",
-      "config_id": "kia.ev3.sv1.long-range-fwd.my2025.bev",
-      "drivetrain": "FWD",
-      "generation": "SV1",
-      "german_market_hints": [],
-      "manufacturer": "Kia",
-      "match_basis": "no_identity_match",
-      "model_family": "EV3",
-      "model_year": 2025,
-      "priority": 4,
-      "priority_label": "remaining_technically_incomplete",
-      "reason": "Official Kia EV3 price list (Stand 1.10.2026) lists MY2027 58.3/81.4 kWh FWD/AWD trims Air/Earth/GT-Line; this MY2025 SV1 Long Range FWD record has no applicable model-year/trim match in the retrieved document; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.kia.de/ -> official German price list retrieved, no exact identity match; no identity-matched primary evidence found for this exact configuration.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_complete": false,
-      "technical_missing": [
-        "max_mass_kg",
-        "wltp_kwh_100km"
-      ],
-      "trim": null,
-      "variant": "Long Range FWD"
     },
     {
       "attempted_sources": [
@@ -7452,6 +7497,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.lotuscars.com/de-de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.lotuscars.com/de-de"
         }
       ],
       "body_style": null,
@@ -7479,6 +7531,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.lotuscars.com/de-de"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -7517,6 +7576,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.lotuscars.com/de-de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.lotuscars.com/de-de"
         }
       ],
       "body_style": null,
@@ -7549,6 +7615,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.rimac-automobili.com/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.rimac-automobili.com/"
         }
       ],
       "body_style": null,
@@ -7575,6 +7648,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.rimac-automobili.com/"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -7665,6 +7745,34 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
           "outcome": "used_for_exact_identity_matches",
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
@@ -7677,6 +7785,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV",
@@ -7691,7 +7831,7 @@
       "model_year": 2026,
       "priority": 4,
       "priority_label": "remaining_technically_incomplete",
-      "reason": "Official Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 60 as 140 kW (190 PS); the inventory record carries 150 kW, so power does not match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: official Skoda press release 09.01.2025 lists Enyaq 60 150 kW (204 PS), 63 kWh brutto, 44.400 EUR; canonical record carries 150 kW but 58 kWh usable / 61 kWh gross and gen2 MY2026, likely duplicate of skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev; not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": false,
@@ -7728,6 +7868,34 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
           "outcome": "used_for_exact_identity_matches",
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
@@ -7740,6 +7908,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV",
@@ -7754,7 +7954,7 @@
       "model_year": 2026,
       "priority": 4,
       "priority_label": "remaining_technically_incomplete",
-      "reason": "Official Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 85x as 220 kW (299 PS); the inventory record carries 210 kW, so power does not match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: current Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 85x as 220 kW (299 PS), while canonical gen2 record carries 210 kW and no technical mass/WLTP values; likely duplicate/variant conflict of confirmed Enyaq 85x (skoda.enyaq.85x-awd.bev); not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": false,
@@ -7791,6 +7991,34 @@
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "official_german_price_list_verified",
+          "outcome_label": "official German price list retrieved and verified",
+          "url": "https://www.skoda-media.de/press/detail/4463"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
           "outcome": "used_for_exact_identity_matches",
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "ed5df4bc67a2af7d666464b0df78c402e0db587a7225e7051cb2e1f384df8602",
@@ -7803,6 +8031,38 @@
           "outcome_label": "used_for_exact_identity_matches",
           "source_sha256": "207a7eba1e90570e0f2fde381428beb695dcbcf5320590ed5e7789defcfbef19",
           "url": "https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_50",
+          "outcome_label": "used_for_R4_historical_match_Elroq_50",
+          "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+          "url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_match_Elroq_60",
+          "outcome_label": "used_for_R4_historical_match_Elroq_60",
+          "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+          "url": "https://www.skoda-media.de/press/detail/4405"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_facelift_2025",
+          "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+          "url": "https://www.skoda-media.de/press/detail/4408"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "used_for_R4_historical_matches_Enyaq_RS",
+          "outcome_label": "used_for_R4_historical_matches_Enyaq_RS",
+          "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+          "url": "https://www.skoda-media.de/press/detail/4463"
         }
       ],
       "body_style": "SUV",
@@ -7817,7 +8077,7 @@
       "model_year": 2026,
       "priority": 4,
       "priority_label": "remaining_technically_incomplete",
-      "reason": "Official Skoda Enyaq Coupe price list (Stand 15.10.2026) lists Enyaq Coupe 85x as 220 kW (299 PS); the inventory record carries 210 kW, so power does not match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 POSSIBLE_DUPLICATE: official Skoda press release 09.01.2025 lists Enyaq Coupe 85x 210 kW (286 PS), 82 kWh brutto, 53.400 EUR; canonical record matches 77/82 kWh and 210 kW but labels gen2 MY2026 and has no WLTP/mass/own-weight; likely duplicate of skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev; not merged or minted; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.skoda-auto.de/service/pdf-broschueren -> official German price list retrieved and verified; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": false,
@@ -7836,6 +8096,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.suzuki.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf"
         }
       ],
       "body_style": null,
@@ -7850,7 +8117,7 @@
       "model_year": 2026,
       "priority": 4,
       "priority_label": "remaining_technically_incomplete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.suzuki.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 official Suzuki Deutschland e-Vitara price press PDF (17.12.2025) lists German trims Club/Comfort/Comfort+; canonical target trim Shine is not a German trim designation; no exact identity match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.suzuki.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": false,
@@ -7868,6 +8135,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.suzuki.de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf"
         }
       ],
       "body_style": null,
@@ -7882,7 +8156,7 @@
       "model_year": 2026,
       "priority": 4,
       "priority_label": "remaining_technically_incomplete",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. Official DE research attempt (2026-12-16): https://www.suzuki.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
+      "reason": "R4 official Suzuki Deutschland e-Vitara price press PDF (17.12.2025) lists German trims Club/Comfort/Comfort+; canonical target trim Shine is not a German trim designation; no exact identity match; kept UNCONFIRMED. Official DE research attempt (2026-12-16): https://www.suzuki.de/ -> HTTP 200 reachable, no verified exact-variant primary document retrieved; no identity-matched primary evidence found for this exact configuration.",
       "review_state": "PENDING",
       "status": "UNCONFIRMED",
       "technical_complete": false,
@@ -7894,6 +8168,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.xpeng.com/de"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -7933,6 +8214,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.xpeng.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.xpeng.com/de"
         }
       ],
       "body_style": null,
@@ -7960,6 +8248,13 @@
     },
     {
       "attempted_sources": [
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.xpeng.com/de"
+        },
         {
           "attempted_at": "2026-12-16",
           "network_blocked": false,
@@ -7999,6 +8294,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.xpeng.com/de"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://www.xpeng.com/de"
         }
       ],
       "body_style": null,
@@ -8032,6 +8334,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8064,6 +8373,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8096,6 +8412,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8128,6 +8451,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8160,6 +8490,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8192,6 +8529,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8224,6 +8568,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8256,6 +8607,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8288,6 +8646,13 @@
           "outcome": "http_200_reachable_no_verified_variant_evidence",
           "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
           "url": "https://www.smart.com/de/de/"
+        },
+        {
+          "attempted_at": "2026-12-16",
+          "network_blocked": false,
+          "outcome": "http_200_reachable_no_verified_variant_evidence",
+          "outcome_label": "HTTP 200 reachable, no verified exact-variant primary document retrieved",
+          "url": "https://de.smart.com/de/models/"
         }
       ],
       "body_style": null,
@@ -8314,10 +8679,10 @@
     }
   ],
   "priority_counts": {
-    "1": 25,
-    "2": 109,
+    "1": 20,
+    "2": 100,
     "3": 6,
-    "4": 52
+    "4": 51
   },
   "schema_version": "dach008-unresolved-worklist-3"
 }

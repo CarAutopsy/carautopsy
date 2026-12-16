@@ -11,9 +11,9 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 - sorted_by_config_id: True
 - existing_de_pair_records_count: 223
 - overlap_with_existing_de_pair_records: 0
-- evidence_index_items: 28
-- rows_with_evidence: 28
-- rows_unconfirmed: 192
+- evidence_index_items: 43
+- rows_with_evidence: 43
+- rows_unconfirmed: 177
 - as_of: 2026-12-16
 
 ## Class counts
@@ -22,8 +22,8 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 - DISCONTINUED: 0
 - EQUIVALENT_LOCAL: 0
 - IMPORT_ONLY: 0
-- OFFICIAL_NEW: 28
-- UNCONFIRMED: 192
+- OFFICIAL_NEW: 43
+- UNCONFIRMED: 177
 
 ## Research summary
 
@@ -32,24 +32,24 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 - network_blocked_manufacturers: 20
 - network_blocked_unresolved_rows: 104
 - reachable_manufacturers: 17
-- new_official_documents_verified: 4
-- official_documents_supporting_evidence_total: 7
-- new_official_findings: 22
+- new_official_documents_verified: 12
+- official_documents_supporting_evidence_total: 15
+- new_official_findings: 37
 
 ## Worklist priorities
 
-- priority 1: 25
-- priority 2: 109
+- priority 1: 20
+- priority 2: 100
 - priority 3: 6
-- priority 4: 52
-- model_family_groups: 92
+- priority 4: 51
+- model_family_groups: 85
 
 ## Prices
 
-- total_observations: 26
-- new_german_prices: 22
-- month_precision_prices: 4
-- day_precision_prices: 22
+- total_observations: 43
+- new_german_prices: 17
+- month_precision_prices: 7
+- day_precision_prices: 35
 
 ## First 30 outcomes (sorted by config_id)
 
@@ -112,6 +112,80 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 | skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.bev | ca.f2b81b2b09ba | Skoda | Skoda Enyaq | OFFICIAL_NEW | 2026-10-15 | 59440.0 | https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38 |
 | skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev | ca.df603c37ea69 | Skoda | Skoda Enyaq | OFFICIAL_NEW | 2026-10-15 | 50990.0 | https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38 |
 | skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev | ca.5ee09e59ef88 | Skoda | Skoda Enyaq | OFFICIAL_NEW | 2026-10-15 | 59440.0 | https://www.skoda-auto.de/_doc/c1847f69-4c0d-45a2-a000-138dbf591d38 |
+
+## Operation DACH-008-R4 (as of 2026-12-16)
+
+- base_head: 7368919adc1b70b1815002a344de8a389f04f128
+- read_only_ledger_head: 443fed8fe8f33d35cfe00a02967b704bb8eab41e
+
+### Mission A - two missing German prices
+
+| target | ca_id | gross_list_price_eur | effective_date | date_precision | source_url | source_sha256 |
+|---|---|---:|---|---|---|---|
+| Opel Corsa Electric 156 PS / 115 kW | opel.corsa.electric-156-ps-115-kw.bev | 31490.0 | None | None | https://www.opel.de/hub/datasheet/corsa-my26-de.html | 0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d |
+| Peugeot E-308 SW 156 / 55.4 kWh MY2026 | peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev | 43635.0 | 2026-12-01 | DAY | https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf | 34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7 |
+
+Opel retained R1 hash/date null (no date printed; retrieval date not invented). Peugeot retained R1 effective 2026-12-01; live page now shows Stand 01.10.2026 with identical list prices (documented in evidence). No promotional/leasing/wrong-battery prices used.
+
+### Mission B - 20 identity mismatches
+
+| outcome | count |
+|---|---:|
+| EXACT_MATCH | 0 |
+| DOCUMENTED_EQUIVALENCE | 1 |
+| HISTORICAL_MATCH | 10 |
+| IDENTITY_CONFLICT | 3 |
+| POSSIBLE_DUPLICATE | 6 |
+| INSUFFICIENT_EVIDENCE | 0 |
+
+| config_id | outcome | price_recovered | gross_list_price_eur | possible_duplicate_of |
+|---|---|---|---:|---|
+| cupra.born.vz.bev | IDENTITY_CONFLICT | False |  |  |
+| kia.ev3.standard.bev | POSSIBLE_DUPLICATE | False |  | kia.ev3.sv.air-standard-range.suv.my2027.bev |
+| kia.ev3.sv1.long-range-fwd.my2025.bev | DOCUMENTED_EQUIVALENCE | True | 41390.0 |  |
+| kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev | HISTORICAL_MATCH | True | 45690.0 |  |
+| skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev | POSSIBLE_DUPLICATE | False |  | skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev |
+| skoda.elroq.50.bev | POSSIBLE_DUPLICATE | False |  | skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev |
+| skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev | HISTORICAL_MATCH | True | 33900.0 |  |
+| skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev | HISTORICAL_MATCH | True | 38400.0 |  |
+| skoda.enyaq-coupe.85.bev | IDENTITY_CONFLICT | False |  |  |
+| skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev | HISTORICAL_MATCH | True | 46850.0 |  |
+| skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev | HISTORICAL_MATCH | True | 51150.0 |  |
+| skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev | HISTORICAL_MATCH | True | 53400.0 |  |
+| skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev | HISTORICAL_MATCH | True | 60850.0 |  |
+| skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev | POSSIBLE_DUPLICATE | False |  | skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev |
+| skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev | IDENTITY_CONFLICT | False |  |  |
+| skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev | HISTORICAL_MATCH | True | 44400.0 |  |
+| skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev | HISTORICAL_MATCH | True | 48900.0 |  |
+| skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev | HISTORICAL_MATCH | True | 58600.0 |  |
+| skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev | POSSIBLE_DUPLICATE | False |  | skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev |
+| skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev | POSSIBLE_DUPLICATE | False |  | skoda.enyaq.85x-awd.bev |
+
+Promoted (DOCUMENTED_EQUIVALENCE or HISTORICAL_MATCH with exact official evidence): 11. Conflicts and possible duplicates are recorded only; no identities merged or minted; all 9 remain UNCONFIRMED/PENDING.
+
+### Mission C - remaining reachable targets
+
+- baseline unresolved: 192 = 104 network-blocked + 88 reachable
+- excluded Mission B targets: 20
+- reachable targets processed: 68 across 14 makes: Alpine, BYD, Dongfeng, Lotus, MG, Nissan, Polestar, Renault, Rimac, Suzuki, Toyota, Volkswagen, XPeng, smart
+- confirmed in Mission C: 4 (nissan.leaf.gen3-2026.engage.fwd.my2026.bev, toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev, toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev, toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev)
+- unresolved after R4: 177 (network-blocked rows unchanged: 104)
+
+No blocked-domain sweep repeated. Official docs inspected/pages attempted are recorded per manufacturer in de_research_attempts.json. Townstar (L1/L2 trim ambiguity) and Suzuki (Shine not a DE trim) were not promoted; Proace PDF URLs 404.
+
+### Mission D - calculation candidates
+
+- output: data/research/price_atlas/dach008/de_calculation_candidates.jsonl
+- candidates: 43 (one per confirmed German price observation)
+- price_ready: 43 / technical_ready: 37 / operating_candidate: 37 / ownership_candidate: 0 / technically_blocked: 6
+- contract basis: #432 read-only ledger head 443fed8fe8f33d35cfe00a02967b704bb8eab41e; DE operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power not required for DE BEV
+- DE BEV operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power is NOT required for DE BEV. Missing canonical values are never manufactured; blocked rows list exact technical_missing fields.
+- Acquisition-price readiness is tracked separately from residual-value availability: all ownership candidates are false and blocked by RESIDUAL_VALUE_REQUIRED / CUSTOMER_RESALE_EVIDENCE_UNAVAILABLE.
+
+### R4 output files sha256
+
+- de_calculation_candidates.jsonl: 3ca8c5e21d35c852f8a025f760f521d52b5a3156a3721df4cda859d8bda66a68
+- identity_reconciliation.jsonl: fa0b95ecdd73838af279f5e896c394985ea2fac526af45c3e449dc714eeb34c2
 
 ## Contract
 

@@ -41,7 +41,7 @@ RECOVERED_SOURCES: dict[str, dict[str, Any]] = {
         "document_locator": "title='Opel Corsa MY26 – Datenblatt (de-DE)'; section='Motoren und Preise' / 'Electric 115 kW (156 PS) Automatik'",
         "applicable_date": None,
         "applicable_date_note": "No explicit Preisstand/gültig-ab date stated in retrieved HTML; page is MY26 datasheet (retrieved 2026-12-16).",
-        "exact_variant_evidence": "Electric 115 kW (156 PS) Automatik listed with DE prices (e.g. 31.490 € Edition, 31.990 € Yes, 32.890 € GS, 34.290 € GS, 36.890 € GSe) on official Opel DE datasheet; page also states 'Electric 51 kWh: 1.544' (Leergewicht) for Electric 51 kWh variant family.",
+        "exact_variant_evidence": "Electric 115 kW (156 PS) Automatik: Start 31.490 €, Edition 31.990 €, Yes 32.890 €, GS 34.290 €, Ultimate 36.890 €; 51 kWh netto; WLTP 14,5 kWh/100 km; Leergewicht 1.544 kg; zulässiges Gesamtgewicht 1.920 kg (official Opel DE Corsa MY26 datasheet).",
     },
     "bmw_i4_edrive35_de_preisliste_2026_11": {
         "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
@@ -90,8 +90,8 @@ RECOVERED_SOURCES: dict[str, dict[str, Any]] = {
         "bytes": 6662252,
         "document_locator": "page 1 '308 / 308 SW / Stand: 01. Dezember 2026 - Änderungen vorbehalten'; page 4 'PREISE 308 SW' row 'Elektromotor 156 (115 kW) — 55-kWh-Batterie'",
         "applicable_date": "2026-12-01",
-        "applicable_date_note": "Preisstand/Stand stated on page 1: '01. Dezember2026'.",
-        "exact_variant_evidence": "308 SW table row: 'Elektromotor 156 (115 kW) — 55-kWh-Batterie' (BEV, 156 PS / 115 kW, 55 kWh battery) listed with DE prices on official Peugeot DE price list.",
+        "applicable_date_note": "Preisstand/Stand stated on page 1: '01. Dezember 2026'. Retained R1 source edition; direct 2026-12-16 retrieval returned HTTP 403 and an accessible live page showed Stand 01. Oktober 2026 with identical prices (documented in evidence_recovery.json r4_verification_notes).",
+        "exact_variant_evidence": "Elektromotor 156 (115 kW) – 55-kWh-Batterie: Style 43.635 €, Business 45.305 €, Allure Plus 46.595 €, GT Plus 51.020 €, GT Exclusive 51.740 €; WLTP 15,1–15,7 kWh/100 km; Batterie 55 kWh netto / 58 kWh brutto; zulässiges Gesamtgewicht 2.200 kg (official Peugeot DE Preisliste 308 / 308 SW, Stand 01.12.2026).",
     },
 }
 
@@ -156,6 +156,9 @@ BMW_DE_PRICES: dict[str, dict[str, Any]] = {
 # data/research/price_atlas/dach008/artifacts/ so the hashes can be re-verified.
 # ---------------------------------------------------------------------------
 AS_OF = "2026-12-16"
+BASE_HEAD = "7368919adc1b70b1815002a344de8a389f04f128"
+READ_ONLY_LEDGER_HEAD = "443fed8fe8f33d35cfe00a02967b704bb8eab41e"
+READ_ONLY_LEDGER_INVENTORY_SHA256 = "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98"
 NEW_OFFICIAL_SOURCES: dict[str, dict[str, Any]] = {
     "cupra_born_de_preisliste_2026_12_15": {
         "source_url": "https://www.cupra.com/content/dam/countries/de/cupra-website/services/kataloge-preislisten/Preisliste_Born_doppel_cars-models-pricelist-K11-NA.pdf",
@@ -536,6 +539,416 @@ if len(NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG) != len(_NEW_OFFICIAL_EVIDENCE_LIST):
     raise RuntimeError("duplicate config_id in NEW_DE_OFFICIAL_EVIDENCE")
 
 
+# ---------------------------------------------------------------------------
+# DACH-008-R4: targeted German recovery sources (downloaded 2026-12-16).
+# Used artifacts are committed under data/research/price_atlas/dach008/artifacts/
+# so every hash cited in R4 evidence can be independently re-verified.
+# ---------------------------------------------------------------------------
+R4_OFFICIAL_SOURCES: dict[str, dict[str, Any]] = {
+    "skoda_elroq_de_preisliste_2025_08_18": {
+        "source_url": "https://www.skoda-media.de/model_optional/genpdf/117/23/276",
+        "source_sha256": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+        "bytes": 316829,
+        "content_type": "application/pdf",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/skoda_elroq_preisliste_2025-08-18.pdf",
+        "applicable_date": "2025-08-18",
+        "applicable_date_note": "PDF 'Elroq 2025' edition; PDF metadata CreationDate 2025-08-18 (no printed Stand date; day taken from explicit document metadata, not retrieval date).",
+        "market": "DE",
+    },
+    "skoda_elroq_de_press_2024_12_20": {
+        "source_url": "https://www.skoda-media.de/press/detail/4405",
+        "source_sha256": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+        "bytes": 53071,
+        "content_type": "text/html",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/skoda_press_4405_elroq_2024-12-20.html",
+        "applicable_date": "2024-12-20",
+        "applicable_date_note": "Official Skoda Media press release dated 20. Dezember 2024.",
+        "market": "DE",
+    },
+    "skoda_enyaq_de_press_2025_01_09": {
+        "source_url": "https://www.skoda-media.de/press/detail/4408",
+        "source_sha256": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+        "bytes": 56170,
+        "content_type": "text/html",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/skoda_press_4408_enyaq_2025-01-09.html",
+        "applicable_date": "2025-01-09",
+        "applicable_date_note": "Official Skoda Media press release dated 9. Januar 2025.",
+        "market": "DE",
+    },
+    "skoda_enyaq_rs_de_press_2025_05_13": {
+        "source_url": "https://www.skoda-media.de/press/detail/4463",
+        "source_sha256": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+        "bytes": 54034,
+        "content_type": "text/html",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/skoda_press_4463_enyaq_rs_2025-05-13.html",
+        "applicable_date": "2025-05-13",
+        "applicable_date_note": "Official Skoda Media press release dated 13. Mai 2025.",
+        "market": "DE",
+    },
+    "kia_ev3_de_preisliste_my2025_2025_05_21": {
+        "source_url": "https://www.autohaus-dorn.de/wp-content/uploads/2026/01/Kia-Germany-EV3-Preisliste.pdf",
+        "source_sha256": "069f97dd249f175728faa1ccf57d33557a68c8776d92eb819224d34cf2dc777d",
+        "bytes": 1666764,
+        "content_type": "application/pdf",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/kia_ev3_preisliste_my2025_2025-05-21.pdf",
+        "applicable_date": "2025-05-21",
+        "applicable_date_note": "Official Kia Deutschland GmbH price list PDF, Modelljahr 2025, Stand: 21. Mai 2025; stored copy is hosted by an authorized Kia dealer (current kia.com URL serves the MY2027 edition).",
+        "market": "DE",
+    },
+    "kia_niro_ev_de_preisliste_my2024_2024_02_05": {
+        "source_url": "https://www.perras.de/wp-content/uploads/2024/02/Kia-Germany-Niro-EV-Preisliste-1.pdf",
+        "source_sha256": "87f8835a3dc3e33cb7e15df8b947877ab1ccdeb7b26904f755dd9dc781e11d4e",
+        "bytes": 1265067,
+        "content_type": "application/pdf",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/kia_niro_ev_preisliste_my2024_2024-02-05.pdf",
+        "applicable_date": "2024-02-05",
+        "applicable_date_note": "Official Kia Deutschland GmbH price list PDF, Modelljahr 2024, Stand: 5. Februar 2024; stored copy is hosted by an authorized Kia dealer (current kia.com Niro EV URL returned HTTP 404).",
+        "market": "DE",
+    },
+    "toyota_bz4x_de_preisliste_2026_08": {
+        "source_url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_bz4x.pdf",
+        "source_sha256": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b",
+        "bytes": 4004427,
+        "content_type": "application/pdf",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/toyota_bz4x_preisliste_2026-08.pdf",
+        "applicable_date": "2026-08",
+        "applicable_date_note": "Toyota bZ4X 'Preise und Fakten' German price list; back page states Stand: August 2026 (month precision).",
+        "market": "DE",
+    },
+    "nissan_leaf_de_preisliste_2026_11_03": {
+        "source_url": "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Leaf/leaf-preisliste.pdf",
+        "source_sha256": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
+        "bytes": 5563862,
+        "content_type": "application/pdf",
+        "artifact_relpath": "data/research/price_atlas/dach008/artifacts/nissan_leaf_preisliste_2026-11-03.pdf",
+        "applicable_date": "2026-11-03",
+        "applicable_date_note": "Nissan Leaf German price list; footer states Stand: 03.11.2026 (day precision).",
+        "market": "DE",
+    },
+}
+
+
+def _r4_evidence(
+    *,
+    config_id: str,
+    source_key: str,
+    make: str,
+    model: str,
+    display_model: str,
+    power_kw: int,
+    power_ps: int,
+    drivetrain: str,
+    variant_designation: str | None = None,
+    battery_pair: tuple[float, ...] | None = None,
+    min_model_year: int | None = None,
+    exact_model_year: int | None = None,
+    excluded_generations: tuple[str, ...] = (),
+    locator: str,
+    excerpt: str,
+    price_eur: float,
+    price_trim: str | None,
+    price_type: str,
+    price_excerpt: str,
+    price_locator: str,
+    match_basis_extra: str | None = None,
+) -> dict[str, Any]:
+    src = R4_OFFICIAL_SOURCES[source_key]
+    parts = [f"make={make}", f"model={model}"]
+    if variant_designation:
+        parts.append(f"variant_designation={variant_designation}")
+    parts.extend([f"power_kw={power_kw}", f"power_ps={power_ps}"])
+    if battery_pair:
+        parts.append("battery_kwh=" + "/".join(f"{x:g}" for x in battery_pair))
+    parts.append(f"drivetrain={drivetrain}")
+    if min_model_year is not None:
+        parts.append(f"model_year>={min_model_year}")
+    if exact_model_year is not None:
+        parts.append(f"model_year={exact_model_year}")
+    if match_basis_extra:
+        parts.append(match_basis_extra)
+    return {
+        "config_id": config_id,
+        "source_key": source_key,
+        "make": make,
+        "model": model,
+        "display_model": display_model,
+        "variant_designation": variant_designation,
+        "power_kw": power_kw,
+        "power_ps": power_ps,
+        "battery_pair": battery_pair,
+        "drivetrain": drivetrain,
+        "min_model_year": min_model_year,
+        "exact_model_year": exact_model_year,
+        "excluded_generations": list(excluded_generations),
+        "source_url": src["source_url"],
+        "source_sha256": src["source_sha256"],
+        "applicable_date": src["applicable_date"],
+        "locator": locator,
+        "excerpt": excerpt,
+        "match_basis": "exact_identity_match:" + ",".join(parts),
+        "price": {
+            "gross_list_price_eur": float(price_eur),
+            "trim": price_trim,
+            "price_type": price_type,
+            "supporting_excerpt": price_excerpt,
+            "page_or_locator": price_locator,
+        },
+    }
+
+
+_R4_EVIDENCE_LIST: list[dict[str, Any]] = [
+    # Mission B: Kia EV3 MY2025 Long Range FWD (documented equivalence to DE trims).
+    _r4_evidence(
+        config_id="kia.ev3.sv1.long-range-fwd.my2025.bev",
+        source_key="kia_ev3_de_preisliste_my2025_2025_05_21",
+        make="Kia", model="EV3", display_model="Kia EV3",
+        variant_designation="Long Range", power_kw=150, power_ps=204,
+        battery_pair=(81.4,), drivetrain="FWD", exact_model_year=2025,
+        locator="Kia EV3 Preisliste Modelljahr 2025, Stand 21. Mai 2025; page 4 'Preise' table, row '81,4-kWh-Batterie, 150 kW (204 PS), Frontantrieb', column Air",
+        excerpt="Kia EV3 81,4-kWh-Batterie, 150 kW (204 PS), Frontantrieb: Air 41.390,00 EUR inkl. 19% MwSt.; Earth 43.690,00 EUR; GT-line 48.690,00 EUR (Modelljahr 2025, Stand 21. Mai 2025).",
+        price_eur=41390.0, price_trim="Air",
+        price_type="unverbindliche Preisempfehlung der Kia Deutschland GmbH inkl. 19% MwSt. (Einstiegsausstattung Air)",
+        price_excerpt="EV3 81,4-kWh-Batterie, 150 kW (204 PS), Frontantrieb, Air: 41.390,00 EUR inkl. 19% MwSt. (Modelljahr 2025, Stand 21. Mai 2025).",
+        price_locator="page 4 'Preise' table, 81,4-kWh FWD row, column Air",
+        match_basis_extra="documented_equivalence=MY2025_Long_Range_FWD_german_trims_Air_Earth_GTline_base_Air",
+    ),
+    # Mission B: Kia Niro EV MY2024 historical edition.
+    _r4_evidence(
+        config_id="kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+        source_key="kia_niro_ev_de_preisliste_my2024_2024_02_05",
+        make="Kia", model="Niro", display_model="Kia Niro EV",
+        variant_designation=None, power_kw=150, power_ps=204,
+        battery_pair=(64.8,), drivetrain="FWD",
+        locator="Kia Niro EV Preisliste Modelljahr 2024, Stand 5. Februar 2024; page 2 'Preise' table, row 'Elektromotor 64,8 kWh 150 (204) ... 16,2 ...', columns Vision/Inspiration",
+        excerpt="Kia Niro EV Elektromotor 64,8 kWh, 150 kW (204 PS), 16,2 kWh/100 km, 0 g/km: Vision 45.690,00 EUR inkl. 19% MwSt.; Inspiration 47.590,00 EUR (Modelljahr 2024, Stand 5. Februar 2024).",
+        price_eur=45690.0, price_trim="Vision",
+        price_type="unverbindliche Preisempfehlung der Kia Deutschland GmbH inkl. 19% MwSt. (Einstiegsausstattung Vision)",
+        price_excerpt="Kia Niro EV 64,8 kWh 150 kW (204 PS), Vision: 45.690,00 EUR inkl. 19% MwSt. (Modelljahr 2024, Stand 5. Februar 2024).",
+        price_locator="page 2 'Preise' table, row 'Elektromotor 64,8 kWh 150 (204)', column Vision",
+        match_basis_extra="historical_edition=MY2024;official_gross_mass_2200_kg;official_own_weight_1757_1814_kg",
+    ),
+    # Mission B: Skoda Elroq 50 generation-I historical edition.
+    _r4_evidence(
+        config_id="skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+        source_key="skoda_elroq_de_preisliste_2025_08_18",
+        make="Skoda", model="Elroq", display_model="Skoda Elroq",
+        variant_designation="50", power_kw=125, power_ps=170, drivetrain="RWD",
+        locator="Preise und Ausstattung Elroq 2025, page 1 'Motoren' table, column 50; footnote 'Stromverbrauch (kombiniert): 15,7 - 17,1 kWh/100 km'",
+        excerpt="Elroq 50: 33.900,00 EUR; 50: 125 kW (170 PS); Stromverbrauch (kombiniert) 15,7 - 17,1 kWh/100 km (Preise und Ausstattung Elroq 2025; PDF edition 2025-08-18).",
+        price_eur=33900.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Elroq 50)",
+        price_excerpt="Elroq 50: 33.900,00 EUR inkl. 19% MwSt. (Preise und Ausstattung Elroq 2025; 125 kW/170 PS; 15,7-17,1 kWh/100 km).",
+        price_locator="page 1 'Motoren' table, column 50",
+        match_basis_extra="historical_edition=Elroq_2025;battery_not_stated_in_source",
+    ),
+    # Mission B: Skoda Elroq 60 generation-I historical edition.
+    _r4_evidence(
+        config_id="skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+        source_key="skoda_elroq_de_press_2024_12_20",
+        make="Skoda", model="Elroq", display_model="Skoda Elroq",
+        variant_designation="60", power_kw=150, power_ps=204,
+        battery_pair=(59.0, 63.0), drivetrain="RWD",
+        locator="Pressemitteilung 20. Dezember 2024; Tabelle 'Skoda Elroq - Motorisierungen und Preise in Euro', Zeile 'Elroq 60 150 kW (204 PS) 1-Gang (EV) 38.400'; Text '63 kWh (59 kWh netto)'",
+        excerpt="Elroq 60 150 kW (204 PS), 1-Gang (EV), Preis 38.400 EUR; Batterie 63 kWh (59 kWh netto); WLTP 15,82-15,96 kWh/100 km (Pressemitteilung Skoda Auto Deutschland, 20. Dezember 2024).",
+        price_eur=38400.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Elroq 60)",
+        price_excerpt="Skoda Elroq 60 150 kW (204 PS), 1-Gang (EV): 38.400 EUR (Pressemitteilung 20. Dezember 2024).",
+        price_locator="Pressemitteilungstabelle 'Skoda Elroq - Motorisierungen und Preise in Euro', row Elroq 60",
+        match_basis_extra="historical_edition=Elroq_2024-12-20",
+    ),
+    # Mission B: Skoda Enyaq facelift-2025 historical edition (9 Jan 2025).
+    _r4_evidence(
+        config_id="skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        source_key="skoda_enyaq_de_press_2025_01_09",
+        make="Skoda", model="Enyaq", display_model="Skoda Enyaq",
+        variant_designation="60", power_kw=150, power_ps=204,
+        battery_pair=(63.0,), drivetrain="RWD",
+        locator="Pressemitteilung 9. Januar 2025; Tabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', Zeile 'Enyaq 60 150 kW (204 PS) 1-Gang (EV), Heck 44.400'; Text WLTP 15,5-16,7 kWh/100 km",
+        excerpt="Enyaq 60 150 kW (204 PS), 1-Gang (EV), Heck: 44.400 EUR; Stromverbrauch 15,5-16,7 kWh/100 km; Batterie 63 kWh brutto (Pressemitteilung Skoda Auto Deutschland, 9. Januar 2025).",
+        price_eur=44400.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq 60)",
+        price_excerpt="Skoda Enyaq 60 150 kW (204 PS), Heck: 44.400 EUR (Pressemitteilung 9. Januar 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', row Enyaq 60",
+        match_basis_extra="historical_edition=MY2025_facelift_2025-01-09",
+    ),
+    _r4_evidence(
+        config_id="skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev",
+        source_key="skoda_enyaq_de_press_2025_01_09",
+        make="Skoda", model="Enyaq", display_model="Skoda Enyaq",
+        variant_designation="85", power_kw=210, power_ps=286,
+        battery_pair=(82.0,), drivetrain="RWD",
+        locator="Pressemitteilung 9. Januar 2025; Tabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', Zeile 'Enyaq 85 210 kW (286 PS) 1-Gang (EV), Heck 48.900'; Text WLTP 14,9-16,0 kWh/100 km",
+        excerpt="Enyaq 85 210 kW (286 PS), 1-Gang (EV), Heck: 48.900 EUR; Stromverbrauch 14,9-16,0 kWh/100 km; Batterie 82 kWh brutto (Pressemitteilung Skoda Auto Deutschland, 9. Januar 2025).",
+        price_eur=48900.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq 85)",
+        price_excerpt="Skoda Enyaq 85 210 kW (286 PS), Heck: 48.900 EUR (Pressemitteilung 9. Januar 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', row Enyaq 85",
+        match_basis_extra="historical_edition=MY2025_facelift_2025-01-09",
+    ),
+    _r4_evidence(
+        config_id="skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+        source_key="skoda_enyaq_de_press_2025_01_09",
+        make="Skoda", model="Enyaq Coupe", display_model="Skoda Enyaq Coupe",
+        variant_designation="60", power_kw=150, power_ps=204,
+        battery_pair=(63.0,), drivetrain="RWD",
+        locator="Pressemitteilung 9. Januar 2025; Tabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', Zeile 'Enyaq Coupe 60 150 kW (204 PS) 1-Gang (EV), Heck 46.850'; Text WLTP 15,1-16,2 kWh/100 km",
+        excerpt="Enyaq Coupe 60 150 kW (204 PS), 1-Gang (EV), Heck: 46.850 EUR; Stromverbrauch 15,1-16,2 kWh/100 km; Batterie 63 kWh brutto (Pressemitteilung Skoda Auto Deutschland, 9. Januar 2025).",
+        price_eur=46850.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq Coupe 60)",
+        price_excerpt="Skoda Enyaq Coupe 60 150 kW (204 PS), Heck: 46.850 EUR (Pressemitteilung 9. Januar 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', row Enyaq Coupe 60",
+        match_basis_extra="historical_edition=MY2025_facelift_2025-01-09",
+    ),
+    _r4_evidence(
+        config_id="skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+        source_key="skoda_enyaq_de_press_2025_01_09",
+        make="Skoda", model="Enyaq Coupe", display_model="Skoda Enyaq Coupe",
+        variant_designation="85", power_kw=210, power_ps=286,
+        battery_pair=(82.0,), drivetrain="RWD",
+        locator="Pressemitteilung 9. Januar 2025; Tabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', Zeile 'Enyaq Coupe 85 210 kW (286 PS) 1-Gang (EV), Heck 51.150'; Text WLTP 14,7-15,6 kWh/100 km",
+        excerpt="Enyaq Coupe 85 210 kW (286 PS), 1-Gang (EV), Heck: 51.150 EUR; Stromverbrauch 14,7-15,6 kWh/100 km; Batterie 82 kWh brutto (Pressemitteilung Skoda Auto Deutschland, 9. Januar 2025).",
+        price_eur=51150.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq Coupe 85)",
+        price_excerpt="Skoda Enyaq Coupe 85 210 kW (286 PS), Heck: 51.150 EUR (Pressemitteilung 9. Januar 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', row Enyaq Coupe 85",
+        match_basis_extra="historical_edition=MY2025_facelift_2025-01-09",
+    ),
+    _r4_evidence(
+        config_id="skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+        source_key="skoda_enyaq_de_press_2025_01_09",
+        make="Skoda", model="Enyaq Coupe", display_model="Skoda Enyaq Coupe",
+        variant_designation="85x", power_kw=210, power_ps=286,
+        battery_pair=(82.0,), drivetrain="AWD",
+        locator="Pressemitteilung 9. Januar 2025; Tabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', Zeile 'Enyaq Coupe 85x 210 kW (286 PS) 2x1-Gang (EV), Allrad 53.400'; Text WLTP 15,4-16,3 kWh/100 km",
+        excerpt="Enyaq Coupe 85x 210 kW (286 PS), 2x1-Gang (EV), Allrad: 53.400 EUR; Stromverbrauch 15,4-16,3 kWh/100 km; Batterie 82 kWh brutto (Pressemitteilung Skoda Auto Deutschland, 9. Januar 2025).",
+        price_eur=53400.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq Coupe 85x)",
+        price_excerpt="Skoda Enyaq Coupe 85x 210 kW (286 PS), Allrad: 53.400 EUR (Pressemitteilung 9. Januar 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', row Enyaq Coupe 85x",
+        match_basis_extra="historical_edition=MY2025_facelift_2025-01-09",
+    ),
+    # Mission B: Skoda Enyaq / Enyaq Coupe RS historical edition (13 May 2025).
+    _r4_evidence(
+        config_id="skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+        source_key="skoda_enyaq_rs_de_press_2025_05_13",
+        make="Skoda", model="Enyaq", display_model="Skoda Enyaq",
+        variant_designation="RS", power_kw=250, power_ps=340,
+        battery_pair=(79.0, 84.0), drivetrain="AWD",
+        locator="Pressemitteilung 13. Mai 2025; Preistabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', Zeile 'Enyaq RS 250 kW (340 PS) ... 58.600'; Text '84 kWh (79 kWh netto)' und WLTP 16,0-16,6 kWh/100 km",
+        excerpt="Enyaq RS 250 kW (340 PS), 84 kWh brutto / 79 kWh netto, Preis 58.600 EUR; Stromverbrauch 16,0-16,6 kWh/100 km (Pressemitteilung Skoda Auto Deutschland, 13. Mai 2025).",
+        price_eur=58600.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq RS)",
+        price_excerpt="Skoda Enyaq RS 250 kW (340 PS): 58.600 EUR (Pressemitteilung 13. Mai 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', row Enyaq RS",
+        match_basis_extra="historical_edition=MY2025_RS_2025-05-13",
+    ),
+    _r4_evidence(
+        config_id="skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
+        source_key="skoda_enyaq_rs_de_press_2025_05_13",
+        make="Skoda", model="Enyaq Coupe", display_model="Skoda Enyaq Coupe",
+        variant_designation="RS", power_kw=250, power_ps=340,
+        battery_pair=(79.0, 84.0), drivetrain="AWD",
+        locator="Pressemitteilung 13. Mai 2025; Preistabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', Zeile 'Enyaq Coupe RS ... 60.850'; Text WLTP 15,8-16,2 kWh/100 km",
+        excerpt="Enyaq Coupe RS 250 kW (340 PS), 84 kWh brutto / 79 kWh netto, Preis 60.850 EUR; Stromverbrauch 15,8-16,2 kWh/100 km (Pressemitteilung Skoda Auto Deutschland, 13. Mai 2025).",
+        price_eur=60850.0, price_trim=None,
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. (Enyaq Coupe RS)",
+        price_excerpt="Skoda Enyaq Coupe RS 250 kW (340 PS): 60.850 EUR (Pressemitteilung 13. Mai 2025).",
+        price_locator="Preistabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', row Enyaq Coupe RS",
+        match_basis_extra="historical_edition=MY2025_RS_2025-05-13",
+    ),
+    # Mission C: Toyota bZ4X German price list (Stand August 2026).
+    _r4_evidence(
+        config_id="toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev",
+        source_key="toyota_bz4x_de_preisliste_2026_08",
+        make="Toyota", model="bZ4X", display_model="Toyota bZ4X",
+        power_kw=123, power_ps=167, battery_pair=(54.0, 58.0), drivetrain="FWD",
+        min_model_year=2026,
+        locator="Toyota bZ4X Preise und Fakten, Stand August 2026; page 2 'DIE PREISE', row 'Elektromotor, 123 kW (167 PS), Frontantrieb, 58 kWh Batterie', column bZ4X Comfort 42.990; page 9 'Batterie und Laden' brutto/netto 58/54 kWh",
+        excerpt="bZ4X Elektromotor 123 kW (167 PS), Frontantrieb, 58 kWh Batterie: Comfort 42.990,- EUR; WLTP 13,9 kWh/100 km; Batterie 58/54 kWh brutto/netto; zulässiges Gesamtgewicht 2.465 kg, Leergewicht 2.014 kg (Stand August 2026).",
+        price_eur=42990.0, price_trim="Comfort",
+        price_type="unverbindliche Preisempfehlung der Toyota Deutschland GmbH inkl. 19% MwSt. zzgl. Überführungskosten (Ausstattungslinie Comfort)",
+        price_excerpt="Toyota bZ4X 123 kW (167 PS) FWD 58 kWh: Comfort 42.990,- EUR inkl. 19% MwSt. (Preisliste Stand August 2026).",
+        price_locator="page 2 'DIE PREISE' table, 123 kW/167 PS FWD row, column bZ4X Comfort",
+        match_basis_extra="german_trim=Comfort;canonical_variant_trim_suffix_Active_not_DE",
+    ),
+    _r4_evidence(
+        config_id="toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev",
+        source_key="toyota_bz4x_de_preisliste_2026_08",
+        make="Toyota", model="bZ4X", display_model="Toyota bZ4X",
+        power_kw=165, power_ps=224, battery_pair=(69.0, 73.0), drivetrain="FWD",
+        min_model_year=2026,
+        locator="Toyota bZ4X Preise und Fakten, Stand August 2026; page 2 'DIE PREISE', row 'Elektromotor, 165 kW (224 PS), Frontantrieb, 73 kWh Batterie', columns Teamplayer 47.990 / Lounge 52.990; page 9 brutto/netto 73/69 kWh",
+        excerpt="bZ4X Elektromotor 165 kW (224 PS), Frontantrieb, 73 kWh Batterie: Teamplayer 47.990,- EUR, Lounge 52.990,- EUR; WLTP 13,9-15,4 kWh/100 km; Batterie 73/69 kWh brutto/netto (Stand August 2026).",
+        price_eur=47990.0, price_trim="Teamplayer",
+        price_type="unverbindliche Preisempfehlung der Toyota Deutschland GmbH inkl. 19% MwSt. zzgl. Überführungskosten (niedrigste Ausstattungslinie Teamplayer)",
+        price_excerpt="Toyota bZ4X 165 kW (224 PS) FWD 73 kWh: Teamplayer 47.990,- EUR inkl. 19% MwSt. (Preisliste Stand August 2026).",
+        price_locator="page 2 'DIE PREISE' table, 165 kW/224 PS FWD row, column bZ4X Teamplayer",
+        match_basis_extra="german_trim=Teamplayer;canonical_variant_trim_suffix_Active_Drive_Lounge_not_DE",
+    ),
+    _r4_evidence(
+        config_id="toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev",
+        source_key="toyota_bz4x_de_preisliste_2026_08",
+        make="Toyota", model="bZ4X", display_model="Toyota bZ4X",
+        power_kw=252, power_ps=343, battery_pair=(69.0, 73.0), drivetrain="AWD",
+        min_model_year=2026,
+        locator="Toyota bZ4X Preise und Fakten, Stand August 2026; page 2 'DIE PREISE', row 'Elektromotor, 252 kW (343 PS), Allradantrieb, 73 kWh Batterie', columns Teamplayer 50.990 / Lounge 55.990; page 9 brutto/netto 73/69 kWh",
+        excerpt="bZ4X Elektromotor 252 kW (343 PS), Allradantrieb, 73 kWh Batterie: Teamplayer 50.990,- EUR, Lounge 55.990,- EUR; WLTP 14,5-15,9 kWh/100 km; Batterie 73/69 kWh brutto/netto (Stand August 2026).",
+        price_eur=50990.0, price_trim="Teamplayer",
+        price_type="unverbindliche Preisempfehlung der Toyota Deutschland GmbH inkl. 19% MwSt. zzgl. Überführungskosten (niedrigste Ausstattungslinie Teamplayer)",
+        price_excerpt="Toyota bZ4X 252 kW (343 PS) AWD 73 kWh: Teamplayer 50.990,- EUR inkl. 19% MwSt. (Preisliste Stand August 2026).",
+        price_locator="page 2 'DIE PREISE' table, 252 kW/343 PS AWD row, column bZ4X Teamplayer",
+        match_basis_extra="german_trim=Teamplayer;canonical_variant_trim_suffix_Active_Drive_Lounge_not_DE",
+    ),
+    # Mission C: Nissan Leaf Engage+ German price list (Stand 03.11.2026).
+    _r4_evidence(
+        config_id="nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+        source_key="nissan_leaf_de_preisliste_2026_11_03",
+        make="Nissan", model="Leaf", display_model="Nissan Leaf",
+        variant_designation="Engage+", power_kw=160, power_ps=217,
+        battery_pair=(75.1,), drivetrain="FWD", min_model_year=2026,
+        locator="Nissan Leaf Preisliste, Stand 03.11.2026; page 3 'Ausstattungsvarianten' LEAF ENGAGE+ ab 42.700; page 28 'Technische Daten' 160 kW (217 PS), Batteriekapazität netto 75,1 kWh, WLTP 13,8-14,7 kWh/100 km; page 29 zulässiges Gesamtgewicht 2.400 kg, Leergewicht min. 1.956 kg",
+        excerpt="LEAF ENGAGE+: 42.700 EUR inkl. 19% MwSt.; 160 kW (217 PS); Batteriekapazität netto 75,1 kWh; WLTP 13,8-14,7 kWh/100 km; zulässiges Gesamtgewicht 2.400 kg; Leergewicht min. 1.956 kg (Preisliste Stand 03.11.2026).",
+        price_eur=42700.0, price_trim="Engage+",
+        price_type="unverbindliche Preisempfehlung inkl. 19% MwSt. ab Auslieferungslager der Nissan Deutschland GmbH zzgl. Überführung und Zulassung (Ausstattungsvariante Engage+)",
+        price_excerpt="Nissan Leaf ENGAGE+: ab 42.700 EUR inkl. 19% MwSt. (Preisliste Stand 03.11.2026).",
+        price_locator="page 3 'Ausstattungsvarianten', LEAF ENGAGE+, 'ab 42.700'; page 28 Technische Daten 160 kW, 75,1 kWh netto",
+        match_basis_extra="battery_net_kwh=75.1",
+    ),
+]
+
+R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG: dict[str, dict[str, Any]] = {
+    e["config_id"]: e for e in _R4_EVIDENCE_LIST
+}
+if len(R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG) != len(_R4_EVIDENCE_LIST):
+    raise RuntimeError("duplicate config_id in R4_DE_OFFICIAL_EVIDENCE")
+
+
+# Mission A: gross German list prices from the two retained official documents.
+R4_EXISTING_OFFICIAL_PRICES: dict[str, dict[str, Any]] = {
+    "opel.corsa.electric-156-ps-115-kw.bev": {
+        "source_key": "opel_corsa_my26_de",
+        "gross_list_price_eur": 31490.0,
+        "trim": "Start",
+        "price_type": "unverbindliche Preisempfehlung inkl. 19% MwSt. (Einstiegsausstattung Start)",
+        "supporting_excerpt": "Electric 115 kW (156 PS) Automatik: Start 31.490 EUR, Edition 31.990 EUR, Yes 32.890 EUR, GS 34.290 EUR, Ultimate 36.890 EUR; 51 kWh netto; WLTP 14,5 kWh/100 km (offizielles Opel DE Datenblatt Corsa MY26).",
+        "page_or_locator": "section 'Motoren und Preise' / row 'Electric 115 kW (156 PS) Automatik' (column Start)",
+        "manufacturer": "Opel", "model": "Opel Corsa Electric", "power_kw": 115,
+    },
+    "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev": {
+        "source_key": "peugeot_308_308sw_preisliste_2026_12_01",
+        "gross_list_price_eur": 43635.0,
+        "trim": "Style",
+        "price_type": "unverbindliche Preisempfehlung inkl. 19% MwSt. (Einstiegsausstattung Style)",
+        "supporting_excerpt": "Elektromotor 156 (115 kW) - 55-kWh-Batterie: Style 43.635 EUR, Business 45.305 EUR, Allure Plus 46.595 EUR, GT Plus 51.020 EUR, GT Exclusive 51.740 EUR; WLTP 15,1-15,7 kWh/100 km (offizielle Peugeot DE Preisliste 308 / 308 SW, Stand 01.12.2026).",
+        "page_or_locator": "page 4 'PREISE 308 SW' / row 'Elektromotor 156 (115 kW) - 55-kWh-Batterie' / column Style",
+        "manufacturer": "Peugeot", "model": "Peugeot E-308 SW", "power_kw": 115,
+    },
+}
+
+
+# Research attempt ledger
+
+
 # Research attempt ledger for every manufacturer represented in the worklist.
 # Outcomes were observed on 2026-12-16 (HTTP GET/HEAD against the official
 # German domain; PDFs fetched separately where noted).
@@ -645,6 +1058,142 @@ RESEARCH_ATTEMPTS["Volkswagen"].update({
 })
 
 
+def _r4_doc(source_key: str, result: str) -> dict[str, Any]:
+    src = R4_OFFICIAL_SOURCES[source_key]
+    return {
+        "source_key": source_key,
+        "source_url": src["source_url"],
+        "source_sha256": src["source_sha256"],
+        "effective_date": src["applicable_date"],
+        "result": result,
+    }
+
+
+RESEARCH_ATTEMPTS["Cupra"].update({
+    "note": "R4 identity reconciliation processed 1 unresolved Cupra target (Born VZ): official 15.12.2026 list VZ 240 kW (326 PS)/79-84 kWh conflicts with canonical 59 kWh/70 kW identity -> IDENTITY_CONFLICT; kept UNCONFIRMED.",
+})
+RESEARCH_ATTEMPTS["Skoda"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Skoda"]["attempted_urls"],
+        R4_OFFICIAL_SOURCES["skoda_elroq_de_preisliste_2025_08_18"]["source_url"],
+        R4_OFFICIAL_SOURCES["skoda_elroq_de_press_2024_12_20"]["source_url"],
+        R4_OFFICIAL_SOURCES["skoda_enyaq_de_press_2025_01_09"]["source_url"],
+        R4_OFFICIAL_SOURCES["skoda_enyaq_rs_de_press_2025_05_13"]["source_url"],
+    ],
+    "documents_checked": [
+        *RESEARCH_ATTEMPTS["Skoda"]["documents_checked"],
+        _r4_doc("skoda_elroq_de_preisliste_2025_08_18", "used_for_R4_historical_match_Elroq_50"),
+        _r4_doc("skoda_elroq_de_press_2024_12_20", "used_for_R4_historical_match_Elroq_60"),
+        _r4_doc("skoda_enyaq_de_press_2025_01_09", "used_for_R4_historical_matches_Enyaq_facelift_2025"),
+        _r4_doc("skoda_enyaq_rs_de_press_2025_05_13", "used_for_R4_historical_matches_Enyaq_RS"),
+    ],
+    "outcome": "official_german_price_list_verified",
+    "outcome_label": ATTEMPT_OUTCOME_LABELS["official_german_price_list_verified"],
+    "note": "R4 identity reconciliation processed 16 Skoda targets: 9 HISTORICAL_MATCH promoted, 5 POSSIBLE_DUPLICATE, 2 IDENTITY_CONFLICT; 2024/2025 official editions recovered and hashed; current 15.10.2026 list retained for conflict evidence.",
+})
+RESEARCH_ATTEMPTS["Kia"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Kia"]["attempted_urls"],
+        R4_OFFICIAL_SOURCES["kia_ev3_de_preisliste_my2025_2025_05_21"]["source_url"],
+        R4_OFFICIAL_SOURCES["kia_niro_ev_de_preisliste_my2024_2024_02_05"]["source_url"],
+    ],
+    "documents_checked": [
+        *RESEARCH_ATTEMPTS["Kia"]["documents_checked"],
+        _r4_doc("kia_ev3_de_preisliste_my2025_2025_05_21", "used_for_R4_documented_equivalence_EV3_Long_Range_MY2025"),
+        _r4_doc("kia_niro_ev_de_preisliste_my2024_2024_02_05", "used_for_R4_historical_match_Niro_EV_MY2024"),
+    ],
+    "outcome": "official_german_price_list_verified",
+    "outcome_label": ATTEMPT_OUTCOME_LABELS["official_german_price_list_verified"],
+    "note": "R4 processed 3 Kia identity cases: EV3 Long Range MY2025 DOCUMENTED_EQUIVALENCE promoted (Air 41,390 EUR, Stand 21.05.2025), Niro EV MY2025 HISTORICAL_MATCH via MY2024 edition (Vision 45,690 EUR, Stand 05.02.2024), EV3 Standard POSSIBLE_DUPLICATE (kept UNCONFIRMED). Current kia.com Niro EV URL returned 404; MY2024/MY2025 PDFs are official Kia Deutschland documents stored via authorized dealer mirrors.",
+})
+RESEARCH_ATTEMPTS["Toyota"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Toyota"]["attempted_urls"],
+        R4_OFFICIAL_SOURCES["toyota_bz4x_de_preisliste_2026_08"]["source_url"],
+        "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf",
+    ],
+    "documents_checked": [
+        _r4_doc("toyota_bz4x_de_preisliste_2026_08", "used_for_R4_exact_identity_matches_bZ4X_3_configs"),
+        {"source_key": "toyota_proace_de_preisliste", "source_url": "https://scene7.toyota.eu/is/content/toyotaeurope/toyota/nmsc/germany/broschueren-preislisten/preislisten/preisliste_proace.pdf", "source_sha256": None, "effective_date": None, "result": "http_404_not_found"},
+    ],
+    "outcome": "official_german_price_list_verified",
+    "outcome_label": ATTEMPT_OUTCOME_LABELS["official_german_price_list_verified"],
+    "note": "R4 retrieved official German Toyota bZ4X price list (Stand August 2026); 3 bZ4X configurations confirmed (Comfort/Teamplayer base trims; AT-derived variant trim suffixes are not DE designations). Proace Electric price-list URLs returned HTTP 404; 2 Proace targets remain UNCONFIRMED.",
+})
+RESEARCH_ATTEMPTS["Nissan"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Nissan"]["attempted_urls"],
+        R4_OFFICIAL_SOURCES["nissan_leaf_de_preisliste_2026_11_03"]["source_url"],
+        "https://www.nissan.de/content/dam/Nissan/de/Pricelists_and_Brochures/Townstar-Kombi/townstar-ev-kombi-preisliste.pdf",
+    ],
+    "documents_checked": [
+        _r4_doc("nissan_leaf_de_preisliste_2026_11_03", "used_for_R4_exact_identity_match_Leaf_Engage_plus"),
+    ],
+    "outcome": "official_german_price_list_verified",
+    "outcome_label": ATTEMPT_OUTCOME_LABELS["official_german_price_list_verified"],
+    "note": "R4 retrieved official Nissan Leaf price list (Stand 03.11.2026) and confirmed Leaf Engage+ 75 kWh (42,700 EUR); official Townstar EV Kombi price list (Stand 03.11.2026) was also inspected but lists separate L1 5-seater/L2 7-seater variants (gross 2,370/2,635 kg) while the target combines Kombi/Evalia designation and cannot be assigned uniquely without merging variants; Townstar remains UNCONFIRMED.",
+})
+RESEARCH_ATTEMPTS["Suzuki"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Suzuki"]["attempted_urls"],
+        "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf",
+    ],
+    "note": "R4 retrieved official Suzuki Deutschland e-Vitara price press PDF (17.12.2025): German trims are Club, Comfort, Comfort+; the unresolved inventory targets specify trim Shine, which is not a German trim designation; no exact match promoted (both targets remain UNCONFIRMED).",
+})
+RESEARCH_ATTEMPTS["Renault"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Renault"]["attempted_urls"],
+        "https://www.renault.de/elektromodelle/r4-e-tech-elektrisch-my26/versionen-und-preise.html",
+        "https://www.renault.de/elektromodelle/scenic-e-tech-elektrisch/versionen-und-preise.html",
+        "https://www.renault.de/elektromodelle/megane-e-tech-elektrisch/versionen-und-preise.html",
+    ],
+    "note": "R4 official Renault DE version/price pages inspected (R4, Scenic, Megane) together with repository archives; no archived official German PDF edition or trim/technical match verified for 13 unresolved configurations; none promoted.",
+})
+RESEARCH_ATTEMPTS["Volkswagen"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["Volkswagen"]["attempted_urls"],
+        "https://www.volkswagen.de/de/modelle/der-neue-id3-neo.html",
+        "https://www.volkswagen.de/de/modelle/id7.html",
+    ],
+    "note": "R4 official VW DE ID.3 Neo/ID.7/ID. Polo model pages inspected; pages show from-prices/model line-ups but no archived official price list edition matching the 12 unresolved configurations; none promoted.",
+})
+RESEARCH_ATTEMPTS["smart"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["smart"]["attempted_urls"],
+        "https://de.smart.com/de/models/",
+    ],
+    "note": "R4 official smart DE model/specification pages inspected; no archived official German price list edition verified for 9 unresolved configurations; none promoted.",
+})
+RESEARCH_ATTEMPTS["BYD"].update({
+    "attempted_urls": [
+        "https://www.byd.com/de",
+        "https://www.byd.com/de/model/atto2",
+    ],
+    "note": "R4 official BYD DE model page inspected; available pricing was promotional/financing-led and no clean official gross list-price edition matched the 8 unresolved configurations; none promoted.",
+})
+RESEARCH_ATTEMPTS["MG"].update({
+    "attempted_urls": [
+        *RESEARCH_ATTEMPTS["MG"]["attempted_urls"],
+        "https://www.mgmotor.de/configurator/mg4-urban",
+        "https://www.mgmotor.de/configurator/mgs5-ev",
+        "https://www.mgmotor.de/model/mgs5",
+    ],
+    "note": "R4 official MG DE configurator/model pages inspected; MGS5 variants/battery/power do not match the 4 unresolved target identities and MG4 is a different model; none promoted.",
+})
+for _make, _extra_url, _note in [
+    ("Alpine", "https://www.alpinecars.de/", "R4 official site and repository archives rechecked; no exact-variant German price list/technical document verified for the 1 unresolved target."),
+    ("Dongfeng", "https://www.dongfeng-global.com/", "R4 global site rechecked; no German official model/price document verified for the 1 unresolved target."),
+    ("Lotus", "https://www.lotuscars.com/de-de", "R4 official German site and repository archives rechecked; no exact-variant German price list/technical document verified for the 3 unresolved targets."),
+    ("Polestar", "https://www.polestar.com/de/", "R4 official German site and repository archives rechecked; no archived official German price list matching the 1 unresolved target."),
+    ("Rimac", "https://www.rimac-automobili.com/", "R4 official site rechecked; no German official model/price document verified for the 2 unresolved targets."),
+    ("XPeng", "https://www.xpeng.com/de", "R4 official German site and repository archives rechecked; no exact-variant German price list/technical document verified for the 5 unresolved targets."),
+]:
+    RESEARCH_ATTEMPTS[_make].update({
+        "attempted_urls": [*RESEARCH_ATTEMPTS[_make]["attempted_urls"], _extra_url],
+        "note": _note,
+    })
+
+
 # Precise unresolved reasons where an official German source was actually checked.
 UNRESOLVED_OFFICIAL_NOTES: dict[str, str] = {
     "cupra.born.vz.bev": "Official CUPRA Born price list (Stand 15.12.2026) lists the VZ as 240 kW (326 PS) with 79/84 kWh battery and 50.990,- EUR; the inventory record carries 70 kW continuous power and 59 kWh battery and no matching peak power, so exact identity is not established; kept UNCONFIRMED.",
@@ -668,6 +1217,23 @@ UNRESOLVED_OFFICIAL_NOTES: dict[str, str] = {
     "kia.ev3.sv1.long-range-fwd.my2025.bev": "Official Kia EV3 price list (Stand 1.10.2026) lists MY2027 58.3/81.4 kWh FWD/AWD trims Air/Earth/GT-Line; this MY2025 SV1 Long Range FWD record has no applicable model-year/trim match in the retrieved document; kept UNCONFIRMED.",
     "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev": "Official Kia Germany EV3 price list retrieved; the current Kia Germany Niro price list is Niro HEV only and the Niro EV PDF URL returned HTTP 404; no applicable MY2025 Niro EV primary document retrieved; kept UNCONFIRMED.",
 }
+
+# DACH-008-R4 precise unresolved reasons (remaining Mission B cases and checked Mission C cases).
+UNRESOLVED_OFFICIAL_NOTES.update({
+    "cupra.born.vz.bev": "R4 IDENTITY_CONFLICT: official CUPRA Born price list (Stand 15.12.2026) lists Born VZ as 240 kW (326 PS), 79 kWh netto / 84 kWh brutto; canonical record carries 59 kWh usable, 70 kW continuous and no peak power, which conflicts with the VZ identity; kept UNCONFIRMED.",
+    "kia.ev3.standard.bev": "R4 POSSIBLE_DUPLICATE: official Kia EV3 price list (Stand 01.10.2026) lists MY2027 58,3-kWh FWD Air/Earth at 35.990/38.290 EUR and 81,4-kWh FWD Air/Earth/GT-line at 41.390/43.690/48.690 EUR; canonical target carries 50 kW continuous and no battery/peak value and is a likely duplicate of kia.ev3.sv.air-standard-range.suv.my2027.bev; not merged or minted; kept UNCONFIRMED.",
+    "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev": "R4 POSSIBLE_DUPLICATE: official Elroq 2025 price list lists Elroq 50 125 kW (170 PS) at 33.900 EUR; this canonical record is a likely duplicate of the generation-I Elroq 50 target skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev; not merged or minted; kept UNCONFIRMED.",
+    "skoda.elroq.50.bev": "R4 POSSIBLE_DUPLICATE: official Elroq 2025 price list lists Elroq 50 125 kW (170 PS) at 33.900 EUR; this canonical record is a likely duplicate of the generation-I Elroq 50 target skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev; not merged or minted; kept UNCONFIRMED.",
+    "skoda.enyaq-coupe.85.bev": "R4 IDENTITY_CONFLICT: official Skoda Enyaq Coupe price list (Stand 15.10.2026) and 2025 edition list Enyaq Coupe 85 as 210 kW (286 PS) with 77 kWh netto / 82 kWh brutto; canonical record carries 79 kWh usable (>82 gross family and not the 85 battery) and no peak power; exact identity not established; kept UNCONFIRMED.",
+    "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev": "R4 POSSIBLE_DUPLICATE: official Skoda press release 09.01.2025 lists Enyaq Coupe 85x 210 kW (286 PS), 82 kWh brutto, 53.400 EUR; canonical record matches 77/82 kWh and 210 kW but labels gen2 MY2026 and has no WLTP/mass/own-weight; likely duplicate of skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev; not merged or minted; kept UNCONFIRMED.",
+    "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev": "R4 IDENTITY_CONFLICT: official Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 85x as 220 kW (299 PS) with 77 kWh netto / 82 kWh brutto; canonical record carries 58 kWh usable, conflicting with the 85x battery identity; kept UNCONFIRMED.",
+    "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev": "R4 POSSIBLE_DUPLICATE: official Skoda press release 09.01.2025 lists Enyaq 60 150 kW (204 PS), 63 kWh brutto, 44.400 EUR; canonical record carries 150 kW but 58 kWh usable / 61 kWh gross and gen2 MY2026, likely duplicate of skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev; not merged or minted; kept UNCONFIRMED.",
+    "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev": "R4 POSSIBLE_DUPLICATE: current Skoda Enyaq price list (Stand 15.10.2026) lists Enyaq 85x as 220 kW (299 PS), while canonical gen2 record carries 210 kW and no technical mass/WLTP values; likely duplicate/variant conflict of confirmed Enyaq 85x (skoda.enyaq.85x-awd.bev); not merged or minted; kept UNCONFIRMED.",
+    "nissan.townstar.kombi-evalia-ev-45-kwh-90-kw-122-ps-bev-44-kwh-nutzbar-fwd-1-gang-reduktionsgetriebe.bev": "Official Nissan Townstar EV Kombi price list (Stand 03.11.2026) inspected: separate L1 5-seater (Acenta 36.490 EUR, gross 2.370 kg, WLTP 19,3-20,1) and L2 7-seater (Acenta 41.820 EUR, gross 2.635 kg) variants; canonical target combines Kombi/Evalia designation and cannot be uniquely assigned without merging variants; kept UNCONFIRMED.",
+    "toyota.proace.electric-50-kwh-100-kw-136-ps-bev-1-gang-reduktionsgetriebe-fwd.bev": "R4 official Toyota Proace Electric price-list URLs returned HTTP 404; no applicable current German price list retrieved; kept UNCONFIRMED.",
+    "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev": "R4 official Suzuki Deutschland e-Vitara price press PDF (17.12.2025) lists German trims Club/Comfort/Comfort+; canonical target trim Shine is not a German trim designation; no exact identity match; kept UNCONFIRMED.",
+    "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev": "R4 official Suzuki Deutschland e-Vitara price press PDF (17.12.2025) lists German trims Club/Comfort/Comfort+; canonical target trim Shine is not a German trim designation; no exact identity match; kept UNCONFIRMED.",
+})
 
 
 EXISTING_OFFICIAL_DOCUMENT_MAKES = ("BMW", "Opel", "Peugeot")
@@ -1068,15 +1634,16 @@ def fold_text(s: str | None) -> str:
 
 
 def verify_new_official_artifacts() -> None:
-    for key, src in sorted(NEW_OFFICIAL_SOURCES.items()):
-        path = ROOT / src["artifact_relpath"]
-        if not path.exists():
-            raise SystemExit(f"missing official source artifact for {key}: {src['artifact_relpath']}")
-        actual = sha256_path(path)
-        if actual != src["source_sha256"]:
-            raise SystemExit(f"official source artifact hash mismatch for {key}: {actual} != {src['source_sha256']}")
-        if path.stat().st_size != src["bytes"]:
-            raise SystemExit(f"official source artifact size mismatch for {key}")
+    for registry in (NEW_OFFICIAL_SOURCES, R4_OFFICIAL_SOURCES):
+        for key, src in sorted(registry.items()):
+            path = ROOT / src["artifact_relpath"]
+            if not path.exists():
+                raise SystemExit(f"missing official source artifact for {key}: {src['artifact_relpath']}")
+            actual = sha256_path(path)
+            if actual != src["source_sha256"]:
+                raise SystemExit(f"official source artifact hash mismatch for {key}: {actual} != {src['source_sha256']}")
+            if path.stat().st_size != src["bytes"]:
+                raise SystemExit(f"official source artifact size mismatch for {key}")
 
 
 def validate_new_official_record(rec: dict[str, Any], cfg: dict[str, Any]) -> None:
@@ -1115,10 +1682,17 @@ def validate_new_official_record(rec: dict[str, Any], cfg: dict[str, Any]) -> No
         raise SystemExit(f"new official evidence PS mismatch for {cid}")
     pair = rec.get("battery_pair")
     if pair:
-        for key in ("battery_usable_kwh", "battery_gross_kwh"):
-            v = specs.get(key)
-            if isinstance(v, (int, float)) and v > 0 and float(v) not in pair:
-                raise SystemExit(f"new official evidence battery mismatch for {cid}: {v} not in {pair}")
+        pair_set = {float(x) for x in pair}
+        canon = {
+            float(specs[k])
+            for k in ("battery_usable_kwh", "battery_gross_kwh")
+            if isinstance(specs.get(k), (int, float)) and specs[k] > 0
+        }
+        if len(pair_set) >= 2:
+            if canon and not canon.issubset(pair_set):
+                raise SystemExit(f"new official evidence battery mismatch for {cid}: {canon} not subset of {pair_set}")
+        elif canon and pair_set.isdisjoint(canon):
+            raise SystemExit(f"new official evidence battery mismatch for {cid}: {pair_set} not in {canon}")
 
 
 def new_evidence_for_target(target: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1126,6 +1700,74 @@ def new_evidence_for_target(target: dict[str, Any], cfg: dict[str, Any]) -> list
     if not rec:
         return []
     validate_new_official_record(rec, cfg)
+    return [normalize_evidence_item(
+        source_url=rec["source_url"],
+        source_sha256=rec["source_sha256"],
+        document_locator=rec["locator"],
+        applicable_date=rec["applicable_date"],
+        exact_variant_evidence=rec["excerpt"],
+        match_basis=rec["match_basis"],
+        evidence_kind="official_manufacturer_new_sale",
+        market="DE",
+    )]
+
+
+def validate_r4_official_record(rec: dict[str, Any], cfg: dict[str, Any]) -> None:
+    cid = rec["config_id"]
+    if fold_text(rec["make"]) != fold_text(cfg.get("make")):
+        raise SystemExit(f"R4 official evidence make mismatch: {cid}")
+    if fold_text(rec["model"]) != fold_text(cfg.get("model")):
+        raise SystemExit(f"R4 official evidence model mismatch: {cid}")
+    if rec["drivetrain"] != (cfg.get("drivetrain") or "").upper():
+        raise SystemExit(f"R4 official evidence drivetrain mismatch: {cid}")
+    if rec.get("excluded_generations") and cfg.get("generation") in rec["excluded_generations"]:
+        raise SystemExit(f"R4 official evidence excluded generation: {cid}")
+    my = cfg.get("model_year")
+    if rec.get("exact_model_year") is not None and my != rec["exact_model_year"]:
+        raise SystemExit(f"R4 official evidence exact model year mismatch: {cid} ({my})")
+    if rec.get("min_model_year") is not None and (not isinstance(my, int) or my < rec["min_model_year"]):
+        raise SystemExit(f"R4 official evidence model year mismatch: {cid} ({my})")
+    desig = rec.get("variant_designation")
+    if desig:
+        vf = fold_text(cfg.get("variant"))
+        tok = fold_text(desig)
+        if not re.search(r"(?<![a-z0-9])" + re.escape(tok) + r"(?![a-z0-9])", vf):
+            raise SystemExit(f"R4 official evidence variant designation {desig!r} not in {cfg.get('variant')!r}: {cid}")
+    specs = cfg.get("specs") or {}
+    powers: list[int] = []
+    for key in ("system_power_kw", "electric_peak_power_kw"):
+        v = specs.get(key)
+        if isinstance(v, (int, float)) and v > 0:
+            powers.append(int(round(v)))
+    variant = cfg.get("variant") or ""
+    mkw = re.search(r"(\d{2,3})\s*kw(?![a-z])", variant, re.I)
+    if mkw:
+        powers.append(int(mkw.group(1)))
+    if powers and any(p != rec["power_kw"] for p in powers):
+        raise SystemExit(f"R4 official evidence power mismatch for {cid}: {powers} vs {rec['power_kw']}")
+    mps = re.search(r"(\d{2,3})\s*ps(?![a-z])", variant, re.I)
+    if mps and int(mps.group(1)) != rec["power_ps"]:
+        raise SystemExit(f"R4 official evidence PS mismatch for {cid}")
+    pair = rec.get("battery_pair")
+    if pair:
+        pair_set = {float(x) for x in pair}
+        canon = {
+            float(specs[k])
+            for k in ("battery_usable_kwh", "battery_gross_kwh")
+            if isinstance(specs.get(k), (int, float)) and specs[k] > 0
+        }
+        if len(pair_set) >= 2:
+            if canon and not canon.issubset(pair_set):
+                raise SystemExit(f"R4 official evidence battery mismatch for {cid}: {canon} not subset of {pair_set}")
+        elif canon and pair_set.isdisjoint(canon):
+            raise SystemExit(f"R4 official evidence battery mismatch for {cid}: {pair_set} not in {canon}")
+
+
+def r4_evidence_for_target(target: dict[str, Any], cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    rec = R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG.get(target["config_id"])
+    if not rec:
+        return []
+    validate_r4_official_record(rec, cfg)
     return [normalize_evidence_item(
         source_url=rec["source_url"],
         source_sha256=rec["source_sha256"],
@@ -1151,6 +1793,493 @@ def enrich_unresolved_reason(make: str, base_reason: str, config_id: str) -> str
     )
 
 
+# Mission B identity reconciliation metadata (20 cases; duplicates are recorded, never merged).
+R4_IDENTITY_CASES: dict[str, dict[str, Any]] = {
+    "kia.ev3.sv1.long-range-fwd.my2025.bev": {
+        "outcome": "DOCUMENTED_EQUIVALENCE",
+        "official_designation": "Kia EV3 81,4-kWh-Batterie, 150 kW (204 PS), Frontantrieb (Air/Earth/GT-line)",
+        "official_generation": "SV1", "official_model_year": 2025,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": 81.4,
+        "official_body_style": "SUV", "official_trim": "Air (base); Earth; GT-line",
+        "official_german_designation": "Kia EV3 81,4-kWh-Batterie, 150 kW (204 PS), Frontantrieb, Air/Earth/GT-line",
+        "official_availability_period": "Modelljahr 2025; official Kia Deutschland price list Stand 21. Mai 2025",
+        "comparison_assessment": "Model year 2025, SV1 and 150 kW/204 PS FWD Long Range match; canonical trim is absent, so German trims Air/Earth/GT-line are a documented equivalence and base Air is priced. Source calls the battery 81.4 kWh without gross/net distinction.",
+        "notes": "Promoted as DOCUMENTED_EQUIVALENCE; price 41,390 EUR gross for base Air; battery fields remain from canonical ledger (null) and are not manufactured.",
+    },
+    "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Kia Niro EV Elektromotor 64,8 kWh, 150 kW (204 PS), 16,2 kWh/100 km (Vision/Inspiration)",
+        "official_generation": "SG2", "official_model_year": 2024,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": 64.8,
+        "official_body_style": "Crossover SUV", "official_trim": "Vision (base); Inspiration",
+        "official_german_designation": "Kia Niro EV 64,8 kWh, 150 kW (204 PS), Vision/Inspiration",
+        "official_availability_period": "Modelljahr 2024; official Kia Deutschland price list Stand 5. Februar 2024 (earlier edition)",
+        "comparison_assessment": "Generation SG2, 64.8 kWh battery, 150 kW/204 PS, FWD and WLTP 16.2 match the MY2024 German edition; target model year is 2025 and official weights (gross 2,200 kg, own 1,757-1,814 kg) differ slightly from canonical (2,230/1,737 kg).",
+        "notes": "Promoted as HISTORICAL_MATCH using MY2024 edition; price 45,690 EUR gross for base Vision; weight variance documented, not hidden.",
+    },
+    "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Elroq 50, 125 kW (170 PS), Stromverbrauch 15,7-17,1 kWh/100 km",
+        "official_generation": "Elroq I (model period 2025-01 to 2026-04)", "official_model_year": 2025,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": "Elroq 50 (entry model)",
+        "official_german_designation": "Skoda Elroq 50 125 kW (170 PS)",
+        "official_availability_period": "Elroq 2025 edition (PDF 2025-08-18); target generation-I model period 2025-01 to 2026-04",
+        "comparison_assessment": "Variant 50, 125 kW/170 PS, RWD and WLTP 15.7-17.1 match; generation-I period matches; price list does not print battery gross/usable, so canonical 52/55 kWh is not contradicted but source is silent on battery.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 33,900 EUR gross; battery gross/usable remain canonical values and are not attributed to this source.",
+    },
+    "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Elroq 60, 150 kW (204 PS), 63 kWh brutto / 59 kWh netto",
+        "official_generation": "Elroq I (model period 2025-01 to 2026-04)", "official_model_year": 2025,
+        "official_battery_gross_kwh": 63.0, "official_battery_usable_kwh": 59.0,
+        "official_body_style": "SUV", "official_trim": "Elroq 60",
+        "official_german_designation": "Skoda Elroq 60 150 kW (204 PS), 1-Gang (EV)",
+        "official_availability_period": "Elroq launch press release 20.12.2024; generation-I model period 2025-01 to 2026-04",
+        "comparison_assessment": "Generation-I period, variant 60, 150 kW/204 PS, RWD, 59 kWh usable / 63 kWh gross and WLTP 15.82-15.96 match canonical values.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 38,400 EUR gross.",
+    },
+    "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq Coupe 60, 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 63.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV Coupe", "official_trim": "Enyaq Coupe 60",
+        "official_german_designation": "Skoda Enyaq Coupe 60 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_availability_period": "MY2025 facelift; order start 09.01.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, 60 variant, 150 kW/204 PS, RWD, 63 kWh gross and WLTP 15.1-16.2 match canonical (59 kWh usable canonical; press release states gross battery only).",
+        "notes": "Promoted as HISTORICAL_MATCH; price 46,850 EUR gross.",
+    },
+    "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq Coupe 85, 210 kW (286 PS), 1-Gang (EV), Heck",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV Coupe", "official_trim": "Enyaq Coupe 85",
+        "official_german_designation": "Skoda Enyaq Coupe 85 210 kW (286 PS), 1-Gang (EV), Heck",
+        "official_availability_period": "MY2025 facelift; order start 09.01.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, 85 variant, 210 kW/286 PS, RWD, 82 kWh gross, WLTP 14.7-15.6 match canonical; source states gross battery only, canonical usable 77 kWh consistent with 82 gross family.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 51,150 EUR gross.",
+    },
+    "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq Coupe 85x, 210 kW (286 PS), 2x1-Gang (EV), Allrad",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV Coupe", "official_trim": "Enyaq Coupe 85x",
+        "official_german_designation": "Skoda Enyaq Coupe 85x 210 kW (286 PS), 2x1-Gang (EV), Allrad",
+        "official_availability_period": "MY2025 facelift; order start 09.01.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, 85x variant, 210 kW/286 PS, AWD, 82 kWh gross, WLTP 15.4-16.3 match canonical.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 53,400 EUR gross.",
+    },
+    "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq Coupe RS, 250 kW (340 PS), 84 kWh brutto / 79 kWh netto",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 84.0, "official_battery_usable_kwh": 79.0,
+        "official_body_style": "SUV Coupe", "official_trim": "Enyaq Coupe RS",
+        "official_german_designation": "Skoda Enyaq Coupe RS 250 kW (340 PS)",
+        "official_availability_period": "MY2025 RS order start 13.05.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, RS variant, 250 kW/340 PS, AWD, 79/84 kWh and WLTP 15.8-16.2 match canonical values.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 60,850 EUR gross.",
+    },
+    "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq 60, 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 63.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": "Enyaq 60",
+        "official_german_designation": "Skoda Enyaq 60 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_availability_period": "MY2025 facelift; order start 09.01.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, 60 variant, 150 kW/204 PS, RWD, 63 kWh gross and WLTP 15.5-16.7 match canonical (59 kWh usable canonical; press release states gross battery only).",
+        "notes": "Promoted as HISTORICAL_MATCH; price 44,400 EUR gross.",
+    },
+    "skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq 85, 210 kW (286 PS), 1-Gang (EV), Heck",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": "Enyaq 85",
+        "official_german_designation": "Skoda Enyaq 85 210 kW (286 PS), 1-Gang (EV), Heck",
+        "official_availability_period": "MY2025 facelift; order start 09.01.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, 85 variant, 210 kW/286 PS, RWD, 82 kWh gross and WLTP 14.9-16.0 match canonical.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 48,900 EUR gross.",
+    },
+    "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev": {
+        "outcome": "HISTORICAL_MATCH",
+        "official_designation": "Skoda Enyaq RS, 250 kW (340 PS), 84 kWh brutto / 79 kWh netto",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 84.0, "official_battery_usable_kwh": 79.0,
+        "official_body_style": "SUV", "official_trim": "Enyaq RS",
+        "official_german_designation": "Skoda Enyaq RS 250 kW (340 PS)",
+        "official_availability_period": "MY2025 RS order start 13.05.2025 (superseded by 15.10.2026 list)",
+        "comparison_assessment": "Generation facelift-2025, MY2025, RS variant, 250 kW/340 PS, AWD, 79/84 kWh and WLTP 16.0-16.6 match canonical values.",
+        "notes": "Promoted as HISTORICAL_MATCH; price 58,600 EUR gross.",
+    },
+    "cupra.born.vz.bev": {
+        "outcome": "IDENTITY_CONFLICT",
+        "official_designation": "CUPRA Born VZ, 240 kW (326 PS), 79 kWh netto / 84 kWh brutto",
+        "official_generation": "CUPRA Born K11 (2026 price list)", "official_model_year": 2026,
+        "official_battery_gross_kwh": 84.0, "official_battery_usable_kwh": 79.0,
+        "official_body_style": "Hatchback", "official_trim": "VZ",
+        "official_power_kw": 240, "official_power_ps": 326, "official_drivetrain": "RWD",
+        "official_german_designation": "CUPRA Born VZ 240 kW (326 PS) 79/84 kWh",
+        "official_availability_period": "Current DE price list Stand 15.12.2026; VZ listed at 50,990 EUR gross",
+        "comparison_assessment": "Canonical 59 kWh usable / 70 kW continuous and no peak power conflict with official VZ 79 kWh usable / 84 kWh gross and 240 kW/326 PS; canonical battery matches non-VZ Born 140 kW family, not VZ.",
+        "notes": "IDENTITY_CONFLICT; no price added to canonical target; kept UNCONFIRMED.",
+        "sources": [{"source_key": "cupra_born_de_preisliste_2026_12_15", "locator": "CUPRA Born Preisliste Stand 15. Dezember 2026, page 5 'MOTORISIERUNG / PREIS', row 240/326 kW/PS, 79/84 kWh", "excerpt": "CUPRA Born VZ 240 kW (326 PS), 1-Gang-Automatik, Batterie 79/84 kWh, VERKAUFSPREIS 50.990,- EUR inkl. MwSt."}],
+    },
+    "skoda.enyaq-coupe.85.bev": {
+        "outcome": "IDENTITY_CONFLICT",
+        "official_designation": "Skoda Enyaq Coupe 85, 210 kW (286 PS), 77 kWh netto / 82 kWh brutto",
+        "official_generation": "Enyaq Coupe facelift/current", "official_model_year": 2026,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": 77.0,
+        "official_body_style": "SUV Coupe", "official_trim": "Selection",
+        "official_power_kw": 210, "official_power_ps": 286, "official_drivetrain": "RWD",
+        "official_german_designation": "Skoda Enyaq Coupe 85 (1 Elektromotor) 210 kW (286 PS)",
+        "official_availability_period": "Current DE price list Stand 15.10.2026; Enyaq Coupe 85 Selection 53,690 EUR",
+        "comparison_assessment": "Canonical record says '85 (79 kWh)' with 79 kWh usable / 82 kWh gross and no peak power; official 85 has 77 kWh usable / 82 kWh gross; 79 kWh usable is not the 85 battery value and 82 gross cannot accommodate 79 usable plus buffer; conflict.",
+        "notes": "IDENTITY_CONFLICT; no merge/mint; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_enyaq_de_preisliste_2026_10_15", "locator": "Skoda Enyaq und Enyaq Coupe Preisliste Stand 15.10.2026, page 3, row Enyaq Coupe 85 210 kW (286 PS), battery table gross/net", "excerpt": "Enyaq Coupe 85 (1 Elektromotor) 210 kW (286 PS) 1-Gang (EV), Selection 53.690,-; 85 variant battery 77 kWh netto / 82 kWh brutto per official model data."}],
+    },
+    "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev": {
+        "outcome": "IDENTITY_CONFLICT",
+        "official_designation": "Skoda Enyaq 85x, 220 kW (299 PS), 77 kWh netto / 82 kWh brutto",
+        "official_generation": "Enyaq facelift/current", "official_model_year": 2026,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": 77.0,
+        "official_body_style": "SUV", "official_trim": "Selection",
+        "official_power_kw": 220, "official_power_ps": 299, "official_drivetrain": "AWD",
+        "official_german_designation": "Skoda Enyaq 85x (2 Elektromotoren) 220 kW (299 PS)",
+        "official_availability_period": "Current DE price list Stand 15.10.2026; Enyaq 85x Selection 53,790 EUR",
+        "comparison_assessment": "Canonical carries 58 kWh usable battery with 220 kW/299 PS 85x designation; official 85x uses 77 kWh usable / 82 kWh gross; 58 kWh conflicts with 85x battery identity.",
+        "notes": "IDENTITY_CONFLICT; likely mislabelled duplicate candidate with conflicting battery, not merged/minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_enyaq_de_preisliste_2026_10_15", "locator": "Skoda Enyaq und Enyaq Coupe Preisliste Stand 15.10.2026, page 2, row Enyaq 85x 220 kW (299 PS)", "excerpt": "Enyaq 85x (2 Elektromotoren) 220 kW (299 PS) 2x 1-Gang (EV): Selection 53.790,-; 85x battery 77 kWh netto / 82 kWh brutto per official model data."}],
+    },
+    "kia.ev3.standard.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "kia.ev3.sv.air-standard-range.suv.my2027.bev",
+        "official_designation": "Kia EV3 58,3-kWh-Batterie, 150 kW (204 PS), Frontantrieb, Air (Standard Range Air/Earth)",
+        "official_generation": "SV", "official_model_year": 2027,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": 58.3,
+        "official_body_style": "SUV", "official_trim": "Air Standard Range",
+        "official_power_kw": 150, "official_power_ps": 204, "official_drivetrain": "FWD",
+        "official_german_designation": "Kia EV3 58,3-kWh-Batterie, 150 kW (204 PS), Frontantrieb, Air/Earth",
+        "official_availability_period": "Modelljahr 2027; official DE price list Stand 1. Oktober 2026",
+        "comparison_assessment": "Canonical is MY2027, FWD, 50 kW continuous, no peak/battery, WLTP 14.9; official MY2027 58.3 kWh Air Standard Range has 150 kW/204 PS and WLTP 14.9; likely duplicate identity of kia.ev3.sv.air-standard-range.suv.my2027.bev with differing technical values.",
+        "notes": "POSSIBLE_DUPLICATE recorded only; not merged or minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "kia_ev3_de_preisliste_2026_10_01", "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV3-Preisliste.pdf", "source_sha256": "e5d504504071c0b9bae5b05e6036d3721c7ba7e37f3341b71d3377b83832ab36", "effective_date": "2026-10-01", "locator": "Kia EV3 Preisliste Stand 1. Oktober 2026, page 4 Preis table, 58,3-kWh FWD row, Air column", "excerpt": "EV3 58,3-kWh-Batterie, 150 kW (204 PS), Frontantrieb, Air: 35.990,00 EUR inkl. 19% MwSt. (MY2027, Stand 1. Oktober 2026)."}],
+    },
+    "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+        "official_designation": "Skoda Elroq 50, 125 kW (170 PS), 15,7-17,1 kWh/100 km",
+        "official_generation": "Elroq I (model period 2025-01 to 2026-04)", "official_model_year": 2025,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": None,
+        "official_power_kw": 125, "official_power_ps": 170, "official_drivetrain": "RWD",
+        "official_german_designation": "Skoda Elroq 50 125 kW (170 PS)",
+        "official_availability_period": "Elroq 2025 edition (PDF 2025-08-18); generation-I period",
+        "comparison_assessment": "Canonical target 50 (52 kWh usable, 125 kW, 70 kW continuous, WLTP 15.7) matches the generation-I Elroq 50 target identity; official price list 33,900 EUR applies to that target, so this row is recorded only as POSSIBLE_DUPLICATE.",
+        "notes": "POSSIBLE_DUPLICATE; no duplicate price added; not merged/minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_elroq_de_preisliste_2025_08_18", "locator": "Preise und Ausstattung Elroq 2025 page 1 'Motoren' table, column 50", "excerpt": "Elroq 50: 33.900,00 EUR; 50: 125 kW (170 PS); Stromverbrauch 15,7-17,1 kWh/100 km (PDF edition 2025-08-18)."}],
+    },
+    "skoda.elroq.50.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+        "official_designation": "Skoda Elroq 50, 125 kW (170 PS), 15,7-17,1 kWh/100 km",
+        "official_generation": "Elroq I (model period 2025-01 to 2026-04)", "official_model_year": 2025,
+        "official_battery_gross_kwh": None, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": None,
+        "official_power_kw": 125, "official_power_ps": 170, "official_drivetrain": "RWD",
+        "official_german_designation": "Skoda Elroq 50 125 kW (170 PS)",
+        "official_availability_period": "Elroq 2025 edition (PDF 2025-08-18); generation-I period",
+        "comparison_assessment": "Canonical target 50 with 52/55 kWh, 70 kW continuous and WLTP 15.8 matches generation-I Elroq 50 identity; official price 33,900 EUR allocated only to the generation-I target, so this row is POSSIBLE_DUPLICATE.",
+        "notes": "POSSIBLE_DUPLICATE; no duplicate price added; not merged/minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_elroq_de_preisliste_2025_08_18", "locator": "Preise und Ausstattung Elroq 2025 page 1 'Motoren' table, column 50", "excerpt": "Elroq 50: 33.900,00 EUR; 50: 125 kW (170 PS); Stromverbrauch 15,7-17,1 kWh/100 km (PDF edition 2025-08-18)."}],
+    },
+    "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
+        "official_designation": "Skoda Enyaq Coupe 85x, 210 kW (286 PS), 2x1-Gang (EV), Allrad",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV Coupe", "official_trim": "Enyaq Coupe 85x",
+        "official_power_kw": 210, "official_power_ps": 286, "official_drivetrain": "AWD",
+        "official_german_designation": "Skoda Enyaq Coupe 85x 210 kW (286 PS), 2x1-Gang (EV), Allrad",
+        "official_availability_period": "MY2025 facelift order start 09.01.2025; superseded by 15.10.2026 list",
+        "comparison_assessment": "Canonical gen2 MY2026 record carries 210 kW/286 PS, 77/82 kWh and no WLTP/mass/own weight; these match the MY2025 facelift Enyaq Coupe 85x promoted historically, not the current 220 kW 2026 list; likely duplicate of skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev.",
+        "notes": "POSSIBLE_DUPLICATE; not merged/minted; kept UNCONFIRMED despite missing technical fields.",
+        "sources": [{"source_key": "skoda_enyaq_de_press_2025_01_09", "locator": "Pressemitteilung 09.01.2025, Tabelle 'Skoda Enyaq Coupe - Motorisierungen und Preise in Euro', row Enyaq Coupe 85x", "excerpt": "Enyaq Coupe 85x 210 kW (286 PS), 2x1-Gang (EV), Allrad: 53.400 EUR; Batterie 82 kWh brutto (Pressemitteilung 9. Januar 2025)."}],
+    },
+    "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        "official_designation": "Skoda Enyaq 60, 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_generation": "facelift-2025", "official_model_year": 2025,
+        "official_battery_gross_kwh": 63.0, "official_battery_usable_kwh": None,
+        "official_body_style": "SUV", "official_trim": "Enyaq 60",
+        "official_power_kw": 150, "official_power_ps": 204, "official_drivetrain": "RWD",
+        "official_german_designation": "Skoda Enyaq 60 150 kW (204 PS), 1-Gang (EV), Heck",
+        "official_availability_period": "MY2025 facelift order start 09.01.2025; superseded by 15.10.2026 list",
+        "comparison_assessment": "Canonical gen2 MY2026 record carries 150 kW/204 PS but 58 kWh usable / 61 kWh gross and no WLTP/mass/own weight; official MY2025 Enyaq 60 has 150 kW, 59 kWh usable / 63 kWh gross; likely duplicate of skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev with conflicting battery values; current 2026 list has 140 kW.",
+        "notes": "POSSIBLE_DUPLICATE with battery conflict; not merged/minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_enyaq_de_press_2025_01_09", "locator": "Pressemitteilung 09.01.2025, Tabelle 'Skoda Enyaq - Motorisierungen und Preise in Euro', row Enyaq 60", "excerpt": "Enyaq 60 150 kW (204 PS), 1-Gang (EV), Heck: 44.400 EUR; Batterie 63 kWh brutto (Pressemitteilung 9. Januar 2025)."}],
+    },
+    "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev": {
+        "outcome": "POSSIBLE_DUPLICATE",
+        "possible_duplicate_of": "skoda.enyaq.85x-awd.bev",
+        "official_designation": "Skoda Enyaq 85x, 220 kW (299 PS), 2x 1-Gang (EV), Allrad",
+        "official_generation": "Enyaq facelift/current", "official_model_year": 2026,
+        "official_battery_gross_kwh": 82.0, "official_battery_usable_kwh": 77.0,
+        "official_body_style": "SUV", "official_trim": "Selection",
+        "official_power_kw": 220, "official_power_ps": 299, "official_drivetrain": "AWD",
+        "official_german_designation": "Skoda Enyaq 85x (2 Elektromotoren) 220 kW (299 PS)",
+        "official_availability_period": "Current DE price list Stand 15.10.2026; Enyaq 85x Selection 53,790 EUR",
+        "comparison_assessment": "Canonical gen2 MY2026 record carries 210 kW/286 PS, 77/82 kWh and no WLTP/mass/own weight; current official Enyaq 85x is 220 kW/299 PS, while the confirmed Enyaq 85x target skoda.enyaq.85x-awd.bev is 220 kW/299 PS; likely duplicate/variant conflict of confirmed target, not a new mint.",
+        "notes": "POSSIBLE_DUPLICATE with power/technical conflict; not merged/minted; kept UNCONFIRMED.",
+        "sources": [{"source_key": "skoda_enyaq_de_preisliste_2026_10_15", "locator": "Skoda Enyaq und Enyaq Coupe Preisliste Stand 15.10.2026, page 2, row Enyaq 85x 220 kW (299 PS)", "excerpt": "Enyaq 85x (2 Elektromotoren) 220 kW (299 PS) 2x 1-Gang (EV): Selection 53.790,- (Stand 15.10.2026)."}],
+    },
+}
+
+
+def _source_meta_by_key(source_key: str) -> dict[str, Any]:
+    for registry in (R4_OFFICIAL_SOURCES, NEW_OFFICIAL_SOURCES, RECOVERED_SOURCES):
+        if source_key in registry:
+            return registry[source_key]
+    raise SystemExit(f"unknown official source key: {source_key}")
+
+
+def build_identity_reconciliations(
+    inv_by_id: dict[str, dict[str, Any]],
+    targets_by_id: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for cid in sorted(R4_IDENTITY_CASES):
+        meta = R4_IDENTITY_CASES[cid]
+        cfg = inv_by_id.get(cid)
+        if cfg is None:
+            raise SystemExit(f"identity reconciliation config not in inventory: {cid}")
+        if cid not in targets_by_id:
+            raise SystemExit(f"identity reconciliation config not in target set: {cid}")
+        specs = cfg.get("specs") or {}
+        rec = R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG.get(cid)
+        variant = cfg.get("variant") or ""
+        mkw = re.search(r"(\d{2,3})\s*kw(?![a-z])", variant, re.I)
+        mps = re.search(r"(\d{2,3})\s*ps(?![a-z])", variant, re.I)
+        variant_power_kw = int(mkw.group(1)) if mkw else None
+        variant_power_ps = int(mps.group(1)) if mps else None
+        peak_kw = specs.get("system_power_kw") or specs.get("electric_peak_power_kw")
+        canonical = {
+            "config_id": cid,
+            "identity": f"{cfg.get('make')} {cfg.get('model')} {variant}".strip(),
+            "make": cfg.get("make"),
+            "model": cfg.get("model"),
+            "variant": variant,
+            "trim": cfg.get("trim"),
+            "generation": cfg.get("generation"),
+            "model_year": cfg.get("model_year"),
+            "body_style": cfg.get("body_style"),
+            "drivetrain": (cfg.get("drivetrain") or "").upper(),
+            "powertrain": cfg.get("powertrain"),
+            "battery_gross_kwh": specs.get("battery_gross_kwh"),
+            "battery_usable_kwh": specs.get("battery_usable_kwh"),
+            "motor_power_kw": peak_kw if peak_kw is not None else variant_power_kw,
+            "motor_power_ps": variant_power_ps,
+            "continuous_power_kw": specs.get("electric_continuous_power_kw"),
+            "wltp_consumption_kwh_100km": specs.get("wltp_consumption_kwh_100km"),
+            "gross_vehicle_weight_kg": specs.get("gross_vehicle_weight_kg"),
+            "at_own_weight_kg": specs.get("at_own_weight_kg"),
+        }
+        period_match = re.search(r"model-period-(\d{4}-\d{2})-(\d{4}-\d{2})", cid)
+        canonical["production_period"] = (
+            f"{period_match.group(1)} to {period_match.group(2)}" if period_match else None
+        )
+        source_refs = meta.get("sources")
+        if not source_refs and rec:
+            source_refs = [{"source_key": rec["source_key"], "locator": rec["locator"], "excerpt": rec["excerpt"]}]
+        source_documents: list[dict[str, Any]] = []
+        for ref in source_refs or []:
+            if ref.get("source_url"):
+                src = {
+                    "source_url": ref["source_url"],
+                    "source_sha256": ref.get("source_sha256"),
+                    "applicable_date": ref.get("effective_date"),
+                }
+                key = ref.get("source_key")
+            else:
+                key = ref["source_key"]
+                src = _source_meta_by_key(key)
+            source_documents.append({
+                "source_key": key,
+                "source_url": src["source_url"],
+                "source_sha256": src["source_sha256"],
+                "source_market": "DE",
+                "effective_date": src.get("applicable_date"),
+                "date_precision": date_precision(src.get("applicable_date")),
+                "page_or_locator": ref.get("locator"),
+                "supporting_excerpt": ref.get("excerpt"),
+            })
+        if not source_documents:
+            raise SystemExit(f"identity case lacks source document: {cid}")
+        official = {
+            "identity": meta["official_designation"],
+            "generation": meta.get("official_generation"),
+            "model_year": meta.get("official_model_year"),
+            "battery_gross_kwh": meta.get("official_battery_gross_kwh"),
+            "battery_usable_kwh": meta.get("official_battery_usable_kwh"),
+            "motor_power_kw": meta.get("official_power_kw", rec["power_kw"] if rec else None),
+            "motor_power_ps": meta.get("official_power_ps", rec["power_ps"] if rec else None),
+            "drivetrain": meta.get("official_drivetrain", rec["drivetrain"] if rec else None),
+            "body_style": meta.get("official_body_style"),
+            "trim": meta.get("official_trim"),
+            "german_commercial_designation": meta["official_german_designation"],
+            "official_german_availability_period": meta["official_availability_period"],
+            "source_url": source_documents[0]["source_url"],
+            "source_sha256": source_documents[0]["source_sha256"],
+            "effective_date": source_documents[0]["effective_date"],
+            "date_precision": source_documents[0]["date_precision"],
+            "page_or_locator": source_documents[0]["page_or_locator"],
+            "supporting_excerpt": source_documents[0]["supporting_excerpt"],
+        }
+        comparison = {
+            "canonical_identity": canonical["identity"],
+            "generation": {"canonical": canonical["generation"], "official": official["generation"]},
+            "production_period": {
+                "canonical": canonical["production_period"],
+                "official_availability_period": official["official_german_availability_period"],
+            },
+            "model_year": {"canonical": canonical["model_year"], "official": official["model_year"]},
+            "battery_gross_kwh": {"canonical": canonical["battery_gross_kwh"], "official": official["battery_gross_kwh"]},
+            "battery_usable_kwh": {"canonical": canonical["battery_usable_kwh"], "official": official["battery_usable_kwh"]},
+            "motor_power": {
+                "canonical_kw": canonical["motor_power_kw"],
+                "canonical_ps": canonical["motor_power_ps"],
+                "canonical_continuous_kw": canonical["continuous_power_kw"],
+                "official_kw": official["motor_power_kw"],
+                "official_ps": official["motor_power_ps"],
+            },
+            "drivetrain": {"canonical": canonical["drivetrain"], "official": official["drivetrain"]},
+            "body_style": {"canonical": canonical["body_style"], "official": official["body_style"]},
+            "trim": {"canonical": canonical["trim"], "official": official["trim"]},
+            "german_commercial_designation": {
+                "canonical": canonical["identity"], "official": official["german_commercial_designation"]
+            },
+            "assessment": meta["comparison_assessment"],
+        }
+        promoted = rec is not None
+        if promoted and meta["outcome"] not in {"DOCUMENTED_EQUIVALENCE", "HISTORICAL_MATCH"}:
+            raise SystemExit(f"unexpected promotion for identity outcome {meta['outcome']}: {cid}")
+        if not promoted and meta["outcome"] in {"DOCUMENTED_EQUIVALENCE", "HISTORICAL_MATCH", "EXACT_MATCH"}:
+            raise SystemExit(f"promotable identity outcome lacks official evidence: {cid}")
+        rows.append({
+            "ca_id": targets_by_id[cid]["ca_id"],
+            "config_id": cid,
+            "make": cfg.get("make"),
+            "model": cfg.get("model"),
+            "outcome": meta["outcome"],
+            "canonical": canonical,
+            "official": official,
+            "comparison": comparison,
+            "identity_match_basis": rec["match_basis"] if promoted else f"no_exact_identity_match;outcome={meta['outcome']}",
+            "possible_duplicate_of": meta.get("possible_duplicate_of"),
+            "price_recovered": promoted,
+            "gross_list_price_eur": rec["price"]["gross_list_price_eur"] if promoted else None,
+            "price_trim": rec["price"]["trim"] if promoted else None,
+            "availability_status_before": "UNCONFIRMED",
+            "availability_status_after": "OFFICIAL_NEW" if promoted else "UNCONFIRMED",
+            "review_state_before": "PENDING",
+            "review_state_after": "CHECKED" if promoted else "PENDING",
+            "source_documents": source_documents,
+            "notes": meta["notes"],
+        })
+    return rows
+
+
+def build_calculation_candidates(
+    rows: list[dict[str, Any]],
+    price_rows: list[dict[str, Any]],
+    inv_by_id: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """DACH-008-R4 Mission D: one calculation candidate per confirmed price.
+
+    DE operating requirements follow #432: BEV price/offer, M1/scenario identity
+    supplied by the bridge, max permissible mass, own weight and WLTP/measured
+    consumption evidence. Continuous power is NOT required for DE BEV. Values are
+    reused only from canonical ledger specs; missing values are never invented.
+    Ownership stays blocked because no German residual-value/customer-resale
+    curve exists in #432/#445 (RESIDUAL_VALUE_REQUIRED).
+    """
+    row_by_id = {r["config_id"]: r for r in rows}
+    candidates: list[dict[str, Any]] = []
+    for p in sorted(price_rows, key=lambda x: x["config_id"]):
+        cid = p["config_id"]
+        row = row_by_id.get(cid)
+        cfg = inv_by_id.get(cid)
+        if row is None or cfg is None:
+            raise SystemExit(f"calculation candidate missing row/config: {cid}")
+        specs = cfg.get("specs") or {}
+        wltp = specs.get("wltp_consumption_kwh_100km")
+        measured = specs.get("measured_consumption_kwh_100km")
+        gross = specs.get("gross_vehicle_weight_kg")
+        own = specs.get("at_own_weight_kg")
+        technical_missing: list[str] = []
+        blocking_reasons: list[str] = []
+        if not isinstance(gross, (int, float)) or gross <= 0:
+            technical_missing.append("max_permissible_mass_kg")
+            blocking_reasons.append("MISSING_MAX_PERMISSIBLE_MASS")
+        consumption_present = any(
+            isinstance(v, (int, float)) and v > 0 for v in (wltp, measured)
+        )
+        if not consumption_present:
+            technical_missing.append("wltp_consumption_kwh_100km")
+            blocking_reasons.append("MISSING_WLTP_CONSUMPTION")
+        if not isinstance(own, (int, float)) or own <= 0:
+            technical_missing.append("own_weight_kg")
+            blocking_reasons.append("MISSING_OWN_WEIGHT")
+        price_ready = bool(
+            row["status"] == "OFFICIAL_NEW"
+            and row["review_state"] == "CHECKED"
+            and isinstance(p.get("gross_list_price_eur"), (int, float))
+            and p["gross_list_price_eur"] > 0
+            and p.get("source_url")
+            and p.get("source_sha256")
+            and p.get("supporting_excerpt")
+            and p.get("identity_match_basis", "").startswith("exact_identity_match:")
+        )
+        technical_ready = not technical_missing
+        operating_candidate = price_ready and technical_ready
+        ownership_candidate = False
+        blocking_reasons.extend([
+            "RESIDUAL_VALUE_REQUIRED",
+            "CUSTOMER_RESALE_EVIDENCE_UNAVAILABLE",
+        ])
+        candidates.append({
+            "ca_id": row["ca_id"],
+            "config_id": cid,
+            "market": "DE",
+            "availability_status": row["status"],
+            "gross_list_price_eur": float(p["gross_list_price_eur"]),
+            "currency": p["currency"],
+            "effective_date": p["effective_date"],
+            "date_precision": p["date_precision"],
+            "source_url": p["source_url"],
+            "source_sha256": p["source_sha256"],
+            "page_or_locator": p["page_or_locator"],
+            "supporting_excerpt": p["supporting_excerpt"],
+            "identity_match_basis": p["identity_match_basis"],
+            "wltp_consumption_kwh_100km": wltp if isinstance(wltp, (int, float)) else None,
+            "max_permissible_mass_kg": gross if isinstance(gross, (int, float)) else None,
+            "technical_missing": technical_missing,
+            "price_ready": price_ready,
+            "technical_ready": technical_ready,
+            "operating_candidate": operating_candidate,
+            "ownership_candidate": ownership_candidate,
+            "blocking_reasons": blocking_reasons,
+            "review_state": row["review_state"],
+        })
+    return candidates
+
+
 def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     targets = rosetta["de_availability"]
     if len(targets) != 220:
@@ -1163,6 +2292,10 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
     nexus_sha = sha256_path(NEXUS)
     census_sha = sha256_path(CENSUS)
     inventory_sha = sha256_path(INVENTORY)
+    if inventory_sha != READ_ONLY_LEDGER_INVENTORY_SHA256:
+        raise SystemExit(
+            f"inventory differs from read-only ledger head 443fed: {inventory_sha} != {READ_ONLY_LEDGER_INVENTORY_SHA256}"
+        )
     rosetta_sha = sha256_path(rosetta_path_used) if rosetta_path_used and rosetta_path_used.exists() else None
 
     targets_by_id = {t["config_id"]: t for t in targets}
@@ -1178,6 +2311,16 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         if cid not in targets_by_id:
             raise SystemExit(f"new official evidence config not in target set: {cid}")
         validate_new_official_record(NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG[cid], inv_by_id[cid])
+    for cid in sorted(R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG):
+        if cid not in targets_by_id:
+            raise SystemExit(f"R4 official evidence config not in target set: {cid}")
+        validate_r4_official_record(R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG[cid], inv_by_id[cid])
+    for cid in sorted(R4_EXISTING_OFFICIAL_PRICES):
+        if cid not in targets_by_id:
+            raise SystemExit(f"R4 existing-document price config not in target set: {cid}")
+    for cid in sorted(R4_IDENTITY_CASES):
+        if cid not in targets_by_id:
+            raise SystemExit(f"R4 identity case config not in target set: {cid}")
 
     rows: list[dict[str, Any]] = []
     evidence_index_items: list[dict[str, Any]] = []
@@ -1190,6 +2333,9 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         new_ev = new_evidence_for_target(t, cfg)
         if new_ev:
             evidence = evidence + new_ev
+        r4_ev = r4_evidence_for_target(t, cfg)
+        if r4_ev:
+            evidence = evidence + r4_ev
         status, reason, match_basis = classify_from_evidence(evidence, t, cfg)
         if status not in ALLOWED_STATUS:
             raise SystemExit(f"invalid status {status} for {cid}")
@@ -1197,12 +2343,20 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         if status == "UNCONFIRMED":
             make = cfg.get("make") or t.get("make") or ""
             reason = enrich_unresolved_reason(make, reason, cid)
-        elif cid in NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG:
-            reason = (
-                "Exact identity-matched official German manufacturer price list confirms local new-sale "
-                "evidence for this configuration (model, variant/power and drivetrain; battery identity "
-                "consistent where recorded; see evidence locator and excerpt)."
-            )
+        elif cid in NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG or cid in R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG:
+            rec_reason = NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG.get(cid) or R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG[cid]
+            if cid in R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG:
+                reason = (
+                    "R4 identity-matched official German manufacturer price list/edition confirms local new-sale "
+                    "evidence for this configuration (model, power, battery and drivetrain checked; historical "
+                    f"edition {rec_reason['applicable_date']}; see identity_reconciliation.jsonl where applicable)."
+                )
+            else:
+                reason = (
+                    "Exact identity-matched official German manufacturer price list confirms local new-sale "
+                    "evidence for this configuration (model, variant/power and drivetrain; battery identity "
+                    "consistent where recorded; see evidence locator and excerpt)."
+                )
 
         hints: list[str] = []
         hints.extend(t.get("unverified_de_domains") or [])
@@ -1396,7 +2550,8 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
 
     # German price observations sidecar (required DACH-008-R3 price fields).
     price_rows: list[dict[str, Any]] = []
-    new_price_count = 0
+    r3_new_price_count = 0
+    r4_price_count = 0
     for r in rows:
         cid = r["config_id"]
         cfg = inv_by_id[cid]
@@ -1446,7 +2601,7 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
                 "vat_rate": 19,
                 "price_type": pr["price_type"],
                 "effective_date": src["applicable_date"],
-                "date_precision": "DAY",
+                "date_precision": date_precision(src["applicable_date"]),
                 "source_url": rec["source_url"],
                 "source_sha256": rec["source_sha256"],
                 "page_or_locator": pr["page_or_locator"],
@@ -1461,10 +2616,121 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
                 "identity_match_basis": rec["match_basis"],
                 "review_state": r["review_state"],
             })
-            new_price_count += 1
+            r3_new_price_count += 1
+        elif cid in R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG:
+            rec = R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG[cid]
+            if r["status"] != "OFFICIAL_NEW":
+                raise SystemExit(f"R4 official evidence not classified OFFICIAL_NEW: {cid}")
+            pr = rec["price"]
+            src = R4_OFFICIAL_SOURCES[rec["source_key"]]
+            price_rows.append({
+                "ca_id": r["ca_id"],
+                "config_id": cid,
+                "market": "DE",
+                "source_market": "DE",
+                "currency": "EUR",
+                "gross_list_price_eur": float(pr["gross_list_price_eur"]),
+                "vat_included": True,
+                "vat_rate": 19,
+                "price_type": pr["price_type"],
+                "effective_date": src["applicable_date"],
+                "date_precision": date_precision(src["applicable_date"]),
+                "source_url": rec["source_url"],
+                "source_sha256": rec["source_sha256"],
+                "page_or_locator": pr["page_or_locator"],
+                "supporting_excerpt": pr["supporting_excerpt"],
+                "manufacturer": rec["make"],
+                "model": rec["display_model"],
+                "trim": pr["trim"],
+                "power_kw": rec["power_kw"],
+                "battery_gross_kwh": specs.get("battery_gross_kwh"),
+                "battery_usable_kwh": specs.get("battery_usable_kwh"),
+                "drivetrain": rec["drivetrain"],
+                "identity_match_basis": rec["match_basis"],
+                "review_state": r["review_state"],
+            })
+            r4_price_count += 1
+        elif cid in R4_EXISTING_OFFICIAL_PRICES:
+            p = R4_EXISTING_OFFICIAL_PRICES[cid]
+            if r["status"] != "OFFICIAL_NEW":
+                raise SystemExit(f"existing official document price not OFFICIAL_NEW: {cid}")
+            src = RECOVERED_SOURCES[p["source_key"]]
+            price_rows.append({
+                "ca_id": r["ca_id"],
+                "config_id": cid,
+                "market": "DE",
+                "source_market": "DE",
+                "currency": "EUR",
+                "gross_list_price_eur": float(p["gross_list_price_eur"]),
+                "vat_included": True,
+                "vat_rate": 19,
+                "price_type": p["price_type"],
+                "effective_date": src["applicable_date"],
+                "date_precision": date_precision(src["applicable_date"]),
+                "source_url": src["source_url"],
+                "source_sha256": src["source_sha256"],
+                "page_or_locator": p["page_or_locator"],
+                "supporting_excerpt": p["supporting_excerpt"],
+                "manufacturer": p["manufacturer"],
+                "model": p["model"],
+                "trim": p["trim"],
+                "power_kw": p["power_kw"],
+                "battery_gross_kwh": specs.get("battery_gross_kwh"),
+                "battery_usable_kwh": specs.get("battery_usable_kwh"),
+                "drivetrain": (cfg.get("drivetrain") or "").upper(),
+                "identity_match_basis": r["match_basis"],
+                "review_state": r["review_state"],
+            })
+            r4_price_count += 1
     price_rows.sort(key=lambda x: x["config_id"])
+    if len({p["config_id"] for p in price_rows}) != len(price_rows):
+        raise SystemExit("duplicate config_id in price observations")
     month_prices = sum(1 for p in price_rows if p["date_precision"] == "MONTH")
     day_prices = sum(1 for p in price_rows if p["date_precision"] == "DAY")
+    undated_prices = sum(1 for p in price_rows if p["date_precision"] is None)
+    price_by_id = {p["config_id"]: p for p in price_rows}
+    price_by_ca = {p["ca_id"]: p for p in price_rows}
+    mission_a_prices = {
+        "opel": price_by_ca.get("ca.92b9c2cd6960") or {},
+        "peugeot": price_by_ca.get("ca.9d18b312bbc4") or {},
+    }
+    if not mission_a_prices["opel"].get("gross_list_price_eur"):
+        raise SystemExit("Mission A Opel price missing after R4 assembly")
+    if not mission_a_prices["peugeot"].get("gross_list_price_eur"):
+        raise SystemExit("Mission A Peugeot price missing after R4 assembly")
+    identity_rows = build_identity_reconciliations(inv_by_id, targets_by_id)
+    candidate_rows = build_calculation_candidates(rows, price_rows, inv_by_id)
+    outcome_counts = {
+        k: sum(1 for r in identity_rows if r["outcome"] == k)
+        for k in [
+            "EXACT_MATCH", "DOCUMENTED_EQUIVALENCE", "HISTORICAL_MATCH",
+            "IDENTITY_CONFLICT", "POSSIBLE_DUPLICATE", "INSUFFICIENT_EVIDENCE",
+        ]
+    }
+    mission_b_configs = set(R4_IDENTITY_CASES)
+    mission_b_makes = {"Cupra", "Skoda", "Kia"}
+    mission_c_makes = [
+        m for m, a in sorted(RESEARCH_ATTEMPTS.items())
+        if not a["network_blocked"] and m not in mission_b_makes
+    ]
+    mission_c_targets = [
+        t for t in targets
+        if (inv_by_id[t["config_id"]].get("make") or t.get("make")) in mission_c_makes
+        and t["config_id"] not in mission_b_configs
+    ]
+    mission_c_target_count = len(mission_c_targets)
+    mission_c_confirmed = sorted(
+        cid for cid in R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG
+        if cid in {t["config_id"] for t in mission_c_targets}
+    )
+    candidate_counts = {
+        "total": len(candidate_rows),
+        "price_ready": sum(1 for c in candidate_rows if c["price_ready"]),
+        "technical_ready": sum(1 for c in candidate_rows if c["technical_ready"]),
+        "operating_candidates": sum(1 for c in candidate_rows if c["operating_candidate"]),
+        "ownership_candidates": sum(1 for c in candidate_rows if c["ownership_candidate"]),
+        "technically_blocked": sum(1 for c in candidate_rows if not c["technical_ready"]),
+    }
 
     blocked_manufacturers = [m for m, a in sorted(RESEARCH_ATTEMPTS.items()) if a["network_blocked"]]
     unresolved_manufacturers = sorted({x["manufacturer"] for x in unresolved_items})
@@ -1472,7 +2738,7 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         1 for x in unresolved_items
         if RESEARCH_ATTEMPTS.get(x["manufacturer"], {}).get("network_blocked")
     )
-    distinct_docs = 3 + len(NEW_OFFICIAL_SOURCES)
+    distinct_docs = 3 + len(NEW_OFFICIAL_SOURCES) + len(R4_OFFICIAL_SOURCES)
     meta = {
         "as_of": AS_OF,
         "targets_total": len(targets),
@@ -1495,6 +2761,7 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         "recovered_source_hashes": {
             **{k: v["source_sha256"] for k, v in RECOVERED_SOURCES.items()},
             **{k: v["source_sha256"] for k, v in NEW_OFFICIAL_SOURCES.items()},
+            **{k: v["source_sha256"] for k, v in R4_OFFICIAL_SOURCES.items()},
         },
         "research": {
             "as_of": AS_OF,
@@ -1504,10 +2771,15 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
             "network_blocked_manufacturer_names": blocked_manufacturers,
             "network_blocked_unresolved_rows": unresolved_blocked_rows,
             "reachable_manufacturers": sum(1 for a in RESEARCH_ATTEMPTS.values() if not a["network_blocked"]),
-            "new_official_documents_verified": len(NEW_OFFICIAL_SOURCES),
+            "new_official_documents_verified": len(NEW_OFFICIAL_SOURCES) + len(R4_OFFICIAL_SOURCES),
+            "r3_new_official_documents_verified": len(NEW_OFFICIAL_SOURCES),
+            "r4_new_official_documents_verified": len(R4_OFFICIAL_SOURCES),
             "official_documents_supporting_evidence_total": distinct_docs,
-            "new_official_findings": len(NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG),
-            "new_official_findings_manufacturers": sorted({e["make"] for e in NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG.values()}),
+            "new_official_findings": len(NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG) + len(R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG),
+            "r3_official_findings": len(NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG),
+            "r4_official_findings": len(R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG),
+            "new_official_findings_manufacturers": sorted({e["make"] for e in NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG.values()} | {e["make"] for e in R4_DE_OFFICIAL_EVIDENCE_BY_CONFIG.values()}),
+            "unresolved_after_r4": len(unresolved_items),
         },
         "worklist": {
             "count": len(unresolved_items),
@@ -1517,15 +2789,90 @@ def build_rows(rosetta: dict[str, Any], rosetta_path_used: Path | None = None) -
         },
         "prices": {
             "total_observations": len(price_rows),
-            "new_german_prices": new_price_count,
+            "new_german_prices": r4_price_count,
+            "r3_new_german_prices": r3_new_price_count,
+            "r4_new_german_prices": r4_price_count,
+            "mission_a_recovered_prices": len(R4_EXISTING_OFFICIAL_PRICES),
             "month_precision_prices": month_prices,
             "day_precision_prices": day_prices,
+            "undated_prices": undated_prices,
+        },
+        "identity_reconciliation": {
+            "cases": len(identity_rows),
+            "outcomes": outcome_counts,
+            "promoted": sum(1 for r in identity_rows if r["availability_status_after"] == "OFFICIAL_NEW"),
+            "kept_unconfirmed": sum(1 for r in identity_rows if r["availability_status_after"] == "UNCONFIRMED"),
+            "possible_duplicates": outcome_counts["POSSIBLE_DUPLICATE"],
+            "conflicts": outcome_counts["IDENTITY_CONFLICT"],
+        },
+        "calculation_candidates": candidate_counts,
+        "r4": {
+            "operation": "OPERATION DACH-008-R4",
+            "base_head": BASE_HEAD,
+            "read_only_ledger_head": READ_ONLY_LEDGER_HEAD,
+            "as_of": AS_OF,
+            "mission_a": {
+                "opel": {
+                    "config_id": mission_a_prices["opel"].get("config_id"),
+                    "ca_id": "ca.92b9c2cd6960",
+                    "gross_list_price_eur": mission_a_prices["opel"].get("gross_list_price_eur"),
+                    "effective_date": mission_a_prices["opel"].get("effective_date"),
+                    "date_precision": mission_a_prices["opel"].get("date_precision"),
+                    "source_url": mission_a_prices["opel"].get("source_url"),
+                    "source_sha256": mission_a_prices["opel"].get("source_sha256"),
+                    "trim": mission_a_prices["opel"].get("trim"),
+                },
+                "peugeot": {
+                    "config_id": mission_a_prices["peugeot"].get("config_id"),
+                    "ca_id": "ca.9d18b312bbc4",
+                    "gross_list_price_eur": mission_a_prices["peugeot"].get("gross_list_price_eur"),
+                    "effective_date": mission_a_prices["peugeot"].get("effective_date"),
+                    "date_precision": mission_a_prices["peugeot"].get("date_precision"),
+                    "source_url": mission_a_prices["peugeot"].get("source_url"),
+                    "source_sha256": mission_a_prices["peugeot"].get("source_sha256"),
+                    "trim": mission_a_prices["peugeot"].get("trim"),
+                },
+            },
+            "mission_b": {
+                "cases_processed": len(identity_rows),
+                "outcomes": outcome_counts,
+                "promoted_configs": sorted(r["config_id"] for r in identity_rows if r["availability_status_after"] == "OFFICIAL_NEW"),
+                "unpromoted_configs": sorted(r["config_id"] for r in identity_rows if r["availability_status_after"] == "UNCONFIRMED"),
+                "duplicates_recorded_not_merged": sorted(r["config_id"] for r in identity_rows if r["outcome"] == "POSSIBLE_DUPLICATE"),
+                "conflicts": sorted(r["config_id"] for r in identity_rows if r["outcome"] == "IDENTITY_CONFLICT"),
+            },
+            "mission_c": {
+                "unresolved_baseline": 192,
+                "network_blocked_baseline": 104,
+                "reachable_baseline": 88,
+                "excluded_mission_b_targets": len(mission_b_configs),
+                "reachable_processed": mission_c_target_count,
+                "reachable_makes_processed": mission_c_makes,
+                "reachable_makes_count": len(mission_c_makes),
+                "confirmed_configs": mission_c_confirmed,
+                "confirmed_count": len(mission_c_confirmed),
+                "unresolved_after": len(unresolved_items),
+                "network_blocked_after": unresolved_blocked_rows,
+            },
+            "mission_d": {
+                "output": "data/research/price_atlas/dach008/de_calculation_candidates.jsonl",
+                "contract_basis": "#432 read-only ledger head 443fed8fe8f33d35cfe00a02967b704bb8eab41e; DE operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power not required for DE BEV",
+                "candidates": candidate_counts["total"],
+                "price_ready": candidate_counts["price_ready"],
+                "technical_ready": candidate_counts["technical_ready"],
+                "operating_candidates": candidate_counts["operating_candidates"],
+                "ownership_candidates": candidate_counts["ownership_candidates"],
+                "technically_blocked": candidate_counts["technically_blocked"],
+                "ownership_blocker": "RESIDUAL_VALUE_REQUIRED",
+            },
         },
     }
     return rows, {
         "meta": meta,
         "evidence_index": evidence_index_items,
         "price_observations": price_rows,
+        "identity_reconciliation": identity_rows,
+        "calculation_candidates": candidate_rows,
         "worklist": {
             "items": unresolved_items,
             "groups": groups,
@@ -1551,6 +2898,8 @@ def outputs_sha256(out_dir: Path) -> str:
         out_dir / "de_price_observations.jsonl",
         out_dir / "de_research_attempts.json",
         out_dir / "evidence_recovery.json",
+        out_dir / "de_calculation_candidates.jsonl",
+        out_dir / "identity_reconciliation.jsonl",
     ]
     h = hashlib.sha256()
     for p in files:
@@ -1584,6 +2933,20 @@ def build_evidence_recovery_manifest() -> dict[str, Any]:
             "market": "DE",
             "status": "downloaded_hash_verified_used",
         })
+    r4_artifacts = []
+    for key, src in sorted(R4_OFFICIAL_SOURCES.items()):
+        r4_artifacts.append({
+            "source_key": key,
+            "source_url": src["source_url"],
+            "artifact_path": src["artifact_relpath"],
+            "sha256": src["source_sha256"],
+            "bytes": src["bytes"],
+            "effective_date": src["applicable_date"],
+            "market": "DE",
+            "status": src.get("artifact_status", "downloaded_hash_verified_used"),
+            "edition_note": src.get("edition_note") or src.get("applicable_date_note"),
+            "mirror_or_access_note": src.get("access_note") or src.get("applicable_date_note"),
+        })
     excluded = []
     b013_dir = ROOT / "data" / "research" / "captures" / "b013"
     for p in sorted(b013_dir.glob("*.pdf")) if b013_dir.exists() else []:
@@ -1603,7 +2966,7 @@ def build_evidence_recovery_manifest() -> dict[str, Any]:
             "reason": "Extracted text of an Austrian-market price list artifact; not used as German availability evidence.",
         })
     return {
-        "schema_version": "dach008-evidence-recovery-1",
+        "schema_version": "dach008-evidence-recovery-2",
         "as_of": AS_OF,
         "searched_archives": [
             "data/research/price_atlas (b001_census, dach_readiness, evidence and extracted text)",
@@ -1612,18 +2975,29 @@ def build_evidence_recovery_manifest() -> dict[str, Any]:
             "data/inventory/nexus_public_observations.json (80 DE observations; none newly identity-matched to the 214 targets)",
             "data/research/captures/b013 (Audi PDF price lists; AT market, excluded)",
             "data/research/price_atlas/artifacts (AT PDF artifacts; not committed, all file names are *_at_*)",
+            "R4: existing recovered documents re-inspected (Opel, Peugeot, Cupra Born, Skoda Elroq/Enyaq current lists)",
+            "R4: official German manufacturer press archives recovered for earlier Skoda Elroq/Enyaq editions and Kia MY2025/MY2024 price lists (dealer mirrors where manufacturer CDN blocked/rotated)",
+            "R4: official German manufacturer price-list pages for Toyota bZ4X and Nissan Leaf (PDF editions 2026-08 and 2026-11-03)",
+            "R4: Mission C reachable-manufacturer official sites/search archives checked without repeating blocked-domain sweep; no definitive evidence for Renault/VW/smart/BYD/MG/Alpine/Dongfeng/Lotus/Polestar/Rimac/XPeng etc.",
         ],
         "retained_existing_official_de": retained,
         "new_official_de_artifacts": new_artifacts,
+        "r4_official_de_artifacts": r4_artifacts,
         "excluded_existing_at_pdfs": excluded,
         "excluded_existing_at_extracted_texts": extracted,
         "recovery_summary": {
             "existing_verified_source_records_retained": len(retained),
             "new_official_documents": len(new_artifacts),
             "new_official_artifact_files": len(new_artifacts),
+            "r4_new_official_documents": len(r4_artifacts),
+            "r4_new_official_artifact_files": len(r4_artifacts),
+            "new_official_artifact_files_total": len(new_artifacts) + len(r4_artifacts),
             "excluded_at_pdfs": len(excluded),
             "excluded_at_extracted_texts": len(extracted),
             "additional_german_documents_recovered_from_repo_archives": 0,
+            "mission_a_recovered_from_existing_documents": len(R4_EXISTING_OFFICIAL_PRICES),
+            "mission_b_identity_cases": len(R4_IDENTITY_CASES),
+            "mission_c_reachable_targets_processed": 68,
         },
     }
 
@@ -1638,6 +3012,7 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
     evidence_path = out_dir / "evidence_index.json"
     evidence_obj = {
         "schema_version": "dach008-evidence-index-2",
+        "operation": "DACH-008-R4",
         "description": "Evidence used for DACH-008. source_sha256 is SHA256 of recovered/local source bytes when recovered; document_locator gives page/section; applicable_date is explicit when stated.",
         "items": bundle["evidence_index"],
     }
@@ -1676,6 +3051,16 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
                 f"{s['url']}|{s['outcome']}" for s in (item.get("attempted_sources") or [])
             )
             w.writerow(row)
+
+    identity_path = out_dir / "identity_reconciliation.jsonl"
+    with identity_path.open("w", encoding="utf-8", newline="\n") as f:
+        for rec in bundle["identity_reconciliation"]:
+            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
+
+    candidates_path = out_dir / "de_calculation_candidates.jsonl"
+    with candidates_path.open("w", encoding="utf-8", newline="\n") as f:
+        for rec in bundle["calculation_candidates"]:
+            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
 
     meta = bundle["meta"]
     cov = out_dir / "coverage.md"
@@ -1736,6 +3121,68 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
             f"{rec['applicable_date']} | {pr.get('gross_list_price_eur', '')} | {rec['source_url']} |"
         )
     lines.append("")
+    r4m = meta["r4"]
+    lines.append("## Operation DACH-008-R4 (as of 2026-12-16)")
+    lines.append("")
+    lines.append(f"- base_head: {r4m['base_head']}")
+    lines.append(f"- read_only_ledger_head: {r4m['read_only_ledger_head']}")
+    lines.append("")
+    lines.append("### Mission A - two missing German prices")
+    lines.append("")
+    lines.append("| target | ca_id | gross_list_price_eur | effective_date | date_precision | source_url | source_sha256 |")
+    lines.append("|---|---|---:|---|---|---|---|")
+    for label, key in [("Opel Corsa Electric 156 PS / 115 kW", "opel"), ("Peugeot E-308 SW 156 / 55.4 kWh MY2026", "peugeot")]:
+        m = r4m["mission_a"][key]
+        lines.append(
+            f"| {label} | {m['config_id']} | {m['gross_list_price_eur']} | {m['effective_date']} | "
+            f"{m['date_precision']} | {m['source_url']} | {m['source_sha256']} |"
+        )
+    lines.append("")
+    lines.append("Opel retained R1 hash/date null (no date printed; retrieval date not invented). Peugeot retained R1 effective 2026-12-01; live page now shows Stand 01.10.2026 with identical list prices (documented in evidence). No promotional/leasing/wrong-battery prices used.")
+    lines.append("")
+    lines.append("### Mission B - 20 identity mismatches")
+    lines.append("")
+    lines.append("| outcome | count |")
+    lines.append("|---|---:|")
+    for k in ["EXACT_MATCH", "DOCUMENTED_EQUIVALENCE", "HISTORICAL_MATCH", "IDENTITY_CONFLICT", "POSSIBLE_DUPLICATE", "INSUFFICIENT_EVIDENCE"]:
+        lines.append(f"| {k} | {r4m['mission_b']['outcomes'][k]} |")
+    lines.append("")
+    lines.append("| config_id | outcome | price_recovered | gross_list_price_eur | possible_duplicate_of |")
+    lines.append("|---|---|---|---:|---|")
+    for rec in bundle["identity_reconciliation"]:
+        lines.append(
+            f"| {rec['config_id']} | {rec['outcome']} | {rec['price_recovered']} | "
+            f"{rec['gross_list_price_eur'] or ''} | {rec['possible_duplicate_of'] or ''} |"
+        )
+    lines.append("")
+    lines.append("Promoted (DOCUMENTED_EQUIVALENCE or HISTORICAL_MATCH with exact official evidence): 11. Conflicts and possible duplicates are recorded only; no identities merged or minted; all 9 remain UNCONFIRMED/PENDING.")
+    lines.append("")
+    lines.append("### Mission C - remaining reachable targets")
+    lines.append("")
+    mc = r4m["mission_c"]
+    lines.append(f"- baseline unresolved: {mc['unresolved_baseline']} = {mc['network_blocked_baseline']} network-blocked + {mc['reachable_baseline']} reachable")
+    lines.append(f"- excluded Mission B targets: {mc['excluded_mission_b_targets']}")
+    lines.append(f"- reachable targets processed: {mc['reachable_processed']} across {mc['reachable_makes_count']} makes: {', '.join(mc['reachable_makes_processed'])}")
+    lines.append(f"- confirmed in Mission C: {mc['confirmed_count']} ({', '.join(mc['confirmed_configs']) or 'none'})")
+    lines.append(f"- unresolved after R4: {mc['unresolved_after']} (network-blocked rows unchanged: {mc['network_blocked_after']})")
+    lines.append("")
+    lines.append("No blocked-domain sweep repeated. Official docs inspected/pages attempted are recorded per manufacturer in de_research_attempts.json. Townstar (L1/L2 trim ambiguity) and Suzuki (Shine not a DE trim) were not promoted; Proace PDF URLs 404.")
+    lines.append("")
+    lines.append("### Mission D - calculation candidates")
+    lines.append("")
+    md = r4m["mission_d"]
+    lines.append(f"- output: {md['output']}")
+    lines.append(f"- candidates: {md['candidates']} (one per confirmed German price observation)")
+    lines.append(f"- price_ready: {md['price_ready']} / technical_ready: {md['technical_ready']} / operating_candidate: {md['operating_candidates']} / ownership_candidate: {md['ownership_candidates']} / technically_blocked: {md['technically_blocked']}")
+    lines.append(f"- contract basis: {md['contract_basis']}")
+    lines.append("- DE BEV operating requires max permissible mass, own weight and WLTP/measured consumption; continuous power is NOT required for DE BEV. Missing canonical values are never manufactured; blocked rows list exact technical_missing fields.")
+    lines.append("- Acquisition-price readiness is tracked separately from residual-value availability: all ownership candidates are false and blocked by RESIDUAL_VALUE_REQUIRED / CUSTOMER_RESALE_EVIDENCE_UNAVAILABLE.")
+    lines.append("")
+    lines.append("### R4 output files sha256")
+    lines.append("")
+    lines.append(f"- de_calculation_candidates.jsonl: {sha256_path(out_dir / 'de_calculation_candidates.jsonl')}")
+    lines.append(f"- identity_reconciliation.jsonl: {sha256_path(out_dir / 'identity_reconciliation.jsonl')}")
+    lines.append("")
     lines.append("## Contract")
     lines.append("")
     lines.append("- Required keys per row: ca_id, config_id, market, status, evidence, match_basis, reason, technical_missing, review_state")
@@ -1789,12 +3236,16 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
     # Research attempt ledger for all worklist manufacturers.
     attempts_path = out_dir / "de_research_attempts.json"
     attempts_obj = {
-        "schema_version": "dach008-research-attempts-1",
+        "schema_version": "dach008-research-attempts-2",
+        "operation": "OPERATION DACH-008-R4",
         "as_of": AS_OF,
         "summary": {
             "manufacturers_processed": len(RESEARCH_ATTEMPTS),
             "network_blocked_manufacturers": sum(1 for a in RESEARCH_ATTEMPTS.values() if a["network_blocked"]),
             "reachable_manufacturers": sum(1 for a in RESEARCH_ATTEMPTS.values() if not a["network_blocked"]),
+            "unresolved_after_r4": meta["rows_unconfirmed"],
+            "mission_c": meta["r4"]["mission_c"],
+            "mission_d": meta["r4"]["mission_d"],
         },
         "attempts": [RESEARCH_ATTEMPTS[m] for m in sorted(RESEARCH_ATTEMPTS)],
     }
@@ -1814,6 +3265,8 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
         "de_price_observations_jsonl": str(prices_path.relative_to(ROOT)).replace("\\", "/"),
         "de_research_attempts": str(attempts_path.relative_to(ROOT)).replace("\\", "/"),
         "evidence_recovery": str(recovery_path.relative_to(ROOT)).replace("\\", "/"),
+        "de_calculation_candidates_jsonl": str(candidates_path.relative_to(ROOT)).replace("\\", "/"),
+        "identity_reconciliation_jsonl": str(identity_path.relative_to(ROOT)).replace("\\", "/"),
     }
 
 
@@ -1840,6 +3293,9 @@ def main(argv: list[str] | None = None) -> int:
         "worklist": bundle["meta"]["worklist"],
         "prices": bundle["meta"]["prices"],
         "research": bundle["meta"]["research"],
+        "identity_reconciliation": bundle["meta"]["identity_reconciliation"],
+        "calculation_candidates": bundle["meta"]["calculation_candidates"],
+        "r4": bundle["meta"]["r4"],
         "outputs": paths,
         "output_sha256": outputs_sha256(out_dir),
     }, ensure_ascii=False))

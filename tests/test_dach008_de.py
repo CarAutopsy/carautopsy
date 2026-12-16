@@ -1,7 +1,9 @@
 import hashlib
 import importlib.util
 import json
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -308,9 +310,9 @@ class Dach008R3BmwGermanyTests(unittest.TestCase):
             self.assertEqual(row["evidence"][0]["sha256"], sha)
 
     def test_other_dispositions_preserved(self):
-        # R3-verified baseline is retained and 22 new exact German findings were added.
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "OFFICIAL_NEW"), 28)
-        self.assertEqual(sum(1 for r in self.rows if r["status"] == "UNCONFIRMED"), 192)
+        # R4 retains the R3 baseline and adds 11 identity promotions + 4 Mission C findings.
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "OFFICIAL_NEW"), 43)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "UNCONFIRMED"), 177)
 
 
 class Dach008R3GermanyResearchTests(unittest.TestCase):
@@ -389,12 +391,13 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
         shas = {e["sha256"] for r in self.rows for e in r["evidence"]}
         for expected in self.ARTIFACTS.values():
             self.assertIn(expected, shas)
-        self.assertEqual(len(self.ARTIFACTS), self.run_meta["research"]["new_official_documents_verified"])
-        self.assertEqual(self.run_meta["research"]["official_documents_supporting_evidence_total"], 7)
+        self.assertEqual(len(self.ARTIFACTS), self.run_meta["research"]["r3_new_official_documents_verified"])
+        self.assertEqual(self.run_meta["research"]["new_official_documents_verified"], 12)
+        self.assertEqual(self.run_meta["research"]["official_documents_supporting_evidence_total"], 15)
 
     def test_price_sidecar_schema_precision_and_no_cross_market_leakage(self):
-        self.assertEqual(len(self.prices), 26)
-        self.assertEqual(len(self.price_by_id), 26)
+        self.assertEqual(len(self.prices), 43)
+        self.assertEqual(len(self.price_by_id), 43)
         required = {
             "ca_id", "config_id", "market", "currency", "gross_list_price_eur", "vat_included", "vat_rate",
             "price_type", "effective_date", "date_precision", "source_url", "source_sha256", "page_or_locator",
@@ -414,51 +417,67 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
             self.assertNotIn("leasing", p["price_type"].lower())
             self.assertNotIn("finanzierung", p["price_type"].lower())
             self.assertGreater(p["gross_list_price_eur"], 0)
-            if p["date_precision"] == "MONTH":
-                self.assertRegex(p["effective_date"], r"^2026-11$")
+            if p["date_precision"] is None:
+                self.assertIsNone(p["effective_date"])
+            elif p["date_precision"] == "MONTH":
+                self.assertIn(p["effective_date"], {"2026-08", "2026-11"})
             else:
                 self.assertEqual(p["date_precision"], "DAY")
-                self.assertRegex(p["effective_date"], r"^2026-(10|12)-\d{2}$")
-        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "MONTH"), 4)
-        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "DAY"), 22)
+                self.assertRegex(p["effective_date"], r"^(2024|2025|2026)-\d{2}-\d{2}$")
+        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "MONTH"), 7)
+        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] == "DAY"), 35)
+        self.assertEqual(sum(1 for p in self.prices if p["date_precision"] is None), 1)
         self.assertEqual(sum(1 for p in self.prices if p["config_id"] in self.NEW), 22)
         # no price for any config that is not CHECKED/OFFICIAL_NEW
         for p in self.prices:
             self.assertEqual(self.by_id[p["config_id"]]["status"], "OFFICIAL_NEW")
             self.assertEqual(p["review_state"], self.by_id[p["config_id"]]["review_state"])
-        self.assertEqual(self.run_meta["prices"]["new_german_prices"], 22)
-        self.assertEqual(self.run_meta["prices"]["month_precision_prices"], 4)
-        self.assertEqual(self.run_meta["prices"]["day_precision_prices"], 22)
+        self.assertEqual(self.run_meta["prices"]["new_german_prices"], 17)
+        self.assertEqual(self.run_meta["prices"]["r3_new_german_prices"], 22)
+        self.assertEqual(self.run_meta["prices"]["r4_new_german_prices"], 17)
+        self.assertEqual(self.run_meta["prices"]["month_precision_prices"], 7)
+        self.assertEqual(self.run_meta["prices"]["day_precision_prices"], 35)
+        self.assertEqual(self.run_meta["prices"]["undated_prices"], 1)
 
     def test_rejected_mismatches_remain_unconfirmed_with_official_notes(self):
         rejected = {
-            "cupra.born.vz.bev": "70 kW",
-            "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev": "Elroq 50",
-            "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev": "150 kW",
-            "skoda.enyaq-coupe.85.bev": "79 kWh",
-            "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev": "58 kWh",
-            "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev": "150 kW",
-            "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev": "MY2025",
-            "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev": "MY2025",
-            "kia.ev3.standard.bev": "no trim named Standard",
-            "kia.ev3.sv1.long-range-fwd.my2025.bev": "MY2025",
-            "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev": "404",
+            "cupra.born.vz.bev": ("IDENTITY_CONFLICT", "CUPRA Born"),
+            "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev": ("POSSIBLE_DUPLICATE", "Elroq 50"),
+            "skoda.elroq.50.bev": ("POSSIBLE_DUPLICATE", "Elroq 50"),
+            "skoda.enyaq-coupe.85.bev": ("IDENTITY_CONFLICT", "79 kWh"),
+            "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.bev": ("IDENTITY_CONFLICT", "58 kWh"),
+            "skoda.enyaq-coupe.gen2-facelift-2025.85x.awd.suv.my2026.bev": ("POSSIBLE_DUPLICATE", "85x"),
+            "skoda.enyaq.gen2-facelift-2025.60.rwd.suv.my2026.bev": ("POSSIBLE_DUPLICATE", "Enyaq 60"),
+            "skoda.enyaq.gen2-facelift-2025.85x.awd.suv.my2026.bev": ("POSSIBLE_DUPLICATE", "85x"),
+            "kia.ev3.standard.bev": ("POSSIBLE_DUPLICATE", "58,3-kWh"),
         }
-        for config_id, needle in rejected.items():
+        for config_id, (outcome, needle) in rejected.items():
             row = self.by_id[config_id]
             self.assertEqual(row["status"], "UNCONFIRMED")
             self.assertEqual(row["evidence"], [])
             self.assertEqual(row["review_state"], "PENDING")
+            self.assertIn(f"R4 {outcome}", row["reason"])
             self.assertIn(needle, row["reason"])
             self.assertIn("Official DE research attempt", row["reason"])
+        # Mission B cases promoted by R4 are now OFFICIAL_NEW with official evidence.
+        promoted = {
+            "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+            "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+            "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+            "kia.ev3.sv1.long-range-fwd.my2025.bev",
+            "kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev",
+        }
+        for config_id in promoted:
+            self.assertEqual(self.by_id[config_id]["status"], "OFFICIAL_NEW")
+            self.assertEqual(self.by_id[config_id]["review_state"], "CHECKED")
 
     def test_worklist_grouping_priorities_and_attempt_ledger(self):
-        self.assertEqual(self.worklist["count"], 192)
+        self.assertEqual(self.worklist["count"], 177)
         items = self.worklist["items"]
-        self.assertEqual(len(items), 192)
-        self.assertEqual(sum(self.worklist["priority_counts"].values()), 192)
-        self.assertEqual(self.worklist["priority_counts"], {"1": 25, "2": 109, "3": 6, "4": 52})
-        self.assertEqual(len(self.worklist["groups"]), 92)
+        self.assertEqual(len(items), 177)
+        self.assertEqual(sum(self.worklist["priority_counts"].values()), 177)
+        self.assertEqual(self.worklist["priority_counts"], {"1": 20, "2": 100, "3": 6, "4": 51})
+        self.assertEqual(len(self.worklist["groups"]), 85)
         self.assertEqual(len({i["manufacturer"] for i in items}), 37)
         self.assertEqual({i["config_id"] for i in items}, {r["config_id"] for r in self.rows if r["status"] == "UNCONFIRMED"})
         # priority order then manufacturer/family/generation/config_id
@@ -474,7 +493,7 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
             p1 = bool(item["german_market_hints"])
             self.assertEqual(item["priority"] == 1, p1)
         groups = self.worklist["groups"]
-        self.assertEqual(sum(g["count"] for g in groups), 192)
+        self.assertEqual(sum(g["count"] for g in groups), 177)
         for g in groups:
             self.assertEqual(g["count"], len(g["config_ids"]))
             self.assertEqual(g["config_ids"], sorted(g["config_ids"]))
@@ -496,10 +515,17 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
         self.assertEqual(self.run_meta["research"]["network_blocked_manufacturers"], 20)
 
     def test_evidence_recovery_manifest_and_at_exclusion(self):
-        self.assertEqual(self.recovery["schema_version"], "dach008-evidence-recovery-1")
+        self.assertEqual(self.recovery["schema_version"], "dach008-evidence-recovery-2")
         self.assertEqual(self.recovery["recovery_summary"]["existing_verified_source_records_retained"], 6)
         self.assertEqual(self.recovery["recovery_summary"]["new_official_documents"], 4)
         self.assertEqual(self.recovery["recovery_summary"]["new_official_artifact_files"], 4)
+        self.assertEqual(self.recovery["recovery_summary"]["r4_new_official_documents"], 8)
+        self.assertEqual(self.recovery["recovery_summary"]["r4_new_official_artifact_files"], 8)
+        self.assertEqual(self.recovery["recovery_summary"]["new_official_artifact_files_total"], 12)
+        self.assertEqual(len(self.recovery["r4_official_de_artifacts"]), 8)
+        for item in self.recovery["r4_official_de_artifacts"]:
+            self.assertEqual(item["market"], "DE")
+            self.assertEqual(hashlib.sha256((ROOT / item["artifact_path"]).read_bytes()).hexdigest(), item["sha256"])
         self.assertGreaterEqual(self.recovery["recovery_summary"]["excluded_at_pdfs"], 9)
         self.assertGreaterEqual(self.recovery["recovery_summary"]["excluded_at_extracted_texts"], 1)
         self.assertEqual(self.recovery["recovery_summary"]["additional_german_documents_recovered_from_repo_archives"], 0)
@@ -510,11 +536,11 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
             self.assertEqual(item["market"], "DE")
             self.assertEqual(hashlib.sha256((ROOT / item["artifact_path"]).read_bytes()).hexdigest(), item["sha256"])
         self.assertEqual(len(self.recovery["retained_existing_official_de"]), 6)
-        self.assertEqual(self.run_meta["research"]["new_official_findings"], 22)
-        self.assertEqual(self.run_meta["research"]["new_official_findings_manufacturers"], ["Cupra", "Skoda"])
-        self.assertEqual(self.run_meta["class_counts"]["OFFICIAL_NEW"], 28)
-        self.assertEqual(self.run_meta["class_counts"]["UNCONFIRMED"], 192)
-        self.assertEqual(len(self.evidence_index["items"]), 28)
+        self.assertEqual(self.run_meta["research"]["new_official_findings"], 37)
+        self.assertEqual(self.run_meta["research"]["new_official_findings_manufacturers"], ["Cupra", "Kia", "Nissan", "Skoda", "Toyota"])
+        self.assertEqual(self.run_meta["class_counts"]["OFFICIAL_NEW"], 43)
+        self.assertEqual(self.run_meta["class_counts"]["UNCONFIRMED"], 177)
+        self.assertEqual(len(self.evidence_index["items"]), 43)
 
     def test_identity_validator_rejects_wrong_power_and_variant(self):
         mod = load_module()
@@ -534,6 +560,301 @@ class Dach008R3GermanyResearchTests(unittest.TestCase):
             mod.validate_new_official_record(bad_year, by_id[cid])
         self.assertNotIn("skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev", mod.NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG)
         self.assertNotIn("cupra.born.vz.bev", mod.NEW_DE_OFFICIAL_EVIDENCE_BY_CONFIG)
+
+
+class Dach008R4Tests(unittest.TestCase):
+    """OPERATION DACH-008-R4: Mission A-D recovery, identity reconciliation and candidates."""
+
+    R4_ARTIFACTS = {
+        "artifacts/skoda_elroq_preisliste_2025-08-18.pdf": "e558514ce006aeb1b64d11090469157330789dc815b4b9167fb727537ecb9a60",
+        "artifacts/skoda_press_4405_elroq_2024-12-20.html": "06d4fbd2d761bdb25dea80a51a0f1b1da1e86344fdf7f820abfbde1f00d00911",
+        "artifacts/skoda_press_4408_enyaq_2025-01-09.html": "e69a9b2616d31042b0fde83cd83ce74e68c7095c212a3742a51c5ce27f59a5e8",
+        "artifacts/skoda_press_4463_enyaq_rs_2025-05-13.html": "d9dc997f09015ef764ba72dde565ff60e39f31d54fd9560a1b0e856f815f3c34",
+        "artifacts/kia_ev3_preisliste_my2025_2025-05-21.pdf": "069f97dd249f175728faa1ccf57d33557a68c8776d92eb819224d34cf2dc777d",
+        "artifacts/kia_niro_ev_preisliste_my2024_2024-02-05.pdf": "87f8835a3dc3e33cb7e15df8b947877ab1ccdeb7b26904f755dd9dc781e11d4e",
+        "artifacts/toyota_bz4x_preisliste_2026-08.pdf": "650cde7f4be18691bb60886633b4c7b1a8e729bf44c98e1e94dbd2936316ae4b",
+        "artifacts/nissan_leaf_preisliste_2026-11-03.pdf": "96a8b957915f49f249be9461e1500ff33a514cb2b286af351c3e3e0fb0a442e4",
+    }
+    CANDIDATE_FIELDS = {
+        "ca_id", "config_id", "market", "availability_status", "gross_list_price_eur", "currency",
+        "effective_date", "date_precision", "source_url", "source_sha256", "page_or_locator",
+        "supporting_excerpt", "identity_match_basis", "wltp_consumption_kwh_100km",
+        "max_permissible_mass_kg", "technical_missing", "price_ready", "technical_ready",
+        "operating_candidate", "ownership_candidate", "blocking_reasons", "review_state",
+    }
+    IDENTITY_FIELDS = {
+        "ca_id", "config_id", "make", "model", "outcome", "canonical", "official", "comparison",
+        "identity_match_basis", "possible_duplicate_of", "price_recovered", "gross_list_price_eur",
+        "price_trim", "availability_status_before", "availability_status_after", "review_state_before",
+        "review_state_after", "source_documents", "notes",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_rows()
+        cls.by_id = {r["config_id"]: r for r in cls.rows}
+        cls.prices = [json.loads(line) for line in (OUT / "de_price_observations.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        cls.price_by_id = {p["config_id"]: p for p in cls.prices}
+        cls.identity = [json.loads(line) for line in (OUT / "identity_reconciliation.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        cls.identity_by_id = {r["config_id"]: r for r in cls.identity}
+        cls.candidates = [json.loads(line) for line in (OUT / "de_calculation_candidates.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        cls.cand_by_id = {c["config_id"]: c for c in cls.candidates}
+        cls.worklist = load_json(OUT / "unresolved_worklist.json")
+        cls.attempts = load_json(OUT / "de_research_attempts.json")
+        cls.recovery = load_json(OUT / "evidence_recovery.json")
+        cls.run_meta = load_json(OUT / "run_meta.json")
+        cls.evidence_index = load_json(OUT / "evidence_index.json")
+        cls.inventory = load_json(ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json")
+        cls.inventory_by_id = {c["config_id"]: c for c in cls.inventory["configurations"]}
+
+    def test_mission_a_two_german_prices_with_dates_and_no_promotions(self):
+        expected = {
+            "ca.92b9c2cd6960": {
+                "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+                "price": 31490.0, "trim": "Start", "effective_date": None, "date_precision": None,
+                "source_sha256": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+            },
+            "ca.9d18b312bbc4": {
+                "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+                "price": 43635.0, "trim": "Style", "effective_date": "2026-12-01", "date_precision": "DAY",
+                "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+            },
+        }
+        for ca_id, exp in expected.items():
+            p = self.price_by_id[exp["config_id"]]
+            self.assertEqual(p["ca_id"], ca_id)
+            self.assertEqual(p["gross_list_price_eur"], exp["price"])
+            self.assertEqual(p["trim"], exp["trim"])
+            self.assertEqual(p["effective_date"], exp["effective_date"])
+            self.assertEqual(p["date_precision"], exp["date_precision"])
+            self.assertEqual(p["source_sha256"], exp["source_sha256"])
+            self.assertEqual(p["market"], "DE")
+            self.assertEqual(p["currency"], "EUR")
+            self.assertTrue(p["supporting_excerpt"])
+            self.assertNotIn("leasing", p["price_type"].lower())
+            self.assertNotIn("finanzierung", p["price_type"].lower())
+            self.assertNotIn("rate", p["price_type"].lower())
+            row = self.by_id[exp["config_id"]]
+            self.assertEqual(row["status"], "OFFICIAL_NEW")
+            self.assertEqual(row["review_state"], "CHECKED")
+            self.assertEqual(row["evidence"][0]["sha256"], exp["source_sha256"])
+        self.assertEqual(self.run_meta["r4"]["mission_a"]["opel"]["gross_list_price_eur"], 31490.0)
+        self.assertEqual(self.run_meta["r4"]["mission_a"]["peugeot"]["gross_list_price_eur"], 43635.0)
+
+    def test_mission_b_twenty_identity_cases_and_outcomes(self):
+        self.assertEqual(len(self.identity), 20)
+        self.assertEqual(len(self.identity_by_id), 20)
+        self.assertEqual([r["config_id"] for r in self.identity], sorted(r["config_id"] for r in self.identity))
+        outcomes = {
+            "EXACT_MATCH": 0, "DOCUMENTED_EQUIVALENCE": 1, "HISTORICAL_MATCH": 10,
+            "IDENTITY_CONFLICT": 3, "POSSIBLE_DUPLICATE": 6, "INSUFFICIENT_EVIDENCE": 0,
+        }
+        for outcome, count in outcomes.items():
+            self.assertEqual(sum(1 for r in self.identity if r["outcome"] == outcome), count)
+        self.assertEqual(self.run_meta["r4"]["mission_b"]["outcomes"], outcomes)
+        for rec in self.identity:
+            self.assertTrue(self.IDENTITY_FIELDS.issubset(rec.keys()))
+            for key in ("identity", "generation", "production_period", "model_year", "battery_gross_kwh", "battery_usable_kwh", "motor_power_kw", "motor_power_ps", "continuous_power_kw", "drivetrain", "body_style", "trim", "powertrain"):
+                self.assertIn(key, rec["canonical"])
+            for key in ("identity", "generation", "model_year", "battery_gross_kwh", "battery_usable_kwh", "motor_power_kw", "motor_power_ps", "drivetrain", "body_style", "trim", "german_commercial_designation", "official_german_availability_period", "source_url", "source_sha256", "effective_date", "date_precision", "page_or_locator", "supporting_excerpt"):
+                self.assertIn(key, rec["official"])
+            for key in ("canonical_identity", "generation", "production_period", "model_year", "battery_gross_kwh", "battery_usable_kwh", "motor_power", "drivetrain", "body_style", "trim", "german_commercial_designation", "assessment"):
+                self.assertIn(key, rec["comparison"])
+            self.assertEqual(rec["availability_status_before"], "UNCONFIRMED")
+            self.assertEqual(rec["review_state_before"], "PENDING")
+            self.assertEqual(rec["make"], self.identity_by_id[rec["config_id"]]["make"])
+            self.assertTrue(rec["source_documents"])
+            for src in rec["source_documents"]:
+                self.assertEqual(src["source_market"], "DE")
+                self.assertRegex(src["source_sha256"], r"^[0-9a-f]{64}$")
+                self.assertTrue(src["source_url"])
+                self.assertTrue(src["page_or_locator"])
+                self.assertTrue(src["supporting_excerpt"])
+                self.assertNotIn(".at/", src["source_url"].lower())
+                if src["effective_date"] is None:
+                    self.assertIsNone(src["date_precision"])
+                else:
+                    self.assertIn(src["date_precision"], {"DAY", "MONTH"})
+            if rec["outcome"] in {"DOCUMENTED_EQUIVALENCE", "HISTORICAL_MATCH"}:
+                self.assertTrue(rec["price_recovered"])
+                self.assertEqual(rec["availability_status_after"], "OFFICIAL_NEW")
+                self.assertEqual(rec["review_state_after"], "CHECKED")
+                row = self.by_id[rec["config_id"]]
+                self.assertEqual(row["status"], "OFFICIAL_NEW")
+                self.assertEqual(row["review_state"], "CHECKED")
+                self.assertTrue(row["evidence"])
+                self.assertEqual(row["evidence"][0]["sha256"], rec["official"]["source_sha256"])
+                p = self.price_by_id[rec["config_id"]]
+                self.assertEqual(p["gross_list_price_eur"], rec["gross_list_price_eur"])
+                self.assertEqual(p["source_sha256"], rec["official"]["source_sha256"])
+                self.assertNotIn(".at/", p["source_url"].lower())
+            else:
+                self.assertFalse(rec["price_recovered"])
+                self.assertIsNone(rec["gross_list_price_eur"])
+                self.assertEqual(rec["availability_status_after"], "UNCONFIRMED")
+                self.assertEqual(rec["review_state_after"], "PENDING")
+                row = self.by_id[rec["config_id"]]
+                self.assertEqual(row["status"], "UNCONFIRMED")
+                self.assertEqual(row["evidence"], [])
+                self.assertNotIn(rec["config_id"], self.price_by_id)
+            if rec["outcome"] == "POSSIBLE_DUPLICATE":
+                self.assertIsNotNone(rec["possible_duplicate_of"])
+                self.assertIn(rec["possible_duplicate_of"], self.inventory_by_id)
+                self.assertNotEqual(rec["possible_duplicate_of"], rec["config_id"])
+            if rec["outcome"] == "IDENTITY_CONFLICT":
+                self.assertIsNone(rec["possible_duplicate_of"])
+        self.assertEqual(sum(1 for r in self.identity if r["availability_status_after"] == "OFFICIAL_NEW"), 11)
+        self.assertEqual(sum(1 for r in self.identity if r["availability_status_after"] == "UNCONFIRMED"), 9)
+
+    def test_mission_c_reachable_reconciliation_and_new_findings(self):
+        mc = self.run_meta["r4"]["mission_c"]
+        self.assertEqual(192, 104 + 88)
+        self.assertEqual(mc["unresolved_baseline"], 192)
+        self.assertEqual(mc["network_blocked_baseline"], 104)
+        self.assertEqual(mc["reachable_baseline"], 88)
+        self.assertEqual(mc["excluded_mission_b_targets"], 20)
+        self.assertEqual(mc["reachable_processed"], 68)
+        self.assertEqual(mc["reachable_makes_count"], 14)
+        self.assertEqual(
+            mc["reachable_makes_processed"],
+            ["Alpine", "BYD", "Dongfeng", "Lotus", "MG", "Nissan", "Polestar", "Renault", "Rimac", "Suzuki", "Toyota", "Volkswagen", "XPeng", "smart"],
+        )
+        self.assertEqual(mc["confirmed_count"], 4)
+        expected_confirmed = {
+            "nissan.leaf.gen3-2026.engage.fwd.my2026.bev": (42700.0, "Engage+", "2026-11-03", "DAY"),
+            "toyota.bz4x.123-kw-167-ps-bev-58-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active.bev": (42990.0, "Comfort", "2026-08", "MONTH"),
+            "toyota.bz4x.165-kw-224-ps-bev-73-kwh-brutto-fwd-1-stufiges-reduktionsgetriebe-active-drive-lounge.bev": (47990.0, "Teamplayer", "2026-08", "MONTH"),
+            "toyota.bz4x.252-kw-343-ps-awd-bev-73-kwh-brutto-e-motor-vorn-165-kw-hinten-88-kw-1-stufiges-redu.bev": (50990.0, "Teamplayer", "2026-08", "MONTH"),
+        }
+        self.assertEqual(set(mc["confirmed_configs"]), set(expected_confirmed))
+        for cid, (price, trim, eff, prec) in expected_confirmed.items():
+            row = self.by_id[cid]
+            self.assertEqual(row["status"], "OFFICIAL_NEW")
+            self.assertEqual(row["review_state"], "CHECKED")
+            p = self.price_by_id[cid]
+            self.assertEqual(p["gross_list_price_eur"], price)
+            self.assertEqual(p["trim"], trim)
+            self.assertEqual(p["effective_date"], eff)
+            self.assertEqual(p["date_precision"], prec)
+            self.assertNotIn(inv_make(self.inventory, cid), {"Cupra", "Skoda", "Kia"})
+        self.assertEqual(mc["unresolved_after"], 177)
+        self.assertEqual(mc["network_blocked_after"], 104)
+        self.assertEqual(self.worklist["count"], 177)
+
+    def test_mission_d_calculation_candidates_contract_and_flags(self):
+        inv_by_id = {c["config_id"]: c for c in self.inventory["configurations"]}
+        self.assertEqual(len(self.candidates), 43)
+        self.assertEqual(len(self.cand_by_id), 43)
+        self.assertEqual(set(self.cand_by_id), set(self.price_by_id))
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["candidates"], 43)
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["price_ready"], 43)
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["technical_ready"], 37)
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["operating_candidates"], 37)
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["ownership_candidates"], 0)
+        self.assertEqual(self.run_meta["r4"]["mission_d"]["technically_blocked"], 6)
+        blocked_expected = {
+            "kia.ev3.sv1.long-range-fwd.my2025.bev": ["max_permissible_mass_kg", "wltp_consumption_kwh_100km", "own_weight_kg"],
+            "nissan.leaf.gen3-2026.engage.fwd.my2026.bev": ["own_weight_kg"],
+            "skoda.enyaq-coupe.gen2-facelift-2025.85.rwd.suv.my2026.bev": ["max_permissible_mass_kg", "wltp_consumption_kwh_100km", "own_weight_kg"],
+            "skoda.enyaq-coupe.gen2-facelift-2025.rs.awd.suv.my2026.bev": ["max_permissible_mass_kg", "wltp_consumption_kwh_100km", "own_weight_kg"],
+            "skoda.enyaq.gen2-facelift-2025.85.rwd.suv.my2026.bev": ["max_permissible_mass_kg", "wltp_consumption_kwh_100km", "own_weight_kg"],
+            "skoda.enyaq.gen2-facelift-2025.rs.awd.suv.my2026.bev": ["max_permissible_mass_kg", "wltp_consumption_kwh_100km", "own_weight_kg"],
+        }
+        self.assertEqual({cid for cid, c in self.cand_by_id.items() if not c["technical_ready"]}, set(blocked_expected))
+        for c in self.candidates:
+            self.assertEqual(set(c.keys()), self.CANDIDATE_FIELDS)
+            p = self.price_by_id[c["config_id"]]
+            row = self.by_id[c["config_id"]]
+            self.assertEqual(c["ca_id"], p["ca_id"])
+            self.assertEqual(c["market"], "DE")
+            self.assertEqual(c["availability_status"], "OFFICIAL_NEW")
+            self.assertEqual(c["availability_status"], row["status"])
+            self.assertEqual(c["gross_list_price_eur"], p["gross_list_price_eur"])
+            self.assertEqual(c["currency"], "EUR")
+            self.assertEqual(c["effective_date"], p["effective_date"])
+            self.assertEqual(c["date_precision"], p["date_precision"])
+            self.assertEqual(c["source_url"], p["source_url"])
+            self.assertEqual(c["source_sha256"], p["source_sha256"])
+            self.assertEqual(c["page_or_locator"], p["page_or_locator"])
+            self.assertEqual(c["supporting_excerpt"], p["supporting_excerpt"])
+            self.assertEqual(c["identity_match_basis"], p["identity_match_basis"])
+            self.assertTrue(c["identity_match_basis"].startswith("exact_identity_match:"))
+            self.assertEqual(c["review_state"], "CHECKED")
+            self.assertTrue(c["price_ready"])
+            self.assertEqual(c["technical_ready"], not c["technical_missing"])
+            self.assertEqual(c["operating_candidate"], c["price_ready"] and c["technical_ready"])
+            self.assertFalse(c["ownership_candidate"])
+            self.assertIn("RESIDUAL_VALUE_REQUIRED", c["blocking_reasons"])
+            self.assertIn("CUSTOMER_RESALE_EVIDENCE_UNAVAILABLE", c["blocking_reasons"])
+            self.assertNotIn("continuous_power_kw", c["technical_missing"])
+            self.assertNotIn(".at/", c["source_url"].lower())
+            self.assertNotIn("leasing", c["supporting_excerpt"].lower())
+            self.assertNotIn("leasing", p["price_type"].lower())
+            specs = inv_by_id[c["config_id"]].get("specs") or {}
+            self.assertEqual(c["max_permissible_mass_kg"], specs.get("gross_vehicle_weight_kg"))
+            self.assertEqual(c["wltp_consumption_kwh_100km"], specs.get("wltp_consumption_kwh_100km"))
+            if not c["technical_ready"]:
+                self.assertFalse(c["operating_candidate"])
+                self.assertEqual(c["technical_missing"], blocked_expected[c["config_id"]])
+                if "max_permissible_mass_kg" in c["technical_missing"]:
+                    self.assertIsNone(c["max_permissible_mass_kg"])
+                    self.assertIn("MISSING_MAX_PERMISSIBLE_MASS", c["blocking_reasons"])
+                if "wltp_consumption_kwh_100km" in c["technical_missing"]:
+                    self.assertIsNone(c["wltp_consumption_kwh_100km"])
+                    self.assertIn("MISSING_WLTP_CONSUMPTION", c["blocking_reasons"])
+                if "own_weight_kg" in c["technical_missing"]:
+                    self.assertIsNone(specs.get("at_own_weight_kg"))
+                    self.assertIn("MISSING_OWN_WEIGHT", c["blocking_reasons"])
+            else:
+                self.assertTrue(c["operating_candidate"])
+                self.assertEqual(c["technical_missing"], [])
+                self.assertIsNotNone(c["max_permissible_mass_kg"])
+                self.assertIsNotNone(c["wltp_consumption_kwh_100km"])
+
+    def test_r4_artifacts_hashes_and_sources(self):
+        shas = {e.get("sha256") for r in self.rows for e in r["evidence"]}
+        price_shas = {p["source_sha256"] for p in self.prices}
+        for rel, expected in self.R4_ARTIFACTS.items():
+            path = OUT / rel
+            self.assertTrue(path.exists(), rel)
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+            self.assertIn(expected, shas)
+            self.assertIn(expected, price_shas)
+        self.assertEqual(len(self.R4_ARTIFACTS), self.run_meta["research"]["r4_new_official_documents_verified"])
+        self.assertEqual(len(self.evidence_index["items"]), 43)
+        # hash of the inventory must be the read-only ledger head inventory hash
+        inv_path = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
+        self.assertEqual(hashlib.sha256(inv_path.read_bytes()).hexdigest(), self.run_meta["hashes"]["inventory"])
+
+    def test_deterministic_replay_hashes_when_rosetta_available(self):
+        candidates_paths = []
+        env_path = os.environ.get("ROSETTA9_JSON")
+        if env_path:
+            candidates_paths.append(Path(env_path))
+        candidates_paths.extend([
+            ROOT / ".dach008_r4_tmp" / "ROSETTA-9.json",
+            ROOT / "ROSETTA-9.json",
+        ])
+        rosetta_path = next((p for p in candidates_paths if p.exists()), None)
+        if rosetta_path is None:
+            self.skipTest("ROSETTA-9.json not available in this checkout; committed outputs remain hash-anchored by run_meta")
+        mod = load_module()
+        mod.OUT_DIR = OUT
+        rosetta = load_json(rosetta_path)
+        rows, bundle = mod.build_rows(rosetta, rosetta_path)
+        self.assertEqual(rows, load_rows())
+        self.assertEqual(bundle["meta"], self.run_meta)
+        with tempfile.TemporaryDirectory(prefix=".dach008_replay_", dir=ROOT) as td:
+            tmp = Path(td)
+            mod.write_outputs(rows, bundle, tmp)
+            self.assertEqual(mod.outputs_sha256(tmp), mod.outputs_sha256(OUT))
+
+
+def inv_make(inventory, config_id):
+    for c in inventory["configurations"]:
+        if c["config_id"] == config_id:
+            return c.get("make")
+    raise AssertionError(f"missing config {config_id}")
 
 
 class Dach007ContractIntegrationTests(unittest.TestCase):
