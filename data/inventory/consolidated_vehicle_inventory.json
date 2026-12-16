@@ -64167,16 +64167,48 @@
           "source_ids": [
             "NEXUS #104"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+          "note": "Renault AT R4 Preisliste: Evolution 120 PS €29,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+          "note": "Renault DE R4 base UPE from €27,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+          ]
         }
       ],
       "provenance": [
-        "104:MOTOR-ATLAS-B022-REN-R4-001"
+        "104:MOTOR-ATLAS-B022-REN-R4-001",
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -64246,15 +64278,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+          "note": "Renault AT R4 Preisliste: Iconic 150 PS €36,790.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+          ]
+        }
+      ],
       "provenance": [
-        "104:MOTOR-ATLAS-B022-REN-R4-002"
+        "104:MOTOR-ATLAS-B022-REN-R4-002",
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
@@ -66084,16 +66134,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32150.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+          "note": "Renault DE Kangoo E-Tech base UPE from €32,150.",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+          ]
+        }
+      ],
       "provenance": [
         "219:G24-REN-007",
-        "220:G24-REN-007"
+        "220:G24-REN-007",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -66196,16 +66264,33 @@
           "source_ids": [
             "atlas:megane-at-esprit-alpine-electric-220"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102",
+          "note": "Renault AT Megane Preisliste: Esprit Alpine 220 PS €41,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220"
+        "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+        "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -66329,11 +66414,26 @@
           "source_ids": [
             "NEXUS-334+335:renault.megane.de.techno220"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 38490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102",
+          "note": "Renault AT Megane Preisliste: Techno 220 PS €38,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
-        "NEXUS-334+335:renault.megane.de.techno220"
+        "NEXUS-334+335:renault.megane.de.techno220",
+        "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -66349,7 +66449,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_032"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -67056,11 +67157,26 @@
           "source_ids": [
             "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+          "note": "Renault AT R4 Preisliste: Evolution 120 PS €29,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
-        "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp"
+        "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp",
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -67076,7 +67192,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_032"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -67180,16 +67297,33 @@
           "source_ids": [
             "atlas:r4-at-techno-electric-150"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
+          "note": "Renault AT R4 Preisliste: Techno 150 PS €34,790.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150"
+        "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+        "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -67367,16 +67501,33 @@
           "source_ids": [
             "catalog:renault.5.etech.52kwh-150.json"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
-        "catalog:renault.5.etech.52kwh-150.json"
+        "catalog:renault.5.etech.52kwh-150.json",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "Canonical catalogue"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -67506,11 +67657,26 @@
           "source_ids": [
             "NEXUS-334+335:renault.r5.de.evo120"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Evolution 120 PS €27,590.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
-        "NEXUS-334+335:renault.r5.de.evo120"
+        "NEXUS-334+335:renault.r5.de.evo120",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -67526,7 +67692,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_032"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -67647,11 +67814,41 @@
           "source_ids": [
             "atlas:r5-de-evolution-electric-120"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Evolution 120 PS €27,590.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 26490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+          "note": "Renault DE R5 base UPE from €26,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
-        "NEXUS-334+335:renault.r5.evo120.my26.gvw"
+        "NEXUS-334+335:renault.r5.evo120.my26.gvw",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -67667,7 +67864,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_032"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -67771,16 +67969,33 @@
           "source_ids": [
             "atlas:r5-at-roland-garros-electric-150"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 34890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Iconic Five 150 PS €34,890.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150"
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -67883,16 +68098,33 @@
           "source_ids": [
             "atlas:r5-at-techno-electric-120"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 29690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 120 PS €29,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120"
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -67995,16 +68227,33 @@
           "source_ids": [
             "atlas:r5-at-techno-electric-150"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150"
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-150",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -68093,16 +68342,33 @@
           "source_ids": [
             "atlas:r5-de-techno-electric-150-comfort-range"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range"
+        "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-techno-electric-150-comfort-range",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -68172,15 +68438,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
+        }
+      ],
       "provenance": [
-        "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK"
+        "135:FIRST100-QWEN-B-RENAULT-R5-E150-COMFORT-DEFCHECK",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 75,
@@ -68407,16 +68691,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+          "note": "Renault AT R5 Preisliste: Techno 150 PS €32,690.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+          ]
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
-        "136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW"
+        "136:FIRST100-QWEN-B-RENAULT-R5-E150-CR-TECHNO-RW",
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
@@ -68692,16 +68994,33 @@
           "source_ids": [
             "atlas:scenic-at-esprit-alpine-electric-220-long-range"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+          "note": "Renault AT Scenic Preisliste: Esprit Alpine Long Range €48,990.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range"
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -68803,16 +69122,33 @@
           "source_ids": [
             "catalog:renault.scenic.etech.220-long-range-iconic.json"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+          "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
-        "catalog:renault.scenic.etech.220-long-range-iconic.json"
+        "catalog:renault.scenic.etech.220-long-range-iconic.json",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
       ],
       "source_kinds": [
         "Canonical catalogue"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -68908,16 +69244,33 @@
           "source_ids": [
             "atlas:scenic-at-iconic-electric-220-long-range"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+          "note": "Renault AT Scenic Preisliste: Iconic Long Range €50,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -69020,16 +69373,48 @@
           "source_ids": [
             "atlas:scenic-at-techno-electric-220-comfort"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 43490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+          "note": "Renault AT Scenic Preisliste: Techno Comfort Range €43,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37850.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+          "note": "Renault DE Scenic base UPE from €37,850.",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort"
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -69125,16 +69510,33 @@
           "source_ids": [
             "atlas:scenic-at-techno-electric-220-long-range"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/scenic-e-tech-electric/Scenic-E-Tech-Preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+          "note": "Renault AT Scenic Preisliste: Techno Long Range €46,490.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range"
+        "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -69519,17 +69921,49 @@
             "NEXUS #219",
             "NEXUS #220"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 19990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/twingo-e-tech/twingo-e-tech-electric-preisliste.pdf",
+          "source_id": "R-INT-032:RENAULT_AT_TWINGO_PRICELIST_20261117",
+          "note": "Renault AT Twingo Preisliste: Evolution 80 PS €19,990.",
+          "source_ids": [
+            "R-INT-032:RENAULT_AT_TWINGO_PRICELIST_20261117"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 19990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.renault.de/elektromodelle/twingo-e-tech-elektrisch/preise-versionen.html",
+          "source_id": "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+          "note": "Renault DE Twingo base UPE from €19,990.",
+          "source_ids": [
+            "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+          ]
         }
       ],
       "provenance": [
         "219:G24-REN-001",
-        "220:G24-REN-001"
+        "220:G24-REN-001",
+        "R-INT-032:RENAULT_AT_TWINGO_PRICELIST_20261117",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_032"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
