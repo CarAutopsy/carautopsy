@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "ACCEPTED": 0,
+    "QUARANTINED": 0,
+    "REJECTED": 5,
+    "TEST_ONLY": 9
+  },
+  "merge": {
+    "added": 0,
+    "duplicate_rejected": 0,
+    "duplicate_unchanged": 0
+  },
+  "out_dir": "research\\gulf\\staging\\synthetic",
+  "parse_errors": []
+}

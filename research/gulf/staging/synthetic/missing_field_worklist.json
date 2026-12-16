@@ -1,0 +1,77 @@
+{
+  "entries": [
+    {
+      "count": 1,
+      "manufacturer": "Tesla",
+      "market": "AE",
+      "missing_field": "market_observation.price",
+      "submission_ids": [
+        "SYN-FALCON-AE-006"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].authority",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].effective_from",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": null,
+      "market": "OM",
+      "missing_field": "cost_pack.items[0].unit",
+      "submission_ids": [
+        "SYN-OASIS-OM-004"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "market_observation.warranty.years",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.generation",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.specs.battery_gross_kwh",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    },
+    {
+      "count": 1,
+      "manufacturer": "Toyota",
+      "market": "QA",
+      "missing_field": "vehicle.specs.battery_usable_kwh",
+      "submission_ids": [
+        "SYN-FALCON-QA-002"
+      ]
+    }
+  ],
+  "schema_version": "gulf-worklist-1"
+}
