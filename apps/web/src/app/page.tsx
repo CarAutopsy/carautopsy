@@ -183,7 +183,7 @@ export default function Calculator() {
             <div><div className="tag">Country</div><div className="seg"><button type="button" aria-pressed={market === "AT"} onClick={() => setMarket("AT")}>Austria</button><button type="button" aria-pressed={market === "DE"} onClick={() => setMarket("DE")}>Germany</button></div></div>
             <div><div className="tag">Vehicle</div><div className="seg"><button type="button" aria-pressed={mode === "new"} onClick={() => setMode("new")}>New</button><button type="button" aria-pressed={mode === "used"} onClick={() => setMode("used")}>Used</button></div></div>
             <label>Ownership start<input name="ownership_start" value={start} onChange={(e) => setStart(e.target.value)} /></label>
-            {mode === "used" && <label>First registration<input name="registration_date" value={firstReg} onChange={(e) => setFirstReg(e.target.value)} /></label>}
+            <label className={mode === "used" ? undefined : "field-reserved"}>First registration<input name="registration_date" disabled={mode !== "used"} value={firstReg} onChange={(e) => setFirstReg(e.target.value)} /></label>
             <label>Annual mileage (km)<input name="annual_km" value={km} onChange={(e) => setKm(e.target.value)} /></label>
             <label>Ownership duration (years)<input name="years" value={years} onChange={(e) => setYears(e.target.value)} /></label>
             <label>Electricity tariff (EUR/kWh)<input name="electricity_tariff" value={tariff} onChange={(e) => setTariff(e.target.value)} /></label>
@@ -196,13 +196,13 @@ export default function Calculator() {
             <label>Gross purchase price (EUR) <span className={origin("price", "") === "missing" ? "missing" : "tag"}>{origin("price", "")}</span>{m?.price?.basis === "bdp" && <BdpBadge price={m.price} />}<input name="gross_price_eur" value={price} onChange={(e) => { touch("price"); setPrice(e.target.value); }} /></label>
             <label>Residual value after the period (% of price)<input name="residual_pct" value={residual} onChange={(e) => setResidual(e.target.value)} /></label>
             <div><div className="tag">Financing</div><div className="seg"><button type="button" aria-pressed={fin === "cash"} onClick={() => setFin("cash")}>Cash</button><button type="button" aria-pressed={fin === "loan"} onClick={() => setFin("loan")}>Loan</button></div></div>
-            {fin === "loan" && <><label>Down payment (EUR)<input name="down_payment_eur" value={down} onChange={(e) => setDown(e.target.value)} /></label><label>Nominal rate (% p.a.)<input name="rate_pct" value={rate} onChange={(e) => setRate(e.target.value)} /></label><label>Term (months)<input name="term_months" value={term} onChange={(e) => setTerm(e.target.value)} /></label></>}
+            <label className={fin === "loan" ? undefined : "field-reserved"}>Down payment (EUR)<input name="down_payment_eur" disabled={fin !== "loan"} value={down} onChange={(e) => setDown(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Nominal rate (% p.a.)<input name="rate_pct" disabled={fin !== "loan"} value={rate} onChange={(e) => setRate(e.target.value)} /></label><label className={fin === "loan" ? undefined : "field-reserved"}>Term (months)<input name="term_months" disabled={fin !== "loan"} value={term} onChange={(e) => setTerm(e.target.value)} /></label>
           </div>
           {m?.price.ambiguous && <p className="missing">Competing values {m.price.candidates.join(" / ")} ({m.price.note}).</p>}
           {m && !m.price.ambiguous && <p className={m.price.prefill ? "tag" : "missing"} data-testid="price-source">Price: {m.price.basis === "bdp" ? m.price.note.replace(/^gross list price\b/, "best deterministic price") : m.price.note}.</p>}
         </fieldset>
         </Win>
-        {cfg?.in_master && <Win id="inputs" title="Vehicle inputs for the engine" icon="⚙️" accent="teal" testid="inputs">
+        {cfg?.in_master && <Win id="inputs" title="Vehicle inputs for the engine" icon="⚙️" accent="teal" testid="inputs" wide>
         <fieldset><legend className="sr-only">Vehicle inputs for the engine</legend>
           <p className="tag">Prefilled values are research reference values, not statutory evidence and not confirmed by anyone. A value counts as entered by you only after you type or change it. Fields marked missing must be supplied by you.</p>
           <div className="grid">{INPUTS.map((f) => <label key={f.key}>{f.label} <span className={origin(f.key, f.source) === "missing" ? "missing" : "tag"}>{origin(f.key, f.source) === "missing" ? "missing: not in the ledger for this vehicle, enter it" : origin(f.key, f.source)}</span><input name={f.key} value={vals[f.key] ?? ""} onChange={(e) => { touch(f.key); setVals({ ...vals, [f.key]: e.target.value }); }} /></label>)}</div>
