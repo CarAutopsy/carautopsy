@@ -75079,17 +75079,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cf-cdn-v6-api.skoda.at/files/da19e205b3601ca9a436db38aa5047a11512edf8/cedc9b7c-6766-4e4c-b797-10c5debdba55/Elroq_Preisliste_02_2025",
+          "source_id": "R-INT-064:SKODA_HYUNDAI_AT_PRICES",
+          "note": "Skoda AT Elroq 50 €35,490.",
+          "source_ids": [
+            "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
+          ]
+        }
+      ],
       "provenance": [
         "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
-        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+        "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_030"
+        "ROSETTA_R_INT_030",
+        "ROSETTA_R_INT_064"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75705,18 +75722,34 @@
           "source_ids": [
             "NEXUS #165"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cf-cdn-v6-api.skoda.at/files/da19e205b3601ca9a436db38aa5047a11512edf8/cedc9b7c-6766-4e4c-b797-10c5debdba55/Elroq_Preisliste_02_2025",
+          "source_id": "R-INT-064:SKODA_HYUNDAI_AT_PRICES",
+          "note": "Skoda AT Elroq 50 €35,490.",
+          "source_ids": [
+            "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "165:SKODA-AT-001",
-        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+        "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_030"
+        "ROSETTA_R_INT_030",
+        "ROSETTA_R_INT_064"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75787,17 +75820,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://cf-cdn-v6-api.skoda.at/files/da19e205b3601ca9a436db38aa5047a11512edf8/cedc9b7c-6766-4e4c-b797-10c5debdba55/Elroq_Preisliste_02_2025",
+          "source_id": "R-INT-064:SKODA_HYUNDAI_AT_PRICES",
+          "note": "Skoda AT Elroq 50 €35,490.",
+          "source_ids": [
+            "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
+          ]
+        }
+      ],
       "provenance": [
         "285:skoda.elroq.gen1-2024.50",
-        "R-INT-030:SKODA_AT_ELROQ_PRICELIST"
+        "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
+        "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_030"
+        "ROSETTA_R_INT_030",
+        "ROSETTA_R_INT_064"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
