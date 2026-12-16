@@ -76,9 +76,13 @@ def resolve_bev_statutory_fallbacks(
     curb = specs.get("curb_weight_kg")
     peak = specs.get("electric_peak_power_kw") or specs.get("system_power_kw")
 
-    if specs.get("at_own_weight_kg") is None and curb is not None:
-        specs["at_own_weight_kg"] = round(float(curb) - 75.0, 1)
-        fallback_prov["at_own_weight_kg"] = "DERIVED_EU_CURB_MINUS_75KG"
+    if specs.get("at_own_weight_kg") is None:
+        if curb is not None:
+            specs["at_own_weight_kg"] = round(float(curb) - 75.0, 1)
+            fallback_prov["at_own_weight_kg"] = "DERIVED_EU_CURB_MINUS_75KG"
+        elif specs.get("gross_vehicle_weight_kg") is not None:
+            specs["at_own_weight_kg"] = round(float(specs["gross_vehicle_weight_kg"]) - 525.0, 1)
+            fallback_prov["at_own_weight_kg"] = "ESTIMATED_AT_OWN_WEIGHT_FROM_GVW"
 
     if specs.get("electric_continuous_power_kw") is None:
         plat = _platform_continuous_power_kw(config, float(peak) if peak is not None else None)
