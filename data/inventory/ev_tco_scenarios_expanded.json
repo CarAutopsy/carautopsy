@@ -177,7 +177,7 @@
       "variant": "Iconic 220 Long Range",
       "powertrain": "BEV",
       "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 20.6,
       "consumption_basis": "real_world",
       "list_price_eur": 50490.0,
@@ -206,7 +206,8 @@
       },
       "source_ids": [
         "catalog:renault.scenic.etech.220-long-range-iconic.json",
-        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
+        "R-INT-058:RENAULT_DE_MY26_UPE"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
