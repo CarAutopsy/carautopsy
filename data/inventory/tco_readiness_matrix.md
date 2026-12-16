@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 976, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 15, 'TCO_READY_DE': 123}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 138, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 961, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 16, 'TCO_READY_DE': 137}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 153, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -20,6 +20,14 @@ Total configurations evaluated: **1316**
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -41,11 +49,3 @@ Total configurations evaluated: **1316**
 | `citroen.c3.standard-range-you.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c5-aircross.elektro-210-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
