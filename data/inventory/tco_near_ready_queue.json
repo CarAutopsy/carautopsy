@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 278,
+    "total_entries": 280,
     "by_market": {
-      "AT": 116,
-      "DE": 162
+      "AT": 119,
+      "DE": 161
     },
     "by_missing_count": {
-      "1": 135,
-      "2": 143
+      "1": 139,
+      "2": 141
     },
-    "one_field_away": 135,
-    "two_fields_away": 143
+    "one_field_away": 139,
+    "two_fields_away": 141
   },
   "at_near_ready": [
     {
@@ -972,6 +972,81 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 250 elektrisch (Österreich-Edition)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 300 4MATIC",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
       "research_priority": "P1"
     },
     {
@@ -4496,24 +4571,49 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
       "make": "Mercedes-Benz",
       "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 250 elektrisch (Österreich-Edition)",
+      "variant": "GLC 300 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -6464,70 +6564,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
       "research_priority": "P2"
     },
     {
@@ -8930,6 +8966,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 250 elektrisch (Österreich-Edition)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 300 4MATIC",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_own_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_own_weight_kg",
+          "blocks_market": "AT",
+          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
+          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "citroen.c3.citro-n-standard-range-you.bev",
       "make": "Citroen",
       "model": "C3 / e-C3",
@@ -10305,24 +10416,49 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
       "make": "Mercedes-Benz",
       "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 250 elektrisch (Österreich-Edition)",
+      "variant": "GLC 300 4MATIC",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 8,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -14417,70 +14553,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 7,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 300 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
-      "make": "Mercedes-Benz",
-      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
-      "variant": "GLC 400 4MATIC",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 8,
       "research_priority": "P2"
     },
     {

@@ -52833,7 +52833,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 180.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -52847,11 +52847,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2915.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-4",
-        "wltp_range_km": "215:NX-215-4"
+        "wltp_range_km": "215:NX-215-4",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026",
+        "gross_vehicle_weight_kg": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -52865,6 +52867,18 @@
           "value": 647.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:NX-215-4"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 180.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2915.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -52900,14 +52914,16 @@
       ],
       "provenance": [
         "215:NX-215-4",
-        "R-INT-046:MERCEDES_AT_DE_2026"
+        "R-INT-046:MERCEDES_AT_DE_2026",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_046"
+        "ROSETTA_R_INT_046",
+        "ROSETTA_R_INT_047"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -52929,7 +52945,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -52943,11 +52959,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3030.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-5",
-        "wltp_range_km": "215:NX-215-5"
+        "wltp_range_km": "215:NX-215-5",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026",
+        "gross_vehicle_weight_kg": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -52961,6 +52979,18 @@
           "value": 614.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:NX-215-5"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 265.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3030.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -52982,14 +53012,16 @@
       ],
       "provenance": [
         "215:NX-215-5",
-        "R-INT-046:MERCEDES_AT_DE_2026"
+        "R-INT-046:MERCEDES_AT_DE_2026",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_046"
+        "ROSETTA_R_INT_046",
+        "ROSETTA_R_INT_047"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -53011,7 +53043,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -53025,11 +53057,13 @@
         "measured_range_km": null,
         "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3040.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:NX-215-6",
-        "wltp_range_km": "215:NX-215-6"
+        "wltp_range_km": "215:NX-215-6",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026",
+        "gross_vehicle_weight_kg": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -53043,6 +53077,18 @@
           "value": 673.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:NX-215-6"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 265.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 3040.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
@@ -53064,14 +53110,16 @@
       ],
       "provenance": [
         "215:NX-215-6",
-        "R-INT-046:MERCEDES_AT_DE_2026"
+        "R-INT-046:MERCEDES_AT_DE_2026",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_046"
+        "ROSETTA_R_INT_046",
+        "ROSETTA_R_INT_047"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -53093,7 +53141,7 @@
       "drivetrain": "Hinterradantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 180.0,
         "electric_peak_power_kw": 260.0,
         "system_power_kw": 260.0,
         "combustion_power_kw": null,
@@ -53116,7 +53164,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -53160,18 +53209,27 @@
           "value": 2915.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 180.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev"
+        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-250-354-bev",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_047"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 90,
@@ -53192,7 +53250,7 @@
       "drivetrain": "Allradantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": 310.0,
         "system_power_kw": 310.0,
         "combustion_power_kw": null,
@@ -53215,7 +53273,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -53259,18 +53318,27 @@
           "value": 3030.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 265.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive"
+        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-300-421-bev-xdrive",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_047"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 90,
@@ -53291,7 +53359,7 @@
       "drivetrain": "Allradantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 265.0,
         "electric_peak_power_kw": 360.0,
         "system_power_kw": 360.0,
         "combustion_power_kw": null,
@@ -53314,7 +53382,8 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
+        "electric_continuous_power_kw": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       },
       "spec_assertions": [
         {
@@ -53358,18 +53427,27 @@
           "value": 3040.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 265.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
         }
       ],
       "conflicts": [],
       "market_observations": [],
       "provenance": [
-        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive"
+        "atlas:motor_atlas_mistral_b015_20261204.json:glc-e-at-400-489-bev-xdrive",
+        "R-INT-047:MERCEDES_DE_GLC_SPECS_2026"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_047"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 90,
