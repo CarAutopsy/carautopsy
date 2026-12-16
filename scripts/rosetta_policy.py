@@ -34,6 +34,39 @@ def _to_number(value):
         return value
 
 
+def _is_future_date(value, as_of):
+    if not value or as_of is None:
+        return False
+    text = str(value).strip()
+    try:
+        if len(text) == 7:
+            y, m = text.split("-")
+            d = date(int(y), int(m), 1)
+        elif len(text) == 10:
+            d = date.fromisoformat(text)
+        else:
+            return False
+        if not hasattr(as_of, "year"):
+            as_of = date.fromisoformat(str(as_of))
+        return d > as_of
+    except Exception:
+        return False
+
+
+def _resolved_evidence_grade(pair, mo):
+    mo = mo or {}
+    has_url = bool(mo.get("source_url"))
+    has_id = bool(mo.get("source_id") or pair.get("existing_price_source_id"))
+    has_date = bool(mo.get("price_date") or pair.get("price_effective_date"))
+    if has_url and has_id and has_date:
+        return "A"
+    if has_id and has_date:
+        return "C"
+    if has_id:
+        return "D"
+    return "E"
+
+
 def _full_iso_date(value):
     import re
     return re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")) is not None
@@ -630,6 +663,14 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
     month_at = sum(1 for r in at_rows if r["month_eligible"])
     month_de = sum(1 for r in de_rows if r["month_eligible"])
 
+    try:
+        _pricing = build_pricing_resolution(data, as_of=as_of, census=census, inventory=inventory, readiness=rows, out_dir=None)
+        _ind_rows = _pricing.get("_indicative_ready_rows", [])
+        indicative_at = sum(1 for r in _ind_rows if r["market"] == "AT")
+        indicative_de = sum(1 for r in _ind_rows if r["market"] == "DE")
+    except Exception:
+        indicative_at, indicative_de = month_at, month_de
+
     date_only_at = sum(1 for r in data.get("records", []) if r.get("market") == "AT" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])))
     date_only_de = sum(1 for r in data.get("records", []) if r.get("market") == "DE" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])))
     mixed_at = sum(1 for r in data.get("records", []) if r.get("market") == "AT" and any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])))
@@ -645,7 +686,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         "inventory_sha256": data.get("inventory_sha256"),
         "strict": {"at": strict_at, "de": strict_de},
         "month_eligible": {"at": month_at, "de": month_de},
-        "indicative": {"at": month_at, "de": month_de},
+        "indicative": {"at": indicative_at, "de": indicative_de},
         "operating_only": {"at": strict_at, "de": strict_de},
         "blocked": {"at": len(at_rows) - month_at, "de": len(de_rows) - month_de},
         "counts": {
@@ -718,7 +759,7 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         "inventory_sha256": data.get("inventory_sha256"),
         "strict": {"at": strict_at, "de": strict_de},
         "month_eligible": {"at": month_at, "de": month_de},
-        "indicative": {"at": month_at, "de": month_de},
+        "indicative": {"at": indicative_at, "de": indicative_de},
         "operating_only": {"at": strict_at, "de": strict_de},
         "blocked": {"at": len(at_rows) - month_at, "de": len(de_rows) - month_de},
         "counts": {
@@ -819,16 +860,44 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
             indicative_only = False
             customer_required = False
         elif cls == "LOCAL_PRICE_INCOMPLETE":
-            origin = "local_price_incomplete"
-            price_eur = p.get("existing_price")
-            source_market = market
-            source_date = eff_date
-            evidence_grade = "D"
-            official_local = False
-            indicative_only = False
-            customer_required = False
-            for mf in p.get("missing_fields", []):
-                blocking.append("missing_price_provenance:" + mf)
+            c = None
+            try:
+                _inv = inventory if inventory is not None else None
+            except Exception:
+                _inv = None
+            # resolve evidence grade from available provenance
+            _mo = None
+            try:
+                if inventory is not None:
+                    _idx = {x.get("config_id"): x for x in inventory.get("configurations", [])}
+                    _cfg = _idx.get(config_id)
+                    if _cfg:
+                        _mos = [m for m in (_cfg.get("market_observations") or []) if m.get("market") == market]
+                        if _mos:
+                            _mo = _mos[0]
+            except Exception:
+                _mo = None
+            resolved = _resolved_evidence_grade(p, _mo)
+            if resolved in ("A", "B", "C"):
+                origin = "recovered_local_evidence"
+                price_eur = p.get("existing_price")
+                source_market = market
+                source_date = eff_date if eff_date else (_mo.get("price_date") if _mo else None)
+                evidence_grade = resolved
+                official_local = resolved == "A"
+                indicative_only = True
+                customer_required = False
+            else:
+                origin = "local_price_incomplete"
+                price_eur = p.get("existing_price")
+                source_market = market
+                source_date = eff_date
+                evidence_grade = resolved
+                official_local = False
+                indicative_only = False
+                customer_required = False
+                for mf in p.get("missing_fields", []):
+                    blocking.append("missing_price_provenance:" + mf)
         elif cls == "FOREIGN_REFERENCE_AVAILABLE" and bdp_elig:
             obs = bdp_obs.get((config_id, market))
             if obs:
@@ -920,6 +989,11 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
             if tag not in blocking:
                 blocking.append(tag)
 
+        if _is_future_date(source_date, as_of):
+            if "future_dated_hold" not in blocking:
+                blocking.append("future_dated_hold")
+            indicative_only = False
+
         blocking = list(dict.fromkeys(blocking))
 
         row = {
@@ -958,7 +1032,7 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
     for r in rows:
         if not r["technical_ready"]:
             continue
-        if r["price_origin"] not in ("verified_local", "bdp_foreign_reference", "historical_price"):
+        if r["price_origin"] not in ("verified_local", "bdp_foreign_reference", "historical_price", "recovered_local_evidence"):
             continue
         if r["price_origin"] != "verified_local" and not r.get("indicative_only"):
             continue
@@ -983,6 +1057,104 @@ def build_pricing_resolution(data, as_of=None, census=None, inventory=None, read
             "indicative_ready_total": len(indicative_ready_rows),
         },
         "_indicative_ready_rows": indicative_ready_rows,
+    }
+
+
+def build_evidence_grading(data, as_of=None, census=None, inventory=None, readiness=None, out_dir=None):
+    if as_of is None:
+        as_of = FIXED_AS_OF
+    if census is None:
+        census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
+        if census_path.exists():
+            census = json.loads(census_path.read_text(encoding="utf-8"))
+        else:
+            census = {"pairs": []}
+    if inventory is None:
+        inv_path = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
+        if inv_path.exists():
+            inventory = json.loads(inv_path.read_text(encoding="utf-8"))
+        else:
+            inventory = {"configurations": []}
+    if readiness is None:
+        readiness_proj = build_readiness_projection(data, as_of=as_of, census=census, inventory=inventory, out_dir=None)
+        readiness_rows = readiness_proj.get("_rows", [])
+    elif isinstance(readiness, dict):
+        readiness_rows = readiness.get("_rows", [])
+    else:
+        readiness_rows = list(readiness)
+    rmap = {(r["config_id"], r["market"]): r for r in readiness_rows}
+    idx = {c.get("config_id"): c for c in inventory.get("configurations", [])}
+
+    rows = []
+    for p in census.get("pairs", []):
+        if p.get("section") != "new":
+            continue
+        if p.get("price_classification") != "LOCAL_PRICE_INCOMPLETE":
+            continue
+        config_id = p.get("config_id")
+        market = p.get("target_market")
+        c = idx.get(config_id)
+        mo = None
+        if c:
+            mos = [m for m in (c.get("market_observations") or []) if m.get("market") == market]
+            if mos:
+                mo = mos[0]
+        mo = mo or {}
+        resolved = _resolved_evidence_grade(p, mo)
+        existing_grade = "D"
+        rr = rmap.get((config_id, market))
+        technical_ready = bool(rr.get("technical_ready")) if rr else False
+        if resolved in ("A", "B", "C"):
+            if technical_ready:
+                eligibility_change = "promoted_to_indicative"
+            else:
+                eligibility_change = "evidence_recovered_technically_blocked"
+        else:
+            eligibility_change = "no_change"
+        if resolved == "A":
+            reason = "official manufacturer evidence with source URL, source ID and effective date"
+        elif resolved == "B":
+            reason = "reproducible archived official evidence"
+        elif resolved == "C":
+            reason = "reliable secondary reference with source ID and effective date"
+        elif resolved == "D":
+            reason = "traceable but incomplete provenance"
+        else:
+            reason = "untraceable or conflicting evidence"
+
+        row = {
+            "ca_id": p.get("ca_id"),
+            "config_id": config_id,
+            "market": market,
+            "existing_price": _to_number(p.get("existing_price")),
+            "existing_grade": existing_grade,
+            "resolved_grade": resolved,
+            "source_id": mo.get("source_id") or p.get("existing_price_source_id"),
+            "source_url": mo.get("source_url"),
+            "artifact_sha256": mo.get("source_artifact_sha256"),
+            "document_locator": mo.get("source_artifact_path"),
+            "missing_fields": list(p.get("missing_fields", [])),
+            "eligibility_change": eligibility_change,
+            "resolution_reason": reason,
+        }
+        rows.append(row)
+
+    rows_sorted = sorted(rows, key=lambda x: (x["config_id"], x["market"]))
+    if out_dir is not None:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "evidence_grading.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_sorted),
+            encoding="utf-8", newline="\n"
+        )
+    from collections import Counter
+    grade_counts = Counter(r["resolved_grade"] for r in rows_sorted)
+    recovered = sum(1 for r in rows_sorted if r["resolved_grade"] in ("A", "B", "C"))
+    return {
+        "schema_version": "dach007-evidence-grading-v1",
+        "rows": rows_sorted,
+        "grade_counts": dict(grade_counts),
+        "recovered_evidence": recovered,
     }
 
 
@@ -1080,8 +1252,10 @@ def main(argv=None):
     print(json.dumps(projection["counts"], indent=2))
     print(json.dumps(projection["strict"], indent=2))
     pricing = build_pricing_resolution(data, as_of=as_of, readiness=projection, out_dir=args.out_dir)
+    grading = build_evidence_grading(data, as_of=as_of, readiness=projection, out_dir=args.out_dir)
     print(json.dumps(projection["month_eligible"], indent=2))
     print(json.dumps(pricing["summary"], indent=2))
+    print(json.dumps(grading["grade_counts"], indent=2))
     return 0
 
 

@@ -720,8 +720,10 @@ class TestPricingResolution:
         census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
         proj = rp.build_pricing_resolution(data, census=census)
         incomplete = [r for r in proj["rows"] if r["price_origin"] == "local_price_incomplete"]
-        assert len(incomplete) == 271
+        assert len(incomplete) == 63
         assert all(not r["indicative_only"] for r in incomplete)
+        recovered = [r for r in proj["rows"] if r["price_origin"] == "recovered_local_evidence"]
+        assert len(recovered) == 208
         assert all(not r["official_local_price"] for r in incomplete)
 
     def test_historical_2023_excluded(self):
