@@ -36,7 +36,9 @@ test("consolidated inventory merges all eligible research and canonical sources"
   assert.ok(m3sr.fields.some(([k, v]) => k === "Curb weight (EU / reported)" && v === "1847 kg"));
 
   // The MY2026 rows are the same car: its safeguard notice must survive the fold.
-  assert.ok(m3sr.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("tesla.model-3.highland.rwd-60.json")));
+  // Publication firewall: the public view names public source identifiers only,
+  // so the non-allowlisted research filename is redacted to "source withheld".
+  assert.ok(m3sr.auditFields.some(([k, v]) => k === "Safeguard notice" && v.includes("source withheld")));
 
   const myMax = teslaResolved.find(r => r.id === "tesla.model-y.juniper.long-range-rwd.bev");
   assert.ok(myMax);
@@ -196,8 +198,10 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
     assert.ok(jaecoo1jc201.matchedConfigIds.length >= 1, "1JC201 should match JAECOO 8 PHEV");
   }
 
-  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & 20 EV scenarios + near-ready queue
-  assert.equal(data.tcoScenarios.length, 20);
+  // R-INT-009 / R-INT-010: Segment isolation, Tesla/BYD/XPeng browsing, TCO readiness & EV scenarios + near-ready queue
+  // Publication firewall: only PUBLIC_ONLY scenarios are exported (13 of the 20 committed).
+  assert.equal(data.tcoScenarios.length, 13);
+  assert.ok(data.tcoScenarios.every(s => s.visibility === "PUBLIC_ONLY"));
   const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
   assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
   assert.ok(data.counts.tco_near_ready_count >= 140);

@@ -9,7 +9,7 @@ const data = await loadInventory();
 const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_10.json", import.meta.url), "utf8")).scenarios;
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const r5 = scenarios.find(s => s.config_id === "renault.r5.techno-150-ps-comfort-range.fwd.my2026.bev");
-const r5Expanded = expandedScenarios[0];
+const r5Expanded = expandedScenarios.find(s => s.visibility === "PUBLIC_ONLY");
 const scenarioPage = page(data, new URL("http://127.0.0.1/?tco=scenario"));
 
 test("responsive and print media rules are present in rendered page CSS", () => {
@@ -76,9 +76,13 @@ test("mileage buttons are semantic buttons with aria-pressed and descriptive lab
 });
 
 test("compare checkboxes name the vehicle and market; panels are labelled regions", () => {
+  // Publication firewall: the panel renders PUBLIC_ONLY scenarios only, and the
+  // committed fallback scenarios carry no visibility metadata (fail closed).
   const panel = renderTcoScenariosPanel(scenarios, true);
+  const shown = scenarios.filter(s => s.visibility === "PUBLIC_ONLY");
+  assert.equal(shown.length, 0);
   for (const s of scenarios) {
-    assert.ok(panel.includes(`aria-label="Compare ${s.label} (${s.market})"`));
+    assert.equal(panel.includes(`aria-label="Compare ${s.label} (${s.market})"`), s.visibility === "PUBLIC_ONLY", s.label);
   }
   assert.ok(scenarioPage.includes('id="tco-comparator" role="region" aria-label="Side-by-Side EV Operating & Tax Cost Comparator"'));
   assert.ok(scenarioPage.includes('id="catalogue" role="region" aria-label="Vehicle catalogue"'));
