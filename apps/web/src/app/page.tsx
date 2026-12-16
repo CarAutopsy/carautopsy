@@ -1,6 +1,7 @@
 "use client";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { MakePicker } from "../components/MakePicker";
+import { VehicleSearch } from "./vehicle-search";
 import { Desktop, Dock, MenuBar, Win } from "./desktop";
 import { BdpBadge } from "../lib/bdp";
 import { LATEST_MODEL_YEAR, modelYearKey, modelYearOptions, variantLabel, variantsForYear, yearOf } from "./vehicle-selection";
@@ -164,6 +165,7 @@ export default function Calculator() {
       <form onSubmit={calculate} data-testid="form" className="windows">
         <Win id="vehicle" title="Vehicle" icon="🚗" accent="orange" wide>
         <fieldset><legend className="sr-only">Vehicle</legend>
+          <VehicleSearch items={items} onPick={(it) => { setMake(it.make); setModel(it.model); setYear(yk(it, latest)); setId(it.inventory_config_id); }} />
           <div className="grid">
             {/* biome-ignore lint/a11y/noLabelWithoutControl: the label's control is the combobox button rendered inside <MakePicker> */}
             <label>Manufacturer<MakePicker label="Manufacturer" options={makes} value={make} onChange={pickMake} /></label>

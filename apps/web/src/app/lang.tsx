@@ -98,6 +98,7 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^Load (.+)$/, "$1 laden"],
   [/^reference scenario (.+), unverified assumption$/, "Referenzszenario $1, ungeprüfte Annahme"],
   [/^Price: (.*)$/, "Preis: $1"],
+  [/^No vehicle matches “(.*)”\.$/, "Kein Fahrzeug passt zu „$1“."],
 ];
 
 export function toGerman(text: string): string {

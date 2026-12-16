@@ -264,9 +264,9 @@ summary { cursor: pointer; font-weight: 600; }
 a { color: var(--accent); }
 :root[data-theme="light"] a, :root[data-theme="office"] a { color: var(--accent-d); }
 .brand-name { display: inline-flex; align-items: center; gap: 5px; }
-.brand-logo { width: 20px; height: 20px; object-fit: contain; flex: 0 0 20px; vertical-align: middle; box-sizing: border-box; padding: 2px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.brand-logo { width: 20px; height: 20px; object-fit: contain; flex: 0 0 20px; vertical-align: middle; box-sizing: border-box; padding: 1px; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
 /* 30px variant (50% bigger than the 20px default): same white tile, scaled up */
-.brand-logo.brand-logo-30 { width: 30px; height: 30px; flex: 0 0 30px; padding: 3px; border-radius: 6px; }
+.brand-logo.brand-logo-30 { width: 30px; height: 30px; flex: 0 0 30px; padding: 2px; border-radius: 6px; }
 
 /* manufacturer combobox: the closed control shows the brand logo, every option shows its own.
    Built only from theme variables, so it follows all four themes. */
@@ -310,3 +310,13 @@ a { color: var(--accent); }
 .lang-picker { display: inline-flex; gap: 2px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .lang-picker .theme-toggle { padding: 3px 7px; }
 .lang-picker .theme-toggle[aria-pressed="true"] { background: var(--accent, #059669); color: #fff; border-color: transparent; opacity: 1; }
+
+/* keyword vehicle search at the top of the Vehicle window */
+.vehicle-search { position: relative; margin-bottom: 12px; }
+.vehicle-search input { width: 100%; }
+.vehicle-search-results { position: absolute; z-index: 60; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+  max-height: 320px; overflow: auto; background: var(--win-solid); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.vehicle-search-results li.tag { padding: 6px 8px; }
+.vehicle-search-results button { display: block; width: 100%; text-align: left; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.vehicle-search-results button.active { background: color-mix(in srgb, var(--accent, #059669) 22%, transparent); }
+.win:has(.vehicle-search-results) { overflow: visible; position: relative; z-index: 50; }
