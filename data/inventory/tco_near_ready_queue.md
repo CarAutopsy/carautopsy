@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **218** · By market: `{'AT': 79, 'DE': 139}` · 1 field away: **52** · 2 fields away: **166**
+Queue entries: **221** · By market: `{'AT': 79, 'DE': 142}` · 1 field away: **52** · 2 fields away: **169**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -211,23 +211,26 @@ Queue entries: **218** · By market: `{'AT': 79, 'DE': 139}` · 1 field away: **
 | 117 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | BYD Atto 3 EV Design | `byd.atto-3.ev-design.bev` | no | P2 |
 | 118 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Comfort (60.4 kWh) | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | no | P2 |
 | 119 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Design (60.4 kWh) | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | no | P2 |
-| 120 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Comfort (RWD 82.5 kWh LFP) | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 121 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 122 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
-| 123 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | no | P2 |
-| 124 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | no | P2 |
-| 125 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | no | P2 |
-| 126 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B05 Life | `leapmotor.b05.life.rwd.my2026.bev` | no | P2 |
-| 127 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Design / Long Range 67.1 kWh | `leapmotor.b10.design-long-range-67-1-kwh.bev` | no | P2 |
-| 128 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Life 56.2 kWh | `leapmotor.b10.life-56-2-kwh.bev` | no | P2 |
-| 129 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P2 |
-| 130 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P2 |
-| 131 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (6-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev` | no | P2 |
-| 132 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (7-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev` | no | P2 |
-| 133 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev` | no | P2 |
-| 134 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.my2026.bev` | no | P2 |
-| 135 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | no | P2 |
-| 136 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | no | P2 |
-| 137 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rimac Nevera & Nevera R Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | no | P2 |
-| 138 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rolls-Royce Spectre Black Badge (RR25, ab 11/26) Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | no | P2 |
-| 139 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Forthing 5er 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | no | P2 |
+| 120 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Surf Active 30 kWh | `byd.dolphin-surf.active-30-kwh.bev` | no | P2 |
+| 121 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Dolphin Surf Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | no | P2 |
+| 122 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Comfort (RWD 82.5 kWh LFP) | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 123 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 124 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Seal Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | no | P2 |
+| 125 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | no | P2 |
+| 126 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | no | P2 |
+| 127 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Sealion 7 Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | no | P2 |
+| 128 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | BYD Tang Standard | `byd.tang.standard.bev` | no | P2 |
+| 129 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B05 Life | `leapmotor.b05.life.rwd.my2026.bev` | no | P2 |
+| 130 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Design / Long Range 67.1 kWh | `leapmotor.b10.design-long-range-67-1-kwh.bev` | no | P2 |
+| 131 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 Life 56.2 kWh | `leapmotor.b10.life-56-2-kwh.bev` | no | P2 |
+| 132 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | no | P2 |
+| 133 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Leapmotor B10 BEV EU (Zaragoza) ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | no | P2 |
+| 134 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (6-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev` | no | P2 |
+| 135 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L AWD Performance Ultra (7-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev` | no | P2 |
+| 136 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | XPeng G9L RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev` | no | P2 |
+| 137 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | XPeng G9L Standard | `xpeng.g9l.standard.rwd.my2026.bev` | no | P2 |
+| 138 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | no | P2 |
+| 139 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Lotus Emeya 600 / Emeya 900 (MY2025-2026) Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | no | P2 |
+| 140 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rimac Nevera & Nevera R Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | no | P2 |
+| 141 | 2 | `de_eur_price`, `gross_vehicle_weight_kg` | Rolls-Royce Spectre Black Badge (RR25, ab 11/26) Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | no | P2 |
+| 142 | 2 | `consumption_kwh_100km`, `gross_vehicle_weight_kg` | Forthing 5er 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | no | P2 |
