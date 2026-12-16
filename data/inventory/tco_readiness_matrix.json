@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 984,
-    "TCO_READY_AT": 5,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 983,
+    "TCO_READY_AT": 6,
     "TCO_READY_AT_AND_DE": 12,
     "TCO_READY_DE": 118
   },
   "tco_ready_by_powertrain": {
-    "BEV": 130,
+    "BEV": 131,
     "HEV": 4,
     "ICE": 1
   },
@@ -3240,13 +3240,11 @@
       "variant": "EV Design",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
         "de_eur_price"
       ]
@@ -3263,7 +3261,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -3281,7 +3278,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -3490,7 +3486,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -3508,7 +3503,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -3526,7 +3520,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -14454,7 +14447,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -14985,7 +14977,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -15005,7 +14996,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -15023,7 +15013,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -15041,7 +15030,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -15143,7 +15131,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -15482,7 +15469,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
