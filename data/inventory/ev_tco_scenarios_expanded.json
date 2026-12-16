@@ -11,8 +11,8 @@
   "selection_rule": "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) family in the first pass, remaining slots filled with the next unused pairs.",
   "scenarios_count": 20,
   "markets": {
-    "AT": 15,
-    "DE": 5
+    "AT": 17,
+    "DE": 3
   },
   "visibility_counts": {
     "INTERNAL": 8,
@@ -23,6 +23,8 @@
     "BMW i5",
     "BYD Atto 2",
     "BYD Atto 3",
+    "BYD Dolphin Surf",
+    "BYD Tang",
     "Kia EV3",
     "Kia EV4",
     "Kia EV5",
@@ -32,14 +34,12 @@
     "Renault Scenic E-Tech",
     "Skoda Elroq",
     "Skoda Enyaq",
-    "Tesla Model 3",
     "Tesla Model Y",
     "Volkswagen ID. Polo",
     "Volkswagen ID.3",
     "Volkswagen ID.4",
     "Volkswagen ID.7",
-    "Volkswagen ID.Buzz",
-    "Volkswagen Polo"
+    "Volkswagen ID.Buzz"
   ],
   "scenarios": [
     {
@@ -612,7 +612,7 @@
       "variant": "Active",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 16.0,
       "consumption_basis": "wltp_combined",
       "list_price_eur": 27480.0,
@@ -642,7 +642,8 @@
       "source_ids": [
         "148:NX-148-9",
         "R-INT-029:BYD_AT_ATTO2_FOLDER",
-        "R-INT-057:BYD_KIA_DE_2026"
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -655,7 +656,7 @@
       "variant": "EV Design",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 19.7,
       "consumption_basis": "real_world",
       "list_price_eur": 35990.0,
@@ -686,7 +687,97 @@
         "curated:136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
         "136:FIRST100-QWEN-C-BYD-ATTO3-EV-DESIGN-RW",
         "R-INT-029:BYD_AT_ATTO3_FOLDER",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-078:BYD_TESLA_ADAC"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "market": "AT",
+      "label": "BYD Dolphin Surf Active 30 kWh (AT)",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 15.5,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 17990.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 8.41,
+      "motor_tax_horizon_eur": 504.6,
+      "energy_5y_eur": 4068.75,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 11917.35,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 198.62,
+      "operating_5y_excl_list_eur": 11917.35,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "195:NX-195-0",
+        "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
+        "R-INT-028:BYD_AT_DOLPHIN_SURF_FOLDER",
+        "R-INT-078:BYD_TESLA_ADAC"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "byd.tang.standard.bev",
+      "market": "AT",
+      "label": "BYD Tang Standard (AT)",
+      "make": "BYD",
+      "model": "Tang",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 24.0,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 72000.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 81.1,
+      "motor_tax_horizon_eur": 4866.0,
+      "energy_5y_eur": 6300.0,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 18510.0,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 308.5,
+      "operating_5y_excl_list_eur": 18510.0,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "193:G10-BYD-012",
+        "R-INT-027:BYD_DE_PRICELIST_Q4_2026",
+        "R-INT-029:BYD_AT_TANG_FOLDER",
+        "R-INT-057:BYD_KIA_DE_2026",
+        "R-INT-078:BYD_TESLA_ADAC"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -815,91 +906,6 @@
       "source_ids": [
         "NEXUS-334+335:vw.id-buzz.gtxkr",
         "R-INT-076:VW_MASTER_COMPLETE"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
-      "market": "DE",
-      "label": "Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh (DE)",
-      "make": "Volkswagen",
-      "model": "Polo",
-      "variant": "ID. Life 155 kW (211 PS) 52 kWh",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 13.3,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 33795.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 5.17,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 3608.96,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 11025.85,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 183.76,
-      "operating_5y_excl_list_eur": 11025.86,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "151:NX-151-22",
-        "R-INT-034:VW_AT_ID_POLO_102026_P18",
-        "R-INT-076:VW_MASTER_COMPLETE"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
-      "market": "DE",
-      "label": "Tesla Model 3 Long Range AWD (DE)",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 13.6,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 49990.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 5.67,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 3690.36,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 11107.26,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 185.12,
-      "operating_5y_excl_list_eur": 11107.26,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "281:tesla.model-3.highland.long-range-awd",
-        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }
