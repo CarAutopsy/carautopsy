@@ -3,7 +3,7 @@
   "operation": "OPERATION PRICE ATLAS",
   "parent_commit": "c6f1927a468e245368443130b8cc7062b5b359c0",
   "previous_milestone_commit": "1771636303ae435ce3651a58ec7b9923f857c3be",
-  "current_batch": "B002-B",
+  "current_batch": "B002-C",
   "denominators": {
     "bev_configurations": 475,
     "vehicle_market_pairs": 707,
@@ -32,12 +32,12 @@
     "SOURCE_CONFLICT": 5
   },
   "at_category_vector_after": {
-    "VERIFIED_LOCAL_PRICE": 166,
-    "LOCAL_PRICE_INCOMPLETE": 154,
+    "VERIFIED_LOCAL_PRICE": 171,
+    "LOCAL_PRICE_INCOMPLETE": 153,
     "LOCAL_PRICE_STALE": 4,
     "HISTORICAL_PRICE_ONLY": 6,
-    "FOREIGN_REFERENCE_AVAILABLE": 28,
-    "PRICE_MISSING": 103,
+    "FOREIGN_REFERENCE_AVAILABLE": 29,
+    "PRICE_MISSING": 98,
     "IDENTITY_AMBIGUOUS": 8,
     "SOURCE_CONFLICT": 6
   },
@@ -47,15 +47,17 @@
   "at_category_residual_after": 0,
   "at_transition_matrix": {
     "LOCAL_PRICE_INCOMPLETE": {
-      "LOCAL_PRICE_INCOMPLETE": 154,
-      "VERIFIED_LOCAL_PRICE": 28,
+      "LOCAL_PRICE_INCOMPLETE": 153,
+      "VERIFIED_LOCAL_PRICE": 29,
       "SOURCE_CONFLICT": 1
     },
     "VERIFIED_LOCAL_PRICE": {
       "VERIFIED_LOCAL_PRICE": 138
     },
     "PRICE_MISSING": {
-      "PRICE_MISSING": 103
+      "VERIFIED_LOCAL_PRICE": 4,
+      "PRICE_MISSING": 98,
+      "FOREIGN_REFERENCE_AVAILABLE": 1
     },
     "SOURCE_CONFLICT": {
       "SOURCE_CONFLICT": 5
@@ -75,15 +77,17 @@
   },
   "all_market_transition_matrix": {
     "LOCAL_PRICE_INCOMPLETE": {
-      "LOCAL_PRICE_INCOMPLETE": 272,
-      "VERIFIED_LOCAL_PRICE": 28,
+      "LOCAL_PRICE_INCOMPLETE": 271,
+      "VERIFIED_LOCAL_PRICE": 29,
       "SOURCE_CONFLICT": 1
     },
     "VERIFIED_LOCAL_PRICE": {
       "VERIFIED_LOCAL_PRICE": 197
     },
     "PRICE_MISSING": {
-      "PRICE_MISSING": 117
+      "VERIFIED_LOCAL_PRICE": 4,
+      "PRICE_MISSING": 112,
+      "FOREIGN_REFERENCE_AVAILABLE": 1
     },
     "SOURCE_CONFLICT": {
       "SOURCE_CONFLICT": 12
@@ -101,8 +105,8 @@
       "IDENTITY_AMBIGUOUS": 12
     }
   },
-  "changed_pair_count": 29,
-  "changed_at_pair_count": 29,
+  "changed_pair_count": 35,
+  "changed_at_pair_count": 35,
   "at_transitions": [
     {
       "config_id": "abarth.500e.cabrio-elettrica-42-2-kwh.bev",
@@ -301,20 +305,18 @@
       "ca_id": "ca.85bc0eed975c",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "78064",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-11-17",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/1772e586-58c6-47af-91da-0a6ad4d707e1.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
@@ -2029,20 +2031,18 @@
       "ca_id": "ca.6b1063ce6fb4",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "37900",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12-01",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
@@ -2415,22 +2415,19 @@
       "ca_id": "ca.f559c31516e6",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "FOREIGN_REFERENCE_AVAILABLE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "39900",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-11-20",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
       "before_missing_fields": [
         "current_local_list_price",
         "authorized_bdp_reference_not_yet_recorded"
       ],
-      "after_missing_fields": [
-        "current_local_list_price",
-        "authorized_bdp_reference_not_yet_recorded"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
@@ -3292,20 +3289,18 @@
       "ca_id": "ca.7883ce200358",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "42490",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.leapmotor.net/docs/default-source/c10---documents/pl_c10_01-12-2026.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
@@ -4262,22 +4257,19 @@
       "ca_id": "ca.b902463ada46",
       "target_market": "AT",
       "before_classification": "LOCAL_PRICE_INCOMPLETE",
-      "after_classification": "LOCAL_PRICE_INCOMPLETE",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": "41490",
-      "after_price": "41490",
+      "after_price": "42270",
       "before_price_date": "2026-08",
-      "after_price_date": "2026-08",
+      "after_price_date": "2026-12-01",
       "before_source": "R-INT-034",
-      "after_source": "R-INT-034",
+      "after_source": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
       "before_missing_fields": [
         "source_provenance",
         "source_url"
       ],
-      "after_missing_fields": [
-        "source_provenance",
-        "source_url"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
@@ -4416,20 +4408,18 @@
       "ca_id": "ca.d5285eef8b16",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "55260",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12-01",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
@@ -9305,20 +9295,18 @@
       "ca_id": "ca.85bc0eed975c",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "78064",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-11-17",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/1772e586-58c6-47af-91da-0a6ad4d707e1.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.awd.bev",
@@ -11033,20 +11021,18 @@
       "ca_id": "ca.6b1063ce6fb4",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "37900",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12-01",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.bev",
@@ -11419,22 +11405,19 @@
       "ca_id": "ca.f559c31516e6",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "FOREIGN_REFERENCE_AVAILABLE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "39900",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-11-20",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
       "before_missing_fields": [
         "current_local_list_price",
         "authorized_bdp_reference_not_yet_recorded"
       ],
-      "after_missing_fields": [
-        "current_local_list_price",
-        "authorized_bdp_reference_not_yet_recorded"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
@@ -12296,20 +12279,18 @@
       "ca_id": "ca.7883ce200358",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "42490",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.leapmotor.net/docs/default-source/c10---documents/pl_c10_01-12-2026.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
@@ -13266,22 +13247,19 @@
       "ca_id": "ca.b902463ada46",
       "target_market": "AT",
       "before_classification": "LOCAL_PRICE_INCOMPLETE",
-      "after_classification": "LOCAL_PRICE_INCOMPLETE",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": "41490",
-      "after_price": "41490",
+      "after_price": "42270",
       "before_price_date": "2026-08",
-      "after_price_date": "2026-08",
+      "after_price_date": "2026-12-01",
       "before_source": "R-INT-034",
-      "after_source": "R-INT-034",
+      "after_source": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
       "before_missing_fields": [
         "source_provenance",
         "source_url"
       ],
-      "after_missing_fields": [
-        "source_provenance",
-        "source_url"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "opel.corsa.f-seit-2019.start-electric-e-136.fwd.bev",
@@ -13420,20 +13398,18 @@
       "ca_id": "ca.d5285eef8b16",
       "target_market": "AT",
       "before_classification": "PRICE_MISSING",
-      "after_classification": "PRICE_MISSING",
+      "after_classification": "VERIFIED_LOCAL_PRICE",
       "before_price": null,
-      "after_price": null,
+      "after_price": "55260",
       "before_price_date": null,
-      "after_price_date": null,
+      "after_price_date": "2026-12-01",
       "before_source": null,
-      "after_source": null,
+      "after_source": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
       "before_missing_fields": [
         "current_local_list_price"
       ],
-      "after_missing_fields": [
-        "current_local_list_price"
-      ],
-      "changed": false
+      "after_missing_fields": [],
+      "changed": true
     },
     {
       "config_id": "opel.grandland.ii-seit-2024-2025.edition-electric-213.fwd.bev",
@@ -22576,6 +22552,32 @@
       "inventory_sha256": "57296a38d04c0e82fc1033a76ddb975c53c8114b7209a013a4d69a1d0d0fd9c0",
       "csv_sha256": "cd74f3820dd726c98a9f3a426ab89772f1fdd1672985704dcb96ae140ed9d451",
       "sqlite_sha256": "0dcb41cfb7469e647e3995565907f6cfa9d33d98a0a8eeac22187b874714420f"
+    },
+    "B002-C": {
+      "added_observations": 5,
+      "before": {
+        "VERIFIED_LOCAL_PRICE": 166,
+        "LOCAL_PRICE_INCOMPLETE": 154,
+        "LOCAL_PRICE_STALE": 4,
+        "HISTORICAL_PRICE_ONLY": 6,
+        "FOREIGN_REFERENCE_AVAILABLE": 28,
+        "PRICE_MISSING": 103,
+        "IDENTITY_AMBIGUOUS": 8,
+        "SOURCE_CONFLICT": 6
+      },
+      "after": {
+        "VERIFIED_LOCAL_PRICE": 171,
+        "LOCAL_PRICE_INCOMPLETE": 153,
+        "LOCAL_PRICE_STALE": 4,
+        "HISTORICAL_PRICE_ONLY": 6,
+        "FOREIGN_REFERENCE_AVAILABLE": 29,
+        "PRICE_MISSING": 98,
+        "IDENTITY_AMBIGUOUS": 8,
+        "SOURCE_CONFLICT": 6
+      },
+      "inventory_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+      "csv_sha256": "2c054e4bc76743f5c68c831b7fb3d950217aea1ecd254f7ee7166b26a8c3d933",
+      "sqlite_sha256": "1ac37500fafe299060cb25539d8234245bf2a95b729b84923e14fa0289e14064"
     }
   },
   "reconciliation": {
@@ -22680,20 +22682,21 @@
         "explanation": "17 observations fill incomplete AT list prices with hash-verified official Austrian documents. The Citroen C4 MAX observation (41,265) exposes the prior 39,265 observation as the PLUS row and therefore stays fail-closed as SOURCE_CONFLICT. Net AT verified moves 149->166 (+17) under the corrected classifier, or 147->166 (+19) against the published B002-A baseline (including the 2 recovered XPENG pairs)."
       }
     },
-    "missing_at_prices_103": {
-      "explanation": "PRICE_MISSING remained exactly 103 because both B002-A and B002-B targeted configurations that already carried a local price observation (incomplete provenance/date or conflict). None of the 103 report any active local list-price candidate; resolving them requires new price evidence or authorized BDP references, not provenance correction. Existing accepted BDP references remain 28 and are reported separately."
+    "missing_at_prices_98": {
+      "explanation": "B002-C recovered four of the 103 missing AT list prices with exact official rows: Audi A6 Avant e-tron performance (78.064), Fiat 600e LaPrima (37.900), Leapmotor C10 Design Pro (42.490) and Opel Grandland Electric Long Range 97 kWh GS (55.260). The fifth local observation, Opel Corsa GSE (42.270), resolved an incomplete/conflicting prior observation and is not a missing-price recovery. One authorized R-INT-045 BDP reference was added for the Ford Explorer MY27.75 Style Standard Range 58 kWh RWD (DE 39.900 gross). PRICE_MISSING therefore moves 103->98 and accepted BDP references move 28->29. The remaining 98 require new exact local evidence or authorized BDP references."
     },
     "incomplete_174_relationship": {
       "published_after_B002A": 174,
       "after_B002B": 154,
+      "after_B002C": 153,
       "baseline_equation": "147 verified + 174 incomplete + 4 stale + 6 historical + 28 BDP + 103 missing + 8 ambiguous + 5 conflict = 475",
-      "current_equation": "166 verified + 154 incomplete + 4 stale + 6 historical + 28 BDP + 103 missing + 8 ambiguous + 6 conflict = 475",
+      "current_equation": "171 verified + 153 incomplete + 4 stale + 6 historical + 29 BDP + 98 missing + 8 ambiguous + 6 conflict = 475",
       "missing_fields_after": {
-        "('source_provenance', 'source_url')": 113,
+        "('source_provenance', 'source_url')": 112,
         "('price_effective_date', 'source_url')": 32,
         "('price_effective_date',)": 9
       },
-      "explanation": "The 174 incomplete-provenance pairs were the local-price rows with sufficient value but missing/unparseable date or publishable provenance, mutually exclusive from the other seven categories. B002-B transitions 17 of them to verified and 1 to conflict; the corrected tie-break also reclassifies 2 XPENG pairs from B002-A evidence, giving 154 incomplete in the current ledger.",
+      "explanation": "The 174 incomplete-provenance pairs were the local-price rows with sufficient value but missing/unparseable date or publishable provenance, mutually exclusive from the other seven categories. B002-B transitioned 17 of them to verified and 1 to conflict; B002-C resolved the Opel Corsa GSE incomplete/conflict pair with the official 2026-12-01 price, giving 153 incomplete in the current ledger.",
       "residual": 0
     },
     "four_record_discrepancy": {

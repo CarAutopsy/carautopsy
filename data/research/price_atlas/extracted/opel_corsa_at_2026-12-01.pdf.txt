@@ -1,0 +1,989 @@
+CORSA 
+
+BENZIN I HYBRID          I  ELECTRIC
+
+Stand: 1. Dezember 2026
+
+Ausgabe: MYK0 - 04
+                                     OPEL CORSA                                                                               START                   EDITION                                  YES                           GS                 Ultimate                                                                                                                                       GSE
+
+               MOTOREN UND MODELLPREISE
+
+                                                                                                                              0C A0                              0H A0                         0H 2C                         0T A0                         0T 40                                                                                                                               0Z A0
+
+Benzin         1.2 Direct Injection Turbo                6-Gang-Getriebe                 21.050,00                                   6%         NoVA  22.160,00         6%    NoVA  24.270,00         6%    NoVA  25.990,00         6%    NoVA  28.580,00         6%    NoVA
+
+          JLK  74 kW (100 PS)                            inkl. Start/Stop System         16.984,13                                   116g       WLTP  17.865,08         116g  WLTP  19.539,68         116g  WLTP  20.904,76         116g  WLTP  22.960,32         119g  WLTP                                                                                                                                  -
+
+                                                                                                                              1GJoA5CJLKB0A0K0        1GJoA5HJLKB0A0K0              1GJoA5HJLKB02CK0              1GJoA5TJLKB0A0K0              1GJoA5TJLKB040K0
+
+               1.2 Direct Injection  Turbo                                                                                                            25.180,00         3%    NoVA  27.300,00         3%    NoVA  29.020,00         3%    NoVA  31.680,00         3%    NoVA
+
+          JGW  81 kW (110 PS)                            6-Gang Doppelkupplungsgetriebe                                       -                       20.756,10         102g  WLTP  22.479,67         102g  WLTP  23.878,05         102g  WLTP  26.040,65         105g  WLTP                                                                                                                                  -
+
+Hybrid                                                                                                                                                1GJoA5HJGWB0A0K0              1GJoA5HJGWB02CK0              1GJoA5TJGWB0A0K0              1GJoA5TJGWB040K0
+
+               1.2 Direct Injection  Turbo                                                                                                                                          29.320,00         3%    NoVA  31.030,00         3%    NoVA  33.380,00         3%    NoVA
+
+          JHW  107 kW (145 PS)                           6-Gang Doppelkupplungsgetriebe                                       -                                  -                  24.121,95         103g  WLTP  25.512,20         103g  WLTP  27.422,76         105g  WLTP                                                                                                                                  -
+
+                                                                                                                                                                                    1GJoA5HJHWB02CK0              1GJoA5TJHWB0A0K0              1GJoA5TJHWB040K0
+
+               Elektromotor 100 kW (136 PS),             Automatik-Elektroantrieb        31.770,00                                   0%         NoVA  32.370,00         0%    NoVA
+
+          ESF  50kWh Batterie                            mit fester Getriebeübersetzung  26.475,00                                   0g         WLTP  26.975,00         0g    WLTP             -                             -                             -                                                                                                                                                  -
+
+                                                                                         1GJoA5CESFB0A0K0                                             1GJoA5HESFB0A0K0
+
+Electric       Elektromotor 115 kW (156 PS),             Automatik-Elektroantrieb                                                                     33.570,00         0%    NoVA  35.670,00         0%    NoVA  36.670,00         0%    NoVA  38.870,00         0%    NoVA
+
+          ZIF  54kWh Batterie                            mit fester Getriebeübersetzung                                       -                       27.975,00         0g    WLTP  29.725,00         0g    WLTP  30.558,33         0g    WLTP  32.391,67         0g    WLTP                                                                                                                                  -
+
+                                                                                                                                                      1GJoA5HZIFB0A0K0              1GJoA5HZIFB02CK0              1GJoA5TZIFB0A0K0              1GJoA5TZIFB040K0
+
+                                                         Automatik-Elektroantrieb                                                                                                                                                                                                                                                                                                   42.270,00                    0%  NoVA
+
+          ZRF  Elektromotor 207 kW (281 PS)              mit fester Getriebeübersetzung                                       -                                  -                             -                             -                             -                                                                                                                        35.225,00                    0g  WLTP
+
+                                                                                                                                                                                                                                                                                                                                                                                    1GJoA5ZZRFB0A0K0
+
+* Opel Bonus wird vom unverbindlichen Listenpreis abgezogen. Gültig für Privatkunden bei Kaufantrag bis auf Widerruf, längstens jedoch bis 31.12.2026. Boni gültig für Corsa Electric Start. Beinhaltet € 4.000 Privatkundenbonus, € 1.000 Entrybonus, € 2.000 Eintauschbonus der Opel Austria GmbH & € 1.000 Finanzierungsbonus, € 1.000 Servicebonus (Bonus gültig bei
+
+Abschluss eines Flex Care Produktes – Complete Care oder Complete Care Plus) sowie € 500 Versicherungsbonus (Bonus gültig bei Abschluss eines Versicherungs-Vorteilsset, bestehend aus Kfz Haftpflicht, Kasko und Insassenunfallversicherung über die GARANTA Versicherungs-AG Östereich) bei Finanzierung über die Stellantis Bank SA.
+
+Preis inkl. NoVA unter Berücksichtigung des NoVA-Abschlags lt. § 6 NoVA und inkl. 20% USt. Die Berechnung der angeführten Bruttolistenpreise erfolgt immer anhand der Serienausstattung und -bereifung. Bitte beachten Sie, dass Sonderausstattungen die NoVA und somit den Bruttolistenpreis erhöhen können. Detaillierte Informationen zur NoVA erhalten Sie unter http://www.opel.at/nova.html. Ihr Opel-
+
+Partner informiert Sie gerne.
+
+Die hier angegebenen Verbrauchs- und CO2-Emissionswerte wurden nach dem WLTP-Testverfahren gemäß VO (EG) Nr. 715/2007 und VO (EU) Nr. 2017/1151 in der jeweils geltenden Fassung ermittelt. Die angegebenen Werte beziehen sich auf ein Fahrzeug in Serienausstattung und sind ausschließlich als Richtwerte zu Vergleichszwecken zu verstehen, die tatsächliche Werte unter Alltagsbedingungen nicht
+
+abbilden können. Bitte beachten Sie, dass sich die angegebenen Werte aufgrund unterschiedlicher Spezifikationen oder Sonderausstattungen unterscheiden bzw. erhöhen können. Kraftstoffverbrauch und CO2-Emissionen im tatsächlichen Fahrbetrieb sind von zahlreichen Faktoren abhängig, wie etwa dem persönlichen Fahrstil, der Bereifung, den Wetter- und Straßenbedingungen, der
+
+Streckenbeschaffenheit sowie der Verwendung des Fahrzeugs, der gewählten Sonderausstattung sowie der Beladung des Fahrzeugs.
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Modelle                                                                                                                       2
+                                  Serienausstattung                                           Start  Edition  YES  GS  Ultimate  GSE
+
+Design Exterieur
+
+Außenspiegelgehäuse in Schwarz                                                                S      S        S    S   S         S
+
+Türaußengriffe in Wagenfarbe                                                                  S      S        S    S   S         S
+
+B-Säulen in Hochglanzschwarz                                                                  –      –        S    S   S         S
+
+Dach-Designlinie, Schwarz                                                                     S      S        S    S   S         S
+
+Dachspoiler „Sport" (für Hybrid)                                                              –      S        S    S   S         –
+
+Dach in Wagenfarbe                                                                            S      S        –    S   –         –
+
+Dach in Lackierung Schwarz (nicht mit Außenfarbe Karbon Schwarz)                              –      –        S    –   S         S
+
+Opel Blitz vorn Chrome lackiert/hinten Schwarz, Modellname hinten Schwarz mittig              S      S        –    –   –         –
+
+Opel Blitz vorn und hinten Schwarz, Modellname hinten Schwarz mittig                          –      –        S    S   S         S
+
+Stoßfänger in Sport-Optik, vorn, mit unterem Kühlergrill genarbt vorn, Standard hinten  (für  S      S        S    –   –         –
+
+Benzin/Hybrid)
+
+Stoßfänger in Sport-Optik, vorn, mit unterem Kühlergrill in Hochglanzschwarz vorn (für        S      S        S    –   –         –
+
+Electric)
+
+Stoßfänger in Sport-Optik, vorn und hinten, mit unterem Kühlergrill in Hochglanzschwarz vorn  –      –        –    S   S         –
+
+GSE-Stoßfänger, vorn und hinten, mit unterem Kühlergrill in Hochglanzschwarz vorn             –      –        –    –   –         S
+
+16"-Stahlfelgen                                                                               S      S        –    –   –         –
+
+16" Leichtmetallfelge, Bi-Color Hochglanzschwarz (bei Ultimate für Benzin/Hybrid)             –      –        S    S   S         –
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung     3
+                                    Serienausstattung                                    Start  Edition  YES  GS  Ultimate  GSE
+
+17" Leichtmetallfelge, Schwarz (für Electric)                                            –      –        –    –   S         –
+
+18" Leichtmetallfelge, GSE Design, Bi-Color Hochglanzschwarz                             –      –        –    –   –         S
+
+Design Interieur
+
+Dachhimmel, Grau                                                                         S      S        –    –   –         –
+
+Dachhimmel, Schwarz                                                                      –      –        S    S   S         S
+
+Dekorleiste, Akoya Grau/Hochglanzschwarz                                                 S      S        –    –   –         –
+
+Dekorleiste, Silent Black/Arktis Weiß (bei YES nicht mit Koral Orange/Eukalyptus  Grün)  –      –        S    S   S         –
+
+Dekorleiste, in Wagenfarbe (für Koral Orange/Eukalyptus Grün)                            –      –        S    –   –         –
+
+Dekorleiste, Grafik Grau/Weiß Matt                                                       –      –        –    –   –         S
+
+Aluminium-Sportpedale (für Hybrid/Electric)                                              –      –        –    S   –         S
+
+Sitze und Polster
+
+Komfortsitze, Stoff Malwa, Schwarz                                                       S      S        –    –   –         –
+
+Sportsitze, Stoff Banda/Premium-Lederoptik, Schwarz mit weißen Akzenten; bei Außenfarbe  –      –        S    S   –         –
+
+Orange mit orangenen Akzenten
+
+ReNewKnit™ (Guilford Suede)                                                              –      –        –    –   S         –
+
+GSE-Performance Sportsitze, Stoff/Alcantara in schwarz-grau-gelbem Karo-Muster inkl.     –      –        –    –   –         S
+
+ReNewKnit Türeinsätzen
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung  4
+                                  Serienausstattung                                           Start  Edition  YES  GS  Ultimate  GSE
+
+Fahrersitz, 6-fach manuell einstellbar (Länge, Höhe, Lehnenneigung)                           S      S        S    S   S         S
+
+Beifahrersitz, 4-fach manuell einstellbar (Länge, Lehnenneigung)                              S      S        S    S   S         –
+
+Beifahrersitz, 6-fach manuell einstellbar (Länge, Höhe, Lehnenneigung)                        –      –        –    –   –         S
+
+Rücksitzlehne im Verhältnis 60 : 40 geteilt umklappbar                                        S      S        S    S   S         S
+
+Assistenzsysteme und Sicherheit
+
+Berg-Anfahr-Assistent                                                                         S      S        S    S   S         S
+
+Frontkollisionswarner mit Automatischer Gefahrenbremsung1          sowie  Fußgängererkennung  S      S        S    S   S         S
+
+Spurhalte-Assistent                                                                           S      S        S    S   S         S
+
+Verkehrsschilderkennung                                                                       S      S        S    S   S         S
+
+Müdigkeitserkennung                                                                           S      S        S    S   S         S
+
+Intelligenter Geschwindigkeitsregler und -begrenzer                                           S      S        S    S   S         -
+
+Adaptiver Tempomat                                                                            -      -        -    -   -         S
+
+Fahrermonitoring-Kamera                                                                       S      S        S    S   S         S
+
+Parkpilot, hinten                                                                             S      S        S    -   -         -
+
+Parkpilot, vorn und hinten mit audiovisueller Warnung                                         -      -        -    S   S         S
+
+130-Grad Rückfahrkamera, analog                                                               -      -        -    S   -         -
+
+180-Grad Rückfahrkamera, digital                                                              -      -        -    -   S         S
+
+Toter-Winkel-Warner                                                                           -      -        -    S   S         S
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung         5
+                            Serienausstattung                                                 Start  Edition  YES  GS  Ultimate  GSE
+
+Reifendruck-Kontrollsystem                                                                    S      S        S    S   S         S
+
+Adaptives Bremslicht                                                                          S      S        S    S   S         S
+
+Airbagsystem (Frontairbags, Fahrer und Beifahrer; Seitenairbags, vorn; Kopfairbags, vorn und  S      S        S    S   S         S
+
+hinten außen [Front- und Seitenairbag, Beifahrer, manuell deaktivierbar])
+
+Antiblockiersystem (ABS)                                                                      S      S        S    S   S         S
+
+Dreipunkt-Sicherheitsgurte auf allen Plätzen (Gurtkraftbegrenzer, vorn und hinten außen;
+
+Gurtstraffer, vorn und hinten außen; Warnton und -leuchte für nicht angelegte Gurte, vorn     S      S        S    S   S         S
+
+und hinten außen)
+
+Elektronische Bremskraftverteilung (EBV)                                                      S      S        S    S   S         S
+
+Elektronisches Stabilitätsprogramm Plus (ESP®Plus)                                            S      S        S    S   S         S
+
+Kindersicherung in den hinteren Türen, manuell                                                S      S        S    S   S         S
+
+Kopfstützen, vorn, und 3. Kopfstützen, hinten, höheneinstellbar                               S      S        S    S   S         –
+
+Kopfstützen, integriert                                                                       –      –        –    –   –         S
+
+Traktionskontrolle mit Motor- und Bremseingriff (TCPlus)                                      S      S        S    S   S         S
+
+Vorrüstung für Kindersitz-Befestigungssystem ISOFIX, hinten außen                             S      S        S    –   –         –
+
+Vorrüstung für Kindersitz-Befestigungssystem ISOFIX, hinten außen + Beifahrersitz             –      –        –    S   S         S
+
+Licht und Sicht
+
+Innenraumbeleuchtung Halogen, vorn und hinten inkl. Leseleuchte vorn                          S      S        –    –   –         –
+
+Innenraumbeleuchtung LED, vorn und hinten inkl. Leseleuchte vorn                              –      –        S    S   S         S
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung          6
+                                     Serienausstattung                                     Start  Edition  YES  GS  Ultimate  GSE
+
+Intelli-LED-Scheinwerfer inkl. LED-Tagfahrlicht, Fernlichtassistent und LED-Blinker in     S      S        S    S   S         S
+
+Außenspiegeln, Leuchtweitenregulierung manuell
+
+Sicht-Ausstattung (Regensensor vorn, automatisches Abblendlicht, Innenspiegel manuell      S      S        –    –   –         –
+
+abblendend)
+
+Sicht-Ausstattung (Regensensor vorn, automatisches Abblendlicht, Innenspiegel automatisch  –      –        S    S   S         S
+
+abblendend)
+
+Halogen-Rückleuchten                                                                       S      S        S    –   –         –
+
+LED-Rückleuchten                                                                           –      –        –    S   S         S
+
+Kofferraumbeleuchtung                                                                      S      S        S    S   S         S
+
+LED Nebelscheinwerfer                                                                      –      –        –    –   –         S
+
+LED-Ambientebeleuchtung                                                                    –      –        –    –   S         S
+
+Konnektivität und Infotainment
+
+Multimedia Radio mit 10̋ -Touchscreen-Farbdisplay                                          S      S        S    S   –         –
+
+Multimedia Navi mit 10̋ -Touchscreen-Farbdisplay + wireless charging                       –      –        –    –   S         S
+
+Opel Connect One inkl. Connect Plus                                                        S      S        S    S   S         S
+
+Klima und Heizung
+
+Wärmeschutzverglasung, getönt                                                              S      S        –    –   –         –
+
+Solar Protect®-Wärmeschutzverglasung, stark getönt, im Fond                                –      –        S    S   S         S
+
+Klimaanlage, manuell (für Benzin/Hybrid )                                                  S      S        S    –   –         –
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung     7
+                                             Serienausstattung                          Start  Edition  YES  GS  Ultimate  GSE
+
+Ein-Zonen-Klimatisierungsautomatik (für Start/Edition/YES Electric + alle GS/Ultimate)  S      S        S    S   S         S
+
+Lenkradheizung                                                                          –      –        –    –   S         –
+
+Sitzheizung                                                                             –      –        –    –   S         –
+
+Komfort- und sonstige Ausstattung
+
+Mittelkonsole                                                                           S      S        S    –   –         –
+
+Mittelarmlehne mit Ablagefach, vorn                                                     –      –        -    S   S         S
+
+Außenspiegel, elektrisch einstell- und beheizbar, manuell anklappbar                    S      S        S    –   –         –
+
+Außenspiegel, elektrisch einstell- und beheizbar, elektrisch anklappbar                 –      –        -    S   S         S
+
+Bordcomputer                                                                            S      S        S    S   S         S
+
+Haltegriffe vorn, Fahrer und Beifahrer                                                  S      S        S    S   S         S
+
+3,5˝-Fahrerinfodisplay, farbig, analog (für Benzin/Hybrid)                              S      –        –    –   –         –
+
+Volldigitales 7̋ -Fahrerinfodisplay, farbig                                             –      S        S    S   S         S
+
+Fensterheber, elektrisch, vorn und hinten, mit Tippfunktion und Einklemmschutz          S      S        S    S   S         S
+
+Komfortlenkrad, unten abgeflacht                                                        S      –        –    –   –         –
+
+Lenkrad aus veganem Kunstleder, unten abgeflacht                                        –      S        S    S   S         –
+
+Sport-Lenkrad Alcantara mit gelben Nähten                                               –      –        –    –   –         S
+
+Sonnenblenden inkl. Make-up-Spiegel, Fahrer (beleuchtet) und Beifahrer                  S      S        S    S   S         S
+
+Steckdose, 12 Volt, in der Mittelkonsole, vorn                                          S      S        S    S   S         S
+
+Zentralverriegelung mit Funkfernbedienung                                               S      S        S    S   S         S
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung        8
+                                      Serienausstattung                                                          Start  Edition  YES  GS  Ultimate                                                                      GSE
+
+2 Zündschlüssel, davon einer mit Funkfernbedienung und klappbar (für         Benzin/Hybrid;            bei       S      S        S    –   –                                                                             –
+
+Edition/YES auch Electric)
+
+Schlüsselloses Startsystem „Keyless Start“                                                                       –      –        –    S   –                                                                             –
+
+Schlüsselloses Schließ- und Startsystem „Keyless Open & Start“                                                   –      –        –    –   S                                                                             S
+
+3 einstellbare Fahrmodi - ECO, Normal und Sport (für Hybrid/Electric)                                            S      S        S    S   S                                                                             S
+
+Parkbremse, elektrisch (Electric + alle Versionen Ulimate)                                                       S      S        S    S   S                                                                             S
+
+Parkbremse, elektrisch (GS: für Benzin mit manuellem Getriebe/Hybrid)                                            –      –        –    S   –                                                                             –
+
+Parkbremse, manuell (Edition/YES/GS: Benzin mit manuellem Getriebe / Edition/YES: Hybrid)                        S      S        S    S   –                                                                             –
+
+e-toggle (für Hybrid/Electric)                                                                                   S      S        S    S   S                                                                             S
+
+Batterie und Laden (für Electric)
+
+Mode-3-Ladekabel                                                                                                 S      S        S    S   S                                                                             S
+
+Onboard-Charger (fahrzeugintegrierte  Ladeeinheit),                1-phasig  (7,4 kW) - für Motor ESF            S      S        S    S   S                                                                             –
+
+Onboard-Charger (fahrzeugintegrierte  Ladeeinheit),                1-phasig  (7,4 kW) mit V2L Funktion  -   für  S      S        S    S   S                                                                             –
+
+Motor ZIF
+
+Onboard-Charger (fahrzeugintegrierte  Ladeeinheit),                3-phasig  (11 kW) mit V2L-Funktion            –      –        –    –   –                                                                             S
+
+Regeneratives Bremssystem                                                                                        S      S        S    S   S                                                                             S
+
+1 Der Geschwindigkeitsbereich, in dem die Automatische Gefahrenbremsung mit Fußgängererkennung aktiv ist, ist abhängig vom erfassten Hindernis (Hindernis in Bewegung: 5–85 km/h; fest stehendes Hindernis: 5–80 km/h;
+
+Fußgänger: 5–60 km/h).
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Serienausstattung            9
+                  Sonderausstattung                                          LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                           MwST exkl. NoVA*
+
+Pakete
+
+Winter Paket
+
+- Sitzheizung, vorn, mehrstufig
+
+- Lenkradheizung                                                             i301      –  O        O    O   –         –    300
+
+- Beifahrersitz, 6-fach manuell einstellbar  (Länge,               Höhe,
+
+Lehnenneigung)
+
+Komfort Paket                                                                          –  O        –    –   –         –    250
+
+- Mittelarmlehne mit Ablagefach, vorn
+
+- 2 Zündschlüssel, beide mit Funkfernbedienung und                 klappbar  JB04
+
+- elektrische Parkbremse (für Benzin mit manuellem
+
+Getriebe/Hybrid)
+
+- Innenspiegel automatisch abblendend (für Edition)                                    –  –        O    –   –         –    150
+
+Komfort Paket Plus (mit manuellem Getriebe)
+
+- Sitzheizung, vorn, mehrstufig
+
+- Lenkradheizung
+
+- Beifahrersitz, 6-fach manuell einstellbar (Länge,                Höhe,     ZVQG      –  –        –    O   –         –    800
+
+Lehnenneigung)
+
+- Erweiterte Verkehrsschilderkennung
+
+- Adaptiver Tempomat
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                  10
+                      Sonderausstattung                                   LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                        MwST exkl. NoVA*
+
+Komfort Paket Plus (Hybrid/Electric)
+
+- Sitzheizung, vorn, mehrstufig
+
+- Lenkradheizung
+
+- Beifahrersitz, 6-fach manuell einstellbar  (Länge,               Höhe,  ZVDi      –  –        –    O   –         S    800
+
+Lehnenneigung)
+
+- Erweiterte Verkehrsschilderkennung
+
+- Adaptiver Tempomat
+
+Tech Paket
+
+- 130-Grad Rückfahrkamera, analog
+
+- Parkpilot vorn und hinten, mit audiovisueller Warnung
+
+- Außenspiegel, elektrisch einstell- und beheizbar, elektrisch
+
+anklappbar                                                                WYAo      –  O        O    –   –         –    600
+
+- Toter-Winkel-Warner
+
+- LED Nebelscheinwerfer
+
+- LED- Rückleuchten (für YES)
+
+- Schlüsselloses Startsystem „Keyless Start“(für Electric)
+
+Tech Paket Plus
+
+- Intelli-Lux Matrix
+
+- LED Nebelscheinwerfer (Serie bei GSE)                                   WV68      –  –        –    O   O         O    350
+
+- Leuchtweitenregulierung, automatisch
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung               11
+                   Sonderausstattung                                            LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                              MwST exkl. NoVA*
+
+Außenfarben & Dachfarben
+
+Uni
+
+Grafik Grau                                                                     P0SD      O  O        O    O   O         O          499
+
+Arktis Weiß                                                                     P0WP      O  O        O    O   O         O          499
+
+Metallic
+
+Voltaik Blau                                                                    M0AV      S  S        O    S   S         O          499
+
+Kontur Weiß                                                                     M0SU      O  O        O    O   O         S          499
+
+Kristall Silber                                                                 M0ZR      O  O        O    O   O         O          499
+
+Karbon Schwarz                                                                  M09V      O  O        O    O   O         O          499
+
+Eukalyptus Grün                                                                 M0HC      O  O        S    O   O         O          499
+
+Koral Orange (nur  über  Ihren  Opel-Partner                       erhältlich)  M08N      –  –        O    –   –         –          499
+
+Dachfarben
+
+Dach in Wagenfarbe (Serie mit Außenlackierung Schwarz)                          JD00      S  S        O    S   O         O    ohne  Mehrpreis
+
+Dach in Lackierung Schwarz (nicht für Außenlackierung                           JD20      –  –        S    O   S         S    ohne  Mehrpreis
+
+Schwarz)
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                     12
+                     Sonderausstattung                                               LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                                   MwST exkl. NoVA*
+
+Felgen & Reifen
+
+16" Stahlfelge
+
+6.5 J x 16, Zierkappen Silber                                                        ZHUR      S  S        –    –   –         –    ohne  Mehrpreis
+
+mit Reifen 195/55 R16 91H XL
+
+16" Leichtmetallfelge, Bi-Color Hochglanzschwarz
+
+6.5 J x 16, mit Reifen 195/55 R16 91H XL                                             ZHG9      –  O        S    S   S         –          290
+
+(für Benzin/Hybrid)
+
+16'' Leichtmetallfelge, Bi-Color Hochglanzschwarz                                    ZHHo      –  O        S    S   –         –          290
+
+6.5 J x 16 mit Reifen 195/55 R16 91H XL (für Electric)
+
+17" Leichtmetallfelge, Schwarz
+
+7.0 J x 17                                                                           ZH0R      –  –        –    O   S         –          290
+
+mit Reifen 205/45 R17 88H XL (für Electric)
+
+18" Leichtmetallfelge, GSE Design, Bi-Color                        Hochglanzschwarz  ZH0W      –  –        –    –   –         S    ohne  Mehrpreis
+
+7.0 J x 18, mit Reifen 215/40 R18 89Y
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                          13
+                      Sonderausstattung                                                               LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                                                    MwST exkl. NoVA*
+
+18" Leichtmetallfelge, GSE, Design Bi-Color Hochglanzschwarz                                          Mi71      –  –        –    –   –         O    ohne  Mehrpreis
+
+7.0 J x 18, mit Reifen 215/40 R18 89Y, ECO TIRE
+
+                                                                                                                –  O        –    –   –                    520
+
+Allwetterreifen
+
+nur für 16" Leichtmetallfelgen; bei Edition inkl. Felge ZHG9 (für                                     Mi19                                     –
+
+Benzin/Hybrid) bzw. ZHHo (für Electric)                                                                         –  –        O    O   O                    230
+
+Reifen-Reparatur-Set                                                                                  LV02      –  O        O    O   S         O          49
+
+Vorbereitung Notlaufrad (nicht für Electric)                                                          RS19      –  O        O    O   O         –          29
+
+*) Diese Option ist notwendig, um das Notlaufrad inkl. Werkzeugset über Zubehör bestellen zu können.
+
+Sitze und Polster
+
+Komfortsitze, Stoff Malwa, Schwarz                                                                    BPFX      S  S        –    –   –         –    ohne  Mehrpreis
+
+Sportsitze, Stoff Banda/Premium-Lederoptik, Schwarz mit                                               D4FV      –  –        S    S   –         –    ohne  Mehrpreis
+
+weißen Akzenten (nicht in Verbindung mit Koral Orange)
+
+GSE-Performance Sportsitze, Stoff/Alcantara in schwarz-                                               K2FX      –  –        –    –   –         S    ohne  Mehrpreis
+
+grau-gelbem Karo-Muster inkl. ReNewKnit Türeinsätzen
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                                           14
+                   Sonderausstattung                               LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                 MwST exkl. NoVA*
+
+Sportsitze, Stoff Banda/Premium-Lederoptik, Schwarz mit
+
+orangenen Akzenten (in Verbindung mit Koral Orange - nur           LLFV      –  –        S    –   –         –    ohne Mehrpreis
+
+über Ihren Opel-Partner erhältlich)
+
+ReNewKnit™ (Guilford Suede)
+
+- veganes Veloursleder aus 100% recyceltem und recycelbarem
+
+Material, Schwarz
+
+- Komfort-Fahrersitz mit Massagefunktion 6-fach manuell
+
+einstellbar (Länge, Höhe und Lehne)                                          –  –        –    O   S         –    499
+
+- Lendenwirbelstütze, elektropneumatisch in Höhe und Länge         F4FX
+
+- Beifahrersitz, 6-fach manuell einstellbar (Länge, Höhe,
+
+Lehnenneigung)
+
+- Taschen am Vordersitzrücken Fahrer und Beifahrer
+
+- Sitzheizung
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung        15
+                 Sonderausstattung                                 LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                 MwST exkl. NoVA*
+
+Konnektivität und Infotainment
+
+Multimedia Radio mit 10˝-Touchscreen-Farbdisplay
+
+Audio: - Automatische Musikerkennung (Titel, Album,
+
+Interpret, Cover) bei Audiogeräten mit USB-Anschluss /-
+
+AM/FM/DAB+ Radio inkl. Bluetooth®-Audiostreaming 1)
+
+Telefon: - Freisprecheinrichtung via Bluetooth®-Schnittstelle /-
+
+Anzeige von Telefonbuch und Ruflisten
+
+Kabellose Smartphone-Integration via Apple CarPlayTM 2) und
+
+Android AutoTM 2): - Anzeige und Bedienung ausgewählter
+
+Apps 3) und Funktionen über das 10˝-Touchscreen-Farbdisplay
+
+oder per Sprachbedienung, z.B. - Navigation (Google Maps,          ZJDJ      S  S        S    S   –         –    ohne Mehrpreis
+
+Apple Karten) /- Musik (z.B. Playlists, Google Play Music,
+
+Spotify, Stitcher) /- Telefon / - Vorlesen und Diktieren von
+
+Textnachrichten
+
+Allgemein:
+
+Nutzung der Sprachsteuerung des gekoppelten Smartphones
+
+möglich (z.B. Siri 2), Google-Sprachbedienung) - 1 USB-
+
+Schnittstelle in Mittelkonsole, vorn / - Digitaler Radioempfang
+
+DAB+ / - Lenkradfernbedienung, - Graphic Equalizer /- 6
+
+Lautsprecher /- Stabantenne, kurz
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung        16
+                   Sonderausstattung                                              LCDV  Start                              Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                                                            MwST exkl. NoVA*
+
+Infotainment Paket - Multimedia Navi
+
+Navigationssystem mit 10̋ -Touchscreen-Farbdisplay
+
+Zusätzlich zu bzw. abweichend von Multimedia Radio:
+
+Navigation:
+
+- Navigationssystem mit integriertem Speicher
+
+- Kartendarstellung in 3-D für Europa und Russland
+
+- Dynamische Routenführung über Karten- und/oder
+
+Pfeildarstellung und Ansage                                                       ZJF6      –                              –        –    O   S         S    750
+
+- 2 USB C Schnittstellen Mittelkonsole hinten (nur
+
+Ladefunktion)
+
+- LED-Ambientebeleuchtung
+
+- 180-Grad-Panorama-Rückfahrkamera, digital
+
+- Schlüsselloses Schließ- und Startsystem „Keyless Open                        &
+
+Start“ (GS: Keyless Start Serie)
+
+Wireless Charging                                                                 E301      –                              –        –    O   S         –    130
+
+Opel Connect One sowie Opel Connect Plus 4)                                                                                                                 ohne Mehrpreis
+
+1) Bluetooth® ist eine registrierte Marke der Bluetooth SIG Inc.
+
+2) Kompatibel ab Apple iPhone 5 mit iOS 8.0 oder höher sowie mit Smartphones mit Android 5.0 (Lollipop) oder höher. Apple CarPlayTM ist eine registrierte Marke der Apple Inc., Android AutoTM ist eine registrierte Marke  der
+
+Google Inc., Siri ist eine registrierte Marke der Apple Inc.
+
+3) Kompatible Apps unter https://www.apple.com/ oder https://www.android.com/
+
+4) Um die OPEL Connect ONE Dienste (im Fahrzeugpreis enthalten für 10 Jahre ab Garantiebeginn) sowie den 6-monatigen Probezeitraum für OPEL Connect PLUS nutzen zu können, müssen Sie diese Dienste zunächst
+
+aktivieren. Nach dem Probezeitraum werden die Dienste kostenpflichtig. Details hierzu erfahren Sie bei Ihrem Opel-Partner
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                       17
+                      Sonderausstattung                                                   LCDV  Start  Edition  YES  GS  Ultimate  GSE  Listenpreis€ exkl.
+
+                                                                                                                                        MwST exkl. NoVA*
+
+Sonstige Ausstattung
+
+adaptiver Tempomat inkl. erweiterter                                                      ZVQG      –  –        –    –   O         –    460
+
+Verkehrsschilderkennung (mit manuellem Getriebe)
+
+adaptiver Tempomat inkl. erweiterter                                                      ZVDi      –  –        –    –   O         –    460
+
+Verkehrsschilderkennung (Hybrid/Electric)
+
+Aluminium-Sportpedale (für Hybrid/Electric)                                               YE02      –  –        –    S   O         S    120
+
+Batterie und Laden (für Electric)
+
+Wärmepumpe                                                                                2501      O  O        O    O   O         –    250
+
+Onboard-Charger (fahrzeugintegrierte     Ladeeinheit),                          3-phasig  LZ04      –  O        –    –   –         –    420
+
+(11 kW) - für ESF
+
+Onboard-Charger (fahrzeugintegrierte     Ladeeinheit),                          3-phasig  LZ06      –  O        O    O   O         S    420
+
+(11 kW) mit V2L Funktion - optional für  ZIF
+
+— = nicht verfügbar S = Serienausstattung O = Sonderausstattung gegen Aufpreis
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Sonderausstattung                               18
+                                                                Technik Glossar
+
+Berganfahr Assistent
+
+Der Berg-Anfahr-Assistent hält automatisch die Bremse, wenn sich das Fahrzeug an einer Steigung befindet. Wird die Fußbremse gelöst, verhindert der Berg-Anfahr-
+
+Assistent das Rückwärtsrollen, bis das Gaspedal betätigt wird. Hierdurch werden das Parken an Hanglagen sowie das Fahren im Stop-and-Go-Verkehr an Hängen
+
+unterstützt und erleichtert.
+
+DAB (Digital Audio Broadcasting, Digitaler Radioempfang)
+
+Bietet größere Auswahlmöglichkeiten für Hörfunkprogramme. Digital ausgestrahlte Radiosender und Verkehrsinformationen sind empfangbar.
+
+Frontkollisionswarner mit automatischer Gefahrenbremsung sowie Fußgängererkennung
+
+Aktiv zwischen 5 und 85 km/h, abhängig vom erfassten Hindernis (Hindernis in Bewegung: 5-85 km/h; fest stehendes Hindernis: 5-80 km/h; Fußgänger: 5-60 km/h).
+
+Überwachung des Abstands zum vorausfahrenden Fahrzeug, bei zu schneller Annäherung an ein vorausfahrendes Fahrzeug oder einen Fußgänger wird der Fahrer über
+
+einen Warnton und eine Anzeige im Fahrerinfo-Display informiert. Bei Kollisionsgefahr wird die Bremsanlage vorbereitet und gegebenenfalls eine Gefahrenbremsung
+
+eingeleitet, um die Folgen einer möglichen Kollision zu minimieren. Bei Geschwindigkeiten unter 30 km/h wird das Fahrzeug bis zum völligen Stillstand abgebremst, ab 30
+
+km/h reduziert das System die Aufprallgeschwindigkeit um maximal 22 km/h. Über diese Schwelle hinaus muss der Fahrer selbstständig bremsen.
+
+Intelli-Lux Matrix Licht
+
+Das Intelli-Lux Matrix Licht besteht aus 14 Beleuchtungszellen (7 auf jeder Seite), die sich abhängig von der Verkehrssituation automatisch so einstellen, dass zu jeder Zeit
+
+eine bestmögliche Sicht gewährleistet wird. Vorausfahrende und entgegenkommende Fahrzeuge werden von den Beleuchtungszellen automatisch ausgeblendet, sodass
+
+niemand geblendet wird und ein Abblenden des Fernlichtes nicht notwendig ist.
+
+Toter-Winkel-Warner
+
+in beiden Außenspiegeln (aktiv zwischen 33 km/h und 140 km/h).
+
+Müdigkeitserkennung
+
+erkennt aufgrund des Lenkverhaltens und der Fahrdauer Anzeichen einer eventuellen Müdigkeit des Fahrers und gibt eine optische und akustische Warnung aus (3-
+
+Stufen-Warnung)
+
+Verkehrsschilderkennung
+
+Erkennung von Geschwindigkeitsbegrenzungen und deren Aufhebung sowie Anzeige des erkannten Schildes im Fahrerinfo-Display (abhängig von Sicht- und
+
+Witterungsbedingungen)
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsxTechnik Glossar                   19
+                                                              Technik Glossar
+
+Spurhalte-Assistent
+
+Warnung bei unbeabsichtigtem Verlassen der Fahrspur (zwischen 65 und 180 km/h durch eine Kontrollleuchte im Fahrerinfodisplay. Der Spurhalte-Assistent macht
+
+zusätzlich durch sanftes Gegensteuern aufmerksam, steuert das Fahrzeug aber nicht kontinuierlich)
+
+Wireless Charging
+
+Kabelloses Aufladen von Smartphones in der Mittelkonsole. Nur PMA- und Qi-kompatible Smartphones können induktiv geladen werden. Für alle anderen Smartphones ist
+
+eine spezielle Ladehülle erforderlich. Max. Smartphone-Abmessungen: 95 x 150 mm.
+
+Regeneratives Bremssystem (für Electric)
+
+Sobald während der Fahrt der Fuß vom Gaspedal genommen wird, wird durch das regenerative Bremssystem die kinetische Energie umgewandelt, um die Batterie
+
+teilweise wieder aufzuladen und somit die Reichweite zu erhöhen. In seiner höchsten Einstellung (B-Modus) können die meisten Kurzstreckenfahrten ohne den Einsatz
+
+herkömmlicher Bremsen gefahren werden, was den Verschleiß und die damit verbundenen Wartungskosten reduziert.
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsxTechnik Glossar                      20
+                                                                                                            TECHNISCHE DATEN
+
+                                                                  Benzinmotoren        1.2           Direct Injection Turbo 100PS                                           1.2 Direct  Injection Turbo mit     6-Gang  Doppelkupplungsgetriebe (JGW/JHW)
+
+                                                                                                         inkl. Start / Stop (JLK)
+
+Abgasnorm                                                                                                               Euro 6.ebis                                                     Euro 6.ebis                     Euro 6.ebis
+
+Kraftstoff                                                                                                              Benzin                                                          Benzin                          Benzin
+
+Anzahl der Zylinder                                                                                                     3                                                               3                               3
+
+Hubraum (ccm)                                                                                                           1.199                                                           1.199                           1.199
+
+                                                                                                                                                                                        81 (110) / 5.500                107 (145) / 5.500
+
+Max. Leistung in kW (PS) bei min-1                                                                                 74 (100) / 5.500                                                     aus ICE: 74 (100)               aus ICE: 100 (136)
+
+                                                                                                                                                                                        aus Elektro: 15,6 (21)          aus Elektro: 15,6 (21)
+
+Max. Drehmoment in Nm/bei min-1                                                                                         205 / 1.750                                                     205 / 1.750                     230 / 1.750
+
+Getriebe/Achsübersetzung
+
+6-Gang-Schaltgetriebe                                                                                                   x                                                               –                               –
+
+8-Gang-Automatik                                                                                                        –                                                               –                               –
+
+6-Gang-Doppelkupplungsgetriebe                                                                                          –                                                               x                               x
+
+Fahrleistungen
+
+Kraftstoffverbrauch in l/100 km                                                                                         5,0-5,9                                                         4,3-5,1                         4,3-5,2
+
+nach 1999/100/EG WLTP, kombiniert
+
+CO2 Emissionen WLTP in g/km                                                                                             113-134                                                         97-116                          97-117
+
+Höchstgeschwindigkeit in km/h                                                                                           195                                                             188                             210
+
+Beschleunigung von 0 - 100 km/h in Sekunden                                                                             9,9                                                             10,7                            7,9
+
+30-Minuten Leistung Batterie in kW (PS) - Dauerleistung                                                                 –                                                               6,3 (9)                         6,3 (9)
+
+Anhängelast bei 12% Prüfsteigung in kg
+
+ungebremst                                                                                                              580                                                             610                             610
+
+gebremst                                                                                                                1200                                                            1200                            1200
+
+Stützlast                                                                                                               55                                                              55                              55
+
+Gewichte und    Achslasten                                        in  kg
+
+Leergewicht inkl. Fahrer (nach 70/156/EWG)                                                                              1.180                                                           1.192                           1.192
+
+Zulässiges Gesamtgewicht                                                                                                1.620                                                           1.690                           1.690
+
+Zuladung                                                                                                                440                                                             498                             498
+
+Zulässige Achslast vorn/hinten                                                                                          890/870                                                         965/870                         965/870
+
+Zulässige Dachlast1)                                                                                                    70                                                              70                              70
+
+1) Unter Berücksichtigung des zulässigen Gesamtgewichts. Aus Sicherheitsgründen  wird  empfohl  en,  mi  t  Dachl  ast  nicht schnel  l  er  al  s  120  km/h  zu  fahren.
+
+Die hier angegebenen Verbrauchs- und CO2-Emissionswerte wurden nach dem WLTP-Testverfahren gemäß VO (EG) Nr. 715/2007 und VO (EU) Nr. 2017/1151 in der jeweils geltenden Fassung ermittelt. Die angegebenen Werte beziehen sich auf ein Fahrzeug in
+
+Serienausstattung und sind ausschließlich als Richtwerte zu Vergleichszwecken zu verstehen, die tatsächliche Werte unter Alltagsbedingungen nicht abbilden können. Bitte beachten Sie, dass sich die angegebenen Werte aufgrund unterschiedlicher Spezifikationen oder
+
+Sonderausstattungen unterscheiden bzw. erhöhen können. Kraftstoffverbrauch und CO2-Emissionen im tatsächlichen Fahrbetrieb sind von zahlreichen Faktoren abhängig, wie etwa dem persönlichen Fahrstil, der Bereifung, den Wetter- und Straßenbedingungen, der
+
+Streckenbeschaffenheit sowie der Verwendung des Fahrzeugs, der gewählten Sonderausstattung sowie der Beladung des Fahrzeugs.
+
+Alle Werte beziehen sich auf das EU-Basismodell mit serienmäßiger Ausstattung. Zusätzliche Ausstattungen können das Leergewicht und in manchen Fällen auch die zulässigen Achslasten sowie das zulässige Gesamtgewicht erhöhen bzw. die zulässige Anhängelast
+
+reduzieren. Für Anhänger mit einer geringen Fahrstabilität und Wohnanhänger wird für Geschwindigkeiten über 80 km/h die Verwendung eines Stabilisators dringend empfohlen.
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Technische Daten                                                                                    21
+                                                                                                    TECHNISCHE                                                                                DATEN
+
+                                                                               Electric             Electric Motor (ESF)                                                                             Electric Motor (ZIF)                 Electric Motor (ZRF)
+
+                                  Antrieb                                                           Frontantrieb                                                                                     Frontantrieb                         Frontantrieb
+
+                                  Getriebe                                                          Automatik-Elektroantrieb                                                                         Automatik-Elektroantrieb             Automatik-Elektroantrieb
+
+                                                                                                    mit fester Getriebeübersetzung                                                                   mit fester Getriebeübersetzung       mit fester Getriebeübersetzung
+
+                                  Max. Leistung in kW (PS)                                          100 (136)                                                                                        115 (156)                            207 (281)
+
+                                  Max. Drehmoment in Nm                                             260                                                                                              260                                  345
+
+                                  max. Reichweite km (WLTP)                                         bis zu 355                                                                                       bis zu 429                           bis zu 374 (mit opt. Reifen Mi71)
+
+                                  Batterie
+
+                                  Onboard Charger                                                   7,4 kW / 1 Phasen                                                                                7,4 kW / 1 Phasen                    11 kW / 3 Phasen
+
+                                                                                                    11 kW / 3 Phasen (optional)                                                                      11 kW / 3 Phasen (optional)
+
+                                  Batteriekapazität in kWh brutto (netto)                           50 (46,3)                                                                                        54 (51)                              54 (51)
+
+                                  Stromverbrauch in kWh/100 km (WLTP), kombiniert min/max           15,0 - 16,2                                                                                      13,8 - 15,4                          15,4 -19,1
+
+                                  Garantie                                                       8  Jahre, 160.000 km, 70% Kapazität                                                          8      Jahre, 160.000 km, 70% Kapazität  8  Jahre, 160.000 km, 70% Kapazität
+
+                                  Batterie- Ladeoptionen                                            Ladedauer                                                                                        Ladedauer                            Ladedauer
+
+                                  Wallbox (AC), OBC 1-phasig - 7,4 kW                               ca. 9 Std. 25 Min                                                                                ca. 9 Std. 35 Min                    -
+
+                                  Wallbox (AC), OBC 3-phasig - 11 kW                                ca. 3 Std. 10 Min                                                                                ca. 3 Std. 10 Min                    ca. 3 Std. 10 Min.
+
+                                  öffentl. Ladestation (DC) - ca. 100 kW                            ca. 30 Min. (80% der Batterie)                                                                   ca. 30 Min. (80% der Batterie)       ca. 27 Min. (80% der Batterie)
+
+                                  Fahrleistungen
+
+                                  CO2 Emissionen WLTP in g/km                                       0                                                                                                0                                    0
+
+                                  Höchstgeschwindigkeit in km/h                                     150                                                                                              150                                  180
+
+                                  Beschleunigung von 0 - 100 km/h in Sekunden                       8,3                                                                                              8,2                                  5,5
+
+                                  30-Minuten Leistung Batterie in kW (PS) - Dauerleistung           57 (77)                                                                                          62 (84)                              62 (84)
+
+                                  Gewichte und Achslasten in kg
+
+                                  Leergewicht inkl. Fahrer (nach 70/156/EWG)                        1455                                                                                             1469                                 1629
+
+                                  Zulässiges Gesamtgewicht                                          1920                                                                                             1920                                 1987
+
+                                  Zuladung                                                          465                                                                                              451                                  358
+
+                                  Dachlast                                                          70                                                                                               70                                   70
+
+                                  Stützlast                                                         0                                                                                                0                                    0
+
+                                  Die angegebenen Reichweitenangaben wurden - falls anwendbar - nach dem WLTP-Testverfahren gemäß VO (EG) Nr. 715/2007 und VO (EU) Nr. 2017/1151 in der jeweils geltenden Fassung ermittelt. Die angegebenen Werte beziehen sich auf ein Fahrzeug in der Serienausstattung und sind
+
+                                  ausschließlich als Richtwerde zu Vergleichszwecken zu verstehen, die tatsächliche Werte unter Alltagsbedingungen nicht abbilden können. Bitte beachten Sie, dass sich die angegebenen Werte aufgrund unterschiedlicher Spezifikationen oder Sonderausstattung unterschieden bzw. erhöhen
+
+                                  können. Die Reichweite im tatsächlichen Fahrbetrieb ist von zahlreichen Faktoren abhängig, wie etwa dem persönlichen Fahrstil, der Bereifung, den Wetter- und Straßenbedingungen, der Streckenbeschaffenheit sowie der Verwendung des Fahrzeugs, der gewählten Sonderausstattung sowie
+
+                                  der Beladung des Fahrzeugs.
+
+                                  Die hier angegebenen Verbrauchs- und CO2-Emissionswerte wurden nach dem WLTP-Testverfahren gemäß VO (EG) Nr. 715/2007 und VO (EU) Nr. 2017/1151 in der jeweils geltenden Fassung ermittelt. Die angegebenen Werte beziehen sich auf ein Fahrzeug in Serienausstattung und sind
+
+                                  ausschließlich als Richtwerte zu Vergleichszwecken zu verstehen, die tatsächliche Werte unter Alltagsbedingungen nicht abbilden können. Bitte beachten Sie, dass sich die angegebenen Werte aufgrund unterschiedlicher Spezifikationen oder Sonderausstattungen unterscheiden bzw.
+
+                                  erhöhen können. Kraftstoffverbrauch und CO2-Emissionen im tatsächlichen Fahrbetrieb sind von zahlreichen Faktoren abhängig, wie etwa dem persönlichen Fahrstil, der Bereifung, den Wetter- und Straßenbedingungen, der Streckenbeschaffenheit sowie der Verwendung des Fahrzeugs, der
+
+                                  gewählten Sonderausstattung sowie der Beladung des Fahrzeugs.
+
+                                  Alle Werte beziehen sich auf das EU-Basismodell mit serienmäßiger Ausstattung. Zusätzliche Ausstattungen können das Leergewicht und in manchen Fällen auch die zulässigen Achslasten sowie das zulässige Gesamtgewicht erhöhen bzw. die zulässige Anhängelast reduzieren. Für
+
+                                  Anhänger mit einer geringen Fahrstabilität und Wohnanhänger wird für Geschwindigkeiten über 80 km/h die Verwendung eines Stabilisators dringend empfohlen.
+
+                                  Maximal mögliche Ladeleistung:
+
+                                  Ganz allgemein beeinflussen die Umgebungs- und Batterietemperaturen sowie der Ladezustand der Batterie (SOC, State of Charge) die maximal mögliche Ladeleistung. Die angegebene maximale Ladeleistung wurde bei Temperaturen über 20°C und einem niedrigen Ladezustand der Batterie
+
+                                  (SOC, State of Charge) bis zu 20 Prozent ermittelt („Rahmenbedingungen“) und nimmt mit fortschreitendem Ladezustand der Batterie, aber auch bei Temperaturen unter 20°C stark ab. Außerhalb der Rahmenbedingungen wird die Ladeleistung von der genannten Angabe abweichen. Zudem
+
+                                  können sich Ladestationen auch bei gleicher kW-Leistung in ihrem Ladeverhalten unterscheiden und hat auch der maximale Ladestrom der Ladestation einen Einfluss auf die fließende Energiemenge und damit die maximal mögliche Ladeleistung. (DC: Direct Current = Gleichstrom; AC:
+
+                                  Alternating Current = Wechselstrom)
+
+                                  Ladedauer / Ladezeiten:
+
+                                  Die angegeben Ladezeiten sind lediglich als Richtwerte zu verstehen und können von verschiedenen Faktoren nachteilig beeinflusst werden, wie etwa von Stromschwankungen im Netz bzw an der Ladesäule, den technischen Zustand der Ladesäule und der verwendeten Ladekabel sowie den
+
+                                  Temperatur- und Wetterverhältnissen.
+
+OPEL  CORSA  Preisliste  MYK0-04  01.12.2026.xlsx / Technische Daten Electric                                                       22
+                                                             ABMESSUNGEN
+
+Wagenabmessungen in mm                                                        Corsa                               GSE
+
+Länge                                                                         4.061                               4.082
+
+Breite inkl./exkl. Außenspiegel                                               1.960 / 1.765                       1.960 / 1.773
+
+Höhe (bei Leergewicht)                                                        1.435                               1.426
+
+Radstand                                                                      2.538                               2.557
+
+Spurweite, vorn/hinten                                                        1.501 / 1.500                       1.548 / 1.504
+
+Wendekreis in m
+
+Wand zu Wand                                                                  10,74
+
+Gepäckraumabmessungen in mm
+
+Breite am Radeinbau                                                                                        969
+
+Länge am Boden bis Rücksitzlehne                                                                           674
+
+Länge am Boden bei vorgeklappter Rücksitzlehne                                                             1.553
+
+Höhe Ladekante                                                                                             682
+
+Höhe bis unter Hutablage                                                                                   536
+
+Höhe bei geöffneter Heckklappe                                                                             1.993
+
+Gepäckrauminhalt in l nach ISO 3832
+
+nur Gepäckraum bis Gepäckraumabdeckung                                        Corsa: 309 - 1.081                  267 - 1.042
+
+nur Gepäckraum bis Gepäckraumabdeckung                                        Corsa Electric: 267 - 1.042
+
+Kraftstoff-Füllmenge in l
+
+Kraftstoff-Füllmenge in l                                                     44
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Abmessungen               23
+                                                                                                                                                                            REIFEN
+
+Reifen 195/55 R16 91H XL                                                       Reifen 205/45 R17                  88H XL                                                    195/55 R16 91H XL ALE                     215/40 R18 89Y XL (GSE)  215/40 R18 89Y XL (GSE Eco tire)
+
+Im November 2012 trat die EU-Verordnung Nr. 1222/2009   in Kraft, mit der die  Kennzeichnung von Reifen in Bezug  auf drei ausgewählte  Kriterien  -  Kraftstoffeffizienz,  Nasshaftung und externes Rollgeräusch  -
+
+vorgeschrieben ist. Mehr Informationen auf www.vroe.at  oder www.opel.at
+
+OPEL CORSA Preisliste MYK0-04 01.12.2026.xlsx / Reifen                                                                                                                      24
+

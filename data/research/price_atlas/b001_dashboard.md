@@ -7,21 +7,21 @@ Publication gate: fail-closed; all ROSETTA observations remain research records.
 |---|---:|---:|---:|---:|---:|
 | Canonical configurations | 475 | 475 | 100.0% | 100.0% | 475 |
 | Vehicle-market pairs | 707 | 707 | 100.0% | 100.0% | 707 |
-| Verified current local prices (AT) | 166 | 166 | 34.9% | 34.9% | 475 |
+| Verified current local prices (AT) | 171 | 171 | 36.0% | 36.0% | 475 |
 | Verified historical prices (AT) | 6 | 6 | 1.3% | 1.3% | 475 |
-| Accepted BDP estimates (AT) | 28 | 28 | 5.9% | 5.9% | 475 |
-| Missing prices (AT) | 103 | 103 | 21.7% | 21.7% | 475 |
+| Accepted BDP estimates (AT) | 29 | 29 | 6.1% | 6.1% | 475 |
+| Missing prices (AT) | 98 | 98 | 20.6% | 20.6% | 475 |
 | Ambiguous identities (AT pairs) | 8 | 8 | 1.7% | 1.7% | 475 |
 | Rejected observations | 16 | 16 | 2.3% | 2.3% | 707 |
 | Unresolved source conflicts (AT) | 6 | 6 | 1.3% | 1.3% | 475 |
-| Calculation-ready configurations | 77 | 77 | 16.2% | 16.2% | 475 |
+| Calculation-ready configurations | 81 | 81 | 17.1% | 17.1% | 475 |
 | Publication-authorized configurations | 0 | 0 | 0.0% | 0.0% | 475 |
 
 ## By country (AT primary market plus existing observation markets)
 
 | Market | Pairs | Verified current local | Incomplete | Stale | Historical | BDP ref | Missing | Ambiguous | Conflicts |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| AT | 475 | 166 | 154 | 4 | 6 | 28 | 103 | 8 | 6 |
+| AT | 475 | 171 | 153 | 4 | 6 | 29 | 98 | 8 | 6 |
 | DE | 223 | 59 | 118 | 5 | 20 | 0 | 10 | 4 | 7 |
 | NL | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
 | NO | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
@@ -34,7 +34,7 @@ Publication gate: fail-closed; all ROSETTA observations remain research records.
 | Abarth | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Alfa Romeo | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Alpine | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Audi | 9 | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| Audi | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | BMW | 23 | 17 | 3 | 0 | 0 | 0 | 2 | 0 | 1 |
 | BYD | 16 | 11 | 1 | 1 | 0 | 2 | 0 | 0 | 1 |
 | Citroen | 17 | 11 | 5 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -43,8 +43,8 @@ Publication gate: fail-closed; all ROSETTA observations remain research records.
 | Dacia | 3 | 0 | 2 | 0 | 1 | 0 | 0 | 0 | 0 |
 | Dongfeng | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | EXEED | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| Fiat | 14 | 9 | 4 | 0 | 0 | 0 | 1 | 0 | 0 |
-| Ford | 24 | 7 | 9 | 0 | 0 | 6 | 2 | 0 | 0 |
+| Fiat | 14 | 10 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Ford | 24 | 7 | 9 | 0 | 0 | 7 | 1 | 0 | 0 |
 | Forthing | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 | Hyundai | 8 | 2 | 2 | 0 | 0 | 3 | 1 | 0 | 0 |
 | JAECOO | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -52,14 +52,14 @@ Publication gate: fail-closed; all ROSETTA observations remain research records.
 | KGM | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 | Kia | 14 | 2 | 6 | 0 | 0 | 3 | 3 | 0 | 0 |
 | Lancia | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
-| Leapmotor | 9 | 3 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| Leapmotor | 9 | 4 | 0 | 0 | 0 | 0 | 5 | 0 | 0 |
 | Lotus | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | MG | 6 | 4 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 | MINI | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Mercedes-Benz | 23 | 5 | 11 | 0 | 0 | 0 | 7 | 0 | 0 |
 | Nissan | 6 | 2 | 3 | 0 | 0 | 0 | 1 | 0 | 0 |
 | OMODA | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| Opel | 23 | 13 | 5 | 0 | 0 | 0 | 5 | 0 | 0 |
+| Opel | 23 | 15 | 4 | 0 | 0 | 0 | 4 | 0 | 0 |
 | Peugeot | 19 | 2 | 12 | 0 | 0 | 1 | 4 | 0 | 0 |
 | Polestar | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Porsche | 13 | 8 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |

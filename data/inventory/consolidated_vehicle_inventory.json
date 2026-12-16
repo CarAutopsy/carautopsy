@@ -9182,7 +9182,42 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "observation_id": "pa-c7d7199f4a19b172bb2e3d37",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 78064,
+          "price_value_decimal": "78064",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-11-17",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002C:audi-a6-avant-etron-at-2026-11-17:a6-avant-e-tron-performance-automatik-270-367-728-0-0-65-053-00-78-064-00",
+          "source_ids": [
+            "PRICE-ATLAS:B002C:audi-a6-avant-etron-at-2026-11-17:a6-avant-e-tron-performance-automatik-270-367-728-0-0-65-053-00-78-064-00"
+          ],
+          "source_url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/1772e586-58c6-47af-91da-0a6ad4d707e1.pdf",
+          "source_market": "AT",
+          "source_document_title": "Audi A6 Avant e-tron Preisliste",
+          "source_publisher": "Audi Austria (Porsche Austria Ges.m.b.H.)",
+          "source_publication_date": "2026-11-17",
+          "source_effective_date": "2026-11-17",
+          "retrieved_at": "2026-12-16T00:00:00+01:00",
+          "source_page": 16,
+          "source_section": "AUDI A6 AVANT E-TRON MOTORISIERUNG",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise (Bruttopreise inkl. NoVA, 20% MwSt. sowie allfällige Zu- und Abschläge gemäß § 6 NoVAG); keine bedingten Finanzierungs- oder Leasingprämien; Stand 17.11.2026.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "0d3e5c27a13c452588cadf07e7352a5623d4dba758a800860fec680fd4d9de7a",
+          "source_artifact_path": "data/research/price_atlas/artifacts/audi_a6_avant_etron_at_2026-11-17.pdf",
+          "variant_exact": "A6 Avant e-tron performance Automatik 270 (367) 728,0 0 65.053,00 78.064,00",
+          "publication_authorized": false,
+          "rights_status": "research_only"
+        }
+      ],
       "provenance": [
         "138:FIRST100-QWEN-A-AUDI-A6-AVANT-ETRON-PERF-RW"
       ],
@@ -66468,6 +66503,40 @@
           "source_ids": [
             "NEXUS #148"
           ]
+        },
+        {
+          "observation_id": "pa-e39ffa24bccc5fb39b5e0bfe",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37900,
+          "price_value_decimal": "37900",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-12-01",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002C:fiat-600-at-2026-12-01:600-elektro-la-prima-code-365s2e3000-115-156-kw-ps-54-kwh-bruttopreis-37-900",
+          "source_ids": [
+            "PRICE-ATLAS:B002C:fiat-600-at-2026-12-01:600-elektro-la-prima-code-365s2e3000-115-156-kw-ps-54-kwh-bruttopreis-37-900"
+          ],
+          "source_url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+          "source_market": "AT",
+          "source_document_title": "FIAT 600 Preise, Ausstattungen, technische Daten",
+          "source_publisher": "Fiat Austria / Stellantis Austria GmbH",
+          "source_publication_date": "2026-12-01",
+          "source_effective_date": "2026-12-01",
+          "retrieved_at": "2026-12-15T23:36:00+01:00",
+          "source_page": 3,
+          "source_section": "FAHRZEUGPREISE 600 Elektro",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA (0%), 20% MwSt. und Frachtkosten; Listenpreis brutto; Aktionspreise ausgeschlossen; Datenstand 01.12.2026.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "c01da4f99231e07a5a71170b37a8cfa5c9e504f1639fe2d253ca465e09c242ee",
+          "source_artifact_path": "data/research/price_atlas/artifacts/fiat_600_at_2026-12-01.pdf",
+          "variant_exact": "600 Elektro LA PRIMA (Code 365S2E3000; 115/156 kW/PS; 54 kWh; Bruttopreis 37.900)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -73251,6 +73320,25 @@
           "note": "R-INT-033: AT gross ab price 41,200.00 EUR - the model's lowest known AT list price (ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev) applied as the ab tier; needs_research=true; R-INT-046 relabel: model-level starting price (ab_model), not a trim price",
           "kind": "list_price_observation",
           "confidence": "secondary"
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39900.0,
+          "price_basis": "bdp",
+          "price_date": "2026-11-20",
+          "vat_status": "brutto (inkl. 19% MwSt., Deutschland)",
+          "source_market": "DE",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R-INT-045",
+          "source_ids": [
+            "R-INT-045"
+          ],
+          "provenance": "bdp:R-INT-045:https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "note": "R-INT-045 best deterministic price (owner decision 2026-12-15): no live AT list/ab price for MY27.75 Style Standard Range 58 kWh, so the closest-market (DE) list price is the AT reference; needs_research",
+          "kind": "list_price_observation",
+          "confidence": "bdp",
+          "needs_research": true
         }
       ],
       "provenance": [
@@ -107283,7 +107371,42 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "observation_id": "pa-db96b425979c65a727c61d6f",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42490,
+          "price_value_decimal": "42490",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-12",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002C:leapmotor-c10-at-2026-12:c10-design-pro-69-9-kwh-listenpreis-brutto-42-490-00-aktionspreis-39-990-00-ausgeschlossen",
+          "source_ids": [
+            "PRICE-ATLAS:B002C:leapmotor-c10-at-2026-12:c10-design-pro-69-9-kwh-listenpreis-brutto-42-490-00-aktionspreis-39-990-00-ausgeschlossen"
+          ],
+          "source_url": "https://www.leapmotor.net/docs/default-source/c10---documents/pl_c10_01-12-2026.pdf",
+          "source_market": "AT",
+          "source_document_title": "Leapmotor C10 Preise, Ausstattung, technische Daten",
+          "source_publisher": "Leapmotor",
+          "source_publication_date": "2026-12",
+          "source_effective_date": "2026-12",
+          "retrieved_at": "2026-12-16T00:00:00+01:00",
+          "source_page": 1,
+          "source_section": "C10 BEV – MOTOREN UND MODELLPREISE",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_vat_20pct",
+          "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise in €; Listenpreis brutto; Aktionspreis ausgeschlossen; Stand 12/2026; Bruttospalte inkl. 20% USt.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "e73b7edd7d5537ecb19a9bbc6d95246ace568d229ec7c2248d3e752bec6833e2",
+          "source_artifact_path": "data/research/price_atlas/artifacts/leapmotor_c10_at_2026-12.pdf",
+          "variant_exact": "C10 Design Pro 69,9 kWh (Listenpreis brutto 42.490,00; Aktionspreis 39.990,00 ausgeschlossen)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
+        }
+      ],
       "provenance": [
         "195:NX-195-12"
       ],
@@ -148146,7 +148269,44 @@
           ],
           "note": "explicit list price before bonus",
           "kind": "list_price_observation",
-          "confidence": "secondary-official"
+          "confidence": "secondary-official",
+          "superseded_by": "pa-b2c37235caf4b1efb46b9ae6",
+          "superseded_reason": "Superseded by official Opel Austria price list MYK0-04 dated 2026-12-01 (42.270 EUR gross); prior 2026-08 secondary list price retained for audit.",
+          "superseded_at": "2026-12-16"
+        },
+        {
+          "observation_id": "pa-b2c37235caf4b1efb46b9ae6",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42270,
+          "price_value_decimal": "42270",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-12-01",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002C:opel-corsa-at-2026-12-01:corsa-electric-gse-207-kw-281-ps-54-kwh-bruttolistenpreis-42-270-00",
+          "source_ids": [
+            "PRICE-ATLAS:B002C:opel-corsa-at-2026-12-01:corsa-electric-gse-207-kw-281-ps-54-kwh-bruttolistenpreis-42-270-00"
+          ],
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+          "source_market": "AT",
+          "source_document_title": "Opel Corsa Preisliste (MYK0-04)",
+          "source_publisher": "Opel Austria GmbH",
+          "source_publication_date": "2026-12-01",
+          "source_effective_date": "2026-12-01",
+          "retrieved_at": "2026-12-16T00:00:00+01:00",
+          "source_page": 1,
+          "source_section": "OPEL CORSA MOTOREN UND MODELLPREISE",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA und 20% USt.; Stand 1. Dezember 2026; keine Aktionsprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "57ee1025822e82e1e027b259c0aadbca6c237507f2e9d16d7cf533fe7b763944",
+          "source_artifact_path": "data/research/price_atlas/artifacts/opel_corsa_at_2026-12-01.pdf",
+          "variant_exact": "Corsa Electric GSE 207 kW (281 PS) 54 kWh (Bruttolistenpreis 42.270,00)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
         }
       ],
       "provenance": [
@@ -152682,7 +152842,42 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "observation_id": "pa-a1fa07cfe182695fbb52dfab",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55260,
+          "price_value_decimal": "55260",
+          "source_price_precision": "source_stated_exact",
+          "price_date": "2026-12-01",
+          "price_basis": "uvp_gross_listenpreis",
+          "kind": "verified_local_list_price",
+          "confidence": "official",
+          "source_id": "PRICE-ATLAS:B002C:opel-grandland-at-2026-12-01:grandland-electric-170-kw-231-ps-97-kwh-gs-bruttolistenpreis-55-260-00",
+          "source_ids": [
+            "PRICE-ATLAS:B002C:opel-grandland-at-2026-12-01:grandland-electric-170-kw-231-ps-97-kwh-gs-bruttolistenpreis-55-260-00"
+          ],
+          "source_url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+          "source_market": "AT",
+          "source_document_title": "Opel Grandland Preisliste (MYD0-03)",
+          "source_publisher": "Opel Austria GmbH",
+          "source_publication_date": "2026-12-01",
+          "source_effective_date": "2026-12-01",
+          "retrieved_at": "2026-12-16T00:00:00+01:00",
+          "source_page": 1,
+          "source_section": "OPEL GRANDLAND MOTOREN UND MODELLPREISE",
+          "source_currency": "EUR",
+          "tax_treatment": "gross_incl_nova_and_vat",
+          "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA und 20% USt.; Stand 1. Dezember 2026; keine Aktionsprämien.",
+          "evidence_classification": "official_manufacturer_national_price_list",
+          "source_artifact_sha256": "69150ce49be0e7fb196a857af8b37bb93a0564ecbde4455418380a972b91ed38",
+          "source_artifact_path": "data/research/price_atlas/artifacts/opel_grandland_at_2026-12-01.pdf",
+          "variant_exact": "Grandland Electric 170 kW (231 PS) 97 kWh GS (Bruttolistenpreis 55.260,00)",
+          "publication_authorized": false,
+          "rights_status": "research_only"
+        }
+      ],
       "provenance": [
         "138:FIRST100-QWEN-B-OPEL-GRANDLAND-ELECTRIC-LR97-GS-RW"
       ],

@@ -19,7 +19,7 @@ import price_atlas as atlas  # noqa: E402
 
 PARENT_COMMIT = "c6f1927a468e245368443130b8cc7062b5b359c0"
 OUT = ROOT / "data" / "research" / "price_atlas" / "b008_coverage_transition_matrix.json"
-EVIDENCE = ROOT / "data" / "research" / "price_atlas" / "b002b_evidence.json"
+EVIDENCE = ROOT / "data" / "research" / "price_atlas" / "b002c_evidence.json"
 
 
 def git_show(path: str, commit: str = PARENT_COMMIT) -> bytes:
@@ -99,13 +99,14 @@ def main() -> int:
 
     b005 = json.loads((ROOT / "data/research/price_atlas/b005_integration_receipt.json").read_text(encoding="utf-8"))
     b007 = json.loads((ROOT / "data/research/price_atlas/b007_integration_receipt.json").read_text(encoding="utf-8"))
+    b010 = json.loads((ROOT / "data/research/price_atlas/b010_integration_receipt.json").read_text(encoding="utf-8"))
 
     result = {
         "schema_version": "price-atlas-transition-matrix-1",
         "operation": "OPERATION PRICE ATLAS",
         "parent_commit": PARENT_COMMIT,
         "previous_milestone_commit": "1771636303ae435ce3651a58ec7b9923f857c3be",
-        "current_batch": "B002-B",
+        "current_batch": "B002-C",
         "denominators": {
             "bev_configurations": after["summary"]["canonical_configurations"],
             "vehicle_market_pairs": after["summary"]["vehicle_market_pairs"],
@@ -142,6 +143,14 @@ def main() -> int:
                 "csv_sha256": b007["csv_sha256"],
                 "sqlite_sha256": b007["sqlite_sha256"],
             },
+            "B002-C": {
+                "added_observations": b010["added_observations"],
+                "before": category_vector(b010["coverage_before"]),
+                "after": category_vector(b010["coverage_after"]),
+                "inventory_sha256": b010["inventory_sha256"],
+                "csv_sha256": b010["csv_sha256"],
+                "sqlite_sha256": b010["sqlite_sha256"],
+            },
         },
         "reconciliation": {
             "bev_configurations_vs_active_identities": {
@@ -174,16 +183,17 @@ def main() -> int:
                     "explanation": "17 observations fill incomplete AT list prices with hash-verified official Austrian documents. The Citroen C4 MAX observation (41,265) exposes the prior 39,265 observation as the PLUS row and therefore stays fail-closed as SOURCE_CONFLICT. Net AT verified moves 149->166 (+17) under the corrected classifier, or 147->166 (+19) against the published B002-A baseline (including the 2 recovered XPENG pairs).",
                 },
             },
-            "missing_at_prices_103": {
-                "explanation": "PRICE_MISSING remained exactly 103 because both B002-A and B002-B targeted configurations that already carried a local price observation (incomplete provenance/date or conflict). None of the 103 report any active local list-price candidate; resolving them requires new price evidence or authorized BDP references, not provenance correction. Existing accepted BDP references remain 28 and are reported separately.",
+            "missing_at_prices_98": {
+                "explanation": "B002-C recovered four of the 103 missing AT list prices with exact official rows: Audi A6 Avant e-tron performance (78.064), Fiat 600e LaPrima (37.900), Leapmotor C10 Design Pro (42.490) and Opel Grandland Electric Long Range 97 kWh GS (55.260). The fifth local observation, Opel Corsa GSE (42.270), resolved an incomplete/conflicting prior observation and is not a missing-price recovery. One authorized R-INT-045 BDP reference was added for the Ford Explorer MY27.75 Style Standard Range 58 kWh RWD (DE 39.900 gross). PRICE_MISSING therefore moves 103->98 and accepted BDP references move 28->29. The remaining 98 require new exact local evidence or authorized BDP references.",
             },
             "incomplete_174_relationship": {
                 "published_after_B002A": 174,
                 "after_B002B": 154,
+                "after_B002C": 153,
                 "baseline_equation": "147 verified + 174 incomplete + 4 stale + 6 historical + 28 BDP + 103 missing + 8 ambiguous + 5 conflict = 475",
-                "current_equation": "166 verified + 154 incomplete + 4 stale + 6 historical + 28 BDP + 103 missing + 8 ambiguous + 6 conflict = 475",
+                "current_equation": "171 verified + 153 incomplete + 4 stale + 6 historical + 29 BDP + 98 missing + 8 ambiguous + 6 conflict = 475",
                 "missing_fields_after": {str(k): v for k, v in missing_fields_after.items()},
-                "explanation": "The 174 incomplete-provenance pairs were the local-price rows with sufficient value but missing/unparseable date or publishable provenance, mutually exclusive from the other seven categories. B002-B transitions 17 of them to verified and 1 to conflict; the corrected tie-break also reclassifies 2 XPENG pairs from B002-A evidence, giving 154 incomplete in the current ledger.",
+                "explanation": "The 174 incomplete-provenance pairs were the local-price rows with sufficient value but missing/unparseable date or publishable provenance, mutually exclusive from the other seven categories. B002-B transitioned 17 of them to verified and 1 to conflict; B002-C resolved the Opel Corsa GSE incomplete/conflict pair with the official 2026-12-01 price, giving 153 incomplete in the current ledger.",
                 "residual": sum(after_counts.values()) - after["summary"]["canonical_configurations"],
             },
             "four_record_discrepancy": {

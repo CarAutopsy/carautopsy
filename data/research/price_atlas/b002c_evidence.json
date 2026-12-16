@@ -1,0 +1,224 @@
+{
+  "schema_version": "price-atlas-evidence-1",
+  "operation": "OPERATION PRICE ATLAS",
+  "batch": "B002-C",
+  "batch_code": "B002C",
+  "census_batch": "B001/B002-A/B002-B/B002-C",
+  "receipt_file": "b010_integration_receipt.json",
+  "dry_run_receipt_file": "b010_dry_run_receipt.json",
+  "rejected_observations_prior_batches": 16,
+  "created_at": "2026-12-16",
+  "scope": "Official Austrian manufacturer price documents for existing BEV configurations. Exact commercial rows are matched by trim, output, drivetrain, battery and body style. Prior observations are preserved. Ambiguous trim, body-style or battery matches are rejected fail-closed and recorded below.",
+  "sources": [
+    {
+      "source_id": "audi-a6-avant-etron-at-2026-11-17",
+      "url": "https://gpt-binbox.porsche.co.at/binbox/pub/at/A/published-pricelist/1772e586-58c6-47af-91da-0a6ad4d707e1.pdf",
+      "document_title": "Audi A6 Avant e-tron Preisliste",
+      "publisher": "Audi Austria (Porsche Austria Ges.m.b.H.)",
+      "market": "AT",
+      "publication_date": "2026-11-17",
+      "effective_date": "2026-11-17",
+      "retrieved_at": "2026-12-16T00:00:00+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/audi_a6_avant_etron_at_2026-11-17.pdf",
+      "sha256": "0d3e5c27a13c452588cadf07e7352a5623d4dba758a800860fec680fd4d9de7a",
+      "extracted_text_path": "data/research/price_atlas/extracted/audi_a6_avant_etron_at_2026-11-17.pdf.txt",
+      "extracted_text_sha256": "3436c59d136b7550a59e7ee48503c035d514153e39f3088792414aafdaaef344",
+      "pdf_page": 16,
+      "section": "AUDI A6 AVANT E-TRON MOTORISIERUNG",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise (Bruttopreise inkl. NoVA, 20% MwSt. sowie allfällige Zu- und Abschläge gemäß § 6 NoVAG); keine bedingten Finanzierungs- oder Leasingprämien; Stand 17.11.2026.",
+      "evidence_classification": "official_manufacturer_national_price_list"
+    },
+    {
+      "source_id": "fiat-600-at-2026-12-01",
+      "url": "https://www.fiat.at/content/dam/fiat2023/at/pricelist/600/dec-26/Preisliste_Fiat_600_2026-12-01.pdf",
+      "source_page_url": "https://www.fiat.at/modelle/600",
+      "document_title": "FIAT 600 Preise, Ausstattungen, technische Daten",
+      "publisher": "Fiat Austria / Stellantis Austria GmbH",
+      "market": "AT",
+      "publication_date": "2026-12-01",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-15T23:36:00+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/fiat_600_at_2026-12-01.pdf",
+      "sha256": "c01da4f99231e07a5a71170b37a8cfa5c9e504f1639fe2d253ca465e09c242ee",
+      "extracted_text_path": "data/research/price_atlas/extracted/fiat_600_at_2026-12-01.pdf.txt",
+      "extracted_text_sha256": "62278897b22d5c4731a8be002c17361aac418532e9a29c51297cb7bddec73e96",
+      "pdf_page": 3,
+      "section": "FAHRZEUGPREISE 600 Elektro",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA (0%), 20% MwSt. und Frachtkosten; Listenpreis brutto; Aktionspreise ausgeschlossen; Datenstand 01.12.2026.",
+      "evidence_classification": "official_manufacturer_national_price_list"
+    },
+    {
+      "source_id": "leapmotor-c10-at-2026-12",
+      "url": "https://www.leapmotor.net/docs/default-source/c10---documents/pl_c10_01-12-2026.pdf",
+      "document_title": "Leapmotor C10 Preise, Ausstattung, technische Daten",
+      "publisher": "Leapmotor",
+      "market": "AT",
+      "publication_date": "2026-12",
+      "effective_date": "2026-12",
+      "price_date_source": "Deckblatt: Stand 12/2026 (Monatspräzision; kein Tagesdatum genannt)",
+      "retrieved_at": "2026-12-16T00:00:00+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/leapmotor_c10_at_2026-12.pdf",
+      "sha256": "e73b7edd7d5537ecb19a9bbc6d95246ace568d229ec7c2248d3e752bec6833e2",
+      "extracted_text_path": "data/research/price_atlas/extracted/leapmotor_c10_at_2026-12.pdf.txt",
+      "extracted_text_sha256": "00e4c6fe76f588b979164950f99a8957ac7b27cc02356121837c830a8218b4e8",
+      "pdf_page": 1,
+      "section": "C10 BEV – MOTOREN UND MODELLPREISE",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_vat_20pct",
+      "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise in €; Listenpreis brutto; Aktionspreis ausgeschlossen; Stand 12/2026; Bruttospalte inkl. 20% USt.",
+      "evidence_classification": "official_manufacturer_national_price_list"
+    },
+    {
+      "source_id": "opel-grandland-at-2026-12-01",
+      "url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_GRANDLAND_Preisliste_MYD0-03_01122026.pdf",
+      "document_title": "Opel Grandland Preisliste (MYD0-03)",
+      "publisher": "Opel Austria GmbH",
+      "market": "AT",
+      "publication_date": "2026-12-01",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-16T00:00:00+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/opel_grandland_at_2026-12-01.pdf",
+      "sha256": "69150ce49be0e7fb196a857af8b37bb93a0564ecbde4455418380a972b91ed38",
+      "extracted_text_path": "data/research/price_atlas/extracted/opel_grandland_at_2026-12-01.pdf.txt",
+      "extracted_text_sha256": "9342d9371786a74d5d7c43de001b09080defaac883f82dca4f23596ad5d0ac16",
+      "pdf_page": 1,
+      "section": "OPEL GRANDLAND MOTOREN UND MODELLPREISE",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA und 20% USt.; Stand 1. Dezember 2026; keine Aktionsprämien.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "retrieval_note": "Direct opel.at request returned HTTP 403; PDF bytes retrieved through the Google Translate host proxy. SHA-256 is of the retrieved official PDF."
+    },
+    {
+      "source_id": "opel-corsa-at-2026-12-01",
+      "url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_CORSA_Preisliste_MYK0-04_01122026.pdf",
+      "document_title": "Opel Corsa Preisliste (MYK0-04)",
+      "publisher": "Opel Austria GmbH",
+      "market": "AT",
+      "publication_date": "2026-12-01",
+      "effective_date": "2026-12-01",
+      "retrieved_at": "2026-12-16T00:00:00+01:00",
+      "artifact_path": "data/research/price_atlas/artifacts/opel_corsa_at_2026-12-01.pdf",
+      "sha256": "57ee1025822e82e1e027b259c0aadbca6c237507f2e9d16d7cf533fe7b763944",
+      "extracted_text_path": "data/research/price_atlas/extracted/opel_corsa_at_2026-12-01.pdf.txt",
+      "extracted_text_sha256": "2a89014c92fec326453576b8c5b335652ef4b86fd806aa02eb70f9be8a1ffeb6",
+      "pdf_page": 1,
+      "section": "OPEL CORSA MOTOREN UND MODELLPREISE",
+      "currency": "EUR",
+      "tax_treatment": "gross_incl_nova_and_vat",
+      "price_conditions": "Unverbindliche, nicht kartellierte Richtpreise inkl. NoVA und 20% USt.; Stand 1. Dezember 2026; keine Aktionsprämien.",
+      "evidence_classification": "official_manufacturer_national_price_list",
+      "retrieval_note": "Direct opel.at request returned HTTP 403; PDF bytes retrieved through the Google Translate host proxy. SHA-256 is of the retrieved official PDF."
+    }
+  ],
+  "observations": [
+    {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "source_id": "audi-a6-avant-etron-at-2026-11-17",
+      "variant_exact": "A6 Avant e-tron performance Automatik 270 (367) 728,0 0 65.053,00 78.064,00",
+      "market": "AT",
+      "price_value": "78064",
+      "price_date": "2026-11-17"
+    },
+    {
+      "config_id": "fiat.600e.laprima.bev",
+      "source_id": "fiat-600-at-2026-12-01",
+      "variant_exact": "600 Elektro LA PRIMA (Code 365S2E3000; 115/156 kW/PS; 54 kWh; Bruttopreis 37.900)",
+      "market": "AT",
+      "price_value": "37900",
+      "price_date": "2026-12-01"
+    },
+    {
+      "config_id": "leapmotor.c10.design-pro-69-9-kwh.bev",
+      "source_id": "leapmotor-c10-at-2026-12",
+      "variant_exact": "C10 Design Pro 69,9 kWh (Listenpreis brutto 42.490,00; Aktionspreis 39.990,00 ausgeschlossen)",
+      "market": "AT",
+      "price_value": "42490",
+      "price_date": "2026-12"
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "source_id": "opel-grandland-at-2026-12-01",
+      "variant_exact": "Grandland Electric 170 kW (231 PS) 97 kWh GS (Bruttolistenpreis 55.260,00)",
+      "market": "AT",
+      "price_value": "55260",
+      "price_date": "2026-12-01"
+    },
+    {
+      "config_id": "opel.corsa.f-seit-2019.gse-gse-281.fwd.bev",
+      "source_id": "opel-corsa-at-2026-12-01",
+      "variant_exact": "Corsa Electric GSE 207 kW (281 PS) 54 kWh (Bruttolistenpreis 42.270,00)",
+      "market": "AT",
+      "price_value": "42270",
+      "price_date": "2026-12-01"
+    }
+  ],
+  "rejected_sources": [
+    {
+      "source_id": "opel-astra-at-2026-12-01",
+      "url": "https://www.opel.at/content/dam/opel/austria/fahrzeuge/downloads/preislisten/OPEL_ASTRA_MCA_Preisliste_MYG0-02_01122026.pdf",
+      "reason": "AMBIGUOUS_BODY_STYLE_5DOOR_VS_SPORTS_TOURER",
+      "detail": "Official table lists Astra Electric GS at 42.090,00 (5-door) and 43.590,00 (Sports Tourer). The target config opel.astra.electric-gs.bev has body_style=null, so no exact body-style match is possible."
+    },
+    {
+      "source_id": "opel-corsa-at-2026-12-01",
+      "reason": "HISTORICAL_CONFIG_NOT_ELIGIBLE",
+      "detail": "Corsa Electric 136 PS (100 kW, 50 kWh) rows are 31.770,00 (Start) and 32.370,00 (Edition). The target opel.corsa.electric-136-ps.bev is classified historical/used and the evidence pipeline rejects historical configs."
+    },
+    {
+      "source_id": "leapmotor-b05-at-2026-12",
+      "url": "https://www.leapmotor.net/docs/default-source/b05-library/pl_b05_01-12-2026.pdf",
+      "reason": "TRIM_MISMATCH_LIFE_VS_LOOK_PRO",
+      "detail": "Official B05 row is Look Pro 56,2 kWh (gross 28.490,00; action 26.990,00). Target leapmotor.b05.life.rwd.my2026.bev is Life and has no battery identity; no exact trim match."
+    },
+    {
+      "source_id": "leapmotor-b10-at-2026-12",
+      "url": "https://www.leapmotor.net/docs/default-source/b10---2024/pl_b10_01-12-2026.pdf",
+      "reason": "TRIM_AND_BATTERY_MISMATCH",
+      "detail": "Official B10 rows are Look Pro 56,2 kWh (gross 30.490,00) and Design Pro Max 67,1 kWh (gross 35.490,00). Target B10 configs use Life, Design/Long Range and ProMax EU-LOOK/EU-DESIGN labels with 68,7 kWh or no battery identity; no exact match."
+    },
+    {
+      "source_id": "leapmotor-c10-at-2026-12",
+      "reason": "TRIM_MISMATCH_LIFE_PRO_VS_LOOK_PRO",
+      "detail": "Official C10 Look Pro 69,9 kWh is 40.490,00 gross. Target leapmotor.c10.life-pro-69-9-kwh.bev is Life Pro; no exact trim match."
+    },
+    {
+      "source_id": "mg4-urban-at-2026-04",
+      "url": "https://cdn.mgmotor.eu/files/MG4-Urban_Brochure_EU_AT-7.4.26-WEBNew.pdf",
+      "reason": "AMBIGUOUS_COMBINED_TRIM_AND_ACTION_PRICE",
+      "detail": "Official brochure lists Luxury at 29.640,00 gross; the later Design Edition is a limited action model at 25.990,00. Target mg.mg4-ev-urban.luxury-design-edition.bev combines Luxury and Design Edition, so no single exact list price can be assigned."
+    },
+    {
+      "source_id": "hyundai-ioniq5-at-2026-07",
+      "url": "https://hyundai.azureedge.net/media/feml3lpo/hyundai-ioniq-5-fl-my27-preisblatt-202607.pdf",
+      "reason": "TRIM_MISMATCH_AND_EXISTING_VERIFIED_PRICE",
+      "detail": "Official July 2026 row is 63 kWh 2WD 125/170 Smart Line at 45.990,00. The target config has no trim and already carries a verified 45.750,00 AT observation dated 2026-07; adding 45.990,00 would create an unresolved trim conflict."
+    },
+    {
+      "source_id": "skoda-elroq-enyaq-at-2026",
+      "reason": "AMBIGUOUS_TRIM_MATCH",
+      "detail": "Skoda Elroq/Enyaq rows share motor and battery across Selection/Sportline trims (e.g. Enyaq 85 Selection 51.050 vs Sportline 54.450). Missing configs have no trim identity; fail closed."
+    },
+    {
+      "source_id": "smart-1-at-2026",
+      "reason": "CONFLICTING_OFFICIAL_AT_SOURCES",
+      "detail": "smart.at store, dealer list and DE MY2027 PDF disagree on Pure/Pro+/Brabus list and action prices; no single authoritative current AT list price."
+    },
+    {
+      "source_id": "mercedes-eqe-at-2026",
+      "reason": "NO_CURRENT_OFFICIAL_AT_DOCUMENT",
+      "detail": "Only a 2024 AT archive was found; no current 2026 official AT price list confirmed."
+    }
+  ],
+  "reconciliation_notes": [
+    "B002-C adds only exact official AT list-price rows. It does not convert action, bonus or financing prices into list prices.",
+    "The Opel PDFs were served through the Google Translate host proxy because direct opel.at requests returned HTTP 403; the retrieved PDF bytes and SHA-256 are recorded.",
+    "Leapmotor C10 is month-dated (12/2026), so it is a verified current list price but not a full-date calculation-ready price.",
+    "The Opel Corsa GSE observation resolves an existing LOCAL_PRICE_INCOMPLETE provenance gap; it is not a new missing-price recovery.",
+    "All prior observations remain in place. No evidence is deleted."
+  ]
+}

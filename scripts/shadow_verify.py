@@ -79,7 +79,7 @@ PIN = "edab39be54e2eb6d3b26ae64fddb82d298b1e362"
 # current owner-verified observation with official Renault provenance, B002-B duplicate
 # equal-price rows superseded; no config_id lost, Tesla baseline intact (26)). DB bytes
 # change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "fb35e2960f4a7164e0f2129bef841bde47290a217bde290190f7ba5478d2ec02"  # PRICE ATLAS B002-B
+INVENTORY = "1ac37500fafe299060cb25539d8234245bf2a95b729b84923e14fa0289e14064"  # PRICE ATLAS B002-C
 # Re-pinned 2026-12-14 for R-INT-040 (derived FWD, gap only, for the Fiat 600e aggregate BEV
 # row fiat.600.alle-trims-pop-icon-la-prima-sport-elettrica-54-kwh.bev, provenance
 # "derived:R-INT-040:fiat.600e siblings state FWD"; Duster Expression Mild Hybrid 140 (MY26)
@@ -124,7 +124,7 @@ INVENTORY = "fb35e2960f4a7164e0f2129bef841bde47290a217bde290190f7ba5478d2ec02"  
 # current owner-verified observation with official Renault provenance, B002-B duplicate
 # equal-price rows superseded; no config_id lost, Tesla baseline intact (26)). DB bytes
 # change on every consolidator run via ingestion_runs.run_id.
-INVENTORY = "fb35e2960f4a7164e0f2129bef841bde47290a217bde290190f7ba5478d2ec02"  # PRICE ATLAS B002-B
+INVENTORY = "1ac37500fafe299060cb25539d8234245bf2a95b729b84923e14fa0289e14064"  # PRICE ATLAS B002-C
 
 
 def get(url):
