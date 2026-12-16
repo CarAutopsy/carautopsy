@@ -1,0 +1,46 @@
+{
+  "schema_version": "dach007-readiness-projection-v1",
+  "as_of": "2026-12-16",
+  "base_head": "1ac20cab448a1264ebebc072a84779bc54ba02da",
+  "inventory_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98",
+  "strict": {
+    "at": 29,
+    "de": 12
+  },
+  "month_eligible": {
+    "at": 165,
+    "de": 12
+  },
+  "indicative": {
+    "at": 165,
+    "de": 12
+  },
+  "operating_only": {
+    "at": 29,
+    "de": 12
+  },
+  "blocked": {
+    "at": 251,
+    "de": 184
+  },
+  "counts": {
+    "records_total": 137,
+    "accepted_month_precision": 136,
+    "held_future_dated": 1,
+    "bdp_references": 29,
+    "price_conflicts": 13,
+    "xpeng_market_rows": 12,
+    "price_review_cases": 271,
+    "technical_tasks": 423,
+    "technical_configs": 240,
+    "de_availability_targets": 220,
+    "de_unassessed": 220
+  },
+  "reconciliation": {
+    "date_only": 93,
+    "mixed_and_future": 44,
+    "at_records": 90,
+    "de_records": 47,
+    "mini_hold": "ca.786af1606d79"
+  }
+}
