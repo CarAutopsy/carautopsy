@@ -555,44 +555,114 @@ def dashboard_markdown(before: dict[str, Any], after: dict[str, Any] | None = No
     return "\n".join(lines) + "\n"
 
 
-def _validate_evidence(evidence: dict[str, Any], inventory: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _observation_projection(config_id: str, obs: dict[str, Any]) -> dict[str, Any]:
+    """Map one inventory observation to the persisted market_observations schema."""
+    source_ids = obs.get("source_ids") or [obs.get("source_id")]
+    vat_status = obs.get("vat_status")
+    if vat_status is None:
+        vat_status = obs.get("tax_treatment")
+    return {
+        "config_id": config_id,
+        "market": obs.get("market"),
+        "price_value": Decimal(str(obs.get("price_value"))),
+        "currency": obs.get("currency"),
+        "price_basis": obs.get("price_basis") or None,
+        "price_date": obs.get("price_date") or None,
+        "vat_status": vat_status,
+        "source_ids_json": json.dumps(source_ids, ensure_ascii=False),
+        "source_market": obs.get("source_market") or None,
+    }
+
+
+def _decimal_key(value: Any) -> str:
+    return format(Decimal(str(value)).normalize(), "f")
+
+
+def _observation_key(projection: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        projection["config_id"],
+        projection["market"],
+        _decimal_key(projection["price_value"]),
+        projection["currency"],
+        projection["price_basis"],
+        projection["price_date"],
+        projection["source_ids_json"],
+    )
+
+
+def _iter_json_observations(inventory: dict[str, Any]):
+    for cfg in inventory.get("configurations") or []:
+        cid = cfg.get("config_id")
+        for obs in cfg.get("market_observations") or []:
+            if not obs.get("market"):
+                continue
+            yield cid, obs
+
+
+def _validate_evidence(evidence: dict[str, Any], inventory: dict[str, Any], *, root: Path | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    base = Path(root) if root is not None else ROOT
     sources = {s["source_id"]: s for s in evidence.get("sources") or []}
     by_id = {c["config_id"]: c for c in inventory.get("configurations") or []}
     batch_code = str(evidence.get("batch_code") or "B002A")
-    verified_sources = 0
     source_checks: list[dict[str, Any]] = []
+    artifact_presence: dict[str, dict[str, bool]] = {}
     for sid, source in sources.items():
         for required in ("url", "document_title", "publisher", "market", "publication_date",
                          "effective_date", "retrieved_at", "artifact_path", "sha256", "pdf_page",
                          "currency", "tax_treatment", "price_conditions", "evidence_classification"):
             if not source.get(required):
                 raise ValueError(f"source {sid} missing required field {required}")
-        path = ROOT / source["artifact_path"]
-        artifact_verified = False
-        if path.exists():
-            actual = sha256_bytes(path.read_bytes())
+        pdf_path = base / source["artifact_path"]
+        pdf_exists = pdf_path.is_file()
+        extracted_rel = source.get("extracted_text_path")
+        extraction_declared = bool(extracted_rel or source.get("extracted_text_sha256"))
+        extracted_path = base / extracted_rel if extracted_rel else None
+        extracted_exists = bool(extracted_path and extracted_path.is_file())
+        pdf_only = source.get("pdf_only_evidence") is True or source.get("evidence_contract") == "pdf_only"
+        if pdf_only and extraction_declared:
+            raise ValueError(f"source {sid}: pdf_only evidence contract declares extracted_text")
+        if not pdf_exists and not extracted_exists:
+            raise ValueError(f"source {sid}: both original_pdf and extracted_text unavailable")
+        if pdf_only and not pdf_exists:
+            raise ValueError(f"source {sid}: original_pdf missing for pdf_only evidence contract")
+        if pdf_exists:
+            actual = sha256_bytes(pdf_path.read_bytes())
             if actual != source["sha256"]:
-                raise ValueError(f"artifact SHA-256 mismatch for {sid}: {actual} != {source['sha256']}")
-            artifact_verified = True
-        if not artifact_verified:
-            extracted = source.get("extracted_text_path")
-            extracted_path = ROOT / extracted if extracted else None
-            if not extracted_path or not extracted_path.exists():
-                raise ValueError(f"source artifact and extracted text missing for {sid}")
+                raise ValueError(f"source {sid}: original_pdf SHA-256 mismatch: {actual} != {source['sha256']}")
+        if extracted_exists:
+            if not source.get("extracted_text_sha256"):
+                raise ValueError(f"source {sid}: extracted_text_sha256 missing for declared extracted_text")
             actual_text = sha256_bytes(extracted_path.read_bytes())
             if actual_text != source.get("extracted_text_sha256"):
-                raise ValueError(f"extracted text SHA-256 mismatch for {sid}")
+                raise ValueError(f"source {sid}: extracted_text SHA-256 mismatch: {actual_text} != {source['extracted_text_sha256']}")
+        else:
+            if pdf_exists and not pdf_only:
+                if extraction_declared:
+                    raise ValueError(f"source {sid}: required extracted_text missing for declared required extraction")
+                raise ValueError(f"source {sid}: required extracted_text missing and no permitted pdf_only contract is declared")
+        if pdf_exists and extracted_exists:
+            verification = "source_artifact+extracted_text"
+        elif pdf_exists:
+            verification = "source_artifact"
+        else:
+            verification = "extracted_text"
         if source["currency"] != "EUR" or source["market"] != "AT":
             raise ValueError(f"source {sid} is outside the accepted EUR/AT batch scope")
         if not str(source["evidence_classification"]).startswith("official_"):
             raise ValueError(f"source {sid} is not official manufacturer evidence")
-        verified_sources += 1
+        artifact_presence[sid] = {"pdf": pdf_exists, "extracted": extracted_exists}
         source_checks.append({
             "source_id": sid,
             "verified": True,
             "sha256": source["sha256"],
-            "verification": "source_artifact" if artifact_verified else "extracted_text",
+            "verification": verification,
+            "original_artifact_available": pdf_exists,
             "extracted_text_sha256": source.get("extracted_text_sha256"),
+            "extracted_text_verified": extracted_exists,
+            "artifact_availability": (
+                "original_pdf_and_extracted_text" if pdf_exists and extracted_exists
+                else ("original_pdf_only" if pdf_exists else "extracted_text_only")
+            ),
         })
 
     accepted: list[dict[str, Any]] = []
@@ -660,6 +730,9 @@ def _validate_evidence(evidence: dict[str, Any], inventory: dict[str, Any]) -> t
             "evidence_classification": source["evidence_classification"],
             "source_artifact_sha256": source["sha256"],
             "source_artifact_path": source["artifact_path"],
+            "source_artifact_available": artifact_presence.get(sid, {}).get("pdf", False),
+            "source_extracted_text_sha256": source.get("extracted_text_sha256"),
+            "source_extracted_text_available": artifact_presence.get(sid, {}).get("extracted", False),
             "variant_exact": row.get("variant_exact"),
             "publication_authorized": False,
             "rights_status": "research_only",
@@ -673,9 +746,10 @@ def apply_evidence(
     evidence: dict[str, Any],
     *,
     dry_run: bool = True,
+    root: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate evidence and append accepted observations; idempotent and fail-closed."""
-    accepted, source_checks = _validate_evidence(evidence, inventory)
+    """Validate evidence and append accepted observations in memory; pure and fail-closed."""
+    accepted, source_checks = _validate_evidence(evidence, inventory, root=root)
     working = copy.deepcopy(inventory)
     by_id = {c["config_id"]: c for c in working.get("configurations") or []}
     added: list[dict[str, Any]] = []
@@ -706,7 +780,7 @@ def apply_evidence(
         added.append({"config_id": item["config_id"], "observation_id": new["observation_id"],
                       "source_id": new["source_id"], "variant_exact": item["variant_exact"],
                       "price_value": new["price_value_decimal"], "price_date": new["price_date"]})
-    result = {
+    return {
         "dry_run": dry_run,
         "sources_verified": len(source_checks),
         "source_checks": source_checks,
@@ -717,41 +791,232 @@ def apply_evidence(
         "duplicates": duplicates,
         "inventory": working,
     }
-    if not dry_run and added:
-        for item in added:
-            sync_inventory_db(item, next(
-                o for o in by_id[item["config_id"]]["market_observations"]
-                if o.get("observation_id") == item["observation_id"]
-            ))
-    return result
 
 
-def sync_inventory_db(item: dict[str, Any], obs: dict[str, Any], db_path: Path = INVENTORY_DB) -> bool:
-    """Mirror a new observation into the existing tracked research SQLite schema."""
+def _find_db_matches(conn: sqlite3.Connection, projection: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        "SELECT id, market, price_value, currency, price_basis, price_date, vat_status, "
+        "source_ids_json, source_market FROM market_observations "
+        "WHERE config_id=? AND market=? AND currency=? AND source_ids_json=?",
+        (projection["config_id"], projection["market"], projection["currency"], projection["source_ids_json"]),
+    ).fetchall()
+    cols = ("id", "market", "price_value", "currency", "price_basis", "price_date",
+            "vat_status", "source_ids_json", "source_market")
+    matches = []
+    for row in rows:
+        rec = dict(zip(cols, row))
+        if (rec["price_basis"] or None) != projection["price_basis"]:
+            continue
+        if (rec["price_date"] or None) != projection["price_date"]:
+            continue
+        if _decimal_key(rec["price_value"]) != _decimal_key(projection["price_value"]):
+            continue
+        matches.append(rec)
+    return matches
+
+
+def _sync_one(conn: sqlite3.Connection, projection: dict[str, Any]) -> tuple[str, Any]:
+    matches = _find_db_matches(conn, projection)
+    if len(matches) > 1:
+        return "ambiguous", [m["id"] for m in matches]
+    if len(matches) == 1:
+        row = matches[0]
+        diffs: dict[str, Any] = {}
+        if row["vat_status"] != projection["vat_status"]:
+            diffs["vat_status"] = projection["vat_status"]
+        if row["source_market"] != projection["source_market"]:
+            diffs["source_market"] = projection["source_market"]
+        if not diffs:
+            return "unchanged", row["id"]
+        assignments = ", ".join(f"{column}=?" for column in diffs)
+        conn.execute(
+            f"UPDATE market_observations SET {assignments} WHERE id=?",
+            (*diffs.values(), row["id"]),
+        )
+        return "updated", row["id"]
+    cur = conn.execute(
+        "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, "
+        "price_date, vat_status, source_ids_json, source_market) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            projection["config_id"], projection["market"], float(projection["price_value"]),
+            projection["currency"], projection["price_basis"], projection["price_date"],
+            projection["vat_status"], projection["source_ids_json"], projection["source_market"],
+        ),
+    )
+    return "inserted", cur.lastrowid
+
+
+def sync_inventory_db(
+    item: dict[str, Any],
+    obs: dict[str, Any],
+    db_path: Path = INVENTORY_DB,
+    *,
+    conn: sqlite3.Connection | None = None,
+) -> bool:
+    """Idempotently insert or reconcile one observation in market_observations.
+
+    Existing rows are matched uniquely by the persisted observation key. Only
+    individually matched rows are updated (vat_status/source_market); collisions
+    (multiple matching rows) are left untouched and return False.
+    """
+    projection = _observation_projection(item["config_id"], obs)
+    if conn is not None:
+        status, _ = _sync_one(conn, projection)
+        return status in ("inserted", "updated")
     if not Path(db_path).exists():
         return False
+    own = sqlite3.connect(str(db_path))
+    try:
+        own.execute("PRAGMA foreign_keys = ON")
+        status, _ = _sync_one(own, projection)
+        if status in ("inserted", "updated"):
+            own.commit()
+        return status in ("inserted", "updated")
+    finally:
+        own.close()
+
+
+def reconcile_sqlite(inventory: dict[str, Any], db_path: Path = INVENTORY_DB) -> dict[str, Any]:
+    """Reconcile all inventory observations to the existing research SQLite schema."""
+    stats = {"inserted": 0, "updated": 0, "unchanged": 0, "ambiguous": 0,
+             "ambiguous_collisions": [], "updated_fields": []}
+    if not Path(db_path).exists():
+        return stats
     conn = sqlite3.connect(str(db_path))
     try:
         conn.execute("PRAGMA foreign_keys = ON")
-        source_ids_json = json.dumps(obs.get("source_ids") or [obs.get("source_id")], ensure_ascii=False)
-        existing = conn.execute(
-            "SELECT 1 FROM market_observations WHERE config_id=? AND market=? AND price_value=? "
-            "AND currency=? AND price_basis=? AND price_date=? AND source_ids_json=?",
-            (item["config_id"], obs["market"], obs["price_value"], obs["currency"],
-             obs["price_basis"], obs["price_date"], source_ids_json),
-        ).fetchone()
-        if existing:
-            return False
-        conn.execute(
-            "INSERT INTO market_observations (config_id, market, price_value, currency, price_basis, "
-            "price_date, vat_status, source_ids_json, source_market) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (item["config_id"], obs["market"], obs["price_value"], obs["currency"], obs["price_basis"],
-             obs["price_date"], obs.get("tax_treatment"), source_ids_json, obs.get("source_market")),
-        )
+        conn.execute("BEGIN IMMEDIATE")
+        for cid, obs in _iter_json_observations(inventory):
+            projection = _observation_projection(cid, obs)
+            status, detail = _sync_one(conn, projection)
+            stats[status] += 1
+            if status == "ambiguous":
+                stats["ambiguous_collisions"].append({
+                    "config_id": cid,
+                    "market": projection["market"],
+                    "price_value": _decimal_key(projection["price_value"]),
+                    "price_date": projection["price_date"],
+                    "source_ids_json": projection["source_ids_json"],
+                    "matched_row_ids": detail,
+                })
+            elif status == "updated":
+                matches = _find_db_matches(conn, projection)
+                stats["updated_fields"].append({
+                    "config_id": cid,
+                    "row_id": detail,
+                    "source_market": projection["source_market"],
+                    "vat_status": projection["vat_status"],
+                })
         conn.commit()
-        return True
+    except Exception:
+        conn.rollback()
+        raise
     finally:
         conn.close()
+    return stats
+
+
+def audit_parity(inventory: dict[str, Any], db_path: Path = INVENTORY_DB) -> dict[str, Any]:
+    """Read-only multiset parity audit of inventory observations vs SQLite."""
+    jp_list = [_observation_projection(cid, obs) for cid, obs in _iter_json_observations(inventory)]
+    if not Path(db_path).exists():
+        raise FileNotFoundError(f"research SQLite database not found: {db_path}")
+    conn = sqlite3.connect(f"file:{Path(db_path).as_posix()}?mode=ro", uri=True)
+    try:
+        rows = conn.execute(
+            "SELECT id, config_id, market, price_value, currency, price_basis, price_date, "
+            "vat_status, source_ids_json, source_market FROM market_observations ORDER BY id"
+        ).fetchall()
+        integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
+        fk_violations = len(conn.execute("PRAGMA foreign_key_check").fetchall())
+    finally:
+        conn.close()
+    cols = ("id", "config_id", "market", "price_value", "currency", "price_basis",
+            "price_date", "vat_status", "source_ids_json", "source_market")
+    db_projs = []
+    for row in rows:
+        rec = dict(zip(cols, row))
+        rec["price_value"] = Decimal(str(rec["price_value"]))
+        db_projs.append(rec)
+    jg: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    dg: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for proj in jp_list:
+        jg[_observation_key(proj)].append(proj)
+    for proj in db_projs:
+        dg[_observation_key(proj)].append(proj)
+    missing: list[dict[str, Any]] = []
+    unexpected: list[dict[str, Any]] = []
+    ambiguous: list[dict[str, Any]] = []
+    field_mismatches: list[dict[str, Any]] = []
+    unexplained_nulls: list[dict[str, Any]] = []
+    all_keys = sorted(set(jg) | set(dg), key=lambda k: tuple(str(x) for x in k))
+    for k in all_keys:
+        js = jg.get(k, [])
+        ds = dg.get(k, [])
+        if len(js) != len(ds):
+            if len(js) > len(ds):
+                missing.append({"key": list(k), "missing": len(js) - len(ds)})
+            else:
+                unexpected.append({"key": list(k), "unexpected": len(ds) - len(js)})
+        if len(js) > 1 or len(ds) > 1:
+            ambiguous.append({"key": list(k), "json_count": len(js), "sqlite_count": len(ds)})
+        for j, d in zip(js, ds):
+            for field in ("vat_status", "source_market"):
+                if j[field] != d[field]:
+                    entry = {
+                        "config_id": j["config_id"], "market": j["market"],
+                        "price_value": _decimal_key(j["price_value"]), "price_date": j["price_date"],
+                        "source_ids_json": j["source_ids_json"], "field": field,
+                        "json": j[field], "sqlite": d[field], "sqlite_row_id": d["id"],
+                    }
+                    field_mismatches.append(entry)
+                    if j[field] is not None and d[field] is None:
+                        unexplained_nulls.append(entry)
+    active: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for cid, obs in _iter_json_observations(inventory):
+        if obs.get("superseded_by"):
+            continue
+        proj = _observation_projection(cid, obs)
+        identity = (
+            proj["config_id"], proj["market"], _decimal_key(proj["price_value"]),
+            proj["currency"], proj["price_basis"], proj["price_date"], proj["source_market"],
+        )
+        active[identity].append(proj)
+    duplicate_active_groups = [
+        {"identity": list(identity), "count": len(items),
+         "source_ids": [i["source_ids_json"] for i in items]}
+        for identity, items in active.items() if len(items) > 1
+    ]
+    return {
+        "TOTAL_JSON_OBSERVATIONS": len(jp_list),
+        "TOTAL_SQLITE_OBSERVATIONS": len(db_projs),
+        "MISSING_SQLITE_ROWS": sum(x["missing"] for x in missing),
+        "UNEXPECTED_SQLITE_ROWS": sum(x["unexpected"] for x in unexpected),
+        "AMBIGUOUS_MATCHES": len(ambiguous),
+        "FIELD_MISMATCHES": len(field_mismatches),
+        "UNEXPLAINED_NULL_VALUES": len(unexplained_nulls),
+        "DUPLICATE_ACTIVE_OBSERVATIONS": sum(x["count"] for x in duplicate_active_groups),
+        "duplicate_active_groups": len(duplicate_active_groups),
+        "integrity_check": integrity,
+        "foreign_key_violations": fk_violations,
+        "schema_projection_fields": ["config_id", "market", "price_value", "currency",
+                                     "price_basis", "price_date", "vat_status", "source_ids_json",
+                                     "source_market"],
+        "legitimate_projection_rules": {
+            "vat_status": "JSON vat_status, else tax_treatment; NULL when neither is stated",
+            "source_market": "JSON source_market; NULL when absent (foreign/local market not inferred from market)",
+            "source_ids_json": "JSON source_ids, else [source_id]",
+        },
+        "details": {
+            "missing": missing,
+            "unexpected": unexpected,
+            "ambiguous": ambiguous,
+            "field_mismatches": field_mismatches,
+            "unexplained_nulls": unexplained_nulls,
+            "duplicate_active_groups": duplicate_active_groups,
+        },
+    }
+
 
 
 def rebuild_csv(inventory: dict[str, Any], inventory_bytes: bytes, csv_path: Path = CSV) -> dict[str, Any]:
@@ -771,8 +1036,9 @@ def rebuild_csv(inventory: dict[str, Any], inventory_bytes: bytes, csv_path: Pat
 
 def _receipt(before: dict[str, Any], after: dict[str, Any], ingest: dict[str, Any],
              inventory_sha: str, csv_info: dict[str, Any], sqlite_sha: str,
-             batch: str = "B002-A") -> dict[str, Any]:
-    return {
+             batch: str = "B002-A", reconciliation: dict[str, Any] | None = None,
+             parity: dict[str, Any] | None = None) -> dict[str, Any]:
+    receipt = {
         "operation": "OPERATION PRICE ATLAS",
         "batch": batch,
         "inventory_sha256": inventory_sha,
@@ -787,15 +1053,22 @@ def _receipt(before: dict[str, Any], after: dict[str, Any], ingest: dict[str, An
         "added": ingest["added"],
         "database_revision_note": "Tracked research inventory JSON, tracked research carautopsy.db market_observations parity rows, and committed ROSETTA CSV projection regenerated; live master DB not modified.",
     }
+    if reconciliation is not None:
+        receipt["sqlite_reconciliation"] = reconciliation
+    if parity is not None:
+        receipt["parity_audit"] = parity
+    return receipt
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PRICE ATLAS census and evidence ingestion")
-    parser.add_argument("mode", choices=("census", "dry-run", "apply"))
+    parser.add_argument("mode", choices=("census", "dry-run", "apply", "parity", "reconcile"))
     parser.add_argument("--inventory", type=Path, default=INVENTORY)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
-    parser.add_argument("--no-db", action="store_true", help="do not mirror observations into the tracked research SQLite DB")
+    parser.add_argument("--db", type=Path, default=INVENTORY_DB, help="research SQLite DB path")
+    parser.add_argument("--csv", type=Path, default=CSV, help="ROSETTA CSV projection path")
+    parser.add_argument("--no-db", action="store_true", help="do not mirror/reconcile observations into the tracked research SQLite DB")
     args = parser.parse_args(argv)
 
     inventory = load_inventory(args.inventory)
@@ -809,6 +1082,23 @@ def main(argv: list[str] | None = None) -> int:
             "canonical_configurations", "vehicle_market_pairs", "verified_current_local_prices",
             "missing_prices", "ambiguous_identities", "unresolved_source_conflicts",
             "calculation_ready_configurations", "publication_authorized_configurations")}, indent=2))
+        return 0
+    if args.mode == "parity":
+        audit = audit_parity(inventory, args.db)
+        (args.out_dir / "b012_parity_audit.json").write_text(
+            json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(json.dumps({k: v for k, v in audit.items() if k not in ("details", "legitimate_projection_rules", "schema_projection_fields")}, indent=2))
+        return 0
+    if args.mode == "reconcile":
+        reconciliation = reconcile_sqlite(inventory, args.db)
+        audit = audit_parity(inventory, args.db)
+        (args.out_dir / "b012_parity_audit.json").write_text(
+            json.dumps({"reconciliation": reconciliation, "parity_audit": audit}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps({"reconciliation": {k: v for k, v in reconciliation.items() if k != "updated_fields"},
+                          "parity": {k: v for k, v in audit.items() if k not in ("details", "legitimate_projection_rules", "schema_projection_fields")}}, indent=2))
         return 0
 
     ingest = apply_evidence(inventory, evidence, dry_run=args.mode == "dry-run")
@@ -832,15 +1122,19 @@ def main(argv: list[str] | None = None) -> int:
     working = ingest["inventory"]
     inv_bytes = write_inventory(args.inventory, working)
     inv_sha = sha256_bytes(inv_bytes)
-    if not args.no_db and ingest["added_observations"]:
-        pass  # sync_inventory_db already ran inside apply for added observations.
-    csv_info = rebuild_csv(working, inv_bytes)
-    sqlite_sha = sha256_bytes(INVENTORY_DB.read_bytes()) if INVENTORY_DB.exists() else ""
+    csv_info = rebuild_csv(working, inv_bytes, args.csv)
+    reconciliation = None
+    parity = None
+    if not args.no_db:
+        reconciliation = reconcile_sqlite(working, args.db)
+        parity = audit_parity(working, args.db)
+    sqlite_sha = sha256_bytes(args.db.read_bytes()) if args.db.exists() else ""
     after = build_census(working, evidence=evidence)
     (args.out_dir / "b001_census.json").write_text(json.dumps(after, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out_dir / "b001_dashboard.md").write_text(dashboard_markdown(before, after), encoding="utf-8")
     receipt = _receipt(before, after, ingest, inv_sha, csv_info, sqlite_sha,
-                       batch=str(evidence.get("batch") or "B002-A"))
+                       batch=str(evidence.get("batch") or "B002-A"),
+                       reconciliation=reconciliation, parity=parity)
     (args.out_dir / (evidence.get("receipt_file") or "b005_integration_receipt.json")).write_text(
         json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -851,6 +1145,7 @@ def main(argv: list[str] | None = None) -> int:
         "after": {k: after["summary"][k] for k in ("verified_current_local_prices", "missing_prices", "ambiguous_identities", "unresolved_source_conflicts")},
         "inventory_sha256": inv_sha,
         "csv_sha256": csv_info["csv_sha256"],
+        "sqlite_reconciliation": ({k: v for k, v in reconciliation.items() if k != "updated_fields"} if reconciliation else None),
     }, indent=2))
     return 0
 
