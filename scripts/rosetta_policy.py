@@ -15,6 +15,29 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR_DEFAULT = ROOT / "data" / "research" / "price_atlas" / "dach007"
 FIXED_AS_OF = date(2026, 12, 16)
 
+
+def _full_iso_date(value):
+    import re
+    return re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")) is not None
+
+# DACH technical requirements (from price_atlas.py)
+DACH_TECHNICAL_REQUIREMENTS = {
+    "AT": ("performance.electric_motor_continuous_power_w", "dimensions.own_weight_kg",
+           "dimensions.max_permissible_mass_kg", "energy.consumption_wh_km"),
+    "DE": ("dimensions.max_permissible_mass_kg", "energy.consumption_wh_km"),
+}
+DACH_INVENTORY_SOURCES = {
+    "performance.electric_motor_continuous_power_w": ("electric_continuous_power_kw",),
+    "dimensions.own_weight_kg": ("at_own_weight_kg",),
+    "dimensions.max_permissible_mass_kg": ("gross_vehicle_weight_kg",),
+    "energy.consumption_wh_km": ("measured_consumption_kwh_100km", "wltp_consumption_kwh_100km"),
+}
+
+
+def _has_spec(specs, path):
+    keys = DACH_INVENTORY_SOURCES[path]
+    return any(specs.get(key) is not None for key in keys)
+
 # ---------------------------------------------------------------------------
 # Policy 1 & 2: month_policy
 # ---------------------------------------------------------------------------
@@ -149,7 +172,7 @@ def classify_availability(status):
 # ---------------------------------------------------------------------------
 # Availability validator (DACH-008 contract)
 # ---------------------------------------------------------------------------
-def validate_availability_jsonl(records, known_pairs=None):
+def validate_availability_jsonl(records, known_pairs=None, data=None):
     errors = []
     seen_ids = set()
     seen_config_market = set()
@@ -158,9 +181,14 @@ def validate_availability_jsonl(records, known_pairs=None):
     iso_date_re = __import__("re").compile(r"^\d{4}-\d{2}-\d{2}$")
 
     if known_pairs is None:
-        known_pairs = _load_known_availability_pairs()
+        known_pairs = _load_known_availability_pairs(data)
 
     known_set = set(known_pairs) if known_pairs else None
+
+    # If no known pairs available, reject all records (missing manifest)
+    if known_set is None:
+        errors.append("no authoritative target manifest available; cannot validate identity pairs")
+        return errors
 
     for i, rec in enumerate(records):
         for key in ("ca_id", "config_id", "market", "status", "evidence", "match_basis",
@@ -209,22 +237,34 @@ def validate_availability_jsonl(records, known_pairs=None):
     return errors
 
 
-def _load_known_availability_pairs():
-    import json as _json
-    import os
-    candidates = [
-        ROOT / "data" / "research" / "price_atlas" / "dach008" / "availability.jsonl",
-    ]
-    for path in candidates:
-        if path.exists():
-            pairs = []
-            with open(path, encoding="utf-8") as f:
-                for line in f:
-                    if line.strip():
-                        rec = _json.loads(line)
-                        pairs.append((rec.get("ca_id"), rec.get("config_id")))
-            return pairs
-    return None
+def _load_known_availability_pairs(data=None):
+    # Derive permitted German identity pairs from census + ROSETTA-9 target manifest.
+    # Never use availability.jsonl itself as the authoritative source.
+    pairs = []
+    # From ROSETTA-9 de_availability targets
+    if data is not None:
+        for d in data.get("de_availability", []):
+            if d.get("ca_id") and d.get("config_id"):
+                pairs.append((d.get("ca_id"), d.get("config_id")))
+    # From census assessed DE pairs
+    census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
+    if census_path.exists():
+        import json as _json
+        census = _json.loads(census_path.read_text(encoding="utf-8"))
+        for p in census.get("pairs", []):
+            if p.get("section") == "new" and p.get("target_market") == "DE":
+                if p.get("ca_id") and p.get("config_id"):
+                    pairs.append((p.get("ca_id"), p.get("config_id")))
+    if not pairs:
+        return None  # Missing authoritative target manifest prevents acceptance
+    # Deduplicate
+    seen = set()
+    unique = []
+    for pair in pairs:
+        if pair not in seen:
+            seen.add(pair)
+            unique.append(pair)
+    return unique
 
 
 def run_availability_validator_tests():
@@ -232,24 +272,52 @@ def run_availability_validator_tests():
     valid = {"ca_id": "ca.test001", "config_id": "test.cfg", "market": "DE", "status": "UNCONFIRMED",
              "evidence": [], "match_basis": "none", "reason": "no evidence", "technical_missing": [],
              "review_state": "PENDING"}
-    if validate_availability_jsonl([valid]):
+    if validate_availability_jsonl([valid], known_pairs=[("ca.test001", "test.cfg")]):
         failures.append("valid record should pass")
+    kp = [("ca.test001", "test.cfg")]
     dup = [valid, dict(valid, ca_id="ca.test002")]
-    if not validate_availability_jsonl(dup):
+    if not validate_availability_jsonl(dup, known_pairs=kp):
         failures.append("duplicate config_id should be rejected")
     bad_market = dict(valid, market="AT", status="OFFICIAL_NEW", review_state="CHECKED",
                       evidence=[{"source_url": "http://x", "sha256": "abc"}])
-    if not validate_availability_jsonl([bad_market]):
+    if not validate_availability_jsonl([bad_market], known_pairs=kp):
         failures.append("AT market with OFFICIAL_NEW should be rejected")
     bad_pos = dict(valid, status="OFFICIAL_NEW", review_state="PENDING")
-    if not validate_availability_jsonl([bad_pos]):
+    if not validate_availability_jsonl([bad_pos], known_pairs=kp):
         failures.append("OFFICIAL_NEW without CHECKED should be rejected")
     bad_evidence = dict(valid, review_state="CHECKED", evidence=[])
-    if not validate_availability_jsonl([bad_evidence]):
+    if not validate_availability_jsonl([bad_evidence], known_pairs=kp):
         failures.append("CHECKED without evidence should be rejected")
     dup_ca = [valid, dict(valid, config_id="test.config2.bev")]
-    if not validate_availability_jsonl(dup_ca):
+    if not validate_availability_jsonl(dup_ca, known_pairs=kp + [("ca.test001", "test.config2.bev")]):
         failures.append("duplicate ca_id should be rejected")
+    # DACH-008 schema: source_sha256 accepted
+    dach_rec = {"ca_id": "ca.test003", "config_id": "test.cfg2", "market": "DE", "status": "OFFICIAL_NEW",
+                "evidence": [{"source_url": "http://x", "source_sha256": "a" * 64, "market": "DE",
+                              "applicable_date": "2026-01-01"}],
+                "match_basis": "exact", "reason": "verified", "technical_missing": [],
+                "review_state": "CHECKED"}
+    if validate_availability_jsonl([dach_rec], known_pairs=[("ca.test003", "test.cfg2")]):
+        failures.append("DACH-008 schema record should pass")
+    # bad sha256 format
+    bad_sha = dict(valid, review_state="CHECKED", evidence=[{"source_url": "http://x", "source_sha256": "not-a-hash"}])
+    if not validate_availability_jsonl([bad_sha], known_pairs=kp):
+        failures.append("bad sha256 format should be rejected")
+    # evidence with AT market
+    bad_ev_market = dict(valid, review_state="CHECKED", evidence=[{"source_url": "http://x", "source_sha256": "a" * 64, "market": "AT"}])
+    if not validate_availability_jsonl([bad_ev_market], known_pairs=kp):
+        failures.append("evidence with AT market should be rejected")
+    # invalid applicable_date
+    bad_date = dict(valid, review_state="CHECKED", evidence=[{"source_url": "http://x", "source_sha256": "a" * 64, "applicable_date": "not-a-date"}])
+    if not validate_availability_jsonl([bad_date], known_pairs=kp):
+        failures.append("invalid applicable_date should be rejected")
+    # legacy sha256 also accepted
+    legacy_rec = dict(valid, review_state="CHECKED", evidence=[{"source_url": "http://x", "sha256": "a" * 64}])
+    if validate_availability_jsonl([legacy_rec], known_pairs=kp):
+        failures.append("legacy sha256 record should pass")
+    # missing manifest rejects all
+    if not validate_availability_jsonl([valid], known_pairs=[]):
+        failures.append("missing manifest should reject all")
     return failures
 
 
@@ -318,9 +386,6 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
     assessed_de = readiness_summary.get("DE", {}).get("new_configurations", 0)
 
     inv_by_id = {str(c.get("config_id")): c for c in inventory.get("configurations", [])}
-    # DACH readiness configs provide per-row strict_ready and missing_fields
-    dr_configs = readiness.get("configurations", [])
-    dr_by_key = {(c.get("config_id"), c.get("market")): c for c in dr_configs}
 
     records = data.get("records", [])
     record_by_key = {(r.get("config_id"), r.get("market")): r for r in records}
@@ -334,9 +399,12 @@ def build_readiness_projection(data, as_of=FIXED_AS_OF, census=None, inventory=N
         ca_id = pair.get("ca_id", "")
         cfg = inv_by_id.get(str(config_id), {})
         specs = cfg.get("specs", {}) if isinstance(cfg, dict) else {}
-        dr_entry = dr_by_key.get((config_id, market), {})
-        strict_ready = dr_entry.get("tco_ready", False)
-        missing_fields = list(dr_entry.get("missing_fields", []))
+        missing_fields = [path for path in DACH_TECHNICAL_REQUIREMENTS[market] if not _has_spec(specs, path)]
+        strict_ready = (len(missing_fields) == 0
+                        and pair.get("price_classification") == "VERIFIED_LOCAL_PRICE"
+                        and _full_iso_date(pair.get("price_effective_date"))
+                        and not pair.get("identity_ambiguous")
+                        and not pair.get("conflict_observations"))
 
         rec = record_by_key.get((config_id, market))
         future_hold = False
@@ -538,7 +606,12 @@ def main(argv=None):
             for line in f:
                 if line.strip():
                     records.append(json.loads(line))
-        errors = validate_availability_jsonl(records)
+        # Load ROSETTA-9.json for target manifest if available
+        rosetta_path = args.input if args.input.exists() else (ROOT / "ROSETTA-9.json")
+        data = None
+        if rosetta_path.exists():
+            data = json.loads(rosetta_path.read_text(encoding="utf-8"))
+        errors = validate_availability_jsonl(records, data=data)
         if errors:
             for e in errors:
                 print(e)
@@ -560,9 +633,27 @@ def main(argv=None):
     inv_path = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
     if inv_path.exists():
         import hashlib
-        inv_hash = hashlib.sha256(inv_path.read_bytes()).hexdigest()
+        raw_bytes = inv_path.read_bytes()
+        inv_hash = hashlib.sha256(raw_bytes).hexdigest()
         if inv_hash != data.get("inventory_sha256"):
-            print("WARNING: inventory hash mismatch: %s != %s" % (inv_hash, data.get("inventory_sha256")))
+            # Try LF-normalized (Windows CRLF checkout)
+            lf_hash = hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n")).hexdigest()
+            if lf_hash == data.get("inventory_sha256"):
+                print("inventory hash verified (LF-normalized): %s" % lf_hash)
+            else:
+                # Try canonical serialization
+                try:
+                    import json as _j
+                    canonical = _j.dumps(_j.loads(raw_bytes), sort_keys=True, separators=(",", ":"))
+                    canon_hash = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+                    if canon_hash == data.get("inventory_sha256"):
+                        print("inventory hash verified (canonical): %s" % canon_hash)
+                    else:
+                        print("BLOCKED: inventory hash mismatch: raw=%s lf=%s canon=%s expected=%s" % (inv_hash, lf_hash, canon_hash, data.get("inventory_sha256")))
+                        return 1
+                except Exception:
+                    print("BLOCKED: inventory hash mismatch: %s != %s" % (inv_hash, data.get("inventory_sha256")))
+                    return 1
         else:
             print("inventory hash verified: %s" % inv_hash)
 
