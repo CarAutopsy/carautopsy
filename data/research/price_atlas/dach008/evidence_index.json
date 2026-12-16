@@ -1,0 +1,56 @@
+{
+  "description": "Local retrieved evidence artifacts used for DACH-008. source_url is the cited DE-relevant evidence URL; retrieved_source_sha256 is SHA256 of the locally retrieved artifact.",
+  "items": [
+    {
+      "ca_id": "ca.8220bd20cc31",
+      "config_id": "byd.atto-3.design.fwd.bev",
+      "evidence_kind": "dealer_pricelist_identity_match",
+      "identity_match": "exact_config_identity_match",
+      "page_section": "nexus observation record (identity-matched)",
+      "retrieved_source": "data/inventory/nexus_public_observations.json",
+      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "source_url": "https://www.byd-haeusler.de/fileadmin/user_upload/byd/preisliste/Preisliste_BYD_ATTO3.pdf"
+    },
+    {
+      "ca_id": "ca.92b9c2cd6960",
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+      "evidence_kind": "official_manufacturer_datasheet",
+      "identity_match": "exact_config_identity_match",
+      "page_section": "nexus observation record (identity-matched)",
+      "retrieved_source": "data/inventory/nexus_public_observations.json",
+      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "source_url": "https://www.opel.de/hub/datasheet/corsa-my26-de.html"
+    },
+    {
+      "ca_id": "ca.9d18b312bbc4",
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "evidence_kind": "official_manufacturer_pricelist",
+      "identity_match": "exact_config_identity_match",
+      "page_section": "nexus observation record (identity-matched)",
+      "retrieved_source": "data/inventory/nexus_public_observations.json",
+      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf"
+    },
+    {
+      "ca_id": "ca.f75a6ec176a5",
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "evidence_kind": "third_party_adac_identity_match",
+      "identity_match": "exact_config_identity_match",
+      "page_section": "nexus observation record (identity-matched)",
+      "retrieved_source": "data/inventory/nexus_public_observations.json",
+      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/rolls-royce/spectre/series-ii-facelift/351358/"
+    },
+    {
+      "ca_id": "ca.11550aa29652",
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
+      "evidence_kind": "third_party_firstev_identity_match",
+      "identity_match": "exact_config_identity_match",
+      "page_section": "nexus observation record (identity-matched)",
+      "retrieved_source": "data/inventory/nexus_public_observations.json",
+      "retrieved_source_sha256": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+      "source_url": "https://firstev.de/rolls-royce/spectre/"
+    }
+  ],
+  "schema_version": "dach008-evidence-index-1"
+}

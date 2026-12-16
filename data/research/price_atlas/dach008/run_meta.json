@@ -1,0 +1,30 @@
+{
+  "batches": {
+    "A_de_hint": 30,
+    "B_technically_complete": 128,
+    "C_technically_incomplete": 62
+  },
+  "class_counts": {
+    "AT_EXCLUSIVE": 0,
+    "DISCONTINUED": 0,
+    "EQUIVALENT_LOCAL": 0,
+    "IMPORT_ONLY": 0,
+    "OFFICIAL_NEW": 2,
+    "UNCONFIRMED": 218
+  },
+  "evidence_index_items": 5,
+  "existing_de_pair_records_count": 223,
+  "hashes": {
+    "b001_census": "faf80fe04ac06103cc0d663c765d72fb7cfb7e65e987c8b8d84361b3c6cdb847",
+    "dach_readiness": "e98932b857cc9217e5681ecd2bd572a413b7447a1c88d0a2a0829ee33d65f306",
+    "inventory": "c5cc11ccd9b9a119e5619c661d414a383b05c3fbd01a584637e525fdb0a74640",
+    "nexus_public_observations": "91a9b394fc6ae2903b1aeef627abc65672b647505f6879fa31e1549827c3c6cb",
+    "rosetta_9_json": "13bc47ce099fb4ad7543fa9f784305cfc5b177332ee8b34c8c06b12577b0f1d4"
+  },
+  "overlap_with_existing_de_pair_records": 0,
+  "rows_total": 220,
+  "sorted_by_config_id": true,
+  "targets_total": 220,
+  "unique_config_ids": 220,
+  "unresolved_count": 218
+}
