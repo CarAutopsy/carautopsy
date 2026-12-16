@@ -9,12 +9,12 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 924,
-    "TCO_READY_AT_AND_DE": 28,
-    "TCO_READY_DE": 167
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 918,
+    "TCO_READY_AT_AND_DE": 33,
+    "TCO_READY_DE": 168
   },
   "tco_ready_by_powertrain": {
-    "BEV": 190,
+    "BEV": 196,
     "HEV": 4,
     "ICE": 1
   },
@@ -14758,9 +14758,7 @@
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "peugeot.3008.e-electric-210-allure-gt.my2024.bev",
@@ -14774,7 +14772,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -14808,7 +14805,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -15226,12 +15222,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -15283,18 +15277,14 @@
       "variant": "Evolution",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.4-e-tech.iconic.fwd.bev",
@@ -15303,18 +15293,14 @@
       "variant": "Iconic",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.austral.i-seit-2022.esprit-alpine-full-hybrid-e-tech-200.fwd.ice-petrol",
@@ -15802,17 +15788,15 @@
       "variant": "Esprit Alpine E-Tech elektrisch 220",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
@@ -15979,8 +15963,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": []
     },
@@ -16110,14 +16093,11 @@
       "variant": "Techno E-Tech elektrisch 150 Comfort Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -16127,18 +16107,12 @@
       "variant": "Techno E-Tech elektrisch 150 Comfort Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.r5.5-e-tech-electric-150-ps-comfort-range-techno.bev",
@@ -16147,14 +16121,11 @@
       "variant": "5 E-Tech Electric 150 PS comfort range Techno",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -16188,18 +16159,12 @@
       "variant": "Electric 150 Comfort Range (52 kWh) Techno",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "renault.r5.evolution-120-ps-urban-range-my26.unknown",
@@ -16410,20 +16375,12 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
