@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { loadInventory, filterRows, sortRows, CATALOGUE_SORT_KEYS, lookupExactNationalCode, ROOT } from "./ledger-data.mjs";
 import { COST_SCOPE_NOTE, buildTcoComparison, renderComparatorHtml, renderMileageButtons, renderMarketFilterButtons, renderTariffControls, scenarioKey } from "./tco-compare.mjs";
-const escape = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&#39;" }[c]));
+const escape = input => String(input ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const option = (value, selected, label = value) => `<option value="${escape(value)}"${value === selected ? " selected" : ""}>${escape(label)}</option>`;
 const availableBrandLogos = new Set("abarth alfa-romeo alpine audi bmw byd chery citroen cupra dacia dongfeng ds-automobiles exeed fiat firefly ford forthing forthing-dfm gac geely honda hyundai jaecoo jeep kgm kia lancia land-rover leapmotor lotus maxus mazda mercedes-benz mg mini mitsubishi nio nissan omoda opel peugeot polestar porsche renault rimac rolls-royce seat skoda smart suzuki tesla toyota volkswagen volvo xpeng".split(" "));
 const makeLogoSlug = make => {
