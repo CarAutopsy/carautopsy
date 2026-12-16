@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 947,
-    "TCO_READY_AT": 5,
-    "TCO_READY_AT_AND_DE": 17,
-    "TCO_READY_DE": 150
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 945,
+    "TCO_READY_AT": 3,
+    "TCO_READY_AT_AND_DE": 19,
+    "TCO_READY_DE": 152
   },
   "tco_ready_by_powertrain": {
-    "BEV": 167,
+    "BEV": 169,
     "HEV": 4,
     "ICE": 1
   },
@@ -10232,7 +10232,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
@@ -10298,7 +10297,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -10426,14 +10424,12 @@
       "variant": "EV 150 kW (64.8 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev",
@@ -26989,16 +26985,14 @@
       "variant": "Air Plus 84.0 kWh RWD (168 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
@@ -27007,16 +27001,14 @@
       "variant": "Air Plus 84.0 kWh AWD (239 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev3.81-4-kwh-earth.bev",
@@ -27191,14 +27183,10 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw",
-        "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
     },
@@ -27237,14 +27225,12 @@
       "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",

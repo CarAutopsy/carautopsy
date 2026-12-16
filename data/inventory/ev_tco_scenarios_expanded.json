@@ -482,7 +482,7 @@
       "variant": "EV 150 kW (64.8 kWh)",
       "powertrain": "BEV",
       "visibility": "INTERNAL",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 16.2,
       "consumption_basis": "wltp_combined",
       "list_price_eur": 46740.0,
@@ -511,7 +511,8 @@
       },
       "source_ids": [
         "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
-        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
+        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },

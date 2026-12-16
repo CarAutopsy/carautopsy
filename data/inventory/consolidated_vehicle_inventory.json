@@ -41640,13 +41640,28 @@
           "source_ids": [
             "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45840.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://eu-www.kia.com/at/modelle/ev3/entdecken/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia AT EV3 Earth 58.3 kWh €45,840.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
         "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
         "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
-        "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001"
+        "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -41672,7 +41687,8 @@
         "KIA_EV3_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_023"
+        "ROSETTA_R_INT_023",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -42308,13 +42324,28 @@
           "source_ids": [
             "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 43890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/at/firmenkunden/aktuelle-angebote/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia AT EV6 Earth 63.0 kWh €43,890.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-329:KIA_EV6_CVPE_EARTH_63KWH_RWD_DE",
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -42344,7 +42375,8 @@
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -43309,11 +43341,26 @@
           "source_ids": [
             "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia DE Niro EV €47,590.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-322:KIA-NIRO-SG2-EV-150-64.8KWH",
-        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST"
+        "R-INT-024:KIA_AT_NIRO_EV_MY23_PRICELIST",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -43332,7 +43379,8 @@
         "ROSETTA_R_INT_014",
         "PUBLIC_ONLY_UNVERIFIED",
         "HISTORICAL_DISCONTINUED",
-        "ROSETTA_R_INT_024"
+        "ROSETTA_R_INT_024",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -114706,13 +114754,28 @@
           "source_ids": [
             "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia DE EV6 84 kWh Air €49,990.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "R-INT-018:EU_COC_ASTRA_EV6",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
         "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
-        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
+        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -114730,7 +114793,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_019",
         "PUBLIC_ONLY_CORROBORATED",
-        "ROSETTA_R_INT_021"
+        "ROSETTA_R_INT_021",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -114842,13 +114906,28 @@
           "source_ids": [
             "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia DE EV6 84 kWh Air 4WD €53,990.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "R-INT-018:EU_COC_ASTRA_EV6",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
         "R-INT-019:KIA_AT_EV6_MY27_PRICELIST_AIRPLUS",
-        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND"
+        "R-INT-021:KIA_DE_EV6_PREISLISTE_20260608_POWERTRAIN_BIND",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -114870,7 +114949,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_019",
         "PUBLIC_ONLY_CORROBORATED",
-        "ROSETTA_R_INT_021"
+        "ROSETTA_R_INT_021",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -116166,12 +116246,12 @@
         "battery_usable_kwh": 81.4,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 480.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2102,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -116215,10 +116295,25 @@
           "source_ids": [
             "R-INT-026:KIA_AT_EV5_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53290.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia DE EV5 AWD €53,290.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
-        "R-INT-026:KIA_AT_EV5_PRICELIST"
+        "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -116227,7 +116322,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -116601,10 +116697,25 @@
           "source_ids": [
             "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48730.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/",
+          "source_id": "R-INT-077:KIA_AT_DE_MASTER",
+          "note": "Kia DE EV4 Hatchback 81.4 kWh AWD Earth €48,730.",
+          "source_ids": [
+            "R-INT-077:KIA_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
-        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "R-INT-077:KIA_AT_DE_MASTER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -116613,7 +116724,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_077"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
