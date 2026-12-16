@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1017,
-    "TCO_READY_AT": 12,
-    "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 86
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1011,
+    "TCO_READY_AT": 9,
+    "TCO_READY_AT_AND_DE": 7,
+    "TCO_READY_DE": 92
   },
   "tco_ready_by_powertrain": {
-    "BEV": 97,
+    "BEV": 103,
     "HEV": 4,
     "ICE": 1
   },
@@ -17576,7 +17576,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -17608,14 +17607,12 @@
       "variant": "60 (150 kW / 204 PS)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
@@ -17624,14 +17621,12 @@
       "variant": "85 (210 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.gen1-2024.60.rwd.suv.my2024.bev",
@@ -17720,16 +17715,14 @@
       "variant": "Škoda 85",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.50.unknown",
@@ -17999,16 +17992,14 @@
       "variant": "60",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.60-suv.bev",
@@ -18033,16 +18024,14 @@
       "variant": "85",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.85-suv.bev",
@@ -18147,16 +18136,14 @@
       "variant": "RS",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.rs-suv.bev",
@@ -18214,7 +18201,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18282,7 +18268,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18293,16 +18278,14 @@
       "variant": "85x",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.85x.awd.suv.my2023.bev",
@@ -18320,7 +18303,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18340,7 +18322,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18351,14 +18332,12 @@
       "variant": "85 RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.85x-awd.bev",
@@ -18375,7 +18354,6 @@
         "consumption_kwh_100km"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18489,9 +18467,7 @@
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
@@ -18509,7 +18485,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18529,7 +18504,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18549,7 +18523,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18617,7 +18590,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18637,7 +18609,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18657,7 +18628,6 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km"
       ]
     },
@@ -18668,16 +18638,14 @@
       "variant": "85",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.strom",

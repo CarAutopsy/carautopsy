@@ -22,9 +22,9 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 12 | `DE` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (DE) | €49,990 | €0.00 | €0.00 | €3,690.36 | €7,416.90 | €11,107.26 | €185.12 | `wltp_combined` (`13.6`) | `DE@0.1.0-draft` |
 | 13 | `DE` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (DE) | €35,250 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
 | 14 | `DE` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (DE) | €27,690 | €0.00 | €0.00 | €3,988.85 | €7,416.90 | €11,405.75 | €190.10 | `wltp_combined` (`14.7`) | `DE@0.1.0-draft` |
-| 15 | `DE` | INTERNAL | Kia EV6 Air 62.9 kWh RWD (125 kW) (DE) | €44,990 | €0.00 | €0.00 | €4,450.14 | €7,416.90 | €11,867.04 | €197.78 | `wltp_combined` (`16.4`) | `DE@0.1.0-draft` |
-| 16 | `DE` | PUBLIC_ONLY | Kia EV9 76.1 kWh RWD Air (160 kW) (DE) | €63,690 | €0.00 | €0.00 | €5,291.33 | €7,416.90 | €12,708.23 | €211.80 | `wltp_combined` (`19.5`) | `DE@0.1.0-draft` |
-| 17 | `DE` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (DE) | €40,700 | €0.00 | €0.00 | €4,151.65 | €7,416.90 | €11,568.55 | €192.81 | `wltp_combined` (`15.3`) | `DE@0.1.0-draft` |
-| 18 | `DE` | PUBLIC_ONLY | Peugeot 3008 / E-3008 e- 210 GT (DE) | €54,080 | €0.00 | €0.00 | €5,454.14 | €7,416.90 | €12,871.03 | €214.52 | `real_world` (`20.1`) | `DE@0.1.0-draft` |
-| 19 | `DE` | INTERNAL | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) (DE) | €42,635 | €0.00 | €0.00 | €4,233.06 | €7,416.90 | €11,649.96 | €194.17 | `wltp_combined` (`15.6`) | `DE@0.1.0-draft` |
-| 20 | `DE` | PUBLIC_ONLY | Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard (DE) | €49,421 | €0.00 | €0.00 | €3,337.61 | €7,416.90 | €10,754.50 | €179.24 | `wltp_combined` (`12.3`) | `DE@0.1.0-draft` |
+| 15 | `DE` | PUBLIC_ONLY | Skoda Enyaq Coupe 85 (DE) | €53,690 | €0.00 | €0.00 | €4,260.19 | €7,416.90 | €11,677.09 | €194.62 | `wltp_combined` (`15.7`) | `DE@0.1.0-draft` |
+| 16 | `DE` | INTERNAL | Kia EV6 Air 62.9 kWh RWD (125 kW) (DE) | €44,990 | €0.00 | €0.00 | €4,450.14 | €7,416.90 | €11,867.04 | €197.78 | `wltp_combined` (`16.4`) | `DE@0.1.0-draft` |
+| 17 | `DE` | PUBLIC_ONLY | Kia EV9 76.1 kWh RWD Air (160 kW) (DE) | €63,690 | €0.00 | €0.00 | €5,291.33 | €7,416.90 | €12,708.23 | €211.80 | `wltp_combined` (`19.5`) | `DE@0.1.0-draft` |
+| 18 | `DE` | PUBLIC_ONLY | Peugeot 2008 / E-2008 ë- ELEKTRO 156 (51 kWh) (DE) | €40,700 | €0.00 | €0.00 | €4,151.65 | €7,416.90 | €11,568.55 | €192.81 | `wltp_combined` (`15.3`) | `DE@0.1.0-draft` |
+| 19 | `DE` | PUBLIC_ONLY | Peugeot 3008 / E-3008 e- 210 GT (DE) | €54,080 | €0.00 | €0.00 | €5,454.14 | €7,416.90 | €12,871.03 | €214.52 | `real_world` (`20.1`) | `DE@0.1.0-draft` |
+| 20 | `DE` | INTERNAL | Peugeot 308 / E-308 Style Elektro 156 (55.4 kWh) (DE) | €42,635 | €0.00 | €0.00 | €4,233.06 | €7,416.90 | €11,649.96 | €194.17 | `wltp_combined` (`15.6`) | `DE@0.1.0-draft` |

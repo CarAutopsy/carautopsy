@@ -27,7 +27,6 @@
     "Kia EV6",
     "Kia EV9",
     "Kia Niro",
-    "Mercedes-Benz CLA 200 elektrisch (MMA, 800V)",
     "Peugeot 2008 / E-2008",
     "Peugeot 3008 / E-3008",
     "Peugeot 308 / E-308",
@@ -37,6 +36,7 @@
     "Renault Scenic E-Tech",
     "Skoda Elroq",
     "Skoda Enyaq",
+    "Skoda Enyaq Coupe",
     "Tesla Model 3",
     "Tesla Model Y",
     "Volkswagen ID.3"
@@ -264,7 +264,7 @@
       "variant": "85 RWD",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
       "consumption_kwh_100km": 15.8,
       "consumption_basis": "wltp_combined",
       "list_price_eur": 52320.0,
@@ -294,7 +294,8 @@
       "source_ids": [
         "165:SKODA-AT-005",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -637,6 +638,50 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
+      "config_id": "skoda.enyaq-coupe.85.bev",
+      "market": "DE",
+      "label": "Skoda Enyaq Coupe 85 (DE)",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_DE",
+      "consumption_kwh_100km": 15.7,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 53690.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 6.67,
+      "motor_tax_horizon_eur": 0.0,
+      "energy_5y_eur": 4260.19,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 166.9,
+      "total_5y_eur": 11677.09,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 194.62,
+      "operating_5y_excl_list_eur": 11677.09,
+      "country_pack": "DE@0.1.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "UNSOURCED_DEFAULT",
+        "motor_tax": "STATUTORY",
+        "energy": "MARKET_ESTIMATE",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "MARKET_ESTIMATE"
+      },
+      "source_ids": [
+        "165:SKODA-AT-007",
+        "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-055:SKODA_DE_202610"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
       "market": "DE",
       "label": "Kia EV6 Air 62.9 kWh RWD (125 kW) (DE)",
@@ -846,49 +891,6 @@
       "source_ids": [
         "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "R-INT-039:PEUGEOT_AT_DE_202612"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
-      "market": "DE",
-      "label": "Mercedes-Benz CLA 200 elektrisch (MMA, 800V) Standard (DE)",
-      "make": "Mercedes-Benz",
-      "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_DE",
-      "consumption_kwh_100km": 12.3,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 49421.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 6.17,
-      "motor_tax_horizon_eur": 0.0,
-      "energy_5y_eur": 3337.61,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 166.9,
-      "total_5y_eur": 10754.5,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 179.24,
-      "operating_5y_excl_list_eur": 10754.51,
-      "country_pack": "DE@0.1.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "UNSOURCED_DEFAULT",
-        "motor_tax": "STATUTORY",
-        "energy": "MARKET_ESTIMATE",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "MARKET_ESTIMATE"
-      },
-      "source_ids": [
-        "215:G22-MB-001",
-        "NEXUS-334+335:mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
-        "R-INT-046:MERCEDES_AT_DE_2026"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }
