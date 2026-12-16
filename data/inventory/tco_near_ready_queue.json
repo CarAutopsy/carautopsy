@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 221,
+    "total_entries": 225,
     "by_market": {
-      "AT": 79,
+      "AT": 83,
       "DE": 142
     },
     "by_missing_count": {
-      "1": 52,
-      "2": 169
+      "1": 59,
+      "2": 166
     },
-    "one_field_away": 52,
-    "two_fields_away": 169
+    "one_field_away": 59,
+    "two_fields_away": 166
   },
   "at_near_ready": [
     {
@@ -2143,6 +2143,134 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
       "make": "XPeng",
       "model": "G6",
@@ -3205,6 +3333,181 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort (RWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Design (AWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Excellence (AWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
       "research_priority": "P1"
     },
     {
@@ -6024,234 +6327,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
-      "make": "BYD",
-      "model": "Dolphin Surf",
-      "variant": "Active 30 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
-      "make": "BYD",
-      "model": "Dolphin Surf",
-      "variant": "Boost / Comfort 43.2 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -8062,6 +8141,181 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort (RWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Design (AWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Excellence (AWD)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
       "make": "Tesla",
       "model": "Model 3",
@@ -9617,6 +9871,134 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Active 30 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 28,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         },
         {
           "field": "gross_vehicle_weight_kg",
@@ -12734,234 +13116,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "byd.dolphin-surf.active-30-kwh.bev",
-      "make": "BYD",
-      "model": "Dolphin Surf",
-      "variant": "Active 30 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
-      "make": "BYD",
-      "model": "Dolphin Surf",
-      "variant": "Boost / Comfort 43.2 kWh",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
       "make": "BYD",
       "model": "Seal",
       "variant": "Comfort (RWD 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
-      "make": "BYD",
-      "model": "Seal",
-      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 28,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
