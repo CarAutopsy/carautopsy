@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 987,
-    "TCO_READY_AT": 6,
-    "TCO_READY_AT_AND_DE": 11,
-    "TCO_READY_DE": 115
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 984,
+    "TCO_READY_AT": 5,
+    "TCO_READY_AT_AND_DE": 12,
+    "TCO_READY_DE": 118
   },
   "tco_ready_by_powertrain": {
-    "BEV": 127,
+    "BEV": 130,
     "HEV": 4,
     "ICE": 1
   },
@@ -7409,17 +7409,15 @@
       "variant": "Style Standard Range 52 kWh RWD (125 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7444,16 +7442,14 @@
       "variant": "Style Standard Range 58 kWh RWD (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "ford.focus.deh-4th-gen-st-st-edition-discontinued-saarlouis-production-ended-2025-11-historical.st-2-3-ecoboost-206-kw-280-ps-6mt-7at-st-edition.fwd.my2024.ice",
@@ -27339,16 +27335,14 @@
       "variant": "(81,4 kWh) GT-Line AWD (195 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
@@ -27491,14 +27485,12 @@
       "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
