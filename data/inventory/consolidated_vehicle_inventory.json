@@ -43244,16 +43244,33 @@
           "source_ids": [
             "NEXUS #197"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/de-at",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT B05 gross list price from €28,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
         }
       ],
       "provenance": [
-        "197:G13-LS-001"
+        "197:G13-LS-001",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
@@ -43323,15 +43340,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/b10/pl_b10_01-12-2026.pdf?sfvrsn=754a2159_1",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT B10 Design ProMax (67.1 kWh) €35,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-10"
+        "195:NX-195-10",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 65,
@@ -43401,15 +43436,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 30490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/b10/pl_b10_01-12-2026.pdf?sfvrsn=754a2159_1",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT B10 Look Pro (56.2 kWh) €30,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-9"
+        "195:NX-195-9",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 65,
@@ -43472,15 +43525,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/b10---2024/preisliste-leapmotor-b10-my26(25)-d-20261001-v20261012.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE B10 ProMax EU-Design €34,900.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "197:G13-LS-003"
+        "197:G13-LS-003",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -43543,15 +43614,33 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 32900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/b10---2024/preisliste-leapmotor-b10-my26(25)-d-20261001-v20261012.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE B10 ProMax EU-Life €32,900.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "197:G13-LS-002"
+        "197:G13-LS-002",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
@@ -43579,7 +43668,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 69.9,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -43589,7 +43678,8 @@
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "195:NX-195-12"
+        "battery_unspecified_kwh": "195:NX-195-12",
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
       },
       "spec_assertions": [
         {
@@ -43597,18 +43687,56 @@
           "value": 69.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-12"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 18.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 42490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/c10/pl_c10_01-12-2026.pdf?sfvrsn=2edc4642_4",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT C10 Design Pro €42,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/c10---documents/preisliste-leapmotor-c10-my27-d-20261001-v20261016.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE C10 Pro Design €40,100.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-12"
+        "195:NX-195-12",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -43636,7 +43764,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 81.9,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -43646,7 +43774,8 @@
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "195:NX-195-13"
+        "battery_unspecified_kwh": "195:NX-195-13",
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
       },
       "spec_assertions": [
         {
@@ -43654,18 +43783,56 @@
           "value": 81.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-13"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 18.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 44990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/c10/pl_c10_01-12-2026.pdf?sfvrsn=2edc4642_4",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT C10 Design ProMax €44,990.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 42900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/c10---documents/preisliste-leapmotor-c10-my27-d-20261001-v20261016.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE C10 ProMax 800V RWD €42,900.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-13"
+        "195:NX-195-13",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -43693,7 +43860,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 81.9,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 19.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -43703,7 +43870,8 @@
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "195:NX-195-14"
+        "battery_unspecified_kwh": "195:NX-195-14",
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
       },
       "spec_assertions": [
         {
@@ -43711,18 +43879,56 @@
           "value": 81.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-14"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 19.6,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/c10/pl_c10_01-12-2026.pdf?sfvrsn=2edc4642_4",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT C10 Design ProMax AWD €47,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 45900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/c10---documents/preisliste-leapmotor-c10-my27-d-20261001-v20261016.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE C10 ProMax 800V AWD €45,900.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-14"
+        "195:NX-195-14",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -43750,7 +43956,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 69.9,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -43760,7 +43966,8 @@
         "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "195:NX-195-11"
+        "battery_unspecified_kwh": "195:NX-195-11",
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
       },
       "spec_assertions": [
         {
@@ -43768,18 +43975,56 @@
           "value": 69.9,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-11"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 18.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 40490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/lpmiwebsitedeatlibraries/c10/pl_c10_01-12-2026.pdf?sfvrsn=2edc4642_4",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor AT C10 Look Pro €40,490.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.leapmotor.net/docs/default-source/c10---documents/preisliste-leapmotor-c10-my27-d-20261001-v20261016.pdf",
+          "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+          "note": "Leapmotor DE C10 Pro Life €38,600.",
+          "source_ids": [
+            "R-INT-037:LEAPMOTOR_AT_DE_2026"
+          ]
+        }
+      ],
       "provenance": [
-        "195:NX-195-11"
+        "195:NX-195-11",
+        "R-INT-037:LEAPMOTOR_AT_DE_2026"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_037"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
