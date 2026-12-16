@@ -9836,11 +9836,26 @@
           "source_ids": [
             "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 46788.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "BMW AT iX1 eDrive20 €46,788.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
-        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -9860,7 +9875,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "BMW_DE_PDF_2026_11",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9959,11 +9975,26 @@
           "source_ids": [
             "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 56796.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_X1.pdf",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "BMW AT iX1 xDrive30 €56,796.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
-        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+        "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -9983,7 +10014,8 @@
         "ROSETTA_R_INT_017",
         "PUBLIC_ONLY_CORROBORATED",
         "BMW_DE_PDF_2026_11",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -112965,13 +112997,28 @@
           "source_ids": [
             "R-INT-059:SMART_DE_LIST_PRICES"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32200.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "smart AT #1 Pure €32,200.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "195:NX-195-16",
         "195:NX-195-17",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -112979,7 +113026,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -113075,18 +113123,34 @@
           "source_ids": [
             "R-INT-059:SMART_DE_LIST_PRICES"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35700.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "smart AT #3 Pro €35,700.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-004",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -113444,13 +113508,28 @@
           "source_ids": [
             "R-INT-059:SMART_DE_LIST_PRICES"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "smart AT #5 Pro €41,790.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-005",
         "197:G13-LS-006",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -113458,7 +113537,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -113561,12 +113641,27 @@
           "source_ids": [
             "R-INT-059:SMART_DE_LIST_PRICES"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+          "source_id": "R-INT-062:BMW_SMART_AT_PRICES",
+          "note": "smart AT #5 Pulse €50,990.",
+          "source_ids": [
+            "R-INT-062:BMW_SMART_AT_PRICES"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-008",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-062:BMW_SMART_AT_PRICES"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -113574,7 +113669,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_062"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
