@@ -8,20 +8,20 @@
     "de": 12
   },
   "month_eligible": {
-    "at": 165,
-    "de": 12
+    "at": 82,
+    "de": 51
   },
   "indicative": {
-    "at": 165,
-    "de": 12
+    "at": 82,
+    "de": 51
   },
   "operating_only": {
     "at": 29,
     "de": 12
   },
   "blocked": {
-    "at": 251,
-    "de": 184
+    "at": 334,
+    "de": 145
   },
   "counts": {
     "records_total": 137,
@@ -34,13 +34,17 @@
     "technical_tasks": 423,
     "technical_configs": 240,
     "de_availability_targets": 220,
-    "de_unassessed": 220
+    "de_unassessed": 220,
+    "date_only_accepted_at": 53,
+    "date_only_accepted_de": 39
   },
   "reconciliation": {
     "date_only": 93,
+    "date_only_at": 54,
+    "date_only_de": 39,
     "mixed_and_future": 44,
-    "at_records": 90,
-    "de_records": 47,
-    "mini_hold": "ca.786af1606d79"
+    "mixed_at": 36,
+    "mixed_de": 8,
+    "future_hold": "ca.786af1606d79"
   }
 }

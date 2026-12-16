@@ -1,0 +1,19 @@
+{
+  "schema_version": "dach007-policy-reconciliation-v1",
+  "as_of": "2026-12-16",
+  "counts": {
+    "records_total": 137,
+    "date_only": 93,
+    "mixed": 44,
+    "at_records": 90,
+    "de_records": 47,
+    "bdp_references": 29,
+    "price_conflicts": 13,
+    "xpeng_market_rows": 12,
+    "price_review_cases": 271,
+    "technical_tasks": 423,
+    "technical_configs": 240,
+    "de_availability_targets": 220,
+    "de_unassessed": 220
+  }
+}

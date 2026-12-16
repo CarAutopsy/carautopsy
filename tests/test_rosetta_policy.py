@@ -151,7 +151,7 @@ class TestReadinessProjection:
         assert proj["counts"]["records_total"] == 137
         assert proj["counts"]["de_availability_targets"] == 220
         assert proj["counts"]["de_unassessed"] == 220
-        assert proj["reconciliation"]["mini_hold"] == "ca.786af1606d79"
+        assert proj["reconciliation"]["future_hold"] == "ca.786af1606d79"
         assert proj["reconciliation"]["date_only"] == 93
         assert proj["reconciliation"]["mixed_and_future"] == 44
 

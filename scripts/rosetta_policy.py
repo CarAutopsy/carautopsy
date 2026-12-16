@@ -350,46 +350,75 @@ def apply_policies(data: dict, as_of: date = FIXED_AS_OF) -> dict[str, Any]:
     return results
 
 
-def build_readiness_projection(data: dict, as_of: date = FIXED_AS_OF) -> dict[str, Any]:
-    """Build a deterministic readiness projection for dach007/.
+def build_readiness_projection(data, as_of=None, census=None):
+    if as_of is None:
+        as_of = FIXED_AS_OF
+    import json as _json
+    from datetime import date
 
-    Uses existing census and inventory, keyed by config_id plus market.
-    """
+    if as_of is None:
+        as_of = FIXED_AS_OF
+
+    if census is None:
+        census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
+        if census_path.exists():
+            census = _json.loads(census_path.read_text(encoding="utf-8"))
+        else:
+            census = {"pairs": []}
+
+    readiness_path = ROOT / "data" / "research" / "price_atlas" / "dach_readiness.json"
+    if readiness_path.exists():
+        readiness = _json.loads(readiness_path.read_text(encoding="utf-8"))
+        readiness_summary = readiness.get("summary", {})
+    else:
+        readiness_summary = {}
+
+    strict_at = readiness_summary.get("AT", {}).get("tco_ready", 0)
+    strict_de = readiness_summary.get("DE", {}).get("tco_ready", 0)
+    assessed_at = readiness_summary.get("AT", {}).get("new_configurations", 0)
+    assessed_de = readiness_summary.get("DE", {}).get("new_configurations", 0)
+
     records = data.get("records", [])
     month_results = month_policy(records, as_of)
-    accepted_month = sum(1 for r in month_results if r["month_policy"]["accepted"])
+
+    date_only_accepted_at = 0
+    date_only_accepted_de = 0
+    for r in records:
+        brs = r.get("blocking_reasons", [])
+        other_br = [b for b in brs if "price_effective_date_incomplete" not in b]
+        if other_br:
+            continue
+        if r.get("future_dated_hold"):
+            continue
+        res = accept_month_precision(r.get("price_effective_month"), as_of)
+        if res["accepted"]:
+            if r.get("market") == "AT":
+                date_only_accepted_at += 1
+            elif r.get("market") == "DE":
+                date_only_accepted_de += 1
+
+    month_eligible_at = strict_at + date_only_accepted_at
+    month_eligible_de = strict_de + date_only_accepted_de
     held_future = sum(1 for r in month_results if r["month_policy"].get("future_dated"))
-    strict_ready = 29  # AT baseline
-    month_eligible = strict_ready + accepted_month
-    indicative = month_eligible  # indicative includes month-eligible
+
+    date_only_at = sum(1 for r in records if r.get("market") == "AT" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])) and "price_effective_date_incomplete" in str(r.get("blocking_reasons", [])))
+    date_only_de = sum(1 for r in records if r.get("market") == "DE" and not any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])) and "price_effective_date_incomplete" in str(r.get("blocking_reasons", [])))
+    mixed_at = sum(1 for r in records if r.get("market") == "AT" and any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])))
+    mixed_de = sum(1 for r in records if r.get("market") == "DE" and any("price_effective_date_incomplete" not in b for b in r.get("blocking_reasons", [])))
+
     return {
         "schema_version": "dach007-readiness-projection-v1",
         "as_of": as_of.isoformat(),
         "base_head": data.get("base_head"),
         "inventory_sha256": data.get("inventory_sha256"),
-        "strict": {
-            "at": 29,
-            "de": 12,
-        },
-        "month_eligible": {
-            "at": month_eligible,
-            "de": 12,
-        },
-        "indicative": {
-            "at": indicative,
-            "de": 12,
-        },
-        "operating_only": {
-            "at": 29,
-            "de": 12,
-        },
-        "blocked": {
-            "at": 416 - month_eligible,
-            "de": 196 - 12,
-        },
+        "strict": {"at": strict_at, "de": strict_de},
+        "month_eligible": {"at": month_eligible_at, "de": month_eligible_de},
+        "indicative": {"at": month_eligible_at, "de": month_eligible_de},
+        "operating_only": {"at": strict_at, "de": strict_de},
+        "blocked": {"at": assessed_at - month_eligible_at, "de": assessed_de - month_eligible_de},
         "counts": {
             "records_total": len(records),
-            "accepted_month_precision": accepted_month,
+            "accepted_month_precision": sum(1 for r in month_results if r["month_policy"]["accepted"]),
             "held_future_dated": held_future,
             "bdp_references": len(data.get("bdp_references", [])),
             "price_conflicts": len(data.get("price_conflicts", [])),
@@ -399,18 +428,23 @@ def build_readiness_projection(data: dict, as_of: date = FIXED_AS_OF) -> dict[st
             "technical_configs": len(set(t.get("config_id") for t in data.get("technical_worklist", []))),
             "de_availability_targets": len(data.get("de_availability", [])),
             "de_unassessed": sum(1 for d in data.get("de_availability", []) if d.get("status") == "UNASSESSED"),
+            "date_only_accepted_at": date_only_accepted_at,
+            "date_only_accepted_de": date_only_accepted_de,
         },
         "reconciliation": {
-            "date_only": 93,
-            "mixed_and_future": 44,
-            "at_records": 90,
-            "de_records": 47,
-            "mini_hold": "ca.786af1606d79",
+            "date_only": date_only_at + date_only_de,
+            "date_only_at": date_only_at,
+            "date_only_de": date_only_de,
+            "mixed_and_future": mixed_at + mixed_de,
+            "mixed_at": mixed_at,
+            "mixed_de": mixed_de,
+            "future_hold": "ca.786af1606d79",
         },
     }
 
-
-def main(argv: list[str] | None = None) -> int:
+def main(argv=None):
+    import argparse
+    from pathlib import Path
     parser = argparse.ArgumentParser(description="ROSETTA owner-policy rules (DACH-007)")
     parser.add_argument("--input", type=Path, default=ROOT / "ROSETTA-9.json",
                         help="Path to ROSETTA-9.json")
@@ -439,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
             for e in errors:
                 print(e)
             return 1
-        print(f"validated {len(records)} records: OK")
+        print("validated %d records: OK" % len(records))
         return 0
 
     if args.run_tests:
@@ -451,7 +485,6 @@ def main(argv: list[str] | None = None) -> int:
         print("availability validator synthetic tests: PASS")
         return 0
 
-    # Load input
     data = json.loads(args.input.read_text(encoding="utf-8"))
 
     # Verify inventory hash
@@ -460,26 +493,24 @@ def main(argv: list[str] | None = None) -> int:
         import hashlib
         inv_hash = hashlib.sha256(inv_path.read_bytes()).hexdigest()
         if inv_hash != data.get("inventory_sha256"):
-            print(f"WARNING: inventory hash mismatch: {inv_hash} != {data.get('inventory_sha256')}")
+            print("WARNING: inventory hash mismatch: %s != %s" % (inv_hash, data.get("inventory_sha256")))
         else:
-            print(f"inventory hash verified: {inv_hash}")
+            print("inventory hash verified: %s" % inv_hash)
 
     # Verify base head
     import subprocess
     try:
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(ROOT), text=True, stderr=subprocess.DEVNULL).strip()
         if head != data.get("execution_base"):
-            print(f"WARNING: HEAD {head} != execution_base {data.get('execution_base')}")
+            print("WARNING: HEAD %s != execution_base %s" % (head, data.get("execution_base")))
         else:
-            print(f"base head verified: {head}")
+            print("base head verified: %s" % head)
     except Exception:
         pass
 
-    # Apply policies
     policy_results = apply_policies(data, as_of)
-    print(f"availability validator tests: {policy_results['availability_validator_tests'] or 'PASS'}")
+    print("availability validator tests: %s" % (policy_results["availability_validator_tests"] or "PASS"))
 
-    # Build readiness projection
     projection = build_readiness_projection(data, as_of)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "dach007_readiness_projection.json").write_text(
@@ -488,7 +519,6 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(projection["strict"], indent=2))
     print(json.dumps(projection["month_eligible"], indent=2))
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
