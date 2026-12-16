@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1307,
+  "total_configurations": 1312,
   "counts_by_segment": {
-    "European commercial": 1110,
+    "European commercial": 1115,
     "Historical research": 186,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 1030,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 1031,
     "TCO_READY_AT": 4,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 72
+    "TCO_READY_DE": 76
   },
   "tco_ready_by_powertrain": {
-    "BEV": 75,
+    "BEV": 79,
     "HEV": 4,
     "ICE": 1
   },
@@ -27883,6 +27883,92 @@
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "76.1 kWh RWD Air (160 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh RWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh AWD Earth (283 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "99.8 kWh AWD GT (374 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh FWD Air (158 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
+      ]
     }
   ]
 }
