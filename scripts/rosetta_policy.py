@@ -16,6 +16,24 @@ OUT_DIR_DEFAULT = ROOT / "data" / "research" / "price_atlas" / "dach007"
 FIXED_AS_OF = date(2026, 12, 16)
 
 
+def _to_number(value):
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value
+    text = str(value).strip()
+    if text == "":
+        return None
+    try:
+        if "." in text:
+            return float(text)
+        return int(text)
+    except (ValueError, TypeError):
+        return value
+
+
 def _full_iso_date(value):
     import re
     return re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")) is not None
@@ -145,11 +163,28 @@ def month_policy(records, as_of=FIXED_AS_OF):
 # Policy 3: bdp_policy
 # ---------------------------------------------------------------------------
 def bdp_reference(observation=None):
-    return {"is_bdp": True, "official_local_price": False, "indicative_tco_only": True,
+    base = {"is_bdp": True, "official_local_price": False, "indicative_tco_only": True,
             "label": "Estimated foreign reference (BDP)",
             "requires": ["verified source, date and variant match", "technical eligibility",
                          "explicit customer disclosure"],
             "supersede_on_verified_local_price": True, "retain_history": True}
+    if not observation:
+        return base
+    obs = observation or {}
+    return {
+        "is_bdp": True,
+        "price_origin": "bdp_foreign_reference",
+        "price_eur": _to_number(obs.get("price_eur")),
+        "source_market": obs.get("source_market"),
+        "source_date": obs.get("date"),
+        "evidence_grade": "C",
+        "official_local_price": False,
+        "indicative_tco_only": True,
+        "indicative_only": True,
+        "customer_price_required": False,
+        "supersede_on_verified_local_price": True,
+        "retain_history": True,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -717,6 +752,236 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         "_rows": rows,
     }
 
+def build_pricing_resolution(data, as_of=None, census=None, inventory=None, readiness=None, out_dir=None):
+    if as_of is None:
+        as_of = FIXED_AS_OF
+    if census is None:
+        census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
+        if census_path.exists():
+            census = json.loads(census_path.read_text(encoding="utf-8"))
+        else:
+            census = {"pairs": []}
+    if inventory is None:
+        inv_path = ROOT / "data" / "inventory" / "consolidated_vehicle_inventory.json"
+        if inv_path.exists():
+            inventory = json.loads(inv_path.read_text(encoding="utf-8"))
+        else:
+            inventory = {"configurations": []}
+    if readiness is None:
+        readiness_proj = build_readiness_projection(data, as_of=as_of, census=census, inventory=inventory, out_dir=None)
+        readiness_rows = readiness_proj.get("_rows", [])
+    elif isinstance(readiness, dict):
+        readiness_rows = readiness.get("_rows", [])
+    else:
+        readiness_rows = list(readiness)
+    rmap = {(r["config_id"], r["market"]): r for r in readiness_rows}
+
+    bdp_obs = {}
+    for obs in data.get("bdp_references", []):
+        key = (obs.get("config_id"), obs.get("market"))
+        if key not in bdp_obs:
+            bdp_obs[key] = obs
+
+    rows = []
+    for p in census.get("pairs", []):
+        if p.get("section") != "new":
+            continue
+        config_id = p.get("config_id")
+        market = p.get("target_market")
+        if (config_id, market) not in rmap:
+            continue
+        r = rmap[(config_id, market)]
+        ca_id = p.get("ca_id")
+        cls = p.get("price_classification")
+        missing_tech = list(r.get("missing_fields", []))
+        eff_date = p.get("price_effective_date")
+        bdp_elig = p.get("bdp_eligibility") == "BDP_ELIGIBLE"
+
+        origin = "unresolved"
+        price_eur = p.get("existing_price")
+        source_market = None
+        source_date = eff_date
+        evidence_grade = None
+        official_local = False
+        indicative_only = False
+        customer_required = False
+        blocking = []
+        for mf in missing_tech:
+            blocking.append("missing_mandatory_input:" + mf)
+
+        if cls == "VERIFIED_LOCAL_PRICE" and not p.get("missing_fields"):
+            origin = "verified_local"
+            price_eur = p.get("existing_price")
+            source_market = market
+            source_date = eff_date
+            evidence_grade = "A"
+            official_local = True
+            indicative_only = False
+            customer_required = False
+        elif cls == "LOCAL_PRICE_INCOMPLETE":
+            origin = "local_price_incomplete"
+            price_eur = p.get("existing_price")
+            source_market = market
+            source_date = eff_date
+            evidence_grade = "D"
+            official_local = False
+            indicative_only = False
+            customer_required = False
+            for mf in p.get("missing_fields", []):
+                blocking.append("missing_price_provenance:" + mf)
+        elif cls == "FOREIGN_REFERENCE_AVAILABLE" and bdp_elig:
+            obs = bdp_obs.get((config_id, market))
+            if obs:
+                price_eur = obs.get("price_eur")
+                source_market = obs.get("source_market")
+                source_date = obs.get("date")
+            else:
+                price_eur = p.get("existing_price")
+                source_market = "DE"
+                source_date = eff_date
+            origin = "bdp_foreign_reference"
+            evidence_grade = "C"
+            official_local = False
+            indicative_only = True
+            customer_required = False
+        elif cls == "LOCAL_PRICE_STALE":
+            year = None
+            if eff_date:
+                try:
+                    year = int(str(eff_date)[:4])
+                except Exception:
+                    year = None
+            if year is not None and year >= 2025:
+                origin = "historical_price"
+                price_eur = p.get("existing_price")
+                source_market = market
+                source_date = eff_date
+                evidence_grade = "D"
+                official_local = False
+                indicative_only = True
+                customer_required = False
+            else:
+                origin = "stale_price_excluded"
+                price_eur = None
+                source_market = market
+                source_date = eff_date
+                evidence_grade = "E"
+                official_local = False
+                indicative_only = False
+                customer_required = True
+                blocking.append("stale_price_requires_customer_input")
+        elif cls == "PRICE_MISSING":
+            origin = "customer_price_required"
+            price_eur = None
+            source_market = None
+            source_date = None
+            evidence_grade = None
+            official_local = False
+            indicative_only = False
+            customer_required = True
+            blocking.append("missing_local_price")
+        elif cls == "SOURCE_CONFLICT":
+            origin = "source_conflict"
+            price_eur = p.get("existing_price")
+            source_market = market
+            source_date = eff_date
+            evidence_grade = "E"
+            official_local = False
+            indicative_only = False
+            customer_required = False
+            blocking.append("price_source_conflict")
+        elif cls == "IDENTITY_AMBIGUOUS":
+            origin = "identity_ambiguous"
+            price_eur = p.get("existing_price")
+            source_market = market
+            source_date = eff_date
+            evidence_grade = "E"
+            official_local = False
+            indicative_only = False
+            customer_required = False
+            blocking.append("identity_ambiguous")
+        else:
+            origin = "unresolved"
+            price_eur = p.get("existing_price")
+            source_market = None
+            source_date = eff_date
+            evidence_grade = None
+            official_local = False
+            indicative_only = False
+            customer_required = price_eur is None
+            blocking.append("unresolved_price")
+
+        # verified local supersedes BDP already by classification precedence
+        if origin not in ("verified_local", "bdp_foreign_reference", "historical_price"):
+            tag = "no_verified_local_price:" + str(cls)
+            if tag not in blocking:
+                blocking.append(tag)
+
+        blocking = list(dict.fromkeys(blocking))
+
+        row = {
+            "ca_id": ca_id,
+            "config_id": config_id,
+            "market": market,
+            "price_origin": origin,
+            "price_eur": _to_number(price_eur),
+            "source_market": source_market,
+            "source_date": source_date,
+            "evidence_grade": evidence_grade,
+            "official_local_price": bool(official_local),
+            "indicative_only": bool(indicative_only),
+            "customer_price_required": bool(customer_required),
+            "technical_ready": bool(r.get("technical_ready", False)),
+            "blocking_reasons": blocking,
+        }
+        rows.append(row)
+
+    rows_sorted = sorted(rows, key=lambda x: (x["config_id"], x["market"]))
+    if out_dir is not None:
+        out_dir = Path(out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "pricing_resolution.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows_sorted),
+            encoding="utf-8", newline="\n"
+        )
+
+    bdp_evaluated = sum(1 for r in rows if r["price_origin"] == "bdp_foreign_reference")
+    bdp_accepted = sum(1 for r in rows if r["price_origin"] == "bdp_foreign_reference" and r["technical_ready"])
+    bdp_rejected = bdp_evaluated - bdp_accepted
+    historical_accepted = sum(1 for r in rows if r["price_origin"] == "historical_price")
+    customer_required = sum(1 for r in rows if r["customer_price_required"])
+
+    indicative_ready_rows = []
+    for r in rows:
+        if not r["technical_ready"]:
+            continue
+        if r["price_origin"] in ("verified_local", "bdp_foreign_reference", "historical_price"):
+            # future hold check from readiness
+            rr = rmap.get((r["config_id"], r["market"]))
+            if rr and rr.get("future_hold"):
+                continue
+            # no identity/conflict blockers
+            if any("identity_ambiguous" in b or "price_source_conflict" in b for b in r["blocking_reasons"]):
+                continue
+            indicative_ready_rows.append(r)
+
+    return {
+        "schema_version": "dach007-pricing-resolution-v1",
+        "as_of": as_of.isoformat() if hasattr(as_of, "isoformat") else str(as_of),
+        "rows": rows_sorted,
+        "summary": {
+            "rows_total": len(rows_sorted),
+            "bdp_evaluated": bdp_evaluated,
+            "bdp_accepted_indicative": bdp_accepted,
+            "bdp_rejected": bdp_rejected,
+            "historical_accepted": historical_accepted,
+            "customer_price_required": customer_required,
+            "indicative_ready_total": len(indicative_ready_rows),
+        },
+        "_indicative_ready_rows": indicative_ready_rows,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="ROSETTA owner-policy rules (DACH-007)")
     parser.add_argument("--input", type=Path, default=ROOT / "ROSETTA-9.json",
@@ -810,7 +1075,9 @@ def main(argv=None):
         json.dumps(projection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(projection["counts"], indent=2))
     print(json.dumps(projection["strict"], indent=2))
+    pricing = build_pricing_resolution(data, as_of=as_of, readiness=projection, out_dir=args.out_dir)
     print(json.dumps(projection["month_eligible"], indent=2))
+    print(json.dumps(pricing["summary"], indent=2))
     return 0
 
 

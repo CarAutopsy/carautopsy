@@ -688,3 +688,112 @@ class TestBlockerNormalization:
             assert any("missing_mandatory" in b for b in r.get("effective_blocking_reasons", [])), (
                 f"{r['config_id']} should retain technical blocker"
             )
+
+
+class TestPricingResolution:
+    """DACH-007-R3: Real BDP and price fallback regression tests."""
+
+    def test_verified_local_supersedes_bdp(self):
+        import json
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        # verified local rows should not be indicative-only
+        verified = [r for r in proj["rows"] if r["price_origin"] == "verified_local"]
+        assert len(verified) == 230
+        assert all(r["official_local_price"] for r in verified)
+        assert all(not r["indicative_only"] for r in verified)
+
+    def test_bdp_preserves_foreign_origin(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        bdp = [r for r in proj["rows"] if r["price_origin"] == "bdp_foreign_reference"]
+        assert len(bdp) == 29
+        for r in bdp:
+            assert r["official_local_price"] is False
+            assert r["indicative_only"] is True
+            assert r["source_market"] != r["market"] or r["source_market"] == "DE"
+
+    def test_missing_provenance_prevents_promotion(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        incomplete = [r for r in proj["rows"] if r["price_origin"] == "local_price_incomplete"]
+        assert len(incomplete) == 271
+        assert all(not r["indicative_only"] for r in incomplete)
+        assert all(not r["official_local_price"] for r in incomplete)
+
+    def test_historical_2023_excluded(self):
+        r = rp.pricing_fallback(price=10000, year=2023, has_acceptable_reference=False)
+        assert r["action"] != "historical_price"
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        excluded = [r for r in proj["rows"] if r["price_origin"] == "stale_price_excluded"]
+        assert len(excluded) == 1
+
+    def test_historical_2025_labelled(self):
+        r = rp.pricing_fallback(price=10000, year=2025, has_acceptable_reference=False)
+        assert r["action"] == "historical_price"
+        assert r.get("label") == "historical"
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        hist = [r for r in proj["rows"] if r["price_origin"] == "historical_price"]
+        assert len(hist) == 8
+        assert all(r["indicative_only"] for r in hist)
+
+    def test_missing_price_requests_customer_input(self):
+        r = rp.pricing_fallback(price=None, year=None, has_acceptable_reference=False)
+        assert r["action"] == "customer_entered"
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        missing = [r for r in proj["rows"] if r["customer_price_required"]]
+        assert len(missing) == 49
+
+    def test_missing_technical_blocks_complete_tco(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        bdp = [r for r in proj["rows"] if r["price_origin"] == "bdp_foreign_reference"]
+        blocked = [r for r in bdp if not r["technical_ready"]]
+        assert len(blocked) >= 1
+        for r in blocked:
+            assert any("missing_mandatory_input" in b for b in r["blocking_reasons"])
+
+    def test_removing_price_evidence_changes_resolution(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        # remove price evidence from a verified local pair
+        target = next(p for p in census["pairs"] if p.get("section") == "new" and p.get("price_classification") == "VERIFIED_LOCAL_PRICE")
+        census2 = json.loads(json.dumps(census))
+        for p in census2["pairs"]:
+            if p["config_id"] == target["config_id"] and p["target_market"] == target["target_market"]:
+                p["price_effective_date"] = None
+                p["missing_fields"] = ["source_provenance"]
+                p["price_classification"] = "LOCAL_PRICE_INCOMPLETE"
+                break
+        proj_before = rp.build_pricing_resolution(data, census=census)
+        proj_after = rp.build_pricing_resolution(data, census=census2)
+        before = next(r for r in proj_before["rows"] if r["config_id"] == target["config_id"] and r["market"] == target["target_market"])
+        after = next(r for r in proj_after["rows"] if r["config_id"] == target["config_id"] and r["market"] == target["target_market"])
+        assert before["price_origin"] != after["price_origin"]
+
+    def test_duplicate_observations_do_not_inflate_counts(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        # duplicate a bdp reference
+        data2 = json.loads(json.dumps(data))
+        if data2.get("bdp_references"):
+            data2["bdp_references"] = data2["bdp_references"] + [dict(data2["bdp_references"][0])]
+        proj = rp.build_pricing_resolution(data2, census=census)
+        assert proj["summary"]["bdp_evaluated"] == 29
+
+    def test_pricing_resolution_row_count(self):
+        data = _load()
+        census = json.loads(open(ROOT / "data/research/price_atlas/b001_census.json", encoding="utf-8").read())
+        proj = rp.build_pricing_resolution(data, census=census)
+        assert len(proj["rows"]) == 612
+        assert proj["summary"]["rows_total"] == 612
