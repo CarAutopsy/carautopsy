@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 264,
+    "total_entries": 272,
     "by_market": {
-      "AT": 135,
-      "DE": 129
+      "AT": 145,
+      "DE": 127
     },
     "by_missing_count": {
-      "1": 145,
+      "1": 153,
       "2": 119
     },
-    "one_field_away": 145,
+    "one_field_away": 153,
     "two_fields_away": 119
   },
   "at_near_ready": [
@@ -1250,6 +1250,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix1.u11.edrive20.bev",
       "make": "BMW",
       "model": "iX1",
@@ -1297,6 +1347,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "make": "Audi",
+      "model": "A6",
+      "variant": "Avant e-tron performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 10,
       "research_priority": "P1"
     },
     {
@@ -2802,35 +2877,259 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price",
+        "electric_continuous_power_kw"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "at_own_weight_kg",
+          "field": "at_eur_price",
           "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
@@ -4799,74 +5098,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 9,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "eDrive40 250 kW (340 PS) AT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 9,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -4949,24 +5198,199 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
       "make": "Audi",
-      "model": "A6",
-      "variant": "Avant e-tron performance",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "e-tron GT",
+      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -6333,17 +6757,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
       "make": "BMW",
       "model": "i7",
-      "variant": "M70 xDrive 500 kW (680 PS) AT",
+      "variant": "50 xDrive 335 kW (455 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -6354,10 +6778,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -6365,259 +6789,35 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i7",
+      "variant": "60 xDrive 400 kW (544 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price",
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "e-tron GT",
-      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
+      "brand_popularity_rank": 9,
       "research_priority": "P2"
     },
     {
@@ -8687,6 +8887,56 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
+      "make": "BMW",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "bmw.ix1.u11.edrive20.bev",
       "make": "BMW",
       "model": "iX1",
@@ -8734,6 +8984,31 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 9,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "make": "Audi",
+      "model": "A6",
+      "variant": "Avant e-tron performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 10,
       "research_priority": "P1"
     },
     {
@@ -9962,74 +10237,24 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 9,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "eDrive40 250 kW (340 PS) AT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 9,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
-      "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -10112,24 +10337,199 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "audi.a6.avant-e-tron-performance.bev",
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
       "make": "Audi",
-      "model": "A6",
-      "variant": "Avant e-tron performance",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "e-tron GT",
+      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -12264,35 +12664,259 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
       "make": "BMW",
-      "model": "i5",
-      "variant": "xDrive40 290 kW (394 PS) AT",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price",
+        "electric_continuous_power_kw"
       ],
       "missing_count": 2,
       "blocking_field_details": [
         {
-          "field": "at_own_weight_kg",
+          "field": "at_eur_price",
           "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 9,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 10,
       "research_priority": "P2"
     },
     {
@@ -13768,17 +14392,17 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
       "make": "BMW",
       "model": "i7",
-      "variant": "M70 xDrive 500 kW (680 PS) AT",
+      "variant": "50 xDrive 335 kW (455 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -13789,10 +14413,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -13800,259 +14424,35 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i7",
+      "variant": "60 xDrive 400 kW (544 PS) AT",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price",
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q4 e-tron",
-      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "Q6 e-tron",
-      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
-      "make": "Audi",
-      "model": "e-tron GT",
-      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 10,
+      "brand_popularity_rank": 9,
       "research_priority": "P2"
     },
     {

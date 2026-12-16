@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 980,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 976,
     "TCO_READY_AT": 5,
-    "TCO_READY_AT_AND_DE": 14,
-    "TCO_READY_DE": 120
+    "TCO_READY_AT_AND_DE": 15,
+    "TCO_READY_DE": 123
   },
   "tco_ready_by_powertrain": {
-    "BEV": 134,
+    "BEV": 138,
     "HEV": 4,
     "ICE": 1
   },
@@ -1181,18 +1181,14 @@
       "variant": "Avant e-tron performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.allrad-quattro.ice-petrol",
@@ -1506,13 +1502,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1528,13 +1521,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1550,13 +1540,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1572,13 +1559,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1686,13 +1670,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1708,13 +1689,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1730,13 +1708,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -1799,13 +1774,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -2950,18 +2922,14 @@
       "variant": "M60 xDrive 442 kW (601 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.i5.edrive40-250-kw-340-ps-at.bev",
@@ -2970,18 +2938,14 @@
       "variant": "eDrive40 250 kW (340 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev",
@@ -2990,17 +2954,12 @@
       "variant": "xDrive40 290 kW (394 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
@@ -3016,14 +2975,11 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -3040,14 +2996,11 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -3063,13 +3016,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {

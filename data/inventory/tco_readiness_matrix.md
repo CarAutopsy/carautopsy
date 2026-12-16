@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 980, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 14, 'TCO_READY_DE': 120}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 134, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 976, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 15, 'TCO_READY_DE': 123}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 138, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -19,6 +19,10 @@ Total configurations evaluated: **1316**
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
@@ -45,7 +49,3 @@ Total configurations evaluated: **1316**
 | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `honda.civic.fl-11th-gen-facelift-my2026-2025-10-present.2-0-i-mmd-e-hev-elegance-sport-advance.fwd.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | purchase_price_excl_vat_eur | — |
-| `jaecoo.5.bev.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev3.58-3-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev3.58-3-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev3.81-4-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
