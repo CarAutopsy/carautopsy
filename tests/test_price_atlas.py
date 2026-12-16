@@ -280,6 +280,68 @@ class DachReadinessTests(unittest.TestCase):
         self.assertEqual(inventory, before)
 
 
+class Dach006BmwI4DatePrecisionTests(unittest.TestCase):
+    """ROSETTA DACH-006: month-only evidence is never promoted to a day."""
+
+    ARTIFACT = ROOT / "data/research/price_atlas/dach006_bmw_i4_at.jsonl"
+    TARGETS = {
+        "ca.93d433e8bd07": "bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev",
+        "ca.3e94b5f80d03": "bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev",
+        "ca.614661d3d44a": "bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev",
+        "ca.60a6a176e605": "bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev",
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = cls.ARTIFACT.read_text(encoding="utf-8")
+        cls.records = [json.loads(line) for line in cls.text.splitlines() if line.strip()]
+
+    def test_artifact_holds_exactly_the_four_targets(self):
+        self.assertEqual(len(self.records), 4)
+        self.assertEqual({r["ca_id"]: r["config_id"] for r in self.records}, self.TARGETS)
+        self.assertEqual({r["market"] for r in self.records}, {"AT"})
+
+    def test_month_precision_is_retained_and_never_converted_to_a_day(self):
+        for record in self.records:
+            self.assertEqual(record["existing_date"], "2026-11")
+            self.assertIsNone(record["verified_effective_date"])
+            self.assertEqual(record["date_precision"], "MONTH")
+            self.assertEqual(record["status"], "MONTH_PRECISION_ONLY")
+            self.assertNotEqual(record["verified_effective_date"], "2026-11-01")
+        self.assertNotIn("2026-11-01", self.text)
+        self.assertNotIn("VERIFIED", {r["status"] for r in self.records})
+
+    def test_every_record_carries_explicit_source_evidence(self):
+        for record in self.records:
+            self.assertTrue(record["source_url"].startswith("https://www.bmw.at/"))
+            self.assertRegex(record["source_sha256"], r"^[0-9a-f]{64}$")
+            self.assertEqual(record["page"], 22)
+            self.assertIn("Preisstand 11/2026", record["exact_excerpt"])
+
+    def test_month_only_price_date_is_not_price_ready(self):
+        cfg = one_config(market="AT", value=50000, date="2026-11", basis="uvp_gross", source_id="R-INT-MONTH")
+        inventory = {"configurations": [cfg]}
+        row = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, registry={}))["configurations"][0]
+        self.assertFalse(row["price_ready"])
+        self.assertIn("price_effective_date_incomplete:2026-11", row["blocking_reasons"])
+
+    def test_prices_specs_and_identities_of_the_four_records_are_unchanged(self):
+        inventory = atlas.load_inventory()
+        by_id = {c["config_id"]: c for c in inventory["configurations"]}
+        for record in self.records:
+            cfg = by_id[record["config_id"]]
+            at = [o for o in cfg.get("market_observations") or [] if o.get("market") == "AT"]
+            self.assertTrue(at)
+            self.assertEqual(at[0]["price_date"], "2026-11")
+
+    def test_readiness_counts_are_unchanged_by_this_artifact(self):
+        inventory = atlas.load_inventory()
+        evidence = json.loads(atlas.EVIDENCE.read_text(encoding="utf-8"))
+        summary = atlas.build_dach_readiness(inventory, atlas.build_census(inventory, evidence=evidence))["summary"]
+        self.assertEqual(summary["AT"]["tco_ready"], 29)
+        self.assertEqual(summary["DE"]["tco_ready"], 12)
+
+
 class PricingSemanticsTests(unittest.TestCase):
     def test_verified_local_price_takes_precedence_over_bdp_estimate(self):
         cfg = one_config(
