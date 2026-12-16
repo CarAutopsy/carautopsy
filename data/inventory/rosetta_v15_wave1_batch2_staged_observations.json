@@ -1,0 +1,73 @@
+{
+  "batch_id": "v15-wave1-batch2",
+  "generated_at": "2026-12-17T00:10:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "cupra",
+      "model": "Born",
+      "variant": "VZ",
+      "fields": {
+        "at_own_weight_kg": 1929,
+        "gross_vehicle_weight_kg": 2430
+      },
+      "raw_eu_curb_weight_kg": 2004,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/born/1generation-facelift/350016/",
+      "audit_note": "ADAC manufacturer spec (79 kWh VZ ab 06/26): Leergewicht (EU) 2,004 kg -> 1,929 kg AT own weight; GVW 2,430 kg (pre-facelift EU 1,999 kg). Clears Cupra 100%."
+    },
+    {
+      "make": "mini",
+      "model": "Cooper",
+      "variant": "E Classic Trim",
+      "fields": {
+        "at_own_weight_kg": 1540,
+        "gross_vehicle_weight_kg": 1990,
+        "electric_continuous_power_kw": 55
+      },
+      "raw_eu_curb_weight_kg": 1615,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/mini/j01-f65-f66-f67/348636/",
+      "audit_note": "ADAC manufacturer spec (135 kW / 184 PS J01): Leergewicht (EU) 1,615 kg -> 1,540 kg AT own weight; GVW 1,990 kg; Nennleistung 55 kW. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "fiat",
+      "model": "600e",
+      "variant": "LaPrima",
+      "fields": {
+        "de_eur_price": 36990,
+        "gross_vehicle_weight_kg": 2025,
+        "electric_continuous_power_kw": 62
+      },
+      "raw_eu_curb_weight_kg": 1595,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/600/365/328873/",
+      "audit_note": "ADAC manufacturer spec (115 kW / 156 PS): DE Grundpreis €36,990, GVW 2,025 kg, Nennleistung 62 kW. Only at_eur_price remains."
+    },
+    {
+      "make": "fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "fields": {
+        "gross_vehicle_weight_kg": 2025
+      },
+      "raw_eu_curb_weight_kg": 1595,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/600/365/328873/",
+      "audit_note": "All Fiat 600e (365) 115 kW trims share GVW 2,025 kg across ADAC catalog. Only de_eur_price remains."
+    },
+    {
+      "make": "fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "fields": {
+        "gross_vehicle_weight_kg": 2025
+      },
+      "raw_eu_curb_weight_kg": 1595,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/600/365/328873/",
+      "audit_note": "All Fiat 600e (365) 115 kW trims share GVW 2,025 kg across ADAC catalog. Only de_eur_price remains."
+    }
+  ]
+}
