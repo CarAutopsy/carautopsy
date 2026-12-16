@@ -24899,13 +24899,10 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -24921,13 +24918,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -25630,14 +25624,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -25653,14 +25644,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -25676,14 +25664,11 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_own_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
