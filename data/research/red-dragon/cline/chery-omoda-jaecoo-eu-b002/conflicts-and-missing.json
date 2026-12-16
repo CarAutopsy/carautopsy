@@ -1,0 +1,63 @@
+{
+    "schema_version":  "red-dragon-conflicts-1",
+    "packet":  "RED-DRAGON-OMODA-JAECOO-EU-B002",
+    "conflicts":  [
+                      {
+                          "id":  "RD-B002-C01",
+                          "area":  "Duplicate OMODA 9 PHEV",
+                          "detail":  "TG 1OG101/AXB782/AXB789 identical TVV T41/FHL4GL/54E127A and specs - administrative re-registrations. Deduplicate to 1.",
+                          "severity":  "low"
+                      },
+                      {
+                          "id":  "RD-B002-C02",
+                          "area":  "Swiss fuel code C",
+                          "detail":  "All HEV/PHEV rows carry Swiss fuel code C (unmapped). HOWEVER the off_vehicle_charging_index field resolves this: PHEV rows have TRUE, HEV rows FALSE, BEV FALSE+electric motor code. This retroactively resolves conflict RD-B001-C02 (B001 core batch). Engine code SQRH4J15 (Chery 1.5L turbo hybrid) confirmed across all hybrid rows; TZ180SMZB0 is the JAECOO 5 BEV electric motor.",
+                          "severity":  "medium",
+                          "resolution":  "RESOLVED via off_vehicle_charging_index"
+                      }
+                  ],
+    "missing_information":  [
+                                {
+                                    "id":  "RD-B002-M01",
+                                    "area":  "EU prices",
+                                    "detail":  "omoda.de is JS-rendered SPA; prices not server-side. Other EU domains unreachable.",
+                                    "severity":  "high"
+                                },
+                                {
+                                    "id":  "RD-B002-M02",
+                                    "area":  "Battery specs",
+                                    "detail":  "No chemistry, capacity, or charging specs in the Swiss register.",
+                                    "severity":  "high"
+                                },
+                                {
+                                    "id":  "RD-B002-M03",
+                                    "area":  "Range/consumption",
+                                    "detail":  "CLTC/WLTC/NEDC/WLTP not in the Swiss register.",
+                                    "severity":  "high"
+                                },
+                                {
+                                    "id":  "RD-B002-M04",
+                                    "area":  "Engine displacement/code",
+                                    "detail":  "Hybrid rows have max_net_power but displacement/code often null for hybrids.",
+                                    "severity":  "medium"
+                                },
+                                {
+                                    "id":  "RD-B002-M05",
+                                    "area":  "Towing capacity",
+                                    "detail":  "Tow-mass boolean present but specific values not consistently populated.",
+                                    "severity":  "low"
+                                },
+                                {
+                                    "id":  "RD-B002-M06",
+                                    "area":  "CN market equivalents",
+                                    "detail":  "CN-market OMODA/JAECOO not collected; CN prices and CLTC deferred to B003.",
+                                    "severity":  "high"
+                                },
+                                {
+                                    "id":  "RD-B002-M07",
+                                    "area":  "DE stock evidence",
+                                    "detail":  "Zero Chery-family rows in the staged KBA bestand release.",
+                                    "severity":  "medium"
+                                }
+                            ]
+}

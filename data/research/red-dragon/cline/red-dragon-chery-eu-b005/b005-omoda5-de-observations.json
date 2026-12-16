@@ -1,0 +1,81 @@
+{
+ "schema_version": "red-dragon-chery-eu-b005-observations-1",
+ "packet": "RED-DRAGON-CHERY-EU-B005",
+ "batch": 1,
+ "model_family": "OMODA 5 (HEV + EV), Germany",
+ "evidence_status": "UNVERIFIED / RESEARCH_ONLY",
+ "retrieved_at_utc": "2026-12-08",
+ "source": {
+  "id": "omodajaecoo-auto-de-omoda5",
+  "publisher": "OMODA & JAECOO Deutschland (official brand site of the German importer)",
+  "urls": [
+   "https://www.omodajaecoo-auto.de/",
+   "https://www.omodajaecoo-auto.de/modelle/omoda-5",
+   "https://www.omodajaecoo-auto.de/modelle/omoda-5/hev-technische-daten"
+  ],
+  "server_rendered": true,
+  "note": "Server-side HTML (268/216/204 KB); the B002 finding 'omoda.de reachable' actually pointed at a fashion boutique - the real German brand domain is omodajaecoo-auto.de"
+ },
+ "prices_eur": {
+  "basis": "Unverbindliche Preisempfehlung des Herstellers (MSRP) inkl. 19% MwSt.; Ueberfuehrungs-, Zulassungs- und Nebenkosten nicht enthalten",
+  "OMODA_5_HEV": {"Select": 28900, "Exclusive": 31900},
+  "OMODA_5_EV": {"starting_price_ab": 36900, "variants": "NOT RETRIEVED in batch 1 (EV tech/price page is next batch)"}
+ },
+ "technical_data_omoda5_hev": {
+  "page": "/modelle/omoda-5/hev-technische-daten",
+  "powertrain": {"fuel": "Benzin/Strom", "drive": "Vorderradantrieb (FWD)", "engine": "1.5 TGDI Turbo, 4 Zylinder, 1499 cm3, Direkteinspritzung",
+                 "gearbox": "DHT-Hybridgetriebe", "system_power_kw": 165, "system_torque_nm": 295, "euro_class": "Euro 6E-b"},
+  "battery": {"type": "NCM", "capacity_kwh": 1.83, "note": "HEV traction battery (small-capacity hybrid pack); tank 51 L"},
+  "performance": {"vmax_kmh": 175, "accel_0_100_s": 7.9, "fuel_consumption_wltp_l_100km": 5.3,
+                  "co2_g_km": 120, "co2_class": "D",
+                  "site_quirk": "the spec table prints 'Elektrische Reichweite (WLTP) (km) 1.000' while the model page prints 'Gesamtreichweite (WLTP) 1000 km' - the 1.000 km figure is the TOTAL range, mislabeled on the tech-data page; flagged, not silently corrected"},
+  "dimensions": {"length_mm": 4447, "width_mm": 1824, "height_mm": 1588, "wheelbase_mm": 2610,
+                 "kerb_weight_kg": 1621, "gvw_kg": 2052, "towing_unbraked_kg": 750,
+                 "boot_l_vda211_folded_vda214": "300 / 1.079", "roof_load_kg": 75},
+  "variants_equipment": {
+   "wheels": {"Select": "17 Zoll Leichtmetallraeder", "Exclusive": "18 Zoll Leichtmetallraeder (o/optional marker on Select row)"},
+   "soundsystem": {"Select": "6 Lautsprecher", "Exclusive": "SONY Premium 8 Lautsprecher"},
+   "sunroof": "elektrisches Schiebe-/Ausstelldach Exclusive only (o on Select)",
+   "screens": "24,6 Zoll gebogenes Dual-Screen-Display beide"
+  }
+ },
+ "technical_data_omoda5_ev_partial": {
+  "source_page": "/modelle/omoda-5",
+  "consumption_wltp_kwh_100km": 15.9,
+  "range_wltp_km": 430,
+  "co2": 0,
+  "co2_class": "A",
+  "dc_fast_charge": "10-80% in 34 Min. bei 130 kW",
+  "note": "full EV spec page is the next batch"
+ },
+ "warranty_de": {
+  "fahrzeuggarantie": "7 Jahre oder bis zu 150.000 km (je nachdem, welches Ereignis zuerst eintritt)",
+  "lackgarantie": "3 Jahre",
+  "durchrostung": "12 Jahre Garantie gegen Durchrostung (von innen nach aussen, gem. Industriestandard) einschliesslich Rostschutzvorsorge",
+  "e_antrieb_komponenten_akkupack": "8 Jahre oder bis zu 160.000 km",
+  "pannenhilfe": "Europaweite Pannenhilfe fuer 3 Jahre ab Erstzulassung",
+  "mobilitaetsservice": "Ersatzfahrzeug bei Garantiereparaturen mit Dauer von mehr als 4 Stunden",
+  "teileverfuegbarkeit": "Bis zu 10 Jahre nach Produktionsende des jeweiligen Modells",
+  "significance": "UNLIKE the XPENG brochures, the Chery-brand DE site documents warranty terms explicitly"
+ },
+ "lineup_germany_observed": ["OMODA 5 (HEV + EV)", "OMODA 9 PHEV", "JAECOO 5 (HEV + EV)", "JAECOO 7 PHEV"],
+ "lineup_germany_absent": ["OMODA 7", "JAECOO 8", "EXLANTIX ES", "EXLANTIX ET"],
+ "other_official_data_points_on_site": {
+  "JAECOO_7_PHEV": {"wltp_weighted": "15,1 kWh plus 2,4 L/100 km", "entladen_kombiniert": "6,0 L/100 km", "eaer_km": 90, "co2": "54 g/km (Euro 6E-b)", "select_uvp_eur": 36900, "leasing": "ab 259 EUR/Monat, 48 Monate, 40000 km, Sonderzahlung 4500 EUR (ALD/Ayvens), bis 31.12.2026"},
+  "JAECOO_5_EV": {"wltp_kwh_100km": 16.5, "range_km": 402, "select_uvp_eur": 32400, "leasing": "ab 179 EUR/Monat, Sonderzahlung 6000 EUR"},
+  "JAECOO_5_HEV": {"select_uvp_eur": 27900, "leasing": "ab 369 EUR/Monat, 10000 km/Jahr, ohne Sonderzahlung"},
+  "OMODA_9_PHEV": {"wltp_weighted": "19,5 kWh plus 1,6 l/100 km", "entladen_kombiniert": "6,9 l/100 km", "eaer_km": 145, "co2": "38 g/km (Euro 6E-b)", "ab_preis_eur": 52900, "exclusive_leasing": "ab 599 EUR/Monat"}
+ },
+ "cross_reference": {
+  "chery_omoda_jaecoo_eu_b002": "B002 had only omoda.de (fashion boutique false-positive) + Swiss TAS type-approval data; this batch adds the first real European commercial configuration data (DE prices, WLTP, warranty)",
+  "chery_core_b001": "national identifier crosswalk and family roster remain the ledger basis; B005 prices/WLTP/warranty will map onto the same family keys at ingestion",
+  "note": "no Chinese domestic configurations were researched in this batch (per work order: European gaps first)"
+ },
+ "gaps": [
+  {"field": "OMODA_5_EV full technical data + variant prices", "reason": "EV tech page not yet fetched (next batch)"},
+  {"field": "service interval schedule / service costs", "reason": "not present on the fetched pages; candidate locations: Service section, Konfigurator, DAT Leitfaden"},
+  {"field": "Austria pricing", "reason": "Austrian official site to be located in the next batch (omoda.at is NOT the car brand per B002 connectivity findings; likely omodajaecoo-auto.at or importer site)"},
+  {"field": "tyre sizes", "reason": "wheel sizes shown (17/18 Zoll) but no tyre designation on the fetched pages"}
+ ]
+}
+

@@ -1,0 +1,31 @@
+{
+  "schema_version": "dragon-xpeng-contradictions-1",
+  "packet": "DRAGON-XPENG-EUROPE-B002-PRIMARY-SOURCES",
+  "principle": "Contradictions are recorded, never silently resolved. Where one edition disambiguates a merged cell of another, the resolution is attributed to the disambiguating edition.",
+  "edition_contradictions": [
+    { "id": "RDX-C01", "model": "X9", "field": "boot_volume_l", "x9_at_2026_05": "721 / 2250 folded", "x9_de_2026_11": "625 / 2386 folded", "status": "UNRESOLVED between editions", "note": "both labelled 'bei voller Bestuhlung / bei umgeklappter Ruecksitzbank'; differing VDA measurement basis or spec change - needs measurement-method confirmation" },
+    { "id": "RDX-C02", "model": "X9", "field": "consumption_wltp_std_kwh_100km", "x9_at_2026_05": 20.2, "x9_de_2026_11": 20.0, "status": "UNRESOLVED (value drift between editions)" },
+    { "id": "RDX-C03", "model": "X9", "field": "accel_0_100_long_range_s", "x9_at_2026_05": 7.75, "x9_de_2026_11": 7.8, "status": "RESOLVED as rounding drift, same underlying value" },
+    { "id": "RDX-C04", "model": "X9", "field": "battery_net_kwh", "x9_at_2026_05": "tba (all three variants)", "x9_de_2026_11": "93.9 / 93.9 / 106.7", "status": "RESOLVED by later edition" },
+    { "id": "RDX-C05", "model": "X9", "field": "cell_type_long_range", "x9_at_2026_05": "NCM centered between Long and AWD columns (merged-cell ambiguity)", "x9_de_2026_11": "Zelltyp row shows LFP and NCM; battery rows resolve Long=94.8 LFP-compatible, AWD=110", "status": "RESOLVED as: Std=LFP, Long=LFP, AWD=NCM", "note": "coordinate analysis of the AT edition initially suggested NCM merged over Long+AWD; the DE edition battery/net values (93.9 for Long vs 106.7 for AWD) support Std/Long=LFP, AWD=NCM" },
+    { "id": "RDX-C06", "model": "G9", "field": "v2l_power", "g9_de_2025_10": "6 kW 230V AC", "g9_de_2026_10": "3.3 kW 230V AC", "status": "UNRESOLVED edition contradiction - V2L rating reduced between editions; could be hardware change or correction" },
+    { "id": "RDX-C07", "model": "G9", "field": "rated_power_rows", "g9_de_2025_10": "absent (peak only)", "g9_de_2026_10": "110 / 160 kW (50+110) present", "status": "RESOLVED: rated-power distinction added in 2026-10 edition; historical edition simply does not document rated power" },
+    { "id": "RDX-C08", "model": "P7+", "field": "torque_nm", "p7plus_de_2026_11": "two values (450, 670=F220+H450) across three columns - merged cell", "p7plus_at_2026_07": "three explicit values (450, 450, 670)", "status": "RESOLVED by earlier edition: Std=450, Long=450, AWD=670" },
+    { "id": "RDX-C09", "model": "P7+", "field": "lineup", "p7plus_nl_2026_02": "two variants (Long Range, AWD Performance)", "p7plus_de_at_2026_11": "three variants (Standard Range added)", "status": "RESOLVED: lineup expanded between Feb and Oct 2026 editions" },
+    { "id": "RDX-C10", "model": "P7+", "field": "dc_time_window", "p7plus_de_2026_02 and at_2026_07": "20-80% 10 min only", "p7plus_de_at_2026_11": "10-80% 12 min / 20-80% 10 min", "status": "RESOLVED: newer editions add the 10-80% figure" },
+    { "id": "RDX-C11", "model": "G6", "field": "dc_peak_kw_awd", "g6-de-2026-10": "DC row shows two values (382, 451) for three variants; AWD column not printed", "status": "UNRESOLVED within a single edition - do not assign" },
+    { "id": "RDX-C12", "model": "G9", "field": "dc_peak_mapping", "g9 both editions": "445 / 525 two values for three columns", "status": "UNRESOLVED mapping (Std=445 and Long/Perf=525 is the natural reading but not printed); recorded as 2-value ambiguity" }
+  ],
+  "internal_inconsistencies": [
+    { "id": "RDX-I01", "model": "L03", "field": "range_vs_consumption_vs_battery", "detail": "Std: 445 km x 15.3 kWh/100km = 68.1 kWh consumed > 58.2 gross / 57.6 net battery - physically inconsistent pairing; Long: 520 km x 16.0 = 83.2 > 71.1; Performance/Ultra: 440 x 18.4 = 81.0 > 71.1; PowerX: 215 x 16.9 = 36.3 ~ 36.1 net = consistent. Possible explanations: consumption quoted wall-to-wall (charging losses included) or range measured on different cycle - document does not state. FLAGGED, not resolved." },
+    { "id": "RDX-I02", "model": "X9", "field": "range_vs_consumption_vs_battery", "detail": "Std: 535 x 20.0 = 107 kWh > 93.9 net; Long: 615 x 20.0 = 123 > 93.9; AWD: 580 x 20.8 = 120.6 > 106.7 - all physically inconsistent pairings; same possible wall-to-wall consumption explanation. FLAGGED, not resolved." },
+    { "id": "RDX-I03", "model": "L03 PowerX", "field": "peak_power_ps", "detail": "178 kW = 242 PS but document prints 249 PS - internal inconsistency within one table" },
+    { "id": "RDX-I04", "model": "G6", "field": "payload_vs_gvw", "detail": "Std: GVW 2535 - kerb 2065 = 470 payload matches; towing-capable kerb 2085 gives 450 - consistent; no contradiction (recorded as verified-consistent example)" }
+  ],
+  "provisional_homologation_warnings_preserved": [
+    { "source": "p7plus-de-2026-11 + p7plus-at-2026-11", "text": "Dies sind die voraussichtlichen technischen Daten. Alle Angaben gelten vorbehaltlich der abschliessenden Homologation." },
+    { "source": "x9-at-2026-05", "text": "Werte vorbehaltlich abschliessender Homologation (page headers) + consumption row annotation" },
+    { "source": "l03-de-2026-10", "text": "Alle Angaben sowie Verbrauchs-, Emissions- und Reichweitenwerte sind vorlaeufige Werte, fuer die noch keine verbindliche Typgenehmigung vorliegt. Die finalen Werte koennen nach Abschluss des behoerdlichen Genehmigungsverfahrens von den hier angegebenen Werten abweichen." },
+    { "source": "p7-no-2024-01", "text": "Alle ytelsestall er forelopige og kan endres pa et senere tidspunkt." }
+  ]
+}

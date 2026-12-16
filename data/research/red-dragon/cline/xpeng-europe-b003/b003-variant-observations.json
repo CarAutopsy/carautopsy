@@ -1,0 +1,56 @@
+{
+  "schema_version": "dragon-xpeng-variant-observations-2",
+  "packet": "DRAGON-XPENG-EUROPE-B003",
+  "principle": "New observations only; B002 observations are referenced, not duplicated. No value inferred from neighboring variants; missing fields stay null with reason.",
+  "models": [
+    {
+      "model": "XPENG G9L (new flagship, Magna Graz production)",
+      "generation": "2026 launch, European premiere Paris Motor Show 2026-10-12",
+      "market_availability": "orderable from 2026-10-12 in DE and AT (also announced for 8 European countries per newsroom index); first deliveries December 2026; launched in 64 countries/regions",
+      "production_status": "in production at Magna, Graz (fourth XPENG model built there); trial production completed 2026-10-09",
+      "variants": [
+        { "observation_id": "DRAGON_XPENG_G9L_RWD_LRU_7S", "variant": "RWD Long Range Ultra (7-seater)", "source": "g9l-newsroom-de-2026-10-12", "page_ref": "variant list paragraph", "price_eur_from": 74600, "vat_basis": "UVP inkl. 19 % MwSt.", "battery_kwh_chemistry": "110-kWh-NCM (as printed; no gross/net split stated in source)", "drive": "RWD", "peak_power_kw": 270, "peak_power_ps": 367, "range_wltp_km": "bis zu 591 (WLTP komb.)", "vmax_kmh": 200, "seats": 7, "provisional_warning": true },
+        { "observation_id": "DRAGON_XPENG_G9L_AWD_PU_7S", "variant": "AWD Performance Ultra (7-seater)", "price_eur_from": 79600, "battery_kwh_chemistry": "110-kWh-NCM", "drive": "AWD", "peak_power_kw": 430, "peak_power_ps": 585, "torque_nm": 695, "accel_0_100_s": 4.9, "range_wltp_km": "bis zu 553", "vmax_kmh": 200, "brake_100_0_m": 35.1, "seats": 7 },
+        { "observation_id": "DRAGON_XPENG_G9L_AWD_PU_6S", "variant": "AWD Performance Ultra (6-seater)", "price_eur_from": 85600, "battery_kwh_chemistry": "110-kWh-NCM", "drive": "AWD", "peak_power_kw": 430, "peak_power_ps": 585, "torque_nm": 695, "accel_0_100_s": 4.9, "range_wltp_km": "bis zu 553", "seats": 6, "dlp_headlights": "series on 6-seater" },
+        { "shared_specs": { "consumption_wltp_kwh_100km": "21,1-22,5 kombiniert (Werte vorbehaltlich der finalen WLTP-Homologation)", "platform_voltage": "800-Volt-Architektur", "dc_peak_kw": 540, "dc_time_10_80": "unter zwoelf Minuten", "v2l": "bis zu 6 kW", "dimensions_m": "5,12 lang / knapp 2 breit / 1,78 hoch", "wheelbase_m": 3.10, "boot_l_vda": "367 (inkl. Staufach); bis 1.330 L mit umgeklappter dritter Reihe (AWD Performance Ultra 6-Sitzer)", "frunk_l": 65, "towing_t": "bis zu 2,0 Tonnen", "ground_clearance_max_mm": 216, "wading_mm": 700, "turning_circle_m": 11, "suspension": "Doppelquerlenker VA / Mehrlenker HA, adaptive daempfung + serienmaessige Zweikammer-Luftfederung", "colors": { "standard_free": "Arctic White", "optional_unpriced_in_source": ["Waving Green", "Mirror Gray", "Diamond Black"] }, "at_price_eur_from": 75600, "at_vat": "inkl. 20 % MwSt.", "null_fields_with_reason": { "kerb_weight": "not stated in newsroom source", "gross_net_battery_split": "not stated (110-kWh-NCM as printed)", "ac_charging": "not stated in newsroom source", "tyre_sizes": "Michelin mentioned without size", "warranty": "not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14" } } }
+      ]
+    },
+    {
+      "model": "XPENG G6 pre-facelift generation",
+      "generation": "2024 launch generation (pre-facelift), SACHS dampers, XPILOT with 5 mm-radars",
+      "variants": [
+        { "observation_id": "DRAGON_XPENG_G6PFR_STD", "variant": "RWD Standard Range", "source": "g6-fr-2024-08-21 + g6-preorder-2024-04-11 + g6-no-2024-01", "price_eur_ttc_fr": 42990, "price_note_fr": "prix public conseille TTC au 08.07.2024", "price_nok_from_no": 423049, "cell_type": "LFP (explicit in FR and pre-order sheet)", "battery_net_kwh": 66.0, "battery_gross_kwh": { "value": null, "reason": "FR and pre-order sheets print net only; NO edition prints brutto 66 for Std" }, "battery_gross_kwh_no": 66.0, "peak_power_kw": 190, "peak_power_ch": 255, "range_wltp_km": 435, "consumption_wltp_kwh_100km": 17.5, "accel_0_100_s": 6.9, "dc_peak_kw": 215, "ac_time_5_100_h": 7.5, "kerb_weight_kg": 2120, "gvm_kg": 2638 },
+        { "observation_id": "DRAGON_XPENG_G6PFR_LONG", "variant": "RWD Long Range", "source": "g6-fr-2024-08-21 + g6-preorder-2024-04-11", "price_eur_ttc_fr": 46990, "cell_type": "NMC (explicit)", "battery_net_kwh": 87.5, "peak_power_kw": 210, "peak_power_ch": 280, "range_wltp_km": 570, "consumption_wltp_kwh_100km": 17.5, "accel_0_100_s": 6.7, "dc_peak_kw": 280, "ac_time_5_100_h": 9.5, "note": "variant ABSENT from the NO Jan-2024 edition (2-variant lineup there); 570 km range figure identical to first-gen G9 Long Range in FR edition - coincidence noted, not inferred" },
+        { "observation_id": "DRAGON_XPENG_G6PFR_AWD", "variant": "AWD Performance", "source": "g6-fr-2024-08-21 + g6-preorder-2024-04-11 + g6-no-2024-01", "price_eur_ttc_fr": 50990, "price_nok_from_no": 513083, "cell_type": "NCM (explicit)", "battery_net_kwh": 87.5, "battery_gross_kwh_no": 87.5, "peak_power_kw": { "total": 350, "front": 140, "rear": 210 }, "peak_power_ch": { "total": 470, "front": 190, "rear": 280 }, "range_wltp_km": 550, "consumption_wltp_kwh_100km": 17.9, "accel_0_100_s": { "fr_value": 4.1, "no_value": "printed value truncated in NO text layer (starts with 4; not guessed)" }, "dc_peak_kw": 280, "ac_time_5_100_h": 9.5, "kerb_weight_kg_no": { "without_towbar": 2120, "with_towbar": 2143 }, "gvm_kg_no": 2638, "payload_kg_no": { "without_towbar": 518, "with_towbar": 495 } }
+      ],
+      "generation_delta_vs_facelift": "pre-facelift: Std 66 LFP/190 kW/435 km, Long 87.5 NMC/210 kW/570 km, AWD 350 kW/550 km, DC 215/280; facelift (B002): Std 68.5 LFP/185 kW/480 km, Long 80.8 LFP/218 kW/525 km, AWD 358 kW/510 km, DC 382/451 - chemistry changed to all-LFP and DC power more than doubled; these are generation changes, not edition corrections"
+    },
+    {
+      "model": "XPENG G9 first generation (pre-facelift)",
+      "variants": [
+        { "observation_id": "DRAGON_XPENG_G9G1_STD", "variant": "RWD Standard Range (AUTONOMIE STANDARD / RWD Standard Range)", "source": "g9-fr-2024-11-08 + g9-no-2024-01 + g9-de-2024-12", "price_eur_ttc_fr": 59990, "price_eur_uvp_de_dec2024": 59600, "price_nok_from_no": 553963, "cell_type": "LFP (explicit in FR edition)", "battery_gross_kwh": { "fr": 78.4, "no": 78.2, "delta_note": "FR 78,4 vs NO 78,2 - edition delta recorded" }, "battery_net_kwh": 75.8, "peak_power_kw": 230, "torque_nm": 430, "range_wltp_km": { "fr": 460, "no": "opptil 460" }, "consumption_wltp_kwh_100km": 19.4, "accel_0_100_s": 6.4, "dc_peak_kw": "up to 260", "ac_time_5_100_h": ">=9h", "kerb_weight_kg": { "fr": 2235, "no": { "without_towbar": 2235, "with_towbar": 2255 } }, "gvw_kg": { "de_dec2024": 2780, "no": 2780 } },
+        { "observation_id": "DRAGON_XPENG_G9G1_LONG", "variant": "RWD Long Range (AUTONOMIE ETENDUE)", "source": "g9-fr-2024-11-08", "price_eur_ttc_fr": 63990, "price_eur_uvp_de_dec2024": 63600, "cell_type": "NMC (explicit in FR edition)", "battery_gross_kwh": 98.0, "battery_net_kwh": 93.1, "range_wltp_km": 570, "consumption_wltp_kwh_100km": 19.4, "kerb_weight_kg_fr": 2210, "note": "first-gen G9 Long Range battery 98/93,1 NMC differs from facelift 93,1/92,2 (B002) - hardware change documented, not a correction" },
+        { "observation_id": "DRAGON_XPENG_G9G1_AWD", "variant": "AWD Performance", "source": "g9-fr-2024-11-08 + g9-no-2024-01 + g9-de-2024-12", "price_eur_ttc_fr": 73990, "price_eur_uvp_de_dec2024": 71600, "price_nok_from_no": 693908, "cell_type": "NMC (explicit)", "battery_gross_kwh": 98.0, "battery_gross_kwh_note": "FR prints 98; NO text layer shows brutto value only for Std (78,2) with AWD cell absent - recorded, not inferred", "battery_net_kwh": 93.1, "peak_power_kw": { "total": 405, "front": 175, "rear": 230 }, "peak_power_ch": 551, "torque_nm": { "total": 717, "front": 287, "rear": 430 }, "range_wltp_km": { "fr": 520, "no": "opptil 520" }, "consumption_wltp_kwh_100km": 21.3, "accel_0_100_s": 3.9, "dc_peak_kw": "up to 300", "ac_time_5_100_h": ">=11h", "kerb_weight_kg": { "fr": 2340, "no": { "without_towbar": 2340, "with_towbar": 2360 } }, "gvw_kg": 2900, "fiscal_power_cv_fr": 7 }
+      ],
+      "generation_delta_vs_facelift": "first-gen: RWD 230 kW/430 Nm, AWD 405 kW/717 Nm, DC 260/300, brutto 78,4(FR)/98, net 75,8/93,1, AWD UVP 71.600 EUR (Dec-2024), GVW 2780/2780/2900; facelift (B002): RWD 258/465, AWD 423/695, DC 445/525, brutto 79/93,1, net 78,2/92,2, AWD 72.600, GVW 2730/2810/2910, Nennleistung row added"
+    },
+    {
+      "model": "XPENG G6 / G9 Sweden price lists",
+      "note": "price-list observations only; technical specs already covered by other sources",
+      "price_observations": [
+        { "observation_id": "DRAGON_XPENG_G6_SE_2024_10", "model": "G6", "market": "SE", "currency": "SEK", "price_date": "2024-10-01 price list", "prices_sek": { "RWD Standard Range": 699900, "RWD Long Range": 749900, "AWD Performance": 829900 }, "options_sek": { "premiumpaket": 39990, "elektrisk_dragkrok": 12900, "metalliclack": 12900, "speciallack_kaitoke_green": 18000 }, "document_anomaly": "header prints G9; rows name G6 (see collision report)" },
+        { "observation_id": "DRAGON_XPENG_G9_SE_2025_05", "model": "G9", "market": "SE", "currency": "SEK", "price_date": "2025-05-22 price list (LAGERBILAR = stock cars)", "prices_sek": { "RWD Standard Range": 719900, "RWD Long Range": 769900, "AWD Performance": 849900 }, "options_sek": { "premiumpaket": 39990, "elektrisk_dragkrok": 12900, "metalliclack": 12900, "speciallack_kaitoke_green": 18000, "vinterhjul": 34995 }, "lease_rates": "privatleasing inkl. service och foersaekring from 6.995 kr/mo (36 mo, 10.000 km/yr basis, NF Fleet); foermaansvaerde for corporate leasing recorded in source" }
+      ]
+    },
+    {
+      "model": "Warranty and service (TCO-critical, DE)",
+      "observation_id": "DRAGON_XPENG_WARRANTY_DE",
+      "source": "xpeng-de-warranty-2024-11-14",
+      "vehicle_warranty": "bis zu sieben Jahre bzw. 160.000 km (je nachdem, was zuerst eintritt); conditioned on regular inspections at authorized XPENG partners per model-specific intervals",
+      "battery_warranty": "achtjaehrige Garantie (bis 160.000 Kilometer); Akku-Kapazitaet nicht unter 70 Prozent",
+      "mobility_service": "fuenf Jahre bzw. 120.000 km, ARC Europe, 24/7 hotline +49 800 000 2271",
+      "service_intervals": { "value": null, "reason": "document references modellspezifische Wartungsintervalle only; concrete intervals are in the service documentation (JS-gated user-manual area) - gap recorded" },
+      "note": "warranty article dated 2024-11-14; applies to the models sold in DE at that date; re-verification against current terms recommended at integration"
+    }
+  ]
+}

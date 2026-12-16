@@ -1,0 +1,86 @@
+{
+  "schema_version": "red-dragon-prices-1",
+  "packet": "RED-DRAGON-CHERY-CORE-B001-20261207",
+  "market": "CN",
+  "currency": "CNY",
+  "entries": [
+    {
+      "family": "FULWIN T11",
+      "cn_name": "FULWIN T11 (2027 model year)",
+      "official_price_range_wan_cny": {
+        "min": 17.99,
+        "max": 24.99
+      },
+      "price_points_wan_cny": [
+        17.99,
+        18.99,
+        19.99,
+        20.99,
+        21.99,
+        22.99,
+        23.99,
+        24.99
+      ],
+      "trim_level_count": 8,
+      "source": {
+        "url": "http://fulwin.chery.cn/vehicles/t11/",
+        "title": "2027 FULWIN T11 (official Chery FULWIN site)",
+        "retrieved_at": "2026-12-08"
+      },
+      "tax_basis": "CN official retail price incl. VAT; gross price"
+    },
+    {
+      "family": "TIGGO 7 (new)",
+      "cn_name": "TIGGO 7 (new)",
+      "official_price_from_wan_cny": 6.99,
+      "note": "6.99 wan price figure appears server-side on the model page (likely starting price); full trim-price list is JS-gated",
+      "source": {
+        "url": "https://www.chery.cn/vehicles/tiggo7new/",
+        "retrieved_at": "2026-12-08"
+      }
+    }
+  ],
+  "warranties_evidence": {
+    "source_urls": [
+      "http://fulwin.chery.cn/vehicles/t11/",
+      "http://fulwin.chery.cn/vehicles/t9/",
+      "http://fulwin.chery.cn/vehicles/t7/",
+      "http://fulwin.chery.cn/vehicles/a9/"
+    ],
+    "findings": [
+      {
+        "cn": "power battery safety backstop for first owner (non-commercial)",
+        "en": "if the power battery itself causes thermal runaway, Chery compensates a same-spec new car",
+        "models": [
+          "FULWIN A9",
+          "FULWIN T7",
+          "FULWIN T9",
+          "FULWIN T11"
+        ]
+      },
+      {
+        "cn": "lifetime warranty on three-electric system (first owner, non-commercial)",
+        "en": "lifetime warranty on battery/motor/controller for first owner, non-commercial",
+        "models": [
+          "FULWIN T9L",
+          "FULWIN T11"
+        ]
+      },
+      {
+        "cn": "vehicle fire compensation (burn-one-replace-one)",
+        "en": "same-spec new car if fire is caused by the battery",
+        "models": [
+          "FULWIN T9L"
+        ]
+      },
+      {
+        "cn": "free battery replacement beyond degradation limit",
+        "en": "free battery replacement beyond degradation limit",
+        "models": [
+          "FULWIN T9L"
+        ]
+      }
+    ],
+    "retrieved_at": "2026-12-08"
+  }
+}

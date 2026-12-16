@@ -1,0 +1,21 @@
+{
+  "schema_version": "red-dragon-brand-roster-1",
+  "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+  "brands": [
+    {
+      "brand": "OMODA",
+      "corporate": "Chery Group brand (registered under Chery Automobile Co., Ltd.)",
+      "eu_status": "European rollout 2024+: OMODA 5 launched first, OMODA 9 PHEV is the newest flagship",
+      "swiss_register_models": ["9 PHEV", "7 PHEV 4x2", "9 PHEV", "9 PHEV"],
+      "de_stock_rows_in_kba_release": 0
+    },
+    {
+      "brand": "JAECOO",
+      "corporate": "Chery Group brand (registered under Chery Automobile Co., Ltd.)",
+      "eu_status": "European rollout 2024+: JAECOO 7 (HEV/PHEV) launched first, then 5 (HEV/BEV) and 8 (PHEV)",
+      "swiss_register_models": ["8 PHEV", "7 HEV", "5 HEV", "7 PHEV 4X2", "7 PHEV 4X4", "5 BEV"],
+      "de_stock_rows_in_kba_release": 0
+    }
+  ],
+  "platform_sharing": "OMODA and JAECOO share the Chery Group T-platform architecture (T35x=TIGGO/JAECOO 7, T36x=JAECOO 5, T39x=OMODA 7, T41x=OMODA 9, T42x=JAECOO 8). The Swiss register confirms this through shared variant codes (DHL4BL, FHL4GL) across brands."
+}

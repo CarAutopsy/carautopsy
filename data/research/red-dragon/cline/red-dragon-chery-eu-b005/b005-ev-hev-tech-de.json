@@ -1,0 +1,54 @@
+{
+ "schema_version": "red-dragon-chery-eu-b005-observations-2",
+ "packet": "RED-DRAGON-CHERY-EU-B005",
+ "batch": 2,
+ "evidence_status": "UNVERIFIED / RESEARCH_ONLY",
+ "retrieved_at_utc": "2026-12-08",
+ "source_base": "https://www.omodajaecoo-auto.de (official OMODA & JAECOO Deutschland, server-rendered)",
+ "pages": [
+  "/modelle/omoda-5/ev-technische-daten",
+  "/modelle/jaecoo-5/hev-technische-daten",
+  "/modelle/jaecoo-5/ev-technische-daten"
+ ],
+ "KEY_FINDING_continuous_power": "the DE tech pages print 'Dauernennleistung Elektromotor (kW)' - the continuous rated motor power the FIRST100 ledger requires as electric_continuous_power_kw for the AT motor tax; OMODA 5 EV and JAECOO 5 EV both 67 kW, JAECOO 5 HEV e-motor 70 kW",
+ "OMODA_5_EV": {
+  "variant_lineup": {"Exclusive": 36900},
+  "peak_power_kw": 155, "continuous_power_kw": 67, "torque_nm": 288,
+  "battery_kwh": 61, "battery_type": "LFP",
+  "ac_power_kw": 11, "ac_time_10_100_min": 405,
+  "dc_power_kw": 130, "dc_time_10_80_min": 34,
+  "v2l_kw": 3.3, "charge_port": "Typ 2 (AC) und CCS Combo 2 (DC)",
+  "vmax_kmh": 171, "accel_0_100_s": 7.2, "range_wltp_km": 430, "consumption_kwh_100km": 15.9,
+  "dimensions_mm": [4424, 1830, 1588], "wheelbase_mm": 2630,
+  "kerb_weight_kg": 1785, "gvw_kg": 2246, "boot_l_vda211_214": "370 / 1.149", "roof_load_kg": 75,
+  "wheels": "18 Zoll Leichtmetallraeder", "warranty": "7y/150.000km vehicle; 8y/160.000km battery+E-drivetrain; 3y paint; 12y perforation; 3y EU assistance; 10y parts"
+ },
+ "JAECOO_5_HEV": {
+  "variant_lineup": {"Select": 27900, "Exclusive": 30900},
+  "engine": {"power_kw": 105, "torque_nm": 215, "displacement_cc": 1499, "layout": "4/Reihe", "induction": "Turbo", "injection": "Direkteinspritzung", "tank_l": 51},
+  "e_motor": {"power_kw": 150, "continuous_power_kw": 70, "torque_nm": 310},
+  "system": {"power_kw": 165, "torque_nm": 295, "gearbox": "DHT-Hybridgetriebe", "battery_type": "NCM", "battery_kwh": 1.83, "euro_class": "Euro 6E-b"},
+  "performance": {"vmax_kmh": 175, "accel_0_100_s": 7.9, "total_range_wltp_km": 980, "consumption_wltp_l_100km": 5.3, "phase_split_l_100km": {"Innenstadt": 3.9, "Stadtrand": 4.8, "Landstrasse": 4.6, "Autobahn": 6.7}, "co2_g_km": 120, "co2_class": "D"},
+  "dimensions": {"length_mm": 4380, "width_mm": 1860, "height_mm": 1650, "wheelbase_mm": 2620, "track_mm": [1580, 1590], "ground_clearance_mm": 155, "approach_angle_deg": 19.2, "departure_angle_deg": 25.3, "overhang_mm": [882, 878], "tyre_size": "235/55 R18", "rim": "18x7 1/2J", "turning_circle_m": 10.9},
+  "weights": {"kerb_kg": 1611, "gvw_kg": 2044, "towing_unbraked_kg": 750, "boot_l": "314 / 1.214", "roof_kg": 75, "seats": 5, "noise_db": {"stand": 70, "drive": 68}}
+ },
+ "JAECOO_5_EV": {
+  "variant_lineup": {"Select": 32400, "Exclusive": 35400},
+  "motor": {"peak_power_kw": 155, "continuous_power_kw": 67, "torque_nm": 288, "gearbox": "1-stufiges Reduktionsgetriebe", "drive": "Vorderradantrieb"},
+  "battery": {"kwh": 61, "type": "LFP", "ac_kw": 11, "ac_time_10_100": "ca. 7 h", "dc_kw": 130, "dc_time_10_80_min": 34, "v2l_kw": 3.3, "port": "Typ 2 + CCS Combo 2"},
+  "performance": {"vmax_kmh": 175, "accel_0_100_s": 7.7, "range_wltp_km": 402, "consumption_kwh_100km": 16.5, "phase_split_kwh_100km": {"Innenstadt": 11.7, "Stadtrand": 11.2, "Landstrasse": 12.1, "Autobahn": 14.7}, "co2_class": "A"},
+  "dimensions": {"length_mm": 4380, "width_mm": 1860, "height_mm": 1650, "wheelbase_mm": 2620, "ground_clearance_mm": 166, "tyre_size": "235/55 R18", "rim": "18x7 1/2J", "turning_circle_m": 10.9},
+  "weights": {"kerb_kg": 1785, "gvw_kg": 2185, "boot_l": "384 / 1.284", "noise_db": {"drive": 66}}
+ },
+ "confirmed_existing_omoda5_research": {
+  "system_power_kw": {"value": 165, "status": "CONFIRMED identical on OMODA 5 HEV and JAECOO 5 HEV tech pages"},
+  "system_torque_nm": {"value": 295, "status": "CONFIRMED"},
+  "note": "the owner's truncated confirmation request (165 kW, 295 Nm, ...) is answered for these two fields; the site also adds the previously missing Dauernennleistung and per-phase consumption values"
+ },
+ "gaps": [
+  "JAECOO 7 PHEV and OMODA 9 PHEV tech pages are the next batch",
+  "service interval schedule / service costs not present on the tech pages; candidate: Service section / Konfigurator",
+  "AT pricing: Austrian official site not yet located"
+ ]
+}
+

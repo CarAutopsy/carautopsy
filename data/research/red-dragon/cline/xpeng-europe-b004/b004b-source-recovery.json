@@ -1,0 +1,162 @@
+{
+ "schema_version": "dragon-xpeng-b004b-source-recovery-1",
+ "packet": "DRAGON-XPENG-EUROPE-B004-B",
+ "batch": 1,
+ "generated_at_utc": "2026-12-08T00:44:40Z",
+ "mission": "recover publicly accessible official documents: pre-facelift G6, original G3/G3i, historical G9, G9L EU availability",
+ "discovery_method": "web search restricted to official XPENG domains (s-cdn.xpeng.com CDN document paths); owner-authorized retrieval; no paywalled or unofficial sources",
+ "recovered": [
+  {
+   "id": "g6-de-2025-05",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-05-21/206396d2a8934ed588fbd6218d333533.pdf",
+   "hint": "G6 DE PREISE & DATEN (search title)",
+   "retrieved_at_utc": "2026-12-08T00:43:51Z",
+   "sha256": "211cd4d65a7de62562bf58086293c140d32b0438f708c3424bced3441d76e045",
+   "bytes": 1648268,
+   "error": null,
+   "pages": 13,
+   "page1_text_head": "X P E N G G 6 | P R E I S L I S T E U N D T E C H N I S C H E D A T E N | XXPPEENNGG GG66 >> PPRREEIISSELI S&T DEA UTNEND T <ECHNISCHE DATEN < 1",
+   "identification": {
+    "model": "G6",
+    "market": "DE",
+    "language": "de",
+    "doc_type": "Preisliste und technische Daten",
+    "pages": 13,
+    "edition_status": "pre-facelift-era candidate (CDN 2025-05-21); facelift status to confirm from content",
+    "mission_target": "pre-facelift G6"
+   },
+   "local_file": "data/research/captures/red-dragon-b004-b/g6-de-2025-05.pdf"
+  },
+  {
+   "id": "g6-fr-2024-08",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-08-21/03c7760b42154cd88149a750f6b51d78.pdf",
+   "hint": "G6 (Aug 2024, pre-facelift era)",
+   "retrieved_at_utc": "2026-12-08T00:43:52Z",
+   "sha256": "4557af78c5a6d011df0207553110b306cf1b8f70225ac3e785c7d36ca44d40d2",
+   "bytes": 1600777,
+   "error": null,
+   "pages": 3,
+   "page1_text_head": "XPENG G6 | Tarifs, Équipements & Spécifications Techniques | ● = Équipement disponible de Série / ○ = Équipement disponible en Op(cid:415)on / — = Non disponible | G6 - AUTONOMIE STANDARD G6 - AUTONOMIE ÉTENDUE G6 - PERFORMANCE | TARIFS | Prix public conseillé TTC au 08.07.2024 42 990 € 46 990 € 50 990 € | DONNÉES TECHNIQUES | Batterie | Type de cellule LFP - Lithium-Fer-Phosphate NMC - Nickel-Manganèse-Cobalt NM",
+   "identification": {
+    "model": "G6",
+    "market": "FR",
+    "language": "fr",
+    "doc_type": "Tarifs, Equipements & Specifications Techniques",
+    "pages": 3,
+    "edition_status": "pre-facelift era (CDN 2024-08-21); variants AUTONOMIE STANDARD / ... visible",
+    "mission_target": "pre-facelift G6"
+   },
+   "local_file": "data/research/captures/red-dragon-b004-b/g6-de-2024-08.pdf"
+  },
+  {
+   "id": "g9-fr-2024-11",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-11-08/33cb7902dc754deab8b3ff3b3d295e51.pdf",
+   "hint": "G9 (Nov 2024, historical)",
+   "retrieved_at_utc": "2026-12-08T00:43:52Z",
+   "sha256": "553fa5ac2474eeb5c4845076d9fbbe90c679b197eeafc75ce5656ebcbe80843b",
+   "bytes": 369187,
+   "error": null,
+   "pages": 8,
+   "page1_text_head": "XPENG G9 | Tarifs, Equipements & Specifications Techniques | ● = Equipement disponible de Série / ○ = Equipement disponible en Option / — = Non disponible | G9 - AUTONOMIE STANDARD G9 - AUTONOMIE ETENDUE G9 - PERFORMANCE | TARIFS | Prix public conseillé TTC - Au 1er Juillet 2024 59.990 € 63.990 € 73.990 € | DONNEES TECHNIQUES | Batterie | Type de cellule LFP - Lithium-Fer-Phosphate NMC - Nickel-Manganèse-Cobalt N",
+   "identification": {
+    "model": "G9",
+    "market": "FR",
+    "language": "fr",
+    "doc_type": "Tarifs, Equipements & Specifications Techniques",
+    "pages": 8,
+    "edition_status": "historical G9 (CDN 2024-11-08)",
+    "mission_target": "historical G9 configurations"
+   },
+   "local_file": "data/research/captures/red-dragon-b004-b/g9-de-2024-11.pdf"
+  },
+  {
+   "id": "g9-no-2026-02-specsheet",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-02-12/d60f32d533694b6caf33c846ccc9953e.pdf",
+   "hint": "G9 specsheet NO (G9L-era availability)",
+   "retrieved_at_utc": "2026-12-08T00:43:53Z",
+   "sha256": "ace1447b5c5529dd827b715bdfa155171c01a727ded0e8851b2ca197356568a8",
+   "bytes": 186609,
+   "error": null,
+   "pages": 2,
+   "page1_text_head": "XPENG | RRWWDD SSttaannddaarrdd RRaannggee AAWWDD PPeerrffoorrmmaannccee | 609,900,- 719,900,- | Fra Fra | PAKKE (cid:31) PAKKE (cid:31) | RRWWDD SSttaannddaarrdd RRaannggee && AAWWDD PPeerrffoorrmmaannccee AAWWDD PPeerrffoorrmmaannccee | Premium Sete & Lydpakke 39.990,- Black Edition | 14.900,- | PACK (cid:31) PACK (cid:31) • Svarte felger • Blank svart sidepaneler | • Oransje calipere • Blank svart kameradeksel | R",
+   "identification": {
+    "model": "G9",
+    "market": "NO",
+    "language": "no",
+    "doc_type": "specsheet/prisliste",
+    "pages": 2,
+    "edition_status": "G9L-era Norway (CDN 2026-02-12); RWD Std 609900 NOK / AWD Perf 719900 NOK visible",
+    "mission_target": "G9L European availability"
+   },
+   "local_file": "data/research/captures/red-dragon-b004-b/g9-no-2026-02-specsheet.pdf"
+  },
+  {
+   "id": "g9-no-2025-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-10-07/729e059db62644fbb979aae98c744b2a.pdf",
+   "hint": "G9 NO brochure ELEKTRISK FLAGSKIP (Oct 2025)",
+   "retrieved_at_utc": "2026-12-08T00:43:53Z",
+   "sha256": "100732ca9c14b8133c7818d7b830237bafda26dd5c20ea368cc54908807ea72e",
+   "bytes": 888600,
+   "error": null,
+   "pages": 2,
+   "page1_text_head": "G9 | BOOK EN | PRØVETUR | I XPENG G9 | ELEKTRISK FLAGSKIB MED FØRSTEKLASSES KOMFORT | Variant RWD Standard Range RWD Long Range AWD Performance | Frapriser 499.900,- 579.900,- 629.900,- | Drivlinje RWD (baghjulstræk) RWD (baghjulstræk) AWD (firehjulstræk) | Længde x bredde x højde (mm) 4891 x 1937 x 1680 4891 x 1937 x 1680 4891 x 1937 x 1670 | Rækkevidde (WLTP) 502 km 585 km 540 km | AC/DC ladeeffekt (kW) 445 kW 525 ",
+   "identification": {
+    "model": "G9",
+    "market": "NO",
+    "language": "no",
+    "doc_type": "brochure/prisliste",
+    "pages": 2,
+    "edition_status": "CDN 2025-10-07; ELEKTRISK FLAGSKIP; RWD Std 499900 / RWD Long 579900 / AWD Perf 629900 NOK",
+    "mission_target": "historical G9 configurations + G9L availability timeline"
+   },
+   "local_file": "data/research/captures/red-dragon-b004-b/g9-no-2025-10.pdf"
+  }
+ ],
+ "candidates_next_batch": [
+  {
+   "id": "g9-de-2024-08",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-08-21/830020f6a5b7410dbfa090d77c86a956.pdf",
+   "hint": "G9 (Aug 2024)"
+  },
+  {
+   "id": "g6-se-2024-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-10-01/44a090e337174494a4a3901cf1617f10.pdf",
+   "hint": "G6 SE prislista"
+  },
+  {
+   "id": "g9-se-2024-10",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-10-01/5c5285e7a30d4b6190afdd390022e4ec.pdf",
+   "hint": "G9 SE prislista"
+  },
+  {
+   "id": "p7-se-2024-11",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-11-06/8b7525cd55f94c7ab5094c908cecd6e5.pdf",
+   "hint": "P7 SE prislista (P7 legacy)"
+  },
+  {
+   "id": "g6-no-2025-04",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2025-04-07/f7f5c25806254ec78e4b73ba41a1d3ab.pdf",
+   "hint": "G6 NO leasing/private leasing"
+  },
+  {
+   "id": "g9-no-2024-07",
+   "url": "https://s-cdn.xpeng.com/commoncms/prod/2024-07-05/6a1fc8b91ff0443286d21b52f806ee39.pdf",
+   "hint": "G9 NO privatleasing"
+  }
+ ],
+ "gaps": [
+  {
+   "target": "G3 / G3i official European documents",
+   "status": "NOT RECOVERED in batch 1",
+   "reason": "no official s-cdn.xpeng.com price list or specsheet for G3/G3i surfaced in the official-domain-restricted search; G3/G3i sales ended in Europe before the current site generation; next-batch approach: Internet Archive snapshots of xpeng.no/xpeng.se/xpeng.nl G3 pages (2021-2023) and the XPENG newsroom archive",
+   "gap_id": "B004B-G01"
+  },
+  {
+   "target": "G9L European availability beyond NO",
+   "status": "PARTIAL in batch 1",
+   "reason": "B003 already evidenced G9L newsroom DE/AT; batch 1 adds NO pricing evidence (g9-no-2026-02-specsheet, g9-no-2025-10); NL configurator (store.xpeng.com/nl New_G9) and other markets remain for the next batch",
+   "gap_id": "B004B-G02"
+  }
+ ],
+ "note": "documents are hash-pinned and stored locally (uncommitted binaries, per lane convention); full variant-column extraction of the recovered documents is the next B004-B batch"
+}

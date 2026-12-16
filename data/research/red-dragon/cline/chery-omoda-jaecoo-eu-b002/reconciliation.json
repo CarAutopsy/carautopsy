@@ -1,0 +1,57 @@
+{
+  "schema_version": "red-dragon-reconciliation-1",
+  "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+  "existing": [
+    "omoda.5-hybrid-shs-comfort-premium.standard.hev"
+  ],
+  "relationships": [
+    {
+      "brand": "OMODA",
+      "model": "5",
+      "detail": "Existing inventory: OMODA 5 Hybrid SHS. Swiss register: NO OMODA 5 rows. Gap recorded.",
+      "disposition": "keep existing; record gap"
+    },
+    {
+      "brand": "JAECOO",
+      "model": "7",
+      "detail": "Swiss: 7 HEV T352, 7 PHEV 4x2 T351/DHL4BL, 7 PHEV 4x4 T351/DHL4GL. New configs.",
+      "disposition": "new from register"
+    },
+    {
+      "brand": "JAECOO",
+      "model": "5",
+      "detail": "Swiss: 5 HEV T362/DHL4BL, 5 BEV T361/DE00BL 155 kW. New.",
+      "disposition": "new from register"
+    },
+    {
+      "brand": "JAECOO",
+      "model": "8",
+      "detail": "Swiss: 8 PHEV T421/FHL4GL 2304-2335 kg. New.",
+      "disposition": "new from register"
+    },
+    {
+      "brand": "OMODA",
+      "model": "9",
+      "detail": "Swiss: 9 PHEV T41/FHL4GL 105 kW 2270 kg x3 TG (dedup to 1). New.",
+      "disposition": "new from register (deduplicated)"
+    }
+  ],
+  "cross_brand_platform_sharing": [
+    {
+      "platform": "T351",
+      "detail": "JAECOO 7 PHEV: DHL4BL=FWD/2WD vs DHL4GL=AWD/4x4"
+    },
+    {
+      "platform": "T352 vs T351",
+      "detail": "T352=HEV variant, T351=PHEV variant of same T35x platform"
+    },
+    {
+      "platform": "T361 vs T362",
+      "detail": "T361=BEV (fuel E, 155 kW), T362=HEV (fuel C, 105 kW)"
+    },
+    {
+      "platform": "T41 vs T421",
+      "detail": "OMODA 9 PHEV T41/FHL4GL shares FHL4GL with JAECOO 8 PHEV T421/FHL4GL - same AWD powertrain"
+    }
+  ]
+}

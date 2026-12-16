@@ -1,0 +1,50 @@
+{
+  "schema_version": "red-dragon-reconciliation-1",
+  "packet": "RED-DRAGON-CHERY-CORE-B001-20261207",
+  "existing_inventory": {
+    "snapshot": "data/inventory/consolidated_vehicle_inventory.json at base 2259627079d551efee05326a72a432de99987e36 (972 configurations)",
+    "chery_family_count": 9,
+    "configs": [
+      "chery.tiggo-4-hybrid-csh.standard.hev",
+      "chery.tiggo-4-hybrid-comfort-unique.standard.hev",
+      "chery.tiggo-7-hev-phev-benzin-awd.tiggo-7-benzin-awd.ice",
+      "chery.tiggo-7-hev-phev-benzin-awd.tiggo-7-hev.hev",
+      "chery.tiggo-7-hev-phev-benzin-awd.tiggo-7-phev.phev",
+      "chery.tiggo-8-phev-7-seater.standard.phev",
+      "chery.tiggo-9-phev-awd-csh-7-seater.standard.phev",
+      "chery.tiggo-9-phev-awd-unique.standard.phev",
+      "omoda.5-hybrid-shs-comfort-premium.standard.hev"
+    ]
+  },
+  "relationships": [
+    {
+      "family": "TIGGO 7",
+      "existing": "chery.tiggo-7-hev-phev-benzin-awd.* (3 configs HEV/PHEV/ICE)",
+      "register_evidence": "Swiss TAS: TIGGO 7 Hybrid (T322/DHL4BL, e9*2018/858-2024/1689*11844 ext 00-03) and TIGGO 7 CSH (T321/DHL4BL, e9*2018/858-2024/1689*11688 ext 00-11)",
+      "relationship": "RELATED - Swiss approvals confirm a TIGGO 7 hybrid family in Europe; existing inventory names (HEV/PHEV/Benzin AWD split) cannot be assumed identical to the Swiss TVV variants without trim-level crosswalk evidence",
+      "disposition": "keep separate; add crosswalk rows; do not merge"
+    },
+    {
+      "family": "TIGGO 4 Hybrid",
+      "existing": "chery.tiggo-4-hybrid-csh.standard.hev + chery.tiggo-4-hybrid-comfort-unique.standard.hev",
+      "register_evidence": "Swiss TAS: TIGGO 4 Hybrid (T3X1/DHL4BL, e9*2018/858-2026/699*11756 ext 00-09, 70 kW net)",
+      "relationship": "RELATED - names align; CSH edition appears in inventory naming and in TAS commercial name 'TIGGO 7 CSH' (TIGGO 7, not 4); trim mapping unresolved",
+      "disposition": "keep separate; crosswalk rows added"
+    },
+    {
+      "family": "TIGGO 8 / TIGGO 9",
+      "existing": "chery.tiggo-8-phev-7-seater.standard.phev + chery.tiggo-9-phev-awd-*",
+      "register_evidence": "Swiss TAS: TIGGO 8 (T311/FHL4BL) and TIGGO 9 (T431/FHL4GL) - commercial names without PHEV/CSH qualifiers in the register",
+      "relationship": "RELATED - PHEV/CSH qualifiers exist in inventory naming but not in the Swiss register commercial names; Swiss fuel code C is unmapped raw (hybrid family assumed but not evidence-confirmed)",
+      "disposition": "keep separate; conflict recorded (name-level PHEV claim not confirmed by register)"
+    },
+    {
+      "family": "OMODA 5 Hybrid SHS",
+      "existing": "omoda.5-hybrid-shs-comfort-premium.standard.hev",
+      "register_evidence": "Swiss TAS OMODA rows: 9 PHEV (T41), 7 PHEV 4x2 (T391) - no OMODA 5 row in the Personenwagen rows found",
+      "relationship": "UNRESOLVED - the OMODA 5 Hybrid SHS config has no Swiss register counterpart in this release",
+      "disposition": "conflict/missing recorded"
+    }
+  ],
+  "duplicates_detected": []
+}

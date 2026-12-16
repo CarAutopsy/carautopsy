@@ -1,0 +1,28 @@
+{
+  "schema_version": "dragon-xpeng-variant-specs-1",
+  "models": [
+    {
+      "model": "XPENG P7 (original generation)",
+      "editions": [
+        {
+          "source": "p7-no-2024-01",
+          "provisional_warning": "Alle ytelsestall er forelopige og kan endres pa et senere tidspunkt. (p.11 n.5)",
+          "variants": [
+            { "variant": "RWD Long Range", "page_refs": ["p.3", "p.4"], "price_nok_from": 475903, "price_note": "veiledende pris inkludert vrakpant, frakt og levering Oslo", "dimensions_mm": { "L": 4888, "W": 1896, "H": 1450 }, "wheelbase_mm": 2998, "track_mm": [1615, 1621], "seats": 5, "kerb_weight_kg": 2020, "gvw_kg": 2450, "payload_kg": 430, "boot_l": "440 / 915 folded", "drive": "RWD", "motor": "Permanent Magnet Synchronous", "peak_power_kw": 203, "peak_power_hp": 276, "torque_nm": 440, "vmax_kmh": 200, "accel_0_100_s": 6.7, "brake_distance_100_0_m": 33, "cell_type": "NCM", "battery_gross_kwh": 86.2, "battery_net_kwh": 82.7, "consumption_kwh_100km": 16.8, "range_wltp_km": "opptil 576", "ac_power_kw": "11 3-fas", "ac_time_30_80": ">=5.1h", "ac_time_0_100": ">=10h", "dc_peak_kw": "opptil 175", "dc_time_10_80": ">=29min", "charge_port": "CCS2", "suspension": "front double wishbone / rear multi-link", "brakes": "Brembo ventilated discs", "cd": 0.236, "v2l": "3.3kW 230V AC", "adas": { "system": "XPILOT 2.5", "chip": "NVIDIA Orin-X", "mm_radar": 5, "ultrasonic": 12, "surround_cameras": 4, "driving_cameras": 7, "in_car_camera": 1 }, "infotainment_chip": "Qualcomm Snapdragon 8155", "rated_power_row": "ABSENT - this generation documents peak power only" },
+            { "variant": "AWD Performance", "page_refs": ["p.3", "p.4"], "price_nok_from": 477471, "kerb_weight_kg": 2140, "gvw_kg": 2570, "drive": "AWD (front induction + rear PMSM)", "peak_power_kw": { "total": 348, "front": 145, "rear": 203 }, "peak_power_hp": 473, "torque_nm": 757, "accel_0_100_s": 4.1, "consumption_kwh_100km": 19.2, "range_wltp_km": "opptil 505", "dc_peak_kw": "opptil 175" }
+          ]
+        },
+        {
+          "source": "p7-se-2023-05",
+          "edition": "Version 2.0 - 4 May 2023",
+          "variants": [
+            { "variant": "RWD Long Range", "price_sek_from": 599900, "kerb_weight_kg": 2020, "gvw_kg": 2450, "payload_kg": 430, "peak_power_kw": 203, "peak_power_hk": 276, "torque_nm": 440, "accel_0_100_s": 6.7, "consumption_kwh_100km": 16.8, "range_wltp_km": "upp till 576", "cell_type": "NCM", "battery_gross_kwh": 86.2, "battery_net_kwh": 82.7, "dc_peak_kw": "upp till 175" },
+            { "variant": "AWD Performance", "price_sek_from": 669900, "kerb_weight_kg": 2140, "gvw_kg": 2570, "peak_power_kw": { "total": 348, "front": 145, "rear": 203 }, "peak_power_hk": 473, "torque_nm": 757, "accel_0_100_s": 4.1, "consumption_kwh_100km": 19.2, "range_wltp_km": "upp till 505", "battery_gross_kwh": 86.2, "battery_net_kwh": 82.7 },
+            { "variant": "P7 Wing Edition", "price_sek_from": 799900, "kerb_weight_kg": 2180, "gvw_kg": 2600, "payload_kg": 420, "note": "Wing Edition kerb 2180/gvw 2600/payload 420 printed in trailing values block; scissor-wing doors (Vingdoerr) standard on this trim", "colors": { "kaitoke_green": 11900, "floating_green": 15000 }, "premium_package_sek": 39900 }
+          ]
+        }
+      ],
+      "generation_note": "Original P7 documents prove NCM chemistry + 86.2/82.7 kWh battery + 175 kW DC peak for the first-generation platform - materially different from the P7+ (LFP, 61.7/74.9, 350/446 kW 5C); no rated-power rows in either legacy edition"
+    }
+  ]
+}

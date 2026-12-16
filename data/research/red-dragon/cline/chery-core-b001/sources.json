@@ -1,0 +1,65 @@
+{
+  "schema_version": "red-dragon-sources-1",
+  "packet": "RED-DRAGON-CHERY-CORE-B001-20261207",
+  "sources": [
+    {
+      "source_id": "astra-tas-personenwagen",
+      "publisher": "ASTRA/FEDRO (Swiss Federal Roads Office) IVZ Open Data",
+      "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+      "release": "TAS-PW-2026-12-04",
+      "retrieved_at": "2026-12-08",
+      "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+      "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED (Swiss federal OGD; attribution required)"
+    },
+    {
+      "source_id": "chery-cn",
+      "publisher": "Chery Automobile Co., Ltd. (official China site)",
+      "url": "https://www.chery.cn/",
+      "retrieved_at": "2026-12-08",
+      "language": "zh-CN",
+      "status": "reachable (HTTP 200)"
+    },
+    {
+      "source_id": "fulwin-chery-cn",
+      "publisher": "Chery Automobile Co., Ltd. (official FULWIN brand site)",
+      "url": "http://fulwin.chery.cn/",
+      "retrieved_at": "2026-12-08",
+      "language": "zh-CN",
+      "status": "reachable (HTTP 200)"
+    },
+    {
+      "source_id": "kba-fz-hersteller-handelsnamen-pkw-bestand",
+      "country": "DE",
+      "url": "https://www.govdata.de/web/guest/daten/-/details/fz-hersteller-handelsnamen-pkw",
+      "licence": "DL-DE/BY-2.0",
+      "retrieved_at": "2026-12-08",
+      "finding": "zero Chery-family rows (negative evidence for DE stock rows in this release)"
+    },
+    {
+      "source_id": "bmimi-nationaler-code",
+      "country": "AT",
+      "url": "https://www.bmimi.gv.at/themen/verkehr/strasse/fahrzeuge/fahrzeugtechnik/natcode.html",
+      "retrieved_at": "2026-12-08",
+      "finding": "information page only; no lawful bulk Natcode source; EUROTAX-held assignment"
+    }
+  ],
+  "connectivity": {
+    "reachable": [
+      "chery.cn",
+      "fulwin.chery.cn",
+      "exeedcars.com",
+      "miit.gov.cn",
+      "govdata.de",
+      "opendata.astra.admin.ch"
+    ],
+    "unreachable_or_failed": [
+      "chery.com (301)",
+      "chery.eu (403)",
+      "omoda.eu",
+      "jaecoo.eu",
+      "icar.cn",
+      "jettour.com.cn",
+      "exeed.cn"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "red-dragon-conflicts-1",
+  "packet": "RED-DRAGON-EXEED-CN-B003",
+  "conflicts": [
+    {
+      "id": "RD-B003-C01",
+      "area": "EXEED vs Exlantix naming",
+      "detail": "CN site uses EXEED 星途 naming; export markets use Exlantix/Sterling for ES/ET. Mapping between CN and export model names requires export-site confirmation (exeed international sites unreachable).",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B003-C02",
+      "area": "enjoyTime5 classification",
+      "detail": "The enjoyTime5 page carries PHEV-like specs (32.66 kWh, 66/195 kW) but its purpose/classification is unclear; recorded raw without classification.",
+      "severity": "low"
+    }
+  ],
+  "missing_information": [
+    {
+      "id": "RD-B003-M01",
+      "area": "Peak power values",
+      "detail": "ES peak power (峰值功率) label present but value is client-rendered.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B003-M02",
+      "area": "ICE spec tables",
+      "detail": "Lanyue/Yaoguang/Lingyun ICE spec tables are client-rendered; only prices captured.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B003-M03",
+      "area": "EX6 specs",
+      "detail": "EX6 page carries no server-side spec data.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B003-M04",
+      "area": "iCAR",
+      "detail": "icar.cn and jettour.com.cn unreachable; icarglobal.com returns an 89-byte stub. No iCAR/JETOUR data obtainable.",
+      "severity": "high"
+    },
+    {
+      "id": "RD-B003-M05",
+      "area": "MIIT designations",
+      "detail": "Star Way (星途) SQR model designations not yet extracted from MIIT announcements.",
+      "severity": "medium"
+    },
+    {
+      "id": "RD-B003-M06",
+      "area": "EU prices/availability",
+      "detail": "EXEED European rollout status and prices not captured (export sites unreachable).",
+      "severity": "medium"
+    }
+  ]
+}

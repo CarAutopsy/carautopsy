@@ -1,0 +1,727 @@
+{
+  "schema_version": "red-dragon-configs-1",
+  "packet": "RED-DRAGON-OMODA-JAECOO-EU-B002",
+  "market": "CH (EU-homologated vehicles registered in Switzerland)",
+  "source": {
+    "source_id": "astra-tas-personenwagen",
+    "publisher": "ASTRA/FEDRO IVZ Open Data",
+    "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+    "release": "TAS-PW-2026-12-04",
+    "retrieved_at": "2026-12-08",
+    "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+    "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED"
+  },
+  "configs": [
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC201",
+      "brand": "JAECOO",
+      "model_eu": "8 PHEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1JC201",
+      "eu_type_approval": "e4*2018/858-2024/1689*00266",
+      "eu_extension_range": {
+        "from": "01",
+        "to": "03"
+      },
+      "tvv": {
+        "type": "T421",
+        "variant": "FHL4GL",
+        "version": "?2E046A"
+      },
+      "platform_code": "T421",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "2304",
+        "running_order_max_kg": "2335",
+        "laden_min_kg": "2893",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4820",
+        "length_max_mm": null,
+        "width_min_mm": "1930",
+        "width_max_mm": null,
+        "height_min_mm": "1710",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": "7"
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province- China",
+      "lifecycle": {
+        "approved": "2026-09-24",
+        "last_changed": "2026-10-09T09:05:28.585433Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52969"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC202",
+      "brand": "JAECOO",
+      "model_eu": "7 HEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1JC202",
+      "eu_type_approval": "e9*2018/858-2024/1689*11846",
+      "eu_extension_range": {
+        "from": "01",
+        "to": "01/01"
+      },
+      "tvv": {
+        "type": "T352",
+        "variant": "DHL4BL",
+        "version": "52E054A"
+      },
+      "platform_code": "T352",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "FALSE"
+      },
+      "masses": {
+        "running_order_min_kg": "1715",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2150",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4500",
+        "length_max_mm": null,
+        "width_min_mm": "1865",
+        "width_max_mm": null,
+        "height_min_mm": "1670",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province - China",
+      "lifecycle": {
+        "approved": "2026-09-24",
+        "last_changed": "2026-10-09T09:05:28.690797Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52970"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC203",
+      "brand": "JAECOO",
+      "model_eu": "5 HEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1JC203",
+      "eu_type_approval": "e4*2018/858-2024/1689*00311",
+      "eu_extension_range": {
+        "from": "00",
+        "to": "01"
+      },
+      "tvv": {
+        "type": "T362",
+        "variant": "DHL4BL",
+        "version": "50E127A"
+      },
+      "platform_code": "T362",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "FALSE"
+      },
+      "masses": {
+        "running_order_min_kg": "1611",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2044",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4380",
+        "length_max_mm": null,
+        "width_min_mm": "1860",
+        "width_max_mm": null,
+        "height_min_mm": "1650",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province - China",
+      "lifecycle": {
+        "approved": "2026-09-24",
+        "last_changed": "2026-10-09T09:05:28.74917Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52971"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC204",
+      "brand": "JAECOO",
+      "model_eu": "7 PHEV 4X2",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1JC204",
+      "eu_type_approval": "e9*2018/858-2026/699*11671",
+      "eu_extension_range": {
+        "from": "07",
+        "to": "08"
+      },
+      "tvv": {
+        "type": "T351",
+        "variant": "DHL4BL",
+        "version": "50E053A"
+      },
+      "platform_code": "T351",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "1870",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2310",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4500",
+        "length_max_mm": null,
+        "width_min_mm": "1865",
+        "width_max_mm": null,
+        "height_min_mm": "1670",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "CHERY AUTOMOBILE CO., LTD, Wuhu, ANHUI - China",
+      "lifecycle": {
+        "approved": "2026-10-06",
+        "last_changed": "2026-10-09T09:05:28.804301Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52972"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC205",
+      "brand": "JAECOO",
+      "model_eu": "7 PHEV 4X4",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1JC205",
+      "eu_type_approval": "e9*2018/858-2026/699*11671",
+      "eu_extension_range": {
+        "from": "08",
+        "to": "09"
+      },
+      "tvv": {
+        "type": "T351",
+        "variant": "DHL4GL",
+        "version": "51E05CA"
+      },
+      "platform_code": "T351",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "2045",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2495",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4500",
+        "length_max_mm": null,
+        "width_min_mm": "1865",
+        "width_max_mm": null,
+        "height_min_mm": "1670",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "CHERY AUTOMOBILE CO., LTD, Wuhu, ANHUI - China",
+      "lifecycle": {
+        "approved": "2026-11-20",
+        "last_changed": null,
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52973"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1JC206",
+      "brand": "JAECOO",
+      "model_eu": "5 BEV",
+      "powertrain_type": "BEV",
+      "swiss_tg": "1JC206",
+      "eu_type_approval": "e4*2018/858-2024/1689*00273",
+      "eu_extension_range": {
+        "from": "04",
+        "to": "04"
+      },
+      "tvv": {
+        "type": "T361",
+        "variant": "DE00BL",
+        "version": "53B003A"
+      },
+      "platform_code": "T361",
+      "specs": {
+        "max_net_power_kw": "155,00",
+        "engine_speed_at_max_power": null,
+        "max_torque_nm": null,
+        "fuel_code_swiss": "E",
+        "engine_type": "TZ180SMZB0",
+        "engine_manufacturer": "SUZHOU",
+        "working_principle": "Elektromotor",
+        "off_vehicle_charging_index": "FALSE"
+      },
+      "masses": {
+        "running_order_min_kg": "1785",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2185",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4380",
+        "length_max_mm": null,
+        "width_min_mm": "1860",
+        "width_max_mm": null,
+        "height_min_mm": "1650",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "CHERY AUTOMOBILE CO., LTD, Wuhu, ANHUI - China",
+      "lifecycle": {
+        "approved": "2026-11-20",
+        "last_changed": null,
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 52974"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1OG101",
+      "brand": "OMODA",
+      "model_eu": "9 PHEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1OG101",
+      "eu_type_approval": "e4*2018/858-2024/1610*00238",
+      "eu_extension_range": {
+        "from": "04",
+        "to": "06"
+      },
+      "tvv": {
+        "type": "T41",
+        "variant": "FHL4GL",
+        "version": "54E127A"
+      },
+      "platform_code": "T41",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "2270",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2717",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4775",
+        "length_max_mm": null,
+        "width_min_mm": "1920",
+        "width_max_mm": null,
+        "height_min_mm": "1671",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province- China",
+      "lifecycle": {
+        "approved": "2026-09-24",
+        "last_changed": "2026-10-09T09:05:28.858126Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 72326"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_1OG102",
+      "brand": "OMODA",
+      "model_eu": "7 PHEV 4x2",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "1OG102",
+      "eu_type_approval": "e4*2018/858-2024/1689*00314",
+      "eu_extension_range": {
+        "from": "01",
+        "to": "02/01"
+      },
+      "tvv": {
+        "type": "T391",
+        "variant": "FH211B",
+        "version": "L3E3308"
+      },
+      "platform_code": "T391",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "1945",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2392",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4660",
+        "length_max_mm": null,
+        "width_min_mm": "1875",
+        "width_max_mm": null,
+        "height_min_mm": "1670",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province - China",
+      "lifecycle": {
+        "approved": "2026-09-30",
+        "last_changed": "2026-10-09T09:05:28.914681Z",
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 72327"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_AXB782",
+      "brand": "OMODA",
+      "model_eu": "9 PHEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "AXB782",
+      "eu_type_approval": "e4*2018/858-2024/1610*00238",
+      "eu_extension_range": {
+        "from": "04",
+        "to": "06"
+      },
+      "tvv": {
+        "type": "T41",
+        "variant": "FHL4GL",
+        "version": "54E127A"
+      },
+      "platform_code": "T41",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "2270",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2717",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4775",
+        "length_max_mm": null,
+        "width_min_mm": "1920",
+        "width_max_mm": null,
+        "height_min_mm": "1671",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province- China",
+      "lifecycle": {
+        "approved": "2026-11-27",
+        "last_changed": null,
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 128571"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    },
+    {
+      "observation_id": "RED_DRAGON_CH_TG_AXB789",
+      "brand": "OMODA",
+      "model_eu": "9 PHEV",
+      "powertrain_type": "HEV_or_PHEV (Swiss code C unmapped)",
+      "swiss_tg": "AXB789",
+      "eu_type_approval": "e4*2018/858-2024/1610*00238",
+      "eu_extension_range": {
+        "from": "04",
+        "to": "06"
+      },
+      "tvv": {
+        "type": "T41",
+        "variant": "FHL4GL",
+        "version": "54E127A"
+      },
+      "platform_code": "T41",
+      "specs": {
+        "max_net_power_kw": "105,00",
+        "engine_speed_at_max_power": "5200",
+        "max_torque_nm": "215,00",
+        "fuel_code_swiss": "C",
+        "engine_type": "SQRH4J15",
+        "engine_manufacturer": "CHERY",
+        "working_principle": "Reihe-T-DI",
+        "off_vehicle_charging_index": "TRUE"
+      },
+      "masses": {
+        "running_order_min_kg": "2270",
+        "running_order_max_kg": null,
+        "laden_min_kg": "2717",
+        "laden_max_kg": null
+      },
+      "dimensions": {
+        "length_min_mm": "4775",
+        "length_max_mm": null,
+        "width_min_mm": "1920",
+        "width_max_mm": null,
+        "height_min_mm": "1671",
+        "height_max_mm": null
+      },
+      "seating": {
+        "min": "5",
+        "max": null
+      },
+      "doors": "4+1",
+      "manufacturer_recorded": "Chery Automobile Co., Ltd., Anhui Province- China",
+      "lifecycle": {
+        "approved": "2026-11-27",
+        "last_changed": null,
+        "cancelled": null,
+        "expiry": null
+      },
+      "source_ref": {
+        "source_id": "astra-tas-personenwagen",
+        "publisher": "ASTRA/FEDRO IVZ Open Data",
+        "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+        "release": "TAS-PW-2026-12-04",
+        "retrieved_at": "2026-12-08",
+        "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+        "rights_status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "locator": "Personenwagen row 128578"
+      },
+      "limitations": [
+        "Swiss register specs are homologation values, not market specifications",
+        "fuel code C not mapped to HEV vs PHEV without the Swiss code table",
+        "CLTC/WLTC/NEDC/WLTP range and consumption not in the register",
+        "battery capacity/chemistry not in the register",
+        "charging specifications not in the register"
+      ]
+    }
+  ],
+  "duplicate_note": "OMODA 9 PHEV appears 3x (TG 1OG101, AXB782, AXB789) with identical TVV T41/FHL4GL/54E127A and specs - administrative re-registrations, deduplicate to 1 unique config"
+}
