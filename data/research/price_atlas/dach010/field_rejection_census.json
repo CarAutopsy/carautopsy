@@ -1,0 +1,304 @@
+{
+  "as_of": "2026-12-16",
+  "fields": {
+    "dimensions.max_permissible_mass_kg": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "field_basis_other": 13,
+        "field_basis_primary_official": 48,
+        "field_provenance_label": 83,
+        "field_provenance_url": 4
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {},
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "dimensions.own_weight_kg": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "field_basis_other": 20,
+        "field_basis_primary_official": 52,
+        "field_provenance_label": 72,
+        "field_provenance_url": 4
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {},
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "emissions.co2_wltp_gpkm": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "field_basis_other": 8,
+        "field_basis_primary_official": 36,
+        "powertrain_property": 104
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {
+        "documented_powertrain_property": 104
+      },
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "energy.consumption_wh_km.real_world": {
+      "absent": 136,
+      "cases": 148,
+      "evidence_levels": {
+        "field_provenance_label": 12,
+        "none": 136
+      },
+      "markets": {
+        "AT": {
+          "approximate": 9,
+          "unavailable": 83
+        },
+        "DE": {
+          "approximate": 3,
+          "unavailable": 53
+        }
+      },
+      "present": 12,
+      "rejection_causes": {
+        "genuine_missing_technical_data": 136
+      },
+      "status": {
+        "approximate": 12,
+        "owner_decision_required": 0,
+        "unavailable": 136,
+        "verified": 0
+      }
+    },
+    "energy.consumption_wh_km.wltp_combined": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "field_basis_other": 54,
+        "field_basis_primary_official": 29,
+        "field_provenance_label": 62,
+        "field_provenance_url": 3
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {},
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "identity.vehicle_class": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "assumption": 148
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {},
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "offers.0.list_price_minor": {
+      "absent": 15,
+      "cases": 148,
+      "evidence_levels": {
+        "market_observation": 133,
+        "none": 15
+      },
+      "markets": {
+        "AT": {
+          "approximate": 82,
+          "unavailable": 10
+        },
+        "DE": {
+          "approximate": 51,
+          "unavailable": 5
+        }
+      },
+      "present": 133,
+      "rejection_causes": {
+        "no_local_market_offer": 15
+      },
+      "status": {
+        "approximate": 133,
+        "owner_decision_required": 0,
+        "unavailable": 15,
+        "verified": 0
+      }
+    },
+    "performance.electric_motor_continuous_power_w": {
+      "absent": 22,
+      "cases": 148,
+      "evidence_levels": {
+        "field_basis_other": 13,
+        "field_basis_primary_official": 57,
+        "field_provenance_label": 50,
+        "field_provenance_url": 6,
+        "none": 22
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 34,
+          "unavailable": 22
+        }
+      },
+      "present": 126,
+      "rejection_causes": {
+        "genuine_missing_technical_data": 22
+      },
+      "status": {
+        "approximate": 126,
+        "owner_decision_required": 0,
+        "unavailable": 22,
+        "verified": 0
+      }
+    },
+    "registration.first_registration_date": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "scenario": 148
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {
+        "supported_scenario_mapping": 148
+      },
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    },
+    "variant_id": {
+      "absent": 0,
+      "cases": 148,
+      "evidence_levels": {
+        "internal_identifier": 148
+      },
+      "markets": {
+        "AT": {
+          "approximate": 92
+        },
+        "DE": {
+          "approximate": 56
+        }
+      },
+      "present": 148,
+      "rejection_causes": {},
+      "status": {
+        "approximate": 148,
+        "owner_decision_required": 0,
+        "unavailable": 0,
+        "verified": 0
+      }
+    }
+  },
+  "mapping_defects_corrected": [
+    {
+      "corrected": "per-field annotations from spec_basis/spec_provenance/spec_assertions/spec_confidence with explicit limitations",
+      "defect": "catalogue record carried no field_provenance"
+    },
+    {
+      "corrected": "record carries the scenario date with provenance; it is stripped again before calculate_tco and passed as scenario_registration_date",
+      "defect": "scenario registration date was not represented in the adapter record"
+    },
+    {
+      "corrected": "the matching local market observation (market, EUR, exact price and date) is attached as a gross list-price offer with its source URL; no VAT-exclusive NoVA base is invented",
+      "defect": "no market offer was attached"
+    },
+    {
+      "corrected": "documented zero for BEV with powertrain-property provenance; never marked verified",
+      "defect": "BEV tailpipe CO2 omitted although the adapter requires the field"
+    }
+  ],
+  "population": 148,
+  "rules": {
+    "approximate": "traceable but not verified; the limitation states what the evidence does not prove",
+    "owner_decision_required": "value without any source evidence; the adapter refuses it",
+    "unavailable": "no value in the inventory",
+    "verified": "primary official per-field basis with URL, quote, ISO date and spec confidence 'verified'"
+  },
+  "schema_version": "dach010-field-rejection-census-v1",
+  "totals": {
+    "documented_powertrain_property": 104,
+    "genuine_missing_technical_data": 158,
+    "no_local_market_offer": 15,
+    "supported_scenario_mapping": 148
+  },
+  "unresolved_defect_classes": {
+    "incorrect_field_path": 0,
+    "incorrect_unit_conversion": 0,
+    "missing_field_provenance": 0
+  }
+}

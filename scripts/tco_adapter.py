@@ -10,6 +10,7 @@ import argparse
 from datetime import date
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 from typing import Any, Iterable
@@ -77,6 +78,17 @@ ICE_ONLY = ("performance.combustion_engine_power_w", "extensions.fuel_consumptio
 # validated, PR #321 re-audit finding 3).
 NOVA_BASE_ONLY = ("offers.0.purchase_price_excl_vat_eur",)
 NOVA_LIABLE_POWERTRAINS = {"ice_petrol", "ice_diesel", "hev", "phev"}
+
+#: Markets the adapter (and therefore the research operating mode) may serve.
+#: Any other explicit market fails closed. ``None`` keeps the historical
+#: unscoped behaviour for default-strict callers.
+SUPPORTED_MARKETS = ("AT", "DE")
+#: Evidence statuses that may support a research WLTP consumption fallback.
+CONSUMPTION_EVIDENCE_QUALITIES = ("verified", "approximate")
+#: Optional metadata whose owner-decision diagnostic is reported separately
+#: from blocking evidence (it is dropped from the engine input, never mapped
+#: without evidence, and never blocks an otherwise complete calculation).
+OPTIONAL_METADATA_FIELDS = ("provenance.confidence",)
 
 
 class AdapterError(RuntimeError):
@@ -150,6 +162,8 @@ def _valid_value(kind: str, value: Any) -> bool:
         return True
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
+    if not math.isfinite(value):
+        return False
     if kind == "positive_number":
         return value > 0
     if kind == "nonnegative_number":
@@ -186,7 +200,23 @@ def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int
     }
 
 
-def _applicable_mandatory(engine_path: str, powertrain: str | None) -> bool:
+def _normalize_market(country: Any) -> str | None:
+    if not isinstance(country, str) or not country.strip():
+        return None
+    return country.strip().upper()
+
+
+def _applicable_mandatory(engine_path: str, powertrain: str | None,
+                          market: str | None = None,
+                          research_operating: bool = False) -> bool:
+    if engine_path == "performance.electric_motor_continuous_power_w":
+        if powertrain != "bev":
+            return False
+        # Research operating mode only: the DE BEV engine path taxes on
+        # permissible mass and never reads continuous power, so DE does not
+        # require it. AT BEV motor tax does read it, so AT (and an unscoped
+        # caller) keeps the requirement. Default strict mode always requires.
+        return not (research_operating and market == "DE")
     if engine_path in BEV_ONLY:
         return powertrain == "bev"
     if engine_path in PHEV_EVIDENCE_ONLY:
@@ -216,14 +246,49 @@ def _select_offer_index(record: dict[str, Any], country: str | None) -> int:
     return 0
 
 
-def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str, Any]:
+def _wltp_fallback_evidence(record: dict[str, Any], offer_index: int) -> tuple[bool, str | None]:
+    """Whether evidence-backed WLTP combined consumption may be the research
+    operating basis when genuine measured consumption is absent.
+
+    Eligible only for a positive finite value whose per-field provenance is
+    ``verified`` or ``approximate``. The value stays in its original
+    ``wltp_combined`` field; it is never relabelled as measured real-world.
+    """
+    raw = _get(record, "energy.consumption_wh_km.wltp_combined")
+    if not _valid_value("positive_number", raw):
+        return False, None
+    status = _field_provenance(record, "energy.consumption_wh_km.wltp_combined",
+                                offer_index)["status"]
+    return status in CONSUMPTION_EVIDENCE_QUALITIES, status
+
+
+def adapt_record(record: dict[str, Any], country: str | None = None,
+                 *, research_operating: bool = False) -> dict[str, Any]:
     """Produce a report for one record; never mutate the input.
 
     With ``country``, the mapped offer is the first offer tagged with that
     country or market, so a foreign-market offer never feeds another market's
     calculation (PR #321 re-audit finding 8). Without ``country`` the first
-    offer is mapped, as before.
+    offer is mapped, as before. An explicit market other than AT/DE fails
+    closed in both modes.
+
+    Default (strict) behaviour is unchanged for existing callers.
+    ``research_operating=True`` is an explicit opt-in for research operating
+    calculations only (DACH-010-R1):
+
+    * genuine measured BEV consumption is preferred when present and
+      evidence-backed;
+    * where it is absent, positive finite evidence-backed WLTP combined
+      consumption may serve as the disclosed operating basis -- it stays in
+      ``wltp_combined`` and is never populated into ``real_world``;
+    * present-but-invalid consumption (bool, NaN, infinity, zero, negative
+      or non-numeric) still fails closed with no fallback masking it;
+    * DE BEV operating calculations do not require continuous power (the DE
+      engine path does not read it); AT BEV calculations still require it,
+      and DE maximum permissible mass is still required.
     """
+    market = _normalize_market(country)
+    unsupported_market = market is not None and market not in SUPPORTED_MARKETS
     variant_id = record.get("variant_id") if isinstance(record, dict) else None
     if not isinstance(record, dict):
         return {
@@ -231,6 +296,12 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
             "tco_input": None, "mapped_fields": [], "unmapped_fields": [],
             "missing_mandatory_inputs": ["record"], "approximate_fields": [],
             "unavailable_fields": [], "owner_decision_fields": [],
+            "blocking_owner_decision_fields": [],
+            "non_blocking_owner_decision_fields": [],
+            "optional_metadata_diagnostics": [],
+            "consumption_basis": None, "consumption_evidence_quality": None,
+            "research_operating": bool(research_operating), "market": market,
+            "unsupported_market": unsupported_market,
             "validation_failures": ["record must be a JSON object"],
             "provenance": [], "tco_calculated": False, "engine_invoked": False,
         }
@@ -245,21 +316,49 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
     approximate: list[str] = []
     unavailable: list[str] = []
     owner_decision: list[str] = []
+    blocking_owner_decision: list[str] = []
+    non_blocking_owner_decision: list[str] = []
     validation_failures: list[str] = []
+    consumption_basis: str | None = None
+    consumption_evidence_quality: str | None = None
+
+    wltp_fallback_eligible = False
+    wltp_fallback_status: str | None = None
+    if (research_operating and not unsupported_market
+            and isinstance(powertrain, str) and powertrain == "bev"
+            and _get(record, "energy.consumption_wh_km.real_world") is None):
+        # Fallback only where measured consumption is genuinely absent. A
+        # present-but-invalid or unevidenced measured value stays a failure
+        # and is never masked by the WLTP field.
+        wltp_fallback_eligible, wltp_fallback_status = _wltp_fallback_evidence(
+            record, offer_index)
 
     for engine_path, sources, mandatory, kind in FIELD_MAP:
         read_sources = sources
         if offer_index and engine_path.startswith("offers.0."):
             read_sources = tuple(source.replace("offers.0.", f"offers.{offer_index}.") for source in sources)
         raw = next((_get(record, source) for source in read_sources if _get(record, source) is not None), None)
-        applicable = _applicable_mandatory(engine_path, powertrain if isinstance(powertrain, str) else None)
+        applicable = _applicable_mandatory(
+            engine_path, powertrain if isinstance(powertrain, str) else None,
+            market=market, research_operating=research_operating)
         if raw is None:
             unmapped.append(engine_path)
             if mandatory and applicable:
-                missing.append(engine_path)
+                if (engine_path == "energy.consumption_wh_km.real_world"
+                        and wltp_fallback_eligible):
+                    # Research operating fallback: the measured field stays
+                    # unmapped; WLTP (mapped below in its own field) is the
+                    # disclosed basis. Never populate real_world from WLTP.
+                    consumption_basis = "wltp_combined_fallback"
+                    consumption_evidence_quality = wltp_fallback_status
+                else:
+                    missing.append(engine_path)
             unavailable.append(engine_path)
             continue
         if not _valid_value(kind, raw):
+            # Present-but-invalid always fails closed, including in research
+            # mode: a corrupt measured (or WLTP) value is never masked by
+            # falling back to the other field.
             validation_failures.append(f"{engine_path} has unsupported value")
             unmapped.append(engine_path)
             if mandatory and applicable:
@@ -270,15 +369,34 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
             owner_decision.append(engine_path)
             unmapped.append(engine_path)
             if mandatory and applicable:
+                # Required blocking evidence: without an evidenced value the
+                # calculation cannot run. Genuine unresolved evidence.
+                blocking_owner_decision.append(engine_path)
                 missing.append(engine_path)
+            else:
+                # Optional metadata / non-required field: the field is still
+                # dropped from the engine input (fail closed for that field)
+                # and reported, but it does not block the calculation. This
+                # is the provenance.confidence diagnostic class.
+                non_blocking_owner_decision.append(engine_path)
             provenance.append({"field": engine_path, **prov})
             continue
         if prov["status"] == "approximate":
             approximate.append(engine_path)
+        if engine_path in ("energy.consumption_wh_km.real_world",
+                           "extensions.fuel_consumption_l_100km.real_world"):
+            consumption_basis = "measured_real_world"
+            consumption_evidence_quality = prov["status"]
+        elif (engine_path == "energy.consumption_wh_km.wltp_combined"
+              and consumption_basis is None and wltp_fallback_eligible):
+            consumption_basis = "wltp_combined_fallback"
+            consumption_evidence_quality = prov["status"]
         _set(mapped, engine_path, raw)
         mapped_fields.append(engine_path)
         provenance.append({"field": engine_path, **prov})
 
+    if unsupported_market:
+        validation_failures.append(f"unsupported market: {market}")
     accepted = not missing and not validation_failures
     return {
         "variant_id": variant_id,
@@ -289,7 +407,18 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
         "missing_mandatory_inputs": sorted(missing),
         "approximate_fields": sorted(approximate),
         "unavailable_fields": sorted(unavailable),
+        # Legacy key kept with its original semantics (every field whose
+        # evidence status is owner_decision_required) for existing callers.
         "owner_decision_fields": sorted(owner_decision),
+        # DACH-010-R1 split: blocking evidence vs optional diagnostics.
+        "blocking_owner_decision_fields": sorted(blocking_owner_decision),
+        "non_blocking_owner_decision_fields": sorted(non_blocking_owner_decision),
+        "optional_metadata_diagnostics": sorted(non_blocking_owner_decision),
+        "consumption_basis": consumption_basis,
+        "consumption_evidence_quality": consumption_evidence_quality,
+        "research_operating": bool(research_operating),
+        "market": market,
+        "unsupported_market": unsupported_market,
         "validation_failures": sorted(validation_failures),
         "provenance": provenance,
         "tco_calculated": False,
@@ -297,18 +426,19 @@ def adapt_record(record: dict[str, Any], country: str | None = None) -> dict[str
     }
 
 
-def generate(input_path: Path) -> dict[str, Any]:
+def generate(input_path: Path, *, research_operating: bool = False) -> dict[str, Any]:
     records = _read_json(input_path)
     if isinstance(records, dict):
         records = records.get("records")
     if not isinstance(records, list) or not all(isinstance(r, dict) for r in records):
         raise AdapterError("INVALID_INPUT")
-    adapted = [adapt_record(record) for record in records]
+    adapted = [adapt_record(record, research_operating=research_operating) for record in records]
     adapted.sort(key=lambda r: str(r.get("variant_id") or ""))
     return {
         "schema_version": 1,
         "artifact": "tco-adapter",
         "deterministic": True,
+        "research_operating": bool(research_operating),
         "input_files": [{"path": str(input_path), "sha256": _sha256(input_path), "read_only": True}],
         "record_count": len(records),
         "accepted_count": sum(1 for r in adapted if r["accepted"]),
@@ -339,13 +469,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--check", action="store_true", help="validate only; write nothing")
+    parser.add_argument("--research-operating", action="store_true",
+                        help="opt in to the DACH-010-R1 research operating mode "
+                             "(WLTP fallback for BEV; DE continuous-power exemption)")
     args = parser.parse_args(argv)
     if args.check and args.report is not None:
         parser.error("--check must not be combined with --report")
     if not args.check and args.report is None:
         parser.error("--report is required unless --check is set")
     try:
-        payload = generate(args.input)
+        payload = generate(args.input, research_operating=args.research_operating)
         if args.report is not None:
             target = safe_report_path(args.report)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -356,6 +489,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     print(json.dumps({
         "record_count": payload["record_count"],
+        "research_operating": payload["research_operating"],
         "accepted_count": payload["accepted_count"],
         "rejected_count": payload["rejected_count"],
         "catalog_writes": payload["catalog_writes"],

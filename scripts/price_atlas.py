@@ -63,6 +63,142 @@ CLASSIFICATIONS = (
     HISTORICAL_PRICE_ONLY, PRICE_MISSING, IDENTITY_AMBIGUOUS, SOURCE_CONFLICT,
 )
 
+# ------------------------------------------------------------------ DACH readiness
+# Mandatory CHRONOS vehicle inputs per market, read off the country adapters and
+# the engine core (engine/countries/at.py, engine/countries/de.py,
+# scripts/tco_engine.py). Field names are engine paths, not inventory keys.
+#
+# AT, BEV: motorbezogene Versicherungssteuer (motor_monthly) requires
+#   dimensions.max_permissible_mass_kg (<= 3,500 kg),
+#   performance.electric_motor_continuous_power_w and dimensions.own_weight_kg;
+#   NoVA exempts BEV, so no AT/EUR offer is required for the one-off tax.
+# DE, BEV: Kraftfahrzeugsteuer (electric_annual_tax) requires
+#   dimensions.max_permissible_mass_kg (<= 3,500 kg) only.
+# Both markets: BEV running cost requires finite positive
+#   energy.consumption_wh_km.real_world or energy.consumption_wh_km.wltp_combined.
+# registration.first_registration_date is a scenario input in the engine
+# (calculate_tco accepts ownership_start; TRIDENT supplies REGISTRATION as an
+# explicit assumption), so it is not counted as a per-configuration blocker.
+DACH_MARKETS = ("AT", "DE")
+DACH_TECHNICAL_REQUIREMENTS: dict[str, tuple[str, ...]] = {
+    "AT": (
+        "performance.electric_motor_continuous_power_w",
+        "dimensions.own_weight_kg",
+        "dimensions.max_permissible_mass_kg",
+        "energy.consumption_wh_km",
+    ),
+    "DE": (
+        "dimensions.max_permissible_mass_kg",
+        "energy.consumption_wh_km",
+    ),
+}
+# Engine path -> inventory spec keys that may satisfy it. A tuple means any one
+# of the keys is enough (the engine reads real_world OR wltp_combined).
+DACH_INVENTORY_SOURCES: dict[str, tuple[str, ...]] = {
+    "performance.electric_motor_continuous_power_w": ("electric_continuous_power_kw",),
+    "dimensions.own_weight_kg": ("at_own_weight_kg",),
+    "dimensions.max_permissible_mass_kg": ("gross_vehicle_weight_kg",),
+    "energy.consumption_wh_km": ("measured_consumption_kwh_100km", "wltp_consumption_kwh_100km"),
+}
+DACH_BLOCKER_MISSING = "missing_mandatory_input"
+DACH_BLOCKER_PRICE = "no_verified_local_price"
+DACH_BLOCKER_PRICE_DATE = "price_effective_date_incomplete"
+DACH_BLOCKER_IDENTITY = "identity_ambiguous"
+DACH_BLOCKER_CONFLICT = "price_source_conflict"
+
+
+def _full_iso_date(value: Any) -> bool:
+    return re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value or "")) is not None
+
+
+def _has_spec(specs: dict[str, Any], path: str) -> bool:
+    keys = DACH_INVENTORY_SOURCES[path]
+    return any(specs.get(key) is not None for key in keys)
+
+
+def build_dach_readiness(inventory: dict[str, Any], census: dict[str, Any]) -> dict[str, Any]:
+    """Per-configuration AT/DE readiness from the real CHRONOS input requirements.
+
+    ``price_ready`` is the renamed former ``calculation_ready`` condition (new
+    section, verified local price for the pair's own market, full price date).
+    ``technical_ready`` requires every mandatory market input above.
+    ``tco_ready`` requires both plus an unambiguous identity and no price-source
+    conflict. Read-only: the inventory is never modified.
+    """
+    by_id = {str(c.get("config_id")): c for c in inventory.get("configurations") or []}
+    rows: list[dict[str, Any]] = []
+    for pair in census.get("pairs") or []:
+        market = pair.get("target_market")
+        config_id = pair.get("config_id")
+        if market not in DACH_MARKETS or pair.get("section") != "new" or not config_id:
+            continue
+        cfg = by_id.get(str(config_id)) or {}
+        specs = cfg.get("specs") or {}
+        missing = [path for path in DACH_TECHNICAL_REQUIREMENTS[market] if not _has_spec(specs, path)]
+        price_ready = (pair.get("price_classification") == VERIFIED_LOCAL_PRICE
+                       and _full_iso_date(pair.get("price_effective_date")))
+        technical_ready = not missing
+        blockers: list[str] = []
+        if not price_ready:
+            basis = pair.get("price_classification")
+            blockers.append(f"{DACH_BLOCKER_PRICE}:{basis}" if basis != VERIFIED_LOCAL_PRICE
+                            else f"{DACH_BLOCKER_PRICE_DATE}:{pair.get('price_effective_date') or 'null'}")
+        blockers.extend(f"{DACH_BLOCKER_MISSING}:{path}" for path in missing)
+        if pair.get("identity_ambiguous"):
+            blockers.append(DACH_BLOCKER_IDENTITY)
+        if pair.get("conflict_observations"):
+            blockers.append(DACH_BLOCKER_CONFLICT)
+        rows.append({
+            "ca_id": pair.get("ca_id") or "",
+            "config_id": str(config_id),
+            "market": market,
+            "price_ready": price_ready,
+            "technical_ready": technical_ready,
+            "tco_ready": price_ready and technical_ready and not pair.get("identity_ambiguous")
+                       and not pair.get("conflict_observations"),
+            "missing_fields": missing,
+            "blocking_reasons": blockers,
+        })
+
+    summary: dict[str, Any] = {}
+    for market in DACH_MARKETS:
+        subset = [r for r in rows if r["market"] == market]
+        price_ready = [r for r in subset if r["price_ready"]]
+        summary[market] = {
+            "new_configurations": len(subset),
+            "price_date_ready": len(price_ready),
+            "technical_ready": sum(1 for r in subset if r["technical_ready"]),
+            "tco_ready": sum(1 for r in subset if r["tco_ready"]),
+            "technical_ready_among_price_date_ready": sum(1 for r in price_ready if r["technical_ready"]),
+            "tco_ready_among_price_date_ready": sum(1 for r in price_ready if r["tco_ready"]),
+            "missing_mandatory_inputs": {
+                path: sum(1 for r in subset if path in r["missing_fields"])
+                for path in DACH_TECHNICAL_REQUIREMENTS[market]
+            },
+            "missing_mandatory_inputs_among_price_date_ready": {
+                path: sum(1 for r in price_ready if path in r["missing_fields"])
+                for path in DACH_TECHNICAL_REQUIREMENTS[market]
+            },
+        }
+    return {
+        "schema_version": "price-atlas-dach-readiness-1",
+        "operation": "OPERATION PRICE ATLAS",
+        "issue": "ROSETTA DACH-001",
+        "report_date": (census.get("summary") or {}).get("report_date"),
+        # SHA-256 of the canonical JSON serialization (indent=2, LF) of the loaded
+        # inventory, not of the checkout bytes, so it is line-ending independent.
+        "inventory_content_sha256": sha256_bytes((json.dumps(inventory, ensure_ascii=False, indent=2) + "\n").encode("utf-8")),
+        "requirements": {m: list(DACH_TECHNICAL_REQUIREMENTS[m]) for m in DACH_MARKETS},
+        "inventory_sources": {k: list(v) for k, v in DACH_INVENTORY_SOURCES.items()},
+        "requirements_source": {
+            "AT": "engine/countries/at.py motor_monthly (BEV); NoVA exempts BEV",
+            "DE": "engine/countries/de.py electric_annual_tax (BEV)",
+            "energy": "scripts/tco_engine.py BEV consumption (real_world or wltp_combined)",
+        },
+        "summary": summary,
+        "configurations": rows,
+    }
+
 
 def canonical_json(value: Any) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
@@ -462,7 +598,10 @@ def build_census(
     rejected_observations = int((evidence or {}).get("rejected_observations_prior_batches") or 0) + sum(
         len(s.get("price_rows") or []) for s in rejected_sources
     )
-    calculation_ready = sum(
+    # Renamed by ROSETTA DACH-001: this only ever meant "price and full price date
+    # are ready"; it did not check any CHRONOS technical input. The old key is
+    # kept below as a deprecated alias for existing consumers.
+    price_date_ready = sum(
         1 for p in at_pairs
         if p["section"] == "new"
         and p["price_classification"] == VERIFIED_LOCAL_PRICE
@@ -494,7 +633,8 @@ def build_census(
         "rejected_observations": rejected_observations,
         "unresolved_source_conflicts": at_metrics["unresolved_source_conflicts"],
         "unresolved_source_conflicts_all_markets": all_metrics["unresolved_source_conflicts"],
-        "calculation_ready_configurations": calculation_ready,
+        "price_date_ready_configurations": price_date_ready,
+        "calculation_ready_configurations": price_date_ready,  # deprecated alias, same value
         "publication_authorized_configurations": publication_authorized,
         "publication_gate": "fail_closed_research_only_until_owner_attestation",
         "at_market": at_metrics,
@@ -503,18 +643,29 @@ def build_census(
         "by_manufacturer_at": by_manufacturer,
         "classification_vocabulary": list(CLASSIFICATIONS),
     }
-    return {
+    census = {
         "schema_version": "price-atlas-census-1",
         "operation": "OPERATION PRICE ATLAS",
         "batch": (evidence or {}).get("census_batch") or "B001/B002-A",
         "summary": summary,
         "pairs": pairs,
     }
+    # Per-market technical/complete readiness from the real CHRONOS requirements.
+    summary["dach_readiness"] = build_dach_readiness(inventory, census)["summary"]
+    return census
+
+
+def _dach_summary(summary: dict[str, Any]) -> dict[str, Any]:
+    """DACH readiness summary with zero defaults for older census documents."""
+    empty = {"new_configurations": 0, "price_date_ready": 0, "technical_ready": 0, "tco_ready": 0}
+    readiness = summary.get("dach_readiness") or {}
+    return {market: {**empty, **(readiness.get(market) or {})} for market in DACH_MARKETS}
 
 
 def dashboard_markdown(before: dict[str, Any], after: dict[str, Any] | None = None) -> str:
     b = before["summary"]
     a = (after or before)["summary"]
+    br, ar = _dach_summary(b), _dach_summary(a)
     def pct(n: int, d: int) -> str:
         return f"{(100.0 * n / d):.1f}%" if d else "n/a"
     rows = [
@@ -527,7 +678,12 @@ def dashboard_markdown(before: dict[str, Any], after: dict[str, Any] | None = No
         ("Ambiguous identities (AT pairs)", b["ambiguous_identities"], a["ambiguous_identities"], b["canonical_configurations"]),
         ("Rejected observations", b["rejected_observations"], a["rejected_observations"], b["vehicle_market_pairs"]),
         ("Unresolved source conflicts (AT)", b["unresolved_source_conflicts"], a["unresolved_source_conflicts"], b["canonical_configurations"]),
-        ("Calculation-ready configurations", b["calculation_ready_configurations"], a["calculation_ready_configurations"], b["canonical_configurations"]),
+        ("Price-date-ready configurations (AT)", b["price_date_ready_configurations"], a["price_date_ready_configurations"], b["canonical_configurations"]),
+        ("Technical-ready configurations (AT)", br["AT"]["technical_ready"], ar["AT"]["technical_ready"], br["AT"]["new_configurations"]),
+        ("TCO-ready configurations (AT)", br["AT"]["tco_ready"], ar["AT"]["tco_ready"], br["AT"]["new_configurations"]),
+        ("Price-date-ready configurations (DE)", br["DE"]["price_date_ready"], ar["DE"]["price_date_ready"], br["DE"]["new_configurations"]),
+        ("Technical-ready configurations (DE)", br["DE"]["technical_ready"], ar["DE"]["technical_ready"], br["DE"]["new_configurations"]),
+        ("TCO-ready configurations (DE)", br["DE"]["tco_ready"], ar["DE"]["tco_ready"], br["DE"]["new_configurations"]),
         ("Publication-authorized configurations", b["publication_authorized_configurations"], a["publication_authorized_configurations"], b["canonical_configurations"]),
     ]
     lines = [
@@ -1078,10 +1234,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.mode == "census":
         (args.out_dir / "b001_census.json").write_text(json.dumps(before, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (args.out_dir / "b001_dashboard.md").write_text(dashboard_markdown(before), encoding="utf-8")
-        print(json.dumps({k: before["summary"][k] for k in (
+        readiness = build_dach_readiness(inventory, before)
+        (args.out_dir / "dach_readiness.json").write_text(
+            json.dumps(readiness, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({**{k: before["summary"][k] for k in (
             "canonical_configurations", "vehicle_market_pairs", "verified_current_local_prices",
             "missing_prices", "ambiguous_identities", "unresolved_source_conflicts",
-            "calculation_ready_configurations", "publication_authorized_configurations")}, indent=2))
+            "price_date_ready_configurations", "publication_authorized_configurations")},
+            "dach_readiness": readiness["summary"]}, indent=2))
         return 0
     if args.mode == "parity":
         audit = audit_parity(inventory, args.db)

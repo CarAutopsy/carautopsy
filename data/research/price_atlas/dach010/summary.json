@@ -1,0 +1,91 @@
+{
+  "adapter": {
+    "accepted_after": 12,
+    "accepted_before": 0,
+    "by_market": {
+      "AT": {
+        "ACCEPTED": 9,
+        "ENGINE_NOT_RUN": 83,
+        "ENGINE_OK": 9,
+        "REJECTED": 83
+      },
+      "DE": {
+        "ACCEPTED": 3,
+        "ENGINE_NOT_RUN": 53,
+        "ENGINE_OK": 3,
+        "REJECTED": 53
+      }
+    },
+    "rejected_after": 136
+  },
+  "as_of": "2026-12-16",
+  "engine": {
+    "cases": 12,
+    "env": {
+      "engine_version": "0.5.0",
+      "module_paths": {
+        "engine.countries": "engine/countries/__init__.py",
+        "engine.countries.at": "engine/countries/at.py",
+        "engine.countries.de": "engine/countries/de.py",
+        "engine.valuation.depreciation": "engine/valuation/depreciation.py",
+        "tco_engine": "scripts/tco_engine.py"
+      }
+    },
+    "operating_error": 0,
+    "operating_not_run": 136,
+    "operating_ok": 12
+  },
+  "engine_head": "b42d8d9347782f9b9f4b104bedde8bb36444d1e7",
+  "financial_comparison": {
+    "comparable": 12,
+    "discrepancies_over_1_cent": 0,
+    "max_total_delta_cents": 0,
+    "max_total_delta_eur": 0.0
+  },
+  "input_hashes": {
+    "dach009_baseline_results_sha256": "b7ab36e8e68def4defe6fb3b1b7fa5ec2cc6ad4a19d663554d610e4f3054b6ae",
+    "inventory_lf_sha256": "e4755144fd91091723c6c0a57c7e40cb7879d84c1efcc24c8887cde25be66a98"
+  },
+  "ledger_head": "0019c39de0ae54f595f4f245a4ae9021b3102ac5",
+  "ownership": {
+    "AT": {
+      "BLOCKED": 2,
+      "NOT_RUN": 83,
+      "OK": 7
+    },
+    "DE": {
+      "BLOCKED": 3,
+      "NOT_RUN": 53
+    }
+  },
+  "population": {
+    "by_market_cohort": {
+      "AT/MONTH": 53,
+      "AT/STRICT": 29,
+      "AT/bdp_foreign_reference": 10,
+      "DE/MONTH": 39,
+      "DE/STRICT": 12,
+      "DE/historical_price": 5
+    },
+    "input_pairs": 612,
+    "matches_dach009_baseline": true,
+    "selected_pairs": 148,
+    "shared_ca_ids": 24,
+    "unique_ca_ids": 124
+  },
+  "publication": {
+    "authorized": false,
+    "reason": "draft country packs; research only; no publication gate called"
+  },
+  "schema_version": "dach010-bridge-summary-v1",
+  "top_field_blockers": [
+    {
+      "count": 136,
+      "field": "energy.consumption_wh_km.real_world"
+    },
+    {
+      "count": 22,
+      "field": "performance.electric_motor_continuous_power_w"
+    }
+  ]
+}
