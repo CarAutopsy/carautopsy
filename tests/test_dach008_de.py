@@ -201,11 +201,114 @@ class Dach008MatchingUnitTests(unittest.TestCase):
             self.assertNotIn(".at/", e["source_url"].lower())
             self.assertEqual(e["source_market"], "DE")
 
+    def test_reject_bmw_variant_substitution(self):
+        target = self._target(
+            config_id="bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev",
+            make="BMW",
+            variant="BMW i4 eDrive35 Gran Coupé (210 kW/286 PS)",
+        )
+        cfg = self.by_id[target["config_id"]]
+        candidates = {c["key"]: c for c in self.mod.build_recovered_evidence_candidates()}
+        edrive40 = candidates["bmw_i4_edrive40_de_preisliste_2026_11"]
+        matched, _basis, _reasons = self.mod.strong_identity_match(target, cfg, edrive40)
+        self.assertFalse(matched)
+        edrive35 = candidates["bmw_i4_edrive35_de_preisliste_2026_11"]
+        matched, basis, _reasons = self.mod.strong_identity_match(target, cfg, edrive35)
+        self.assertTrue(matched)
+        self.assertIn("power_ps=286", basis)
+        self.assertIn("battery_kwh~67.1", basis)
+
     def test_invalid_evidence_rejected_by_builder(self):
         src = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("OFFICIAL_NEW without hashed official evidence", src)
         self.assertIn("cross-market evidence", src)
         self.assertIn("non-exact evidence match_basis", src)
+
+
+
+class Dach008R3BmwGermanyTests(unittest.TestCase):
+    """DACH-008-R3: BMW Germany first four, exact variant evidence only."""
+
+    BMW_IDS = {
+        "ca.93d433e8bd07": ("bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev", 58200.0, 210, 286, 67.1, "RWD"),
+        "ca.3e94b5f80d03": ("bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev", 61300.0, 250, 340, 81.3, "RWD"),
+        "ca.614661d3d44a": ("bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev", 73700.0, 442, 601, 81.1, "AWD"),
+        "ca.60a6a176e605": ("bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev", 64800.0, 295, 401, 81.3, "AWD"),
+    }
+    BMW_SOURCE_SHA256 = "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f"
+    BMW_SOURCE_URL = "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = load_rows()
+        cls.by_id = {r["config_id"]: r for r in cls.rows}
+        cls.prices = [json.loads(line) for line in (OUT / "bmw_i4_de_prices.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def test_exactly_four_bmw_research_dispositions(self):
+        bmw_rows = [r for r in self.rows if r["config_id"].startswith("bmw.")]
+        researched = [r for r in bmw_rows if r["evidence"] or r["status"] != "UNCONFIRMED"]
+        self.assertEqual(len(researched), 4)
+        self.assertEqual({r["config_id"] for r in researched}, {v[0] for v in self.BMW_IDS.values()})
+        for r in researched:
+            self.assertEqual(r["status"], "OFFICIAL_NEW")
+            self.assertEqual(r["review_state"], "CHECKED")
+        # every other BMW target (including the X5) is untouched
+        others = [r for r in bmw_rows if r["config_id"] not in {v[0] for v in self.BMW_IDS.values()}]
+        self.assertEqual(len(others), 12)
+        for r in others:
+            self.assertEqual(r["status"], "UNCONFIRMED")
+            self.assertEqual(r["evidence"], [])
+
+    def test_no_variant_substitution(self):
+        for ca_id, (config_id, price, kw, ps, battery, drive) in self.BMW_IDS.items():
+            row = self.by_id[config_id]
+            self.assertEqual(row["ca_id"], ca_id)
+            self.assertIn(f"power_kw={kw}", row["match_basis"])
+            self.assertIn(f"power_ps={ps}", row["match_basis"])
+            self.assertIn(f"battery_kwh~{battery}", row["match_basis"])
+            self.assertIn(f"drivetrain={drive}", row["match_basis"])
+            evidence = row["evidence"]
+            self.assertEqual(len(evidence), 1)
+            e = evidence[0]
+            self.assertEqual(e["sha256"], self.BMW_SOURCE_SHA256)
+            self.assertEqual(e["source_url"], self.BMW_SOURCE_URL)
+            self.assertEqual(e["effective_date"], "2026-11")
+            self.assertEqual(e["date_precision"], "MONTH")
+            self.assertIn(str(kw), e["excerpt"])
+            self.assertIn(str(ps), e["excerpt"])
+
+    def test_no_promotional_prices(self):
+        by_id = {p["config_id"]: p for p in self.prices}
+        self.assertEqual(set(by_id), {v[0] for v in self.BMW_IDS.values()})
+        for ca_id, (config_id, price, kw, ps, battery, drive) in self.BMW_IDS.items():
+            p = by_id[config_id]
+            self.assertEqual(p["gross_list_price_eur"], price)
+            self.assertEqual(p["price_basis"], "Fahrzeuggrundpreis inkl. 19% MwSt., unverbindliche Preisempfehlung ab Werk ohne Überführungskosten")
+            self.assertEqual(p["source_sha256"], self.BMW_SOURCE_SHA256)
+            self.assertEqual(p["source_url"], self.BMW_SOURCE_URL)
+            self.assertEqual(p["effective_date"], "2026-11")
+            self.assertEqual(p["date_precision"], "MONTH")
+            self.assertEqual(p["battery_net_kwh"], battery)
+            self.assertEqual(p["drivetrain"], drive)
+            self.assertEqual(p["power_kw"], kw)
+            self.assertEqual(p["power_ps"], ps)
+            # never the homepage approximations / lease rate
+            self.assertNotIn(p["gross_list_price_eur"], (60000.0, 419.0))
+
+    def test_opel_and_peugeot_evidence_retained(self):
+        retained = {
+            "opel.corsa.electric-156-ps-115-kw.bev": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
+            "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
+        }
+        for config_id, sha in retained.items():
+            row = self.by_id[config_id]
+            self.assertEqual(row["status"], "OFFICIAL_NEW")
+            self.assertTrue(row["evidence"])
+            self.assertEqual(row["evidence"][0]["sha256"], sha)
+
+    def test_other_dispositions_preserved(self):
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "OFFICIAL_NEW"), 6)
+        self.assertEqual(sum(1 for r in self.rows if r["status"] == "UNCONFIRMED"), 214)
 
 
 class Dach007ContractIntegrationTests(unittest.TestCase):

@@ -42,6 +42,46 @@ RECOVERED_SOURCES: dict[str, dict[str, Any]] = {
         "applicable_date_note": "No explicit Preisstand/gültig-ab date stated in retrieved HTML; page is MY26 datasheet (retrieved 2026-12-16).",
         "exact_variant_evidence": "Electric 115 kW (156 PS) Automatik listed with DE prices (e.g. 31.490 € Edition, 31.990 € Yes, 32.890 € GS, 34.290 € GS, 36.890 € GSe) on official Opel DE datasheet; page also states 'Electric 51 kWh: 1.544' (Leergewicht) for Electric 51 kWh variant family.",
     },
+    "bmw_i4_edrive35_de_preisliste_2026_11": {
+        "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+        "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+        "content_type": "application/pdf",
+        "bytes": 3594376,
+        "document_locator": "BMW 4er Gran Coupé Preisliste, cover 'NOVEMBER 2026'; page 2 'Ausgabe 1, 30.09.2026'; page 4 'FAHRZEUGPREISE' i4 table (column 1 i4 eDrive35); page 22 'BATTERIE / LADEN' + 'Antriebsart' (column 1)",
+        "applicable_date": "2026-11",
+        "applicable_date_note": "Cover states NOVEMBER 2026 (month precision). Page 2 also states 'Ausgabe 1, 30.09.2026' (edition date); the cover month is recorded as the effective month, no day is inferred.",
+        "exact_variant_evidence": "p4 'i4 eDrive35' | 'Leistung Gesamtfahrzeugantrieb in kW (PS)1 210 (286)' | 'FAHRZEUGGRUNDPREIS 58.200,–'; p22 'Antriebsart Hinterradantrieb' | 'Energieinhalt Batterie in kWh, Netto 67,1'",
+    },
+    "bmw_i4_edrive40_de_preisliste_2026_11": {
+        "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+        "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+        "content_type": "application/pdf",
+        "bytes": 3594376,
+        "document_locator": "BMW 4er Gran Coupé Preisliste, cover 'NOVEMBER 2026'; page 2 'Ausgabe 1, 30.09.2026'; page 4 'FAHRZEUGPREISE' i4 table (column 2 i4 eDrive40); page 22 'BATTERIE / LADEN' + 'Antriebsart' (column 2)",
+        "applicable_date": "2026-11",
+        "applicable_date_note": "Cover states NOVEMBER 2026 (month precision). Page 2 also states 'Ausgabe 1, 30.09.2026' (edition date); the cover month is recorded as the effective month, no day is inferred.",
+        "exact_variant_evidence": "p4 'i4 eDrive40' | 'Leistung Gesamtfahrzeugantrieb in kW (PS)1 250 (340)' | 'FAHRZEUGGRUNDPREIS 61.300,–'; p22 'Antriebsart Hinterradantrieb' | 'Energieinhalt Batterie in kWh, Netto 81,3'",
+    },
+    "bmw_i4_xdrive40_de_preisliste_2026_11": {
+        "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+        "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+        "content_type": "application/pdf",
+        "bytes": 3594376,
+        "document_locator": "BMW 4er Gran Coupé Preisliste, cover 'NOVEMBER 2026'; page 2 'Ausgabe 1, 30.09.2026'; page 4 'FAHRZEUGPREISE' i4 table (column 3 i4 xDrive40); page 22 'BATTERIE / LADEN' + 'Antriebsart' (column 3)",
+        "applicable_date": "2026-11",
+        "applicable_date_note": "Cover states NOVEMBER 2026 (month precision). Page 2 also states 'Ausgabe 1, 30.09.2026' (edition date); the cover month is recorded as the effective month, no day is inferred.",
+        "exact_variant_evidence": "p4 'i4 xDrive40' | 'Leistung Gesamtfahrzeugantrieb in kW (PS)1 295 (401)' | 'FAHRZEUGGRUNDPREIS 64.800–'; p22 'Antriebsart Allradantrieb' | 'Energieinhalt Batterie in kWh, Netto 81,3'",
+    },
+    "bmw_i4_m60_xdrive_de_preisliste_2026_11": {
+        "source_url": "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf",
+        "source_sha256": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+        "content_type": "application/pdf",
+        "bytes": 3594376,
+        "document_locator": "BMW 4er Gran Coupé Preisliste, cover 'NOVEMBER 2026'; page 2 'Ausgabe 1, 30.09.2026'; page 4 'FAHRZEUGPREISE' i4 table (column 4 i4 M60 xDrive); page 22 'BATTERIE / LADEN' + 'Antriebsart' (column 4)",
+        "applicable_date": "2026-11",
+        "applicable_date_note": "Cover states NOVEMBER 2026 (month precision). Page 2 also states 'Ausgabe 1, 30.09.2026' (edition date); the cover month is recorded as the effective month, no day is inferred.",
+        "exact_variant_evidence": "p4 'i4 M60 xDrive' | 'Leistung Gesamtfahrzeugantrieb in kW (PS)1 442 (601)' | 'FAHRZEUGGRUNDPREIS 73.700,–'; p22 'Antriebsart Allradantrieb' | 'Energieinhalt Batterie in kWh, Netto 81,1'",
+    },
     "peugeot_308_308sw_preisliste_2026_12_01": {
         "source_url": "https://www.peugeot.de/content/dam/peugeot/germany/downloads/Preisliste_308_308_SW.pdf",
         "source_sha256": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7",
@@ -51,6 +91,59 @@ RECOVERED_SOURCES: dict[str, dict[str, Any]] = {
         "applicable_date": "2026-12-01",
         "applicable_date_note": "Preisstand/Stand stated on page 1: '01. Dezember2026'.",
         "exact_variant_evidence": "308 SW table row: 'Elektromotor 156 (115 kW) — 55-kWh-Batterie' (BEV, 156 PS / 115 kW, 55 kWh battery) listed with DE prices on official Peugeot DE price list.",
+    },
+}
+
+
+# Official BMW Germany i4 list prices (BMW 4er Gran Coupé Preisliste, November 2026 edition).
+# Gross "FAHRZEUGGRUNDPREIS" in EUR incl. 19% MwSt., unverbindliche Preisempfehlung ab Werk
+# ohne Überführungskosten (page 4), technical values from page 22 of the same document.
+BMW_DE_PRICE_SOURCE_URL = "https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf"
+BMW_DE_PRICE_SOURCE_SHA256 = "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f"
+BMW_DE_PRICES: dict[str, dict[str, Any]] = {
+    "bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev": {
+        "model": "BMW i4 eDrive35 Gran Coupé",
+        "drivetrain": "RWD",
+        "power_kw": 210,
+        "power_ps": 286,
+        "battery_net_kwh": 67.1,
+        "gross_list_price_eur": 58200.0,
+        "column_index": 1,
+        "price_excerpt": "i4 eDrive35 ... FAHRZEUGGRUNDPREIS 58.200,–",
+        "technical_excerpt": "Antriebsart Hinterradantrieb; Energieinhalt Batterie in kWh, Netto 67,1",
+    },
+    "bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev": {
+        "model": "BMW i4 eDrive40 Gran Coupé",
+        "drivetrain": "RWD",
+        "power_kw": 250,
+        "power_ps": 340,
+        "battery_net_kwh": 81.3,
+        "gross_list_price_eur": 61300.0,
+        "column_index": 2,
+        "price_excerpt": "i4 eDrive40 ... FAHRZEUGGRUNDPREIS 61.300,–",
+        "technical_excerpt": "Antriebsart Hinterradantrieb; Energieinhalt Batterie in kWh, Netto 81,3",
+    },
+    "bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev": {
+        "model": "BMW i4 xDrive40 Gran Coupé",
+        "drivetrain": "AWD",
+        "power_kw": 295,
+        "power_ps": 401,
+        "battery_net_kwh": 81.3,
+        "gross_list_price_eur": 64800.0,
+        "column_index": 3,
+        "price_excerpt": "i4 xDrive40 ... FAHRZEUGGRUNDPREIS 64.800–",
+        "technical_excerpt": "Antriebsart Allradantrieb; Energieinhalt Batterie in kWh, Netto 81,3",
+    },
+    "bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev": {
+        "model": "BMW i4 M60 xDrive Gran Coupé",
+        "drivetrain": "AWD",
+        "power_kw": 442,
+        "power_ps": 601,
+        "battery_net_kwh": 81.1,
+        "gross_list_price_eur": 73700.0,
+        "column_index": 4,
+        "price_excerpt": "i4 M60 xDrive ... FAHRZEUGGRUNDPREIS 73.700,–",
+        "technical_excerpt": "Antriebsart Allradantrieb; Energieinhalt Batterie in kWh, Netto 81,1",
     },
 }
 
@@ -88,15 +181,14 @@ def contains_ps(text: str, ps: int) -> bool:
 
 
 def contains_kwh(text: str, kwh: float) -> bool:
-    n = norm(text)
-    # allow 55, 55.0, 55.4, 51
-    whole = int(kwh) if float(kwh).is_integer() else None
-    patterns = [rf"(?<!\d){re.escape(str(kwh).replace('.', ' .'))}\s*kwh"]
-    if whole is not None:
-        patterns.append(rf"(?<!\d){whole}\s*kwh")
-    # also accept rounded like 55-kwh when target is 55.4
-    patterns.append(rf"(?<!\d){int(round(kwh))}\s*-?\s*kwh")
-    return any(re.search(p, n) for p in patterns)
+    # Canonicalize decimal separators (German comma / dot) for numeric comparison.
+    t = re.sub(r"(?<=\d)\s*[.,]\s*(?=\d)", ".", text.lower())
+    rendered = f"{float(kwh):g}"
+    if "." in rendered:
+        if re.search(rf"(?<!\d){re.escape(rendered)}\s*-?\s*kwh", t):
+            return True
+    whole = int(round(kwh))
+    return re.search(rf"(?<!\d){whole}\s*-?\s*kwh", t) is not None
 
 
 def extract_discriminators(target: dict[str, Any], cfg: dict[str, Any]) -> dict[str, Any]:
@@ -161,7 +253,7 @@ def strong_identity_match(target: dict[str, Any], cfg: dict[str, Any], obs: dict
     # model family
     fam = model_family_tokens(cfg)
     obs_model = tokens(obs.get("model")) | tokens(obs.get("variant"))
-    model_overlap = {t for t in fam & (obs_model | tokens(blob)) if len(t) > 2 and t not in {"bev","fwd","awd","rwd","my2026","my2025","my2027","electric","elektro","ev"}}
+    model_overlap = {t for t in fam & (obs_model | tokens(blob)) if len(t) >= 2 and t not in {"bev","fwd","awd","rwd","my2026","my2025","my2027","electric","elektro","ev"}}
     if not model_overlap:
         return False, "", []
     reasons.append("model_tokens=" + "+".join(sorted(model_overlap)))
@@ -210,10 +302,15 @@ def strong_identity_match(target: dict[str, Any], cfg: dict[str, Any], obs: dict
     # Drivetrain only when explicit in evidence
     dt = disc["drivetrain"]
     if dt in {"FWD","RWD","AWD"}:
-        dt_evidence = (dt.lower() in blob_n) or ("frontantrieb" in blob_n) or ("heckantrieb" in blob_n) or ("allrad" in blob_n) or ("4matic" in blob_n) or ("4x4" in blob_n)
+        dt_evidence = (dt.lower() in blob_n) or ("frontantrieb" in blob_n) or ("heckantrieb" in blob_n) or ("hinterradantrieb" in blob_n) or ("allrad" in blob_n) or ("4matic" in blob_n) or ("4x4" in blob_n)
         if dt_evidence:
             checks += 1
-            dt_ok = (dt.lower() in blob_n) or (dt=="FWD" and "frontantrieb" in blob_n) or (dt=="RWD" and "heckantrieb" in blob_n) or (dt=="AWD" and ("allrad" in blob_n or "4matic" in blob_n or "4x4" in blob_n))
+            dt_ok = (
+                (dt.lower() in blob_n)
+                or (dt == "FWD" and "frontantrieb" in blob_n)
+                or (dt == "RWD" and ("heckantrieb" in blob_n or "hinterradantrieb" in blob_n))
+                or (dt == "AWD" and ("allrad" in blob_n or "4matic" in blob_n or "4x4" in blob_n))
+            )
             if dt_ok:
                 matched_checks += 1
                 reasons.append(f"drivetrain={dt}")
@@ -244,6 +341,15 @@ def build_recovered_evidence_candidates() -> list[dict[str, Any]]:
     for key, src in RECOVERED_SOURCES.items():
         if key == "opel_corsa_my26_de":
             make, model, variant, match_text = "Opel", "Corsa", "Electric 115 kW (156 PS) Automatik 51 kWh BEV FWD", "Opel Corsa Electric 115 kW 156 PS Automatik 51 kWh BEV FWD MY26"
+        elif key.startswith("bmw_i4_"):
+            if "edrive35" in key:
+                make, model, variant, match_text = "BMW", "i4", "i4 eDrive35 Gran Coupé 210 kW (286 PS) Hinterradantrieb 67,1 kWh", "BMW i4 eDrive35 Gran Coupé 210 kW 286 PS Hinterradantrieb RWD 67,1 kWh"
+            elif "edrive40" in key:
+                make, model, variant, match_text = "BMW", "i4", "i4 eDrive40 Gran Coupé 250 kW (340 PS) Hinterradantrieb 81,3 kWh", "BMW i4 eDrive40 Gran Coupé 250 kW 340 PS Hinterradantrieb RWD 81,3 kWh"
+            elif "xdrive40" in key:
+                make, model, variant, match_text = "BMW", "i4", "i4 xDrive40 Gran Coupé 295 kW (401 PS) Allradantrieb 81,3 kWh", "BMW i4 xDrive40 Gran Coupé 295 kW 401 PS Allradantrieb AWD 81,3 kWh"
+            else:
+                make, model, variant, match_text = "BMW", "i4", "i4 M60 xDrive Gran Coupé 442 kW (601 PS) Allradantrieb 81,1 kWh", "BMW i4 M60 xDrive Gran Coupé 442 kW 601 PS Allradantrieb AWD 81,1 kWh"
         else:
             make, model, variant, match_text = "Peugeot", "308 SW", "E-308 SW Elektromotor 156 (115 kW) 55-kWh-Batterie BEV FWD", "Peugeot E-308 SW Elektromotor 156 115 kW 55 kWh Batterie BEV FWD"
         out.append({
@@ -580,6 +686,7 @@ def outputs_sha256(out_dir: Path) -> str:
         out_dir / "unresolved_worklist.json",
         out_dir / "unresolved_worklist.csv",
         out_dir / "run_meta.json",
+        out_dir / "bmw_i4_de_prices.jsonl",
     ]
     h = hashlib.sha256()
     for p in files:
@@ -666,6 +773,38 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
     meta_path = out_dir / "run_meta.json"
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
+    # BMW Germany first-4 price artifact (one row per in-scope configuration).
+    by_id = {r["config_id"]: r for r in rows}
+    bmw_path = out_dir / "bmw_i4_de_prices.jsonl"
+    with bmw_path.open("w", encoding="utf-8", newline="\n") as f:
+        for config_id in sorted(BMW_DE_PRICES):
+            price = BMW_DE_PRICES[config_id]
+            row = by_id.get(config_id)
+            if row is None:
+                raise SystemExit(f"BMW price config not in census: {config_id}")
+            record = {
+                "ca_id": row["ca_id"],
+                "config_id": config_id,
+                "market": "DE",
+                "model": price["model"],
+                "drivetrain": price["drivetrain"],
+                "power_kw": price["power_kw"],
+                "power_ps": price["power_ps"],
+                "battery_net_kwh": price["battery_net_kwh"],
+                "gross_list_price_eur": price["gross_list_price_eur"],
+                "price_basis": "Fahrzeuggrundpreis inkl. 19% MwSt., unverbindliche Preisempfehlung ab Werk ohne Überführungskosten",
+                "effective_date": "2026-11",
+                "date_precision": "MONTH",
+                "source_url": BMW_DE_PRICE_SOURCE_URL,
+                "source_sha256": BMW_DE_PRICE_SOURCE_SHA256,
+                "page_section": f"page 4 FAHRZEUGPREISE (column {price['column_index']}); page 22 BATTERIE / LADEN + Antriebsart (column {price['column_index']})",
+                "price_excerpt": price["price_excerpt"],
+                "technical_excerpt": price["technical_excerpt"],
+                "availability_status": row["status"],
+                "match_basis": row["match_basis"],
+            }
+            f.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
     return {
         "availability_jsonl": str(jsonl_path.relative_to(ROOT)).replace("\\", "/"),
         "evidence_index": str(evidence_path.relative_to(ROOT)).replace("\\", "/"),
@@ -673,6 +812,7 @@ def write_outputs(rows: list[dict[str, Any]], bundle: dict[str, Any], out_dir: P
         "unresolved_worklist_json": str(unresolved_path.relative_to(ROOT)).replace("\\", "/"),
         "unresolved_worklist_csv": str(unresolved_csv.relative_to(ROOT)).replace("\\", "/"),
         "run_meta": str(meta_path.relative_to(ROOT)).replace("\\", "/"),
+        "bmw_i4_de_prices_jsonl": str(bmw_path.relative_to(ROOT)).replace("\\", "/"),
     }
 
 

@@ -1,5 +1,5 @@
 {
-  "count": 218,
+  "count": 214,
   "items": [
     {
       "ca_id": "ca.3df3be2fffcb",
@@ -156,42 +156,6 @@
     {
       "ca_id": "ca.e1bcf04920c2",
       "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev",
-      "match_basis": "no_identity_match",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_missing": []
-    },
-    {
-      "ca_id": "ca.93d433e8bd07",
-      "config_id": "bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev",
-      "match_basis": "no_identity_match",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_missing": []
-    },
-    {
-      "ca_id": "ca.3e94b5f80d03",
-      "config_id": "bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev",
-      "match_basis": "no_identity_match",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_missing": []
-    },
-    {
-      "ca_id": "ca.614661d3d44a",
-      "config_id": "bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev",
-      "match_basis": "no_identity_match",
-      "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
-      "review_state": "PENDING",
-      "status": "UNCONFIRMED",
-      "technical_missing": []
-    },
-    {
-      "ca_id": "ca.60a6a176e605",
-      "config_id": "bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev",
       "match_basis": "no_identity_match",
       "reason": "No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config.",
       "review_state": "PENDING",

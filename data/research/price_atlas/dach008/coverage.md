@@ -11,9 +11,9 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 - sorted_by_config_id: True
 - existing_de_pair_records_count: 223
 - overlap_with_existing_de_pair_records: 0
-- evidence_index_items: 2
-- rows_with_evidence: 2
-- rows_unconfirmed: 218
+- evidence_index_items: 6
+- rows_with_evidence: 6
+- rows_unconfirmed: 214
 
 ## Class counts
 
@@ -21,8 +21,8 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 - DISCONTINUED: 0
 - EQUIVALENT_LOCAL: 0
 - IMPORT_ONLY: 0
-- OFFICIAL_NEW: 2
-- UNCONFIRMED: 218
+- OFFICIAL_NEW: 6
+- UNCONFIRMED: 214
 
 ## First 30 outcomes (sorted by config_id)
 
@@ -44,10 +44,10 @@ No production DB changes. No identity/price/spec invention. Unverified availabil
 | 14 | audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.rwd.bev | ca.fb8cc78257c7 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
 | 15 | audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.rwd.bev | ca.f17b1084d09b | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
 | 16 | audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.awd.bev | ca.e1bcf04920c2 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
-| 17 | bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev | ca.93d433e8bd07 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
-| 18 | bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev | ca.3e94b5f80d03 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
-| 19 | bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev | ca.614661d3d44a | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
-| 20 | bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev | ca.60a6a176e605 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
+| 17 | bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev | ca.93d433e8bd07 | OFFICIAL_NEW | exact_identity_match:make=BMW,model_tokens=i4,power_ps=286,power_kw=210,battery_kwh~67.1,drivetrain=RWD | https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf |
+| 18 | bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev | ca.3e94b5f80d03 | OFFICIAL_NEW | exact_identity_match:make=BMW,model_tokens=i4,power_ps=340,power_kw=250,battery_kwh~81.3,drivetrain=RWD | https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf |
+| 19 | bmw.i4.m60-xdrive-gran-coup-442-kw-601-ps-nachfolger-des-m50.awd.my2026.bev | ca.614661d3d44a | OFFICIAL_NEW | exact_identity_match:make=BMW,model_tokens=i4,power_ps=601,power_kw=442,battery_kwh~81.1,drivetrain=AWD | https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf |
+| 20 | bmw.i4.xdrive40-gran-coup-295-kw-401-ps-blockzuordnung-aus-leistung-antrieb.awd.my2026.bev | ca.60a6a176e605 | OFFICIAL_NEW | exact_identity_match:make=BMW,model_tokens=i4,power_ps=401,power_kw=295,battery_kwh~81.3,drivetrain=AWD | https://www.bmw.de/content/dam/bmw/marketDE/bmw_de/preisliste-bmw4er-grancoupe.pdf.coredownload.inline.pdf |
 | 21 | bmw.i5.edrive40-250-kw-340-ps-at.bev | ca.316d8e90103a | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
 | 22 | bmw.i5.m60-xdrive-442-kw-601-ps-at.awd.bev | ca.a71f652e34a0 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |
 | 23 | bmw.i5.xdrive40-290-kw-394-ps-at.awd.bev | ca.d02d128e34c3 | UNCONFIRMED | no_identity_match | No identity-matched DE evidence found in local/recovered sources; no official local offer/equivalence/discontinuation/import/exclusivity evidence for this exact config. |

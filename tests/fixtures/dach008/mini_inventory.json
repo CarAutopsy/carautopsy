@@ -15,6 +15,34 @@
       }
     },
     {
+      "config_id": "bmw.i4.edrive35-gran-coup-210-kw-286-ps.rwd.my2026.bev",
+      "make": "BMW",
+      "model": "i4",
+      "trim": null,
+      "model_year": 2026,
+      "drivetrain": "RWD",
+      "powertrain": "BEV",
+      "specs": {
+        "battery_usable_kwh": 67.1,
+        "electric_peak_power_kw": 210.0,
+        "electric_continuous_power_kw": 85.0
+      }
+    },
+    {
+      "config_id": "bmw.i4.edrive40-gran-coup-250-kw-340-ps.rwd.my2026.bev",
+      "make": "BMW",
+      "model": "i4",
+      "trim": null,
+      "model_year": 2026,
+      "drivetrain": "RWD",
+      "powertrain": "BEV",
+      "specs": {
+        "battery_usable_kwh": 81.3,
+        "electric_peak_power_kw": 250.0,
+        "electric_continuous_power_kw": 105.0
+      }
+    },
+    {
       "config_id": "test.brand.model.variant.fwd.my2026.bev",
       "make": "TestBrand",
       "model": "ModelX",

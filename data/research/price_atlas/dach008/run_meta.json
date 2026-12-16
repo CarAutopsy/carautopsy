@@ -4,10 +4,10 @@
     "DISCONTINUED": 0,
     "EQUIVALENT_LOCAL": 0,
     "IMPORT_ONLY": 0,
-    "OFFICIAL_NEW": 2,
-    "UNCONFIRMED": 218
+    "OFFICIAL_NEW": 6,
+    "UNCONFIRMED": 214
   },
-  "evidence_index_items": 2,
+  "evidence_index_items": 6,
   "existing_de_pair_records_count": 223,
   "hashes": {
     "b001_census": "faf80fe04ac06103cc0d663c765d72fb7cfb7e65e987c8b8d84361b3c6cdb847",
@@ -17,12 +17,16 @@
   },
   "overlap_with_existing_de_pair_records": 0,
   "recovered_source_hashes": {
+    "bmw_i4_edrive35_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_edrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_m60_xdrive_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
+    "bmw_i4_xdrive40_de_preisliste_2026_11": "9dbdd16881fa68756bad274bcdf9ef478ef75536af32061ab50dca7c782e3e1f",
     "opel_corsa_my26_de": "0a8584b288c8166a59e7f4d6770c64f063a0b7119abb6fc94985e9b0d134390d",
     "peugeot_308_308sw_preisliste_2026_12_01": "34beed76847ac8294320f6215d7bd24a2d22597fb58e8d977fd8d54024ac72f7"
   },
   "rows_total": 220,
-  "rows_unconfirmed": 218,
-  "rows_with_evidence": 2,
+  "rows_unconfirmed": 214,
+  "rows_with_evidence": 6,
   "sorted_by_config_id": true,
   "targets_total": 220,
   "unique_config_ids": 220
