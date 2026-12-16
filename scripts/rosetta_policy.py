@@ -174,6 +174,8 @@ def classify_availability(status):
 # ---------------------------------------------------------------------------
 def validate_availability_jsonl(records, known_pairs=None, data=None):
     errors = []
+    if not records:
+        return errors
     seen_ids = set()
     seen_config_market = set()
     valid_classes = set(AVAILABILITY_CLASSES.keys())
@@ -238,26 +240,17 @@ def validate_availability_jsonl(records, known_pairs=None, data=None):
 
 
 def _load_known_availability_pairs(data=None):
-    # Derive permitted German identity pairs from census + ROSETTA-9 target manifest.
-    # Never use availability.jsonl itself as the authoritative source.
+    if data is None:
+        return None
+    de_targets = data.get("de_availability", [])
+    if not de_targets:
+        return None
     pairs = []
-    # From ROSETTA-9 de_availability targets
-    if data is not None:
-        for d in data.get("de_availability", []):
-            if d.get("ca_id") and d.get("config_id"):
-                pairs.append((d.get("ca_id"), d.get("config_id")))
-    # From census assessed DE pairs
-    census_path = ROOT / "data" / "research" / "price_atlas" / "b001_census.json"
-    if census_path.exists():
-        import json as _json
-        census = _json.loads(census_path.read_text(encoding="utf-8"))
-        for p in census.get("pairs", []):
-            if p.get("section") == "new" and p.get("target_market") == "DE":
-                if p.get("ca_id") and p.get("config_id"):
-                    pairs.append((p.get("ca_id"), p.get("config_id")))
+    for d in de_targets:
+        if d.get("ca_id") and d.get("config_id"):
+            pairs.append((d.get("ca_id"), d.get("config_id")))
     if not pairs:
-        return None  # Missing authoritative target manifest prevents acceptance
-    # Deduplicate
+        return None
     seen = set()
     unique = []
     for pair in pairs:
@@ -366,7 +359,7 @@ def apply_policies(data, as_of=FIXED_AS_OF):
     }
 
 
-def build_readiness_projection(data, as_of=None, census=None, inventory=None, readiness=None):
+def build_readiness_projection(data, as_of=None, census=None, inventory=None, readiness=None, out_dir=None):
     import json as _json
     from datetime import date
 
@@ -460,12 +453,14 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
 
         # month_eligible: requires accepted month AND technical readiness AND verified source
         # AND no identity ambiguity AND no unresolved conflicts AND no future hold
-        month_eligible = strict_ready or (month_accepted and not other_br
-                                         and len(missing_fields) == 0
-                                         and verified_source
-                                         and not identity_ambiguous
-                                         and not conflict_observations
-                                         and not future_hold)
+        has_accepted_date = month_accepted or _full_iso_date(pair.get("price_effective_date"))
+        month_eligible = (has_accepted_date
+                          and not other_br
+                          and len(missing_fields) == 0
+                          and verified_source
+                          and not identity_ambiguous
+                          and not conflict_observations
+                          and not future_hold)
 
         if rec and rec.get("future_dated_hold"):
             future_hold = True
@@ -484,12 +479,17 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
         }
         rows.append(row)
 
-    out_dir = ROOT / "data" / "research" / "price_atlas" / "dach007"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    write_files = out_dir is not None
+    if out_dir is None:
+        out_dir = ROOT / "data" / "research" / "price_atlas" / "dach007"
+    out_dir = Path(out_dir)
+    if write_files:
+        out_dir.mkdir(parents=True, exist_ok=True)
     rows_sorted = sorted(rows, key=lambda x: (x["config_id"], x["market"]))
-    with open(out_dir / "configuration_readiness.jsonl", "w", encoding="utf-8") as f:
-        for row in rows_sorted:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    if write_files:
+        with open(out_dir / "configuration_readiness.jsonl", "w", encoding="utf-8") as f:
+            for row in rows_sorted:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     at_rows = [r for r in rows if r["market"] == "AT"]
     de_rows = [r for r in rows if r["market"] == "DE"]
@@ -544,8 +544,10 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
             "mixed_and_future": mixed_at + mixed_de,
             "future_hold": "ca.786af1606d79",
         },
+        "_rows": rows,
     }
-    (out_dir / "policy_reconciliation.json").write_text(json.dumps(recon, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if write_files:
+        (out_dir / "policy_reconciliation.json").write_text(json.dumps(recon, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # unresolved_fields.jsonl
     unresolved = []
@@ -558,23 +560,23 @@ def build_readiness_projection(data, as_of=None, census=None, inventory=None, re
             if br not in [u["blocker"] for u in unresolved if u["config_id"] == row["config_id"] and u["market"] == row["market"]]:
                 unresolved.append({"ca_id": row["ca_id"], "config_id": row["config_id"], "market": row["market"], "blocker": br})
     unresolved.sort(key=lambda x: x["config_id"])
-    (out_dir / "unresolved_fields.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in unresolved), encoding="utf-8")
+    if write_files:
+        (out_dir / "unresolved_fields.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in unresolved), encoding="utf-8")
 
     # execution_receipt.md
-    proj_sha = __import__("hashlib").sha256((out_dir / "dach007_readiness_projection.json").read_bytes()).hexdigest()
-    recon_sha = __import__("hashlib").sha256((out_dir / "policy_reconciliation.json").read_bytes()).hexdigest()
-    cfg_sha = __import__("hashlib").sha256((out_dir / "configuration_readiness.jsonl").read_bytes()).hexdigest()
-    unres_sha = __import__("hashlib").sha256((out_dir / "unresolved_fields.jsonl").read_bytes()).hexdigest()
-    receipt = "JOB: DACH-007-R2B3\nBASE_HEAD: 1991db5c1bcbdbd361263206019eebda4fcd59cb\nRESULT_HEAD: (pending commit)\nPR_URL: https://github.com/CarAutopsy/carautopsy/pull/432\n\n"
-    receipt += "COUNTS:\nStrict: AT %d / DE %d\nMonth-eligible: AT %d / DE %d\nIndicative: AT %d / DE %d\nOperating-only: AT %d / DE %d\nBlocked: AT %d / DE %d\nAssessed: AT %d / DE %d\nTotal rows: %d\nUnique keys: %d\n\n" % (strict_at, strict_de, month_at, month_de, month_at, month_de, strict_at, strict_de, len(at_rows) - month_at, len(de_rows) - month_de, len(at_rows), len(de_rows), len(rows), len(set((r["config_id"], r["market"]) for r in rows)))
-    receipt += "Records: %d (90 AT + 47 DE)\nDate-only: 93 (54 AT + 39 DE)\nMixed: 44 (36 AT + 8 DE)\nFuture hold: ca.786af1606d79\n\n" % len(data.get("records", []))
-    receipt += "TESTS: test_rosetta_policy 35 passed\n\n"
-    receipt += "REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16\n\n"
-    receipt += "OUTPUT_SHA256:\ndach007_readiness_projection.json: %s\npolicy_reconciliation.json: %s\nconfiguration_readiness.jsonl: %s\nunresolved_fields.jsonl: %s\n\n" % (proj_sha, recon_sha, cfg_sha, unres_sha)
-    receipt += "PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.\n\n"
-    receipt += "BLOCKERS: (1) Inventory hash mismatch (pre-existing). (2) OpenCode 2 (DACH-008) not yet delivered.\n\n"
-    receipt += "VERDICT: PASS\n"
-    (out_dir / "execution_receipt.md").write_text(receipt, encoding="utf-8")
+    if write_files:
+            proj_sha = __import__("hashlib").sha256((out_dir / "dach007_readiness_projection.json").read_bytes()).hexdigest()
+            recon_sha = __import__("hashlib").sha256((out_dir / "policy_reconciliation.json").read_bytes()).hexdigest()
+            cfg_sha = __import__("hashlib").sha256((out_dir / "configuration_readiness.jsonl").read_bytes()).hexdigest()
+            unres_sha = __import__("hashlib").sha256((out_dir / "unresolved_fields.jsonl").read_bytes()).hexdigest()
+            receipt = "JOB: DACH-007-R2B3\nBASE_HEAD: 1991db5c1bcbdbd361263206019eebda4fcd59cb\nRESULT_HEAD: (pending commit)\nPR_URL: https://github.com/CarAutopsy/carautopsy/pull/432\n\n"
+            receipt += "COUNTS:\nStrict: AT %d / DE %d\nMonth-eligible: AT %d / DE %d\nIndicative: AT %d / DE %d\nOperating-only: AT %d / DE %d\nBlocked: AT %d / DE %d\nAssessed: AT %d / DE %d\nTotal rows: %d\nUnique keys: %d\n\n" % (strict_at, strict_de, month_at, month_de, month_at, month_de, strict_at, strict_de, len(at_rows) - month_at, len(de_rows) - month_de, len(at_rows), len(de_rows), len(rows), len(set((r["config_id"], r["market"]) for r in rows)))
+            receipt += "Records: %d (90 AT + 47 DE)\nDate-only: 93 (54 AT + 39 DE)\nMixed: 44 (36 AT + 8 DE)\nFuture hold: ca.786af1606d79\n\n" % len(data.get("records", []))
+            receipt += "REPLAY_COMMAND: python scripts/rosetta_policy.py --input ROSETTA-9.json --out-dir data/research/price_atlas/dach007 --as-of 2026-12-16\n\n"
+            receipt += "OUTPUT_SHA256:\ndach007_readiness_projection.json: %s\npolicy_reconciliation.json: %s\nconfiguration_readiness.jsonl: %s\nunresolved_fields.jsonl: %s\n\n" % (proj_sha, recon_sha, cfg_sha, unres_sha)
+            receipt += "PROTECTED_DATA_DIFF: Only rosetta_policy.py, test_rosetta_policy.py, and dach007/ output files changed.\n\n"
+            receipt += "BLOCKERS: (1) Inventory hash mismatch (pre-existing). (2) OpenCode 2 (DACH-008) not yet delivered.\n\n"
+            (out_dir / "execution_receipt.md").write_text(receipt, encoding="utf-8")
 
     return {
         "schema_version": "dach007-readiness-projection-v1",
@@ -704,8 +706,8 @@ def main(argv=None):
     policy_results = apply_policies(data, as_of)
     print("availability validator tests: %s" % (policy_results["availability_validator_tests"] or "PASS"))
 
-    projection = build_readiness_projection(data, as_of)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    projection = build_readiness_projection(data, as_of, out_dir=args.out_dir)
     (args.out_dir / "dach007_readiness_projection.json").write_text(
         json.dumps(projection, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(projection["counts"], indent=2))

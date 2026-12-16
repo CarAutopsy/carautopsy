@@ -11,10 +11,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import rosetta_policy as rp  # noqa: E402
 
-INPUT = ROOT / "ROSETTA-9.json" if (ROOT / "ROSETTA-9.json").exists() else Path(r"C:\Temp\Temp\rosetta9\ROSETTA-9.json")
+INPUT = ROOT / "ROSETTA-9.json"
+_ROSETTA_ENV = __import__("os").environ.get("ROSETTA9_PATH")
+if not INPUT.exists() and _ROSETTA_ENV and Path(_ROSETTA_ENV).exists():
+    INPUT = Path(_ROSETTA_ENV)
 
 
 def _load():
+    if not INPUT.exists():
+        raise FileNotFoundError("ROSETTA-9.json not found; place in repo root or set ROSETTA9_PATH")
     return json.loads(INPUT.read_text(encoding="utf-8"))
 
 
@@ -271,9 +276,14 @@ class TestMutation:
         import json
         from pathlib import Path
         ROOT = Path(__file__).resolve().parents[1]
-        data = json.loads((ROOT / "ROSETTA-9.json").read_text(encoding="utf-8")) if (ROOT / "ROSETTA-9.json").exists() else None
-        if data is None:
-            data = json.loads(Path(r"C:\Temp\Temp\rosetta9\ROSETTA-9.json").read_text(encoding="utf-8"))
+        _inp = ROOT / "ROSETTA-9.json"
+        if not _inp.exists():
+            _env = __import__("os").environ.get("ROSETTA9_PATH")
+            if _env and Path(_env).exists():
+                _inp = Path(_env)
+        if not _inp.exists():
+            raise FileNotFoundError("ROSETTA-9.json not found")
+        data = json.loads(_inp.read_text(encoding="utf-8"))
         return data, ROOT
 
     def test_mutation_remove_at_continuous_power(self):
@@ -412,16 +422,17 @@ class TestMutation:
         from pathlib import Path
         ROOT = Path(__file__).resolve().parents[1]
         data, _ = self._load()
-        # Pass None as data to _load_known_availability_pairs
+        # Pass None as data - should return None (missing manifest)
         pairs = rp._load_known_availability_pairs(None)
-        # Should still derive from census
-        assert pairs is not None
-        # Test with empty data (no de_availability)
+        assert pairs is None
+        # Test with empty data (no de_availability) - should also return None
         empty_data = {"records": []}
         pairs2 = rp._load_known_availability_pairs(empty_data)
-        # Should derive from census
-        assert pairs2 is not None
-        assert len(pairs2) > 0
+        assert pairs2 is None
+        # With valid data, should return 220 pairs
+        pairs3 = rp._load_known_availability_pairs(data)
+        assert pairs3 is not None
+        assert len(pairs3) == 220
 
     def test_mutation_unknown_german_identity(self):
         import json
