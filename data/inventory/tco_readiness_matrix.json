@@ -5950,7 +5950,6 @@
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
