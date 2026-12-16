@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { LangPicker } from "./lang";
 import { Snow } from "./snow";
+import { CountryPicker, type Market } from "./country";
 
 type WinState = { min: Record<string, boolean>; max: string | null; setMin: (id: string, v: boolean) => void; setMax: (id: string | null) => void };
 const Wins = createContext<WinState>({ min: {}, max: null, setMin: () => {}, setMax: () => {} });
@@ -125,7 +126,7 @@ function Clock() {
   return <span className="clock" suppressHydrationWarning>{now}</span>;
 }
 
-export function MenuBar() {
+export function MenuBar({ market, onMarket }: { market?: Market; onMarket?: (m: Market) => void } = {}) {
   return (
     <header className="menubar">
       <span className="logo" aria-hidden>◐</span>
@@ -133,6 +134,7 @@ export function MenuBar() {
       <span className="menu-item">Ownership cost</span>
       <span className="pill warn">shadow test</span>
       <span className="spacer" />
+      {market && onMarket && <CountryPicker value={market} onChange={onMarket} />}
       <LangPicker />
       <ThemePicker />
       <Clock />

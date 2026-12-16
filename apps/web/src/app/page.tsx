@@ -156,7 +156,7 @@ export default function Calculator() {
   const problem = shown?.problem;
   return (
     <Desktop>
-      <MenuBar />
+      <MenuBar market={market} onMarket={setMarket} />
       <main className="desk">
       <div className="banner toast" role="note"><span className="toast-icon" aria-hidden>🧪</span><span>SHADOW TEST — research data, not verified. Every result is a labelled user assumption: no identity, price, availability or statutory value is confirmed.</span></div>
       <div className="hero">
@@ -193,7 +193,7 @@ export default function Calculator() {
         <Win id="scenario" title="Scenario" icon="🗺️" accent="purple">
         <fieldset><legend className="sr-only">Scenario</legend>
           <div className="grid">
-            <div><div className="tag">Country</div><div className="seg"><button type="button" aria-pressed={market === "AT"} onClick={() => setMarket("AT")}>Austria</button><button type="button" aria-pressed={market === "DE"} onClick={() => setMarket("DE")}>Germany</button></div></div>
+            
             <div><div className="tag">Vehicle</div><div className="seg"><button type="button" aria-pressed={mode === "new"} onClick={() => setMode("new")}>New</button><button type="button" aria-pressed={mode === "used"} onClick={() => setMode("used")}>Used</button></div></div>
             <label>Ownership start<input name="ownership_start" value={start} onChange={(e) => setStart(e.target.value)} /></label>
             <label className={mode === "used" ? undefined : "field-reserved"}>First registration<input name="registration_date" disabled={mode !== "used"} value={firstReg} onChange={(e) => setFirstReg(e.target.value)} /></label>

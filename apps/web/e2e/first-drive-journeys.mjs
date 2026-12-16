@@ -41,7 +41,7 @@ async function choose(id, market = "AT") {
   // newest year the configuration covers (merged rows carry a span; open span ends at the ledger's as-of year)
   await page.selectOption("select[name=model_year]", yearsOf(c)[0]);
   await page.selectOption("select[name=variant]", id);
-  await page.getByRole("button", { name: market === "AT" ? "Austria" : "Germany" }).click();
+  await page.selectOption("select[name=market]", market);
   await page.waitForTimeout(150);
   if (await page.locator("input[name=ack_uncertain]").count()) await page.check("input[name=ack_uncertain]");
 }

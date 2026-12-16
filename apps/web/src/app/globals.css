@@ -341,3 +341,9 @@ a { color: var(--accent); }
 .finder-table tbody tr:hover, .finder-table tbody tr:focus-visible { background: color-mix(in srgb, var(--accent) 14%, transparent); outline: none; }
 .finder-table .medal { width: 34px; text-align: center; font-size: 16px; }
 .finder-name { display: inline-flex; align-items: center; gap: 6px; }
+
+/* country picker in the menu bar */
+.country-picker select { font: inherit; font-size: 12px; font-weight: 500; color: inherit; background: transparent; border: 1px solid var(--line);
+  border-radius: 7px; padding: 3px 8px; cursor: pointer; }
+.country-picker select option { color: var(--text); background: var(--win-solid); }
+.country-picker select option:disabled { color: var(--muted); }
