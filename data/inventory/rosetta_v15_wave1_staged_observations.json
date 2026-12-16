@@ -1,0 +1,87 @@
+{
+  "batch_id": "v15-wave1-batch1",
+  "generated_at": "2026-12-17T00:08:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "audi",
+      "model": "A6",
+      "variant": "Avant e-tron performance",
+      "fields": {
+        "electric_continuous_power_kw": 120
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/a6-e-tron/gh/336921/",
+      "audit_note": "ADAC manufacturer spec: 280 kW peak / 120 kW Nennleistung (30-min). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "cupra",
+      "model": "Born",
+      "variant": "e-Boost (58 kWh)",
+      "fields": {
+        "at_own_weight_kg": 1765,
+        "gross_vehicle_weight_kg": 2290
+      },
+      "raw_eu_curb_weight_kg": 1840,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/cupra/born/1generation/335230/",
+      "audit_note": "ADAC manufacturer spec (170 kW / 58 kWh): Leergewicht (EU) 1,840 kg -> 1,765 kg AT own weight; GVW 2,290 kg (payload 450 kg). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "dacia",
+      "model": "Spring",
+      "variant": "Expression Electric 45",
+      "fields": {
+        "wltp_consumption_kwh_100km": 14.1,
+        "gross_vehicle_weight_kg": 1315
+      },
+      "raw_eu_curb_weight_kg": 1013,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/1generation-facelift/333895/",
+      "audit_note": "ADAC manufacturer spec (07/24-12/25 facelift): WLTP 14.1 kWh/100 km, GVW 1,315 kg. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 300 4MATIC",
+      "fields": {
+        "de_eur_price": 68306
+      },
+      "source_url": "https://www.autobild.de/marken-modelle/mercedes-benz/glc-klasse/",
+      "audit_note": "Official DE gross Listenpreis (BLP) €68,306 (also confirmed by electrive Dec 2026). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "fields": {
+        "de_eur_price": 72471
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/343929/",
+      "audit_note": "ADAC / Auto Bild DE gross Listenpreis (BLP) €72,471 (Dec 2026). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "fields": {
+        "de_eur_price": 43635
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/308/3generation-facelift/345021/",
+      "audit_note": "ADAC DE Grundpreis (Style ab 10/25): €43,635 (Allure Plus ab 10/26: €46,595). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pure",
+      "fields": {
+        "electric_continuous_power_kw": 75
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/336173/",
+      "audit_note": "ADAC manufacturer spec (200 kW RWD): 75 kW Nennleistung (30-min). Promotes to TCO_READY_AT_AND_DE."
+    }
+  ]
+}
