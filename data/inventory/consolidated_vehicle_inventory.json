@@ -28240,16 +28240,34 @@
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 62640.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/commercial-vehicles/PL-new_tourneo_custom.pdf",
+          "source_id": "R-INT-069:FORD_AT_DE_MASTER",
+          "note": "Ford AT E-Tourneo Custom 160 kW RWD €62,640.",
+          "source_ids": [
+            "R-INT-069:FORD_AT_DE_MASTER"
+          ]
+        }
+      ],
       "provenance": [
         "219:G24-FRD-005",
-        "220:G24-FRD-005"
+        "220:G24-FRD-005",
+        "R-INT-069:FORD_AT_DE_MASTER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_069"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
@@ -28353,11 +28371,26 @@
           "source_ids": [
             "NEXUS-334:ford.explorer.at.77rwd"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Preisliste_des_Explorer_Bestellnummer_DE20261120.pdf",
+          "source_id": "R-INT-069:FORD_AT_DE_MASTER",
+          "note": "Ford DE Explorer ER RWD €48,900.",
+          "source_ids": [
+            "R-INT-069:FORD_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-334:ford.explorer.at.77rwd",
-        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "R-INT-069:FORD_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -28372,7 +28405,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_FORD_AT_PDF",
-        "ROSETTA_R_INT_031"
+        "ROSETTA_R_INT_031",
+        "ROSETTA_R_INT_069"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -31502,7 +31536,7 @@
         "battery_usable_kwh": 46.8,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -31544,10 +31578,25 @@
           "source_ids": [
             "NEXUS-320:row-33"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/brochures/cars/puma-gen-e/Preisliste_des_Puma_Gen_E.pdf",
+          "source_id": "R-INT-069:FORD_AT_DE_MASTER",
+          "note": "Ford DE Puma Gen-E €36,900.",
+          "source_ids": [
+            "R-INT-069:FORD_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
-        "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition"
+        "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
+        "R-INT-069:FORD_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -31556,7 +31605,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
-        "PUBLIC_ONLY_UNVERIFIED"
+        "PUBLIC_ONLY_UNVERIFIED",
+        "ROSETTA_R_INT_069"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -31585,7 +31635,7 @@
         "battery_usable_kwh": 46.8,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -31682,7 +31732,7 @@
         "battery_usable_kwh": 46.8,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -31779,7 +31829,7 @@
         "battery_usable_kwh": 46.8,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -31876,7 +31926,7 @@
         "battery_usable_kwh": 43.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -31918,10 +31968,25 @@
           "source_ids": [
             "NEXUS-320:row-35"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39390.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford_puma_gen_e.pdf",
+          "source_id": "R-INT-069:FORD_AT_DE_MASTER",
+          "note": "Ford AT Puma Gen-E Premium €39,390.",
+          "source_ids": [
+            "R-INT-069:FORD_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
-        "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium"
+        "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
+        "R-INT-069:FORD_AT_DE_MASTER"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -31930,7 +31995,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
-        "PUBLIC_ONLY_UNVERIFIED"
+        "PUBLIC_ONLY_UNVERIFIED",
+        "ROSETTA_R_INT_069"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -31959,7 +32025,7 @@
         "battery_usable_kwh": 43.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -32042,7 +32108,7 @@
         "battery_usable_kwh": 43.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 13.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -32121,12 +32187,27 @@
           "source_ids": [
             "NEXUS-320:row-34"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 36890.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford_puma_gen_e.pdf",
+          "source_id": "R-INT-069:FORD_AT_DE_MASTER",
+          "note": "Ford AT Puma Gen-E €36,890.",
+          "source_ids": [
+            "R-INT-069:FORD_AT_DE_MASTER"
+          ]
         }
       ],
       "provenance": [
         "219:G24-FRD-003",
         "220:G24-FRD-003",
-        "NEXUS-320:Ford:Puma Gen-E:Gen-E"
+        "NEXUS-320:Ford:Puma Gen-E:Gen-E",
+        "R-INT-069:FORD_AT_DE_MASTER"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -32136,7 +32217,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
-        "PUBLIC_ONLY_UNVERIFIED"
+        "PUBLIC_ONLY_UNVERIFIED",
+        "ROSETTA_R_INT_069"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

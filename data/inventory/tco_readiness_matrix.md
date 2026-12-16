@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 982, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 13, 'TCO_READY_DE': 119}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 132, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 981, 'TCO_READY_AT': 5, 'TCO_READY_AT_AND_DE': 13, 'TCO_READY_DE': 120}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 133, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -39,6 +39,7 @@ Total configurations evaluated: **1316**
 | `citroen.c5-aircross.elektro-230-long-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
@@ -48,4 +49,3 @@ Total configurations evaluated: **1316**
 | `kia.ev3.58-3-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `kia.ev3.58-3-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev3.81-4-kwh-air.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev3.81-4-kwh-awd-earth.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
