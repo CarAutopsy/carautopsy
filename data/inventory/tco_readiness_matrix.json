@@ -1,21 +1,21 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1312,
+  "total_configurations": 1318,
   "counts_by_segment": {
-    "European commercial": 1115,
+    "European commercial": 1121,
     "Historical research": 186,
     "Non-European research": 11
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 1031,
-    "TCO_READY_AT": 4,
+    "TCO_READY_AT": 8,
     "TCO_READY_AT_AND_DE": 4,
-    "TCO_READY_DE": 76
+    "TCO_READY_DE": 78
   },
   "tco_ready_by_powertrain": {
-    "BEV": 79,
+    "BEV": 85,
     "HEV": 4,
     "ICE": 1
   },
@@ -27956,19 +27956,121 @@
       "variant": "81.4 kWh FWD Air (158 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh AWD Air (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
+        "consumption_kwh_100km",
         "electric_continuous_power_kw",
         "at_own_weight_kg",
         "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
+        "consumption_kwh_100km",
         "gross_vehicle_weight_kg"
       ]
+    },
+    {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [],
+      "missing_de_fields": [
+        "de_eur_price"
+      ]
+    },
+    {
+      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "TCO_READY_DE",
+      "at_ready": false,
+      "de_ready": true,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
+      "missing_de_fields": []
     }
   ]
 }

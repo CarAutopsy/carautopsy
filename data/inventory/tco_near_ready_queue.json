@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 215,
+    "total_entries": 218,
     "by_market": {
       "AT": 79,
-      "DE": 136
+      "DE": 139
     },
     "by_missing_count": {
-      "1": 48,
-      "2": 167
+      "1": 52,
+      "2": 166
     },
-    "one_field_away": 48,
-    "two_fields_away": 167
+    "one_field_away": 52,
+    "two_fields_away": 166
   },
   "at_near_ready": [
     {
@@ -3033,6 +3033,106 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh FWD Air (158 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -4001,38 +4101,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh FWD Air (158 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {
@@ -7723,6 +7791,106 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV5",
+      "variant": "81.4 kWh FWD Air (158 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -10547,38 +10715,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh FWD Air (158 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {

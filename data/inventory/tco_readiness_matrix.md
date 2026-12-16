@@ -1,9 +1,9 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1312**
-- **By segment:** `{'European commercial': 1115, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1031, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 76}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 79, 'HEV': 4, 'ICE': 1}`
+Total configurations evaluated: **1318**
+- **By segment:** `{'European commercial': 1121, 'Historical research': 186, 'Non-European research': 11}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 1031, 'TCO_READY_AT': 8, 'TCO_READY_AT_AND_DE': 4, 'TCO_READY_DE': 78}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 85, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -36,6 +36,12 @@ Total configurations evaluated: **1312**
 | `kia.ev3.81-4-kwh-awd-gt.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `kia.ev3.81-4-kwh-earth.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `kia.ev3.81-4-kwh-gt-line.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
+| `kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
+| `kia.ev5.ov.81-4-kwh-fwd-158-kw-air.suv.my2026.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
@@ -43,9 +49,3 @@ Total configurations evaluated: **1312**
 | `kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `kia.niro.sg2-2022-2026.core-titan-1-6-gdi-hybrid-101-5-kw.fwd.crossover-suv.my2026.hev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
-| `kia.niro.sg2.ev-150-kw-64-8-kwh.fwd.crossover-suv.my2025.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |

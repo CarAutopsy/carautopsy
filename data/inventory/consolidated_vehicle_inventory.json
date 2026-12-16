@@ -110307,7 +110307,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.3,
         "electric_peak_power_kw": 158.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -110319,15 +110319,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 530.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1994.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2580.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-025:KIA_AT_EV5_PRICELIST",
         "battery_usable_kwh": "R-INT-025:KIA_AT_EV5_PRICELIST",
         "wltp_consumption_kwh_100km": "R-INT-025:KIA_AT_EV5_PRICELIST",
-        "wltp_range_km": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        "wltp_range_km": "R-INT-025:KIA_AT_EV5_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "at_own_weight_kg": "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_AT_EV5_PRICELIST"
       },
       "spec_assertions": [
         {
@@ -110353,6 +110356,24 @@
           "value": 530.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-025:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 53.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1994.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2580.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
         }
       ],
       "conflicts": [],
@@ -110373,7 +110394,8 @@
         }
       ],
       "provenance": [
-        "R-INT-025:KIA_AT_EV5_PRICELIST"
+        "R-INT-025:KIA_AT_EV5_PRICELIST",
+        "R-INT-026:KIA_AT_EV5_PRICELIST"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -110387,6 +110409,659 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_025",
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_026"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV5",
+      "model_slug": "ev5",
+      "generation": "OV (2026-)",
+      "variant": "81.4 kWh AWD Air (195 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 195.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": null,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 480.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_AT_EV5_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 195.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 480.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV5..pdf",
+          "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST",
+          "note": "Kia AT EV5 81.4 kWh AWD Air (195 kW) (€48,590).",
+          "source_ids": [
+            "R-INT-026:KIA_AT_EV5_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_AT_EV5_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev4.hb.58-3-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV4",
+      "model_slug": "ev4",
+      "generation": "EV4 (2026-2027)",
+      "variant": "Hatchback 58.3 kWh FWD Air (150 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": 50.0,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.3,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.7,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 440.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1736.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2270.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "at_own_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.7,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 440.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2270.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1736.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 39590.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV4_MY27.pdf",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+          "note": "Kia AT EV4 Hatchback 58.3 kWh FWD Air (150 kW) (€39,590).",
+          "source_ids": [
+            "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-fwd-150-kw-air.hatchback.my2027.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV4",
+      "model_slug": "ev4",
+      "generation": "EV4 (2026-2027)",
+      "variant": "Hatchback 81.4 kWh FWD Air (150 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": 50.0,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 625.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1821.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2355.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "at_own_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.6,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 625.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2355.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1821.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 44790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV4_MY27.pdf",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+          "note": "Kia AT EV4 Hatchback 81.4 kWh FWD Air (150 kW) (€44,790).",
+          "source_ids": [
+            "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev4.hb.81-4-kwh-awd-195-kw-earth.hatchback.my2027.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV4",
+      "model_slug": "ev4",
+      "generation": "EV4 (2026-2027)",
+      "variant": "Hatchback 81.4 kWh AWD Earth (195 kW)",
+      "trim": null,
+      "model_year": 2027,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": 65.0,
+        "electric_peak_power_kw": 195.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.2,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 560.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": 1936.0,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2460.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+        "at_own_weight_kg": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 195.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.2,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 560.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2460.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1936.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49690.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/at/de/assets/contents/utility/Pricelist/aktuell/Kia-Pricelist-EV4_MY27.pdf",
+          "source_id": "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
+          "note": "Kia AT EV4 Hatchback 81.4 kWh AWD Earth (195 kW) (€49,690).",
+          "source_ids": [
+            "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_AT_EV4_MY27_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV4",
+      "model_slug": "ev4",
+      "generation": "EV4 (2026-2027)",
+      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Fastback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 58.3,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 456.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2270.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 58.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.3,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 456.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2270.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Fastback-Preisliste.pdf",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+          "note": "Kia DE EV4 Fastback 58.3 kWh FWD Earth (150 kW) (€41,490).",
+          "source_ids": [
+            "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
+        "PUBLIC_ONLY_CORROBORATED"
+      ],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 85,
+      "identifiers": []
+    },
+    {
+      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Kia",
+      "make_slug": "kia",
+      "model": "EV4",
+      "model_slug": "ev4",
+      "generation": "EV4 (2026-2027)",
+      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
+      "trim": null,
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Fastback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": 150.0,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": 81.4,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.4,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": 633.0,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": 2355.0
+      },
+      "spec_provenance": {
+        "electric_peak_power_kw": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "battery_usable_kwh": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "wltp_consumption_kwh_100km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "wltp_range_km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+      },
+      "spec_assertions": [
+        {
+          "field": "electric_peak_power_kw",
+          "value": 150.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "battery_usable_kwh",
+          "value": 81.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.4,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "wltp_range_km",
+          "value": 633.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2355.0,
+          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        }
+      ],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 47140.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.kia.com/content/dam/kwcms/kme/de/de/assets/contents/utility/Preisliste/Kia-Germany-EV4-Fastback-Preisliste.pdf",
+          "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+          "note": "Kia DE EV4 Fastback 81.4 kWh FWD Earth (150 kW) (€47,140).",
+          "source_ids": [
+            "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY",
+        "RESEARCH PACKET PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED"
       ],
       "confidence": "nexus_research",
