@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 976,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 961,
     "TCO_READY_AT": 5,
-    "TCO_READY_AT_AND_DE": 15,
-    "TCO_READY_DE": 123
+    "TCO_READY_AT_AND_DE": 16,
+    "TCO_READY_DE": 137
   },
   "tco_ready_by_powertrain": {
-    "BEV": 138,
+    "BEV": 153,
     "HEV": 4,
     "ICE": 1
   },
@@ -1496,17 +1496,14 @@
       "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev",
@@ -1515,17 +1512,14 @@
       "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
@@ -1534,17 +1528,14 @@
       "variant": "Elektro 220 kW (299 PS) Automatik quattro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev",
@@ -1553,17 +1544,14 @@
       "variant": "Elektro 250 kW (340 PS) Automatik quattro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
@@ -1664,17 +1652,14 @@
       "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev",
@@ -1683,17 +1668,14 @@
       "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev",
@@ -1702,17 +1684,14 @@
       "variant": "Elektro 315 kW (428 PS) Automatik quattro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.allrad-quattro.ice-diesel",
@@ -1767,18 +1746,15 @@
       "variant": "Elektro 370 kW (503 PS) Automatik quattro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.1er.116-90-kw-122-ps-7-gang-steptronic.ice-petrol",
@@ -17379,17 +17355,14 @@
       "variant": "85x",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.rs.bev",
@@ -17466,12 +17439,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
@@ -17480,17 +17450,14 @@
       "variant": "RS",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.50.bev",
@@ -18022,12 +17989,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
@@ -18089,12 +18053,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev",
@@ -18124,12 +18085,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.gen1-2021.rs.awd.suv.my2022.bev",
@@ -18143,12 +18101,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.85-rwd.bev",
@@ -18171,16 +18126,12 @@
       "variant": "85x AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq.85x-sportline.bev",
@@ -18301,17 +18252,14 @@
       "variant": "60",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
@@ -18320,17 +18268,14 @@
       "variant": "85",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev",
@@ -18339,17 +18284,14 @@
       "variant": "RS",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
@@ -18411,12 +18353,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev",
@@ -18425,17 +18364,14 @@
       "variant": "85x",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.gen1-2021.85x.awd.suv.my2023.bev",
@@ -18449,12 +18385,9 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.enyaq-coupe.85.bev",

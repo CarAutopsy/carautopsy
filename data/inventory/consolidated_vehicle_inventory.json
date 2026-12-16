@@ -5224,7 +5224,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -5286,7 +5286,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5296,7 +5297,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5325,7 +5327,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -5387,7 +5389,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5397,7 +5400,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5426,7 +5430,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -5488,7 +5492,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-299-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5498,7 +5503,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5527,7 +5533,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -5589,7 +5595,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5599,7 +5606,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5864,7 +5872,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -5926,7 +5934,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5936,7 +5945,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -5965,7 +5975,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -6027,7 +6037,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6037,7 +6048,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -6066,7 +6078,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -6128,7 +6140,8 @@
         "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6138,7 +6151,8 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -6285,7 +6299,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 17.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -6332,7 +6346,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6341,7 +6356,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75128,7 +75144,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 560.0,
@@ -75229,7 +75245,8 @@
         "285:skoda.elroq.gen1-2024.85x",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -75243,7 +75260,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75749,7 +75767,7 @@
         "battery_usable_kwh": 59.0,
         "battery_gross_kwh": 63.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -75843,7 +75861,8 @@
         "285:skoda.elroq.gen1-2024.60",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -75852,7 +75871,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -75881,7 +75901,7 @@
         "battery_usable_kwh": 79.0,
         "battery_gross_kwh": 84.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -75987,7 +76007,8 @@
         "285:skoda.elroq.gen1-2024.rs:m1",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -76005,7 +76026,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -78953,7 +78975,7 @@
         "battery_usable_kwh": 58.0,
         "battery_gross_kwh": 62.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 390.0,
@@ -79043,7 +79065,8 @@
         "285:skoda.enyaq.gen1-2021.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79052,7 +79075,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79237,7 +79261,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 563.0,
@@ -79327,7 +79351,8 @@
         "285:skoda.enyaq.gen1-2021.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79336,7 +79361,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79505,7 +79531,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 536.0,
@@ -79595,7 +79621,8 @@
         "285:skoda.enyaq.gen1-2021.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79609,7 +79636,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79638,7 +79666,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.0,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 517.0,
@@ -79728,7 +79756,8 @@
         "285:skoda.enyaq.gen1-2021.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -79742,7 +79771,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79910,7 +79940,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -80004,7 +80034,8 @@
         "165:SKODA-AT-006",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80018,7 +80049,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -80585,7 +80617,7 @@
         "battery_usable_kwh": 59.0,
         "battery_gross_kwh": 63.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -80679,7 +80711,8 @@
         "285:skoda.enyaq-coupe.facelift-2025.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80688,7 +80721,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -80717,7 +80751,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -80811,7 +80845,8 @@
         "285:skoda.enyaq-coupe.facelift-2025.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80820,7 +80855,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -80849,7 +80885,7 @@
         "battery_usable_kwh": 79.0,
         "battery_gross_kwh": 84.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -80943,7 +80979,8 @@
         "285:skoda.enyaq-coupe.facelift-2025.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80957,7 +80994,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -81128,7 +81166,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -81211,7 +81249,8 @@
         "285:skoda.enyaq-coupe.gen1-2021.85",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -81220,7 +81259,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -81249,7 +81289,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -81332,7 +81372,8 @@
         "285:skoda.enyaq-coupe.facelift-2025.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -81346,7 +81387,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -81375,7 +81417,7 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": 82.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -81458,7 +81500,8 @@
         "285:skoda.enyaq-coupe.gen1-2021.85x",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -81472,7 +81515,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_075"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

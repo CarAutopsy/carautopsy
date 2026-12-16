@@ -775,20 +775,20 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "skoda.enyaq-coupe.85.bev",
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
       "market": "DE",
-      "label": "Skoda Enyaq Coupe 85 (DE)",
+      "label": "Skoda Enyaq Coupe 60 (DE)",
       "make": "Skoda",
       "model": "Enyaq Coupe",
-      "variant": "85",
+      "variant": "60",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
       "readiness_tier": "TCO_READY_DE",
       "consumption_kwh_100km": 15.7,
       "consumption_basis": "wltp_combined",
-      "list_price_eur": 53690.0,
+      "list_price_eur": 48990.0,
       "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 6.67,
+      "motor_tax_monthly_eur": 6.17,
       "motor_tax_horizon_eur": 0.0,
       "energy_5y_eur": 4260.19,
       "maintenance_5y_eur": 750,
@@ -811,10 +811,11 @@
         "inspection": "MARKET_ESTIMATE"
       },
       "source_ids": [
-        "165:SKODA-AT-007",
+        "285:skoda.enyaq-coupe.facelift-2025.60",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-075:SKODA_AUDI_WLTP"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
