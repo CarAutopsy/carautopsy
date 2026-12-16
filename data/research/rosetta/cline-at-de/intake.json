@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "lane": "cline-at-de",
+  "issue": 311,
+  "parent_issue": 310,
+  "owner_go": "2026-12-08: OpenCode removed from active ROSETTA assignments; Cline authorized to take over the outstanding AT/DE collection (lane takeover, not a continuation of any OpenCode work - OpenCode delivered no artifacts).",
+  "base_commit": "2259627079d551efee05326a72a432de99987e36",
+  "branch": "research/rosetta-cline-at-de",
+  "related_lane": {
+    "lane": "cline",
+    "issue": 312,
+    "branch": "research/rosetta-cline-ch-eu",
+    "draft_pr": 314,
+    "frozen_commit": "645bcb1ecd073ae77b676855d680110981ae1ffc",
+    "note": "CH/EU primary corpus, preserved unchanged; peer identity for its audit is Qwen/DeepSeek per owner directive"
+  },
+  "loader_coordination_required": {
+    "for": "Gemini / R-INT-005 (PR #313, scripts/extract_rosetta_identifiers.py)",
+    "change": "OPPOSITE_PEER_LANE currently maps only {opencode: cline, cline: opencode}. The new lane name cline-at-de needs an entry so validate_and_load_frozen_lane(lane_root='cline-at-de') resolves its auditor. Proposed: auditor = qwen (or deepseek) per the owner's cross-reference assignment. No other loader change needed: DL_DE_BY_2_0 is already in PUBLIC_EXPORT_RIGHTS_ALLOWLIST."
+  },
+  "sources": [
+    {
+      "source_id": "kba-fz-hersteller-handelsnamen-pkw-bestand",
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "release": "KBA-FZ-HHN-PKW-2026-01-26",
+      "artifact_sha256": "03bd9f85e384b2b8bcd0e7d80b5f755eca568e9ad1c45e7fb3fe512e7fedc468",
+      "rights_status": "DL_DE_BY_2_0"
+    },
+    {
+      "source_id": "bmimi-nationaler-code-information",
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "release": "information page, retrieved 2026-12-08",
+      "rights_status": "NO_DATASET_PUBLISHED"
+    }
+  ],
+  "identifier_observations": {
+    "format": "JSONL, one observation object per line, issue-#310 field contract",
+    "location": "observations/de-001..007.jsonl in this directory (authoritative list + sha256: manifest.json.files)",
+    "counts": { "DE_HSN_TSN": 18422, "AT_NATCODE": 0, "total": 18422 },
+    "observation_id_scheme": "DE_KBA_<hersteller-slug>_<handelsname-slug>_<tsn-slug>_<sha256(triple)[:10]>"
+  },
+  "coverage": {
+    "de": {
+      "source_rows": 1047991,
+      "periods": ["01.01.2023", "01.01.2024", "01.01.2025", "01.01.2026"],
+      "distinct_triples_emitted": 18422,
+      "distinct_hersteller": 98,
+      "hsn_available": false,
+      "tsn_without_hsn_disclosure": "every observation is a TSN-only partial pair; per issue #310 these are never join keys and stay UNMATCHED/CANDIDATE/AMBIGUOUS by name only",
+      "registration_statistics_disclosure": "rows are Bestand (stock) statistics, not homologation records"
+    },
+    "at": {
+      "explicit_shortfall": true,
+      "observations_collected": 0,
+      "reason": "no lawful bulk source: BMIMI publishes information only; code assignment is EUROTAX-held (EUROTAX_RESTRICTED per PR #313); data.gv.at lists no Natcode dataset"
+    }
+  },
+  "limitations": [
+    "DE: TSN without HSN - partial pairs only; KBA publishes no HSN in this release",
+    "DE: stock statistics, not homologation records; Berichtszeitpunkt is never a model year",
+    "AT: explicit shortfall - zero observations, see sources.json retrieval_failures",
+    "inventory links are name-based candidates, never verified merges",
+    "peer identity for the >=50% cross-reference of THIS lane: Qwen and DeepSeek (owner directive); lane name cline-at-de must be added to the loader's OPPOSITE_PEER_LANE by Gemini"
+  ]
+}

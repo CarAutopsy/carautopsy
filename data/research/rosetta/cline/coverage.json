@@ -1,0 +1,59 @@
+{
+  "schema_version": "rosetta-coverage-1",
+  "lane": "clinch-eu",
+  "ch": {
+    "system": "CH_TG",
+    "source_release": "TAS-PW-2026-12-04",
+    "denominator_rows_in_release": 128608,
+    "emitted_observations": 128608,
+    "skipped_non_m1_category": 0,
+    "skipped_empty_approval_number": 0,
+    "distinct_type_approval_numbers": 128608,
+    "rows_with_eu_type_approval_number": 126696,
+    "rows_with_leading_zero_number": 0,
+    "rows_with_inventory_candidates": 41816,
+    "distinct_makes": 170,
+    "identity_match_status": {
+      "UNMATCHED": 86792,
+      "AMBIGUOUS": 33486,
+      "CANDIDATE": 8330
+    },
+    "completeness_claim": "complete for the pinned Personenwagen release (128,608 of 128,608 rows); NOT a claim of completeness over all Swiss registrations or over vehicle types outside Personenwagen"
+  },
+  "eu": {
+    "system": "EU_TYPE_APPROVAL_TVV",
+    "staged_inputs": [
+      {
+        "source_id": "eea-at-2018-wltp",
+        "source_rows": 120,
+        "emitted": 120,
+        "artifact_sha256": "818f2c5c683b912865123e1e84a8056f914afdf560c5cd08e7317d34a591410d",
+        "duplicate_staged_copies": []
+      },
+      {
+        "source_id": "eea-at-2017-120",
+        "source_rows": 154,
+        "emitted": 154,
+        "artifact_sha256": "1ea0eeb2d647f96871a02dda4baa7375364067112c3c1b0638302db57b460995",
+        "duplicate_staged_copies": [
+          "docs/data-sources/sample/eea_at_2017_sample.tsv (20-row subset)"
+        ]
+      }
+    ],
+    "emitted_observations": 274,
+    "identity_map_bound": 154,
+    "identity_match_status": {
+      "UNMATCHED": 63,
+      "AMBIGUOUS": 193,
+      "CANDIDATE": 5,
+      "EXACT_EVIDENCE": 13
+    },
+    "bulk_release_status": "BLOCKED - the EEA datahub was unreachable on 2026-12-07 from both the owner workstation and the runner VM; coverage is limited to the repository-staged extracts (274 records). extract_eea_staged.mjs accepts any official EEA microdata TSV, so the bulk run is reproducible once access is restored or the owner approves an alternative lawful mirror.",
+    "completeness_claim": "NOT complete: only staged extracts; the full EEA release remains uncollected due to the recorded access failure"
+  },
+  "crosswalk": {
+    "note": "The Swiss register records the EU type-approval number (with extension validity range) for 126,696 of 128,608 Swiss approvals; these crosswalk pairs are carried inside the CH_TG observations as code components.",
+    "pairs_available": 126696
+  },
+  "peer_check_status": "PENDING - OpenCode lane (#311) had no frozen manifest on 2026-12-07 (issue had zero comments); the mandatory 50% random redundancy check will be executed after both primary manifests are frozen, using the deterministic sampling protocol from issue #312."
+}

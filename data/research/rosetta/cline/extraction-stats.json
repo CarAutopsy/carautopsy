@@ -1,0 +1,378 @@
+{
+  "source_rows": 128608,
+  "emitted": 128608,
+  "skipped_empty_number": 0,
+  "skipped_not_m1": 0,
+  "by_status": {
+    "OBSERVED": 128608
+  },
+  "by_match_status": {
+    "UNMATCHED": 86792,
+    "AMBIGUOUS": 33486,
+    "CANDIDATE": 8330
+  },
+  "by_make": {
+    "Alfa Romeo": 1030,
+    "ASTON MARTIN": 252,
+    "Audi": 14510,
+    "ALPINA": 224,
+    "ARO": 4,
+    "AB KAWASAKI": 2,
+    "ARTEGA": 1,
+    "ALPINE": 45,
+    "Aiways": 4,
+    "ABARTH": 17,
+    "BENTLEY": 286,
+    "BMW": 22917,
+    "BUICK": 4,
+    "BINZ": 3,
+    "BENIMAR": 4,
+    "BLUECAR": 2,
+    "BUGATTI": 9,
+    "CADILLAC": 167,
+    "CHEVROLET": 380,
+    "CHRYSLER": 239,
+    "Citroen": 5407,
+    "CATERHAM": 48,
+    "CITROEN-DANGEL": 116,
+    "CITROEN-BAVARIA": 8,
+    "CITROEN-ADRIA": 13,
+    "CITROEN-BRAVIA": 4,
+    "CITROEN-TOTH": 10,
+    "CITROEN-POESSL": 3,
+    "CUPRA": 222,
+    "CHERY": 5,
+    "DAEWOO": 120,
+    "DAIHATSU": 62,
+    "DAIMLER": 17,
+    "Dacia": 790,
+    "DODGE": 46,
+    "DFM": 1,
+    "DFSK": 5,
+    "DS": 720,
+    "DALLARA": 2,
+    "DONGFENG": 6,
+    "DENZA": 3,
+    "FERRARI": 338,
+    "Fiat": 3751,
+    "Ford": 6033,
+    "FIAT-ADRIA": 187,
+    "FRAZER-NASH": 1,
+    "FIAT-TRIGANO": 1,
+    "FIAT-DANGEL": 58,
+    "FIAT-ALKO": 11,
+    "FORD-CNG-TECHNIK": 80,
+    "FIAT-MICRO-VETT": 3,
+    "FISKER": 8,
+    "FIAT-AFFINITY": 1,
+    "GUMPERT": 1,
+    "GLOBE-TRAVELLER": 4,
+    "GENESIS": 54,
+    "GAC": 2,
+    "GEELY": 8,
+    "Honda": 610,
+    "Hyundai": 2101,
+    "HS": 1,
+    "HYMER": 17,
+    "HUMMER": 10,
+    "IVECO": 13,
+    "INFINITI": 247,
+    "INEOS": 6,
+    "Jaguar": 760,
+    "Jeep": 1044,
+    "JAC": 5,
+    "JIAYUAN": 1,
+    "JAECOO": 6,
+    "Kia": 1463,
+    "KEWET": 1,
+    "KAWASAKI": 2,
+    "KTM": 16,
+    "KG MOBILITY": 62,
+    "LADA": 59,
+    "LAMBORGHINI": 263,
+    "LANCIA": 321,
+    "Land Rover": 1760,
+    "Lexus": 380,
+    "LOTUS": 151,
+    "LTI": 2,
+    "LIGIER": 1,
+    "LUCID": 8,
+    "LEAPMOTOR": 39,
+    "MASERATI": 289,
+    "Mazda": 1420,
+    "Mercedes-Benz": 7161,
+    "Mitsubishi": 506,
+    "MATRA": 4,
+    "MG": 205,
+    "Mini": 2332,
+    "MOWAG": 2,
+    "MEGA": 3,
+    "MICRO COMPACT CAR": 14,
+    "MINELLI": 1,
+    "MAYBACH": 17,
+    "MERCEDES-AMG": 308,
+    "MERCEDES-ADRIA": 18,
+    "MORGAN": 40,
+    "MC LAREN": 90,
+    "MIA": 1,
+    "MARTIN MOTORS": 1,
+    "MAYBACH-BRABUS": 4,
+    "Maxus": 8,
+    "MAN-ADRIA": 1,
+    "Nissan": 1990,
+    "NORINCO": 1,
+    "Opel": 4096,
+    "OPEL-DANGEL": 6,
+    "OMODA": 4,
+    "Peugeot": 6006,
+    "PONTIAC": 8,
+    "Porsche": 1374,
+    "PUCH": 13,
+    "PRINOTH": 5,
+    "PAGANI": 2,
+    "PEUGEOT-DANGEL": 94,
+    "PGO": 2,
+    "PEUGEOT-BRAVIA": 24,
+    "Polestar": 46,
+    "PEUGEOT-TOURNE": 8,
+    "PININFARINA": 2,
+    "QUATTRO": 55,
+    "QVALE": 2,
+    "Renault": 4458,
+    "ROLLS ROYCE": 147,
+    "ROVER": 65,
+    "RENAULT-SPORT": 1,
+    "RENAULT-ADRIA": 53,
+    "RADICALSPORTSCARS": 3,
+    "ROOS": 1,
+    "FIAT-ROLLER TEAM": 3,
+    "RIMAC": 2,
+    "SAAB": 368,
+    "Seat": 3443,
+    "Skoda": 4101,
+    "Subaru": 392,
+    "Suzuki": 1170,
+    "SSANGYONG": 344,
+    "SOVRA LM": 1,
+    "Smart": 207,
+    "SANTANA": 9,
+    "SOKON": 4,
+    "SECMA": 3,
+    "SUN LIVING": 19,
+    "SERES": 10,
+    "SKYWELL": 4,
+    "Toyota": 3001,
+    "TVR": 3,
+    "TELCO": 1,
+    "THINK": 3,
+    "TATA": 14,
+    "Tesla": 190,
+    "TAZZARI": 1,
+    "UEBRIGE (SIEHE TYP)": 1,
+    "Volvo": 2877,
+    "Volkswagen": 13696,
+    "VW-ACHLEITNER": 2,
+    "VOYAH": 4,
+    "VW-ADRIA": 2,
+    "VANNADO": 1,
+    "WIESMANN": 6,
+    "ZEM": 1,
+    "ZEEKR": 52,
+    "AVANTIER": 1,
+    "BAIC": 4,
+    "BYD": 146,
+    "XPENG": 33
+  },
+  "with_eu_number": 126696,
+  "with_candidates": 41816,
+  "with_leading_zero_number": 0,
+  "distinct_observation_ids": 128608,
+  "artifact_sha256": "675bbc14fe6bd0b093dad561c9e9d2a01e03150a93cbfbe4b841443084469bf4",
+  "shards": [
+    {
+      "file": "ch-001.jsonl",
+      "rows": 3633,
+      "bytes": 5241771
+    },
+    {
+      "file": "ch-002.jsonl",
+      "rows": 3691,
+      "bytes": 5242423
+    },
+    {
+      "file": "ch-003.jsonl",
+      "rows": 3688,
+      "bytes": 5242698
+    },
+    {
+      "file": "ch-004.jsonl",
+      "rows": 3717,
+      "bytes": 5242371
+    },
+    {
+      "file": "ch-005.jsonl",
+      "rows": 3528,
+      "bytes": 5242402
+    },
+    {
+      "file": "ch-006.jsonl",
+      "rows": 3459,
+      "bytes": 5242598
+    },
+    {
+      "file": "ch-007.jsonl",
+      "rows": 3466,
+      "bytes": 5242031
+    },
+    {
+      "file": "ch-008.jsonl",
+      "rows": 3293,
+      "bytes": 5241949
+    },
+    {
+      "file": "ch-009.jsonl",
+      "rows": 3427,
+      "bytes": 5242659
+    },
+    {
+      "file": "ch-010.jsonl",
+      "rows": 3552,
+      "bytes": 5241863
+    },
+    {
+      "file": "ch-011.jsonl",
+      "rows": 3755,
+      "bytes": 5242071
+    },
+    {
+      "file": "ch-012.jsonl",
+      "rows": 3604,
+      "bytes": 5242489
+    },
+    {
+      "file": "ch-013.jsonl",
+      "rows": 3653,
+      "bytes": 5241426
+    },
+    {
+      "file": "ch-014.jsonl",
+      "rows": 3667,
+      "bytes": 5242646
+    },
+    {
+      "file": "ch-015.jsonl",
+      "rows": 3555,
+      "bytes": 5242602
+    },
+    {
+      "file": "ch-016.jsonl",
+      "rows": 3784,
+      "bytes": 5242084
+    },
+    {
+      "file": "ch-017.jsonl",
+      "rows": 3582,
+      "bytes": 5242099
+    },
+    {
+      "file": "ch-018.jsonl",
+      "rows": 3407,
+      "bytes": 5242002
+    },
+    {
+      "file": "ch-019.jsonl",
+      "rows": 3737,
+      "bytes": 5241993
+    },
+    {
+      "file": "ch-020.jsonl",
+      "rows": 3729,
+      "bytes": 5241969
+    },
+    {
+      "file": "ch-021.jsonl",
+      "rows": 3774,
+      "bytes": 5241991
+    },
+    {
+      "file": "ch-022.jsonl",
+      "rows": 3624,
+      "bytes": 5241568
+    },
+    {
+      "file": "ch-023.jsonl",
+      "rows": 3569,
+      "bytes": 5242087
+    },
+    {
+      "file": "ch-024.jsonl",
+      "rows": 3401,
+      "bytes": 5241357
+    },
+    {
+      "file": "ch-025.jsonl",
+      "rows": 3262,
+      "bytes": 5241654
+    },
+    {
+      "file": "ch-026.jsonl",
+      "rows": 3603,
+      "bytes": 5242715
+    },
+    {
+      "file": "ch-027.jsonl",
+      "rows": 3529,
+      "bytes": 5242283
+    },
+    {
+      "file": "ch-028.jsonl",
+      "rows": 3524,
+      "bytes": 5242459
+    },
+    {
+      "file": "ch-029.jsonl",
+      "rows": 3552,
+      "bytes": 5241799
+    },
+    {
+      "file": "ch-030.jsonl",
+      "rows": 3616,
+      "bytes": 5242356
+    },
+    {
+      "file": "ch-031.jsonl",
+      "rows": 3593,
+      "bytes": 5242783
+    },
+    {
+      "file": "ch-032.jsonl",
+      "rows": 3586,
+      "bytes": 5242210
+    },
+    {
+      "file": "ch-033.jsonl",
+      "rows": 3528,
+      "bytes": 5242565
+    },
+    {
+      "file": "ch-034.jsonl",
+      "rows": 3398,
+      "bytes": 5242352
+    },
+    {
+      "file": "ch-035.jsonl",
+      "rows": 3412,
+      "bytes": 5242067
+    },
+    {
+      "file": "ch-036.jsonl",
+      "rows": 3390,
+      "bytes": 5241537
+    },
+    {
+      "file": "ch-037.jsonl",
+      "rows": 320,
+      "bytes": 464842
+    }
+  ]
+}

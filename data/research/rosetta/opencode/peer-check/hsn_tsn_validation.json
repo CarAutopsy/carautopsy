@@ -1,0 +1,10 @@
+{
+  "validation": "hsn_tsn_format",
+  "total": 61294,
+  "hsn_rule": "4 numeric digits",
+  "tsn_rule": "3 alphanumeric (A-Z,0-9)",
+  "invalid_hsn": 0,
+  "invalid_tsn": 0,
+  "exceptional_codes": [],
+  "verdict": "PASS"
+}

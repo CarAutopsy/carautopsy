@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "lane": "R-OC (OpenCode)",
+  "generated_utc": "2026-12-07T12:00:00Z",
+  "sources": [
+    {
+      "source_id": "kba-fz6-2024",
+      "country": "DE",
+      "system": "DE_HSN_TSN",
+      "title": "FZ 6.1 Bestand an Kraftfahrzeugen und Kraftfahrzeuganhaengern nach Herstellern und Typen am 1. Januar 2024",
+      "url": "https://www.kba.de/SharedDocs/Downloads/DE/Statistik/Fahrzeuge/FZ6/fz6_2024.xlsx?__blob=publicationFile&v=2",
+      "format": "XLSX (sheet FZ 6.1)",
+      "release_date": "2024-01-01",
+      "retrieved_utc": "2026-12-07T12:00:00Z",
+      "artifact_sha256": "2c2d5cac510214a8849f6429b2c9b4fdc85a9349114859f5d6ceceaef713a1c0",
+      "rights_status": "PUBLIC_OPEN (KBA govdata; verify exact license on dataset page)",
+      "notes": "Official KBA vehicle stock by manufacturer + type key. No M1 filter, no model year, no drivetrain in source. HSN (4-digit) + TSN (3-char) pairs."
+    },
+    {
+      "source_id": "bmimi-natcode-page",
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "title": "Nationaler Code (BMIMI)",
+      "url": "https://www.bmimi.gv.at/themen/verkehr/strasse/fahrzeuge/fahrzeugtechnik/natcode.html",
+      "format": "HTML (informational)",
+      "rights_status": "PUBLIC_INFO",
+      "notes": "Describes the 6-digit Natcode assigned by Eurotax to manufacturers/importers. No public bulk dataset; Genehmigungsdatenbank (GDB) requires Ermaechtigungsbescheid. Zero AT observations collected; access barrier reported."
+    },
+    {
+      "source_id": "bmimi-gdb-import",
+      "country": "AT",
+      "system": "AT_NATCODE",
+      "title": "Fahrzeugimport (BMIMI)",
+      "url": "https://www.bmimi.gv.at/themen/verkehr/strasse/fahrzeuge/typengenehmigung/fahrzeugimport.html",
+      "format": "HTML (informational)",
+      "rights_status": "PUBLIC_INFO",
+      "notes": "Import/type-approval process; no bulk Natcode export."
+    }
+  ],
+  "access_barriers": [
+    "AT Genehmigungsdatenbank (GDB) requires Ermaechtigungsbescheid (authorized data entry); no public bulk Natcode dataset found.",
+    "AT Natcode 6-digit codes are assigned by Eurotax; no official public download located.",
+    "DE FZ 6.1 has no vehicle-class (M1) column; M1 filtering not possible from this source.",
+    "DE field 2.2 (full type designation) not present in FZ 6.1; only HSN+TSN pairs."
+  ],
+  "limitations": [
+    "No AT Natcode observations collected (access barrier).",
+    "DE observations are UNMATCHED to configs (no model/year in source).",
+    "No fabricated identifiers."
+  ]
+}

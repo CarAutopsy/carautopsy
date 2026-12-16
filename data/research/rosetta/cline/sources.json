@@ -1,0 +1,78 @@
+{
+  "schema_version": "rosetta-sources-1",
+  "lane": "clinch-eu",
+  "sources": [
+    {
+      "source_id": "astra-tas-personenwagen",
+      "country": "CH",
+      "system": "CH_TG",
+      "publisher": "Swiss Federal Roads Office (ASTRA / FEDRO)",
+      "title": "Typengenehmigungen TAS — Personenwagen (passenger cars)",
+      "url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4300-Datensaetze/TAS_Personenwagen.xlsb",
+      "collection_url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/",
+      "schema_url": "https://opendata.astra.admin.ch/ivzod/4000-Typengenehmigungen_TAS/4250-json-Schema/govServices_TypeApproval_Schema.json",
+      "schema_sha256_of_local_copy": "sha256 recorded in extraction-stats.json for the data file; schema file govServices_TypeApproval_Schema.json (65,421 bytes, dated 2026-08-03) inspected during collection",
+      "release": "TAS-PW-2026-12-04 (publication timestamp of TAS_Personenwagen.xlsb in the official directory index)",
+      "retrieved_at": "2026-12-07",
+      "retrieved_by": "Cline lane (owner Windows workstation, direct HTTPS download to a local staging directory outside git)",
+      "artifact_bytes": 30795955,
+      "rights": {
+        "status": "OGD-CH-ATTRIBUTION-REQUIRED",
+        "basis": "Swiss open-government-data publication by a federal authority (ASTRA/FEDRO IVZ open-data service). Attribution to the source required. The portal root returned HTTP 403 to automated inspection during this run, so the exact licence text (expected: EMBAG OGD terms / CC BY 4.0 family) could not be quoted verbatim; redistribution is therefore treated as attribution-required and NOT cleared for customer-facing display until the owner confirms the licence text.",
+        "customer_facing_use": "NOT CLEARED"
+      },
+      "scope": "All Swiss type approvals for category M1 passenger cars (Personenwagen) recorded in the TAS register at the pinned release, including historic approvals.",
+      "formats_officially_offered": [
+        "TAS_Personenwagen.xlsb (29 MB, used here)",
+        "TAS_voiture_de_tourisme.xlsb (30 MB, French edition)",
+        "per-approval JSON files under 4100-json-Files/ (229,156 files across all vehicle domains; 859 MB complete zip)",
+        "large full-automobile CSVs (339-352 MB) — not used"
+      ]
+    },
+    {
+      "source_id": "eea-at-2018-wltp",
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "publisher": "European Environment Agency",
+      "title": "CO2 emission performance of new cars — type-approval microdata, Austria 2018 (WLTP-stage staged extract)",
+      "url": "https://www.eea.europa.eu/data-and-maps/data/co2-cars-emission-20",
+      "datahub_url": "https://www.eea.europa.eu/en/datahub/datahubitem-view/fa8b1229-3db6-495d-b18e-9c9b3267c02b",
+      "release": "staged extract harvested 2026-11-21 for the consolidated inventory work; dataset year 2018",
+      "staged_path": "docs/data-sources/sample/eea_at_2018_wltp_sample.tsv",
+      "rights": {
+        "status": "CC-BY-4.0-EEA",
+        "basis": "EEA standard licence for the CO2 type-approval microdata (CC BY 4.0); recorded identically in docs/data-sources/bulk-sources/eea-at-2018.json.",
+        "customer_facing_use": "CLEARED with attribution"
+      }
+    },
+    {
+      "source_id": "eea-at-2017-120",
+      "country": "EU",
+      "system": "EU_TYPE_APPROVAL_TVV",
+      "publisher": "European Environment Agency",
+      "title": "CO2 emission performance of new cars — type-approval microdata, Austria 2017 (120-record staged extract)",
+      "url": "https://www.eea.europa.eu/data-and-maps/data/co2-cars-emission-20",
+      "release": "staged extract; dataset year 2017 (documented in docs/data-sources/step2-adapter-results.md and scripts/validate_bulk_source.py)",
+      "staged_path": "docs/data-sources/sample/eea_at_120.tsv",
+      "rights": {
+        "status": "CC-BY-4.0-EEA",
+        "basis": "Same EEA dataset licence as eea-at-2018-wltp.",
+        "customer_facing_use": "CLEARED with attribution"
+      }
+    }
+  ],
+  "retrieval_failures": [
+    {
+      "source": "EEA datahub bulk release fa8b1229-3db6-495d-b18e-9c9b3267c02b (full per-year files)",
+      "attempted": "2026-12-07",
+      "failure": "eea.europa.eu unreachable from the owner workstation (curl HEAD, exit 28 timeout) and from the runner VM (connection failure). The bulk file was not downloaded; no owner approval for a large download was sought because access itself failed first. EU observations are therefore limited to the staged extracts above, and the bulk run remains reproducible via extract_eea_staged.mjs once access exists.",
+      "discovered_sizes": null
+    },
+    {
+      "source": "ASTRA portal root / licence page (https://opendata.astra.admin.ch/)",
+      "attempted": "2026-12-07",
+      "failure": "HTTP 403 to automated inspection; dataset files themselves downloaded normally. Licence text therefore verified indirectly (Swiss federal OGD publication) and flagged attribution-required.",
+      "discovered_sizes": "directory indexes enumerated: 4100-json-Files (229,156 JSON files), 4200-json-Files-zip (json-Files-20261201.zip, 859 MB), 4300-Datensaetze (TAS_Personenwagen.xlsb 29 MB; TAS_Automobil.csv 339 MB; TAS_automobile.csv 352 MB; TAS_Emission.csv 88 MB; motorcycle/trailer files)"
+    }
+  ]
+}

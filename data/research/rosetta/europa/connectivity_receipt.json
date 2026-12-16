@@ -1,0 +1,26 @@
+{
+  "receipt_type": "rosetta-europa-connectivity",
+  "endpoints": {
+    "https://discodata.eea.europa.eu/": {
+      "status": 503,
+      "body_preview": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Temporary disruption to European Environment Agency online services</title>\n<style>\n* { box-sizing: border-box; "
+    },
+    "https://discodata.eea.europa.eu/Help.html": {
+      "status": 503,
+      "body_preview": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Temporary disruption to European Environment Agency online services</title>\n<style>\n* { box-sizing: border-box; "
+    },
+    "https://co2cars.apps.eea.europa.eu/": {
+      "status": null,
+      "body_preview": "<urlopen error [SSL: TLSV1_UNRECOGNIZED_NAME] tlsv1 unrecognized name (_ssl.c:1085)>"
+    },
+    "bounded_query": {
+      "url": "https://discodata.eea.europa.eu/sql?query=SELECT+TOP+5+%2A+FROM+%5BCO2Emission%5D.%5Blatest%5D.%5Bco2cars_2024Fv30%5D",
+      "status": 503,
+      "body_preview": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Temporary disruption to European Environment Agency online services</title>\n<style>\n* { box-sizing: border-box; }\nbody { margin: 0; background: #f0f6fa; color: #17264f; font-family: Arial, sans-serif; min-height: 100vh; display: grid; place-items: center; }\n.desktop { position: relative; width: min(100vw, 150vh"
+    }
+  },
+  "bounded_query_attempted": "SELECT TOP 5 * FROM [CO2Emission].[latest].[co2cars_2024Fv30]",
+  "connectivity_ok": false,
+  "verdict": "BLOCKED (service unavailable)",
+  "notes": "EEA DISCODATA returned 503 at verification time; retry when service available."
+}

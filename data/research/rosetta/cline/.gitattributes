@@ -1,0 +1,6 @@
+# OPERATION ROSETTA Cline lane: keep every emitted byte stable across
+# checkouts so the manifest SHA-256 hashes remain verifiable everywhere.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf
