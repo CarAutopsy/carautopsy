@@ -2396,7 +2396,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -2408,9 +2408,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1479,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1950,
+        "consumption_kwh_100km": 16.7
       },
       "spec_provenance": {
         "battery_usable_kwh": "219:G24-ALP-001"
@@ -2456,7 +2457,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 45,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 45000,
+        "de_eur_price": 45000
+      }
     },
     {
       "config_id": "audi.a3.sportback-tdi-110kw.ice-diesel",
@@ -42333,7 +42338,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 66,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -42345,9 +42350,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1840,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2410,
+        "consumption_kwh_100km": 18.6
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "197:G13-AS-028"
@@ -42373,7 +42379,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 41990,
+        "de_eur_price": 41990
+      }
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.bev",
@@ -79908,7 +79918,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -79922,7 +79932,8 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1949.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2427,
+        "consumption_kwh_100km": 15.7
       },
       "spec_provenance": {
         "at_own_weight_kg": "190:VEH-08"
@@ -79948,7 +79959,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 25,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 33900,
+        "de_eur_price": 33900
+      }
     },
     {
       "config_id": "skoda.elroq-50-52-kwh-net-125-kw-peak-70-kw-30-min-my2026.standard.unknown",
@@ -80148,7 +80163,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 89,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -80162,7 +80177,8 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2125.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2650,
+        "consumption_kwh_100km": 15.2
       },
       "spec_provenance": {
         "at_own_weight_kg": "190:VEH-09"
@@ -80188,7 +80204,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 25,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 43900,
+        "de_eur_price": 43900
+      }
     },
     {
       "config_id": "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
@@ -98710,7 +98730,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 513.0,
         "measured_range_km": 446.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1772,
         "curb_weight_kg": 1847.0,
         "gross_vehicle_weight_kg": 2199.0
       },
@@ -98850,7 +98870,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.bev",
@@ -98879,9 +98900,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": 446.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1772,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2199
       },
       "spec_provenance": {
         "battery_usable_kwh": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
@@ -98970,7 +98991,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36990
+      }
     },
     {
       "config_id": "tesla.model-3.standard-rwd.bev",
@@ -98987,7 +99011,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 88,
         "electric_peak_power_kw": 208.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -98999,9 +99023,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1772,
         "curb_weight_kg": 1847.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2199
       },
       "spec_provenance": {
         "electric_peak_power_kw": "165:TESLA-AT-003",
@@ -99053,7 +99077,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36990
+      }
     },
     {
       "config_id": "tesla.model-3.highland.long-range-awd.bev",
@@ -99082,9 +99109,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1853,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2232,
+        "consumption_kwh_100km": 14.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "curated:169:Model 3 LR AWD"
@@ -99110,7 +99138,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 49990,
+        "de_eur_price": 49990
+      }
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.bev",
@@ -99139,9 +99171,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1747,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2149,
+        "consumption_kwh_100km": 13.6
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "curated:169:Model 3 LR RWD"
@@ -99167,7 +99200,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 44990,
+        "de_eur_price": 44990
+      }
     },
     {
       "config_id": "tesla.model-3.highland.performance.bev",
@@ -99196,9 +99233,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1860,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2232,
+        "consumption_kwh_100km": 16.5
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "curated:169:Model 3 Performance"
@@ -99224,7 +99262,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 58490,
+        "de_eur_price": 58490
+      }
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
@@ -99241,7 +99283,7 @@
       "drivetrain": null,
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 88,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -99253,9 +99295,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1772,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2149,
+        "consumption_kwh_100km": 12.2
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -99277,7 +99320,11 @@
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 10,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 36990,
+        "de_eur_price": 36990
+      }
     },
     {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
@@ -100684,7 +100731,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1953.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2425
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "143:NX-143-1",
@@ -100809,7 +100856,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 46990
+      }
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
