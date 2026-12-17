@@ -21,8 +21,8 @@
   "distinct_make_model_family_list": [
     "Kia EV3",
     "Kia EV4",
-    "Kia EV5",
     "Renault 4 E-Tech",
+    "Renault Kangoo E-Tech Electric Equilibre (M1 Passenger)",
     "Renault Megane E-Tech",
     "Renault Renault 4 E-Tech",
     "Renault Renault 5 E-Tech",
@@ -430,6 +430,50 @@
         "R-INT-032:RENAULT_DE_BASE_UPE_2026",
         "R-INT-080:RENAULT_PEUGEOT_ADAC",
         "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+      ],
+      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
+    },
+    {
+      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "market": "AT",
+      "label": "Renault Kangoo E-Tech Electric Equilibre (M1 Passenger) Standard (AT)",
+      "make": "Renault",
+      "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "visibility": "PUBLIC_ONLY",
+      "readiness_tier": "TCO_READY_AT_AND_DE",
+      "consumption_kwh_100km": 19.2,
+      "consumption_basis": "wltp_combined",
+      "list_price_eur": 35950.0,
+      "nova_eur": 0.0,
+      "motor_tax_monthly_eur": 21.79,
+      "motor_tax_horizon_eur": 1307.4,
+      "energy_5y_eur": 5040.0,
+      "maintenance_5y_eur": 750,
+      "insurance_5y_eur": 4500,
+      "tyres_5y_eur": 2000.0,
+      "inspection_5y_eur": 94.0,
+      "total_5y_eur": 13691.4,
+      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
+      "monthly_eur": 228.19,
+      "operating_5y_excl_list_eur": 13691.4,
+      "country_pack": "AT@1.2.0-draft",
+      "country_pack_status": "draft",
+      "cost_provenance": {
+        "nova": "STATUTORY",
+        "motor_tax": "STATUTORY",
+        "energy": "UNSOURCED_DEFAULT",
+        "maintenance": "UNSOURCED_DEFAULT",
+        "insurance": "UNSOURCED_DEFAULT",
+        "tyres": "UNSOURCED_DEFAULT",
+        "inspection": "UNSOURCED_DEFAULT"
+      },
+      "source_ids": [
+        "219:G24-REN-007",
+        "220:G24-REN-007",
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+        "R-INT-095:V15_WAVE8_OPENCODE_ADAC_OEM"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
@@ -872,49 +916,6 @@
       "source_ids": [
         "R-INT-026:KIA_AT_EV4_MY27_PRICELIST",
         "R-INT-057:BYD_KIA_DE_2026"
-      ],
-      "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "market": "AT",
-      "label": "Kia EV5 81.4 kWh AWD Air (195 kW) (AT)",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "visibility": "PUBLIC_ONLY",
-      "readiness_tier": "TCO_READY_AT_AND_DE",
-      "consumption_kwh_100km": 18.1,
-      "consumption_basis": "wltp_combined",
-      "list_price_eur": 48590.0,
-      "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 33.59,
-      "motor_tax_horizon_eur": 2015.4,
-      "energy_5y_eur": 4751.25,
-      "maintenance_5y_eur": 750,
-      "insurance_5y_eur": 4500,
-      "tyres_5y_eur": 2000.0,
-      "inspection_5y_eur": 94.0,
-      "total_5y_eur": 14110.65,
-      "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 235.18,
-      "operating_5y_excl_list_eur": 14110.65,
-      "country_pack": "AT@1.2.0-draft",
-      "country_pack_status": "draft",
-      "cost_provenance": {
-        "nova": "STATUTORY",
-        "motor_tax": "STATUTORY",
-        "energy": "UNSOURCED_DEFAULT",
-        "maintenance": "UNSOURCED_DEFAULT",
-        "insurance": "UNSOURCED_DEFAULT",
-        "tyres": "UNSOURCED_DEFAULT",
-        "inspection": "UNSOURCED_DEFAULT"
-      },
-      "source_ids": [
-        "R-INT-026:KIA_AT_EV5_PRICELIST",
-        "R-INT-077:KIA_AT_DE_MASTER",
-        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     }

@@ -17,14 +17,14 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 7 | `AT` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (AT) | €49,990 | €0.00 | €3,611.40 | €3,570.00 | €7,344.00 | €14,525.40 | €242.09 | `wltp_combined` (`13.6`) | `AT@1.2.0-draft` |
 | 8 | `AT` | PUBLIC_ONLY | Tesla Model Y Long Range AWD (AT) | €54,990 | €0.00 | €4,194.60 | €3,937.50 | €7,344.00 | €15,476.10 | €257.94 | `wltp_combined` (`15.0`) | `AT@1.2.0-draft` |
 | 9 | `AT` | PUBLIC_ONLY | Renault 4 E-Tech Evolution (AT) | €29,560 | €0.00 | €963.00 | €3,911.25 | €7,344.00 | €12,218.25 | €203.64 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
-| 10 | `AT` | INTERNAL | Renault Megane E-Tech Esprit Alpine E-Tech elektrisch 220 (AT) | €41,490 | €0.00 | €1,269.60 | €4,121.25 | €7,344.00 | €12,734.85 | €212.25 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
-| 11 | `AT` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (AT) | €29,690 | €0.00 | €963.00 | €3,858.75 | €7,344.00 | €12,165.75 | €202.76 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
-| 12 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech 5 E-Tech Electric 150 PS comfort range Techno (AT) | €32,690 | €0.00 | €1,033.20 | €3,727.50 | €7,344.00 | €12,104.70 | €201.75 | `wltp_combined` (`14.2`) | `AT@1.2.0-draft` |
-| 13 | `AT` | INTERNAL | Renault Scenic E-Tech Esprit Alpine E-Tech elektrisch 220 Long Range (AT) | €48,990 | €0.00 | €1,406.40 | €4,620.00 | €7,344.00 | €13,370.40 | €222.84 | `wltp_combined` (`17.6`) | `AT@1.2.0-draft` |
-| 14 | `AT` | PUBLIC_ONLY | Renault Twingo E-Tech Electric 80 Urban Range Standard (AT) | €19,990 | €0.00 | €437.40 | €3,307.50 | €7,344.00 | €11,088.90 | €184.81 | `wltp_combined` (`12.6`) | `AT@1.2.0-draft` |
-| 15 | `AT` | PUBLIC_ONLY | Skoda Elroq 50 (AT) | €43,980 | €0.00 | €1,813.20 | €4,147.50 | €7,344.00 | €13,304.70 | €221.75 | `wltp_combined` (`15.8`) | `AT@1.2.0-draft` |
-| 16 | `AT` | PUBLIC_ONLY | Skoda Enyaq 60 (AT) | €44,780 | €0.00 | €1,834.80 | €4,068.75 | €7,344.00 | €13,247.55 | €220.79 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
-| 17 | `AT` | PUBLIC_ONLY | Skoda Enyaq Coupe 60 (AT) | €47,480 | €0.00 | €1,840.20 | €4,121.25 | €7,344.00 | €13,305.45 | €221.76 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
-| 18 | `AT` | PUBLIC_ONLY | Kia EV3 (58,3 kWh) Air (AT) | €37,490 | €0.00 | €1,185.00 | €3,911.25 | €7,344.00 | €12,440.25 | €207.34 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
-| 19 | `AT` | PUBLIC_ONLY | Kia EV4 Hatchback 58.3 kWh FWD Air (150 kW) (AT) | €39,590 | €0.00 | €1,204.80 | €3,858.75 | €7,344.00 | €12,407.55 | €206.79 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
-| 20 | `AT` | PUBLIC_ONLY | Kia EV5 81.4 kWh AWD Air (195 kW) (AT) | €48,590 | €0.00 | €2,015.40 | €4,751.25 | €7,344.00 | €14,110.65 | €235.18 | `wltp_combined` (`18.1`) | `AT@1.2.0-draft` |
+| 10 | `AT` | PUBLIC_ONLY | Renault Kangoo E-Tech Electric Equilibre (M1 Passenger) Standard (AT) | €35,950 | €0.00 | €1,307.40 | €5,040.00 | €7,344.00 | €13,691.40 | €228.19 | `wltp_combined` (`19.2`) | `AT@1.2.0-draft` |
+| 11 | `AT` | INTERNAL | Renault Megane E-Tech Esprit Alpine E-Tech elektrisch 220 (AT) | €41,490 | €0.00 | €1,269.60 | €4,121.25 | €7,344.00 | €12,734.85 | €212.25 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
+| 12 | `AT` | INTERNAL | Renault Renault 4 E-Tech Evolution E-Tech elektrisch 120 Urban Range (AT) | €29,690 | €0.00 | €963.00 | €3,858.75 | €7,344.00 | €12,165.75 | €202.76 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |
+| 13 | `AT` | PUBLIC_ONLY | Renault Renault 5 E-Tech 5 E-Tech Electric 150 PS comfort range Techno (AT) | €32,690 | €0.00 | €1,033.20 | €3,727.50 | €7,344.00 | €12,104.70 | €201.75 | `wltp_combined` (`14.2`) | `AT@1.2.0-draft` |
+| 14 | `AT` | INTERNAL | Renault Scenic E-Tech Esprit Alpine E-Tech elektrisch 220 Long Range (AT) | €48,990 | €0.00 | €1,406.40 | €4,620.00 | €7,344.00 | €13,370.40 | €222.84 | `wltp_combined` (`17.6`) | `AT@1.2.0-draft` |
+| 15 | `AT` | PUBLIC_ONLY | Renault Twingo E-Tech Electric 80 Urban Range Standard (AT) | €19,990 | €0.00 | €437.40 | €3,307.50 | €7,344.00 | €11,088.90 | €184.81 | `wltp_combined` (`12.6`) | `AT@1.2.0-draft` |
+| 16 | `AT` | PUBLIC_ONLY | Skoda Elroq 50 (AT) | €43,980 | €0.00 | €1,813.20 | €4,147.50 | €7,344.00 | €13,304.70 | €221.75 | `wltp_combined` (`15.8`) | `AT@1.2.0-draft` |
+| 17 | `AT` | PUBLIC_ONLY | Skoda Enyaq 60 (AT) | €44,780 | €0.00 | €1,834.80 | €4,068.75 | €7,344.00 | €13,247.55 | €220.79 | `wltp_combined` (`15.5`) | `AT@1.2.0-draft` |
+| 18 | `AT` | PUBLIC_ONLY | Skoda Enyaq Coupe 60 (AT) | €47,480 | €0.00 | €1,840.20 | €4,121.25 | €7,344.00 | €13,305.45 | €221.76 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
+| 19 | `AT` | PUBLIC_ONLY | Kia EV3 (58,3 kWh) Air (AT) | €37,490 | €0.00 | €1,185.00 | €3,911.25 | €7,344.00 | €12,440.25 | €207.34 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
+| 20 | `AT` | PUBLIC_ONLY | Kia EV4 Hatchback 58.3 kWh FWD Air (150 kW) (AT) | €39,590 | €0.00 | €1,204.80 | €3,858.75 | €7,344.00 | €12,407.55 | €206.79 | `wltp_combined` (`14.7`) | `AT@1.2.0-draft` |

@@ -359,7 +359,8 @@
       "source_ids": [
         "281:tesla.model-3.highland.standard-rwd",
         "281:tesla.model-3.highland.standard-rwd:m1",
-        "NEXUS-334+335:tesla.m3.std.at"
+        "NEXUS-334+335:tesla.m3.std.at",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in v0.5.1 engine total."
     },
