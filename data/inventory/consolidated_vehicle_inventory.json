@@ -354,7 +354,7 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4343,
+      "spec_assertions": 4359,
       "market_observations": 1192,
       "quarantine_notices": 673,
       "conflicts": 73,
@@ -41677,7 +41677,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -41699,7 +41699,8 @@
         "gross_vehicle_weight_kg": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
         "battery_usable_kwh": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
         "electric_peak_power_kw": "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
-        "wltp_range_km": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "wltp_range_km": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -41749,6 +41750,12 @@
           "value": 605.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -41797,7 +41804,8 @@
       "provenance": [
         "147:NX-147-6",
         "R17:kia.ev3.de.pdf:kia.ev3.81-4-kwh-air.bev",
-        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -41823,11 +41831,12 @@
         "KIA_EV3_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_023"
+        "ROSETTA_R_INT_023",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -41992,7 +42001,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -42004,7 +42013,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 436.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1725.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2270.0
       },
@@ -42014,7 +42023,9 @@
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
         "gross_vehicle_weight_kg": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
         "electric_peak_power_kw": "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
-        "wltp_range_km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001"
+        "wltp_range_km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -42076,6 +42087,18 @@
           "value": 436.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1725.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -42115,7 +42138,8 @@
         "136:FIRST100-QWEN-C-KIA-EV3-583-EARTH-RW",
         "R17:kia.ev3.de.pdf:kia.ev3.58-3-kwh-earth.bev",
         "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
-        "R-INT-077:KIA_AT_DE_MASTER"
+        "R-INT-077:KIA_AT_DE_MASTER",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -42142,11 +42166,12 @@
         "DE_UVP_PROMOTED",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_023",
-        "ROSETTA_R_INT_077"
+        "ROSETTA_R_INT_077",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -42176,7 +42201,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 394.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1880.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2405.0
       },
@@ -42187,7 +42212,8 @@
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -42249,6 +42275,12 @@
           "value": 42.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1880.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -42287,7 +42319,8 @@
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -42313,11 +42346,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -42347,7 +42381,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 546.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2600.0
       },
@@ -42358,7 +42392,8 @@
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -42420,6 +42455,12 @@
           "value": 17.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2075.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -42459,7 +42500,8 @@
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
         "R-INT-018:EU_COC_ASTRA_EV6",
-        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
+        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -42498,11 +42540,12 @@
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_018",
-        "ROSETTA_R_INT_020"
+        "ROSETTA_R_INT_020",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -42532,7 +42575,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 582.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1975.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2495.0
       },
@@ -42543,7 +42586,8 @@
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -42605,6 +42649,12 @@
           "value": 15.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-019:KIA_IT_EV6_LISTINO_082026"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1975.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -42643,7 +42693,8 @@
         "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -42674,11 +42725,12 @@
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_018",
-        "ROSETTA_R_INT_019"
+        "ROSETTA_R_INT_019",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -42864,7 +42916,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 450.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2130.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2660.0
       },
@@ -42874,7 +42926,8 @@
         "wltp_consumption_kwh_100km": "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "gross_vehicle_weight_kg": "R17:kia.ev6.gt.de.pdf",
         "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
-        "wltp_range_km": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026"
+        "wltp_range_km": "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -42960,6 +43013,12 @@
           "value": 478.0,
           "source_kind": "EU COC PUBLIC_ONLY",
           "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2130.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -42997,7 +43056,8 @@
         "NEXUS-329:KIA_EV6_CVPE_GT_84KWH_AWD_AT_DE",
         "R17:kia.ev6.gt.de.pdf",
         "R-INT-018:KIA_IT_EV6GT_LISTINO_082026",
-        "R-INT-018:EU_COC_ASTRA_EV6"
+        "R-INT-018:EU_COC_ASTRA_EV6",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -43035,11 +43095,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "KIA_EV6_GT_DE_PDF",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_018"
+        "ROSETTA_R_INT_018",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -43069,7 +43130,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 522.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2600.0
       },
@@ -43080,7 +43141,8 @@
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6"
+        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -43142,6 +43204,12 @@
           "value": 522.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2075.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -43195,7 +43263,8 @@
         "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "R-INT-018:KIA_IT_EV6_LISTINO_082026",
         "R-INT-018:EU_COC_ASTRA_EV6",
-        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608"
+        "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -43238,11 +43307,12 @@
         "QWEN_335_KIA_DE_PDF",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_018",
-        "ROSETTA_R_INT_020"
+        "ROSETTA_R_INT_020",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116027,7 +116097,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116049,7 +116119,8 @@
         "wltp_consumption_kwh_100km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
         "wltp_range_km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
         "gross_vehicle_weight_kg": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
-        "at_own_weight_kg": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "at_own_weight_kg": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -116087,6 +116158,12 @@
           "value": 1810.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -116122,7 +116199,8 @@
       ],
       "provenance": [
         "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
-        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -116131,11 +116209,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_023",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116153,7 +116232,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116175,7 +116254,8 @@
         "wltp_consumption_kwh_100km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
         "wltp_range_km": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
         "gross_vehicle_weight_kg": "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
-        "at_own_weight_kg": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "at_own_weight_kg": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -116213,6 +116293,12 @@
           "value": 1810.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -116248,7 +116334,8 @@
       ],
       "provenance": [
         "R-INT-023:KIA_DE_EV3_PREISLISTE_20261001",
-        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST"
+        "R-INT-023:KIA_AT_EV3_MY27_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -116257,11 +116344,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_023",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116768,7 +116856,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116790,7 +116878,8 @@
         "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_PRICELIST",
         "wltp_range_km": "R-INT-025:KIA_DE_EV9_PRICELIST",
         "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_PRICELIST",
-        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -116828,6 +116917,12 @@
           "value": 2426.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 53.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -116863,7 +116958,8 @@
       ],
       "provenance": [
         "R-INT-025:KIA_DE_EV9_PRICELIST",
-        "R-INT-025:KIA_AT_EV9_PRICELIST"
+        "R-INT-025:KIA_AT_EV9_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -116877,11 +116973,12 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_025",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116899,7 +116996,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 100.0,
         "electric_peak_power_kw": 283.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116921,7 +117018,8 @@
         "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_PRICELIST",
         "wltp_range_km": "R-INT-025:KIA_DE_EV9_PRICELIST",
         "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_PRICELIST",
-        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        "at_own_weight_kg": "R-INT-025:KIA_AT_EV9_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -116959,6 +117057,12 @@
           "value": 2550.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-025:KIA_AT_EV9_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 100.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -116994,7 +117098,8 @@
       ],
       "provenance": [
         "R-INT-025:KIA_DE_EV9_PRICELIST",
-        "R-INT-025:KIA_AT_EV9_PRICELIST"
+        "R-INT-025:KIA_AT_EV9_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -117008,11 +117113,12 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_025",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -117030,7 +117136,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 124.0,
         "electric_peak_power_kw": 374.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -117042,7 +117148,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 505.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2589.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 3280.0
       },
@@ -117051,7 +117157,9 @@
         "battery_usable_kwh": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
         "wltp_consumption_kwh_100km": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
         "wltp_range_km": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        "gross_vehicle_weight_kg": "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -117083,6 +117191,18 @@
           "value": 3280.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2589.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 124.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -117117,7 +117237,8 @@
         }
       ],
       "provenance": [
-        "R-INT-025:KIA_DE_EV9_GT_PRICELIST"
+        "R-INT-025:KIA_DE_EV9_GT_PRICELIST",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -117131,11 +117252,12 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_025",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -117294,7 +117416,7 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": 195.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -117308,12 +117430,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2102,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2670.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-026:KIA_AT_EV5_PRICELIST",
         "battery_usable_kwh": "R-INT-026:KIA_AT_EV5_PRICELIST",
-        "wltp_range_km": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        "wltp_range_km": "R-INT-026:KIA_AT_EV5_PRICELIST",
+        "gross_vehicle_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC",
+        "electric_continuous_power_kw": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
         {
@@ -117333,6 +117457,18 @@
           "value": 480.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-026:KIA_AT_EV5_PRICELIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2670.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
         }
       ],
       "conflicts": [],
@@ -117368,7 +117504,8 @@
       ],
       "provenance": [
         "R-INT-026:KIA_AT_EV5_PRICELIST",
-        "R-INT-077:KIA_AT_DE_MASTER"
+        "R-INT-077:KIA_AT_DE_MASTER",
+        "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -117378,11 +117515,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED",
-        "ROSETTA_R_INT_077"
+        "ROSETTA_R_INT_077",
+        "ROSETTA_R_INT_083"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {

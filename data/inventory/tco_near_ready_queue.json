@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 209,
+    "total_entries": 195,
     "by_market": {
-      "AT": 161,
-      "DE": 48
+      "AT": 148,
+      "DE": 47
     },
     "by_missing_count": {
-      "1": 136,
-      "2": 73
+      "1": 125,
+      "2": 70
     },
-    "one_field_away": 136,
-    "two_fields_away": 73
+    "one_field_away": 125,
+    "two_fields_away": 70
   },
   "at_near_ready": [
     {
@@ -1175,85 +1175,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev3.81-4-kwh-air.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Air",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
       "make": "Kia",
       "model": "EV3",
       "variant": "(81,4 kWh) Earth AWD (195 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-gt-line.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT-Line",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -1293,81 +1218,6 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 62.9 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": true,
@@ -1450,56 +1300,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT 84.0 kWh AWD (448 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -1529,56 +1329,6 @@
       "make": "Kia",
       "model": "EV9",
       "variant": "76.1 kWh RWD Air (160 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD Earth (283 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh RWD Air (150 kW)",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -3383,102 +3133,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD GT (374 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
       "make": "BMW",
       "model": "i7",
@@ -4538,31 +4192,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
     {
@@ -6915,85 +6544,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev3.81-4-kwh-air.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Air",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
       "make": "Kia",
       "model": "EV3",
       "variant": "(81,4 kWh) Earth AWD (195 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-gt-line.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT-Line",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -7033,81 +6587,6 @@
           "blocks_market": "AT",
           "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 62.9 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "Air 84.0 kWh RWD (168 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": true,
@@ -7190,56 +6669,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT 84.0 kWh AWD (448 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -7269,56 +6698,6 @@
       "make": "Kia",
       "model": "EV9",
       "variant": "76.1 kWh RWD Air (160 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD Earth (283 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh RWD Air (150 kW)",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -8615,31 +7994,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.208.e-156-gt.bev",
       "make": "Peugeot",
       "model": "208 / E-208",
@@ -9795,102 +9149,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev3.58-3-kwh-earth.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(58,3 kWh) Earth",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV5",
-      "variant": "81.4 kWh AWD Air (195 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 5,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV9",
-      "variant": "99.8 kWh AWD GT (374 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
       "research_priority": "P2"
     },
     {
