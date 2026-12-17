@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 170,
+    "total_entries": 151,
     "by_market": {
-      "AT": 124,
+      "AT": 105,
       "DE": 46
     },
     "by_missing_count": {
-      "1": 101,
-      "2": 69
+      "1": 86,
+      "2": 65
     },
-    "one_field_away": 101,
-    "two_fields_away": 69
+    "one_field_away": 86,
+    "two_fields_away": 65
   },
   "at_near_ready": [
     {
@@ -300,6 +300,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
@@ -347,81 +372,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.evolution.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Evolution",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.iconic.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Iconic",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
       "research_priority": "P1"
     },
     {
@@ -1000,81 +950,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
-      "make": "Peugeot",
-      "model": "308 / E-308",
-      "variant": "Style Elektro 156 (55.4 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
       "make": "Peugeot",
       "model": "E-308 SW",
@@ -1103,31 +978,6 @@
       "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 250 elektrisch (MMA, 800V)",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
@@ -1475,156 +1325,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Black Edition (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "BlueCruise Edition (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Premium (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Premium (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E (BX726)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
       "make": "MG",
       "model": "MGS5 EV",
@@ -1850,117 +1550,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -2185,70 +1778,6 @@
       "make": "Renault",
       "model": "Megane E-Tech",
       "variant": "Esprit Alpine E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Techno E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -2936,38 +2465,6 @@
           "blocks_market": "AT",
           "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
-      "make": "Ford",
-      "model": "Explorer EV",
-      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         },
         {
           "field": "at_own_weight_kg",
@@ -5037,6 +4534,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 2,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
@@ -5084,81 +4606,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.evolution.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Evolution",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.4-e-tech.iconic.fwd.bev",
-      "make": "Renault",
-      "model": "4 E-Tech",
-      "variant": "Iconic",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
       "research_priority": "P1"
     },
     {
@@ -5737,81 +5184,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
-      "make": "Peugeot",
-      "model": "2008 / E-2008",
-      "variant": "ë- ELEKTRO 156 (51 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.3008.e-210-gt.bev",
-      "make": "Peugeot",
-      "model": "3008 / E-3008",
-      "variant": "e- 210 GT",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
-      "make": "Peugeot",
-      "model": "308 / E-308",
-      "variant": "Style Elektro 156 (55.4 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 7,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
       "make": "Peugeot",
       "model": "E-308 SW",
@@ -5840,31 +5212,6 @@
       "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
       "make": "Mercedes-Benz",
       "model": "CLA 200 elektrisch (MMA, 800V)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 8,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
-      "make": "Mercedes-Benz",
-      "model": "CLA 250 elektrisch (MMA, 800V)",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "AT",
@@ -6212,156 +5559,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Black Edition (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "BlueCruise Edition (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Premium (AT 46.8 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Premium (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e-bx726.standard.fwd.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E (BX726)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
       "make": "MG",
       "model": "MGS5 EV",
@@ -6580,81 +5777,6 @@
           "blocks_market": "AT",
           "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Comfort (RWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Design (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 28,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
-      "make": "BYD",
-      "model": "Sealion 7",
-      "variant": "Excellence (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_own_weight_kg"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
         }
       ],
       "other_market_ready": true,
@@ -7344,38 +6466,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
       "make": "Tesla",
       "model": "Model 3",
@@ -7572,70 +6662,6 @@
       "make": "Renault",
       "model": "Megane E-Tech",
       "variant": "Esprit Alpine E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev",
-      "make": "Renault",
-      "model": "Megane E-Tech",
-      "variant": "Techno E-Tech elektrisch 220",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 3,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
-      "make": "Renault",
-      "model": "Renault 4 E-Tech",
-      "variant": "Techno E-Tech elektrisch 150 Comfort Range",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -8323,38 +7349,6 @@
           "blocks_market": "AT",
           "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
-      "make": "Ford",
-      "model": "Explorer EV",
-      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         },
         {
           "field": "at_own_weight_kg",

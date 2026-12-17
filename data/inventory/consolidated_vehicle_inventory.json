@@ -354,7 +354,7 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4383,
+      "spec_assertions": 4406,
       "market_observations": 1193,
       "quarantine_notices": 673,
       "conflicts": 73,
@@ -12325,14 +12325,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 482.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2150.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2635.0
       },
       "spec_provenance": {
         "wltp_range_km": "NEXUS-333:byd.sealion-7.comfort",
         "gross_vehicle_weight_kg": "R-INT-028:BYD_DE_SEALION7_MANUAL",
-        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -12370,6 +12371,12 @@
           "value": 19.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-057:BYD_KIA_DE_2026"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2150.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -12408,7 +12415,8 @@
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
         "R-INT-063:PEUGEOT_BYD_AT_PRICES",
-        "R-INT-078:BYD_TESLA_ADAC"
+        "R-INT-078:BYD_TESLA_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12426,11 +12434,12 @@
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
         "ROSETTA_R_INT_063",
-        "ROSETTA_R_INT_078"
+        "ROSETTA_R_INT_078",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -12460,14 +12469,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 456.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2265.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2750.0
       },
       "spec_provenance": {
         "wltp_range_km": "NEXUS-333:byd.sealion-7.design",
         "gross_vehicle_weight_kg": "R-INT-028:BYD_DE_SEALION7_MANUAL",
-        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -12493,6 +12503,12 @@
           "value": 21.4,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-057:BYD_KIA_DE_2026"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2265.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -12531,7 +12547,8 @@
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
         "R-INT-063:PEUGEOT_BYD_AT_PRICES",
-        "R-INT-078:BYD_TESLA_ADAC"
+        "R-INT-078:BYD_TESLA_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12544,11 +12561,12 @@
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
         "ROSETTA_R_INT_063",
-        "ROSETTA_R_INT_078"
+        "ROSETTA_R_INT_078",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -12578,14 +12596,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 502.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2360.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2845.0
       },
       "spec_provenance": {
         "wltp_range_km": "NEXUS-333:byd.sealion-7.excellence",
         "gross_vehicle_weight_kg": "R-INT-028:BYD_DE_SEALION7_MANUAL",
-        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -12611,6 +12630,12 @@
           "value": 21.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-057:BYD_KIA_DE_2026"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2360.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -12649,7 +12674,8 @@
         "R-INT-028:BYD_DE_SEALION7_MANUAL",
         "R-INT-057:BYD_KIA_DE_2026",
         "R-INT-063:PEUGEOT_BYD_AT_PRICES",
-        "R-INT-078:BYD_TESLA_ADAC"
+        "R-INT-078:BYD_TESLA_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12662,11 +12688,12 @@
         "ROSETTA_R_INT_028",
         "ROSETTA_R_INT_057",
         "ROSETTA_R_INT_063",
-        "ROSETTA_R_INT_078"
+        "ROSETTA_R_INT_078",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -29869,7 +29896,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 125.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -29881,7 +29908,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1833.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2550.0
       },
@@ -29889,7 +29916,9 @@
         "electric_peak_power_kw": "NEXUS-334:ford.explorer.at.52rwd",
         "battery_usable_kwh": "NEXUS-334:ford.explorer.at.52rwd",
         "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "wltp_consumption_kwh_100km": "R-INT-056:FORD_AT_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-056:FORD_AT_DE_2026",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -29921,6 +29950,18 @@
           "value": 17.5,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-056:FORD_AT_DE_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1833.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -29959,7 +30000,8 @@
         "NEXUS-334:ford.explorer.at.52rwd",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
         "R-INT-056:FORD_AT_DE_2026",
-        "R-INT-061:FORD_KIA_DE_PRICES"
+        "R-INT-061:FORD_KIA_DE_PRICES",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29976,11 +30018,12 @@
         "GEMINI_334_FORD_AT_PDF",
         "ROSETTA_R_INT_031",
         "ROSETTA_R_INT_056",
-        "ROSETTA_R_INT_061"
+        "ROSETTA_R_INT_061",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32105,7 +32148,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 123.5,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32123,7 +32166,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32137,6 +32181,12 @@
           "value": 46.8,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32173,7 +32223,8 @@
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Black Edition",
         "R-INT-069:FORD_AT_DE_MASTER",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -32184,11 +32235,12 @@
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
         "ROSETTA_R_INT_069",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32206,7 +32258,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 123.5,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32224,7 +32276,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32238,6 +32291,12 @@
           "value": 46.8,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32273,7 +32332,8 @@
       ],
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:BlueCruise Edition",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -32283,11 +32343,12 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32305,7 +32366,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 123.5,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32323,7 +32384,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32337,6 +32399,12 @@
           "value": 46.8,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32372,7 +32440,8 @@
       ],
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -32382,11 +32451,12 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32404,7 +32474,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 123.5,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32422,7 +32492,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32436,6 +32507,12 @@
           "value": 46.8,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32471,7 +32548,8 @@
       ],
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:AT_46_8kWh:Gen-E Premium",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -32481,11 +32559,12 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32503,7 +32582,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 124.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32521,7 +32600,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32535,6 +32615,12 @@
           "value": 43.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32571,7 +32657,8 @@
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Premium",
         "R-INT-069:FORD_AT_DE_MASTER",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -32582,11 +32669,12 @@
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
         "ROSETTA_R_INT_069",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -32689,7 +32777,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 124.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -32708,7 +32796,8 @@
       "spec_provenance": {
         "battery_usable_kwh": "219:G24-FRD-003",
         "curb_weight_kg": "219:G24-FRD-003",
-        "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:Gen-E"
+        "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:Gen-E",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -32746,6 +32835,12 @@
           "value": 43.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:Gen-E"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -32796,7 +32891,8 @@
         "220:G24-FRD-003",
         "NEXUS-320:Ford:Puma Gen-E:Gen-E",
         "R-INT-069:FORD_AT_DE_MASTER",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -32808,7 +32904,8 @@
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
         "ROSETTA_R_INT_069",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -51407,7 +51504,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 673.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1980.0,
         "curb_weight_kg": 2055.0,
         "gross_vehicle_weight_kg": 2510.0
       },
@@ -51417,7 +51514,8 @@
         "wltp_range_km": "215:G22-MB-002",
         "curb_weight_kg": "215:G22-MB-002",
         "battery_gross_kwh": "215:G22-MB-003",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -51485,6 +51583,12 @@
           "value": 2055.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1980.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [
@@ -51567,7 +51671,8 @@
         "215:G22-MB-003",
         "NEXUS-334+335:mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
         "R-INT-072:MB_CLA_AT_DE_PRICES",
-        "R-INT-073:MB_CLA_GLB_SPECS"
+        "R-INT-073:MB_CLA_GLB_SPECS",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -51585,11 +51690,12 @@
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
         "ROSETTA_R_INT_072",
-        "ROSETTA_R_INT_073"
+        "ROSETTA_R_INT_073",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -63120,7 +63226,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1548.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2030.0
       },
@@ -63128,7 +63234,8 @@
         "electric_continuous_power_kw": "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
         "electric_peak_power_kw": "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
         "wltp_consumption_kwh_100km": "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
-        "gross_vehicle_weight_kg": "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH"
+        "gross_vehicle_weight_kg": "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -63166,6 +63273,12 @@
           "value": 34205.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:peugeot.2008.elektro-156-51-kwh.bev:de_uvp"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1548.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -63203,7 +63316,8 @@
       "provenance": [
         "198:FIRST100-QWEN-Q02-PEUGEOT-E2008-156-51KWH",
         "NEXUS-334:peugeot.2008.elektro-156-51-kwh.bev:de_uvp",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -63220,11 +63334,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -65410,14 +65525,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2108.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2600.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
         "measured_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
-        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612"
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -65437,6 +65553,12 @@
           "value": 2600.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2108.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -65474,7 +65596,8 @@
         "138:FIRST100-QWEN-B-PEUGEOT-3008-E210-GT-RW",
         "R-INT-039:PEUGEOT_AT_DE_202612",
         "R-INT-063:PEUGEOT_BYD_AT_PRICES",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -65483,11 +65606,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_039",
         "ROSETTA_R_INT_063",
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -65945,7 +66069,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1684.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2190.0
       },
@@ -65955,7 +66079,8 @@
         "battery_usable_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "battery_gross_kwh": "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
-        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612"
+        "wltp_consumption_kwh_100km": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -65999,6 +66124,12 @@
           "value": 15.6,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1684.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -66035,7 +66166,8 @@
       "provenance": [
         "NEXUS-329:PEUGEOT_E308_P51_ELEKTRO156_STYLE_DE_AT",
         "R-INT-039:PEUGEOT_AT_DE_202612",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -66051,11 +66183,12 @@
         "PUBLIC_ONLY_UNVERIFIED",
         "STATUTORY_30MIN_KW_CONFIRMED",
         "ROSETTA_R_INT_039",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -67512,7 +67645,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": null,
         "system_power_kw": 90.0,
         "combustion_power_kw": null,
@@ -67532,7 +67665,8 @@
         "system_power_kw": "104:MOTOR-ATLAS-B022-REN-R4-001",
         "battery_unspecified_kwh": "104:MOTOR-ATLAS-B022-REN-R4-001",
         "wltp_consumption_kwh_100km": "104:MOTOR-ATLAS-B022-REN-R4-001",
-        "wltp_range_km": "104:MOTOR-ATLAS-B022-REN-R4-001"
+        "wltp_range_km": "104:MOTOR-ATLAS-B022-REN-R4-001",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -67558,6 +67692,12 @@
           "value": 300.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "104:MOTOR-ATLAS-B022-REN-R4-001"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -67606,7 +67746,8 @@
         "104:MOTOR-ATLAS-B022-REN-R4-001",
         "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
         "R-INT-032:RENAULT_DE_BASE_UPE_2026",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -67614,11 +67755,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -67636,7 +67778,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": null,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -67656,7 +67798,8 @@
         "system_power_kw": "104:MOTOR-ATLAS-B022-REN-R4-002",
         "battery_unspecified_kwh": "104:MOTOR-ATLAS-B022-REN-R4-002",
         "wltp_consumption_kwh_100km": "104:MOTOR-ATLAS-B022-REN-R4-002",
-        "wltp_range_km": "104:MOTOR-ATLAS-B022-REN-R4-002"
+        "wltp_range_km": "104:MOTOR-ATLAS-B022-REN-R4-002",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -67682,6 +67825,12 @@
           "value": 392.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "104:MOTOR-ATLAS-B022-REN-R4-002"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -67719,7 +67868,8 @@
         "104:MOTOR-ATLAS-B022-REN-R4-002",
         "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
         "R-INT-058:RENAULT_DE_MY26_UPE",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -67728,11 +67878,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_032",
         "ROSETTA_R_INT_058",
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -69760,7 +69911,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -69772,7 +69923,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 500.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1697.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2265.0
       },
@@ -69783,7 +69934,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -69833,6 +69986,18 @@
           "value": 33488.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:renault.megane.de.techno220"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1697.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -69882,7 +70047,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-techno-electric-220",
         "NEXUS-334+335:renault.megane.de.techno220",
-        "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102"
+        "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -69899,11 +70065,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -70509,7 +70676,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 90.0,
         "system_power_kw": 90.0,
         "combustion_power_kw": null,
@@ -70532,7 +70699,8 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -70576,6 +70744,12 @@
           "value": 1895.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -70626,7 +70800,8 @@
         "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-evolution-electric-120",
         "NEXUS-334:renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev:de_uvp",
         "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -70644,11 +70819,12 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -70666,7 +70842,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -70678,7 +70854,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 415.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1462.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1980.0
       },
@@ -70689,7 +70865,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+        "electric_continuous_power_kw": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -70733,6 +70911,18 @@
           "value": 1980.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1462.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -70781,7 +70971,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
         "R-INT-032:RENAULT_AT_R4_PRICELIST_20261016",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -70789,11 +70980,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -96171,7 +96363,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 702.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1747.0,
         "curb_weight_kg": 1822.0,
         "gross_vehicle_weight_kg": 2179.0
       },
@@ -96182,7 +96374,8 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-3.highland.long-range-rwd",
         "wltp_range_km": "281:tesla.model-3.highland.long-range-rwd",
         "curb_weight_kg": "281:tesla.model-3.highland.long-range-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-rwd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-rwd",
+        "at_own_weight_kg": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       },
       "spec_assertions": [
         {
@@ -96232,6 +96425,12 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1747.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
         }
       ],
       "conflicts": [],
@@ -96265,7 +96464,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.long-range-rwd",
-        "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.long-range-rwd.my2024.bev:de_uvp",
+        "R-INT-086:V15_WAVE3_BATCH11_12_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -96281,7 +96481,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_086"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

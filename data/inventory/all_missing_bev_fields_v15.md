@@ -1,8 +1,8 @@
-# All Missing BEV Fields — v15 (Post R-INT-085)
+# All Missing BEV Fields — v15 (Post R-INT-086)
 
-- **Generated:** 2026-12-17 (after R-INT-081..085)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=87`, `TCO_READY_AT=4`, `TCO_READY_DE=134`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 191
+- **Generated:** 2026-12-17 (after R-INT-081..086)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=106`, `TCO_READY_AT=4`, `TCO_READY_DE=115`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 172
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
@@ -10,9 +10,6 @@
 | BYD | Dolphin Surf | Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | at_eur_price | — |
 | BYD | Seal | Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
 | BYD | Seal | Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
-| BYD | Sealion 7 | Comfort (RWD) | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | at_own_weight_kg | — |
-| BYD | Sealion 7 | Design (AWD) | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | at_own_weight_kg | — |
-| BYD | Sealion 7 | Excellence (AWD) | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | at_own_weight_kg | — |
 | Citroen | C3 / e-C3 | Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | at_own_weight_kg | — |
 | Citroen | C3 / e-C3 | ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | at_own_weight_kg | — |
 | Citroen | C3 / e-C3 | ë- Standard Range You | `citroen.c3.standard-range-you.bev` | at_own_weight_kg | — |
@@ -23,12 +20,6 @@
 | Ford | Explorer EV | Premium Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
 | Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
 | Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
-| Ford | Puma Gen-E | Black Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
-| Ford | Puma Gen-E | BlueCruise Edition (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
-| Ford | Puma Gen-E | Gen-E (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
-| Ford | Puma Gen-E | Gen-E Premium (AT 46.8 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
-| Ford | Puma Gen-E | Gen-E Premium (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
-| Ford | Puma Gen-E (BX726) | Standard | `ford.puma-gen-e-bx726.standard.fwd.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (58,3 kWh) Air | `kia.ev3.58-3-kwh-air.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) Earth AWD (195 kW) | `kia.ev3.81-4-kwh-awd-earth.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) GT-Line AWD (195 kW) | `kia.ev3.81-4-kwh-awd-gt-line.bev` | electric_continuous_power_kw | — |
@@ -39,18 +30,11 @@
 | Kia | EV9 | 76.1 kWh RWD Air (160 kW) | `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
 | MG | MGS5 EV | Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | at_eur_price | — |
 | Mercedes-Benz | CLA 200 elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev` | at_own_weight_kg | — |
-| Mercedes-Benz | CLA 250 elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev` | at_own_weight_kg | — |
 | Mercedes-Benz | CLA 350 4MATIC elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev` | at_own_weight_kg | — |
 | Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 250 elektrisch (Österreich-Edition) | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev` | at_own_weight_kg | — |
 | Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 300 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev` | at_own_weight_kg | — |
 | Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 400 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev` | at_own_weight_kg | — |
-| Peugeot | 2008 / E-2008 | ë- ELEKTRO 156 (51 kWh) | `peugeot.2008.elektro-156-51-kwh.bev` | at_own_weight_kg | — |
-| Peugeot | 3008 / E-3008 | e- 210 GT | `peugeot.3008.e-210-gt.bev` | at_own_weight_kg | — |
-| Peugeot | 308 / E-308 | Style Elektro 156 (55.4 kWh) | `peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev` | at_own_weight_kg | — |
 | Peugeot | E-308 SW | SW Elektro 156 (55.4 kWh) | `peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev` | at_own_weight_kg | — |
-| Renault | 4 E-Tech | Evolution | `renault.4-e-tech.evolution.fwd.bev` | electric_continuous_power_kw | — |
-| Renault | 4 E-Tech | Iconic | `renault.4-e-tech.iconic.fwd.bev` | electric_continuous_power_kw | — |
-| Renault | Renault 4 E-Tech | Evolution E-Tech elektrisch 120 Urban Range | `renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev` | electric_continuous_power_kw | — |
 | Skoda | Elroq | 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | Škoda 85 | `skoda.elroq.koda-85.bev` | at_own_weight_kg | — |
@@ -67,6 +51,7 @@
 | Skoda | Enyaq Coupe | 85 | `skoda.enyaq-coupe.85.bev` | at_own_weight_kg | — |
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | — | de_eur_price |
+| Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.my2024.bev` | electric_continuous_power_kw | — |
 | Volkswagen | ID. Polo | GTI | `volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev` | at_own_weight_kg | — |
 | Volkswagen | ID. Polo | Trend 37 kWh | `volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev` | at_own_weight_kg | — |
 | Volkswagen | ID.3 | ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | at_eur_price | — |
@@ -96,11 +81,8 @@
 | Ford | Explorer EV | Premium Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev` | at_eur_price, at_own_weight_kg | — |
 | Ford | Explorer EV | Select Extended Range 77 kWh AWD (250 kW) | `ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev` | at_eur_price, at_own_weight_kg | — |
 | Ford | Explorer EV | Select Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev` | at_eur_price, at_own_weight_kg | — |
-| Ford | Explorer EV | Style Standard Range 52 kWh RWD (125 kW) | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Ford | Puma Gen-E | Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | at_eur_price, electric_continuous_power_kw | — |
 | Renault | Megane E-Tech | Esprit Alpine E-Tech elektrisch 220 | `renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
-| Renault | Megane E-Tech | Techno E-Tech elektrisch 220 | `renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
-| Renault | Renault 4 E-Tech | Techno E-Tech elektrisch 150 Comfort Range | `renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Renault 5 E-Tech | Evolution E-Tech elektrisch 120 Urban Range | `renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Renault 5 E-Tech | Evolution E-Tech elektrisch 120 Urban Range | `renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Renault 5 E-Tech | Roland Garros E-Tech elektrisch 150 Comfort Range | `renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
@@ -110,7 +92,6 @@
 | Renault | Scenic E-Tech | Techno E-Tech elektrisch 220 Comfort Range | `renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Scenic E-Tech | Techno E-Tech elektrisch 220 Long Range | `renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Tesla | Model 3 | Long Range AWD | `tesla.model-3.highland.long-range-awd.my2023.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
-| Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.my2024.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Tesla | Model 3 | Performance | `tesla.model-3.highland.performance.awd.my2024.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Tesla | Model 3 | Standard Range RWD | `tesla.model-3.highland.standard-rwd.my2023.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | G6 | RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
