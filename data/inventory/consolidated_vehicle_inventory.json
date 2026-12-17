@@ -121541,21 +121541,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 103,
+        "electric_peak_power_kw": 310,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 17.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2340,
+        "curb_weight_kg": 2415,
+        "gross_vehicle_weight_kg": 2880,
+        "consumption_kwh_100km": 17.7
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121587,9 +121588,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2189/AAI",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 57990
+        "de_eur_price": 57990,
+        "DE": {
+          "eur_price": 57990
+        }
       }
     },
     {
@@ -121607,21 +121617,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 103,
+        "electric_peak_power_kw": 310,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 75,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 17.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2320,
+        "curb_weight_kg": 2395,
+        "gross_vehicle_weight_kg": 2880,
+        "consumption_kwh_100km": 17.8
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121653,9 +121664,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2189/AAI",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 54990
+        "de_eur_price": 54990,
+        "DE": {
+          "eur_price": 54990
+        }
       }
     },
     {
@@ -121673,21 +121693,22 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 140,
+        "electric_peak_power_kw": 475,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 19.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2460,
+        "curb_weight_kg": 2535,
+        "gross_vehicle_weight_kg": 2990,
+        "consumption_kwh_100km": 19.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121719,9 +121740,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2189/AAJ",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 64990
+        "de_eur_price": 64990,
+        "DE": {
+          "eur_price": 64990
+        }
       }
     },
     {
@@ -121739,21 +121769,22 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 330,
+        "electric_peak_power_kw": 617,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 123,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2609,
+        "curb_weight_kg": 2684,
+        "gross_vehicle_weight_kg": 3320,
+        "consumption_kwh_100km": 18.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121785,9 +121816,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2338/AAH",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 119300
+        "de_eur_price": 119300,
+        "DE": {
+          "eur_price": 119300
+        }
       }
     },
     {
@@ -121805,21 +121845,22 @@
       "drivetrain": "RWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 140,
+        "electric_peak_power_kw": 245,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 90,
+        "battery_gross_kwh": 92,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2335,
+        "curb_weight_kg": 2410,
+        "gross_vehicle_weight_kg": 2900,
+        "consumption_kwh_100km": 15.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121851,9 +121892,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "9101/CDS, 9101/CGE",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 76590
+        "de_eur_price": 76590,
+        "DE": {
+          "eur_price": 76590
+        }
       }
     },
     {
@@ -121871,21 +121921,22 @@
       "drivetrain": "RWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 140,
+        "electric_peak_power_kw": 245,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 90,
+        "battery_gross_kwh": 92,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2335,
+        "curb_weight_kg": 2410,
+        "gross_vehicle_weight_kg": 2900,
+        "consumption_kwh_100km": 15.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121917,9 +121968,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "9101/CDS, 9101/CGE",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 83290
+        "de_eur_price": 83290,
+        "DE": {
+          "eur_price": 83290
+        }
       }
     },
     {
@@ -121937,21 +121997,22 @@
       "drivetrain": "AWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 230,
+        "electric_peak_power_kw": 500,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 103,
+        "battery_gross_kwh": 106,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2535,
+        "curb_weight_kg": 2610,
+        "gross_vehicle_weight_kg": 3070,
+        "consumption_kwh_100km": 16.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -121983,9 +122044,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "9101/CDT",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 87090
+        "de_eur_price": 87090,
+        "DE": {
+          "eur_price": 87090
+        }
       }
     },
     {
@@ -122003,21 +122073,22 @@
       "drivetrain": "AWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 230,
+        "electric_peak_power_kw": 335,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 103,
+        "battery_gross_kwh": 106,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2535,
+        "curb_weight_kg": 2610,
+        "gross_vehicle_weight_kg": 3070,
+        "consumption_kwh_100km": 16.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122049,9 +122120,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "9101/CDT",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 88290
+        "de_eur_price": 88290,
+        "DE": {
+          "eur_price": 88290
+        }
       }
     },
     {
@@ -122069,21 +122149,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 45,
+        "electric_peak_power_kw": 99,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 37,
+        "battery_gross_kwh": 38.5,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 13.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1500,
+        "curb_weight_kg": 1575,
+        "gross_vehicle_weight_kg": 2020,
+        "consumption_kwh_100km": 13.6
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122115,9 +122196,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "0603/CZJ",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350932/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 29195
+        "de_eur_price": 29195,
+        "DE": {
+          "eur_price": 29195
+        }
       }
     },
     {
@@ -122135,21 +122225,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 45,
+        "electric_peak_power_kw": 155,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52,
+        "battery_gross_kwh": 55,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 13.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1501,
+        "curb_weight_kg": 1576,
+        "gross_vehicle_weight_kg": 2020,
+        "consumption_kwh_100km": 13.3
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122181,9 +122272,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "0603/CZI",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 33795
+        "de_eur_price": 33795,
+        "DE": {
+          "eur_price": 33795
+        }
       }
     },
     {
@@ -122201,21 +122301,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 45,
+        "electric_peak_power_kw": 155,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52,
+        "battery_gross_kwh": 55,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 13.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1501,
+        "curb_weight_kg": 1576,
+        "gross_vehicle_weight_kg": 2020,
+        "consumption_kwh_100km": 13.4
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122247,9 +122348,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "0603/CZI",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 36995
+        "de_eur_price": 36995,
+        "DE": {
+          "eur_price": 36995
+        }
       }
     },
     {
@@ -122267,21 +122377,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 53,
+        "electric_peak_power_kw": 83,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52.8,
+        "battery_gross_kwh": 54,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1480,
+        "curb_weight_kg": 1555,
+        "gross_vehicle_weight_kg": 1950,
+        "consumption_kwh_100km": 16.7
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122313,9 +122424,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2525/AFF",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 28990
+        "de_eur_price": 28990,
+        "DE": {
+          "eur_price": 28990
+        }
       }
     },
     {
@@ -122333,21 +122453,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 110,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 52,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.9,
+        "wltp_consumption_kwh_100km": 14.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1435,
+        "curb_weight_kg": 1510,
+        "gross_vehicle_weight_kg": 1895,
+        "consumption_kwh_100km": 14.8
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122379,9 +122500,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2438/AAD, 3333/BTG",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 31880
+        "de_eur_price": 31880,
+        "DE": {
+          "eur_price": 31880
+        }
       }
     },
     {
@@ -122399,21 +122529,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 110,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 52,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.6,
+        "wltp_consumption_kwh_100km": 14.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1462,
+        "curb_weight_kg": 1537,
+        "gross_vehicle_weight_kg": 1980,
+        "consumption_kwh_100km": 14.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122445,9 +122576,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2438/AAD, 3333/BTG",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 36490
+        "de_eur_price": 36490,
+        "DE": {
+          "eur_price": 36490
+        }
       }
     },
     {
@@ -122465,21 +122605,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 90,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 40,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.0,
+        "wltp_consumption_kwh_100km": 14,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1377,
+        "curb_weight_kg": 1452,
+        "gross_vehicle_weight_kg": 1860,
+        "consumption_kwh_100km": 14
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122511,9 +122652,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2228/ACV",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 26290
+        "de_eur_price": 26290,
+        "DE": {
+          "eur_price": 26290
+        }
       }
     },
     {
@@ -122531,21 +122681,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 90,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 40,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.0,
+        "wltp_consumption_kwh_100km": 14,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1377,
+        "curb_weight_kg": 1452,
+        "gross_vehicle_weight_kg": 1860,
+        "consumption_kwh_100km": 14
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122577,9 +122728,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2228/ACV",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344063/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 28290
+        "de_eur_price": 28290,
+        "DE": {
+          "eur_price": 28290
+        }
       }
     },
     {
@@ -122597,21 +122757,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 110,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 52,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.0,
+        "wltp_consumption_kwh_100km": 14,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1452,
+        "curb_weight_kg": 1527,
+        "gross_vehicle_weight_kg": 1930,
+        "consumption_kwh_100km": 14
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122643,9 +122804,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2228/ACV",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344064/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 33190
+        "de_eur_price": 33190,
+        "DE": {
+          "eur_price": 33190
+        }
       }
     },
     {
@@ -122663,21 +122833,22 @@
       "drivetrain": "FWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 59,
+        "electric_peak_power_kw": 106,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 49,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 14.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1700,
+        "curb_weight_kg": 1775,
+        "gross_vehicle_weight_kg": 2180,
+        "consumption_kwh_100km": 14.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122709,9 +122880,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8352/AAE",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 29990
+        "de_eur_price": 29990,
+        "DE": {
+          "eur_price": 29990
+        }
       }
     },
     {
@@ -122729,21 +122909,22 @@
       "drivetrain": "FWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 64,
+        "electric_peak_power_kw": 128,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 61,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1760,
+        "curb_weight_kg": 1835,
+        "gross_vehicle_weight_kg": 2250,
+        "consumption_kwh_100km": 15.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122775,9 +122956,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8352/AAF",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339987/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 39490
+        "de_eur_price": 39490,
+        "DE": {
+          "eur_price": 39490
+        }
       }
     },
     {
@@ -122795,21 +122985,22 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 95,
+        "electric_peak_power_kw": 135,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 61,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1860,
+        "curb_weight_kg": 1935,
+        "gross_vehicle_weight_kg": 2360,
+        "consumption_kwh_100km": 16.6
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122841,9 +123032,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8352/AAG",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339986/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 40490
+        "de_eur_price": 40490,
+        "DE": {
+          "eur_price": 40490
+        }
       }
     },
     {
@@ -122861,21 +123061,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 78,
+        "electric_peak_power_kw": 250,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 74.4,
+        "battery_gross_kwh": 76,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2125,
+        "curb_weight_kg": 2200,
+        "gross_vehicle_weight_kg": 2700,
+        "consumption_kwh_100km": 18.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122907,9 +123108,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAG",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 45900
+        "de_eur_price": 45900,
+        "DE": {
+          "eur_price": 45900
+        }
       }
     },
     {
@@ -122927,21 +123137,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 85,
+        "electric_peak_power_kw": 267,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 94,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2185,
+        "curb_weight_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "consumption_kwh_100km": 18.4
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -122973,9 +123184,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAH",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 51400
+        "de_eur_price": 51400,
+        "DE": {
+          "eur_price": 51400
+        }
       }
     },
     {
@@ -122993,21 +123213,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 85,
+        "electric_peak_power_kw": 267,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 94,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2185,
+        "curb_weight_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "consumption_kwh_100km": 18.4
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123039,9 +123260,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAH",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 52000
+        "de_eur_price": 52000,
+        "DE": {
+          "eur_price": 52000
+        }
       }
     },
     {
@@ -123059,21 +123289,22 @@
       "drivetrain": "RWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 85,
+        "electric_peak_power_kw": 267,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 94,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.4,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2185,
+        "curb_weight_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "consumption_kwh_100km": 18.4
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123105,9 +123336,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAH",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 55900
+        "de_eur_price": 55900,
+        "DE": {
+          "eur_price": 55900
+        }
       }
     },
     {
@@ -123125,21 +123365,22 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 122,
+        "electric_peak_power_kw": 432,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 94,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 19.7,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2270,
+        "curb_weight_kg": 2345,
+        "gross_vehicle_weight_kg": 2845,
+        "consumption_kwh_100km": 19.7
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123171,9 +123412,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAE",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 58400
+        "de_eur_price": 58400,
+        "DE": {
+          "eur_price": 58400
+        }
       }
     },
     {
@@ -123191,21 +123441,22 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 140,
+        "electric_peak_power_kw": 475,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 94,
+        "battery_gross_kwh": 100,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 19.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2303,
+        "curb_weight_kg": 2378,
+        "gross_vehicle_weight_kg": 2880,
+        "consumption_kwh_100km": 19.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123237,9 +123488,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2320/AAF",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 61900
+        "de_eur_price": 61900,
+        "DE": {
+          "eur_price": 61900
+        }
       }
     },
     {
@@ -123257,21 +123517,22 @@
       "drivetrain": "RWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 60,
+        "electric_peak_power_kw": 190,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 68.8,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1952,
+        "curb_weight_kg": 2027,
+        "gross_vehicle_weight_kg": 2387,
+        "consumption_kwh_100km": 16.6
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123303,9 +123564,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2480/AAA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338189/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 44900
+        "de_eur_price": 44900,
+        "DE": {
+          "eur_price": 44900
+        }
       }
     },
     {
@@ -123323,21 +123593,22 @@
       "drivetrain": "RWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 60,
+        "electric_peak_power_kw": 180,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 80,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1953,
+        "curb_weight_kg": 2028,
+        "gross_vehicle_weight_kg": 2387,
+        "consumption_kwh_100km": 16.5
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123369,9 +123640,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2480/AAA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338190/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 48500
+        "de_eur_price": 48500,
+        "DE": {
+          "eur_price": 48500
+        }
       }
     },
     {
@@ -123389,21 +123669,22 @@
       "drivetrain": "RWD",
       "body_style": "Sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 100,
+        "electric_peak_power_kw": 190,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 78,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2015,
+        "curb_weight_kg": 2090,
+        "gross_vehicle_weight_kg": 2440,
+        "consumption_kwh_100km": 16.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123435,9 +123716,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2480/AAC",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 49490
+        "de_eur_price": 49490,
+        "DE": {
+          "eur_price": 49490
+        }
       }
     },
     {
@@ -123455,21 +123745,22 @@
       "drivetrain": "FWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 64,
+        "electric_peak_power_kw": 128,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 60,
+        "battery_gross_kwh": 61,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1764,
+        "curb_weight_kg": 1839,
+        "gross_vehicle_weight_kg": 2250,
+        "consumption_kwh_100km": 15.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123501,9 +123792,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "7104/ACE",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 38990
+        "de_eur_price": 38990,
+        "DE": {
+          "eur_price": 38990
+        }
       }
     },
     {
@@ -123521,21 +123821,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 24,
+        "electric_peak_power_kw": 71,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 42,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 14.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1305,
+        "curb_weight_kg": 1380,
+        "gross_vehicle_weight_kg": 1730,
+        "consumption_kwh_100km": 14.3
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123567,9 +123868,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8252/ALZ",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 26650
+        "de_eur_price": 26650,
+        "DE": {
+          "eur_price": 26650
+        }
       }
     },
     {
@@ -123587,21 +123897,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 28,
+        "electric_peak_power_kw": 85,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 49,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 14.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1335,
+        "curb_weight_kg": 1410,
+        "gross_vehicle_weight_kg": 1745,
+        "consumption_kwh_100km": 14.9
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123633,9 +123944,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8252/AMA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 28150
+        "de_eur_price": 28150,
+        "DE": {
+          "eur_price": 28150
+        }
       }
     },
     {
@@ -123653,21 +123973,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 28,
+        "electric_peak_power_kw": 85,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 49,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1358,
+        "curb_weight_kg": 1433,
+        "gross_vehicle_weight_kg": 1790,
+        "consumption_kwh_100km": 15.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123699,9 +124020,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8252/AMA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 29850
+        "de_eur_price": 29850,
+        "DE": {
+          "eur_price": 29850
+        }
       }
     },
     {
@@ -123719,21 +124049,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 28,
+        "electric_peak_power_kw": 85,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 49,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1353,
+        "curb_weight_kg": 1428,
+        "gross_vehicle_weight_kg": 1745,
+        "consumption_kwh_100km": 15.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123765,9 +124096,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8252/AMA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 29850
+        "de_eur_price": 29850,
+        "DE": {
+          "eur_price": 29850
+        }
       }
     },
     {
@@ -123785,21 +124125,22 @@
       "drivetrain": "FWD",
       "body_style": "Hatchback",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 28,
+        "electric_peak_power_kw": 85,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_gross_kwh": 49,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 15.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1353,
+        "curb_weight_kg": 1428,
+        "gross_vehicle_weight_kg": 1745,
+        "consumption_kwh_100km": 15.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123831,9 +124172,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "8252/AMA",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 30850
+        "de_eur_price": 30850,
+        "DE": {
+          "eur_price": 30850
+        }
       }
     },
     {
@@ -123851,21 +124201,22 @@
       "drivetrain": "FWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 53,
+        "electric_peak_power_kw": 83,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
-        "battery_gross_kwh": null,
+        "battery_usable_kwh": 43,
+        "battery_gross_kwh": 44,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 18.3,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 1498,
+        "curb_weight_kg": 1573,
+        "gross_vehicle_weight_kg": 2030,
+        "consumption_kwh_100km": 18.3
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123897,9 +124248,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "2525/AFD",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/336236/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 33090
+        "de_eur_price": 33090,
+        "DE": {
+          "eur_price": 33090
+        }
       }
     },
     {
@@ -123917,11 +124277,11 @@
       "drivetrain": "AWD",
       "body_style": "SUV",
       "specs": {
-        "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": null,
+        "electric_continuous_power_kw": 170,
+        "electric_peak_power_kw": 345,
         "system_power_kw": null,
         "combustion_power_kw": null,
-        "battery_usable_kwh": null,
+        "battery_usable_kwh": 108.7,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
         "wltp_consumption_kwh_100km": 16.4,
@@ -123929,9 +124289,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
-        "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "at_own_weight_kg": 2285,
+        "curb_weight_kg": 2360,
+        "gross_vehicle_weight_kg": 2825,
+        "consumption_kwh_100km": 16.4
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -123963,9 +124324,18 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": [],
+      "identifiers": [
+        {
+          "system": "DE_HSN_TSN",
+          "value": "0005/DPL",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/"
+        }
+      ],
       "prices": {
-        "de_eur_price": 74700
+        "de_eur_price": 74700,
+        "DE": {
+          "eur_price": 74700
+        }
       }
     }
   ],
