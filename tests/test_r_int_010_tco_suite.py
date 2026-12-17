@@ -133,8 +133,11 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             self.assertTrue(set(row["missing_fields"]) <= catalog_fields)
             self.assertEqual(len(row["blocking_field_details"]), row["missing_count"])
             self.assertEqual([d["field"] for d in row["blocking_field_details"]], row["missing_fields"])
-            # The tier is the partial-missing tier or a ready tier for the OTHER market
-            if row["tier"] != "PARTIAL_MISSING_STATUTORY_FIELDS":
+            if row["tier"] == "BLOCKED_EVIDENCE":
+                self.assertTrue(row["readiness_blockers"])
+                self.assertEqual(row["readiness_blockers"], entry["readiness_blockers"])
+                self.assertFalse(entry["at_ready"] or entry["de_ready"] or row["other_market_ready"])
+            elif row["tier"] != "PARTIAL_MISSING_STATUTORY_FIELDS":
                 self.assertIn(row["tier"], builder.READY_TIERS)
                 self.assertTrue(entry["de_ready"] if row["market"] == "AT" else entry["at_ready"])
             self.assertEqual(row["research_priority"], "P1" if row["missing_count"] == 1 else "P2")

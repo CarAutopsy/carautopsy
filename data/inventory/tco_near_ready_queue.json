@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_at": "2026-12-07",
   "work_order": "R-INT-010",
-  "queue_definition": "European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.",
+  "queue_definition": "European commercial BEV pairs missing one or two statutory fields. Identity and quarantine holds must be cleared separately. Derived from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.",
   "missing_field_catalog": [
     {
       "field": "at_eur_price",
@@ -56,7 +56,10 @@
       "variant": "5 BEV (200 kW / 75 kWh LFP)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "TCO_READY_DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -77,7 +80,7 @@
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 900,
       "research_priority": "P2"
     }
@@ -90,7 +93,10 @@
       "variant": "37 kWh Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -115,7 +121,10 @@
       "variant": "52 kWh Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -140,7 +149,10 @@
       "variant": "52 kWh Style",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -165,7 +177,10 @@
       "variant": "52 kWh Advance",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -190,7 +205,10 @@
       "variant": "52 kWh Iconic plein sud",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -215,7 +233,10 @@
       "variant": "42 kWh Trend",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -240,7 +261,10 @@
       "variant": "49 kWh Cross",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -265,7 +289,10 @@
       "variant": "49 kWh Lounge",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -290,7 +317,10 @@
       "variant": "49 kWh Prime",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -315,7 +345,10 @@
       "variant": "49 kWh Trend",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -340,7 +373,10 @@
       "variant": "50 M Sportpaket xDrive",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -365,7 +401,10 @@
       "variant": "GS",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -390,7 +429,10 @@
       "variant": "52.8 kWh Pop",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -415,7 +457,10 @@
       "variant": "61 kWh Teamplayer",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -440,7 +485,10 @@
       "variant": "40 kWh Advance",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -465,7 +513,10 @@
       "variant": "40 kWh Engage",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -490,7 +541,10 @@
       "variant": "52 kWh Evolve",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -515,7 +569,10 @@
       "variant": "Single Motor Extended Range Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -540,7 +597,10 @@
       "variant": "Single Motor Extended Range Ultra",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -565,7 +625,10 @@
       "variant": "Twin Motor Performance Plus AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -590,7 +653,10 @@
       "variant": "Twin Motor Ultra AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -615,7 +681,10 @@
       "variant": "Brabus AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -640,7 +709,10 @@
       "variant": "Premium",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -665,7 +737,10 @@
       "variant": "Premium AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -690,7 +765,10 @@
       "variant": "Pro",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -715,7 +793,10 @@
       "variant": "Pro+",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -740,7 +821,10 @@
       "variant": "Pro+ Black Collection",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -765,7 +849,10 @@
       "variant": "49 kWh Club",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -790,7 +877,10 @@
       "variant": "61 kWh Comfort ALLGRIP-e",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -815,7 +905,10 @@
       "variant": "61 kWh Comfort+",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -840,7 +933,10 @@
       "variant": "245 Long Range Takumi Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -865,7 +961,10 @@
       "variant": "258 Homura Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -890,7 +989,10 @@
       "variant": "258 Takumi",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -915,7 +1017,10 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -929,7 +1034,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 32,
       "research_priority": "P1"
     },
@@ -940,7 +1045,10 @@
       "variant": "Grand Touring AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -965,7 +1073,10 @@
       "variant": "Core",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -990,7 +1101,10 @@
       "variant": "Long Range",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1015,7 +1129,10 @@
       "variant": "Privilege AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1040,7 +1157,10 @@
       "variant": "E3 42.3 kWh Premium Edition",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
@@ -1074,7 +1194,10 @@
       "variant": "37 kWh Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1099,7 +1222,10 @@
       "variant": "52 kWh Life",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1124,7 +1250,10 @@
       "variant": "52 kWh Style",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1149,7 +1278,10 @@
       "variant": "52 kWh Advance",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1174,7 +1306,10 @@
       "variant": "52 kWh Iconic plein sud",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1199,7 +1334,10 @@
       "variant": "42 kWh Trend",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1224,7 +1362,10 @@
       "variant": "49 kWh Cross",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1249,7 +1390,10 @@
       "variant": "49 kWh Lounge",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1274,7 +1418,10 @@
       "variant": "49 kWh Prime",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1299,7 +1446,10 @@
       "variant": "49 kWh Trend",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1324,7 +1474,10 @@
       "variant": "50 M Sportpaket xDrive",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1349,7 +1502,10 @@
       "variant": "GS",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1374,7 +1530,10 @@
       "variant": "52.8 kWh Pop",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1399,7 +1558,10 @@
       "variant": "61 kWh Teamplayer",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1424,7 +1586,10 @@
       "variant": "40 kWh Advance",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1449,7 +1614,10 @@
       "variant": "40 kWh Engage",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1474,7 +1642,10 @@
       "variant": "52 kWh Evolve",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1499,7 +1670,10 @@
       "variant": "Single Motor Extended Range Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1524,7 +1698,10 @@
       "variant": "Single Motor Extended Range Ultra",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1549,7 +1726,10 @@
       "variant": "Twin Motor Performance Plus AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1574,7 +1754,10 @@
       "variant": "Twin Motor Ultra AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1599,7 +1782,10 @@
       "variant": "Brabus AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1624,7 +1810,10 @@
       "variant": "Premium",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1649,7 +1838,10 @@
       "variant": "Premium AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1674,7 +1866,10 @@
       "variant": "Pro",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1699,7 +1894,10 @@
       "variant": "Pro+",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1724,7 +1922,10 @@
       "variant": "Pro+ Black Collection",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1749,7 +1950,10 @@
       "variant": "49 kWh Club",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1774,7 +1978,10 @@
       "variant": "61 kWh Comfort ALLGRIP-e",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1799,7 +2006,10 @@
       "variant": "61 kWh Comfort+",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1824,7 +2034,10 @@
       "variant": "245 Long Range Takumi Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1849,7 +2062,10 @@
       "variant": "258 Homura Plus",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1874,7 +2090,10 @@
       "variant": "258 Takumi",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1899,7 +2118,10 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "TCO_READY_AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price"
@@ -1913,7 +2135,7 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 32,
       "research_priority": "P1"
     },
@@ -1924,7 +2146,10 @@
       "variant": "Grand Touring AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1949,7 +2174,10 @@
       "variant": "Core",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1974,7 +2202,10 @@
       "variant": "Long Range",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -1999,7 +2230,10 @@
       "variant": "Privilege AWD",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "gross_vehicle_weight_kg"
@@ -2024,7 +2258,10 @@
       "variant": "5 BEV (200 kW / 75 kWh LFP)",
       "powertrain": "BEV",
       "market": "AT",
-      "tier": "TCO_READY_DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "non_ready_market_flag": "at_ready",
       "missing_fields": [
         "at_eur_price",
@@ -2045,7 +2282,7 @@
           "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
         }
       ],
-      "other_market_ready": true,
+      "other_market_ready": false,
       "brand_popularity_rank": 900,
       "research_priority": "P2"
     },
@@ -2056,7 +2293,10 @@
       "variant": "E3 42.3 kWh Premium Edition",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "UNRESOLVED_IDENTITY"
+      ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",

@@ -21,6 +21,7 @@ for p in (str(ROOT), str(SCRIPTS)):
         sys.path.insert(0, p)
 
 import tco_engine  # noqa: E402
+from rosetta_readiness import readiness_blockers  # noqa: E402
 
 INV_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 OUT_41_JSON = ROOT / "data/inventory/first100_missing_41_assignments.json"
@@ -86,33 +87,21 @@ GEMINI_ASIA_EU_TARGETS = frozenset({
     "Nissan X-Trail",
 })
 
+# Fixed regression cases selected from the resolved, non-quarantined cohort.
+# Recheck eligibility on each rebuild. Never reuse a blocked vehicle's numbers.
 EV_TCO_SCENARIO_TARGETS: list[tuple[str, str, str]] = [
     ("renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev", "AT", "Renault 5 E-Tech Techno (AT)"),
-    ("kia.ev3.sv.air-standard-range.suv.my2027.bev", "AT", "Kia EV3 Air Standard Range (AT)"),
+    ("nissan.leaf.gen3-2026.engage.fwd.my2026.bev", "AT", "Nissan Leaf Engage+ (AT)"),
     ("volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev", "AT", "VW ID.3 Style 79 kWh (AT)"),
     ("renault.scenic.i.iconic-220-long-range.suv.my2026.bev", "AT", "Renault Scenic E-Tech Iconic 220 (AT)"),
-    ("skoda.elroq.85.bev", "AT", "Skoda Elroq 85 (AT)"),
-    ("tesla.model-y.juniper.long-range-awd.my2025.bev", "AT", "Tesla Model Y Juniper LR AWD (AT)"),
+    ("skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev", "AT", "Skoda Elroq 85 (AT)"),
+    ("byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev", "AT", "BYD Seal Excellence AWD (AT)"),
     ("tesla.model-y.juniper.standard-rwd.my2025.bev", "AT", "Tesla Model Y Juniper SR RWD (AT)"),
-    ("skoda.elroq.60.bev", "AT", "Skoda Elroq 60 (AT)"),
-    ("tesla.model-3.highland.standard-rwd.my2023.bev", "DE", "Tesla Model 3 Highland SR RWD (DE)"),
-    ("xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev", "DE", "XPeng G6 Oct 2026 Facelift LR RWD (DE)"),
+    ("skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev", "AT", "Skoda Elroq 60 (AT)"),
+    ("tesla.model-3.highland.standard-rwd.bev", "DE", "Tesla Model 3 Highland SR RWD (DE)"),
+    ("fiat.grande-panda.elektro.my2026.bev", "DE", "Fiat Grande Panda Elektro (DE)"),
 ]
-PUBLIC_ONLY_FALLBACK_SCENARIO = (
-    "tesla.model-y.juniper.long-range-awd.my2025.bev",
-    ("xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev", "DE", "XPeng P7+ Oct 2026 LR RWD (DE)"),
-)
 
-
-def _active_scenario_targets(inv: dict[str, Any]) -> list[tuple[str, str, str]]:
-    by_id = {c["config_id"]: c for c in inv.get("configurations", [])}
-    lrawd = by_id.get(PUBLIC_ONLY_FALLBACK_SCENARIO[0]) or {}
-    if inv.get("nexus_scope") == "PUBLIC_ONLY" or not (lrawd.get("specs") or {}).get("electric_continuous_power_kw"):
-        return [
-            PUBLIC_ONLY_FALLBACK_SCENARIO[1] if cid == PUBLIC_ONLY_FALLBACK_SCENARIO[0] else (cid, mkt, lbl)
-            for cid, mkt, lbl in EV_TCO_SCENARIO_TARGETS
-        ]
-    return list(EV_TCO_SCENARIO_TARGETS)
 
 EU_MARKETS = frozenset({"AT", "DE", "EU", "NL", "FR", "IT", "ES", "NO", "SE", "CH"})
 HISTORICAL_GEN_KEYWORDS = ("pre-highland", "pre-juniper", "original", "facelift-2016", "historical", "2023-2024", "2025 historical")
@@ -139,7 +128,7 @@ def classify_inventory_segment(cfg: dict[str, Any]) -> str:
     return "European commercial"
 
 
-def _pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
+def _observed_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
     for m in cfg.get("market_observations") or []:
         if (m.get("market") or "").upper() == country and (m.get("currency") or "").upper() == "EUR":
             basis = str(m.get("price_basis") or "").lower()
@@ -149,6 +138,12 @@ def _pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
             if isinstance(val, (int, float)) and val > 0:
                 return m
     return None
+
+
+def _pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
+    if readiness_blockers(cfg):
+        return None
+    return _observed_eu_offer(cfg, country)
 
 
 def _engine_pt(pt_raw: str | None) -> str | None:
@@ -352,7 +347,7 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
     by_tier: Counter[str] = Counter()
     by_segment: Counter[str] = Counter()
     by_pt_ready: Counter[str] = Counter()
-    scenario_ids = {cid for cid, _, _ in _active_scenario_targets(inv)}
+    scenario_pairs = {(cid, market) for cid, market, _ in EV_TCO_SCENARIO_TARGETS}
     entries: list[dict[str, Any]] = []
 
     for cfg in inv.get("configurations", []):
@@ -361,8 +356,8 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
         by_segment[segment] += 1
         sp = cfg.get("specs") or {}
         pt = _engine_pt(cfg.get("powertrain"))
-        at_offer = _pick_eu_offer(cfg, "AT")
-        de_offer = _pick_eu_offer(cfg, "DE")
+        at_offer = _observed_eu_offer(cfg, "AT")
+        de_offer = _observed_eu_offer(cfg, "DE")
 
         missing_at: list[str] = []
         missing_de: list[str] = []
@@ -409,13 +404,18 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
             missing_at.append("supported_powertrain")
             missing_de.append("supported_powertrain")
 
-        at_ready = len(missing_at) == 0 and segment == "European commercial"
-        de_ready = len(missing_de) == 0 and segment == "European commercial"
+        # Keep numeric gaps separate from evidence and identity holds.
+        blockers = readiness_blockers(cfg)
+        eligible = segment == "European commercial" and not blockers
+        at_ready = eligible and not missing_at
+        de_ready = eligible and not missing_de
 
         if segment == "EU limited production":
             tier = "EU_LIMITED_PRODUCTION"
         elif segment != "European commercial":
             tier = "NON_EU_OR_HISTORICAL_RESEARCH"
+        elif blockers:
+            tier = "BLOCKED_EVIDENCE"
         elif at_ready and de_ready:
             tier = "TCO_READY_AT_AND_DE"
         elif at_ready:
@@ -439,7 +439,11 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
             "tier": tier,
             "at_ready": at_ready,
             "de_ready": de_ready,
-            "scenario_verified": cid in scenario_ids,
+            "scenario_verified": (
+                (at_ready and (cid, "AT") in scenario_pairs)
+                or (de_ready and (cid, "DE") in scenario_pairs)
+            ),
+            **({"readiness_blockers": blockers} if blockers else {}),
             "missing_at_fields": missing_at,
             "missing_de_fields": missing_de,
         })
@@ -460,7 +464,16 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
     packs = {c: tco_engine.load_country_config(ROOT, c) for c in ("AT", "DE")}
     scenarios: list[dict[str, Any]] = []
 
-    for cid, market, label in _active_scenario_targets(inv):
+    matrix = evaluate_tco_readiness(inv)
+    ready = {row["config_id"]: row for row in matrix["entries"]}
+    withheld = []
+    for cid, market, label in EV_TCO_SCENARIO_TARGETS:
+        if cid not in ready:
+            withheld.append({"config_id": cid, "market": market, "tier": "ABSENT"})
+            continue
+        if not ready[cid][market.lower() + "_ready"]:
+            withheld.append({"config_id": cid, "market": market, "tier": ready[cid]["tier"]})
+            continue
         cfg = by_id[cid]
         sp = cfg["specs"]
         offer = _pick_eu_offer(cfg, market)
@@ -548,6 +561,7 @@ def run_10_ev_tco_scenarios(inv: dict[str, Any]) -> dict[str, Any]:
         "schema_version": 1,
         "generated_at": "2026-12-07",
         "scenarios_count": len(scenarios),
+        "withheld": withheld,
         "markets": dict(Counter(s["market"] for s in scenarios)),
         "scenarios": scenarios,
     }
@@ -589,7 +603,9 @@ def write_markdown_outputs(a41: dict[str, Any], mat: dict[str, Any], sc10: dict[
     OUT_TCO_MATRIX_MD.write_text("\n".join(lines_mat) + "\n", encoding="utf-8")
 
     lines_sc = [
-        "# First 10 Evidence-Supported European EV TCO Scenarios (R-INT-009)",
+        "# Eligible European EV TCO scenarios (R-INT-009)",
+        "",
+        f"Calculated {sc10['scenarios_count']} of 10 targets. Withheld {len(sc10['withheld'])} after readiness checks.",
         "",
         "Generated via `scripts/tco_engine.py` (`allow_draft=True`, `scenario_registration_date=2026-01-15`, 5-year horizon / 15,000 km/year). No fabricated values.",
         "",
