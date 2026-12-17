@@ -1,8 +1,8 @@
-# All Missing BEV Fields — v15 (Post R-INT-083)
+# All Missing BEV Fields — v15 (Post R-INT-084)
 
-- **Generated:** 2026-12-17 (after R-INT-081 + R-INT-082 + R-INT-083)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=63`, `TCO_READY_AT=4`, `TCO_READY_DE=157`, `PARTIAL_MISSING_STATUTORY_FIELDS=895`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 215
+- **Generated:** 2026-12-17 (after R-INT-081..084)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=73`, `TCO_READY_AT=4`, `TCO_READY_DE=148`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 205
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
@@ -61,17 +61,12 @@
 | Renault | 4 E-Tech | Evolution | `renault.4-e-tech.evolution.fwd.bev` | electric_continuous_power_kw | — |
 | Renault | 4 E-Tech | Iconic | `renault.4-e-tech.iconic.fwd.bev` | electric_continuous_power_kw | — |
 | Renault | Renault 4 E-Tech | Evolution E-Tech elektrisch 120 Urban Range | `renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev` | electric_continuous_power_kw | — |
-| Skoda | Elroq | 85x | `skoda.elroq.85x.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Elroq | RS | `skoda.elroq.rs.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | Škoda 85 | `skoda.elroq.koda-85.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 60 | `skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 60 (SUV) | `skoda.enyaq.60-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85 | `skoda.enyaq.facelift-2025.85.rwd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 85 (SUV) | `skoda.enyaq.85-suv.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 85 Selection (SUV) | `skoda.enyaq.85-selection-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85x | `skoda.enyaq.facelift-2025.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 85x (SUV) | `skoda.enyaq.85x-suv.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 85x Selection (SUV) | `skoda.enyaq.85x-selection-suv.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | 85x Sportline | `skoda.enyaq.85x-sportline.bev` | at_own_weight_kg | — |
@@ -79,11 +74,7 @@
 | Skoda | Enyaq | Coupé 85 Selection | `skoda.enyaq.coup-85-selection.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | RS | `skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq | RS (SUV) | `skoda.enyaq.rs-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq Coupe | 60 | `skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq Coupe | 85 | `skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Enyaq Coupe | 85 | `skoda.enyaq-coupe.85.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq Coupe | 85x | `skoda.enyaq-coupe.facelift-2025.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq Coupe | RS | `skoda.enyaq-coupe.facelift-2025.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Volkswagen | ID. Polo | GTI | `volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev` | at_own_weight_kg | — |
@@ -156,7 +147,6 @@
 | MINI | Countryman Electric (U25): Countryman E / Countryman SE ALL4 | Standard | `mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev` | consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
 | OMODA | 5 EV | Exclusive 61 kWh | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | Opel | Corsa | Electric 156 PS / 115 kW | `opel.corsa.electric-156-ps-115-kw.bev` | at_eur_price, consumption_kwh_100km | consumption_kwh_100km |
-| Skoda | Elroq | 50 | `skoda.elroq.50.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | Skoda | Elroq | 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | Tesla | Model Y | Long Range AWD | `tesla.model-y.juniper.long-range-awd.my2025.bev` | electric_continuous_power_kw, at_own_weight_kg | de_eur_price |
 | Tesla | Model Y | Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
