@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 17,
+    "total_entries": 29,
     "by_market": {
       "AT": 1,
-      "DE": 16
+      "DE": 28
     },
     "by_missing_count": {
-      "1": 15,
+      "1": 27,
       "2": 2
     },
-    "one_field_away": 15,
+    "one_field_away": 27,
     "two_fields_away": 2
   },
   "at_near_ready": [
@@ -234,6 +234,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
       "make": "Volvo",
       "model": "ES90",
@@ -331,6 +406,231 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 18,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+ Black Collection",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
       "research_priority": "P1"
     },
     {
@@ -643,6 +943,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 17,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
       "make": "Volvo",
       "model": "ES90",
@@ -740,6 +1115,231 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 18,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+ Black Collection",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 22,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "gross_vehicle_weight_kg",
+          "blocks_market": "AT+DE",
+          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
+          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 25,
       "research_priority": "P1"
     },
     {

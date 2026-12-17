@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1330,
+  "total_configurations": 1342,
   "counts_by_segment": {
     "EU limited production": 1,
-    "European commercial": 1098,
+    "European commercial": 1110,
     "Historical research": 186,
     "Non-European research": 45
   },
   "counts_by_tier": {
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 841,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 853,
     "TCO_READY_AT": 1,
     "TCO_READY_AT_AND_DE": 250,
     "TCO_READY_DE": 6
@@ -26518,6 +26518,258 @@
       "make": "Renault",
       "model": "R4 E-Tech",
       "variant": "52 kWh Iconic plein sud",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+ Black Collection",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
