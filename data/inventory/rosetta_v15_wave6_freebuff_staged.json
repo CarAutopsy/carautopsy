@@ -1,0 +1,219 @@
+{
+  "batch_id": "v15-wave6-freebuff",
+  "generated_at": "2026-12-17T07:45:00+01:00",
+  "base_sha": "98927522",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range AWD",
+      "fields": {
+        "electric_continuous_power_kw": 165,
+        "at_own_weight_kg": 1997,
+        "de_eur_price": 52990
+      },
+      "raw_eu_curb_weight_kg": 2072,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+      "audit_note": "ADAC exact trim page (Tesla Model Y Maximum Range AWD, 324 kW, 03/25-10/25): Leergewicht (EU) 2072 kg -> 2072 - 75 = 1997 kg; Grundpreis DE 52.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Premium Maximale Reichweite Allradantrieb 55 kW front + 110 kW rear = 165 kW continuous, MRO 2072 kg matches ADAC EU weight."
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "fields": {
+        "electric_continuous_power_kw": 114,
+        "at_own_weight_kg": 1901,
+        "de_eur_price": 49990
+      },
+      "raw_eu_curb_weight_kg": 1976,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+      "audit_note": "ADAC exact trim page (Tesla Model Y Maximum Range RWD, 220 kW, 06/25-10/25): Leergewicht (EU) 1976 kg -> 1976 - 75 = 1901 kg; Grundpreis DE 49.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Maximale Reichweite Hinterradantrieb 114 kW (rear)."
+    },
+    {
+      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Performance",
+      "fields": {
+        "electric_continuous_power_kw": 190,
+        "at_own_weight_kg": 2033,
+        "de_eur_price": 62990
+      },
+      "raw_eu_curb_weight_kg": 2108,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+      "audit_note": "ADAC exact trim page (Tesla Model Y Performance AWD, 338 kW, ab 08/25): Leergewicht (EU) 2108 kg -> 2108 - 75 = 2033 kg; Grundpreis DE 62.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Performance Allradantrieb 65 kW front + 125 kW rear = 190 kW continuous, MRO 2108 kg matches ADAC EU weight."
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "gross_vehicle_weight_kg": 2416,
+        "de_eur_price": 39990
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/",
+      "audit_note": "ADAC exact trim page (Tesla Model Y Standard RWD, 220 kW, ab 10/25): Zul. Gesamtgewicht 2416 kg; Grundpreis DE 39.990 EUR."
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT AWD (215 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 72,
+        "at_own_weight_kg": 1935
+      },
+      "raw_eu_curb_weight_kg": 2010,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/351720/",
+      "audit_note": "ADAC exact trim page (Kia EV3 GT AWD, 215 kW, ab 07/26): Nennleistung in kW 72; Leergewicht (EU) 2010 kg -> 2010 - 75 = 1935 kg. No official AT gross Listenpreis staged: Kia Austria GT page (https://www.kia.com/at/modelle/kia-gt-modelle-uebersicht/) states EV3 GT, EV4 GT and EV5 GT are not yet on sale in Austria and homologation/consumption determination occurs before market launch; DE list price is already in inventory."
+    },
+    {
+      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 50,
+        "at_own_weight_kg": 1740
+      },
+      "raw_eu_curb_weight_kg": 1815,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev4/1generation/344468/",
+      "audit_note": "ADAC exact trim page (Kia EV4 Fastback 58,3 kWh Earth, 150 kW, ab 10/25): Nennleistung in kW 50; Leergewicht (EU) 1815 kg -> 1815 - 75 = 1740 kg. No official AT gross Listenpreis staged: Kia Austria EV4 price list offers EV4 Fastback only as Earth Plus 81,4 kWh (52.140 EUR) and GT-Line 81,4 kWh (56.640 EUR); Earth 58,3 kWh is not listed for AT."
+    },
+    {
+      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "make": "Kia",
+      "model": "EV4",
+      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 50,
+        "at_own_weight_kg": 1825
+      },
+      "raw_eu_curb_weight_kg": 1900,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev4/1generation/341450/",
+      "audit_note": "ADAC exact trim page (Kia EV4 Fastback 81,4 kWh Earth, 150 kW, ab 10/25): Nennleistung in kW 50; Leergewicht (EU) 1900 kg -> 1900 - 75 = 1825 kg. No official AT gross Listenpreis staged: Kia Austria EV4 price list offers EV4 Fastback Earth Plus 81,4 kWh (52.140 EUR) and GT-Line 81,4 kWh (56.640 EUR), not the Earth trim."
+    },
+    {
+      "config_id": "opel.corsa.electric-156-ps-115-kw.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric 156 PS / 115 kW",
+      "fields": {
+        "at_eur_price": 32790,
+        "wltp_consumption_kwh_100km": 14.2
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/353825/",
+      "audit_note": "ADAC exact trim page (Opel Corsa Electric 54 kWh Start, 115 kW, ab 11/26): Verbrauch kombiniert (WLTP) 14,2 kWh/100 km. Official Opel Austria MY26 datasheet (https://www.opel.de/hub/datasheet/corsa-my26-at.html): Electric 156 PS (115 kW) Automatik Edition gross Listenpreis 32.790 EUR incl. VAT (base AT trim for this motor; promo bonuses excluded)."
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "50 (125 kW / 170 PS)",
+      "fields": {
+        "gross_vehicle_weight_kg": 2427,
+        "de_eur_price": 33900
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/",
+      "audit_note": "ADAC exact trim page (Skoda Elroq 50 Tour, 125 kW, 01/25-01/26; ADAC lists the base Elroq 50 model period as Tour): Zul. Gesamtgewicht 2427 kg; Grundpreis DE 33.900 EUR."
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Sound Edition (DE 43 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/340173/",
+      "audit_note": "ADAC exact trim page (Ford Puma Gen-E Sound Edition, 124 kW peak, 04/25-02/26): Nennleistung in kW 52. No official AT gross Listenpreis staged: Ford Austria Puma Gen-E price list (https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL-ford_puma_gen_e.pdf) lists only 46,8 kWh trims (Gen-E 36.890, Premium 39.390, Black Edition 39.390, BlueCruise 42.390 EUR); the DE 43 kWh Sound Edition is not offered in AT."
+    },
+    {
+      "config_id": "mg.im5.100-kwh-premium.rwd.bev",
+      "make": "MG",
+      "model": "IM5",
+      "variant": "100 kWh Premium",
+      "fields": {
+        "electric_continuous_power_kw": 157,
+        "at_own_weight_kg": 2210
+      },
+      "raw_eu_curb_weight_kg": 2285,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/im5/1generation/351324/",
+      "audit_note": "ADAC exact trim page (MG IM5 100 kWh Premium, 300 kW peak, ab 07/26): Nennleistung in kW 157; Leergewicht (EU) 2285 kg -> 2285 - 75 = 2210 kg. No official AT gross Listenpreis staged: MG Austria model line-up (https://www.mgmotor.at/) does not offer IM5; DE list price is already in inventory."
+    },
+    {
+      "config_id": "mg.im5.100-kwh-premium-awd.bev",
+      "make": "MG",
+      "model": "IM5",
+      "variant": "100 kWh Premium AWD",
+      "fields": {
+        "electric_continuous_power_kw": 275,
+        "at_own_weight_kg": 2298
+      },
+      "raw_eu_curb_weight_kg": 2373,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/im5/1generation/351325/",
+      "audit_note": "ADAC exact trim page (MG IM5 100 kWh Premium AWD, 553 kW peak, ab 07/26): Nennleistung in kW 275; Leergewicht (EU) 2373 kg -> 2373 - 75 = 2298 kg. No official AT gross Listenpreis staged: MG Austria model line-up (https://www.mgmotor.at/) does not offer IM5; DE list price is already in inventory."
+    },
+    {
+      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
+      "make": "OMODA",
+      "model": "5 EV",
+      "variant": "Exclusive 61 kWh",
+      "fields": {
+        "electric_continuous_power_kw": 67,
+        "at_own_weight_kg": 1710
+      },
+      "raw_eu_curb_weight_kg": 1785,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/omoda/5-ev/1generation/333027/",
+      "audit_note": "ADAC exact trim page (Omoda 5 EV Exclusive, 155 kW peak, ab 04/26): Nennleistung in kW 67; Leergewicht (EU) 1785 kg -> 1785 - 75 = 1710 kg. No official AT gross Listenpreis staged: OMODA Austria currently lists OMODA 5 Hybrid, OMODA 9 and JAECOO models, not OMODA 5 EV (https://omodajaecoo.at/); DE list price is already in inventory."
+    },
+    {
+      "config_id": "jaecoo.5.bev.bev",
+      "make": "JAECOO",
+      "model": "5",
+      "variant": "BEV",
+      "fields": {
+        "at_eur_price": 32990,
+        "electric_continuous_power_kw": 67,
+        "at_own_weight_kg": 1710
+      },
+      "raw_eu_curb_weight_kg": 1785,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5/1generation/351799/",
+      "audit_note": "ADAC exact trim page (Jaecoo 5 EV Exclusive, 155 kW peak, ab 07/26; gross 2185 kg and WLTP 16,5 match this config's exclusive top trim): Nennleistung in kW 67; Leergewicht (EU) 1785 kg -> 1785 - 75 = 1710 kg. Official OMODA | JAECOO Austria price page (https://omodajaecoo.at/modell/jaecoo5): JAECOO 5 EV Comfort 30.990 EUR and Premium 32.990 EUR gross; Premium is the AT top trim equivalent to DE Exclusive (existing DE 35.400 EUR), so AT gross Listenpreis 32.990 EUR (delivery 240 EUR excluded; promo bonuses excluded)."
+    },
+    {
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1870
+      },
+      "raw_eu_curb_weight_kg": 1945,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/l03/1generation/351804/",
+      "audit_note": "ADAC exact trim page (XPeng L03 Standard Range, 163 kW peak, ab 11/26): Nennleistung in kW 70; Leergewicht (EU) 1945 kg -> 1945 - 75 = 1870 kg."
+    },
+    {
+      "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev",
+      "make": "MINI",
+      "model": "Countryman Electric (U25): Countryman E / Countryman SE ALL4",
+      "variant": "Standard",
+      "fields": {
+        "wltp_consumption_kwh_100km": 14.8,
+        "de_eur_price": 37100
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348788/",
+      "audit_note": "Combined E/SE ALL4 row: R-INT-082 held SE ALL4 DE prices because the existing AT price (39.900 EUR) is Countryman E, so base Countryman E values are staged. ADAC exact base trim page (MINI Countryman E Essential Trim, ab 01/26): Verbrauch kombiniert (WLTP) 14,8 kWh/100 km; Grundpreis DE 37.100 EUR."
+    }
+  ]
+}
