@@ -1,0 +1,188 @@
+{
+  "wave": "v15-wave9-opencode",
+  "status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "at_own_weight_kg": 1772
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,847 kg -> 1,772 kg.",
+      "raw_eu_curb_weight_kg": 1847
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range)",
+      "fields": {
+        "gross_vehicle_weight_kg": 2425,
+        "de_eur_price": 46990
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/348257/",
+      "audit_note": "ADAC exact trim: GVW 2,425 kg; DE Listenpreis 46,990 EUR."
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "at_own_weight_kg": 1772,
+        "gross_vehicle_weight_kg": 2199,
+        "de_eur_price": 36990
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,847 kg -> 1,772 kg, GVW 2,199 kg, DE Listenpreis 36,990 EUR.",
+      "raw_eu_curb_weight_kg": 1847
+    },
+    {
+      "config_id": "tesla.model-3.standard-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "electric_continuous_power_kw": 88,
+        "at_own_weight_kg": 1772,
+        "gross_vehicle_weight_kg": 2199,
+        "de_eur_price": 36990
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+      "audit_note": "ADAC exact trim: Dauerleistung 88 kW, Leergewicht (EU) 1,847 kg -> 1,772 kg, GVW 2,199 kg, DE Listenpreis 36,990 EUR.",
+      "raw_eu_curb_weight_kg": 1847
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-awd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range AWD",
+      "fields": {
+        "at_eur_price": 49990,
+        "de_eur_price": 49990,
+        "consumption_kwh_100km": 14.0,
+        "at_own_weight_kg": 1853,
+        "gross_vehicle_weight_kg": 2232
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329536/",
+      "audit_note": "ADAC exact trim: Verbrauch 14.0 kWh/100km, Leergewicht (EU) 1,928 kg -> 1,853 kg, GVW 2,232 kg, AT/DE Listenpreis 49,990 EUR.",
+      "raw_eu_curb_weight_kg": 1928
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "fields": {
+        "at_eur_price": 44990,
+        "de_eur_price": 44990,
+        "consumption_kwh_100km": 13.6,
+        "at_own_weight_kg": 1747,
+        "gross_vehicle_weight_kg": 2149
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347730/",
+      "audit_note": "ADAC exact trim: Verbrauch 13.6 kWh/100km, Leergewicht (EU) 1,822 kg -> 1,747 kg, GVW 2,149 kg, AT/DE Listenpreis 44,990 EUR.",
+      "raw_eu_curb_weight_kg": 1822
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "fields": {
+        "at_eur_price": 58490,
+        "de_eur_price": 58490,
+        "consumption_kwh_100km": 16.5,
+        "at_own_weight_kg": 1860,
+        "gross_vehicle_weight_kg": 2232
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/",
+      "audit_note": "ADAC exact trim: Verbrauch 16.5 kWh/100km, Leergewicht (EU) 1,935 kg -> 1,860 kg, GVW 2,232 kg, AT/DE Listenpreis 58,490 EUR.",
+      "raw_eu_curb_weight_kg": 1935
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "at_eur_price": 36990,
+        "de_eur_price": 36990,
+        "consumption_kwh_100km": 12.2,
+        "electric_continuous_power_kw": 88,
+        "at_own_weight_kg": 1772,
+        "gross_vehicle_weight_kg": 2149
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+      "audit_note": "ADAC exact trim: Verbrauch 12.2 kWh/100km, Dauerleistung 88 kW, Leergewicht (EU) 1,847 kg -> 1,772 kg, GVW 2,149 kg, AT/DE Listenpreis 36,990 EUR.",
+      "raw_eu_curb_weight_kg": 1847
+    },
+    {
+      "config_id": "skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 50 (52 kWh net, 125 kW max / 70 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "fields": {
+        "at_eur_price": 33900,
+        "de_eur_price": 33900,
+        "consumption_kwh_100km": 15.7,
+        "electric_continuous_power_kw": 70,
+        "gross_vehicle_weight_kg": 2427
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/",
+      "audit_note": "ADAC exact trim: Verbrauch 15.7 kWh/100km, Nennleistung 70 kW, GVW 2,427 kg, AT/DE Listenpreis 33,900 EUR."
+    },
+    {
+      "config_id": "skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev",
+      "make": "Skoda",
+      "model": "Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026)",
+      "variant": "Standard",
+      "fields": {
+        "at_eur_price": 43900,
+        "de_eur_price": 43900,
+        "consumption_kwh_100km": 15.2,
+        "electric_continuous_power_kw": 89,
+        "gross_vehicle_weight_kg": 2650
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337074/",
+      "audit_note": "ADAC exact trim: Verbrauch 15.2 kWh/100km, Nennleistung 89 kW, GVW 2,650 kg, AT/DE Listenpreis 43,900 EUR."
+    },
+    {
+      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
+      "make": "Alpine",
+      "model": "A290 (GT / GT Performance / GTS)",
+      "variant": "Standard",
+      "fields": {
+        "at_eur_price": 45000,
+        "de_eur_price": 45000,
+        "consumption_kwh_100km": 16.7,
+        "electric_continuous_power_kw": 78,
+        "at_own_weight_kg": 1479,
+        "gross_vehicle_weight_kg": 1950
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alpine/a290/1generation/335864/",
+      "audit_note": "ADAC exact trim: Verbrauch 16.7 kWh/100km, Nennleistung 78 kW, Leergewicht (EU) 1,554 kg -> 1,479 kg, GVW 1,950 kg, AT/DE Listenpreis 45,000 EUR.",
+      "raw_eu_curb_weight_kg": 1554
+    },
+    {
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "make": "KGM",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD",
+      "fields": {
+        "at_eur_price": 41990,
+        "de_eur_price": 41990,
+        "consumption_kwh_100km": 18.6,
+        "electric_continuous_power_kw": 66,
+        "at_own_weight_kg": 1840,
+        "gross_vehicle_weight_kg": 2410
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/torres-evx/1generation/339634/",
+      "audit_note": "ADAC exact trim: Verbrauch 18.6 kWh/100km, Nennleistung 66 kW, Leergewicht (EU) 1,915 kg -> 1,840 kg, GVW 2,410 kg, AT/DE Listenpreis 41,990 EUR.",
+      "raw_eu_curb_weight_kg": 1915
+    }
+  ]
+}
