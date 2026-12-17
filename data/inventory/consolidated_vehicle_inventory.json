@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4425,
-      "market_observations": 1196,
+      "spec_assertions": 4439,
+      "market_observations": 1200,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -25659,13 +25659,29 @@
           "source_ids": [
             "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-600.pdf",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF",
+          "note": "Fiat DE Preisliste: 600e ICON official gross Listenpreis 33,990 EUR.",
+          "source_ids": [
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
         }
       ],
       "provenance": [
         "148:NX-148-8",
         "NEXUS-334+335:fiat.600e.icon.at",
         "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -25697,7 +25713,8 @@
         "FIAT_AT_PDF_2026_12",
         "AT_UVP_PROMOTED",
         "P1_AT_GVW_STILL_NULL",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -25846,13 +25863,29 @@
           "source_ids": [
             "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-600.pdf",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF",
+          "note": "Fiat DE Preisliste: 600e POP official gross Listenpreis 31,990 EUR.",
+          "source_ids": [
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
         }
       ],
       "provenance": [
         "148:NX-148-7",
         "NEXUS-334+335:fiat.600e.pop.at",
         "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -25884,7 +25917,8 @@
         "FIAT_AT_PDF_2026_12",
         "AT_UVP_PROMOTED",
         "P1_AT_GVW_STILL_NULL",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -76634,7 +76668,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 560.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2123.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2719.0
       },
@@ -76644,7 +76678,8 @@
         "battery_gross_kwh": "285:skoda.elroq.gen1-2024.85x",
         "wltp_range_km": "285:skoda.elroq.gen1-2024.85x",
         "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -76682,6 +76717,12 @@
           "value": 2719.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2123.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -76731,7 +76772,8 @@
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
         "R-INT-055:SKODA_DE_202610",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -76746,11 +76788,12 @@
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
         "ROSETTA_R_INT_055",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -77400,7 +77443,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2737.0
       },
@@ -77409,7 +77452,8 @@
         "battery_usable_kwh": "285:skoda.elroq.gen1-2024.rs",
         "battery_gross_kwh": "285:skoda.elroq.gen1-2024.rs",
         "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -77441,6 +77485,12 @@
           "value": 2737.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -77502,7 +77552,8 @@
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
         "R-INT-055:SKODA_DE_202610",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77521,11 +77572,12 @@
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
         "ROSETTA_R_INT_055",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -77793,7 +77845,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": 475.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2056.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -77804,7 +77856,8 @@
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "measured_range_km": "curated:136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -77848,6 +77901,12 @@
           "value": 2650.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2056.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -77885,7 +77944,8 @@
         "curated:136:FIRST100-QWEN-A-SKODA-ELROQ-85-RW",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
         "R-INT-041:SKODA_AT_ELROQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77894,11 +77954,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -78943,7 +79004,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1989.0,
         "curb_weight_kg": 2064.0,
         "gross_vehicle_weight_kg": 2600.0
       },
@@ -78952,7 +79013,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79014,6 +79076,12 @@
           "value": 2600.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1989.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79053,7 +79121,8 @@
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-60-SUV-LFP",
         "NEXUS-334:skoda.enyaq.60-suv.bev:de_uvp",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79071,7 +79140,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79295,7 +79365,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": 2150.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -79304,7 +79374,8 @@
         "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79336,6 +79407,12 @@
           "value": 2650.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2075.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79374,7 +79451,8 @@
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "R17:skoda.de.pdf:skoda.enyaq.85-suv.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79396,7 +79474,8 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79430,7 +79509,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": 2150.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -79439,7 +79518,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79471,6 +79551,12 @@
           "value": 2650.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2075.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79509,7 +79595,8 @@
         "144:FIRST100-QWEN-A-SKODA-ENYAQ-85-SUV-NMC",
         "R17:skoda.de.pdf:skoda.enyaq.85-selection-suv.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79531,7 +79618,8 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79565,7 +79653,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": 2218.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -79575,7 +79663,8 @@
         "measured_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79613,6 +79702,12 @@
           "value": 77.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79651,7 +79746,8 @@
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "R17:skoda.de.pdf:skoda.enyaq.85x-suv.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79677,7 +79773,8 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79711,7 +79808,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": 2218.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -79721,7 +79818,8 @@
         "measured_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
-        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79759,6 +79857,12 @@
           "value": 77.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79797,7 +79901,8 @@
         "144:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SUV-AWD",
         "R17:skoda.de.pdf:skoda.enyaq.85x-selection-suv.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79823,7 +79928,8 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79857,7 +79963,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": 2155.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -79866,7 +79972,8 @@
         "electric_peak_power_kw": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
         "wltp_consumption_kwh_100km": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
         "curb_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
-        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        "gross_vehicle_weight_kg": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -79898,6 +80005,12 @@
           "value": 2650.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2080.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -79936,7 +80049,8 @@
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-85-COUPE-NMC",
         "R17:skoda.de.pdf:skoda.enyaq.coup-85.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -79958,7 +80072,8 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -79992,7 +80107,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2080.0,
         "curb_weight_kg": 2155.0,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -80001,7 +80116,8 @@
         "electric_peak_power_kw": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
-        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO"
+        "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -80033,6 +80149,12 @@
           "value": 2650.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2080.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -80071,7 +80193,8 @@
         "144:FIRST100-QWEN-A-SKODA-ENYAQ-COUPE-85-SELECTION-PROMO",
         "NEXUS-334:skoda.enyaq.coup-85-selection.bev:de_uvp",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -80089,7 +80212,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -80123,7 +80247,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 562.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2162.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -80134,7 +80258,8 @@
         "wltp_consumption_kwh_100km": "285:skoda.enyaq.facelift-2025.rs",
         "wltp_range_km": "285:skoda.enyaq.facelift-2025.rs",
         "gross_vehicle_weight_kg": "285:skoda.enyaq.facelift-2025.rs",
-        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -80178,6 +80303,12 @@
           "value": 77.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2162.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -80226,7 +80357,8 @@
         "285:skoda.enyaq.facelift-2025.rs",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -80240,11 +80372,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -80274,7 +80407,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2162.0,
         "curb_weight_kg": 2237.0,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -80283,7 +80416,8 @@
         "wltp_consumption_kwh_100km": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "curb_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "gross_vehicle_weight_kg": "144:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
-        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -80339,6 +80473,12 @@
           "value": 77.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2162.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -80378,7 +80518,8 @@
         "145:FIRST100-QWEN-A-SKODA-ENYAQ-RS-SUV-AWD",
         "NEXUS-334:skoda.enyaq.rs-suv.bev:de_uvp",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -80404,7 +80545,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -81629,7 +81771,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2143.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2750.0
       },
@@ -81637,7 +81779,8 @@
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW",
         "measured_consumption_kwh_100km": "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW",
         "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -81663,6 +81806,12 @@
           "value": 2750.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2143.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -81701,7 +81850,8 @@
         "138:FIRST100-QWEN-A-SKODA-ENYAQ-85X-SPORTLINE-RW",
         "R17:skoda.de.pdf:skoda.enyaq.85x-sportline.bev",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -81727,11 +81877,12 @@
         "SKODA_DE_PDF_2026_10",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_041"
+        "ROSETTA_R_INT_041",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 45,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -83131,7 +83282,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2075.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -83140,7 +83291,8 @@
         "battery_gross_kwh": "165:SKODA-AT-007",
         "wltp_consumption_kwh_100km": "165:SKODA-AT-007",
         "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        "gross_vehicle_weight_kg": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+        "at_own_weight_kg": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       },
       "spec_assertions": [
         {
@@ -83172,6 +83324,12 @@
           "value": 2650.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2075.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
         }
       ],
       "conflicts": [],
@@ -83209,7 +83367,8 @@
         "165:SKODA-AT-007",
         "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
         "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
-        "R-INT-055:SKODA_DE_202610"
+        "R-INT-055:SKODA_DE_202610",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -83218,11 +83377,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_030",
         "ROSETTA_R_INT_041",
-        "ROSETTA_R_INT_055"
+        "ROSETTA_R_INT_055",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -96027,12 +96187,28 @@
           "source_ids": [
             "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF",
+          "note": "Suzuki DE press release: e Vitara 61 kWh 2WD Comfort official gross Listenpreis 36,490 EUR.",
+          "source_ids": [
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
         }
       ],
       "provenance": [
         "159:NX-159-1",
         "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -96040,7 +96216,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_053",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -96143,12 +96320,28 @@
           "source_ids": [
             "R-INT-053:SUZUKI_AT_DE_EVITARA_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf",
+          "source_id": "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF",
+          "note": "Suzuki DE press release: e Vitara 61 kWh ALLGRIP-e Comfort official gross Listenpreis 39,490 EUR.",
+          "source_ids": [
+            "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
+          ]
         }
       ],
       "provenance": [
         "159:NX-159-2",
         "R-INT-053:SUZUKI_AT_DE_EVITARA_2026",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-089:V15_WAVE5_OPENCODE_OEM_PDF"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -96156,7 +96349,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_053",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_089"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
