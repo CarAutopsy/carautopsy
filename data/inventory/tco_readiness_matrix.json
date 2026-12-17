@@ -11,8 +11,8 @@
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 861,
     "TCO_READY_AT": 3,
-    "TCO_READY_AT_AND_DE": 226,
-    "TCO_READY_DE": 29
+    "TCO_READY_AT_AND_DE": 235,
+    "TCO_READY_DE": 20
   },
   "tco_ready_by_powertrain": {
     "BEV": 253,
@@ -25491,9 +25491,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25509,9 +25507,7 @@
       "de_ready": true,
       "scenario_verified": true,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25522,14 +25518,11 @@
       "variant": "RWD Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25562,9 +25555,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25598,9 +25589,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25629,14 +25618,11 @@
       "variant": "RWD Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25763,9 +25749,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25781,9 +25765,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25799,9 +25781,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -25831,14 +25811,11 @@
       "variant": "Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25910,14 +25887,11 @@
       "variant": "AWD Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25927,14 +25901,11 @@
       "variant": "RWD Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": true,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25944,14 +25915,11 @@
       "variant": "RWD Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25961,14 +25929,11 @@
       "variant": "Long Range (FWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25978,14 +25943,11 @@
       "variant": "Performance (AWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25995,14 +25957,11 @@
       "variant": "Standard Range (FWD)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {

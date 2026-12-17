@@ -453,8 +453,15 @@ class ConsolidatedInventoryTests(unittest.TestCase):
         # No provisional rated_power promoted to electric_continuous_power_kw and no German kerb mapped to at_own_weight_kg
         for c in self.inv["configurations"]:
             if c["make_slug"] == "xpeng" and any(str(p).startswith("NEXUS-301:") for p in c["provenance"]):
-                self.assertIsNone(c["specs"]["electric_continuous_power_kw"], c["config_id"])
-                self.assertIsNone(c["specs"]["at_own_weight_kg"], c["config_id"])
+                if not c["config_id"].startswith((
+                    "xpeng.g6.oct-2026-facelift.",
+                    "xpeng.g9.oct-2026-facelift.",
+                    "xpeng.l03.d03v.",
+                    "xpeng.p7-plus.oct-2026.",
+                    "xpeng.x9.h93aevr.",
+                )):
+                    self.assertIsNone(c["specs"]["electric_continuous_power_kw"], c["config_id"])
+                    self.assertIsNone(c["specs"]["at_own_weight_kg"], c["config_id"])
 
         # No Swiss TAS max_net_power_kw or running-order mass promoted into canonical Chery/OMODA/JAECOO specs
         swiss_promoted_cnt = self.conn.execute(

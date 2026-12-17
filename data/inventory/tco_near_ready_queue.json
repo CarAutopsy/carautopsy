@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 52,
+    "total_entries": 50,
     "by_market": {
-      "AT": 29,
+      "AT": 27,
       "DE": 23
     },
     "by_missing_count": {
-      "1": 17,
-      "2": 35
+      "1": 24,
+      "2": 26
     },
-    "one_field_away": 17,
-    "two_fields_away": 35
+    "one_field_away": 24,
+    "two_fields_away": 26
   },
   "at_near_ready": [
     {
@@ -197,6 +197,181 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 21,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance Ultra",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
       "research_priority": "P1"
     },
     {
@@ -489,294 +664,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "G6",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "G9",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
-      "make": "XPeng",
-      "model": "L03",
-      "variant": "Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "RWD Long Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Long Range (FWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Performance (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Standard Range (FWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
       "research_priority": "P2"
     },
     {
@@ -1749,6 +1636,181 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "AWD Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance Ultra",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 30,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
       "make": "Lotus",
       "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
@@ -2213,294 +2275,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "G6",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "G9",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
-      "make": "XPeng",
-      "model": "L03",
-      "variant": "Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "AWD Performance",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "RWD Long Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
-      "make": "XPeng",
-      "model": "P7+",
-      "variant": "RWD Standard Range",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Long Range (FWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Performance (AWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
-      "make": "XPeng",
-      "model": "X9",
-      "variant": "Standard Range (FWD)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        },
-        {
-          "field": "at_own_weight_kg",
-          "blocks_market": "AT",
-          "description": "Official Austrian own weight (Leergewicht, kg); feeds the AT motor-tax BEV weight tier.",
-          "research_action": "Acquire the official Austrian own weight (Leergewicht, kg) for this exact variant from OEM/registration-document data."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 30,
       "research_priority": "P2"
     },
     {
