@@ -1,0 +1,224 @@
+{
+  "batch_id": "v15-wave4-freebuff",
+  "generated_at": "2026-12-17T07:00:00+01:00",
+  "base_sha": "c7da981d",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E (AT 46.8 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/349399",
+      "audit_note": "ADAC exact trim page: 30-min Nennleistung 52 kW for the 46.8 kWh Gen-E."
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Premium (AT 46.8 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/349400",
+      "audit_note": "ADAC exact trim page: 30-min Nennleistung 52 kW for the 46.8 kWh Gen-E Premium."
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E Premium (DE 43 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/337838/",
+      "audit_note": "ADAC exact trim page (Gen-E Premium 43 kWh, 01/25-02/26): 30-min Nennleistung 52 kW."
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "Black Edition (AT 46.8 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/351981",
+      "audit_note": "ADAC exact trim page: 30-min Nennleistung 52 kW for the 46.8 kWh Black Edition."
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "make": "Ford",
+      "model": "Puma Gen-E",
+      "variant": "BlueCruise Edition (AT 46.8 kWh)",
+      "fields": {
+        "electric_continuous_power_kw": 52
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/349401",
+      "audit_note": "ADAC exact trim page: 30-min Nennleistung 52 kW for the 46.8 kWh BlueCruise Edition."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
+      "fields": {
+        "at_own_weight_kg": 1962
+      },
+      "raw_eu_curb_weight_kg": 2037,
+      "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY27.75_zur_Preisliste_vom_20.11.2026s.pdf",
+      "audit_note": "Ford DE MY27.75 Technische Daten (Preisliste 20.11.2026): EG-Leergewicht 2037 kg; 2037 - 75 = 1962 kg. Older ADAC page 348693 lists 2009 kg; config is MY27.75, so the OEM PDF is authoritative."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "fields": {
+        "at_own_weight_kg": 1921
+      },
+      "raw_eu_curb_weight_kg": 1996,
+      "source_url": "https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY27.75_zur_Preisliste_vom_20.11.2026s.pdf",
+      "audit_note": "Ford DE MY27.75 Technische Daten (Preisliste 20.11.2026): EG-Leergewicht 1996 kg; 1996 - 75 = 1921 kg. ADAC page 348692 also lists 1996 kg."
+    },
+    {
+      "config_id": "renault.4-e-tech.evolution.fwd.bev",
+      "make": "Renault",
+      "model": "4 E-Tech",
+      "variant": "Evolution",
+      "fields": {
+        "electric_continuous_power_kw": 78
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/337173/",
+      "audit_note": "ADAC exact trim page (120 Urban Range Evolution, 40 kWh, 90 kW peak): 30-min Nennleistung 78 kW."
+    },
+    {
+      "config_id": "renault.4-e-tech.iconic.fwd.bev",
+      "make": "Renault",
+      "model": "4 E-Tech",
+      "variant": "Iconic",
+      "fields": {
+        "electric_continuous_power_kw": 78
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/337177/",
+      "audit_note": "ADAC exact trim page (150 Iconic, 52 kWh, 110 kW peak): 30-min Nennleistung 78 kW."
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 4 E-Tech",
+      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "fields": {
+        "electric_continuous_power_kw": 78
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/337173/",
+      "audit_note": "ADAC exact trim page (120 Urban Range Evolution, 40 kWh, 90 kW peak): 30-min Nennleistung 78 kW."
+    },
+    {
+      "config_id": "smart.1.pure.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pure",
+      "fields": {
+        "at_own_weight_kg": 1705
+      },
+      "raw_eu_curb_weight_kg": 1780,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/336172/",
+      "audit_note": "ADAC exact trim page: Leergewicht (EU) 1780 kg; 1780 - 75 = 1705 kg. smart AT specifications also list 1780 kg."
+    },
+    {
+      "config_id": "smart.1.pro.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pro+",
+      "fields": {
+        "at_eur_price": 45700
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.merbag.at/de/personenwagen/news/smart-herbstaktion",
+      "audit_note": "Official smart Austria partner Merbag price table (Stand 10/2026): smart #1 Pro+ Listenpreis 45.700 EUR brutto inkl. MwSt. Cross-check: official smart AT stock page lists Pro+ Black Collection at 46.300 EUR exkl. Rabatte, and smart AT newsroom states Black Collection is +600 EUR over Pro+, confirming 45.700 EUR. No promo bonus deducted."
+    },
+    {
+      "config_id": "smart.5.brabus.awd.my2026.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "BRABUS",
+      "fields": {
+        "at_own_weight_kg": 2303
+      },
+      "raw_eu_curb_weight_kg": 2378,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897",
+      "audit_note": "ADAC exact trim page: Leergewicht (EU) 2378 kg; 2378 - 75 = 2303 kg."
+    },
+    {
+      "config_id": "smart.5.pro.rwd.my2026.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "fields": {
+        "at_own_weight_kg": 2125
+      },
+      "raw_eu_curb_weight_kg": 2200,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+      "audit_note": "ADAC exact trim page: Leergewicht (EU) 2200 kg; 2200 - 75 = 2125 kg."
+    },
+    {
+      "config_id": "volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pure 58 kWh KR (140 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350813",
+      "audit_note": "ADAC exact trim page (Pure 58 kWh KR, 140 kW peak): 30-min Nennleistung 70 kW."
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-trend.rwd.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo Trend",
+      "fields": {
+        "at_own_weight_kg": 1810
+      },
+      "raw_eu_curb_weight_kg": 1885,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id3/1generation-facelift-2/350739",
+      "audit_note": "ADAC exact trim page (ID.3 Neo Trend): Leergewicht (EU) 1885 kg; 1885 - 75 = 1810 kg."
+    },
+    {
+      "config_id": "volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "Trend 37 kWh",
+      "fields": {
+        "at_own_weight_kg": 1494
+      },
+      "raw_eu_curb_weight_kg": 1569,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350931",
+      "audit_note": "ADAC exact trim page (Trend 37 kWh): Leergewicht (EU) 1569 kg; 1569 - 75 = 1494 kg."
+    },
+    {
+      "config_id": "volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "GTI",
+      "fields": {
+        "at_own_weight_kg": 1545
+      },
+      "raw_eu_curb_weight_kg": 1620,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/351128",
+      "audit_note": "ADAC exact trim page (ID. Polo GTI): Leergewicht (EU) 1620 kg; 1620 - 75 = 1545 kg."
+    }
+  ]
+}
