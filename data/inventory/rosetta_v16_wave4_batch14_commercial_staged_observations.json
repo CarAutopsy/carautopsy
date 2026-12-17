@@ -1,0 +1,57 @@
+{
+  "batch_id": "v16-wave4-batch14-commercial",
+  "generated_at": "2026-12-17T09:35:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v16.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross German list price (Listenpreis inkl. MwSt, before incentives)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "alpine",
+      "model": "A290 (GT / GT Performance / GTS)",
+      "variant": "GT (base, ab 12/24)",
+      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
+      "fields": {
+        "de_eur_price": 39000,
+        "wltp_consumption_kwh_100km": 15.9,
+        "at_own_weight_kg": 1479,
+        "gross_vehicle_weight_kg": 1950
+      },
+      "raw_eu_curb_weight_kg": 1554,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alpine/a290/1generation/335861/",
+      "audit_note": "ADAC Alpine A290 GT (ab 12/24): DE €39,000 (GT Performance €42,200, GTS €44,700); WLTP 15.9 kWh/100 km (GT Perf 16.6, GTS 16.5); EU 1,554 kg -> 1,479 kg AT own weight; GVW 1,950 kg. Promotes to TCO_READY_DE."
+    },
+    {
+      "make": "kgm",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD (Core base)",
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "fields": {
+        "de_eur_price": 41990,
+        "wltp_consumption_kwh_100km": 18.6,
+        "at_own_weight_kg": 1840,
+        "electric_continuous_power_kw": 66
+      },
+      "raw_eu_curb_weight_kg": 1915,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/torres/1generation/339634/",
+      "audit_note": "ADAC KGM Torres EVX 73.4 kWh Core (04/25 - 05/26): DE €41,990 (Bliss €44,990, Lux €48,990); WLTP 18.6 kWh/100 km; EU 1,915 kg -> 1,840 kg AT own weight; Nennleistung 66 kW. Promotes to TCO_READY_DE."
+    },
+    {
+      "make": "lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD (Sport)",
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "fields": {
+        "de_eur_price": 145990,
+        "wltp_consumption_kwh_100km": 22.4,
+        "at_own_weight_kg": 2575
+      },
+      "raw_eu_curb_weight_kg": 2650,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lotus/emeya/1generation/339646/",
+      "audit_note": "ADAC Lotus Emeya 900 Sport (ab 04/25): DE €145,990 (Sport Carbon €160,990); WLTP 22.4 kWh/100 km; EU 2,650 kg -> 2,575 kg AT own weight. Promotes to TCO_READY_DE."
+    }
+  ]
+}
