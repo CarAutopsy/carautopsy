@@ -2411,7 +2411,7 @@
         "at_own_weight_kg": 1479,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1950,
-        "consumption_kwh_100km": 16.7
+        "consumption_kwh_100km": 15.9
       },
       "spec_provenance": {
         "battery_usable_kwh": "219:G24-ALP-001"
@@ -2460,7 +2460,10 @@
       "identifiers": [],
       "prices": {
         "at_eur_price": 45000,
-        "de_eur_price": 45000
+        "de_eur_price": 45000,
+        "DE": {
+          "eur_price": 39000
+        }
       }
     },
     {
@@ -42386,7 +42389,10 @@
       "identifiers": [],
       "prices": {
         "at_eur_price": 41990,
-        "de_eur_price": 41990
+        "de_eur_price": 41990,
+        "DE": {
+          "eur_price": 41990
+        }
       }
     },
     {
@@ -47033,7 +47039,8 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2575,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3100
+        "gross_vehicle_weight_kg": 3100,
+        "consumption_kwh_100km": 22.4
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "221:NX-221-2"
@@ -47062,7 +47069,10 @@
       "identifiers": [],
       "prices": {
         "at_eur_price": 147190,
-        "de_eur_price": 145990
+        "de_eur_price": 145990,
+        "DE": {
+          "eur_price": 145990
+        }
       }
     },
     {
