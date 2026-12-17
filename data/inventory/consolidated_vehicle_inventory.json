@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4502,
-      "market_observations": 1214,
+      "spec_assertions": 4534,
+      "market_observations": 1224,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -10515,7 +10515,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10527,13 +10527,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 632.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2085.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2625.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:G22-BMW-001",
-        "wltp_range_km": "215:G22-BMW-001"
+        "wltp_range_km": "215:G22-BMW-001",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -10547,6 +10550,24 @@
           "value": 632.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:G22-BMW-001"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 110.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2085.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2625.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -10593,18 +10614,20 @@
       ],
       "provenance": [
         "215:G22-BMW-001",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -10622,7 +10645,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 170.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10634,13 +10657,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 609.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2165.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2705.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "215:G22-BMW-002",
-        "wltp_range_km": "215:G22-BMW-002"
+        "wltp_range_km": "215:G22-BMW-002",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -10654,6 +10680,24 @@
           "value": 609.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:G22-BMW-002"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 170.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2165.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2705.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -10700,18 +10744,20 @@
       ],
       "provenance": [
         "215:G22-BMW-002",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -10729,7 +10775,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 170.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -10741,15 +10787,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 790.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2285.0,
         "curb_weight_kg": 2360.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2825.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "215:G22-BMW-003",
         "curb_weight_kg": "215:G22-BMW-003",
         "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611",
-        "wltp_range_km": "R-INT-035:BMW_AT_DE_202611"
+        "wltp_range_km": "R-INT-035:BMW_AT_DE_202611",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -10775,6 +10824,24 @@
           "value": 790.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-035:BMW_AT_DE_202611"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 170.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2285.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2825.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -10821,18 +10888,20 @@
       ],
       "provenance": [
         "215:G22-BMW-003",
-        "R-INT-035:BMW_AT_DE_202611"
+        "R-INT-035:BMW_AT_DE_202611",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_035"
+        "ROSETTA_R_INT_035",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -27446,14 +27515,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1480.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1950.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83",
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83",
-        "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83"
+        "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -27473,21 +27544,67 @@
           "value": 16.8,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1480.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1950.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 1,555 kg -> 1,480 kg, GVW 1,950 kg, AT/DE Listenpreis 28,990 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 1,555 kg -> 1,480 kg, GVW 1,950 kg, AT/DE Listenpreis 28,990 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        }
+      ],
       "provenance": [
-        "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83"
+        "135:FIRST100-QWEN-B-FIAT-PANDA-ELETTRICA-83",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_093"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -45434,7 +45551,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -45446,15 +45563,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 401.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1700.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2138.0
       },
       "spec_provenance": {
         "electric_peak_power_kw": "197:G13-LS-001",
         "battery_unspecified_kwh": "197:G13-LS-001",
         "wltp_consumption_kwh_100km": "197:G13-LS-001",
-        "wltp_range_km": "197:G13-LS-001"
+        "wltp_range_km": "197:G13-LS-001",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -45480,6 +45600,24 @@
           "value": 401.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "197:G13-LS-001"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1700.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2138.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -45508,22 +45646,39 @@
           "source_ids": [
             "R-INT-037:LEAPMOTOR_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b05/1generation/350926/",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Nennleistung 70 kW, Leergewicht (EU) 1,775 kg -> 1,700 kg, GVW 2,138 kg, DE Listenpreis 27,900 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "197:G13-LS-001",
-        "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_037"
+        "ROSETTA_R_INT_037",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -45987,7 +46142,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 80.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -45999,13 +46154,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1980.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2460.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-12",
-        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -46019,6 +46177,24 @@
           "value": 18.3,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 80.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1980.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2460.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -46054,18 +46230,20 @@
       ],
       "provenance": [
         "195:NX-195-12",
-        "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_037"
+        "ROSETTA_R_INT_037",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -46083,7 +46261,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 102.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -46095,13 +46273,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2055.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2530.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-13",
-        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -46115,6 +46296,24 @@
           "value": 18.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 102.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2055.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2530.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -46150,18 +46349,20 @@
       ],
       "provenance": [
         "195:NX-195-13",
-        "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_037"
+        "ROSETTA_R_INT_037",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -47561,7 +47762,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 118.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47573,9 +47774,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 405.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1445.0,
         "curb_weight_kg": 1520.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1970.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "195:NX-195-4",
@@ -47583,7 +47784,10 @@
         "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
         "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
         "electric_peak_power_kw": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
-        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -47663,6 +47867,24 @@
           "value": 11.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1445.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1970.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -47699,7 +47921,8 @@
       "provenance": [
         "195:NX-195-4",
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MG4URBAN_LUX",
-        "R-INT-048:MG_AT_DE_CONFIGURATOR_202612"
+        "R-INT-048:MG_AT_DE_CONFIGURATOR_202612",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -47713,11 +47936,12 @@
       ],
       "evidence_flags": [
         "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
-        "ROSETTA_R_INT_048"
+        "ROSETTA_R_INT_048",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 90,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -57695,13 +57919,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1505.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1995.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "catalog:eea-2887803-nissan-nissan.json",
-        "wltp_consumption_kwh_100km": "catalog:eea-2887803-nissan-nissan.json"
+        "wltp_consumption_kwh_100km": "catalog:eea-2887803-nissan-nissan.json",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -57811,6 +58037,18 @@
           "value": 20.6,
           "source_kind": "Canonical catalogue",
           "source_id": "catalog:eea-2888956-nissan-nissan.json"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1505.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1995.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -57828,6 +58066,21 @@
           "source_ids": [
             "R-INT-052:NISSAN_AT_DE_2026"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 35900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze1/297954/",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 1,580 kg -> 1,505 kg, GVW 1,995 kg, AT Listenpreis 35,900 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
@@ -57840,18 +58093,20 @@
         "catalog:eea-2888954-nissan-nissan.json",
         "catalog:eea-2888955-nissan-nissan.json",
         "catalog:eea-2888956-nissan-nissan.json",
-        "R-INT-052:NISSAN_AT_DE_2026"
+        "R-INT-052:NISSAN_AT_DE_2026",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "Canonical catalogue"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_052"
+        "ROSETTA_R_INT_052",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "canonical",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 60,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -65049,7 +65304,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 62.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -65061,14 +65316,16 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1455.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
         "measured_consumption_kwh_100km": "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
-        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612"
+        "gross_vehicle_weight_kg": "R-INT-039:PEUGEOT_AT_DE_202612",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -65100,25 +65357,70 @@
           "value": 1910.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-039:PEUGEOT_AT_DE_202612"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 62.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1455.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 41175.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/339947",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Nennleistung 62 kW, Leergewicht (EU) 1,530 kg -> 1,455 kg, AT/DE Listenpreis 41,175 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 41175.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/339947",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Nennleistung 62 kW, Leergewicht (EU) 1,530 kg -> 1,455 kg, AT/DE Listenpreis 41,175 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        }
+      ],
       "provenance": [
         "curated:136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
         "136:FIRST100-QWEN-B-PEUGEOT-208-E156-GT-RW",
-        "R-INT-039:PEUGEOT_AT_DE_202612"
+        "R-INT-039:PEUGEOT_AT_DE_202612",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_039"
+        "ROSETTA_R_INT_039",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -67942,13 +68244,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2241.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2940.0
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-5008-E230-LR-GTEXCL-RW",
-        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-5008-E230-LR-GTEXCL-RW"
+        "measured_consumption_kwh_100km": "138:FIRST100-QWEN-B-PEUGEOT-5008-E230-LR-GTEXCL-RW",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "gross_vehicle_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -67962,6 +68266,18 @@
           "value": 21.5,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "138:FIRST100-QWEN-B-PEUGEOT-5008-E230-LR-GTEXCL-RW"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2241.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2940.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -67979,22 +68295,39 @@
           "source_ids": [
             "R-INT-080:RENAULT_PEUGEOT_ADAC"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63820.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/5008/3generation/346271",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 2,316 kg -> 2,241 kg, GVW 2,940 kg, AT Listenpreis 63,820 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "138:FIRST100-QWEN-B-PEUGEOT-5008-E230-LR-GTEXCL-RW",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -116127,7 +116460,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 400.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1825.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2370.0
       },
@@ -116136,7 +116469,8 @@
         "wltp_consumption_kwh_100km": "195:NX-195-20",
         "wltp_range_km": "195:NX-195-20",
         "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "electric_continuous_power_kw": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "electric_continuous_power_kw": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -116168,14 +116502,52 @@
           "value": 116.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1825.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 54000.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/326265/",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 1,900 kg -> 1,825 kg; AT Listenpreis 54,000 EUR, DE Listenpreis 53,490 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 53490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/326265/",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Leergewicht (EU) 1,900 kg -> 1,825 kg; AT Listenpreis 54,000 EUR, DE Listenpreis 53,490 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
+        }
+      ],
       "provenance": [
         "195:NX-195-20",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -116183,11 +116555,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116205,7 +116578,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 75.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116217,7 +116590,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1725.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2270.0
       },
@@ -116225,7 +116598,9 @@
         "battery_unspecified_kwh": "195:NX-195-19",
         "wltp_consumption_kwh_100km": "195:NX-195-19",
         "wltp_range_km": "195:NX-195-19",
-        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "electric_continuous_power_kw": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -116251,6 +116626,18 @@
           "value": 2270.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 75.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1725.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -116268,12 +116655,28 @@
           "source_ids": [
             "R-INT-059:SMART_DE_LIST_PRICES"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 48700.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/324276/",
+          "source_id": "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Nennleistung 75 kW, Leergewicht (EU) 1,800 kg -> 1,725 kg, AT Listenpreis 48,700 EUR.",
+          "source_ids": [
+            "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "195:NX-195-19",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-093:V15_WAVE7_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -116281,11 +116684,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_093"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
