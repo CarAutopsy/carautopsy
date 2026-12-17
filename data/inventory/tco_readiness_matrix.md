@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT_AND_DE': 194, 'TCO_READY_DE': 31}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 220, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 882, 'TCO_READY_AT_AND_DE': 207, 'TCO_READY_DE': 30}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 232, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -36,6 +36,9 @@ Total configurations evaluated: **1316**
 | `bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-3.ev-design.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -46,6 +49,3 @@ Total configurations evaluated: **1316**
 | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
