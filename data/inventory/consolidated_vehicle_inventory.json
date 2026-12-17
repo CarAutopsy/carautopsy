@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4454,
-      "market_observations": 1205,
+      "spec_assertions": 4473,
+      "market_observations": 1207,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -6364,7 +6364,7 @@
       "drivetrain": "Allrad (quattro)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 163.0,
         "electric_peak_power_kw": 370.0,
         "system_power_kw": 370.0,
         "combustion_power_kw": null,
@@ -6382,7 +6382,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -6396,6 +6397,12 @@
           "value": 370.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 163.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -6413,13 +6420,29 @@
           "source_ids": [
             "R-INT-036:AUDI_AT_DE_PREISLISTE_2026"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 110348.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/e-tron-gt/fw-facelift/340318",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+          "note": "ADAC exact trim: Nennleistung 163 kW; Audi AT Preisliste: gross Listenpreis 110,348 EUR.",
+          "source_ids": [
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b013_20261204.json:etron-gt-at-bev-503-quattro",
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6429,11 +6452,12 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -12089,7 +12113,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -12107,7 +12131,8 @@
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "NEXUS-333:byd.seal.comfort",
-        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026"
+        "wltp_consumption_kwh_100km": "R-INT-057:BYD_KIA_DE_2026",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -12133,6 +12158,12 @@
           "value": 16.6,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-057:BYD_KIA_DE_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -12150,12 +12181,28 @@
           "source_ids": [
             "NEXUS-333:byd.seal.de.comfort"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 50990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+          "note": "BYD AT Preisliste MY26: Seal Comfort/Design RWD 82.5 kWh Nennleistung 70 kW, gross Listenpreis 50,990 EUR.",
+          "source_ids": [
+            "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-333:byd.seal.comfort",
         "R-INT-057:BYD_KIA_DE_2026",
-        "R-INT-078:BYD_TESLA_ADAC"
+        "R-INT-078:BYD_TESLA_ADAC",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -12171,11 +12218,12 @@
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_057",
-        "ROSETTA_R_INT_078"
+        "ROSETTA_R_INT_078",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 45,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -71654,7 +71702,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 90.0,
         "system_power_kw": 90.0,
         "combustion_power_kw": null,
@@ -71666,7 +71714,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 317.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1372.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -71676,7 +71724,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:renault.r5.evo120.my26.gvw"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:renault.r5.evo120.my26.gvw",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -71738,6 +71788,18 @@
           "value": 1447.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:renault.r5.evo120.my26.gvw"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1372.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -71787,7 +71849,8 @@
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-de-evolution-electric-120",
         "NEXUS-334+335:renault.r5.evo120.my26.gvw",
         "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
-        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -71804,11 +71867,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "P2_DE_GVW_PROMOTED",
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -73244,7 +73308,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -73256,7 +73320,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 642.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1852.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2340.0
       },
@@ -73266,7 +73330,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -73304,6 +73370,18 @@
           "value": 2340.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1852.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -73352,7 +73430,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-iconic-electric-220-long-range",
         "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -73360,11 +73439,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -73382,7 +73462,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -73394,7 +73474,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 460.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1841.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2345.0
       },
@@ -73405,7 +73485,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -73449,6 +73531,18 @@
           "value": 2345.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1841.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -73497,18 +73591,20 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-comfort",
         "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
-        "R-INT-032:RENAULT_DE_BASE_UPE_2026"
+        "R-INT-032:RENAULT_DE_BASE_UPE_2026",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -73526,7 +73622,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -73538,7 +73634,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 642.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1852.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2340.0
       },
@@ -73548,7 +73644,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -73586,6 +73684,18 @@
           "value": 2340.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1852.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -73634,7 +73744,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-techno-electric-220-long-range",
         "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -73642,11 +73753,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -96520,7 +96632,7 @@
       "drivetrain": "AWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 153.0,
         "electric_peak_power_kw": 366.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -96532,7 +96644,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 629.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1853.0,
         "curb_weight_kg": 1928.0,
         "gross_vehicle_weight_kg": 2232.0
       },
@@ -96543,7 +96655,9 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-3.highland.long-range-awd",
         "wltp_range_km": "281:tesla.model-3.highland.long-range-awd",
         "curb_weight_kg": "281:tesla.model-3.highland.long-range-awd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-awd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.long-range-awd",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -96593,6 +96707,18 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 153.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1853.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -96626,7 +96752,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.long-range-awd",
-        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.long-range-awd.my2023.bev:de_uvp",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -96642,7 +96769,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -96937,7 +97065,7 @@
       "drivetrain": "AWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 190.0,
         "electric_peak_power_kw": 338.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -96949,7 +97077,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 528.0,
         "measured_range_km": 450.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1860.0,
         "curb_weight_kg": 1935.0,
         "gross_vehicle_weight_kg": 2232.0
       },
@@ -96962,7 +97090,9 @@
         "wltp_range_km": "281:tesla.model-3.highland.performance",
         "measured_range_km": "281:tesla.model-3.highland.performance",
         "curb_weight_kg": "281:tesla.model-3.highland.performance",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.performance"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.performance",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -97024,6 +97154,18 @@
           "value": 980.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 190.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1860.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -97057,7 +97199,8 @@
       ],
       "provenance": [
         "281:tesla.model-3.highland.performance",
-        "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp"
+        "NEXUS-334:tesla.model-3.highland.performance.awd.my2024.bev:de_uvp",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -97073,7 +97216,8 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_DE_UVP",
-        "DE_UVP_PROMOTED"
+        "DE_UVP_PROMOTED",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -97317,7 +97461,7 @@
       "drivetrain": "RWD",
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 88.0,
         "electric_peak_power_kw": 208.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -97342,7 +97486,8 @@
         "wltp_range_km": "281:tesla.model-3.highland.standard-rwd",
         "measured_range_km": "281:tesla.model-3.highland.standard-rwd",
         "curb_weight_kg": "281:tesla.model-3.highland.standard-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.standard-rwd"
+        "gross_vehicle_weight_kg": "281:tesla.model-3.highland.standard-rwd",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -97410,6 +97555,12 @@
           "value": 88.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:tesla.m3.std.at"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 88.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -97440,7 +97591,8 @@
       "provenance": [
         "281:tesla.model-3.highland.standard-rwd",
         "281:tesla.model-3.highland.standard-rwd:m1",
-        "NEXUS-334+335:tesla.m3.std.at"
+        "NEXUS-334+335:tesla.m3.std.at",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -97455,7 +97607,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_EIGENGEWICHT_NOT_PUBLIC"
+        "P1_AT_EIGENGEWICHT_NOT_PUBLIC",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -116388,7 +116541,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 85.0,
         "electric_peak_power_kw": 267.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116400,7 +116553,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 590.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2185.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2760.0
       },
@@ -116409,7 +116562,9 @@
         "battery_unspecified_kwh": "197:G13-LS-007",
         "wltp_consumption_kwh_100km": "197:G13-LS-007",
         "wltp_range_km": "197:G13-LS-007",
-        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -116441,6 +116596,18 @@
           "value": 2760.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 85.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2185.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -116474,7 +116641,8 @@
       "provenance": [
         "197:G13-LS-007",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -116482,11 +116650,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -116680,7 +116849,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 122.0,
         "electric_peak_power_kw": 432.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116692,7 +116861,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 540.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2270.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2845.0
       },
@@ -116701,7 +116870,9 @@
         "battery_unspecified_kwh": "197:G13-LS-008",
         "wltp_consumption_kwh_100km": "197:G13-LS-008",
         "wltp_range_km": "197:G13-LS-008",
-        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "electric_continuous_power_kw": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -116733,6 +116904,18 @@
           "value": 2845.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 122.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2270.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -116781,7 +116964,8 @@
         "197:G13-LS-008",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
         "R-INT-059:SMART_DE_LIST_PRICES",
-        "R-INT-062:BMW_SMART_AT_PRICES"
+        "R-INT-062:BMW_SMART_AT_PRICES",
+        "R-INT-091:V15_WAVE6_OPENCODE_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -116790,11 +116974,12 @@
       "evidence_flags": [
         "ROSETTA_R_INT_038",
         "ROSETTA_R_INT_059",
-        "ROSETTA_R_INT_062"
+        "ROSETTA_R_INT_062",
+        "ROSETTA_R_INT_091"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {

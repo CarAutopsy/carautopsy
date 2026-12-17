@@ -14,7 +14,7 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 4 | `AT` | PUBLIC_ONLY | Volkswagen ID.7 ID.7 Pro (AT) | €52,490 | €0.00 | €2,437.20 | €4,751.25 | €7,344.00 | €14,532.45 | €242.21 | `real_world` (`18.1`) | `AT@1.2.0-draft` |
 | 5 | `AT` | INTERNAL | Volkswagen ID.Buzz GTX 4MOTION KR (250 kW) (AT) | €75,902 | €0.00 | €3,507.60 | €4,961.25 | €7,344.00 | €15,812.85 | €263.55 | `wltp_combined` (`18.9`) | `AT@1.2.0-draft` |
 | 6 | `AT` | PUBLIC_ONLY | Volkswagen Polo ID. Life 155 kW (211 PS) 52 kWh (AT) | €33,790 | €0.00 | €781.80 | €3,491.25 | €7,344.00 | €11,617.05 | €193.62 | `wltp_combined` (`13.3`) | `AT@1.2.0-draft` |
-| 7 | `AT` | PUBLIC_ONLY | Tesla Model 3 Long Range RWD (AT) | €44,990 | €0.00 | €1,809.60 | €3,202.50 | €7,344.00 | €12,356.10 | €205.94 | `wltp_combined` (`12.2`) | `AT@1.2.0-draft` |
+| 7 | `AT` | PUBLIC_ONLY | Tesla Model 3 Long Range AWD (AT) | €49,990 | €0.00 | €3,611.40 | €3,570.00 | €7,344.00 | €14,525.40 | €242.09 | `wltp_combined` (`13.6`) | `AT@1.2.0-draft` |
 | 8 | `AT` | PUBLIC_ONLY | Tesla Model Y Standard Range RWD (AT) | €39,990 | €0.00 | €2,653.80 | €3,438.75 | €7,344.00 | €13,436.55 | €223.94 | `wltp_combined` (`13.1`) | `AT@1.2.0-draft` |
 | 9 | `AT` | PUBLIC_ONLY | Renault 4 E-Tech Evolution (AT) | €29,560 | €0.00 | €963.00 | €3,911.25 | €7,344.00 | €12,218.25 | €203.64 | `wltp_combined` (`14.9`) | `AT@1.2.0-draft` |
 | 10 | `AT` | INTERNAL | Renault Megane E-Tech Techno E-Tech elektrisch 220 (AT) | €38,490 | €0.00 | €1,134.60 | €4,121.25 | €7,344.00 | €12,599.85 | €210.00 | `wltp_combined` (`15.7`) | `AT@1.2.0-draft` |
