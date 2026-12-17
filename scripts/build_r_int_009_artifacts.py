@@ -119,6 +119,9 @@ HISTORICAL_GEN_KEYWORDS = ("pre-highland", "pre-juniper", "original", "facelift-
 
 
 def classify_inventory_segment(cfg: dict[str, Any]) -> str:
+    rv = str(cfg.get("research_visibility") or "")
+    if cfg.get("hidden_shell") or rv.startswith("ARCHIVED") or rv == "DE_ONLY_NOT_SOLD_IN_AT":
+        return "Non-European research"
     mk_slug = (cfg.get("make_slug") or "").lower()
     mos = cfg.get("market_observations") or []
     markets = {(m.get("market") or "").upper() for m in mos if m.get("market")}

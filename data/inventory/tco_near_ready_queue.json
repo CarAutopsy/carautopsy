@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 56,
+    "total_entries": 50,
     "by_market": {
-      "AT": 31,
-      "DE": 25
+      "AT": 27,
+      "DE": 23
     },
     "by_missing_count": {
-      "1": 28,
-      "2": 28
+      "1": 23,
+      "2": 27
     },
-    "one_field_away": 28,
-    "two_fields_away": 28
+    "one_field_away": 23,
+    "two_fields_away": 27
   },
   "at_near_ready": [
     {
@@ -122,81 +122,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Sound Edition (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mg.im5.100-kwh-premium.rwd.bev",
-      "make": "MG",
-      "model": "IM5",
-      "variant": "100 kWh Premium",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 21,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mg.im5.100-kwh-premium-awd.bev",
-      "make": "MG",
-      "model": "IM5",
-      "variant": "100 kWh Premium AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 21,
       "research_priority": "P1"
     },
     {
@@ -472,31 +397,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 51,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
-      "make": "OMODA",
-      "model": "5 EV",
-      "variant": "Exclusive 61 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -943,31 +843,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-3.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
       "make": "Tesla",
       "model": "Model Y",
@@ -1389,38 +1264,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {
@@ -1725,81 +1568,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev",
-      "make": "Ford",
-      "model": "Puma Gen-E",
-      "variant": "Gen-E Sound Edition (DE 43 kWh)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 15,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mg.im5.100-kwh-premium.rwd.bev",
-      "make": "MG",
-      "model": "IM5",
-      "variant": "100 kWh Premium",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 21,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "mg.im5.100-kwh-premium-awd.bev",
-      "make": "MG",
-      "model": "IM5",
-      "variant": "100 kWh Premium AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 21,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
       "make": "XPeng",
       "model": "G6",
@@ -2075,57 +1843,7 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
-      "make": "OMODA",
-      "model": "5 EV",
-      "variant": "Exclusive 61 kWh",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 900,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "tesla.model-3.highland.standard-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Standard Range RWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "TCO_READY_AT",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.standard-rwd.bev",
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Standard Range RWD",
@@ -2987,38 +2705,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 4,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
-      "make": "Peugeot",
-      "model": "208 / E-208",
-      "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 7,
       "research_priority": "P2"
     },
     {

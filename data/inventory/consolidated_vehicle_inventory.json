@@ -33412,7 +33412,12 @@
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-102",
+          "reason": "confirmed not sold in AT (DE-only commercial row)"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
@@ -33421,7 +33426,7 @@
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 85,
       "identifiers": []
     },
@@ -47338,6 +47343,10 @@
         {
           "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev",
           "reason": "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2640 kg; EU-Leergewicht 2210 kg (fahrfertig 2285 kg) staged; UVP EUR 53,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
+        },
+        {
+          "source_id": "R-INT-102",
+          "reason": "confirmed not sold in AT (DE-only commercial row)"
         }
       ],
       "evidence_flags": [
@@ -47352,7 +47361,7 @@
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 85,
       "identifiers": []
     },
@@ -47509,6 +47518,10 @@
         {
           "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev",
           "reason": "MG IM5 DE official Preise/Ausstattung PDF (Stand Juli 2026, SAIC Motor Deutschland): zulaessiges Gesamtgewicht 2730 kg; EU-Leergewicht 2298 kg (fahrfertig 2373 kg) staged; UVP EUR 58,990 corroborated (https://media.mgmotor.eu/260819_MG_IM5_Preise_Ausstattung_DE_DS.pdf)."
+        },
+        {
+          "source_id": "R-INT-102",
+          "reason": "confirmed not sold in AT (DE-only commercial row)"
         }
       ],
       "evidence_flags": [
@@ -47523,7 +47536,7 @@
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 85,
       "identifiers": []
     },
@@ -59568,6 +59581,10 @@
         {
           "source_id": "CARAUTOPSY-PR322:b005:omoda-5-ev",
           "reason": "DE 67 kW Dauernennleistung staged as DE candidate only (not AT statutory 30-min power); 61 kWh gross/net unspecified."
+        },
+        {
+          "source_id": "R-INT-102",
+          "reason": "confirmed not sold in AT (DE-only commercial row)"
         }
       ],
       "evidence_flags": [
@@ -59576,7 +59593,7 @@
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     },
@@ -66066,14 +66083,22 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-102",
+          "reason": "legacy observation whose price baseline is an ICE Turbo 100, not the BEV; not a commercial BEV row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_039"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "ARCHIVED_LEGACY",
       "completeness_score": 10,
-      "identifiers": []
+      "identifiers": [],
+      "hidden_shell": true,
+      "canonical_config_id": null,
+      "archived_reason": "legacy observation whose price baseline is an ICE Turbo 100, not the BEV; not a commercial BEV row"
     },
     {
       "config_id": "peugeot.208.208-ii-facelift-ab-11-2023.e-style-156-ps-115-kw-51-kwh.unknown",
@@ -69064,13 +69089,19 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-102",
+          "reason": "non-commercial live-page stub; no real trim/spec; archived"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "ARCHIVED_STUB",
       "completeness_score": 35,
       "identifiers": [],
-      "prices": {}
+      "prices": {},
+      "hidden_shell": true
     },
     {
       "config_id": "renault.4-e-tech.evolution.fwd.bev",
@@ -93732,14 +93763,19 @@
         {
           "source_id": "R-INT-055:SKODA_DE_202610",
           "reason": "Undated stub row (live page, undated); superseded by canonical Elroq RS / Enyaq RS rows."
+        },
+        {
+          "source_id": "R-INT-102",
+          "reason": "non-commercial live-page stub; no real trim/spec; archived"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "ARCHIVED_STUB",
       "completeness_score": 35,
       "identifiers": [],
-      "prices": {}
+      "prices": {},
+      "hidden_shell": true
     },
     {
       "config_id": "skoda.rapid.gen1-2016.1-2-tsi-66-kw.fwd.liftback.my2016.ice",
@@ -99113,15 +99149,23 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-102",
+          "reason": "unresolved-observation legacy row superseded by resolved tesla.model-3.highland.standard-rwd.bev"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "ARCHIVED_DUPLICATE",
       "completeness_score": 85,
       "identifiers": [],
       "prices": {
         "de_eur_price": 36990
-      }
+      },
+      "hidden_shell": true,
+      "canonical_config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "archived_reason": "unresolved-observation legacy row superseded by resolved tesla.model-3.highland.standard-rwd.bev"
     },
     {
       "config_id": "tesla.model-3.highland.long-range-awd.bev",
