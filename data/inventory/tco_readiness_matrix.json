@@ -11,8 +11,8 @@
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 894,
     "TCO_READY_AT": 4,
-    "TCO_READY_AT_AND_DE": 106,
-    "TCO_READY_DE": 115
+    "TCO_READY_AT_AND_DE": 116,
+    "TCO_READY_DE": 105
   },
   "tco_ready_by_powertrain": {
     "BEV": 220,
@@ -7116,13 +7116,11 @@
       "variant": "Premium Standard Range 58 kWh RWD (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -7180,13 +7178,11 @@
       "variant": "Style Standard Range 58 kWh RWD (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -24012,13 +24008,11 @@
       "variant": "GTI",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -24028,13 +24022,11 @@
       "variant": "Trend 37 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -24134,13 +24126,11 @@
       "variant": "ID.3 Neo Trend",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -24389,13 +24379,11 @@
       "variant": "Pure 58 kWh KR (140 kW)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -26487,13 +26475,11 @@
       "variant": "Pro+",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -26503,13 +26489,11 @@
       "variant": "Pure",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -26533,13 +26517,11 @@
       "variant": "BRABUS",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -26566,13 +26548,11 @@
       "variant": "Pro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {

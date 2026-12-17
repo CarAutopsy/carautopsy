@@ -1,8 +1,8 @@
-# All Missing BEV Fields — v15 (Post R-INT-086)
+# All Missing BEV Fields — v15 (Post R-INT-087)
 
-- **Generated:** 2026-12-17 (after R-INT-081..086)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=106`, `TCO_READY_AT=4`, `TCO_READY_DE=115`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 172
+- **Generated:** 2026-12-17 (after R-INT-081..087)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=116`, `TCO_READY_AT=4`, `TCO_READY_DE=105`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 162
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
@@ -17,8 +17,6 @@
 | Citroen | C5 Aircross | ë- Elektro 230 Long Range | `citroen.c5-aircross.elektro-230-long-range.bev` | at_own_weight_kg | — |
 | Fiat | 600e | 600 Elektro ICON | `fiat.600e.600-elektro-icon.bev` | — | de_eur_price |
 | Fiat | 600e | 600 Elektro POP | `fiat.600e.600-elektro-pop.bev` | — | de_eur_price |
-| Ford | Explorer EV | Premium Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
-| Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
 | Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
 | Kia | EV3 | (58,3 kWh) Air | `kia.ev3.58-3-kwh-air.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) Earth AWD (195 kW) | `kia.ev3.81-4-kwh-awd-earth.bev` | electric_continuous_power_kw | — |
@@ -52,20 +50,12 @@
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Suzuki | Vitara / e Vitara | e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.my2024.bev` | electric_continuous_power_kw | — |
-| Volkswagen | ID. Polo | GTI | `volkswagen.id-polo.gen1-2026.gti.fwd.my2026.bev` | at_own_weight_kg | — |
-| Volkswagen | ID. Polo | Trend 37 kWh | `volkswagen.id-polo.gen1-2026.trend-37-kwh.fwd.my2026.bev` | at_own_weight_kg | — |
 | Volkswagen | ID.3 | ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | at_eur_price | — |
-| Volkswagen | ID.3 | ID.3 Neo Trend | `volkswagen.id-3.id-3-neo-trend.rwd.bev` | at_own_weight_kg | — |
 | Volkswagen | ID.3 | Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | at_eur_price | — |
 | Volkswagen | ID.4 | ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | at_eur_price | — |
-| Volkswagen | ID.Buzz | Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | electric_continuous_power_kw | — |
 | Volkswagen | Polo | ID. Life 155 kW (211 PS) 52 kWh | `volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev` | at_own_weight_kg | — |
 | Volkswagen | Polo | ID. Life 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev` | at_own_weight_kg | — |
 | Volkswagen | Polo | ID. Trend 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev` | at_own_weight_kg | — |
-| smart | #1 | Pro+ | `smart.1.pro.bev` | at_eur_price | — |
-| smart | #1 | Pure | `smart.1.pure.bev` | at_own_weight_kg | — |
-| smart | #5 | BRABUS | `smart.5.brabus.awd.my2026.bev` | at_own_weight_kg | — |
-| smart | #5 | Pro | `smart.5.pro.rwd.my2026.bev` | at_own_weight_kg | — |
 | Audi | e-tron GT | Elektro 370 kW (503 PS) Automatik quattro | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | at_eur_price, electric_continuous_power_kw | — |
 | BMW | i7 | 50 xDrive 335 kW (455 PS) AT | `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | at_eur_price, electric_continuous_power_kw | — |
 | BMW | i7 | 60 xDrive 400 kW (544 PS) AT | `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | at_eur_price, electric_continuous_power_kw | — |
