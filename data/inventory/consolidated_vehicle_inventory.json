@@ -112321,7 +112321,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": 358.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -112333,7 +112333,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 510.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2145,
         "curb_weight_kg": 2220.0,
         "gross_vehicle_weight_kg": 2690.0
       },
@@ -112468,7 +112468,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 51600
+      }
     },
     {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
@@ -112485,7 +112488,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 218.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -112497,7 +112500,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 525.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2040,
         "curb_weight_kg": 2115.0,
         "gross_vehicle_weight_kg": 2590.0
       },
@@ -112661,7 +112664,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 47600
+      }
     },
     {
       "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
@@ -112678,7 +112684,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 185.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -112690,7 +112696,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 480.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1990,
         "curb_weight_kg": 2065.0,
         "gross_vehicle_weight_kg": 2535.0
       },
@@ -112880,7 +112886,8 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.g9.oct-2025-historical.awd-performance.my2025.bev",
@@ -113024,7 +113031,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": 423.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113036,7 +113043,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 540.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2320,
         "curb_weight_kg": 2395.0,
         "gross_vehicle_weight_kg": 2910.0
       },
@@ -113173,7 +113180,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 72600
+      }
     },
     {
       "config_id": "xpeng.g9.oct-2025-historical.rwd-long-range.my2025.bev",
@@ -113317,7 +113327,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 258.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113329,7 +113339,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 585.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2215,
         "curb_weight_kg": 2290.0,
         "gross_vehicle_weight_kg": 2810.0
       },
@@ -113474,7 +113484,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 63600
+      }
     },
     {
       "config_id": "xpeng.g9.oct-2025-historical.rwd-standard-range.my2025.bev",
@@ -113618,7 +113631,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 258.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113630,7 +113643,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 502.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2135,
         "curb_weight_kg": 2210.0,
         "gross_vehicle_weight_kg": 2730.0
       },
@@ -113806,7 +113819,8 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
@@ -114361,7 +114375,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70,
         "electric_peak_power_kw": 183.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114373,7 +114387,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 520.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1865,
         "curb_weight_kg": 1940.0,
         "gross_vehicle_weight_kg": 2465.0
       },
@@ -114487,7 +114501,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 39600
+      }
     },
     {
       "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
@@ -114504,7 +114521,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 122.9,
         "electric_peak_power_kw": 317.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114516,7 +114533,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1965,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -114630,7 +114647,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 42600
+      }
     },
     {
       "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
@@ -114647,7 +114667,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 122.9,
         "electric_peak_power_kw": 317.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114659,7 +114679,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1965,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -114773,7 +114793,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 47600
+      }
     },
     {
       "config_id": "xpeng.l03.d03v.powerx-long-range.rwd.my2026.erev",
@@ -114941,7 +114964,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70,
         "electric_peak_power_kw": 163.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114953,7 +114976,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 445.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1795,
         "curb_weight_kg": 1870.0,
         "gross_vehicle_weight_kg": 2375.0
       },
@@ -115104,7 +115127,8 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
@@ -115552,7 +115576,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": 370.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -115564,7 +115588,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 500.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2125,
         "curb_weight_kg": 2200.0,
         "gross_vehicle_weight_kg": 2685.0
       },
@@ -115824,7 +115848,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
@@ -115841,7 +115866,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 230.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -115853,7 +115878,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 530.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2025,
         "curb_weight_kg": 2100.0,
         "gross_vehicle_weight_kg": 2585.0
       },
@@ -116119,7 +116144,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
@@ -116136,7 +116162,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 100,
         "electric_peak_power_kw": 180.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116148,7 +116174,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 455.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1924,
         "curb_weight_kg": 1999.0,
         "gross_vehicle_weight_kg": 2485.0
       },
@@ -116407,7 +116433,8 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
@@ -116424,7 +116451,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 235.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116436,7 +116463,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 615.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2615,
         "curb_weight_kg": 2690.0,
         "gross_vehicle_weight_kg": 3300.0
       },
@@ -116672,7 +116699,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
@@ -116689,7 +116717,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 150,
         "electric_peak_power_kw": 370.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116701,7 +116729,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 580.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2670,
         "curb_weight_kg": 2745.0,
         "gross_vehicle_weight_kg": 3320.0
       },
@@ -116931,7 +116959,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
@@ -116948,7 +116977,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": 235.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116960,7 +116989,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 535.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2675,
         "curb_weight_kg": 2750.0,
         "gross_vehicle_weight_kg": 3325.0
       },
@@ -117185,7 +117214,8 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "smart.1.brabus.bev",

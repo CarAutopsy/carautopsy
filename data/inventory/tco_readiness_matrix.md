@@ -2,7 +2,7 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 861, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 226, 'TCO_READY_DE': 29}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 861, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 235, 'TCO_READY_DE': 20}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 253, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
@@ -17,8 +17,8 @@ Total configurations evaluated: **1316**
 | `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |

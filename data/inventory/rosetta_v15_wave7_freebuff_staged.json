@@ -1,0 +1,221 @@
+{
+  "wave": "v15-wave7-freebuff",
+  "status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 1990
+      },
+      "raw_eu_curb_weight_kg": 2065,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G6 price/technical data PDF (11/2026), RWD Standard Range column: Leergewicht (EU) 2065 kg without towbar -> 2065 - 75 = 1990 kg; Nennleistung (kW) 110. Official AT G6 model page also states 110 kW (30/60 min)."
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Long Range",
+      "fields": {
+        "at_eur_price": 47600,
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2040
+      },
+      "raw_eu_curb_weight_kg": 2115,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G6 price/technical data PDF (11/2026), RWD Long Range column: gross UVP incl. 20% MwSt 47600 EUR (no promo bonuses); Leergewicht (EU) 2115 kg without towbar -> 2115 - 75 = 2040 kg; Nennleistung (kW) 110, confirmed by official AT G6 model page (30/60 min)."
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "AWD Performance",
+      "fields": {
+        "at_eur_price": 51600,
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2145
+      },
+      "raw_eu_curb_weight_kg": 2220,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/e4d330c5343a4d83af790c446387be4f.pdf?name=Germany_Austria_G6_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G6 price/technical data PDF (11/2026), AWD Performance column: gross UVP incl. 20% MwSt 51600 EUR (no promo bonuses); Leergewicht (EU) 2220 kg without towbar -> 2220 - 75 = 2145 kg; Nennleistung (kW) 160 (Front 50 + Heck 110)."
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2135
+      },
+      "raw_eu_curb_weight_kg": 2210,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G9 price/technical data PDF (11/2026), RWD Standard Range column: Leergewicht (EU) 2210 kg without towbar -> 2210 - 75 = 2135 kg; Nennleistung (kW) 110. Official AT G9 model page also states 110 kW (30/60 min)."
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Long Range",
+      "fields": {
+        "at_eur_price": 63600,
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2215
+      },
+      "raw_eu_curb_weight_kg": 2290,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G9 price/technical data PDF (11/2026), RWD Long Range column: gross UVP incl. 20% MwSt 63600 EUR (no promo bonuses); Leergewicht (EU) 2290 kg without towbar -> 2290 - 75 = 2215 kg; Nennleistung (kW) 110 (shared RWD table cell for Standard Range and Long Range)."
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "AWD Performance",
+      "fields": {
+        "at_eur_price": 72600,
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2320
+      },
+      "raw_eu_curb_weight_kg": 2395,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/1c654ffc82e9482998d66dd73529f8be.pdf?name=Germany_Austria_G9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria G9 price/technical data PDF (11/2026), AWD Performance column: gross UVP incl. 20% MwSt 72600 EUR (no promo bonuses); Leergewicht (EU) 2395 kg without towbar -> 2395 - 75 = 2320 kg; Nennleistung (kW) 160 (Front 50 + Heck 110)."
+    },
+    {
+      "config_id": "xpeng.l03.d03v.standard-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1795
+      },
+      "raw_eu_curb_weight_kg": 1870,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria L03 price/technical data PDF (11/2026), Standard Range column: Leergewicht (EU) 1870 kg without towbar -> 1870 - 75 = 1795 kg; Nennleistung (kW) 70."
+    },
+    {
+      "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Long Range",
+      "fields": {
+        "at_eur_price": 39600,
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1865
+      },
+      "raw_eu_curb_weight_kg": 1940,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria L03 price/technical data PDF (11/2026), Long Range column: gross UVP incl. 20% MwSt 39600 EUR for the Austrian market (no promo bonuses); Leergewicht (EU) 1940 kg without towbar -> 1940 - 75 = 1865 kg; Nennleistung (kW) 70."
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance",
+      "fields": {
+        "at_eur_price": 42600,
+        "electric_continuous_power_kw": 122.9,
+        "at_own_weight_kg": 1965
+      },
+      "raw_eu_curb_weight_kg": 2040,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria L03 price/technical data PDF (11/2026), Performance AWD column: gross UVP incl. 20% MwSt 42600 EUR for the Austrian market (no promo bonuses); Leergewicht (EU) 2040 kg without towbar -> 2040 - 75 = 1965 kg; Nennleistung (kW) 122.9 (Front 52.9 / Heck 70)."
+    },
+    {
+      "config_id": "xpeng.l03.d03v.performance-ultra.awd.my2026.bev",
+      "make": "XPeng",
+      "model": "L03",
+      "variant": "Performance Ultra",
+      "fields": {
+        "at_eur_price": 47600,
+        "electric_continuous_power_kw": 122.9,
+        "at_own_weight_kg": 1965
+      },
+      "raw_eu_curb_weight_kg": 2040,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/ed55be6c12bf405594832274cb14daf0.pdf?name=Austria_L03_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria L03 price/technical data PDF (11/2026), Performance Ultra AWD column: gross UVP incl. 20% MwSt 47600 EUR for the Austrian market (no promo bonuses); Leergewicht (EU) 2040 kg without towbar -> 2040 - 75 = 1965 kg; Nennleistung (kW) 122.9 (shared AWD table cell, Front 52.9 / Heck 70; ADAC rounds to 123 kW)."
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 100,
+        "at_own_weight_kg": 1924
+      },
+      "raw_eu_curb_weight_kg": 1999,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria P7+ price/technical data PDF (11/2026; figures subject to final homologation), RWD Standard Range column: Leergewicht (EU) 1999 kg without towbar -> 1999 - 75 = 1924 kg; Nennleistung (kW) 100. Official AT P7+ model page confirms 100 kW (30/60 min)."
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Long Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2025
+      },
+      "raw_eu_curb_weight_kg": 2100,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria P7+ price/technical data PDF (11/2026; figures subject to final homologation), RWD Long Range column: Leergewicht (EU) 2100 kg without towbar -> 2100 - 75 = 2025 kg; Nennleistung (kW) 110. Official AT P7+ model page confirms 110 kW (30/60 min)."
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "AWD Performance",
+      "fields": {
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2125
+      },
+      "raw_eu_curb_weight_kg": 2200,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/103da1d9faea4257ba5bb6e6647b5f4f.pdf?name=Austria_P7%2B_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria P7+ price/technical data PDF (11/2026; figures subject to final homologation), AWD Performance column: Leergewicht (EU) 2200 kg without towbar -> 2200 - 75 = 2125 kg; Nennleistung (kW) 160 (Front 50 + Heck 110)."
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.standard-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Standard Range (FWD)",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2675
+      },
+      "raw_eu_curb_weight_kg": 2750,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria X9 price/technical data PDF (11/2026; figures subject to final homologation), Standard Range FWD column: Leergewicht (EU) 2750 kg -> 2750 - 75 = 2675 kg; Nennleistung (kW) 110."
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.long-range-fwd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Long Range (FWD)",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2615
+      },
+      "raw_eu_curb_weight_kg": 2690,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria X9 price/technical data PDF (11/2026; figures subject to final homologation), Long Range FWD column: Leergewicht (EU) 2690 kg -> 2690 - 75 = 2615 kg; Nennleistung (kW) 110 (shared FWD table cell for Standard Range and Long Range)."
+    },
+    {
+      "config_id": "xpeng.x9.h93aevr.performance-awd.my2026.bev",
+      "make": "XPeng",
+      "model": "X9",
+      "variant": "Performance (AWD)",
+      "fields": {
+        "electric_continuous_power_kw": 150,
+        "at_own_weight_kg": 2670
+      },
+      "raw_eu_curb_weight_kg": 2745,
+      "source_url": "https://s-cdn.xpeng.com/commoncms/prod/2026-11-06/3860cdeb7d7343458ee3192c118da9a3.pdf?name=Austria_X9_TechSpecs_112026",
+      "audit_note": "Official XPeng Austria X9 price/technical data PDF (11/2026; figures subject to final homologation), Performance AWD column: Leergewicht (EU) 2745 kg -> 2745 - 75 = 2670 kg; Nennleistung (kW) 150 (Front 110 + Heck 40)."
+    }
+  ]
+}
