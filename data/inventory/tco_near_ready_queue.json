@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 23,
+    "total_entries": 10,
     "by_market": {
-      "AT": 18,
-      "DE": 5
+      "AT": 7,
+      "DE": 3
     },
     "by_missing_count": {
-      "1": 18,
-      "2": 5
+      "1": 8,
+      "2": 2
     },
-    "one_field_away": 18,
-    "two_fields_away": 5
+    "one_field_away": 8,
+    "two_fields_away": 2
   },
   "at_near_ready": [
     {
@@ -72,81 +72,6 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT AWD (215 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
       "research_priority": "P1"
     },
     {
@@ -275,213 +200,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
-      "make": "Alpine",
-      "model": "A290 (GT / GT Performance / GTS)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 32,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
-      "make": "Lotus",
-      "model": "Eletre 900 (MY2025-2026)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 600 AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
-      "make": "Rolls-Royce",
-      "model": "Spectre Black Badge (RR25, ab 11/26)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 51,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
-      "make": "Rolls-Royce",
-      "model": "Spectre Series II (RR25, ab 11/26)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 51,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
-      "make": "KGM",
-      "model": "Torres EVX",
-      "variant": "73.4 kWh FWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 900,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
       "make": "Forthing",
       "model": "5er",
@@ -516,124 +234,60 @@
   ],
   "de_near_ready": [
     {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
       "make": "Alpine",
       "model": "A290 (GT / GT Performance / GTS)",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_AT",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ],
-      "missing_count": 2,
+      "missing_count": 1,
       "blocking_field_details": [
         {
           "field": "de_eur_price",
           "blocks_market": "DE",
           "description": "Official German list price (UVP, EUR) for the exact variant.",
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 32,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
-      "make": "Dongfeng",
-      "model": "Box",
-      "variant": "E3 42.3 kWh Premium Edition",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 900,
-      "research_priority": "P2"
+      "research_priority": "P1"
     },
     {
       "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
       "make": "KGM",
       "model": "Torres EVX",
       "variant": "73.4 kWh FWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 900,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+      "make": "Dongfeng",
+      "model": "Box",
+      "variant": "E3 42.3 kWh Premium Edition",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
@@ -689,81 +343,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
-      "make": "Kia",
-      "model": "EV3",
-      "variant": "(81,4 kWh) GT AWD (215 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
-      "make": "Kia",
-      "model": "EV4",
-      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 5,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
       "make": "XPeng",
       "model": "G9L",
@@ -894,148 +473,23 @@
       "model": "A290 (GT / GT Performance / GTS)",
       "variant": "Standard",
       "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 32,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
-      "make": "Lotus",
-      "model": "Eletre 900 (MY2025-2026)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 600 AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
-      "make": "Rolls-Royce",
-      "model": "Spectre Black Badge (RR25, ab 11/26)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 51,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
-      "make": "Rolls-Royce",
-      "model": "Spectre Series II (RR25, ab 11/26)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 51,
       "research_priority": "P1"
     },
     {
@@ -1044,106 +498,24 @@
       "model": "Torres EVX",
       "variant": "73.4 kWh FWD",
       "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
+      "market": "DE",
+      "tier": "TCO_READY_AT",
+      "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
-      "other_market_ready": false,
+      "other_market_ready": true,
       "brand_popularity_rank": 900,
       "research_priority": "P1"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "blocks_market": "AT",
-          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
-          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
-      "research_priority": "P2"
     },
     {
       "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
@@ -1178,74 +550,10 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
-      "make": "Alpine",
-      "model": "A290 (GT / GT Performance / GTS)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 32,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
       "make": "Dongfeng",
       "model": "Box",
       "variant": "E3 42.3 kWh Premium Edition",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 900,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
-      "make": "KGM",
-      "model": "Torres EVX",
-      "variant": "73.4 kWh FWD",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

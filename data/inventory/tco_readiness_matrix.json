@@ -3,18 +3,19 @@
   "generated_at": "2026-12-07",
   "total_configurations": 1316,
   "counts_by_segment": {
-    "European commercial": 1100,
+    "European commercial": 1090,
     "Historical research": 186,
-    "Non-European research": 30
+    "Non-European research": 40
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 216,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 832,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 226,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 827,
+    "TCO_READY_AT": 2,
     "TCO_READY_AT_AND_DE": 249,
-    "TCO_READY_DE": 19
+    "TCO_READY_DE": 12
   },
   "tco_ready_by_powertrain": {
-    "BEV": 263,
+    "BEV": 258,
     "HEV": 4,
     "ICE": 1
   },
@@ -511,16 +512,13 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -9843,16 +9841,13 @@
       "variant": "73.4 kWh FWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
+        "de_eur_price"
       ]
     },
     {
@@ -10446,10 +10441,10 @@
       "model": "Eletre 900 (MY2025-2026)",
       "variant": "Standard",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -10462,10 +10457,10 @@
       "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
       "variant": "Emeya 600 AWD",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -10478,8 +10473,8 @@
       "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
       "variant": "Emeya 900 AWD",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -15869,8 +15864,8 @@
       "model": "Nevera & Nevera R",
       "variant": "Nevera (150 units)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -15888,8 +15883,8 @@
       "model": "Nevera & Nevera R",
       "variant": "Nevera R",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -15912,10 +15907,10 @@
       "model": "Spectre Black Badge (RR25, ab 11/26)",
       "variant": "Standard",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -15928,10 +15923,10 @@
       "model": "Spectre Series II (RR25, ab 11/26)",
       "variant": "Standard",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -26077,10 +26072,10 @@
       "model": "EV3",
       "variant": "(81,4 kWh) GT AWD (215 kW)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -26219,10 +26214,10 @@
       "model": "EV4",
       "variant": "Fastback 58.3 kWh FWD Earth (150 kW)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -26235,10 +26230,10 @@
       "model": "EV4",
       "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
