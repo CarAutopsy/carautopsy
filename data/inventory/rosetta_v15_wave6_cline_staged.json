@@ -1,0 +1,110 @@
+{
+  "batch_id": "v15-wave6-cline",
+  "generated_at": "2026-12-17T08:10:00+01:00",
+  "base_sha": "1f6b9da8",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya",
+      "variant": "Emeya 600 AWD",
+      "fields": { "at_eur_price": 108890, "electric_continuous_power_kw": 140, "at_own_weight_kg": 2480, "gross_vehicle_weight_kg": 3100 },
+      "raw_eu_curb_weight_kg": 2555,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lotus/emeya/1generation/339643/",
+      "audit_note": "ADAC exact trim 'Emeya 600 GT (ab 04/25)' = entry trim of the 600 AWD powertrain (system 450 kW/612 PS = front 225 kW PSM + rear 225 kW PSM, Motorcode TZ230XS225): Nennleistung 140 kW, Leergewicht (EU) 2.555 kg -> 2.480 kg (2555-75), Zul. Gesamtgewicht 3.100 kg. at_eur_price 108.890 = official Lotus Austria site lotuscars.com/en-AT/emeya 'Available from 108.890 EUR' (= Emeya 600 GT entry trim; AT EV NoVA 0%), corroborated by elektroautovergleich.at and e-move.at (both 'Preise inkl. MwSt. auf Basis des oesterreichischen Konfigurators von Lotus, Stand November 2026'). Lotus publishes no official AT price list, weights or Nennleistung in AT (confirmed by elektroautovergleich.at). FLAGS (existing fields, not touched): existing dep 95.990 (lotuscars.com/en-DE) appears stale vs ADAC DE Grundpreis 107.990 for current 600 GT; existing wltp 18.7 matches ADAC page exactly."
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya",
+      "variant": "Emeya 900 AWD",
+      "fields": { "at_eur_price": 147190, "de_eur_price": 145990, "electric_continuous_power_kw": 250, "at_own_weight_kg": 2575, "gross_vehicle_weight_kg": 3100 },
+      "raw_eu_curb_weight_kg": 2650,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lotus/emeya/1generation/339646/",
+      "audit_note": "ADAC exact trim 'Emeya 900 Sport (ab 04/25)' = base trim of the 900 AWD powertrain (system 676 kW = front 338 kW PSM + rear 338 kW PSM, Motorcode TZ264XY000, 2-speed): Nennleistung 250 kW, Leergewicht (EU) 2.650 kg -> 2.575 kg (2650-75), Zul. Gesamtgewicht 3.100 kg. de_eur_price 145.990 = ADAC DE Grundpreis (official DE UVP). at_eur_price 147.190 = Lotus AT configurator basis (elektroautovergleich.at + e-move.at, 'Preise inkl. MwSt.', Stand Nov 2026; lotuscars.com/en-AT shows only the range ab-price 108.890 for the 600 GT). FLAG (existing field, not touched): existing wltp 25.1 (NX-221-2) vs ADAC exact-trim 22.4 kWh/100km."
+    },
+    {
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
+      "make": "Lotus",
+      "model": "Eletre",
+      "variant": "Standard (Eletre 900 AWD)",
+      "fields": { "at_eur_price": 147190, "wltp_consumption_kwh_100km": 28.3, "electric_continuous_power_kw": 250, "at_own_weight_kg": 2670, "gross_vehicle_weight_kg": 3150 },
+      "raw_eu_curb_weight_kg": 2745,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lotus/eletre/1generation/339641/",
+      "audit_note": "ADAC exact trim 'Eletre 900 Sport (ab 04/25)' = base ('Standard') trim of the 900 AWD powertrain (same 676 kW TZ264XY000 dual-motor + 2-speed as Emeya 900): Nennleistung 250 kW, Leergewicht (EU) 2.745 kg -> 2.670 kg (2745-75), Zul. Gesamtgewicht 3.150 kg, Verbrauch WLTP 28.3 kWh/100km (Batterie netto 109 kWh matches existing assertion battery_usable_kwh=109 @G25-LUX-001). at_eur_price 147.190 = Lotus AT configurator basis (elektroautovergleich.at, Stand Nov 2026; Emeya and Eletre 900 Sport AT prices are identical per Lotus AT configurator). FLAG: ADAC exact-trim WLTP 28.3 vs Lotus AT-site range statement '21,4-25,4 kWh/100km' (attribute unclear on site) - ADAC exact-trim value staged, discrepancy documented."
+    },
+
+    {
+      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
+      "make": "Alpine",
+      "model": "A290",
+      "variant": "Standard (GT / GT Performance / GTS)",
+      "fields": { "at_eur_price": 39200, "de_eur_price": 39000, "wltp_consumption_kwh_100km": 15.9, "electric_continuous_power_kw": 78, "at_own_weight_kg": 1479, "gross_vehicle_weight_kg": 1950 },
+      "raw_eu_curb_weight_kg": 1554,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alpine/a290/1generation/335861/",
+      "audit_note": "Merged config covers ADAC trims GT (335861) / GT Performance (335862) / GTS (335864), all A290 (P01) ab 12/24 with 52 kWh battery (matches existing battery_usable_kwh=52 @G24-ALP-001). Staged values = entry trim GT; fields identical across ALL THREE trims: Nennleistung 78 kW, Leergewicht (EU) 1.554 kg -> 1.479 kg (1554-75), Zul. Gesamtgewicht 1.950 kg (GVW corroborated by official Alpine price list PDF 'Zulaessiges Gesamtgewicht 1'950 kg'). Trim-varying alternates: GT = 130 kW/177 PS, WLTP 15.9, range 378; GT Performance = 160 kW/218 PS, WLTP 16.6, range 361; GTS = 160 kW/218 PS, WLTP 16.7, range 360. Prices: official Alpine Austria Preisliste (cdn.group.renault.com/alp/at, 'Preisliste Alpine A290 11/2026', Bruttopreis ab inkl. 20% USt, NoVA 0%, gueltig ab 01.06.2026): GT 39.200 / GT Performance 42.600 / GTS 45.000 (Collection editions 40.900/44.300); AT-WLTP homologation 15.8 (GT) / 16.5 (220 PS). Official Alpine DE Preisliste (gültig ab 04.11.2025, Renault Deutschland AG UVP inkl. MwSt.): GT 39.000 / GT Premium 42.200 / GT Performance 42.200 / GTS 45.000 (= ADAC DE Grundpreise)."
+    },
+    {
+      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+      "make": "Dongfeng",
+      "model": "Box",
+      "variant": "E3 42.3 kWh Premium Edition",
+      "fields": { "de_eur_price": 29490, "at_own_weight_kg": 1280, "gross_vehicle_weight_kg": 1730 },
+      "raw_eu_curb_weight_kg": 1355,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dongfeng/box/1generation/343112/",
+      "audit_note": "ADAC exact trim 'Dongfeng Box E3 (ab 08/25)' (config name 'Premium Edition' = market-level trim naming for the E3, cf. AT dealer listings): peak 70 kW/95 PS PSM FWD, Leergewicht (EU) 1.355 kg -> 1.280 kg (1355-75), Zul. Gesamtgewicht 1.730 kg - weights and 310 km WLTP range corroborated 1:1 by official European importer ADG Sales GmbH (adg-sales.de, authorized importer for Dongfeng/Voyah/MHero/Venucia: E3 = 1.355/1.730 kg, 310 km). de_eur_price 29.490 = ADAC DE Grundpreis = ADG official UPE for E3 (UPE table: E2 27.490 / E3 29.490; the 19.990/21.990 'Marktstart-Preis' figures are the importer's launch discount campaign, EXCLUDED per no-promo rule). NOT STAGED (not publicly available): wltp_consumption_kwh_100km - neither ADAC exact-trim page, ADG importer tech-data page nor OEM publishes a WLTP kWh/100km figure for the Box (only range 310 km and 0 g/km CO2); electric_continuous_power_kw - only the 70 kW peak is published (no 30-min Nennleistung in ADAC/ADG/OEM sources). at_eur_price NOT STAGED: Box not officially distributed in Austria (no AT importer; AT offers are re-import dealers only)."
+    },
+    {
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "make": "KGM",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD",
+      "fields": { "at_eur_price": 39890, "de_eur_price": 41990, "wltp_consumption_kwh_100km": 18.6, "electric_continuous_power_kw": 66, "at_own_weight_kg": 1840, "gross_vehicle_weight_kg": 2410 },
+      "raw_eu_curb_weight_kg": 1915,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/torres-evx/1generation/339634/",
+      "audit_note": "Trim-agnostic config = KGM Torres EVX 73.4 kWh FWD (152 kW/207 PS single FWD motor). Staged DE base trim 'Core' (ADAC exact trim 04/25-05/26, ID 339634); ALL specs identical across Core/Bliss/Lux (339634/339635/339636): Nennleistung 66 kW, Leergewicht (EU) 1.915 kg -> 1.840 kg (1915-75), Zul. Gesamtgewicht 2.410 kg, WLTP 18.6 kWh/100km (range 462). de_eur_price 41.990 = ADAC Core Grundpreis = KGM Deutschland Preisliste (kgm.de, Stand 04/2026: Core 41.990 / Bliss 44.990 / Lux 48.990 - current list shows successor 80,6 kWh with identical prices). at_eur_price 39.890 = official KGM Austria Preisliste (AW Distribution Kft., 'Preis- und Ausstattungsuebersicht ab Februar 2025', gueltig ab 10.02.2025, brutto inkl. MwSt.+NoVA): STYLE 39.890 / PREMIUM 43.190 (73,4 kWh era, same motor 152,2 kW/207 PS); identical figures re-confirmed in the AT list 'ab Jaenner 2026'. NOTE: AT trims are named Style/Premium (2 trims) vs DE Core/Bliss/Lux (3 trims); current AT list 10/2026 covers only the successor 80,6 kWh (Style 39.890 / Premium 43.990)."
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er (5 BEV)",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "fields": { "wltp_consumption_kwh_100km": 17.2, "at_own_weight_kg": 1850, "gross_vehicle_weight_kg": 2371 },
+      "raw_eu_curb_weight_kg": 1925,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dfm/forthing-5/1generation/353447/",
+      "audit_note": "ADAC exact trim 'DFM Forthing 5 BEV (ab 10/26)': peak 200 kW/272 PS PSM FWD (matches existing electric_peak_power_kw=200 @NEXUS-332), Leergewicht (EU) 1.925 kg -> 1.850 kg (1925-75), Zul. Gesamtgewicht 2.371 kg, Verbrauch WLTP 17.2 kWh/100km (range 501 km matches existing wltp_range_km=501 @NEXUS-332; official Indimo press release 23.10.2026, indimo-media.eu/news/33, confirms DE price 40.995 EUR inkl. MwSt. (= existing dep), 75 kWh LFP, 17.2 kWh/100km). NOT STAGED (not publicly available): electric_continuous_power_kw - no 30-min Nennleistung published by ADAC page, OEM (forthing-motor.de) or importer Indimo (only 200 kW peak); at_eur_price - Forthing 5 BEV not officially distributed in Austria as of 12/2026 (netz-trends.at AT-market research 11/2026: 'Einen offiziellen Preis oder Marktstart fuer Oesterreich haben wir nicht gefunden'; AT listings are parallel-import dealer offers only), left out rather than inventing a UVP."
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre",
+      "variant": "Black Badge (RR25, ab 11/26)",
+      "fields": { "de_eur_price": 460000, "electric_continuous_power_kw": 135, "at_own_weight_kg": 2850, "gross_vehicle_weight_kg": 3400 },
+      "raw_eu_curb_weight_kg": 2925,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/rolls-royce/spectre/2generation/351358/",
+      "audit_note": "ADAC exact trim 'Spectre Black Badge (ab 11/26)': Nennleistung 135 kW (Systemleistung 500 kW/680 PS = RR press release 'most powerful Rolls-Royce ever, 500 kW in Infinity Mode'; front 190 kW SSM + rear 360 kW SSM), Leergewicht (EU) 2.925 kg -> 2.850 kg (2925-75; = existing curb_weight_kg 2925 @G25-LUX-004), Grundpreis DE 460.000 Euro (official DE UVP via ADAC). gross_vehicle_weight_kg 3.400 = ADAC exact-trim page of the same RR25 platform pre-facelift (1-gen 326415, 10/23-06/26: LG 2.890 / GVW 3.400) - the 11/26 facelift ADAC pages (351357/351358) omit 'Zul. Gesamtgewicht' and RR publishes no weights; staged with this provenance, flagged for audit verification. at_eur_price NOT STAGED: RR publishes no public AT list price (only AT dealer = Rolls-Royce Schmidt Premium Cars Wien, price on application); context: news.at quoted 'ab 400.000 netto' for the 2024 pre-Series II, autogott.at aggregator shows 411.800/467.600 - neither official."
+    },
+    {
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre",
+      "variant": "Standard (Spectre Series II, RR25, ab 11/26)",
+      "fields": { "de_eur_price": 405000, "wltp_consumption_kwh_100km": 20.2, "electric_continuous_power_kw": 135, "at_own_weight_kg": 2850, "gross_vehicle_weight_kg": 3400 },
+      "raw_eu_curb_weight_kg": 2925,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/rolls-royce/spectre/2generation/351357/",
+      "audit_note": "ADAC exact trim 'Spectre (ab 11/26)' = Spectre Series II base: Nennleistung 135 kW (Systemleistung 442 kW/601 PS; front 190 kW SSM + rear 360 kW SSM), Leergewicht (EU) 2.925 kg -> 2.850 kg (2925-75), Verbrauch WLTP 20.2 kWh/100km (range 628 km; RR official Series II press release: '2.9-3.1 mi/kWh, 21.7-20.2 kWh/100km', range 582-628 km - 20.2 is the best official WLTP figure), Grundpreis DE 405.000 Euro (official DE UVP via ADAC). gross_vehicle_weight_kg 3.400 = same provenance as Black Badge row (ADAC pre-facelift exact-trim page 326415 lists GVW 3.400 for the RR25 platform; 11/26 facelift pages omit it; RR publishes no weights) - flagged for audit verification. at_eur_price NOT STAGED: RR publishes no public AT list price (Schmidt Premium Cars Wien = only AT dealer, price on application; aggregator 411.800 not official)."
+    },
+    {
+      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "make": "Rimac",
+      "model": "Nevera",
+      "variant": "Nevera (150 units)",
+      "fields": { "at_eur_price": 2000000, "de_eur_price": 2000000, "at_own_weight_kg": 2225 },
+      "raw_eu_curb_weight_kg": 2300,
+      "source_url": "https://www.rimac-automobili.com/nevera/",
+      "audit_note": "No ADAC Autokatalog page exists for the Rimac Nevera. OEM source: official Rimac Nevera spec sheet (rimac-automobili.com/nevera): system 1.408 kW / 1.914 PS (front 2x226 kW + rear 2x450 kW PSM, 4 motors), 120 kWh (matches existing battery_unspecified_kwh=120 @NX-221-5), WLTP 30.0 kWh/100km (= existing wltp 30 @NX-221-5), 'Weight 2.300 kg' in official Dimensions table (interpreted as kerb weight; Rimac publishes no separate EU Leergewicht) -> at_own_weight_kg 2.225 (2300-75). at_eur_price/de_eur_price 2.000.000 = Rimac's own launch price statement ('...an all-electric, 1914hp, 258mph, EUR 2m hypercar', official Rimac press release 01.06.2021, rimac-newsroom.com); Rimac publishes no per-market AT/DE list prices (sales via ~19 global dealers, price on application) - the global EUR 2m figure is staged for both markets and flagged for audit. NOT STAGED (not publicly available): electric_continuous_power_kw - 30-min value (UN R85) not published by Rimac anywhere (only peak 1.408 kW); gross_vehicle_weight_kg - Rimac publishes only 'Weight 2300 kg', no GVW."
+    }
+  ]
+}
+
