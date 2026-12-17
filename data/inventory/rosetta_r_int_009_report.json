@@ -20,17 +20,17 @@
     "OpenCode": 12
   },
   "tco_readiness_summary": {
-    "total": 1316,
+    "total": 1321,
     "counts_by_segment": {
       "EU limited production": 1,
-      "European commercial": 1084,
+      "European commercial": 1089,
       "Historical research": 186,
       "Non-European research": 45
     },
     "counts_by_tier": {
       "EU_LIMITED_PRODUCTION": 1,
       "NON_EU_OR_HISTORICAL_RESEARCH": 231,
-      "PARTIAL_MISSING_STATUTORY_FIELDS": 827,
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 832,
       "TCO_READY_AT": 1,
       "TCO_READY_AT_AND_DE": 250,
       "TCO_READY_DE": 6

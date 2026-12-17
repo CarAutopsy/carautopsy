@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1316,
+  "total_configurations": 1321,
   "counts_by_segment": {
     "EU limited production": 1,
-    "European commercial": 1084,
+    "European commercial": 1089,
     "Historical research": 186,
     "Non-European research": 45
   },
   "counts_by_tier": {
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 827,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 832,
     "TCO_READY_AT": 1,
     "TCO_READY_AT_AND_DE": 250,
     "TCO_READY_DE": 6
@@ -26239,6 +26239,111 @@
         "at_eur_price"
       ],
       "missing_de_fields": []
+    },
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Long Range",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Core",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Privilege AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "variant": "Grand Touring AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     }
   ]
 }

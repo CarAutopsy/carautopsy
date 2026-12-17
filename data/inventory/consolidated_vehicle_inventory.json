@@ -121525,6 +121525,336 @@
           "eur_price": 52140
         }
       }
+    },
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Zeekr",
+      "make_slug": "zeekr",
+      "model": "7X",
+      "model_slug": "7x",
+      "generation": null,
+      "variant": "Long Range",
+      "trim": "Long Range",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 17.7,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 57990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Long Range (01/26-10/26) = 57.990 EUR, WLTP 17.7 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 57990
+      }
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Zeekr",
+      "make_slug": "zeekr",
+      "model": "7X",
+      "model_slug": "7x",
+      "generation": null,
+      "variant": "Core",
+      "trim": "Core",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 17.8,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 54990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Core (01/26-07/26) = 54.990 EUR, WLTP 17.8 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 54990
+      }
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Zeekr",
+      "make_slug": "zeekr",
+      "model": "7X",
+      "model_slug": "7x",
+      "generation": null,
+      "variant": "Privilege AWD",
+      "trim": "Privilege AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 19.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 64990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Privilege AWD (01/26-10/26) = 64.990 EUR, WLTP 19.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 64990
+      }
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Lucid",
+      "make_slug": "lucid",
+      "model": "Gravity",
+      "model_slug": "gravity",
+      "generation": null,
+      "variant": "Grand Touring AWD",
+      "trim": "Grand Touring AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 18.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 119300.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Grand Touring AWD (ab 01/26) = 119.300 EUR, WLTP 18.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 119300
+      }
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volvo",
+      "make_slug": "volvo",
+      "model": "ES90",
+      "model_slug": "es90",
+      "generation": null,
+      "variant": "Single Motor Extended Range Plus",
+      "trim": "Single Motor Extended Range Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 76590.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Single Motor Extended Range Plus (ab 12/25) = 76.590 EUR, WLTP 15.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 76590
+      }
     }
   ],
   "identifier_observations": [],

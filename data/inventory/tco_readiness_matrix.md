@@ -1,8 +1,8 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
-Total configurations evaluated: **1316**
-- **By segment:** `{'EU limited production': 1, 'European commercial': 1084, 'Historical research': 186, 'Non-European research': 45}`
-- **By readiness tier:** `{'EU_LIMITED_PRODUCTION': 1, 'NON_EU_OR_HISTORICAL_RESEARCH': 231, 'PARTIAL_MISSING_STATUTORY_FIELDS': 827, 'TCO_READY_AT': 1, 'TCO_READY_AT_AND_DE': 250, 'TCO_READY_DE': 6}`
+Total configurations evaluated: **1321**
+- **By segment:** `{'EU limited production': 1, 'European commercial': 1089, 'Historical research': 186, 'Non-European research': 45}`
+- **By readiness tier:** `{'EU_LIMITED_PRODUCTION': 1, 'NON_EU_OR_HISTORICAL_RESEARCH': 231, 'PARTIAL_MISSING_STATUTORY_FIELDS': 832, 'TCO_READY_AT': 1, 'TCO_READY_AT_AND_DE': 250, 'TCO_READY_DE': 6}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 252, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
