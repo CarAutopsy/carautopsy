@@ -2403,7 +2403,7 @@
         "battery_usable_kwh": 52.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -2414,7 +2414,8 @@
         "consumption_kwh_100km": 15.9
       },
       "spec_provenance": {
-        "battery_usable_kwh": "219:G24-ALP-001"
+        "battery_usable_kwh": "219:G24-ALP-001",
+        "wltp_consumption_kwh_100km": "R-INT-108"
       },
       "spec_assertions": [
         {
@@ -9185,11 +9186,15 @@
         {
           "source_id": "R-INT-035:BMW_AT_DE_202611",
           "reason": "Reclassified from BEV to ICE (X1 sDrive18i petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -21579,13 +21584,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Dacia Duster mild-hybrid 140 reclassified from BEV to MHEV."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -22195,13 +22204,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Dacia Sandero petrol/HEV lineup reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -42380,7 +42393,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 73.4,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -42391,7 +42404,8 @@
         "consumption_kwh_100km": 18.6
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "197:G13-AS-028"
+        "battery_unspecified_kwh": "197:G13-AS-028",
+        "wltp_consumption_kwh_100km": "R-INT-108"
       },
       "spec_assertions": [
         {
@@ -46972,12 +46986,17 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_054"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -47050,12 +47069,17 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_054"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -47113,10 +47137,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -71093,13 +71122,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Renault Clio TCe 115 petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -75573,11 +75606,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2225,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2550
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "221:NX-221-5",
-        "wltp_consumption_kwh_100km": "221:NX-221-5"
+        "wltp_consumption_kwh_100km": "221:NX-221-5",
+        "gross_vehicle_weight_kg": "R-INT-107:RIMAC_GVW"
       },
       "spec_assertions": [
         {
@@ -75601,10 +75635,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -75662,10 +75701,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": []
     },
@@ -75759,10 +75803,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 65,
       "identifiers": [],
       "prices": {
@@ -75846,10 +75895,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 50,
       "identifiers": [],
       "prices": {
@@ -76650,13 +76704,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "SEAT Ibiza petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -97638,13 +97696,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Skoda Karoq petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -99452,6 +99514,17 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45970.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
+          ]
         }
       ],
       "provenance": [
@@ -99526,6 +99599,17 @@
           "source_id": "NEXUS #281",
           "source_ids": [
             "NEXUS #281"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 59470.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
           ]
         }
       ],
@@ -104168,13 +104252,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Toyota Yaris Cross 1.5L Hybrid reclassified from BEV to HEV."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -109706,11 +109794,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to ICE (1.0 TSI petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -110176,11 +110268,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to ICE (1.0 TSI petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -112588,11 +112684,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to MHEV (1.5 eTSI mild-hybrid)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -119873,14 +119973,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_023",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     },
@@ -121217,14 +121322,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     },
@@ -121337,14 +121447,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     }
