@@ -1,0 +1,2004 @@
+{
+  "schema_version": "1.0",
+  "count": 37,
+  "configs": [
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Long Range",
+      "trim": "Long Range",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 57990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Long Range (01/26-10/26) = 57.990 EUR, WLTP 17.7 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 57990.0,
+      "wltp_consumption_kwh_100km": 17.7,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 57990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Core",
+      "trim": "Core",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 54990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Core (01/26-07/26) = 54.990 EUR, WLTP 17.8 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 54990.0,
+      "wltp_consumption_kwh_100km": 17.8,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 54990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Privilege AWD",
+      "trim": "Privilege AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 64990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Privilege AWD (01/26-10/26) = 64.990 EUR, WLTP 19.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 64990.0,
+      "wltp_consumption_kwh_100km": 19.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 64990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "variant": "Grand Touring AWD",
+      "trim": "Grand Touring AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 119300.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Grand Touring AWD (ab 01/26) = 119.300 EUR, WLTP 18.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 119300.0,
+      "wltp_consumption_kwh_100km": 18.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 119300
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Plus",
+      "trim": "Single Motor Extended Range Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 76590.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Single Motor Extended Range Plus (ab 12/25) = 76.590 EUR, WLTP 15.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 76590.0,
+      "wltp_consumption_kwh_100km": 15.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 76590
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Ultra",
+      "trim": "Single Motor Extended Range Ultra",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 83290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Single Motor Extended Range Ultra (ab 12/25) = 83.290 EUR, WLTP 15.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 83290.0,
+      "wltp_consumption_kwh_100km": 15.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 83290
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Performance Plus AWD",
+      "trim": "Twin Motor Performance Plus AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 87090.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Twin Motor Performance Plus AWD (ab 03/26) = 87.090 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 87090.0,
+      "wltp_consumption_kwh_100km": 16.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 87090
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Ultra AWD",
+      "trim": "Twin Motor Ultra AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 88290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Twin Motor Ultra AWD (ab 12/25) = 88.290 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 88290.0,
+      "wltp_consumption_kwh_100km": 16.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 88290
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "37 kWh Life",
+      "trim": "37 kWh Life",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29195.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350932/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (37 kWh) Life (ab 09/26) = 29.195 EUR, WLTP 13.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 29195.0,
+      "wltp_consumption_kwh_100km": 13.6,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29195
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Life",
+      "trim": "52 kWh Life",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33795.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350933/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (52 kWh) Life (ab 06/26) = 33.795 EUR, WLTP 13.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 33795.0,
+      "wltp_consumption_kwh_100km": 13.3,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 33795
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Style",
+      "trim": "52 kWh Style",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36995.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (52 kWh) Style (ab 06/26) = 36.995 EUR, WLTP 13.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 36995.0,
+      "wltp_consumption_kwh_100km": 13.4,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36995
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "variant": "52.8 kWh Pop",
+      "trim": "52.8 kWh Pop",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Grande Panda Electric (52.8 kWh) Pop (ab 11/26) = 28.990 EUR, WLTP 16.7 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 28990.0,
+      "wltp_consumption_kwh_100km": 16.7,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 28990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Advance",
+      "trim": "52 kWh Advance",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31880.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Advance (ab 12/25) = 31.880 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 31880.0,
+      "wltp_consumption_kwh_100km": 14.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 31880
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Iconic plein sud",
+      "trim": "52 kWh Iconic plein sud",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Iconic plein sud (ab 04/26) = 36.490 EUR, WLTP 15.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 36490.0,
+      "wltp_consumption_kwh_100km": 15.6,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36490
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "trim": "40 kWh Engage",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 26290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Micra (40 kWh) Engage (ab 01/26) = 26.290 EUR, WLTP 14.0 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 26290.0,
+      "wltp_consumption_kwh_100km": 14.0,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 26290
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "trim": "40 kWh Advance",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344063/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Micra (40 kWh) Advance (ab 01/26) = 28.290 EUR, WLTP 14.0 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 28290.0,
+      "wltp_consumption_kwh_100km": 14.0,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 28290
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "trim": "52 kWh Evolve",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33190.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344064/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Micra (52 kWh) Evolve (ab 01/26) = 33.190 EUR, WLTP 14.0 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 33190.0,
+      "wltp_consumption_kwh_100km": 14.0,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 33190
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "trim": "49 kWh Club",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis e Vitara eAxle (49 kWh) Club (ab 01/26) = 29.990 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 29990.0,
+      "wltp_consumption_kwh_100km": 14.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "trim": "61 kWh Comfort+",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis e Vitara eAxle (61 kWh) Comfort+ (ab 01/26) = 39.490 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 39490.0,
+      "wltp_consumption_kwh_100km": 15.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 39490
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "trim": "61 kWh Comfort ALLGRIP-e",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 40490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis e Vitara eAxle (61 kWh) Comfort ALLGRIP-e (ab 01/26) = 40.490 EUR, WLTP 16.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 40490.0,
+      "wltp_consumption_kwh_100km": 16.6,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 40490
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "trim": "Pro",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 45900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Pro (04/25-08/26) = 45.900 EUR, WLTP 18.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 45900.0,
+      "wltp_consumption_kwh_100km": 18.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 45900
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+",
+      "trim": "Pro+",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 51400.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Pro+ (ab 04/25) = 51.400 EUR, WLTP 18.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 51400.0,
+      "wltp_consumption_kwh_100km": 18.4,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 51400
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+ Black Collection",
+      "trim": "Pro+ Black Collection",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52000.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Pro+ Black Collection (ab 08/26) = 52.000 EUR, WLTP 18.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 52000.0,
+      "wltp_consumption_kwh_100km": 18.4,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 52000
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "trim": "Premium",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 55900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Premium (ab 04/25) = 55.900 EUR, WLTP 18.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 55900.0,
+      "wltp_consumption_kwh_100km": 18.4,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 55900
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
+      "trim": "Premium AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 58400.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Premium AWD (ab 08/26) = 58.400 EUR, WLTP 19.7 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 58400.0,
+      "wltp_consumption_kwh_100km": 19.7,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 58400
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
+      "trim": "Brabus AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 61900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis #5 Brabus AWD (ab 04/25) = 61.900 EUR, WLTP 19.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 61900.0,
+      "wltp_consumption_kwh_100km": 19.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 61900
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Takumi",
+      "trim": "258 Takumi",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 44900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338189/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 258 Takumi (06/25-09/26) = 44.900 EUR, WLTP 16.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 44900.0,
+      "wltp_consumption_kwh_100km": 16.6,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 44900
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "245 Long Range Takumi Plus",
+      "trim": "245 Long Range Takumi Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48500.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338190/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 245 Long Range Takumi Plus (06/25-09/26) = 48.500 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 48500.0,
+      "wltp_consumption_kwh_100km": 16.5,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 48500
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Homura Plus",
+      "trim": "258 Homura Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 258 Homura Plus (ab 09/26) = 49.490 EUR, WLTP 16.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 49490.0,
+      "wltp_consumption_kwh_100km": 16.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 49490
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "variant": "61 kWh Teamplayer",
+      "trim": "61 kWh Teamplayer",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Urban Cruiser (61 kWh) Teamplayer (ab 02/26) = 38.990 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 38990.0,
+      "wltp_consumption_kwh_100km": 15.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 38990
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh Trend",
+      "trim": "42 kWh Trend",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 26650.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (42 kWh) Trend (ab 01/25) = 26.650 EUR, WLTP 14.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 26650.0,
+      "wltp_consumption_kwh_100km": 14.3,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 26650
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Trend",
+      "trim": "49 kWh Trend",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28150.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Trend (ab 01/25) = 28.150 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 28150.0,
+      "wltp_consumption_kwh_100km": 14.9,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 28150
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Cross",
+      "trim": "49 kWh Cross",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Cross (ab 01/25) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 29850.0,
+      "wltp_consumption_kwh_100km": 15.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29850
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Lounge",
+      "trim": "49 kWh Lounge",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Lounge (ab 07/26) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 29850.0,
+      "wltp_consumption_kwh_100km": 15.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29850
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Prime",
+      "trim": "49 kWh Prime",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Prime (ab 01/25) = 30.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 30850.0,
+      "wltp_consumption_kwh_100km": 15.1,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 30850
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "variant": "GS",
+      "trim": "GS",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33090.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Frontera Electric GS (ab 10/24) = 33.090 EUR, WLTP 18.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 33090.0,
+      "wltp_consumption_kwh_100km": 18.3,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 33090
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "variant": "50 M Sportpaket xDrive",
+      "trim": "50 M Sportpaket xDrive",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 74700.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis iX3 50 M Sportpaket xDrive (NA5, ab 03/26) = 74.700 EUR, WLTP 16.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price": 74700.0,
+      "wltp_consumption_kwh_100km": 16.4,
+      "at_own_weight_kg": null,
+      "curb_weight_kg": null,
+      "gross_vehicle_weight_kg": null,
+      "electric_continuous_power_kw": null,
+      "electric_peak_power_kw": null,
+      "battery_unspecified_kwh": null,
+      "spec_provenance": {},
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 74700
+      },
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ]
+    }
+  ]
+}
