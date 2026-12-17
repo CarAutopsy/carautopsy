@@ -1,0 +1,74 @@
+{
+  "batch_id": "v15-wave1-batch3",
+  "generated_at": "2026-12-17T06:12:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "smart",
+      "model": "#1",
+      "variant": "Brabus",
+      "fields": {
+        "electric_continuous_power_kw": 116
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/326265/",
+      "audit_note": "ADAC manufacturer spec (315 kW AWD): 116 kW Nennleistung (30-min). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "smart",
+      "model": "#5",
+      "variant": "BRABUS",
+      "fields": {
+        "electric_continuous_power_kw": 140
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+      "audit_note": "ADAC manufacturer spec (475 kW AWD): 140 kW Nennleistung (30-min). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "opel",
+      "model": "Corsa Electric",
+      "variant": "Yes (51 kWh, 156 PS)",
+      "fields": {
+        "at_own_weight_kg": 1394,
+        "gross_vehicle_weight_kg": 1920,
+        "electric_continuous_power_kw": 62
+      },
+      "raw_eu_curb_weight_kg": 1469,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/339584/",
+      "audit_note": "ADAC manufacturer spec (03/25-07/26 & ab 07/26): Leergewicht (EU) 1,469 kg -> 1,394 kg AT own weight; GVW 1,920 kg; Nennleistung 62 kW. Only at_eur_price remains."
+    },
+    {
+      "make": "leapmotor",
+      "model": "C10",
+      "variant": "Style",
+      "fields": {
+        "de_eur_price": 37600,
+        "at_own_weight_kg": 1905,
+        "gross_vehicle_weight_kg": 2460,
+        "electric_continuous_power_kw": 80
+      },
+      "raw_eu_curb_weight_kg": 1980,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/346143/",
+      "audit_note": "ADAC manufacturer spec (C10 BEV Pro Life 160 kW RWD): DE Grundpreis €37,600, Leergewicht (EU) 1,980 kg -> 1,905 kg AT own weight, GVW 2,460 kg, Nennleistung 80 kW."
+    },
+    {
+      "make": "leapmotor",
+      "model": "C10",
+      "variant": "Design ProMax",
+      "fields": {
+        "de_eur_price": 44900,
+        "at_own_weight_kg": 2189,
+        "gross_vehicle_weight_kg": 2665,
+        "electric_continuous_power_kw": 204
+      },
+      "raw_eu_curb_weight_kg": 2264,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/346146/",
+      "audit_note": "ADAC manufacturer spec (C10 BEV ProMax Design AWD 440 kW): DE Grundpreis €44,900, Leergewicht (EU) 2,264 kg -> 2,189 kg AT own weight, GVW 2,665 kg, Nennleistung 204 kW."
+    }
+  ]
+}
