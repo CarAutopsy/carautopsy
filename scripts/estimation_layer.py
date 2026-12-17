@@ -33,10 +33,16 @@ class EstimateStatus(str, Enum):
     EXPIRED = "EXPIRED"
 
 
+class EvidenceClass(str, Enum):
+    PRIORITY_1 = "PRIORITY_1"
+    PRIORITY_2 = "PRIORITY_2"
+    PRIORITY_3 = "PRIORITY_3"
+
+
 # Allowlist: only price fields (and consumption_kwh_100km for E3 only) may be estimated.
 ESTIMABLE_PRICE_FIELDS = frozenset({"at_eur_price", "de_eur_price"})
 ESTIMABLE_E3_ONLY_FIELDS = frozenset({"consumption_kwh_100km"})
-ALLOWED_VERIFIED_EVIDENCE_CLASSES = frozenset({"PRIORITY_1", "PRIORITY_2"})
+ALLOWED_VERIFIED_EVIDENCE_CLASSES = frozenset({EvidenceClass.PRIORITY_1, EvidenceClass.PRIORITY_2})
 
 STATUTORY_REQUIRED_FIELDS = frozenset({
     "at_eur_price",
@@ -104,9 +110,18 @@ class EstimateRecord:
                 f"Field '{self.field}' is not allowlisted for tier '{self.estimation_tier.value}'."
             )
 
-        if self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER and self.expires_at is None:
-            dt = datetime.fromisoformat(self.estimated_at.replace("Z", "+00:00"))
-            self.expires_at = (dt + timedelta(days=90)).isoformat()
+        est_dt = datetime.fromisoformat(self.estimated_at.replace("Z", "+00:00"))
+        if est_dt.tzinfo is None:
+            est_dt = est_dt.replace(tzinfo=timezone.utc)
+        self.estimated_at = est_dt.astimezone(timezone.utc).isoformat()
+
+        if self.expires_at is not None:
+            exp_dt = datetime.fromisoformat(self.expires_at.replace("Z", "+00:00"))
+            if exp_dt.tzinfo is None:
+                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
+            self.expires_at = exp_dt.astimezone(timezone.utc).isoformat()
+        elif self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER:
+            self.expires_at = (est_dt + timedelta(days=90)).astimezone(timezone.utc).isoformat()
 
 
 class EstimationStore:
@@ -133,9 +148,25 @@ class EstimationStore:
             raise ValueError(f"Ambiguous overlapping active estimate for key {k}")
         self.active[k] = rec
 
+    def get_active(self, now: Optional[datetime] = None) -> List[EstimateRecord]:
+        """Return non-expired active estimates."""
+        now_dt = now or datetime.now(timezone.utc)
+        if now_dt.tzinfo is None:
+            now_dt = now_dt.replace(tzinfo=timezone.utc)
+        result: List[EstimateRecord] = []
+        for rec in self.active.values():
+            if rec.expires_at:
+                exp_dt = datetime.fromisoformat(rec.expires_at.replace("Z", "+00:00"))
+                if exp_dt <= now_dt:
+                    continue
+            result.append(rec)
+        return result
+
     def sweep_expired(self, now: Optional[datetime] = None) -> List[EstimateRecord]:
         """Mark expired active estimates as EXPIRED and move them to immutable history."""
         now_dt = now or datetime.now(timezone.utc)
+        if now_dt.tzinfo is None:
+            now_dt = now_dt.replace(tzinfo=timezone.utc)
         expired_keys = []
         for k, rec in self.active.items():
             if rec.expires_at:
@@ -157,22 +188,23 @@ class EstimationStore:
         target_market: str,
         verified_value: float,
         observation_id: str,
-        evidence_class: str,
+        evidence_class: EvidenceClass | str,
         model_year: Optional[str] = None,
         effective_period: Optional[str] = None,
         price_basis: Optional[str] = "gross_list_eur",
     ) -> Optional[EstimateRecord]:
         """Atomically supersede any matching active estimate and record signed_error_pct."""
-        if evidence_class not in ALLOWED_VERIFIED_EVIDENCE_CLASSES:
+        ev_cls = EvidenceClass(evidence_class)
+        if ev_cls not in ALLOWED_VERIFIED_EVIDENCE_CLASSES:
             raise ValueError(
-                f"Evidence class '{evidence_class}' is not Priority 1 or 2; cannot supersede estimate."
+                f"Evidence class '{ev_cls.value}' is not Priority 1 or 2; cannot supersede estimate."
             )
 
         exact_k = (config_id, field_name, target_market, model_year, effective_period, price_basis)
         existing = self.active.pop(exact_k, None)
 
-        if existing is None:
-            # Fallback to (config_id, field_name, target_market)
+        if existing is None and model_year is None and effective_period is None:
+            # Fallback to (config_id, field_name, target_market) only when qualifiers are omitted
             matches = [
                 k for k in self.active
                 if k[0] == config_id and k[1] == field_name and k[2] == target_market
@@ -212,7 +244,10 @@ class EstimationStore:
         for item in data.get("active", []):
             store.add_estimate(EstimateRecord(**item))
         for item in data.get("history", []):
-            store.history.append(EstimateRecord(**item))
+            rec = object.__new__(EstimateRecord)
+            for k, v in item.items():
+                setattr(rec, k, v)
+            store.history.append(rec)
         return store
 
 
