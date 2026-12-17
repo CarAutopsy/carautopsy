@@ -1,0 +1,160 @@
+{
+  "batch_id": "v15-wave8-opencode",
+  "generated_at": "2026-12-17T08:15:00+01:00",
+  "base_sha": "1f6b9da8",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "opel.astra.electric-gs.bev",
+      "make": "Opel",
+      "model": "Astra",
+      "variant": "Electric GS",
+      "fields": {
+        "at_eur_price": 41090,
+        "electric_continuous_power_kw": 62,
+        "at_own_weight_kg": 1658,
+        "gross_vehicle_weight_kg": 2180
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/astra/l-facelift/348571",
+      "audit_note": "ADAC exact trim: Nennleistung 62 kW, Leergewicht (EU) 1,733 kg -> 1,658 kg, GVW 2,180 kg, AT Listenpreis 41,090 EUR.",
+      "raw_eu_curb_weight_kg": 1733
+    },
+    {
+      "config_id": "opel.corsa.electric-136-ps.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric 136 PS",
+      "fields": {
+        "at_eur_price": 30440,
+        "electric_continuous_power_kw": 57,
+        "at_own_weight_kg": 1380,
+        "gross_vehicle_weight_kg": 1920
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/337182",
+      "audit_note": "ADAC exact trim: Nennleistung 57 kW, Leergewicht (EU) 1,455 kg -> 1,380 kg, GVW 1,920 kg, AT Listenpreis 30,440 EUR.",
+      "raw_eu_curb_weight_kg": 1455
+    },
+    {
+      "config_id": "opel.corsa.electric-long-range.bev",
+      "make": "Opel",
+      "model": "Corsa",
+      "variant": "Electric Long Range",
+      "fields": {
+        "at_eur_price": 38045,
+        "electric_continuous_power_kw": 62,
+        "at_own_weight_kg": 1469,
+        "gross_vehicle_weight_kg": 1920
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/328870",
+      "audit_note": "ADAC exact trim: Nennleistung 62 kW, Leergewicht (EU) 1,544 kg -> 1,469 kg, GVW 1,920 kg, AT Listenpreis 38,045 EUR.",
+      "raw_eu_curb_weight_kg": 1544
+    },
+    {
+      "config_id": "opel.grandland.electric-long-range-97-kwh-gs.bev",
+      "make": "Opel",
+      "model": "Grandland",
+      "variant": "Electric Long Range (97 kWh) GS",
+      "fields": {
+        "at_eur_price": 56150,
+        "electric_continuous_power_kw": 105,
+        "at_own_weight_kg": 2180,
+        "gross_vehicle_weight_kg": 2740
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/grandland/2generation/345308",
+      "audit_note": "ADAC exact trim: Nennleistung 105 kW, Leergewicht (EU) 2,255 kg -> 2,180 kg, GVW 2,740 kg, AT Listenpreis 56,150 EUR.",
+      "raw_eu_curb_weight_kg": 2255
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "make": "Leapmotor",
+      "model": "B10 BEV EU (Zaragoza)",
+      "variant": "ProMax EU-DESIGN",
+      "fields": {
+        "at_eur_price": 35400,
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1845,
+        "gross_vehicle_weight_kg": 2300
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/353696/",
+      "audit_note": "ADAC exact trim: Nennleistung 70 kW, Leergewicht (EU) 1,920 kg -> 1,845 kg, GVW 2,300 kg, AT Listenpreis 35,400 EUR.",
+      "raw_eu_curb_weight_kg": 1920
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "make": "Leapmotor",
+      "model": "B10 BEV EU (Zaragoza)",
+      "variant": "ProMax EU-LOOK",
+      "fields": {
+        "at_eur_price": 33400,
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1845,
+        "gross_vehicle_weight_kg": 2300
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/353987/",
+      "audit_note": "ADAC exact trim: Nennleistung 70 kW, Leergewicht (EU) 1,920 kg -> 1,845 kg, GVW 2,300 kg, AT Listenpreis 33,400 EUR.",
+      "raw_eu_curb_weight_kg": 1920
+    },
+    {
+      "config_id": "renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev",
+      "make": "Renault",
+      "model": "Kangoo E-Tech Electric Equilibre (M1 Passenger)",
+      "variant": "Standard",
+      "fields": {
+        "at_eur_price": 35950,
+        "electric_continuous_power_kw": 51,
+        "at_own_weight_kg": 1793,
+        "gross_vehicle_weight_kg": 2360
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/kangoo/iii/326955/",
+      "audit_note": "ADAC exact trim: Nennleistung 51 kW, Leergewicht (EU) 1,868 kg -> 1,793 kg, GVW 2,360 kg, AT Listenpreis 35,950 EUR.",
+      "raw_eu_curb_weight_kg": 1868
+    },
+    {
+      "config_id": "mg.mgs5-ev.luxury-long-range.bev",
+      "make": "MG",
+      "model": "MGS5 EV",
+      "variant": "Luxury Long Range",
+      "fields": {
+        "at_eur_price": 40990,
+        "de_eur_price": 45490,
+        "electric_continuous_power_kw": 84,
+        "at_own_weight_kg": 1717,
+        "gross_vehicle_weight_kg": 2170
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340301/",
+      "audit_note": "ADAC exact trim: Nennleistung 84 kW, Leergewicht (EU) 1,792 kg -> 1,717 kg, GVW 2,170 kg, AT 40,990 EUR, DE 45,490 EUR.",
+      "raw_eu_curb_weight_kg": 1792
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "make": "Nissan",
+      "model": "Leaf",
+      "variant": "Engage+",
+      "fields": {
+        "wltp_consumption_kwh_100km": 13.8,
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1881,
+        "gross_vehicle_weight_kg": 2400
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/341111/",
+      "audit_note": "ADAC exact trim: Nennleistung 70 kW, Leergewicht (EU) 1,956 kg -> 1,881 kg, GVW 2,400 kg, WLTP 13.8 kWh/100km.",
+      "raw_eu_curb_weight_kg": 1956
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "make": "Fiat",
+      "model": "Grande Panda",
+      "variant": "Elektro",
+      "fields": {
+        "de_eur_price": 28990,
+        "wltp_consumption_kwh_100km": 16.7,
+        "electric_continuous_power_kw": 53,
+        "at_own_weight_kg": 1480,
+        "gross_vehicle_weight_kg": 1950
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842",
+      "audit_note": "ADAC exact trim: Nennleistung 53 kW, Leergewicht (EU) 1,555 kg -> 1,480 kg, GVW 1,950 kg, WLTP 16.7 kWh/100km, DE Listenpreis 28,990 EUR.",
+      "raw_eu_curb_weight_kg": 1555
+    }
+  ]
+}
