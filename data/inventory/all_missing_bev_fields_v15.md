@@ -1,8 +1,8 @@
-# All Missing BEV Fields — v15 (Post R-INT-094)
+# All Missing BEV Fields — v15 (Post R-INT-095)
 
-- **Generated:** 2026-12-17 (after R-INT-081..094)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=215`, `TCO_READY_AT=0`, `TCO_READY_DE=29`, `PARTIAL_MISSING_STATUTORY_FIELDS=875`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 63
+- **Generated:** 2026-12-17 (after R-INT-081..095)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=225`, `TCO_READY_AT=0`, `TCO_READY_DE=29`, `PARTIAL_MISSING_STATUTORY_FIELDS=865`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 53
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
@@ -32,24 +32,14 @@
 | XPeng | L03 | Performance | `xpeng.l03.d03v.performance.awd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | L03 | Performance Ultra | `xpeng.l03.d03v.performance-ultra.awd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | Tesla | Model 3 | Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
-| Leapmotor | B10 BEV EU (Zaragoza) | ProMax EU-DESIGN | `leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Leapmotor | B10 BEV EU (Zaragoza) | ProMax EU-LOOK | `leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
 | Lotus | Emeya 600 / Emeya 900 (MY2025-2026) | Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Opel | Astra | Electric GS | `opel.astra.electric-gs.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Opel | Corsa | Electric 136 PS | `opel.corsa.electric-136-ps.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Opel | Corsa | Electric Long Range | `opel.corsa.electric-long-range.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Opel | Grandland | Electric Long Range (97 kWh) GS | `opel.grandland.electric-long-range-97-kwh-gs.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
-| Renault | Kangoo E-Tech Electric Equilibre (M1 Passenger) | Standard | `renault.kangoo-e-tech-electric-equilibre-m1-passenger.standard.fwd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
 | Tesla | Model 3 | Standard Range RWD | `tesla.model-3.standard-rwd.bev` | electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | XPeng | G9L | Standard | `xpeng.g9l.standard.rwd.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | Lotus | Emeya 600 / Emeya 900 (MY2025-2026) | Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
-| MG | MGS5 EV | Luxury Long Range | `mg.mgs5-ev.luxury-long-range.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
-| Nissan | Leaf | Engage+ | `nissan.leaf.gen3-2026.engage.fwd.my2026.bev` | consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | consumption_kwh_100km, gross_vehicle_weight_kg |
 | Peugeot | 208 / E-208 | E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline] | `peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg | de_eur_price, consumption_kwh_100km |
 | Rimac | Nevera & Nevera R | Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | Rolls-Royce | Spectre Black Badge (RR25, ab 11/26) | Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | XPeng | G9L | RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev` | consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | consumption_kwh_100km, gross_vehicle_weight_kg |
-| Fiat | Grande Panda | Elektro | `fiat.grande-panda.elektro.my2026.bev` | consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, consumption_kwh_100km, gross_vehicle_weight_kg |
 | Forthing | 5er | 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | consumption_kwh_100km, gross_vehicle_weight_kg |
 | Lotus | Eletre 900 (MY2025-2026) | Standard | `lotus.eletre-900-my2025-2026.standard.awd.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | consumption_kwh_100km, gross_vehicle_weight_kg |
 | Polestar | Coupé | live page, undated | `polestar.coup.live-page-undated.bev` | at_eur_price, consumption_kwh_100km, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, consumption_kwh_100km, gross_vehicle_weight_kg |
