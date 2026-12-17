@@ -13,6 +13,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from estimation_layer import (
+    EstimateQualifierMismatch,
     EstimateRecord,
     EstimateStatus,
     EstimationStore,
@@ -141,7 +142,7 @@ class TestEstimationLayer(unittest.TestCase):
         self.assertEqual(superseded.status, EstimateStatus.SUPERSEDED)
         self.assertEqual(superseded.signed_error_pct, -3.84)
 
-    def test_mismatched_model_year_returns_none(self):
+    def test_mismatched_model_year_reports_candidate(self):
         store = EstimationStore()
         rec = EstimateRecord(
             estimate_id="est-synth-my26",
@@ -160,16 +161,18 @@ class TestEstimationLayer(unittest.TestCase):
             model_year="2026",
         )
         store.add_estimate(rec)
-        res = store.ingest_verified(
-            config_id="synthetic.test.bev",
-            field_name="at_eur_price",
-            target_market="AT",
-            verified_value=42990,
-            observation_id="obs-synth-my27",
-            evidence_class=EvidenceClass.PRIORITY_2,
-            model_year="2027",
-        )
-        self.assertIsNone(res)
+        with self.assertRaises(EstimateQualifierMismatch) as caught:
+            store.ingest_verified(
+                config_id="synthetic.test.bev",
+                field_name="at_eur_price",
+                target_market="AT",
+                verified_value=42990,
+                observation_id="obs-synth-my27",
+                evidence_class=EvidenceClass.PRIORITY_2,
+                model_year="2027",
+            )
+        self.assertEqual(caught.exception.requested_key[3], "2027")
+        self.assertEqual(caught.exception.candidate_keys, tuple(store.active))
         self.assertEqual(len(store.active), 1)
         self.assertEqual(len(store.history), 0)
 
@@ -194,10 +197,12 @@ class TestEstimationLayer(unittest.TestCase):
                     model_year=my,
                 )
             )
-        self.assertIsNone(store.ingest_verified(
-            "synthetic.test.bev", "at_eur_price", "AT", 42990,
-            "obs-synth-ambig", EvidenceClass.PRIORITY_2,
-        ))
+        with self.assertRaises(EstimateQualifierMismatch) as caught:
+            store.ingest_verified(
+                "synthetic.test.bev", "at_eur_price", "AT", 42990,
+                "obs-synth-ambig", EvidenceClass.PRIORITY_2,
+            )
+        self.assertEqual(caught.exception.candidate_keys, tuple(store.active))
         self.assertEqual(len(store.active), 2)
 
     def test_get_active_and_naive_utc_normalization(self):
@@ -355,7 +360,9 @@ class TestEstimateIntegrity(unittest.TestCase):
 
     def test_mismatch_logs_only_live_candidates_for_same_market(self):
         with self.assertLogs("estimation_layer", level="WARNING") as logs:
-            self.assertIsNone(self.ingest(model_year=None))
+            with self.assertRaises(EstimateQualifierMismatch) as caught:
+                self.ingest(model_year=None)
+        self.assertEqual(caught.exception.candidate_keys, tuple(self.store.active))
         self.assertIn("2026-01", logs.output[0])
         self.assertIn("gross_list_eur", logs.output[0])
         self.assertFalse(self.store.history)
@@ -363,6 +370,38 @@ class TestEstimateIntegrity(unittest.TestCase):
             self.assertIsNone(self.store.ingest_verified(
                 "other", "at_eur_price", "AT", 40000, "obs", "PRIORITY_1"
             ))
+
+    def test_statutory_fields_forbidden_even_if_active_policy_expands(self):
+        for field in ("at_own_weight_kg", "electric_continuous_power_kw"):
+            with patch("estimation_layer.ESTIMABLE_PRICE_FIELDS", {field}):
+                for status in EstimateStatus:
+                    for tier in EstimationTier:
+                        with self.assertRaisesRegex(ValueError, "must never be estimated"):
+                            replace(self.rec, field=field, status=status, estimation_tier=tier)
+
+    def test_reject_tampered_history_fields_and_wrong_tiers(self):
+        self.ingest()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "tampered.json"
+            for status in ("EXPIRED", "SUPERSEDED"):
+                for field in ("at_own_weight_kg", "electric_continuous_power_kw",
+                              "unknown_field", "consumption_kwh_100km"):
+                    data = self.store.to_dict()
+                    data["history"][0].update(field=field, status=status)
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        EstimationStore.load(path)
+
+    def test_mismatch_excludes_expired_and_other_markets(self):
+        self.store.add_estimate(replace(self.rec, model_year="2025", expires_at="2026-02-01"))
+        self.store.add_estimate(replace(self.rec, target_market="DE"))
+        before = self.store.to_dict()
+        with self.assertRaises(EstimateQualifierMismatch) as caught:
+            self.ingest(model_year=None, now=datetime(2026, 2, 1))
+        self.assertEqual(caught.exception.candidate_keys, (
+            ("car", "at_eur_price", "AT", "2026", "2026-01", "gross_list_eur"),
+        ))
+        self.assertEqual(self.store.to_dict(), before)
 
     def test_archived_field_survives_policy_change(self):
         original = self.ingest()
@@ -393,7 +432,8 @@ class TestEstimateIntegrity(unittest.TestCase):
     def test_exact_key_only(self):
         for mismatch in (dict(model_year=None), dict(effective_period=None),
                          dict(price_basis="net"), dict(model_year=None, effective_period=None)):
-            self.assertIsNone(self.ingest(**mismatch))
+            with self.assertRaises(EstimateQualifierMismatch):
+                self.ingest(**mismatch)
         self.assertEqual(len(self.store.active), 1)
         self.assertFalse(self.store.history)
 

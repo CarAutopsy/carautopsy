@@ -47,6 +47,15 @@ class EvidenceClass(str, Enum):
 # Allowlist: only price fields (and consumption_kwh_100km for E3 only) may be estimated.
 ESTIMABLE_PRICE_FIELDS = frozenset({"at_eur_price", "de_eur_price"})
 ESTIMABLE_E3_ONLY_FIELDS = frozenset({"consumption_kwh_100km"})
+NEVER_ESTIMABLE_FIELDS = frozenset({"at_own_weight_kg", "electric_continuous_power_kw"})
+# Preserve only documented historical combinations when active policy narrows.
+ARCHIVED_ESTIMABLE_FIELDS = {
+    EstimationTier.E1_CROSS_MARKET: frozenset({"at_eur_price", "de_eur_price"}),
+    EstimationTier.E2_TRIM_INTERPOLATION: frozenset({"at_eur_price", "de_eur_price"}),
+    EstimationTier.E3_PRESS_OR_DEALER: frozenset({
+        "at_eur_price", "de_eur_price", "consumption_kwh_100km",
+    }),
+}
 ALLOWED_VERIFIED_EVIDENCE_CLASSES = frozenset({EvidenceClass.PRIORITY_1, EvidenceClass.PRIORITY_2})
 
 STATUTORY_REQUIRED_FIELDS = frozenset({
@@ -56,6 +65,18 @@ STATUTORY_REQUIRED_FIELDS = frozenset({
     "electric_continuous_power_kw",
     "consumption_kwh_100km",
 })
+
+
+class EstimateQualifierMismatch(ValueError):
+    """Live estimates exist for this vehicle, field and market, but none match exactly."""
+
+    def __init__(self, requested_key: tuple, candidate_keys: tuple[tuple, ...]) -> None:
+        self.requested_key = requested_key
+        self.candidate_keys = candidate_keys
+        super().__init__(
+            f"Estimate qualifier mismatch: requested={requested_key!r} "
+            f"active_candidates={candidate_keys!r}"
+        )
 
 
 class StatutoryFirewallError(ValueError):
@@ -131,13 +152,16 @@ class EstimateRecord:
         object.__setattr__(self, "value_status", ValueStatus.ESTIMATED)
         object.__setattr__(self, "status", EstimateStatus(self.status))
 
-        # Retired observations retain their original field even when policy changes.
-        if self.status == EstimateStatus.ACTIVE and not (
-            self.field in ESTIMABLE_PRICE_FIELDS or (
+        if self.field in NEVER_ESTIMABLE_FIELDS:
+            raise ValueError(f"Field '{self.field}' must never be estimated")
+        if self.status == EstimateStatus.ACTIVE:
+            allowed = self.field in ESTIMABLE_PRICE_FIELDS or (
                 self.field in ESTIMABLE_E3_ONLY_FIELDS
                 and self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER
             )
-        ):
+        else:
+            allowed = self.field in ARCHIVED_ESTIMABLE_FIELDS[self.estimation_tier]
+        if not allowed:
             raise ValueError(
                 f"Field '{self.field}' is not allowlisted for tier '{self.estimation_tier.value}'."
             )
@@ -225,7 +249,11 @@ class EstimationStore:
         *,
         now: Optional[datetime] = None,
     ) -> Optional[EstimateRecord]:
-        """Atomically supersede any matching active estimate and record signed_error_pct."""
+        """Supersede an exact live match, returning None for absent or expired entries.
+
+        Catch EstimateQualifierMismatch to reconcile other live candidate keys.
+        A mismatch leaves both collections untouched.
+        """
         ev_cls = EvidenceClass(evidence_class)
         if ev_cls not in ALLOWED_VERIFIED_EVIDENCE_CLASSES:
             raise ValueError(
@@ -244,10 +272,9 @@ class EstimationStore:
                 if key[:3] == exact_k[:3] and not rec.is_expired(instant)
             ]
             if candidates:
-                logging.getLogger(__name__).warning(
-                    "Estimate qualifier mismatch: requested=%r active_candidates=%r",
-                    exact_k, candidates,
-                )
+                mismatch = EstimateQualifierMismatch(exact_k, tuple(candidates))
+                logging.getLogger(__name__).warning("%s", mismatch)
+                raise mismatch
             return None
         if existing.is_expired(instant):
             self._archive(exact_k, replace(existing, status=EstimateStatus.EXPIRED))
