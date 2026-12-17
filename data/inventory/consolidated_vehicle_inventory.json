@@ -69059,7 +69059,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "renault.4-e-tech.evolution.fwd.bev",
@@ -73795,7 +73796,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -73807,9 +73808,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1372,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1865,
+        "consumption_kwh_100km": 14.2
       },
       "spec_provenance": {
         "battery_usable_kwh": "219:G24-REN-002",
@@ -73923,7 +73925,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 27590,
+        "de_eur_price": 26490
+      }
     },
     {
       "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
@@ -93722,7 +93728,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "skoda.rapid.gen1-2016.1-2-tsi-66-kw.fwd.liftback.my2016.ice",

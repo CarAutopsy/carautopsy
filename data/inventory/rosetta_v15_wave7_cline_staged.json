@@ -1,0 +1,34 @@
+{
+  "wave": "v15-wave7-cline",
+  "status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "renault.r5.standard.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Standard (Evolution 120 PS urban range, 40 kWh)",
+      "fields": { "at_eur_price": 27590, "de_eur_price": 26490, "consumption_kwh_100km": 14.2, "electric_continuous_power_kw": 70, "at_own_weight_kg": 1372, "gross_vehicle_weight_kg": 1865 },
+      "raw_eu_curb_weight_kg": 1447,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/335656/",
+      "audit_note": "Generic 'Standard' variant mapped to the entry trim of the current AT/DE lineup: ADAC exact trim 'Renault R5 E-Tech Electric 120 Urban Range (40 kWh) Evolution (ab 01/25)' (page 335656). Battery matches the row's existing specs (battery_usable_kwh=40 @G24-REN-002, netto 40.0 kWh; ADAC range 321 km vs existing wltp_range_km=315 from the G24-REN packet). ADAC exact trim: Nennleistung 70 kW (Systemleistung 90 kW/122 PS, Motorcode 6AK26), Leergewicht (EU) 1.447 kg -> 1.372 kg (1447-75), Zul. Gesamtgewicht 1.865 kg, Verbrauch WLTP 14,2 kWh/100km. de_eur_price 26.490 = ADAC DE Grundpreis = official renault.de R5 MY26 page 'RENAULT 5 UPE zzgl. Ueberfuehrung 26.490 EUR' (the 24.901 EUR 'Fahrzeugpreis' in the renault.de financing example is a limited-time promotional offer price, EXCLUDED per no-promo rule). at_eur_price 27.590 = official Renault Austria Preisliste 'Renault 5 E-Tech Electric' (cdn.group.renault.com/ren/at/renaultat/downloadcenter, Datenstand 04.11.2026, Bruttopreis inkl. 20% USt, NoVA 0%): Evolution 120 PS urban range netto 22.991,67 / brutto 27.590,00; it is the cheapest version in the current AT list (Evolution 120 27.590 / Techno 120 29.690 / 150 comfort range 32.690 / Iconic Five 150 34.890 / Roland Garros 150 36.590). NOTE: existing market_observations entry AT 23.490 has price_basis 'promo_cash' (NEXUS #219/#220) - promotional, superseded here by the official list price; existing sibling config renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev already carries cont=70/own=1372 (consistent)."
+    },
+    {
+      "config_id": "polestar.coup.live-page-undated.bev",
+      "make": "Polestar",
+      "model": "Coupé",
+      "variant": "live page, undated",
+      "fields": {},
+      "source_url": "https://www.polestar.com/at/polestar-6/",
+      "audit_note": "UNVERIFIABLE - all requested fields (at_eur_price, de_eur_price, consumption_kwh_100km, at_own_weight_kg, gross_vehicle_weight_kg) intentionally omitted per the wave7 rule for undated/placeholder live pages. The referenced Polestar AT page (polestar.com/at/polestar-6/) is a concept teaser page ('Polestar Elektro-Roadster-Konzept - Der Beginn von Polestar 6') describing the 2+2 Electric Roadster Concept (O2): it contains NO prices, NO homologated technical data, NO market launch date, and footnotes explicitly state 'Video und Bilder zeigen ein Konzeptfahrzeug. Design und Funktionen des Serienfahrzeugs koennen sich aendern' and 'Zielwerte. Aenderungen vorbehalten'. The Polestar 6 is not orderable in AT or DE (no AT/DE pricing exists anywhere official). Any staged price/weight/consumption would be invention, not verification. FLAG for audit: existing spec assertion electric_continuous_power_kw=75 @S033-F-001 is not corroborated by any official Polestar source (the live page lists no power data) and appears to be a research-packet placeholder artifact."
+    },
+    {
+      "config_id": "skoda.rs.live-page-undated.bev",
+      "make": "Skoda",
+      "model": "RS",
+      "variant": "live page, undated",
+      "fields": {},
+      "source_url": "https://www.skoda.at/markenwelt/rs",
+      "audit_note": "UNVERIFIABLE - all requested fields (at_eur_price, de_eur_price, consumption_kwh_100km, at_own_weight_kg, gross_vehicle_weight_kg) intentionally omitted per the wave7 rule for undated/placeholder live pages. The referenced page skoda.at/markenwelt/rs is a brand-world marketing page for the SKODA RS TRIM LINE ('Skoda RS-Modelle - Sechs Modelle, bis zu 340 PS'), spanning six different models across two powertrains: BEV RS models Elroq RS, Enyaq RS, Enyaq Coupe RS (250 kW/340 PS each) and ICE models Kodiaq RS, Octavia RS, Octavia Combi RS. It is NOT a model page for one specific vehicle - a standalone 'Skoda RS' model does not exist; the actual BEV RS vehicles have their own atlas configs. No single price, consumption or weight can be attributed to this config from the page (it contains no prices at all and mixes ICE and BEV models). FLAG for audit: existing spec assertion electric_continuous_power_kw=77 @S033-C-001 corresponds to no real Skoda RS BEV (the BEV RS models are 250 kW system power) and appears to be a research-packet placeholder artifact."
+    }
+  ]
+}
