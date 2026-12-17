@@ -99447,10 +99447,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -114372,6 +114377,10 @@
         {
           "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
           "reason": "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        },
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
         }
       ],
       "evidence_flags": [
@@ -114380,7 +114389,7 @@
         "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 85,
       "identifiers": [],
       "prices": {
@@ -114509,6 +114518,10 @@
         {
           "source_id": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
           "reason": "G9L null fields with reason: kerb_weight: not stated in newsroom source; gross_net_battery_split: not stated (110-kWh-NCM as printed); ac_charging: not stated in newsroom source; tyre_sizes: Michelin mentioned without size; warranty: not restated in this PR; DE warranty terms recorded separately from xpeng.com/de news 2024-11-14"
+        },
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
         }
       ],
       "evidence_flags": [
@@ -114517,7 +114530,7 @@
         "XPENG_G9L_MAGNA_GRAZ_PRODUCTION"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 85,
       "identifiers": [],
       "prices": {
@@ -114972,6 +114985,10 @@
         {
           "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
           "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
+        },
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
         }
       ],
       "evidence_flags": [
@@ -114981,7 +114998,7 @@
         "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": [],
       "prices": {
@@ -115118,6 +115135,10 @@
         {
           "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
           "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
+        },
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
         }
       ],
       "evidence_flags": [
@@ -115127,7 +115148,7 @@
         "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": [],
       "prices": {
@@ -115264,6 +115285,10 @@
         {
           "source_id": "R-INT-010:c9a0615:b002-correction-addendum:evidence",
           "reason": "ALL merged-cell assignments visually CONFIRMED correct as recorded in B002 (frunk 89=Std+Long, 44=Perf+Ultra, PowerX none; drive Heckantrieb Std+Long, Allrad Perf+Ultra; battery 71.1/70.4 spans Long+Perf+Ultra; AC 8.3 and DC 236 span Long+Perf+Ultra; DC times 20/18 span Long+Perf+Ultra); no corrections"
+        },
+        {
+          "source_id": "R-INT-109",
+          "reason": "no verified AT price; DE-only commercial row"
         }
       ],
       "evidence_flags": [
@@ -115273,7 +115298,7 @@
         "XPENG_B003_B002_CORRECTION_APPLIED"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": [],
       "prices": {
