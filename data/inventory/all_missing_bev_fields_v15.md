@@ -1,20 +1,14 @@
-# All Missing BEV Fields — v15 (Post R-INT-087)
+# All Missing BEV Fields — v15 (Post R-INT-088)
 
-- **Generated:** 2026-12-17 (after R-INT-081..087)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=116`, `TCO_READY_AT=4`, `TCO_READY_DE=105`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 162
+- **Generated:** 2026-12-17 (after R-INT-081..088)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=128`, `TCO_READY_AT=4`, `TCO_READY_DE=93`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 150
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
 | Audi | Q4 e-tron | Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
 | BYD | Dolphin Surf | Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | at_eur_price | — |
-| BYD | Seal | Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
-| BYD | Seal | Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
-| Citroen | C3 / e-C3 | Citroën ë- Standard Range You | `citroen.c3.citro-n-standard-range-you.bev` | at_own_weight_kg | — |
-| Citroen | C3 / e-C3 | ë- Elektromotor 113 Standard-Range | `citroen.c3.elektromotor-113-standard-range.bev` | at_own_weight_kg | — |
 | Citroen | C3 / e-C3 | ë- Standard Range You | `citroen.c3.standard-range-you.bev` | at_own_weight_kg | — |
-| Citroen | C5 Aircross | ë- Elektro 210 Standard Range | `citroen.c5-aircross.elektro-210-standard-range.bev` | at_own_weight_kg | — |
-| Citroen | C5 Aircross | ë- Elektro 230 Long Range | `citroen.c5-aircross.elektro-230-long-range.bev` | at_own_weight_kg | — |
 | Fiat | 600e | 600 Elektro ICON | `fiat.600e.600-elektro-icon.bev` | — | de_eur_price |
 | Fiat | 600e | 600 Elektro POP | `fiat.600e.600-elektro-pop.bev` | — | de_eur_price |
 | Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
@@ -27,12 +21,6 @@
 | Kia | EV6 | GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV9 | 76.1 kWh RWD Air (160 kW) | `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
 | MG | MGS5 EV | Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | at_eur_price | — |
-| Mercedes-Benz | CLA 200 elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev` | at_own_weight_kg | — |
-| Mercedes-Benz | CLA 350 4MATIC elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev` | at_own_weight_kg | — |
-| Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 250 elektrisch (Österreich-Edition) | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev` | at_own_weight_kg | — |
-| Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 300 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev` | at_own_weight_kg | — |
-| Mercedes-Benz | GLC Electric (250 / 300 4MATIC / 400 4MATIC) | GLC 400 4MATIC | `mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev` | at_own_weight_kg | — |
-| Peugeot | E-308 SW | SW Elektro 156 (55.4 kWh) | `peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
 | Skoda | Elroq | Škoda 85 | `skoda.elroq.koda-85.bev` | at_own_weight_kg | — |
