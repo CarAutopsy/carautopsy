@@ -10,8 +10,8 @@
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 206,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 842,
-    "TCO_READY_AT_AND_DE": 243,
-    "TCO_READY_DE": 25
+    "TCO_READY_AT_AND_DE": 247,
+    "TCO_READY_DE": 21
   },
   "tco_ready_by_powertrain": {
     "BEV": 263,
@@ -15638,13 +15638,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -16962,13 +16960,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -17037,13 +17033,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -21937,13 +21931,11 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {

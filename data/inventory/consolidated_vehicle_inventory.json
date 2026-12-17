@@ -74009,6 +74009,17 @@
           "source_ids": [
             "NEXUS #219"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 27590.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
+          ]
         }
       ],
       "provenance": [
@@ -80114,6 +80125,17 @@
           "source_ids": [
             "SKODA_DE_2026"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37780.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
+          ]
         }
       ],
       "provenance": [
@@ -80371,6 +80393,17 @@
           "source_id": "SKODA_DE_2026",
           "source_ids": [
             "SKODA_DE_2026"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 53850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
           ]
         }
       ],
@@ -99560,6 +99593,17 @@
           "source_id": "NEXUS #281",
           "source_ids": [
             "NEXUS #281"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 37970.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
           ]
         }
       ],
