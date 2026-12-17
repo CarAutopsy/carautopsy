@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 24,
+    "total_entries": 23,
     "by_market": {
-      "AT": 19,
+      "AT": 18,
       "DE": 5
     },
     "by_missing_count": {
-      "1": 19,
+      "1": 18,
       "2": 5
     },
-    "one_field_away": 19,
+    "one_field_away": 18,
     "two_fields_away": 5
   },
   "at_near_ready": [
@@ -54,56 +54,6 @@
       "make": "Tesla",
       "model": "Model 3",
       "variant": "Long Range AWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "TCO_READY_DE",
@@ -500,6 +450,38 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "make": "Rimac",
+      "model": "Nevera & Nevera R",
+      "variant": "Nevera (150 units)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 50,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
       "make": "Forthing",
       "model": "5er",
@@ -559,6 +541,31 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "make": "Rimac",
+      "model": "Nevera & Nevera R",
+      "variant": "Nevera (150 units)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 50,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
       "make": "Alpine",
       "model": "A290 (GT / GT Performance / GTS)",
@@ -588,38 +595,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 32,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
       "research_priority": "P2"
     },
     {
@@ -714,56 +689,6 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "tesla.model-3.highland.long-range-rwd.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Long Range RWD",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
-      "config_id": "tesla.model-3.highland.performance.bev",
-      "make": "Tesla",
-      "model": "Model 3",
-      "variant": "Performance",
-      "powertrain": "BEV",
-      "market": "AT",
-      "tier": "TCO_READY_DE",
-      "non_ready_market_flag": "at_ready",
-      "missing_fields": [
-        "at_eur_price"
-      ],
-      "missing_count": 1,
-      "blocking_field_details": [
-        {
-          "field": "at_eur_price",
-          "blocks_market": "AT",
-          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
-        }
-      ],
-      "other_market_ready": true,
-      "brand_popularity_rank": 2,
-      "research_priority": "P1"
-    },
-    {
       "config_id": "kia.ev3.81-4-kwh-awd-gt.bev",
       "make": "Kia",
       "model": "EV3",
@@ -1164,6 +1089,63 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "make": "Rimac",
+      "model": "Nevera & Nevera R",
+      "variant": "Nevera (150 units)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 50,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "make": "Rimac",
+      "model": "Nevera & Nevera R",
+      "variant": "Nevera (150 units)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 50,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
       "make": "Forthing",
       "model": "5er",
@@ -1225,38 +1207,6 @@
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 32,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
-      "make": "Rimac",
-      "model": "Nevera & Nevera R",
-      "variant": "Nevera (150 units)",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 50,
       "research_priority": "P2"
     },
     {

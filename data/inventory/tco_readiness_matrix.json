@@ -3,15 +3,15 @@
   "generated_at": "2026-12-07",
   "total_configurations": 1316,
   "counts_by_segment": {
-    "European commercial": 1110,
+    "European commercial": 1100,
     "Historical research": 186,
-    "Non-European research": 20
+    "Non-European research": 30
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 206,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 842,
-    "TCO_READY_AT_AND_DE": 247,
-    "TCO_READY_DE": 21
+    "NON_EU_OR_HISTORICAL_RESEARCH": 216,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 832,
+    "TCO_READY_AT_AND_DE": 249,
+    "TCO_READY_DE": 19
   },
   "tco_ready_by_powertrain": {
     "BEV": 263,
@@ -2732,8 +2732,8 @@
       "model": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
       "variant": "X1 sDrive18i Steptronic (100 kW / 136 PS, Petrol, FWD) & xDrive30e (240 kW / 326 PS, PHEV, AWD)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -5240,8 +5240,8 @@
       "model": "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
       "variant": "Duster Expression Mild Hybrid 140 (MY26, 103 kW / 140 PS, 1,199 ccm, 6-Gang Manual, FWD)",
       "powertrain": "MHEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -5427,8 +5427,8 @@
       "model": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
       "variant": "Sandero (MY26 AT lineup: TCe 100 / TCe 110 / Hybrid 155; S001 entry reconciled at €13,490 gross / €10,984.13 net)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -15256,8 +15256,8 @@
       "model": "Clio",
       "variant": "Evolution TCe 115 (MY26), 84 kW (115 PS), 6-speed manual, Petrol",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -15876,12 +15876,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
+        "electric_continuous_power_kw"
       ],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -16245,8 +16243,8 @@
       "model": "Ibiza entry (AT promo page located; unbundled list-price PDF pending)",
       "variant": "Ibiza entry (AT promo page located; unbundled list-price PDF pending)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -21633,8 +21631,8 @@
       "model": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
       "variant": "Škoda Karoq Selection (85–110 kW / 115–150 PS)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -21899,13 +21897,11 @@
       "variant": "Long Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -21915,13 +21911,11 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -22782,8 +22776,8 @@
       "model": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
       "variant": "Yaris Cross Teamplayer 1.5l Hybrid 2WD Automatik E-CVT (96 kW / 130 PS, HEV)",
       "powertrain": "HEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -24321,8 +24315,8 @@
       "model": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
       "variant": "Polo 4Me / Life 1.0 TSI 70 kW (95 PS) Schaltgetriebe (FWD, Petrol)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -24490,8 +24484,8 @@
       "model": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
       "variant": "T-Cross 4Me / Life 1.0 TSI 70 kW (95 PS) 5-Gang & 85 kW (115 PS) 6-Gang / 7-Gang DSG (FWD, Petrol)",
       "powertrain": "ICE",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -25406,8 +25400,8 @@
       "model": "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
       "variant": "Tiguan 4Me / Life 1.5 eTSI DSG (96 kW / 130 PS & 118 kW / 160 PS, Mild-Hybrid Petrol)",
       "powertrain": "MHEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,

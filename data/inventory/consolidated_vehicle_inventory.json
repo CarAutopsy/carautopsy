@@ -9185,11 +9185,15 @@
         {
           "source_id": "R-INT-035:BMW_AT_DE_202611",
           "reason": "Reclassified from BEV to ICE (X1 sDrive18i petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -21579,13 +21583,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Dacia Duster mild-hybrid 140 reclassified from BEV to MHEV."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -22195,13 +22203,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Dacia Sandero petrol/HEV lineup reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -71093,13 +71105,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Renault Clio TCe 115 petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -75573,11 +75589,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": 2225,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2550
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "221:NX-221-5",
-        "wltp_consumption_kwh_100km": "221:NX-221-5"
+        "wltp_consumption_kwh_100km": "221:NX-221-5",
+        "gross_vehicle_weight_kg": "R-INT-107:RIMAC_GVW"
       },
       "spec_assertions": [
         {
@@ -76650,13 +76667,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "SEAT Ibiza petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -97638,13 +97659,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Skoda Karoq petrol reclassified from BEV to ICE."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -99452,6 +99477,17 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 45970.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
+          ]
         }
       ],
       "provenance": [
@@ -99526,6 +99562,17 @@
           "source_id": "NEXUS #281",
           "source_ids": [
             "NEXUS #281"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 59470.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #219",
+          "source_ids": [
+            "NEXUS #219"
           ]
         }
       ],
@@ -104168,13 +104215,17 @@
         {
           "source_id": "R-INT-040:NON_BEV_POWERTRAIN_CLEANUP",
           "reason": "Toyota Yaris Cross 1.5L Hybrid reclassified from BEV to HEV."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_040"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -109706,11 +109757,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to ICE (1.0 TSI petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -110176,11 +110231,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to ICE (1.0 TSI petrol)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
@@ -112588,11 +112647,15 @@
         {
           "source_id": "R-INT-033:VW_AT_DE_2026",
           "reason": "Reclassified from BEV to MHEV (1.5 eTSI mild-hybrid)."
+        },
+        {
+          "source_id": "R-INT-107",
+          "reason": "non-BEV row excluded from BEV missing-fields report"
         }
       ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "NON_BEV_EXCLUDED",
       "completeness_score": 10,
       "identifiers": []
     },
