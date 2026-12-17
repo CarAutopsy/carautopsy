@@ -3,19 +3,19 @@
   "generated_at": "2026-12-07",
   "total_configurations": 1316,
   "counts_by_segment": {
-    "European commercial": 1119,
+    "European commercial": 1111,
     "Historical research": 186,
-    "Non-European research": 11
+    "Non-European research": 19
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 860,
-    "TCO_READY_AT": 4,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 205,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 857,
+    "TCO_READY_AT": 3,
     "TCO_READY_AT_AND_DE": 235,
-    "TCO_READY_DE": 20
+    "TCO_READY_DE": 16
   },
   "tco_ready_by_powertrain": {
-    "BEV": 254,
+    "BEV": 249,
     "HEV": 4,
     "ICE": 1
   },
@@ -7603,10 +7603,10 @@
       "model": "Puma Gen-E",
       "variant": "Gen-E Sound Edition (DE 43 kWh)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -10529,10 +10529,10 @@
       "model": "IM5",
       "variant": "100 kWh Premium",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -10545,10 +10545,10 @@
       "model": "IM5",
       "variant": "100 kWh Premium AWD",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -12773,10 +12773,10 @@
       "model": "5 EV",
       "variant": "Exclusive 61 kWh",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -14146,8 +14146,8 @@
       "model": "208 / E-208",
       "variant": "E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline]",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -14799,8 +14799,8 @@
       "model": "Coupé",
       "variant": "live page, undated",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -20535,8 +20535,8 @@
       "model": "RS",
       "variant": "live page, undated",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
@@ -21901,9 +21901,9 @@
       "model": "Model 3",
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_AT",
-      "at_ready": true,
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [],
