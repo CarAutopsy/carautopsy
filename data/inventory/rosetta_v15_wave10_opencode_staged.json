@@ -1,0 +1,69 @@
+{
+  "wave": "v15-wave10-opencode",
+  "status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Standard",
+      "fields": {
+        "de_eur_price": 79600,
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2725,
+        "gross_vehicle_weight_kg": 3400
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353138/",
+      "audit_note": "ADAC exact trim: Nennleistung 160 kW, Leergewicht (EU) 2,800 kg -> 2,725 kg, GVW 3,400 kg, DE Listenpreis 79,600 EUR.",
+      "raw_eu_curb_weight_kg": 2800
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "AWD Performance Ultra (6-seater)",
+      "fields": {
+        "at_eur_price": 85600,
+        "consumption_kwh_100km": 22.5,
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2685,
+        "gross_vehicle_weight_kg": 3360
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353139/",
+      "audit_note": "ADAC exact trim: Verbrauch 22.5 kWh/100km, Nennleistung 160 kW, Leergewicht (EU) 2,760 kg -> 2,685 kg, GVW 3,360 kg, AT Listenpreis 85,600 EUR.",
+      "raw_eu_curb_weight_kg": 2760
+    },
+    {
+      "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "AWD Performance Ultra (7-seater)",
+      "fields": {
+        "at_eur_price": 79600,
+        "consumption_kwh_100km": 22.5,
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2725,
+        "gross_vehicle_weight_kg": 3400
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353138/",
+      "audit_note": "ADAC exact trim: Verbrauch 22.5 kWh/100km, Nennleistung 160 kW, Leergewicht (EU) 2,800 kg -> 2,725 kg, GVW 3,400 kg, AT Listenpreis 79,600 EUR.",
+      "raw_eu_curb_weight_kg": 2800
+    },
+    {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "variant": "Long Range 2WD 7-seat Ultra",
+      "fields": {
+        "de_eur_price": 74600,
+        "consumption_kwh_100km": 21.1,
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2625,
+        "gross_vehicle_weight_kg": 3300
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9l/1generation/353136/",
+      "audit_note": "ADAC exact trim: Verbrauch 21.1 kWh/100km, Nennleistung 110 kW, Leergewicht (EU) 2,700 kg -> 2,625 kg, GVW 3,300 kg, DE Listenpreis 74,600 EUR.",
+      "raw_eu_curb_weight_kg": 2700
+    }
+  ]
+}
