@@ -1,0 +1,2320 @@
+{
+  "totals": {
+    "past": {
+      "review_family": 395,
+      "review_variant": 366,
+      "qualifier_conflict": 28,
+      "review_powertrain": 13,
+      "absent_make": 88
+    },
+    "current": {
+      "review_variant": 286,
+      "review_family": 241,
+      "review_powertrain": 23,
+      "qualifier_conflict": 38,
+      "absent_make": 89
+    },
+    "future": {
+      "review_powertrain": 1,
+      "review_variant": 3,
+      "absent_make": 1
+    }
+  },
+  "current_groups": [
+    {
+      "make": "Abarth",
+      "family": "500E",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Abarth",
+      "family": "600E",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Alfa Romeo",
+      "family": "JUNIOR",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 8,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Alpine",
+      "family": "A290",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Alpine",
+      "family": "A390",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Audi",
+      "family": "A2",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Audi",
+      "family": "A6",
+      "listing_count": 6,
+      "reviews": {
+        "review_variant": 6
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Audi",
+      "family": "E TRON",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Audi",
+      "family": "Q4",
+      "listing_count": 8,
+      "reviews": {
+        "review_variant": 8
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Audi",
+      "family": "Q6",
+      "listing_count": 6,
+      "reviews": {
+        "review_variant": 6
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Audi",
+      "family": "S6",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Audi",
+      "family": "SQ6",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BMW",
+      "family": "I3",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BMW",
+      "family": "I4",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BMW",
+      "family": "I5",
+      "listing_count": 6,
+      "reviews": {
+        "review_variant": 6
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "BMW",
+      "family": "I7",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "BMW",
+      "family": "IX1",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "BMW",
+      "family": "IX2",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BMW",
+      "family": "IX3",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "BMW",
+      "family": "IX4",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BMW",
+      "family": "IX5",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BYD",
+      "family": "ATTO 2",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 2
+    },
+    {
+      "make": "BYD",
+      "family": "ATTO 3",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "BYD",
+      "family": "DOLPHIN",
+      "listing_count": 1,
+      "reviews": {
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 2
+    },
+    {
+      "make": "BYD",
+      "family": "DOLPHIN SURF",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "BYD",
+      "family": "SEAL",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 3
+    },
+    {
+      "make": "BYD",
+      "family": "SEAL U",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 0
+    },
+    {
+      "make": "BYD",
+      "family": "SEALION 7",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "BYD",
+      "family": "TANG",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Bentley",
+      "family": "TORCAL",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "CUPRA",
+      "family": "BORN",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 9,
+      "electric_candidates": 5
+    },
+    {
+      "make": "CUPRA",
+      "family": "RAVAL",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "CUPRA",
+      "family": "TAVASCAN",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Cadillac",
+      "family": "LYRIQ",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Cadillac",
+      "family": "OPTIQ",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Cadillac",
+      "family": "VISTIQ",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Changan",
+      "family": "DEEPAL S05",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Changan",
+      "family": "DEEPAL S07",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Citroën",
+      "family": "C3",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 14,
+      "electric_candidates": 9
+    },
+    {
+      "make": "Citroën",
+      "family": "C3 AIRCROSS",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 7,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Citroën",
+      "family": "C4",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Citroën",
+      "family": "C4 X",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Citroën",
+      "family": "C5",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 7,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Citroën",
+      "family": "E BERLINGO",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Citroën",
+      "family": "E JUMPY",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Citroën",
+      "family": "E SPACETOURER",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "DS Automobiles",
+      "family": "3",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 2
+    },
+    {
+      "make": "DS Automobiles",
+      "family": "N 4",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 1
+    },
+    {
+      "make": "DS Automobiles",
+      "family": "N 7",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 3
+    },
+    {
+      "make": "DS Automobiles",
+      "family": "N 8",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Dacia",
+      "family": "SPRING",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Denza",
+      "family": "Z9GT",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Dongfeng",
+      "family": "BOX",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Ferrari",
+      "family": "LUCE",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Fiat",
+      "family": "500",
+      "listing_count": 6,
+      "reviews": {
+        "review_variant": 6
+      },
+      "inventory_candidates": 9,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Fiat",
+      "family": "600",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 8,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Fiat",
+      "family": "E SCUDO",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Fiat",
+      "family": "GRANDE PANDA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 14,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Ford",
+      "family": "CAPRI",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Ford",
+      "family": "E TOURNEO COURIER",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Ford",
+      "family": "E TOURNEO CUSTOM",
+      "listing_count": 8,
+      "reviews": {
+        "qualifier_conflict": 4,
+        "review_variant": 4
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Ford",
+      "family": "E TRANSIT CUSTOM",
+      "listing_count": 6,
+      "reviews": {
+        "review_family": 6
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Ford",
+      "family": "EXPLORER",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 10,
+      "electric_candidates": 10
+    },
+    {
+      "make": "Ford",
+      "family": "MUSTANG",
+      "listing_count": 5,
+      "reviews": {
+        "review_family": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Ford",
+      "family": "PUMA",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 20,
+      "electric_candidates": 7
+    },
+    {
+      "make": "GAC",
+      "family": "AION UT",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 0
+    },
+    {
+      "make": "GAC",
+      "family": "AION V",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Geely",
+      "family": "E2",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Geely",
+      "family": "E5",
+      "listing_count": 3,
+      "reviews": {
+        "review_powertrain": 3
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Genesis",
+      "family": "G80",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Genesis",
+      "family": "GV60",
+      "listing_count": 4,
+      "reviews": {
+        "absent_make": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Genesis",
+      "family": "GV70",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Honda",
+      "family": "SUPER",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "INSTER",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Hyundai",
+      "family": "IONIQ 3",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "IONIQ 5",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "IONIQ 6",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "IONIQ 9",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "KONA",
+      "listing_count": 3,
+      "reviews": {
+        "review_powertrain": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Hyundai",
+      "family": "STARIA",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "JAC",
+      "family": "E30X",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Jaecoo",
+      "family": "5",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Jeep",
+      "family": "AVENGER",
+      "listing_count": 1,
+      "reviews": {
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Jeep",
+      "family": "COMPASS",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 3
+    },
+    {
+      "make": "KGM",
+      "family": "TORRES",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Kia",
+      "family": "EV2",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Kia",
+      "family": "EV3",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 9,
+      "electric_candidates": 9
+    },
+    {
+      "make": "Kia",
+      "family": "EV4",
+      "listing_count": 6,
+      "reviews": {
+        "review_variant": 6
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Kia",
+      "family": "EV5",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 3,
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Kia",
+      "family": "EV6",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 10,
+      "electric_candidates": 10
+    },
+    {
+      "make": "Kia",
+      "family": "EV9",
+      "listing_count": 5,
+      "reviews": {
+        "review_variant": 5
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Kia",
+      "family": "PV5",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "LEPAS",
+      "family": "L6",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lancia",
+      "family": "GAMMA",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lancia",
+      "family": "YPSILON",
+      "listing_count": 2,
+      "reviews": {
+        "qualifier_conflict": 2
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Land Rover",
+      "family": "RANGE ROVER",
+      "listing_count": 5,
+      "reviews": {
+        "absent_make": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Leapmotor",
+      "family": "B03",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Leapmotor",
+      "family": "B03X",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Leapmotor",
+      "family": "B05",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Leapmotor",
+      "family": "B10",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Leapmotor",
+      "family": "C10",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Leapmotor",
+      "family": "T03",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lexus",
+      "family": "ES",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lexus",
+      "family": "RZ",
+      "listing_count": 3,
+      "reviews": {
+        "absent_make": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lexus",
+      "family": "TZ",
+      "listing_count": 3,
+      "reviews": {
+        "absent_make": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lotus",
+      "family": "ELETRE",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Lotus",
+      "family": "EMEYA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Lucid",
+      "family": "AIR",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Lucid",
+      "family": "GRAVITY",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Lynk&Co",
+      "family": "02",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "MG",
+      "family": "CYBERSTER",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "MG",
+      "family": "IM5",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "MG",
+      "family": "IM6",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "MG",
+      "family": "MG4",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "MG",
+      "family": "MG4 URBAN",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 1
+    },
+    {
+      "make": "MG",
+      "family": "MGS5",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "MG",
+      "family": "MGS6",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Maserati",
+      "family": "GRANCABRIO",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Maserati",
+      "family": "GRANTURISMO",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Maserati",
+      "family": "GRECALE",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Maxus",
+      "family": "MIFA 7",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Maxus",
+      "family": "MIFA 9",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mazda",
+      "family": "6E",
+      "listing_count": 1,
+      "reviews": {
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Mazda",
+      "family": "CX 6E",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "AMG GT",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "C",
+      "listing_count": 2,
+      "reviews": {
+        "review_powertrain": 2
+      },
+      "inventory_candidates": 10,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "CLA",
+      "listing_count": 5,
+      "reviews": {
+        "review_variant": 5
+      },
+      "inventory_candidates": 11,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "CLA SHOOTING",
+      "listing_count": 5,
+      "reviews": {
+        "review_family": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "EQS",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "EVITO",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "G",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "GLA",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 8,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "GLB",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "GLC",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Mercedes-Benz",
+      "family": "VLE",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mini",
+      "family": "ACEMAN",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Mini",
+      "family": "COOPER",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Mini",
+      "family": "COUNTRYMAN",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Mitsubishi",
+      "family": "ECLIPSE",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "NIO",
+      "family": "EL6",
+      "listing_count": 2,
+      "reviews": {
+        "review_powertrain": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 0
+    },
+    {
+      "make": "NIO",
+      "family": "EL8",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "NIO",
+      "family": "ET5",
+      "listing_count": 2,
+      "reviews": {
+        "review_powertrain": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 0
+    },
+    {
+      "make": "NIO",
+      "family": "ET5 TOURING",
+      "listing_count": 2,
+      "reviews": {
+        "review_powertrain": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Nissan",
+      "family": "ARIYA",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Nissan",
+      "family": "LEAF",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Nissan",
+      "family": "MICRA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Nissan",
+      "family": "PIXO",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Nissan",
+      "family": "TOWNSTAR",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Omoda",
+      "family": "E5",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Opel",
+      "family": "ASTRA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Opel",
+      "family": "COMBO",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Opel",
+      "family": "CORSA",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 14,
+      "electric_candidates": 8
+    },
+    {
+      "make": "Opel",
+      "family": "FRONTERA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 9,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Opel",
+      "family": "GRANDLAND",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 10,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Opel",
+      "family": "MOKKA",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 8,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Opel",
+      "family": "VIVARO",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Opel",
+      "family": "ZAFIRA",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Peugeot",
+      "family": "2008",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 11,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Peugeot",
+      "family": "208",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 12,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Peugeot",
+      "family": "3008",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 9,
+      "electric_candidates": 7
+    },
+    {
+      "make": "Peugeot",
+      "family": "308",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 16,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Peugeot",
+      "family": "5008",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Peugeot",
+      "family": "E EXPERT",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Peugeot",
+      "family": "E RIFTER",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Peugeot",
+      "family": "E TRAVELLER",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Polestar",
+      "family": "2",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Polestar",
+      "family": "3",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Polestar",
+      "family": "4",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Polestar",
+      "family": "5",
+      "listing_count": 2,
+      "reviews": {
+        "review_family": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Porsche",
+      "family": "CAYENNE",
+      "listing_count": 6,
+      "reviews": {
+        "absent_make": 6
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Porsche",
+      "family": "MACAN",
+      "listing_count": 5,
+      "reviews": {
+        "absent_make": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Porsche",
+      "family": "TAYCAN",
+      "listing_count": 22,
+      "reviews": {
+        "absent_make": 22
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Renault",
+      "family": "4",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 7,
+      "electric_candidates": 6
+    },
+    {
+      "make": "Renault",
+      "family": "5",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 13,
+      "electric_candidates": 10
+    },
+    {
+      "make": "Renault",
+      "family": "KANGOO",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Renault",
+      "family": "MEGANE",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Renault",
+      "family": "SCENIC",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Renault",
+      "family": "TWINGO",
+      "listing_count": 1,
+      "reviews": {
+        "review_variant": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Rolls-Royce",
+      "family": "SPECTRE",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 2
+      },
+      "inventory_candidates": 2,
+      "electric_candidates": 2
+    },
+    {
+      "make": "Smart",
+      "family": "1",
+      "listing_count": 5,
+      "reviews": {
+        "review_variant": 5
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Smart",
+      "family": "2",
+      "listing_count": 1,
+      "reviews": {
+        "review_family": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Smart",
+      "family": "3",
+      "listing_count": 4,
+      "reviews": {
+        "qualifier_conflict": 3,
+        "review_variant": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "Smart",
+      "family": "5",
+      "listing_count": 6,
+      "reviews": {
+        "qualifier_conflict": 6
+      },
+      "inventory_candidates": 10,
+      "electric_candidates": 10
+    },
+    {
+      "make": "Subaru",
+      "family": "E OUTBACK",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Subaru",
+      "family": "SOLTERRA",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Subaru",
+      "family": "UNCHARTED",
+      "listing_count": 3,
+      "reviews": {
+        "absent_make": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Suzuki",
+      "family": "VITARA",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 5
+    },
+    {
+      "make": "TOGG",
+      "family": "T10F",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "TOGG",
+      "family": "T10X",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Tesla",
+      "family": "MODEL 3",
+      "listing_count": 5,
+      "reviews": {
+        "review_variant": 5
+      },
+      "inventory_candidates": 13,
+      "electric_candidates": 13
+    },
+    {
+      "make": "Tesla",
+      "family": "MODEL Y",
+      "listing_count": 4,
+      "reviews": {
+        "review_variant": 4
+      },
+      "inventory_candidates": 11,
+      "electric_candidates": 11
+    },
+    {
+      "make": "Toyota",
+      "family": "BZ4X",
+      "listing_count": 5,
+      "reviews": {
+        "review_family": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Toyota",
+      "family": "C HR+",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Toyota",
+      "family": "PROACE",
+      "listing_count": 5,
+      "reviews": {
+        "review_family": 5
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Toyota",
+      "family": "URBAN",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 2,
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 1
+    },
+    {
+      "make": "VinFast",
+      "family": "VF 6",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "VinFast",
+      "family": "VF 8",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volkswagen",
+      "family": "E CARAVELLE",
+      "listing_count": 12,
+      "reviews": {
+        "review_family": 12
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volkswagen",
+      "family": "E TRANSPORTER",
+      "listing_count": 12,
+      "reviews": {
+        "review_family": 12
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID 3",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 7,
+      "electric_candidates": 7
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID 7",
+      "listing_count": 8,
+      "reviews": {
+        "review_variant": 8
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID BUZZ",
+      "listing_count": 7,
+      "reviews": {
+        "qualifier_conflict": 7
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID CROSS",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID POLO",
+      "listing_count": 4,
+      "reviews": {
+        "qualifier_conflict": 4
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "Volkswagen",
+      "family": "ID TIGUAN",
+      "listing_count": 3,
+      "reviews": {
+        "review_powertrain": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volvo",
+      "family": "EC40",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volvo",
+      "family": "ES90",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 4,
+      "electric_candidates": 4
+    },
+    {
+      "make": "Volvo",
+      "family": "EX30",
+      "listing_count": 7,
+      "reviews": {
+        "review_family": 7
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volvo",
+      "family": "EX40",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volvo",
+      "family": "EX60",
+      "listing_count": 4,
+      "reviews": {
+        "review_family": 4
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Volvo",
+      "family": "EX90",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Voyah",
+      "family": "COURAGE",
+      "listing_count": 2,
+      "reviews": {
+        "absent_make": 2
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Voyah",
+      "family": "DREAM",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Voyah",
+      "family": "FREE",
+      "listing_count": 1,
+      "reviews": {
+        "absent_make": 1
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "XPENG",
+      "family": "G6",
+      "listing_count": 3,
+      "reviews": {
+        "qualifier_conflict": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "XPENG",
+      "family": "G9",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 6,
+      "electric_candidates": 6
+    },
+    {
+      "make": "XPENG",
+      "family": "G9L",
+      "listing_count": 2,
+      "reviews": {
+        "review_variant": 1,
+        "qualifier_conflict": 1
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 5
+    },
+    {
+      "make": "XPENG",
+      "family": "L03",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 5,
+      "electric_candidates": 4
+    },
+    {
+      "make": "XPENG",
+      "family": "P7+",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "XPENG",
+      "family": "X9",
+      "listing_count": 3,
+      "reviews": {
+        "review_variant": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Zeekr",
+      "family": "001",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Zeekr",
+      "family": "7GT",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Zeekr",
+      "family": "7X",
+      "listing_count": 3,
+      "reviews": {
+        "qualifier_conflict": 3
+      },
+      "inventory_candidates": 3,
+      "electric_candidates": 3
+    },
+    {
+      "make": "Zeekr",
+      "family": "X",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "firefly",
+      "family": "FIREFLY",
+      "listing_count": 1,
+      "reviews": {
+        "review_powertrain": 1
+      },
+      "inventory_candidates": 1,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Škoda",
+      "family": "ELROQ",
+      "listing_count": 5,
+      "reviews": {
+        "review_variant": 5
+      },
+      "inventory_candidates": 27,
+      "electric_candidates": 20
+    },
+    {
+      "make": "Škoda",
+      "family": "ENYAQ",
+      "listing_count": 9,
+      "reviews": {
+        "review_variant": 9
+      },
+      "inventory_candidates": 40,
+      "electric_candidates": 40
+    },
+    {
+      "make": "Škoda",
+      "family": "EPIQ",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    },
+    {
+      "make": "Škoda",
+      "family": "PEAQ",
+      "listing_count": 3,
+      "reviews": {
+        "review_family": 3
+      },
+      "inventory_candidates": 0,
+      "electric_candidates": 0
+    }
+  ]
+}
