@@ -1,0 +1,1118 @@
+{
+  "schema_version": "1.0",
+  "description": "Offline research handoff - fields still missing after local evidence reconciliation",
+  "generated_at": "2026-12-17",
+  "source_register": "data/inventory/research_europe_ii/exact_37_register.json",
+  "configs": [
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Long Range",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Core",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "variant": "Privilege AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "variant": "Grand Touring AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Plus",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Ultra",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Performance Plus AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Ultra AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "37 kWh Life",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Life",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Style",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "variant": "52.8 kWh Pop",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Advance",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Iconic plein sud",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Engage",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "40 kWh Advance",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "variant": "52 kWh Evolve",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "49 kWh Club",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort+",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh Comfort ALLGRIP-e",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro+ Black Collection",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Brabus AWD",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Takumi",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "245 Long Range Takumi Plus",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Homura Plus",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "variant": "61 kWh Teamplayer",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh Trend",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Trend",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Cross",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Lounge",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Prime",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "variant": "GS",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "variant": "50 M Sportpaket xDrive",
+      "missing_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg",
+        "at_eur_price"
+      ],
+      "research_actions": [
+        {
+          "field": "electric_continuous_power_kw",
+          "action": "Find 30-min Nennleistung (kW) from OEM/ADAC spec sheet"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "action": "Find Austrian own weight (Leergewicht, kg) from CoC/registration docs"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "action": "Find permissible gross vehicle weight (kg) from CoC/registration docs"
+        },
+        {
+          "field": "at_eur_price",
+          "action": "Find official Austrian gross list price (UVP) or confirm DE-only (no AT distribution)"
+        }
+      ]
+    }
+  ]
+}

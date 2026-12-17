@@ -1,0 +1,25 @@
+{
+  "operation": "OPERATION ROSETTA EUROPE II - B002 COMPLETION",
+  "result_head": "e479088ff1944713a21b36f6efb7baa2f57b6968",
+  "branch": "data/rosetta-europe-ii-ingest",
+  "configs_audited": 37,
+  "existing_evidence_recovered": 0,
+  "ingestion_mapping_defects": 2,
+  "duplicate_identities": 2,
+  "at_prices_missing": 37,
+  "continuous_power_missing": 37,
+  "own_weight_missing": 37,
+  "gross_weight_missing": 37,
+  "german_prices_verified": 37,
+  "wltp_verified": 37,
+  "de_only_confirmed": 37,
+  "final_research_register_path": "data/inventory/research_europe_ii/exact_37_register.json",
+  "offline_handoff_path": "data/inventory/research_europe_ii/offline_research_handoff.json",
+  "ingestion_mapping_defect_details": [
+    "smart.5.pro.rwd.bev is a semantic duplicate of existing smart.5.pro.rwd.my2026.bev (same make+model+variant). Should have been an update, not a new entry.",
+    "smart.5.premium.rwd.bev is a semantic duplicate of existing smart.5.premium.rwd.my2026.bev (same make+model+variant). Should have been an update, not a new entry."
+  ],
+  "existing_1316_validated": true,
+  "existing_1316_note": "Build script (build_r_int_009_artifacts.py) ran successfully. Segments and tiers consistent. No evidence or readiness classification changes to pre-existing configs.",
+  "notes": "All 4 missing fields (at_eur_price, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg) are genuinely absent from original research submissions. No local evidence recovered. No fabrication. DE prices and WLTP consumption verified against PART 3-6 evidence tables (ADAC Priority 2). All 37 configs are DE-only (no AT prices)."
+}
