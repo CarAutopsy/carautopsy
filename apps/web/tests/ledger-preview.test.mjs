@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
+import { readFile } from "node:fs/promises";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { loadInventory, filterRows, lookupExactNationalCode, ROOT, canonicalRow, atlasRow, consolidatedRow } from "../ledger-data.mjs";
@@ -9,7 +10,25 @@ test("consolidated inventory merges all eligible research and canonical sources"
   assert.ok(data.counts.unique_configurations >= 900);
   assert.ok(data.counts.nexus_eligible_issues >= 150);
   assert.ok(data.counts.motor_atlas_correction_applications > 0);
-  assert.ok(data.counts.unique_configurations > 0 && data.counts.sqlite_table_counts.configurations > 0);;
+  const inventory = JSON.parse(await readFile(path.join(ROOT, "data/inventory/consolidated_vehicle_inventory.json"), "utf8"));
+  const ids = new Set(inventory.configurations.map(c => c.config_id));
+  assert.equal(ids.size, inventory.configurations.length);
+  assert.equal(data.counts.unique_configurations, ids.size);
+  assert.deepEqual(new Set(data.rows.filter(r => ids.has(r.id)).map(r => r.id)), ids);
+  assert.equal(Object.values(inventory.summary.by_make).reduce((sum, n) => sum + n, 0), ids.size);
+  // Public research additions can postdate the SQLite snapshot. Check the actual DB in owner mode.
+  const snapshot = data.counts.sqlite_table_counts.configurations;
+  assert.ok(Number.isInteger(snapshot) && snapshot > 0 && snapshot <= ids.size);
+  if (data.ownerInternal) {
+    const db = new DatabaseSync(path.join(ROOT, "data/inventory/carautopsy.db"), { readOnly: true });
+    try {
+      const stored = db.prepare("SELECT config_id FROM configurations").all();
+      assert.equal(stored.length, snapshot);
+      assert.ok(stored.every(row => ids.has(row.config_id)));
+    } finally {
+      db.close();
+    }
+  }
   assert.equal(typeof data.safeguards.local_only_excluded, "boolean");
   assert.equal(data.safeguards.null_to_zero_coercion, false);
   assert.deepEqual(data.safeguards.s024_blocked_issues_excluded, [213, 216, 218, 222, 223]);
@@ -196,7 +215,20 @@ test("ROSETTA identifiers are searchable via filterRows with rights and match st
   assert.equal(data.tcoScenarios.length, 20);
   const uniqueScenarioConfigs = new Set(data.tcoScenarios.map(s => s.config_id)).size;
   assert.equal(filterRows(data.rows, "", "", "", "", "scenario").length, uniqueScenarioConfigs);
-  assert.ok(data.counts.tco_near_ready_count >= 0);
+  const queue = JSON.parse(await readFile(path.join(ROOT, "data/inventory/tco_near_ready_queue.json"), "utf8"));
+  const expected = new Map();
+  for (const entry of queue.entries) {
+    const prev = expected.get(entry.config_id);
+    if (!prev || entry.missing_count < prev.missing_count) expected.set(entry.config_id, entry);
+  }
+  assert.equal(queue.entries.length, queue.counts.total_entries);
+  assert.equal(data.counts.tco_near_ready_count, expected.size);
+  const projected = data.rows.filter(row => row.tcoNearReady);
+  assert.deepEqual(new Set(projected.map(row => row.id)), new Set(expected.keys()));
+  for (const row of projected) {
+    assert.equal(row.tcoNearReady.market, expected.get(row.id).market);
+    assert.deepEqual(row.tcoNearReady.missing_fields, expected.get(row.id).missing_fields);
+  }
   assert.equal(filterRows(data.rows, "", "", "", "", "near-ready").length, data.counts.tco_near_ready_count);
   const exeedCommercial = filterRows(data.rows, "", "EXEED", "", "European commercial");
   assert.equal(exeedCommercial.length, 0);

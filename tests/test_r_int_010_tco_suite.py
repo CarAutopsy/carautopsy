@@ -110,6 +110,7 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
                 + s["maintenance_5y_eur"] + s["insurance_5y_eur"] + s["tyres_5y_eur"] + s["inspection_5y_eur"], 2))
 
     def test_near_ready_queue_one_field_away_integrity(self) -> None:
+        self.assertEqual(self.queue, builder.build_near_ready_queue(self.mat))
         rows = self.queue["entries"]
         self.assertGreater(len(rows), 0)
         catalog_fields = {f["field"] for f in builder.MISSING_FIELD_CATALOG}

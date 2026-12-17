@@ -61,6 +61,20 @@ class EuropeReadinessTests(unittest.TestCase):
                 self.assertIn("UNRESOLVED_IDENTITY", result["readiness_blockers"])
                 self.assertFalse(result["at_ready"] or result["de_ready"])
 
+    def test_recovery_keeps_german_specs_separate_from_austrian_weight(self):
+        path = DATA / "research_europe_ii/ROSETTA-Europe-II-B002-Recovery.json"
+        for record in json.loads(path.read_text(encoding="utf-8"))["records"]:
+            row = self.by_id[record["config_id"]]
+            with self.subTest(config_id=row["config_id"]):
+                if not row["spec_provenance"].get("at_own_weight_kg"):
+                    self.assertIsNone(row["specs"]["at_own_weight_kg"])
+                    self.assertIn("at_own_weight_kg", self.evaluate(row)["missing_at_fields"])
+                for key, source in [("curb_weight_kg", "eu_mass_kg"),
+                                    ("electric_continuous_power_kw", "adac_nennleistung_kw"),
+                                    ("gross_vehicle_weight_kg", "gross_vehicle_weight_kg")]:
+                    self.assertEqual(row["specs"][key], record["adac"][source])
+                    self.assertEqual(row["spec_provenance"][key], record["source_url"])
+
     def test_smart_pro_price_hold_survives_missing_local_notice(self):
         row = dict(self.by_id["smart.5.pro.rwd.my2026.bev"], quarantine_notices=[])
         result = self.evaluate(row)
