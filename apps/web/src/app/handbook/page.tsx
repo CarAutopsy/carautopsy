@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { EstimatedBadge } from "../../components/EstimatedBadge";
 
 export default function HandbookPage() {
   return (
@@ -54,9 +53,6 @@ export default function HandbookPage() {
 
       <section id="badges" className="mt-10 space-y-3">
         <h2 className="text-xl font-semibold">3. Badges &amp; Warnings Guide</h2>
-        {process.env.CARAUTOPSY_HANDBOOK_SMOKE === "1" && (
-          <EstimatedBadge tier="E1_CROSS_MARKET" basis="Synthetic test example" />
-        )}
         <ul className="space-y-2 text-sm text-slate-700">
           <li>
             <strong>VERIFIED:</strong> The value has been checked against evidence for the
