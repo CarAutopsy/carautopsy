@@ -1,0 +1,193 @@
+{
+  "batch_id": "v15-wave7-opencode",
+  "generated_at": "2026-12-17T08:00:00+01:00",
+  "base_sha": "e6dc008a",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "smart.1.brabus.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Brabus",
+      "fields": {
+        "at_eur_price": 54000,
+        "de_eur_price": 53490,
+        "at_own_weight_kg": 1825
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/326265/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,900 kg -> 1,825 kg; AT Listenpreis 54,000 EUR, DE Listenpreis 53,490 EUR.",
+      "raw_eu_curb_weight_kg": 1900
+    },
+    {
+      "config_id": "smart.1.premium.bev",
+      "make": "smart",
+      "model": "#1",
+      "variant": "Premium",
+      "fields": {
+        "at_eur_price": 48700,
+        "electric_continuous_power_kw": 75,
+        "at_own_weight_kg": 1725
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/324276/",
+      "audit_note": "ADAC exact trim: Nennleistung 75 kW, Leergewicht (EU) 1,800 kg -> 1,725 kg, AT Listenpreis 48,700 EUR.",
+      "raw_eu_curb_weight_kg": 1800
+    },
+    {
+      "config_id": "bmw.ix3-40-sdrive-neue-klasse-na5-my2026.standard.rwd.bev",
+      "make": "BMW",
+      "model": "iX3 40 sDrive (Neue Klasse NA5, MY2026)",
+      "variant": "Standard",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2085,
+        "gross_vehicle_weight_kg": 2625
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/350552/",
+      "audit_note": "ADAC exact trim: Nennleistung 110 kW, Leergewicht (EU) 2,160 kg -> 2,085 kg, GVW 2,625 kg.",
+      "raw_eu_curb_weight_kg": 2160
+    },
+    {
+      "config_id": "bmw.ix3-40-xdrive-neue-klasse-na5-order-code-21hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 40 xDrive (Neue Klasse NA5, Order Code 21HR, MY2026)",
+      "variant": "Standard",
+      "fields": {
+        "electric_continuous_power_kw": 170,
+        "at_own_weight_kg": 2165,
+        "gross_vehicle_weight_kg": 2705
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/352907/",
+      "audit_note": "ADAC exact trim: Nennleistung 170 kW, Leergewicht (EU) 2,240 kg -> 2,165 kg, GVW 2,705 kg.",
+      "raw_eu_curb_weight_kg": 2240
+    },
+    {
+      "config_id": "bmw.ix3-50-xdrive-neue-klasse-na5-order-code-31hr-my2026.standard.awd.bev",
+      "make": "BMW",
+      "model": "iX3 50 xDrive (Neue Klasse NA5, Order Code 31HR, MY2026)",
+      "variant": "Standard",
+      "fields": {
+        "electric_continuous_power_kw": 170,
+        "at_own_weight_kg": 2285,
+        "gross_vehicle_weight_kg": 2825
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343921/",
+      "audit_note": "ADAC exact trim: Nennleistung 170 kW, Leergewicht (EU) 2,360 kg -> 2,285 kg, GVW 2,825 kg.",
+      "raw_eu_curb_weight_kg": 2360
+    },
+    {
+      "config_id": "leapmotor.c10.design-pro-69-9-kwh.bev",
+      "make": "Leapmotor",
+      "model": "C10",
+      "variant": "Design Pro 69.9 kWh",
+      "fields": {
+        "electric_continuous_power_kw": 80,
+        "at_own_weight_kg": 1980,
+        "gross_vehicle_weight_kg": 2460
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/353301/",
+      "audit_note": "ADAC exact trim: Nennleistung 80 kW, Leergewicht (EU) 2,055 kg -> 1,980 kg, GVW 2,460 kg.",
+      "raw_eu_curb_weight_kg": 2055
+    },
+    {
+      "config_id": "leapmotor.c10.design-promax-81-9-kwh.bev",
+      "make": "Leapmotor",
+      "model": "C10",
+      "variant": "Design ProMax 81.9 kWh",
+      "fields": {
+        "electric_continuous_power_kw": 102,
+        "at_own_weight_kg": 2055,
+        "gross_vehicle_weight_kg": 2530
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/c10/1generation/353302/",
+      "audit_note": "ADAC exact trim: Nennleistung 102 kW, Leergewicht (EU) 2,130 kg -> 2,055 kg, GVW 2,530 kg.",
+      "raw_eu_curb_weight_kg": 2130
+    },
+    {
+      "config_id": "mg.mg4-ev-urban.luxury-design-edition.bev",
+      "make": "MG",
+      "model": "MG4 EV Urban",
+      "variant": "Luxury / Design Edition",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1445,
+        "gross_vehicle_weight_kg": 1970
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mg4-urban/1generation/350632/",
+      "audit_note": "ADAC exact trim: Nennleistung 55 kW, Leergewicht (EU) 1,520 kg -> 1,445 kg, GVW 1,970 kg.",
+      "raw_eu_curb_weight_kg": 1520
+    },
+    {
+      "config_id": "nissan.leaf-40kwh.leaf-40kwh.bev",
+      "make": "Nissan",
+      "model": "Leaf 40KWH",
+      "variant": "Leaf 40KWH",
+      "fields": {
+        "at_eur_price": 35900,
+        "at_own_weight_kg": 1505,
+        "gross_vehicle_weight_kg": 1995
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze1/297954/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,580 kg -> 1,505 kg, GVW 1,995 kg, AT Listenpreis 35,900 EUR.",
+      "raw_eu_curb_weight_kg": 1580
+    },
+    {
+      "config_id": "peugeot.208.e-156-gt.bev",
+      "make": "Peugeot",
+      "model": "208 / E-208",
+      "variant": "e- 156 GT",
+      "fields": {
+        "at_eur_price": 41175,
+        "de_eur_price": 41175,
+        "electric_continuous_power_kw": 62,
+        "at_own_weight_kg": 1455
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/208/2generation-facelift/339947",
+      "audit_note": "ADAC exact trim: Nennleistung 62 kW, Leergewicht (EU) 1,530 kg -> 1,455 kg, AT/DE Listenpreis 41,175 EUR.",
+      "raw_eu_curb_weight_kg": 1530
+    },
+    {
+      "config_id": "peugeot.5008.e-230-long-range-gt-exclusive.bev",
+      "make": "Peugeot",
+      "model": "5008 / E-5008",
+      "variant": "e- 230 Long Range GT Exclusive",
+      "fields": {
+        "at_eur_price": 63820,
+        "at_own_weight_kg": 2241,
+        "gross_vehicle_weight_kg": 2940
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/5008/3generation/346271",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,316 kg -> 2,241 kg, GVW 2,940 kg, AT Listenpreis 63,820 EUR.",
+      "raw_eu_curb_weight_kg": 2316
+    },
+    {
+      "config_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "make": "Leapmotor",
+      "model": "B05",
+      "variant": "Life",
+      "fields": {
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1700,
+        "gross_vehicle_weight_kg": 2138,
+        "de_eur_price": 27900
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b05/1generation/350926/",
+      "audit_note": "ADAC exact trim: Nennleistung 70 kW, Leergewicht (EU) 1,775 kg -> 1,700 kg, GVW 2,138 kg, DE Listenpreis 27,900 EUR.",
+      "raw_eu_curb_weight_kg": 1775
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro-pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda",
+      "variant": "Elektro POP",
+      "fields": {
+        "at_eur_price": 28990,
+        "de_eur_price": 28990,
+        "at_own_weight_kg": 1480,
+        "gross_vehicle_weight_kg": 1950
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,555 kg -> 1,480 kg, GVW 1,950 kg, AT/DE Listenpreis 28,990 EUR.",
+      "raw_eu_curb_weight_kg": 1555
+    }
+  ]
+}
