@@ -1,0 +1,220 @@
+{
+  "batch_id": "v15-wave5-opencode",
+  "generated_at": "2026-12-17T07:30:00+01:00",
+  "base_sha": "9f170d69",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "85x",
+      "fields": {
+        "at_own_weight_kg": 2123
+      },
+      "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Elroq 85x Leergewicht (EU) 2,198 kg -> 2,123 kg.",
+      "raw_eu_curb_weight_kg": 2198
+    },
+    {
+      "config_id": "skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "RS",
+      "fields": {
+        "at_own_weight_kg": 2143
+      },
+      "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Elroq RS Leergewicht (EU) 2,218 kg -> 2,143 kg.",
+      "raw_eu_curb_weight_kg": 2218
+    },
+    {
+      "config_id": "skoda.elroq.koda-85.bev",
+      "make": "Skoda",
+      "model": "Elroq",
+      "variant": "Škoda 85",
+      "fields": {
+        "at_own_weight_kg": 2056
+      },
+      "source_url": "https://www.skoda.at/dam/files/051583fdc1d1879854a8df72fe711c3ec6324a69/2d308d0989ed8e1b1ad5500eb170ea99/5fa623e3-c798-471c-bf37-dabd7d546c52/Elroq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Elroq 85 Leergewicht (EU) 2,131 kg -> 2,056 kg.",
+      "raw_eu_curb_weight_kg": 2131
+    },
+    {
+      "config_id": "skoda.enyaq.60-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "60 (SUV)",
+      "fields": {
+        "at_own_weight_kg": 1989
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 60 Leergewicht (EU) 2,064 kg -> 1,989 kg.",
+      "raw_eu_curb_weight_kg": 2064
+    },
+    {
+      "config_id": "skoda.enyaq.85-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85 (SUV)",
+      "fields": {
+        "at_own_weight_kg": 2075
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 85 Leergewicht (EU) 2,150 kg -> 2,075 kg.",
+      "raw_eu_curb_weight_kg": 2150
+    },
+    {
+      "config_id": "skoda.enyaq.85-selection-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85 Selection (SUV)",
+      "fields": {
+        "at_own_weight_kg": 2075
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 85 Leergewicht (EU) 2,150 kg -> 2,075 kg.",
+      "raw_eu_curb_weight_kg": 2150
+    },
+    {
+      "config_id": "skoda.enyaq.85x-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x (SUV)",
+      "fields": {
+        "at_own_weight_kg": 2143
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 85x Leergewicht (EU) 2,218 kg -> 2,143 kg.",
+      "raw_eu_curb_weight_kg": 2218
+    },
+    {
+      "config_id": "skoda.enyaq.85x-selection-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x Selection (SUV)",
+      "fields": {
+        "at_own_weight_kg": 2143
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 85x Leergewicht (EU) 2,218 kg -> 2,143 kg.",
+      "raw_eu_curb_weight_kg": 2218
+    },
+    {
+      "config_id": "skoda.enyaq.85x-sportline.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "85x Sportline",
+      "fields": {
+        "at_own_weight_kg": 2143
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq 85x Leergewicht (EU) 2,218 kg -> 2,143 kg.",
+      "raw_eu_curb_weight_kg": 2218
+    },
+    {
+      "config_id": "skoda.enyaq.coup-85.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "Coupé 85",
+      "fields": {
+        "at_own_weight_kg": 2080
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq Coupé 85 Leergewicht (EU) 2,155 kg -> 2,080 kg.",
+      "raw_eu_curb_weight_kg": 2155
+    },
+    {
+      "config_id": "skoda.enyaq.coup-85-selection.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "Coupé 85 Selection",
+      "fields": {
+        "at_own_weight_kg": 2080
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq Coupé 85 Leergewicht (EU) 2,155 kg -> 2,080 kg.",
+      "raw_eu_curb_weight_kg": 2155
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "RS",
+      "fields": {
+        "at_own_weight_kg": 2162
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq RS Leergewicht (EU) 2,237 kg -> 2,162 kg.",
+      "raw_eu_curb_weight_kg": 2237
+    },
+    {
+      "config_id": "skoda.enyaq.rs-suv.bev",
+      "make": "Skoda",
+      "model": "Enyaq",
+      "variant": "RS (SUV)",
+      "fields": {
+        "at_own_weight_kg": 2162
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq RS Leergewicht (EU) 2,237 kg -> 2,162 kg.",
+      "raw_eu_curb_weight_kg": 2237
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.85.bev",
+      "make": "Skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85",
+      "fields": {
+        "at_own_weight_kg": 2075
+      },
+      "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+      "audit_note": "Skoda AT Preisliste: Enyaq Coupé 85 Leergewicht (EU) 2,150 kg -> 2,075 kg.",
+      "raw_eu_curb_weight_kg": 2150
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "make": "Suzuki",
+      "model": "Vitara / e Vitara",
+      "variant": "e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026)",
+      "fields": {
+        "de_eur_price": 36490
+      },
+      "source_url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf",
+      "audit_note": "Suzuki DE press release: e Vitara 61 kWh 2WD Comfort official gross Listenpreis 36,490 EUR."
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "make": "Suzuki",
+      "model": "Vitara / e Vitara",
+      "variant": "e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026)",
+      "fields": {
+        "de_eur_price": 39490
+      },
+      "source_url": "https://presse.suzuki.de/cms/api/delivery/file/portal_1/page_2797/widget_18501/de/Suzuki_Deutschland_e-VITARA_Preise.original.pdf",
+      "audit_note": "Suzuki DE press release: e Vitara 61 kWh ALLGRIP-e Comfort official gross Listenpreis 39,490 EUR."
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-icon.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro ICON",
+      "fields": {
+        "de_eur_price": 33990
+      },
+      "source_url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-600.pdf",
+      "audit_note": "Fiat DE Preisliste: 600e ICON official gross Listenpreis 33,990 EUR."
+    },
+    {
+      "config_id": "fiat.600e.600-elektro-pop.bev",
+      "make": "Fiat",
+      "model": "600e",
+      "variant": "600 Elektro POP",
+      "fields": {
+        "de_eur_price": 31990
+      },
+      "source_url": "https://www.fiat.de/content/dam/fiat2023/de/pdf/pricelist/Preisliste-Fiat-600.pdf",
+      "audit_note": "Fiat DE Preisliste: 600e POP official gross Listenpreis 31,990 EUR."
+    }
+  ]
+}
