@@ -113837,7 +113837,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": 430.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113849,9 +113849,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2685,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3360,
+        "consumption_kwh_100km": 22.5
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
@@ -113946,7 +113947,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 85600
+      }
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
@@ -113963,7 +113967,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": 430.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113975,9 +113979,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2725,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3400,
+        "consumption_kwh_100km": 22.5
       },
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
@@ -114078,7 +114083,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 79600
+      }
     },
     {
       "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
@@ -114239,7 +114247,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 160,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114251,9 +114259,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2725,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3400
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "193:G10-XP-005",
@@ -114298,7 +114306,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 60,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 79600
+      }
     },
     {
       "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
@@ -114315,7 +114326,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 110,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114327,9 +114338,10 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2625,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3300,
+        "consumption_kwh_100km": 21.1
       },
       "spec_provenance": {},
       "spec_assertions": [],
@@ -114358,7 +114370,10 @@
       "confidence": "approximate_candidate",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 20,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 74600
+      }
     },
     {
       "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
