@@ -24,7 +24,7 @@ Every scenario is computed live via `scripts/tco_engine.calculate_tco(..., allow
 | 14 | `AT` | INTERNAL | BMW i5 xDrive40 290 kW (394 PS) AT (AT) | €73,452 | €0.00 | €4,434.00 | €4,278.75 | €7,344.00 | €16,056.75 | €267.61 | `wltp_combined` (`16.3`) | `AT@1.2.0-draft` |
 | 15 | `AT` | PUBLIC_ONLY | Audi A6 Avant e-tron performance (AT) | €78,064 | €0.00 | €3,394.80 | €4,698.75 | €7,344.00 | €15,437.55 | €257.29 | `real_world` (`17.9`) | `AT@1.2.0-draft` |
 | 16 | `AT` | PUBLIC_ONLY | Dacia Spring Expression Electric 45 (AT) | €19,990 | €0.00 | €330.00 | €3,701.25 | €7,344.00 | €11,375.25 | €189.59 | `wltp_combined` (`14.1`) | `AT@1.2.0-draft` |
-| 17 | `AT` | PUBLIC_ONLY | Fiat 600e 600 Elektro ICON (AT) | €31,149 | €0.00 | €921.00 | €3,963.75 | €7,344.00 | €12,228.75 | €203.81 | `wltp_combined` (`15.1`) | `AT@1.2.0-draft` |
-| 18 | `AT` | INTERNAL | Ford E-Tourneo Courier Active BEV 100 kW (AT) | €41,280 | €0.00 | €1,048.20 | €4,541.25 | €7,344.00 | €12,933.45 | €215.56 | `wltp_combined` (`17.3`) | `AT@1.2.0-draft` |
-| 19 | `AT` | PUBLIC_ONLY | Ford E-Tourneo Courier (V769, M1 Passenger) Standard (AT) | €37,200 | €0.00 | €1,048.20 | €4,541.25 | €7,344.00 | €12,933.45 | €215.56 | `wltp_combined` (`17.3`) | `AT@1.2.0-draft` |
-| 20 | `AT` | PUBLIC_ONLY | Ford E-Tourneo Custom (V710, M1 Passenger up to 9 seats) Standard (AT) | €62,640 | €0.00 | €3,395.40 | €6,300.00 | €7,344.00 | €17,039.40 | €283.99 | `wltp_combined` (`24.0`) | `AT@1.2.0-draft` |
+| 17 | `AT` | PUBLIC_ONLY | Citroen C3 Aircross ë- Elektro 113PS Extended Range (AT) | €32,640 | €0.00 | €837.60 | €4,265.62 | €7,344.00 | €12,447.23 | €207.45 | `wltp_combined` (`16.25`) | `AT@1.2.0-draft` |
+| 18 | `AT` | PUBLIC_ONLY | Fiat 600e 600 Elektro ICON (AT) | €31,149 | €0.00 | €921.00 | €3,963.75 | €7,344.00 | €12,228.75 | €203.81 | `wltp_combined` (`15.1`) | `AT@1.2.0-draft` |
+| 19 | `AT` | INTERNAL | Ford E-Tourneo Courier Active BEV 100 kW (AT) | €41,280 | €0.00 | €1,048.20 | €4,541.25 | €7,344.00 | €12,933.45 | €215.56 | `wltp_combined` (`17.3`) | `AT@1.2.0-draft` |
+| 20 | `AT` | PUBLIC_ONLY | Ford E-Tourneo Courier (V769, M1 Passenger) Standard (AT) | €37,200 | €0.00 | €1,048.20 | €4,541.25 | €7,344.00 | €12,933.45 | €215.56 | `wltp_combined` (`17.3`) | `AT@1.2.0-draft` |

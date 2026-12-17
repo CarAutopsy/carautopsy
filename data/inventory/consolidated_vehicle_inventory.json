@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4315,
-      "market_observations": 1185,
+      "spec_assertions": 4343,
+      "market_observations": 1192,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -13583,7 +13583,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 53.0,
         "electric_peak_power_kw": 83.0,
         "system_power_kw": 83.0,
         "combustion_power_kw": null,
@@ -13595,7 +13595,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 212.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1338.0,
         "curb_weight_kg": 1436.0,
         "gross_vehicle_weight_kg": 1810.0
       },
@@ -13607,7 +13607,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you",
         "wltp_range_km": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -13657,6 +13659,18 @@
           "value": 1810.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1338.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 53.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -13672,16 +13686,34 @@
           "source_ids": [
             "atlas:citroen-c3-at-electromotor-113-urban-you"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 23750.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/343537/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Citroen DE e-C3 113 Urban Range Plus €23,750 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you"
+        "atlas:motor_atlas_mistral_b005_20261203.json:citroen-c3-at-electromotor-113-urban-you",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_082"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -15219,7 +15251,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1532.0,
         "curb_weight_kg": 1649.0,
         "gross_vehicle_weight_kg": 2070.0
       },
@@ -15228,7 +15260,8 @@
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
         "curb_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
-        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER"
+        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -15260,6 +15293,12 @@
           "value": 2070.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1532.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -15298,7 +15337,8 @@
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-ER",
         "NEXUS-334:citroen.c3-aircross.elektro-113ps-extended-range.bev:de_uvp",
         "R-INT-042:CITROEN_AT_DE_2026",
-        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -15316,7 +15356,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_042",
-        "ROSETTA_R_INT_043"
+        "ROSETTA_R_INT_043",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -15350,7 +15391,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1497.0,
         "curb_weight_kg": 1612.0,
         "gross_vehicle_weight_kg": 2030.0
       },
@@ -15359,7 +15400,8 @@
         "electric_peak_power_kw": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
         "wltp_consumption_kwh_100km": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
         "curb_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
-        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR"
+        "gross_vehicle_weight_kg": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -15391,6 +15433,12 @@
           "value": 2030.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1497.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -15429,7 +15477,8 @@
         "135:FIRST100-QWEN-B-CITROEN-C3AIRCROSS-E113-SR",
         "NEXUS-334:citroen.c3-aircross.elektro-113ps-standard-range.bev:de_uvp",
         "R-INT-042:CITROEN_AT_DE_2026",
-        "R-INT-043:CITROEN_AT_DE_2026_SPECS"
+        "R-INT-043:CITROEN_AT_DE_2026_SPECS",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -15447,7 +15496,8 @@
         "GEMINI_334_DE_UVP",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_042",
-        "ROSETTA_R_INT_043"
+        "ROSETTA_R_INT_043",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -26223,9 +26273,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 320.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1459.0,
         "curb_weight_kg": 1459.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
@@ -26235,7 +26285,9 @@
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
         "wltp_range_km": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
-        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon"
+        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -26285,6 +26337,18 @@
           "value": 1459.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1459.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -26300,16 +26364,34 @@
           "source_ids": [
             "atlas:fiat-grande-panda-at-elektro-icon"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 27990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/1generation/339816/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Fiat DE Grande Panda Electric Icon €27,990 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon"
+        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-icon",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_082"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -26342,9 +26424,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 320.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1482.0,
         "curb_weight_kg": 1482.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
@@ -26354,7 +26436,9 @@
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
         "wltp_range_km": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
-        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima"
+        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -26404,6 +26488,18 @@
           "value": 1482.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1482.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -26419,16 +26515,34 @@
           "source_ids": [
             "atlas:fiat-grande-panda-at-elektro-la-prima"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/337839/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Fiat DE Grande Panda Electric La Prima €30,990 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima"
+        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-la-prima",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_082"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -26456,14 +26570,14 @@
         "battery_usable_kwh": 43.8,
         "battery_gross_kwh": 44.0,
         "battery_unspecified_kwh": 44.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 16.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 320.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1440.0,
         "curb_weight_kg": 1440.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1910.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
@@ -26473,7 +26587,10 @@
         "battery_gross_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
         "wltp_range_km": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
-        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop"
+        "curb_weight_kg": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "wltp_consumption_kwh_100km": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -26523,6 +26640,24 @@
           "value": 1440.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1440.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 1910.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 16.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -26538,16 +26673,34 @@
           "source_ids": [
             "atlas:fiat-grande-panda-at-elektro-pop"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 25990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/1generation/339815/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Fiat DE Grande Panda Electric Pop €25,990 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
-        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop"
+        "atlas:motor_atlas_mistral_b007_20261204.json:fiat-grande-panda-at-elektro-pop",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_082"
+      ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -44626,7 +44779,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -44638,15 +44791,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 435.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1770.0,
         "curb_weight_kg": 1845.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2280.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-10",
         "wltp_consumption_kwh_100km": "195:NX-195-10",
         "wltp_range_km": "195:NX-195-10",
-        "curb_weight_kg": "195:NX-195-10"
+        "curb_weight_kg": "195:NX-195-10",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -44672,6 +44828,24 @@
           "value": 1845.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-10"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1770.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2280.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -44689,22 +44863,39 @@
           "source_ids": [
             "R-INT-037:LEAPMOTOR_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 34400.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/346149/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Leapmotor DE B10 BEV ProMax Design €34,400 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
         "195:NX-195-10",
-        "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_037"
+        "ROSETTA_R_INT_037",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 65,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -44722,7 +44913,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -44734,15 +44925,18 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 361.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1705.0,
         "curb_weight_kg": 1780.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2215.0
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-9",
         "wltp_consumption_kwh_100km": "195:NX-195-9",
         "wltp_range_km": "195:NX-195-9",
-        "curb_weight_kg": "195:NX-195-9"
+        "curb_weight_kg": "195:NX-195-9",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -44768,6 +44962,24 @@
           "value": 1780.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "195:NX-195-9"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1705.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2215.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -44785,22 +44997,39 @@
           "source_ids": [
             "R-INT-037:LEAPMOTOR_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/346148/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "Leapmotor DE B10 BEV Pro Life €29,900 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
         }
       ],
       "provenance": [
         "195:NX-195-9",
-        "R-INT-037:LEAPMOTOR_AT_DE_2026"
+        "R-INT-037:LEAPMOTOR_AT_DE_2026",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_037"
+        "ROSETTA_R_INT_037",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 65,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -46913,7 +47142,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 54.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -46925,16 +47154,19 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 340.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1627.0,
         "curb_weight_kg": 1635.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2080.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "195:NX-195-5",
         "battery_gross_kwh": "195:NX-195-5",
         "wltp_consumption_kwh_100km": "195:NX-195-5",
         "wltp_range_km": "195:NX-195-5",
-        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -46990,6 +47222,24 @@
           "value": 480.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1627.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2080.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 54.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -47037,7 +47287,8 @@
       "provenance": [
         "195:NX-195-5",
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
-        "R-INT-048:MG_AT_DE_CONFIGURATOR_202612"
+        "R-INT-048:MG_AT_DE_CONFIGURATOR_202612",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -47051,11 +47302,12 @@
       ],
       "evidence_flags": [
         "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
-        "ROSETTA_R_INT_048"
+        "ROSETTA_R_INT_048",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -47073,7 +47325,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 84.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47085,16 +47337,19 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 480.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1672.0,
         "curb_weight_kg": 1680.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2125.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "195:NX-195-6",
         "battery_gross_kwh": "195:NX-195-6",
         "wltp_consumption_kwh_100km": "195:NX-195-6",
         "wltp_range_km": "195:NX-195-6",
-        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        "curb_weight_kg": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -47150,13 +47405,48 @@
           "value": 480.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1672.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2125.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 84.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
-      "market_observations": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 43490.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340299/",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+          "note": "MG DE MGS5 EV Long Range Comfort €43,490 (ADAC).",
+          "source_ids": [
+            "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+          ]
+        }
+      ],
       "provenance": [
         "195:NX-195-6",
-        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE"
+        "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_MGS5EV_CORE",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -47169,11 +47459,12 @@
         }
       ],
       "evidence_flags": [
-        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED"
+        "MG_B001_PRIMARY_SOURCE_SHA256_PINNED",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 65,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -47538,7 +47829,7 @@
       "drivetrain": "FWD (E) / AWD (SE ALL4)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 104.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47550,12 +47841,15 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2000.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2570.0
       },
       "spec_provenance": {
-        "battery_usable_kwh": "215:G22-MIN-003"
+        "battery_usable_kwh": "215:G22-MIN-003",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -47563,6 +47857,24 @@
           "value": 64.6,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "215:G22-MIN-003"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2000.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2570.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 104.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -47584,18 +47896,20 @@
       ],
       "provenance": [
         "215:G22-MIN-003",
-        "R-INT-051:MINI_AT_DE_2026"
+        "R-INT-051:MINI_AT_DE_2026",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
       "evidence_flags": [
-        "ROSETTA_R_INT_051"
+        "ROSETTA_R_INT_051",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -114443,7 +114757,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 75.0,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114455,7 +114769,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 420.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1713.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2258.0
       },
@@ -114463,7 +114777,9 @@
         "battery_unspecified_kwh": "195:NX-195-18",
         "wltp_consumption_kwh_100km": "195:NX-195-18",
         "wltp_range_km": "195:NX-195-18",
-        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        "gross_vehicle_weight_kg": "R-INT-038:SMART_EUROPE_SPECS_2026",
+        "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       },
       "spec_assertions": [
         {
@@ -114489,6 +114805,18 @@
           "value": 2258.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-038:SMART_EUROPE_SPECS_2026"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1713.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 75.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
         }
       ],
       "conflicts": [],
@@ -114511,7 +114839,8 @@
       "provenance": [
         "195:NX-195-18",
         "R-INT-038:SMART_EUROPE_SPECS_2026",
-        "R-INT-059:SMART_DE_LIST_PRICES"
+        "R-INT-059:SMART_DE_LIST_PRICES",
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -114519,11 +114848,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_038",
-        "ROSETTA_R_INT_059"
+        "ROSETTA_R_INT_059",
+        "ROSETTA_R_INT_082"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
