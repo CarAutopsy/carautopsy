@@ -1,0 +1,85 @@
+{
+  "batch_id": "v15-wave3-batch12-peugeot-renault-tesla",
+  "generated_at": "2026-12-17T06:56:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v15.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "peugeot",
+      "model": "2008 / E-2008",
+      "variant": "ELEKTRO 156 (51 kWh, 115 kW)",
+      "fields": {
+        "at_own_weight_kg": 1548,
+        "gross_vehicle_weight_kg": 2030,
+        "electric_continuous_power_kw": 62
+      },
+      "raw_eu_curb_weight_kg": 1623,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/2008/2generation-facelift/329341/",
+      "audit_note": "ADAC Peugeot e-2008 156 GT/Allure/Business (ab 09/23, 115 kW): EU 1,623 kg -> 1,548 kg AT own weight; GVW 2,030 kg; Nennleistung 62 kW."
+    },
+    {
+      "make": "peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (115 kW)",
+      "fields": {
+        "at_own_weight_kg": 1684,
+        "gross_vehicle_weight_kg": 2190,
+        "electric_continuous_power_kw": 62
+      },
+      "raw_eu_curb_weight_kg": 1759,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/308/3generation/329040/",
+      "audit_note": "ADAC Peugeot e-308 156 (115 kW): EU 1,759 kg -> 1,684 kg AT own weight; GVW 2,190 kg; Nennleistung 62 kW."
+    },
+    {
+      "make": "peugeot",
+      "model": "3008 / E-3008",
+      "variant": "e-3008 210 GT / Allure (157 kW)",
+      "fields": {
+        "at_own_weight_kg": 2108,
+        "gross_vehicle_weight_kg": 2640,
+        "electric_continuous_power_kw": 104
+      },
+      "raw_eu_curb_weight_kg": 2183,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/3008/3generation/330772/",
+      "audit_note": "ADAC Peugeot e-3008 210 (157 kW): EU 2,183 kg -> 2,108 kg AT own weight; GVW 2,640 kg; Nennleistung 104 kW."
+    },
+    {
+      "make": "renault",
+      "model": "Megane E-Tech",
+      "variant": "Esprit Alpine / Techno E-Tech elektrisch 220 (160 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1697
+      },
+      "raw_eu_curb_weight_kg": 1772,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/megane/v-facelift/352887/",
+      "audit_note": "ADAC Mégane E-Tech 220 Comfort Range Esprit Alpine (ab 09/26, 160 kW): Nennleistung 55 kW; EU 1,772 kg -> 1,697 kg AT own weight (pre-facelift 1,711 kg -> 1,636 kg)."
+    },
+    {
+      "make": "renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "150 Comfort Range (52 kWh, 110 kW)",
+      "fields": {
+        "at_own_weight_kg": 1449
+      },
+      "raw_eu_curb_weight_kg": 1524,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/renault-r5/",
+      "audit_note": "ADAC R5 E-Tech 150 Comfort Range (52 kWh, 110 kW): EU 1,524 kg -> 1,449 kg AT own weight. Verify 30-min Nennleistung (78 kW on R4 150) during Antigravity live audit."
+    },
+    {
+      "make": "tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD (Highland, 235 kW)",
+      "fields": {
+        "at_own_weight_kg": 1747
+      },
+      "raw_eu_curb_weight_kg": 1822,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/337100/",
+      "audit_note": "ADAC Tesla Model 3 Maximale Reichweite RWD (10/24 - 10/25, 235 kW): EU 1,822 kg -> 1,747 kg AT own weight."
+    }
+  ]
+}
