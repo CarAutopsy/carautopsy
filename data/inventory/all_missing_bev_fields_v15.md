@@ -1,22 +1,12 @@
-# All Missing BEV Fields — v15 (Post R-INT-084)
+# All Missing BEV Fields — v15 (Post R-INT-085)
 
-- **Generated:** 2026-12-17 (after R-INT-081..084)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=73`, `TCO_READY_AT=4`, `TCO_READY_DE=148`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 205
+- **Generated:** 2026-12-17 (after R-INT-081..085)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=87`, `TCO_READY_AT=4`, `TCO_READY_DE=134`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 191
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
-| Audi | Q4 e-tron | Elektro 150 kW (204 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | electric_continuous_power_kw | — |
-| Audi | Q4 e-tron | Elektro 210 kW (286 PS) Automatik Heckantrieb | `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | electric_continuous_power_kw | — |
 | Audi | Q4 e-tron | Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
-| Audi | Q4 e-tron | Elektro 250 kW (340 PS) Automatik quattro | `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
-| Audi | Q6 e-tron | Elektro 185 kW (252 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev` | electric_continuous_power_kw | — |
-| Audi | Q6 e-tron | Elektro 225 kW (306 PS) Automatik Heckantrieb | `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev` | electric_continuous_power_kw | — |
-| Audi | Q6 e-tron | Elektro 315 kW (428 PS) Automatik quattro | `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
-| BMW | i5 | M60 xDrive 442 kW (601 PS) AT | `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | electric_continuous_power_kw | — |
-| BMW | i5 | eDrive40 250 kW (340 PS) AT | `bmw.i5.edrive40-250-kw-340-ps-at.bev` | electric_continuous_power_kw | — |
-| BMW | iX1 | eDrive20 | `bmw.ix1.u11.edrive20.bev` | at_own_weight_kg | — |
-| BMW | iX1 | xDrive30 | `bmw.ix1.u11.xdrive30.bev` | at_own_weight_kg | — |
 | BYD | Dolphin Surf | Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | at_eur_price | — |
 | BYD | Seal | Design (RWD 230 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
 | BYD | Seal | Excellence (AWD 390 kW / 82.5 kWh LFP) | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | at_eur_price | — |
@@ -83,10 +73,6 @@
 | Volkswagen | ID.3 | ID.3 Neo Trend | `volkswagen.id-3.id-3-neo-trend.rwd.bev` | at_own_weight_kg | — |
 | Volkswagen | ID.3 | Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | at_eur_price | — |
 | Volkswagen | ID.4 | ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | at_eur_price | — |
-| Volkswagen | ID.Buzz | GTX 4MOTION KR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-kr-250-kw.awd.my2026.bev` | electric_continuous_power_kw | — |
-| Volkswagen | ID.Buzz | GTX 4MOTION LR (250 kW) | `volkswagen.id-buzz.eu-2026.gtx-4motion-lr-250-kw.awd.my2026.bev` | electric_continuous_power_kw | — |
-| Volkswagen | ID.Buzz | Pro 79 kWh KR (210 kW) | `volkswagen.id-buzz.eu-2026.pro-79-kwh-kr-210-kw.rwd.my2026.bev` | electric_continuous_power_kw | — |
-| Volkswagen | ID.Buzz | Pro LR 86 kWh (210 kW) | `volkswagen.id-buzz.eu-2026.pro-lr-86-kwh-210-kw.rwd.my2026.bev` | electric_continuous_power_kw | — |
 | Volkswagen | ID.Buzz | Pure 58 kWh KR (140 kW) | `volkswagen.id-buzz.eu-2026.pure-58-kwh-kr-140-kw.rwd.my2026.bev` | electric_continuous_power_kw | — |
 | Volkswagen | Polo | ID. Life 155 kW (211 PS) 52 kWh | `volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev` | at_own_weight_kg | — |
 | Volkswagen | Polo | ID. Life 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev` | at_own_weight_kg | — |

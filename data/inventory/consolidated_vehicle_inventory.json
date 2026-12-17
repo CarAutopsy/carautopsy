@@ -354,7 +354,7 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4369,
+      "spec_assertions": 4383,
       "market_observations": 1193,
       "quarantine_notices": 673,
       "conflicts": 73,
@@ -5226,7 +5226,7 @@
       "drivetrain": "Heckantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": 150.0,
         "combustion_power_kw": null,
@@ -5244,7 +5244,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -5258,6 +5259,12 @@
           "value": 150.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-204"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -5296,7 +5303,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5307,11 +5315,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -5329,7 +5338,7 @@
       "drivetrain": "Heckantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 77.0,
         "electric_peak_power_kw": 210.0,
         "system_power_kw": 210.0,
         "combustion_power_kw": null,
@@ -5347,7 +5356,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -5361,6 +5371,12 @@
           "value": 210.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-286"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 77.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -5399,7 +5415,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5410,11 +5427,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -5535,7 +5553,7 @@
       "drivetrain": "Allrad (quattro)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 77.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": 250.0,
         "combustion_power_kw": null,
@@ -5553,7 +5571,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -5567,6 +5586,12 @@
           "value": 250.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q4-etron-at-bev-340-quattro"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 77.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -5605,7 +5630,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5616,11 +5642,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -5874,7 +5901,7 @@
       "drivetrain": "Heckantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 100.0,
         "electric_peak_power_kw": 185.0,
         "system_power_kw": 185.0,
         "combustion_power_kw": null,
@@ -5892,7 +5919,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -5906,6 +5934,12 @@
           "value": 185.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-252"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 100.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -5944,7 +5978,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -5955,11 +5990,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -5977,7 +6013,7 @@
       "drivetrain": "Heckantrieb",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 120.0,
         "electric_peak_power_kw": 225.0,
         "system_power_kw": 225.0,
         "combustion_power_kw": null,
@@ -5995,7 +6031,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -6009,6 +6046,12 @@
           "value": 225.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-306"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 120.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -6047,7 +6090,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6058,11 +6102,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -6080,7 +6125,7 @@
       "drivetrain": "Allrad (quattro)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 120.0,
         "electric_peak_power_kw": 315.0,
         "system_power_kw": 315.0,
         "combustion_power_kw": null,
@@ -6098,7 +6143,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
-        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro"
+        "system_power_kw": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -6112,6 +6158,12 @@
           "value": 315.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b013_20261204.json:q6-etron-at-bev-428-quattro"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 120.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -6150,7 +6202,8 @@
         "R-INT-036:AUDI_AT_DE_PREISLISTE_2026",
         "R-INT-067:BMW_AUDI_DE_PRICES",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-075:SKODA_AUDI_WLTP"
+        "R-INT-075:SKODA_AUDI_WLTP",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -6161,11 +6214,12 @@
         "ROSETTA_R_INT_036",
         "ROSETTA_R_INT_067",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_075"
+        "ROSETTA_R_INT_075",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 35,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -9404,7 +9458,7 @@
       "drivetrain": "Allrad (xDrive)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 127.0,
         "electric_peak_power_kw": 442.0,
         "system_power_kw": 442.0,
         "combustion_power_kw": null,
@@ -9424,7 +9478,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
-        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611"
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -9450,6 +9505,12 @@
           "value": 17.3,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-035:BMW_AT_DE_202611"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 127.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -9487,7 +9548,8 @@
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-601-m60-xdrive",
         "R-INT-035:BMW_AT_DE_202611",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9497,11 +9559,12 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_035",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -9519,7 +9582,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 105.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": 250.0,
         "combustion_power_kw": null,
@@ -9539,7 +9602,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
-        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611"
+        "wltp_consumption_kwh_100km": "R-INT-035:BMW_AT_DE_202611",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -9565,6 +9629,12 @@
           "value": 15.4,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-035:BMW_AT_DE_202611"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 105.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -9602,7 +9672,8 @@
         "atlas:motor_atlas_mistral_b014_20261204.json:i5-at-bev-340",
         "R-INT-035:BMW_AT_DE_202611",
         "R-INT-067:BMW_AUDI_DE_PRICES",
-        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS"
+        "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9612,11 +9683,12 @@
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_035",
         "ROSETTA_R_INT_067",
-        "ROSETTA_R_INT_074"
+        "ROSETTA_R_INT_074",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 50,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -10054,7 +10126,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1865.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2435.0
       },
@@ -10063,7 +10135,8 @@
         "wltp_consumption_kwh_100km": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
         "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
-        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
+        "at_own_weight_kg": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -10101,6 +10174,12 @@
           "value": 1940.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1865.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -10138,7 +10217,8 @@
       "provenance": [
         "196:FIRST100-QWEN-Q03-BMW-IX1-EDRIVE20",
         "R17:bmw.ix1.de.pdf:bmw.ix1.u11.edrive20.bev",
-        "R-INT-062:BMW_SMART_AT_PRICES"
+        "R-INT-062:BMW_SMART_AT_PRICES",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -10159,11 +10239,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "BMW_DE_PDF_2026_11",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_062"
+        "ROSETTA_R_INT_062",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -10193,7 +10274,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2010.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2580.0
       },
@@ -10202,7 +10283,8 @@
         "wltp_consumption_kwh_100km": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
         "gross_vehicle_weight_kg": "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
         "electric_continuous_power_kw": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+        "battery_usable_kwh": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
+        "at_own_weight_kg": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -10240,6 +10322,12 @@
           "value": 2085.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2010.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -10277,7 +10365,8 @@
       "provenance": [
         "196:FIRST100-QWEN-Q03-BMW-IX1-XDRIVE30",
         "R17:bmw.ix1.de.pdf:bmw.ix1.u11.xdrive30.bev",
-        "R-INT-062:BMW_SMART_AT_PRICES"
+        "R-INT-062:BMW_SMART_AT_PRICES",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -10298,11 +10387,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "BMW_DE_PDF_2026_11",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_062"
+        "ROSETTA_R_INT_062",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -105073,7 +105163,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 77.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -105091,7 +105181,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334+335:vw.id-buzz.gtxkr",
-        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.gtxkr"
+        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.gtxkr",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -105111,6 +105202,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:vw.id-buzz.gtxkr"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 77.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -105148,7 +105245,8 @@
       ],
       "provenance": [
         "NEXUS-334+335:vw.id-buzz.gtxkr",
-        "R-INT-076:VW_MASTER_COMPLETE"
+        "R-INT-076:VW_MASTER_COMPLETE",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -105163,11 +105261,12 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "ROSETTA_R_INT_076"
+        "ROSETTA_R_INT_076",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -105185,7 +105284,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 90.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -105203,7 +105302,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334+335:vw.id-buzz.gtxlr",
-        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.gtxlr"
+        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.gtxlr",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -105223,6 +105323,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:vw.id-buzz.gtxlr"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 90.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -105260,7 +105366,8 @@
       ],
       "provenance": [
         "NEXUS-334+335:vw.id-buzz.gtxlr",
-        "R-INT-076:VW_MASTER_COMPLETE"
+        "R-INT-076:VW_MASTER_COMPLETE",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -105275,11 +105382,12 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "ROSETTA_R_INT_076"
+        "ROSETTA_R_INT_076",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -105297,7 +105405,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 89.0,
         "electric_peak_power_kw": 210.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -105315,7 +105423,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334+335:vw.id-buzz.pro79",
-        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.pro79"
+        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.pro79",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -105335,6 +105444,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:vw.id-buzz.pro79"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -105372,7 +105487,8 @@
       ],
       "provenance": [
         "NEXUS-334+335:vw.id-buzz.pro79",
-        "R-INT-076:VW_MASTER_COMPLETE"
+        "R-INT-076:VW_MASTER_COMPLETE",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -105387,11 +105503,12 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "ROSETTA_R_INT_076"
+        "ROSETTA_R_INT_076",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -105409,7 +105526,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 89.0,
         "electric_peak_power_kw": 210.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -105427,7 +105544,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-334+335:vw.id-buzz.prolr86",
-        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.prolr86"
+        "battery_usable_kwh": "NEXUS-334+335:vw.id-buzz.prolr86",
+        "electric_continuous_power_kw": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       },
       "spec_assertions": [
         {
@@ -105447,6 +105565,12 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:vw.id-buzz.prolr86"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
         }
       ],
       "conflicts": [],
@@ -105484,7 +105608,8 @@
       ],
       "provenance": [
         "NEXUS-334+335:vw.id-buzz.prolr86",
-        "R-INT-076:VW_MASTER_COMPLETE"
+        "R-INT-076:VW_MASTER_COMPLETE",
+        "R-INT-085:V15_WAVE3_BATCH10_AUDI_BMW_VW_ADAC"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -105499,11 +105624,12 @@
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
-        "ROSETTA_R_INT_076"
+        "ROSETTA_R_INT_076",
+        "ROSETTA_R_INT_085"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
