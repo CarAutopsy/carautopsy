@@ -3,19 +3,19 @@
   "generated_at": "2026-12-07",
   "total_configurations": 1316,
   "counts_by_segment": {
-    "European commercial": 1090,
+    "European commercial": 1084,
     "Historical research": 186,
-    "Non-European research": 40
+    "Non-European research": 46
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 226,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 232,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 827,
     "TCO_READY_AT": 2,
     "TCO_READY_AT_AND_DE": 249,
-    "TCO_READY_DE": 12
+    "TCO_READY_DE": 6
   },
   "tco_ready_by_powertrain": {
-    "BEV": 258,
+    "BEV": 252,
     "HEV": 4,
     "ICE": 1
   },
@@ -21875,10 +21875,10 @@
       "model": "Model 3",
       "variant": "Long Range AWD",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -25553,10 +25553,10 @@
       "model": "G9L",
       "variant": "AWD Performance Ultra (6-seater)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -25569,10 +25569,10 @@
       "model": "G9L",
       "variant": "AWD Performance Ultra (7-seater)",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -25635,10 +25635,10 @@
       "model": "L03",
       "variant": "Long Range",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -25651,10 +25651,10 @@
       "model": "L03",
       "variant": "Performance",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
@@ -25667,10 +25667,10 @@
       "model": "L03",
       "variant": "Performance Ultra",
       "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "TCO_READY_DE",
+      "segment": "Non-European research",
+      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
       "at_ready": false,
-      "de_ready": true,
+      "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price"
