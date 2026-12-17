@@ -1,0 +1,180 @@
+{
+  "batch_id": "v15-wave3-batch8-kia",
+  "generated_at": "2026-12-17T06:42:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v15.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "kia",
+      "model": "EV6",
+      "variant": "63 kWh Air RWD (125 kW)",
+      "fields": {
+        "at_own_weight_kg": 1880,
+        "gross_vehicle_weight_kg": 2405,
+        "electric_continuous_power_kw": 42
+      },
+      "raw_eu_curb_weight_kg": 1955,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337255/",
+      "audit_note": "ADAC EV6 CV facelift (ab 10/24, 63 kWh 125 kW RWD): EU 1,955 kg -> 1,880 kg AT own weight; GVW 2,405 kg; Nennleistung 42 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV6",
+      "variant": "84 kWh Air / Earth RWD (168 kW)",
+      "fields": {
+        "at_own_weight_kg": 1975,
+        "gross_vehicle_weight_kg": 2495,
+        "electric_continuous_power_kw": 56
+      },
+      "raw_eu_curb_weight_kg": 2050,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337256/",
+      "audit_note": "ADAC EV6 CV facelift (ab 10/24, 84 kWh 168 kW RWD): EU 2,050 kg -> 1,975 kg AT own weight; GVW 2,495 kg; Nennleistung 56 kW. Applies to Air/Earth/GT-Line 84 kWh RWD trims."
+    },
+    {
+      "make": "kia",
+      "model": "EV6",
+      "variant": "84 kWh Earth 4WD (239 kW)",
+      "fields": {
+        "at_own_weight_kg": 2075,
+        "gross_vehicle_weight_kg": 2600,
+        "electric_continuous_power_kw": 81
+      },
+      "raw_eu_curb_weight_kg": 2150,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337259/",
+      "audit_note": "ADAC EV6 CV facelift (ab 10/24, 84 kWh 239 kW AWD): EU 2,150 kg -> 2,075 kg AT own weight; GVW 2,600 kg; Nennleistung 81 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV6",
+      "variant": "84 kWh GT-Line 4WD (239 kW)",
+      "fields": {
+        "at_own_weight_kg": 2075,
+        "gross_vehicle_weight_kg": 2600,
+        "electric_continuous_power_kw": 81
+      },
+      "raw_eu_curb_weight_kg": 2150,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337260/",
+      "audit_note": "ADAC EV6 CV facelift (ab 10/24, 84 kWh 239 kW AWD): EU 2,150 kg -> 2,075 kg AT own weight; GVW 2,600 kg; Nennleistung 81 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV6",
+      "variant": "GT 4WD (448 kW)",
+      "fields": {
+        "at_own_weight_kg": 2145,
+        "gross_vehicle_weight_kg": 2660,
+        "electric_continuous_power_kw": 159
+      },
+      "raw_eu_curb_weight_kg": 2220,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/338197/",
+      "audit_note": "ADAC EV6 GT CV facelift (ab 01/25, 448 kW AWD): EU 2,220 kg -> 2,145 kg AT own weight; GVW 2,660 kg; Nennleistung 159 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV3",
+      "variant": "58.3 kWh Earth (150 kW)",
+      "fields": {
+        "at_own_weight_kg": 1725,
+        "gross_vehicle_weight_kg": 2270,
+        "electric_continuous_power_kw": 50
+      },
+      "raw_eu_curb_weight_kg": 1800,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/336657/",
+      "audit_note": "ADAC EV3 SV1 (ab 11/24, 58.3 kWh 150 kW FWD): EU 1,800 kg -> 1,725 kg AT own weight; GVW 2,270 kg; Nennleistung 50 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV3",
+      "variant": "81.4 kWh Air (150 kW)",
+      "fields": {
+        "at_own_weight_kg": 1810,
+        "gross_vehicle_weight_kg": 2355,
+        "electric_continuous_power_kw": 50
+      },
+      "raw_eu_curb_weight_kg": 1885,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/336656/",
+      "audit_note": "ADAC EV3 SV1 (ab 11/24, 81.4 kWh 150 kW FWD): EU 1,885 kg -> 1,810 kg AT own weight; GVW 2,355 kg; Nennleistung 50 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV3",
+      "variant": "81.4 kWh Earth (150 kW)",
+      "fields": {
+        "at_own_weight_kg": 1810,
+        "gross_vehicle_weight_kg": 2355,
+        "electric_continuous_power_kw": 50
+      },
+      "raw_eu_curb_weight_kg": 1885,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/336658/",
+      "audit_note": "ADAC EV3 SV1 (ab 11/24, 81.4 kWh 150 kW FWD): EU 1,885 kg -> 1,810 kg AT own weight; GVW 2,355 kg; Nennleistung 50 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV3",
+      "variant": "81.4 kWh GT-Line (150 kW)",
+      "fields": {
+        "at_own_weight_kg": 1810,
+        "gross_vehicle_weight_kg": 2355,
+        "electric_continuous_power_kw": 50
+      },
+      "raw_eu_curb_weight_kg": 1885,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/336659/",
+      "audit_note": "ADAC EV3 SV1 (ab 11/24, 81.4 kWh 150 kW FWD): EU 1,885 kg -> 1,810 kg AT own weight; GVW 2,355 kg; Nennleistung 50 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV9",
+      "variant": "99.8 kWh Air / Earth RWD (150 kW)",
+      "fields": {
+        "at_own_weight_kg": 2426,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 2501,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/337960/",
+      "audit_note": "ADAC EV9 MV1 (ab 01/25, 99.8 kWh 150 kW RWD): EU 2,501 kg -> 2,426 kg AT own weight; Nennleistung 53 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV9",
+      "variant": "99.8 kWh Earth AWD (283 kW)",
+      "fields": {
+        "at_own_weight_kg": 2550,
+        "gross_vehicle_weight_kg": 3240,
+        "electric_continuous_power_kw": 100
+      },
+      "raw_eu_curb_weight_kg": 2625,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/337962/",
+      "audit_note": "ADAC EV9 MV1 (ab 01/25, 99.8 kWh 283 kW AWD): EU 2,625 kg -> 2,550 kg AT own weight; GVW 3,240 kg; Nennleistung 100 kW (note: GT-Line/Black Edition AWD shows 113 kW on ADAC 352016)."
+    },
+    {
+      "make": "kia",
+      "model": "EV9",
+      "variant": "GT AWD (374 kW)",
+      "fields": {
+        "at_own_weight_kg": 2589,
+        "gross_vehicle_weight_kg": 3240,
+        "electric_continuous_power_kw": 124
+      },
+      "raw_eu_curb_weight_kg": 2664,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/340291/",
+      "audit_note": "ADAC EV9 GT AWD 7-Sitzer (ab 07/25, 374 kW AWD): EU 2,664 kg -> 2,589 kg AT own weight (6-Sitzer EU 2,648 -> 2,573 kg); GVW 3,240 kg; Nennleistung 124 kW."
+    },
+    {
+      "make": "kia",
+      "model": "EV5",
+      "variant": "81.4 kWh AWD (195 kW)",
+      "fields": {
+        "at_own_weight_kg": 2102,
+        "gross_vehicle_weight_kg": 2670,
+        "electric_continuous_power_kw": 65
+      },
+      "raw_eu_curb_weight_kg": 2177,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev5/ov1/349967/",
+      "audit_note": "ADAC EV5 OV1 (ab 07/26, 81.4 kWh 195 kW AWD): EU 2,177 kg -> 2,102 kg AT own weight; GVW 2,670 kg; Nennleistung 65 kW."
+    }
+  ]
+}
