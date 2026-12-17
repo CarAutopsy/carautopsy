@@ -26,7 +26,7 @@ Every `ESTIMATED` field stores:
 
 ### Statutory Firewall & Unconditional Rejection
 - **Hard Gate:** `ESTIMATED` values **never** promote a vehicle to `TCO_READY_AT_AND_DE` and **never** pass the statutory TCO publication firewall.
-- **Unconditional Rejection:** Tax packs, statutory calculations, verified TCO, and official financial exports require all required statutory inputs for the target market to be `VERIFIED` and **unconditionally reject** missing or `ESTIMATED` inputs regardless of any query/CLI flag (tested for `true`, `false`, and omitted).
+- **Unconditional Rejection:** Tax packs, statutory calculations, verified TCO, and official financial exports require all required inputs for the target market (both statutory tax inputs and non-tax ownership inputs such as purchase price) to be `VERIFIED`, and **unconditionally reject** missing or `ESTIMATED` inputs regardless of any query/CLI flag (tested for `true`, `false`, and omitted). An estimated purchase price prevents verified ownership TCO even when every statutory tax input is verified.
 - **Preview Isolation & Taint Propagation:** Preview/discovery calculations are a separate non-statutory surface. Any preview using an `ESTIMATED` input must inherit `tco_status: "ESTIMATED"` and list `tainted_fields: [...]`. If required verified tax inputs (e.g., `at_own_weight_kg`, `electric_continuous_power_kw`) are missing, the tax component is shown as `UNAVAILABLE` and a complete total is withheld.
 - **Negative-Test Suite (`validate_tco_readiness.py`):** Assert that (1) any row with even one `ESTIMATED` statutory field is never `TCO_READY_AT_AND_DE`, and (2) statutory/tax-pack endpoints unconditionally reject `ESTIMATED` dependencies.
 
