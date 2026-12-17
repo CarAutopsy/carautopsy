@@ -9,13 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 900,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 896,
     "TCO_READY_AT": 4,
-    "TCO_READY_AT_AND_DE": 45,
-    "TCO_READY_DE": 170
+    "TCO_READY_AT_AND_DE": 50,
+    "TCO_READY_DE": 169
   },
   "tco_ready_by_powertrain": {
-    "BEV": 214,
+    "BEV": 218,
     "HEV": 4,
     "ICE": 1
   },
@@ -3664,7 +3664,6 @@
         "supported_powertrain"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -3945,13 +3944,11 @@
       "variant": "ë- Elektro 113PS Extended Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -3961,13 +3958,11 @@
       "variant": "ë- Elektro 113PS Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -6529,7 +6524,6 @@
         "supported_powertrain"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -6548,7 +6542,6 @@
         "supported_powertrain"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -6567,7 +6560,6 @@
         "supported_powertrain"
       ],
       "missing_de_fields": [
-        "de_eur_price",
         "supported_powertrain"
       ]
     },
@@ -10524,19 +10516,12 @@
       "variant": "Design / Long Range 67.1 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "leapmotor.b10.life-56-2-kwh.bev",
@@ -10545,19 +10530,12 @@
       "variant": "Life 56.2 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
@@ -10914,18 +10892,12 @@
       "variant": "Comfort Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "mg.mgs5-ev.comfort-long-range.bev",
@@ -10934,20 +10906,14 @@
       "variant": "Comfort Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "mg.mgs5-ev.luxury-long-range.bev",
@@ -11021,15 +10987,11 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -26638,9 +26600,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
