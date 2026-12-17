@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1321,
+  "total_configurations": 1330,
   "counts_by_segment": {
     "EU limited production": 1,
-    "European commercial": 1089,
+    "European commercial": 1098,
     "Historical research": 186,
     "Non-European research": 45
   },
   "counts_by_tier": {
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 832,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 841,
     "TCO_READY_AT": 1,
     "TCO_READY_AT_AND_DE": 250,
     "TCO_READY_DE": 6
@@ -26329,6 +26329,195 @@
       "make": "Volvo",
       "model": "ES90",
       "variant": "Single Motor Extended Range Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Single Motor Extended Range Ultra",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Performance Plus AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "variant": "Twin Motor Ultra AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "37 kWh Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Life",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "variant": "52 kWh Style",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "variant": "52.8 kWh Pop",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Advance",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "variant": "52 kWh Iconic plein sud",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

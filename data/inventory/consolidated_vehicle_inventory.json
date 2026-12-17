@@ -121855,6 +121855,600 @@
       "prices": {
         "de_eur_price": 76590
       }
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volvo",
+      "make_slug": "volvo",
+      "model": "ES90",
+      "model_slug": "es90",
+      "generation": null,
+      "variant": "Single Motor Extended Range Ultra",
+      "trim": "Single Motor Extended Range Ultra",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 83290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Single Motor Extended Range Ultra (ab 12/25) = 83.290 EUR, WLTP 15.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 83290
+      }
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volvo",
+      "make_slug": "volvo",
+      "model": "ES90",
+      "model_slug": "es90",
+      "generation": null,
+      "variant": "Twin Motor Performance Plus AWD",
+      "trim": "Twin Motor Performance Plus AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 87090.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Twin Motor Performance Plus AWD (ab 03/26) = 87.090 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 87090
+      }
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volvo",
+      "make_slug": "volvo",
+      "model": "ES90",
+      "model_slug": "es90",
+      "generation": null,
+      "variant": "Twin Motor Ultra AWD",
+      "trim": "Twin Motor Ultra AWD",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 88290.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Twin Motor Ultra AWD (ab 12/25) = 88.290 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 88290
+      }
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volkswagen",
+      "make_slug": "volkswagen",
+      "model": "ID. Polo",
+      "model_slug": "id-polo",
+      "generation": null,
+      "variant": "37 kWh Life",
+      "trim": "37 kWh Life",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 13.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29195.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350932/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (37 kWh) Life (ab 09/26) = 29.195 EUR, WLTP 13.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29195
+      }
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volkswagen",
+      "make_slug": "volkswagen",
+      "model": "ID. Polo",
+      "model_slug": "id-polo",
+      "generation": null,
+      "variant": "52 kWh Life",
+      "trim": "52 kWh Life",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 13.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33795.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350933/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (52 kWh) Life (ab 06/26) = 33.795 EUR, WLTP 13.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 33795
+      }
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Volkswagen",
+      "make_slug": "volkswagen",
+      "model": "ID. Polo",
+      "model_slug": "id-polo",
+      "generation": null,
+      "variant": "52 kWh Style",
+      "trim": "52 kWh Style",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 13.4,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36995.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis ID. Polo (52 kWh) Style (ab 06/26) = 36.995 EUR, WLTP 13.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36995
+      }
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Fiat",
+      "make_slug": "fiat",
+      "model": "Grande Panda Electric",
+      "model_slug": "grande-panda-electric",
+      "generation": null,
+      "variant": "52.8 kWh Pop",
+      "trim": "52.8 kWh Pop",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.7,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Grande Panda Electric (52.8 kWh) Pop (ab 11/26) = 28.990 EUR, WLTP 16.7 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 28990
+      }
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Renault",
+      "make_slug": "renault",
+      "model": "R4 E-Tech",
+      "model_slug": "r4-e-tech",
+      "generation": null,
+      "variant": "52 kWh Advance",
+      "trim": "52 kWh Advance",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31880.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Advance (ab 12/25) = 31.880 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 31880
+      }
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Renault",
+      "make_slug": "renault",
+      "model": "R4 E-Tech",
+      "model_slug": "r4-e-tech",
+      "generation": null,
+      "variant": "52 kWh Iconic plein sud",
+      "trim": "52 kWh Iconic plein sud",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 36490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Iconic plein sud (ab 04/26) = 36.490 EUR, WLTP 15.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 36490
+      }
     }
   ],
   "identifier_observations": [],
