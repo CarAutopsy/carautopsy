@@ -1,13 +1,19 @@
-# All Missing BEV Fields — v15 (Post R-INT-093)
+# All Missing BEV Fields — v15 (Post R-INT-094)
 
-- **Generated:** 2026-12-17 (after R-INT-081..093)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=207`, `TCO_READY_AT=0`, `TCO_READY_DE=30`, `PARTIAL_MISSING_STATUTORY_FIELDS=882`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 71
+- **Generated:** 2026-12-17 (after R-INT-081..094)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=215`, `TCO_READY_AT=0`, `TCO_READY_DE=29`, `PARTIAL_MISSING_STATUTORY_FIELDS=875`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 63
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
+| Ford | Puma Gen-E | Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | at_eur_price | — |
+| Kia | EV3 | (81,4 kWh) GT AWD (215 kW) | `kia.ev3.81-4-kwh-awd-gt.bev` | at_eur_price | — |
+| Kia | EV4 | Fastback 58.3 kWh FWD Earth (150 kW) | `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price | — |
+| Kia | EV4 | Fastback 81.4 kWh FWD Earth (150 kW) | `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price | — |
+| MG | IM5 | 100 kWh Premium | `mg.im5.100-kwh-premium.rwd.bev` | at_eur_price | — |
+| MG | IM5 | 100 kWh Premium AWD | `mg.im5.100-kwh-premium-awd.bev` | at_eur_price | — |
+| OMODA | 5 EV | Exclusive 61 kWh | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev` | at_eur_price | — |
 | Tesla | Model 3 | Standard Range RWD | `tesla.model-3.highland.standard-rwd.my2023.bev` | at_own_weight_kg | — |
-| Ford | Puma Gen-E | Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | at_eur_price, electric_continuous_power_kw | — |
 | XPeng | G6 | RWD Standard Range | `xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | G9 | RWD Standard Range | `xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | L03 | Standard Range | `xpeng.l03.d03v.standard-range.rwd.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
@@ -17,21 +23,7 @@
 | XPeng | X9 | Long Range (FWD) | `xpeng.x9.h93aevr.long-range-fwd.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | X9 | Performance (AWD) | `xpeng.x9.h93aevr.performance-awd.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | X9 | Standard Range (FWD) | `xpeng.x9.h93aevr.standard-range-fwd.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
-| JAECOO | 5 | BEV | `jaecoo.5.bev.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| Kia | EV3 | (81,4 kWh) GT AWD (215 kW) | `kia.ev3.81-4-kwh-awd-gt.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| Kia | EV4 | Fastback 58.3 kWh FWD Earth (150 kW) | `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| Kia | EV4 | Fastback 81.4 kWh FWD Earth (150 kW) | `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| MG | IM5 | 100 kWh Premium | `mg.im5.100-kwh-premium.rwd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| MG | IM5 | 100 kWh Premium AWD | `mg.im5.100-kwh-premium-awd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| MINI | Countryman Electric (U25): Countryman E / Countryman SE ALL4 | Standard | `mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev` | consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
-| OMODA | 5 EV | Exclusive 61 kWh | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| Opel | Corsa | Electric 156 PS / 115 kW | `opel.corsa.electric-156-ps-115-kw.bev` | at_eur_price, consumption_kwh_100km | consumption_kwh_100km |
-| Skoda | Elroq | 50 (125 kW / 170 PS) | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
-| Tesla | Model Y | Long Range AWD | `tesla.model-y.juniper.long-range-awd.my2025.bev` | electric_continuous_power_kw, at_own_weight_kg | de_eur_price |
 | Tesla | Model Y | Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
-| Tesla | Model Y | Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.my2025.bev` | electric_continuous_power_kw, at_own_weight_kg | de_eur_price |
-| Tesla | Model Y | Performance | `tesla.model-y.juniper.performance.awd.my2025.bev` | electric_continuous_power_kw, at_own_weight_kg | de_eur_price |
-| Tesla | Model Y | Standard Range RWD | `tesla.model-y.juniper.standard-rwd.bev` | gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
 | XPeng | G6 | AWD Performance | `xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | G6 | RWD Long Range | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | XPeng | G9 | AWD Performance | `xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |

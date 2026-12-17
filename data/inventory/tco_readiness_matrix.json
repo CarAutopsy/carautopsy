@@ -9,12 +9,12 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 882,
-    "TCO_READY_AT_AND_DE": 207,
-    "TCO_READY_DE": 30
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 875,
+    "TCO_READY_AT_AND_DE": 215,
+    "TCO_READY_DE": 29
   },
   "tco_ready_by_powertrain": {
-    "BEV": 232,
+    "BEV": 239,
     "HEV": 4,
     "ICE": 1
   },
@@ -7624,8 +7624,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -9156,15 +9155,11 @@
       "variant": "BEV",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -10589,9 +10584,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -10607,9 +10600,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -10794,17 +10785,12 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "maxus.mifa-9.standard.unknown",
@@ -12858,9 +12844,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -13285,17 +13269,12 @@
       "variant": "Electric 156 PS / 115 kW",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "opel.corsa.electric-long-range.bev",
@@ -16856,17 +16835,12 @@
       "variant": "50 (125 kW / 170 PS)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
@@ -22349,17 +22323,12 @@
       "variant": "Long Range AWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.long-range-awd.my2021.bev",
@@ -22405,17 +22374,12 @@
       "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
@@ -22424,17 +22388,12 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-y.pre-juniper.performance.awd.my2021.bev",
@@ -22461,17 +22420,12 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
@@ -26415,9 +26369,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -26559,9 +26511,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     },
@@ -26577,9 +26527,7 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
+        "at_eur_price"
       ],
       "missing_de_fields": []
     }

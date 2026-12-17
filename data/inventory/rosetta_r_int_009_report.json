@@ -28,12 +28,12 @@
     },
     "counts_by_tier": {
       "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-      "PARTIAL_MISSING_STATUTORY_FIELDS": 882,
-      "TCO_READY_AT_AND_DE": 207,
-      "TCO_READY_DE": 30
+      "PARTIAL_MISSING_STATUTORY_FIELDS": 875,
+      "TCO_READY_AT_AND_DE": 215,
+      "TCO_READY_DE": 29
     },
     "tco_ready_by_powertrain": {
-      "BEV": 232,
+      "BEV": 239,
       "HEV": 4,
       "ICE": 1
     }

@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4534,
-      "market_observations": 1224,
+      "spec_assertions": 4559,
+      "market_observations": 1232,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -33287,7 +33287,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 52.0,
         "electric_peak_power_kw": 124.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -33305,7 +33305,8 @@
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition",
-        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition"
+        "battery_usable_kwh": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -33319,6 +33320,12 @@
           "value": 43.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 52.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -33340,7 +33347,8 @@
       ],
       "provenance": [
         "NEXUS-320:Ford:Puma Gen-E:DE_43kWh:Gen-E Sound Edition",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -33350,11 +33358,12 @@
         "ROSETTA_R_INT_013",
         "QWEN_320_BASELINE",
         "PUBLIC_ONLY_UNVERIFIED",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -39494,7 +39503,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 67.0,
         "electric_peak_power_kw": 155.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -39506,7 +39515,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 402.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1710.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2185.0
       },
@@ -39515,7 +39524,9 @@
         "electric_peak_power_kw": "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
         "battery_unspecified_kwh": "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
         "wltp_consumption_kwh_100km": "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
-        "wltp_range_km": "CARAUTOPSY-PR322:b005:jaecoo-5-ev"
+        "wltp_range_km": "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -39565,6 +39576,18 @@
           "value": 67.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "CARAUTOPSY-PR322:b005:jaecoo-5-ev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 67.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1710.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -39596,11 +39619,27 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5/1generation/351799/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Jaecoo 5 EV Exclusive, 155 kW peak, ab 07/26; gross 2185 kg and WLTP 16,5 match this config's exclusive top trim): Nennleistung in kW 67; Leergewicht (EU) 1785 kg -> 1785 - 75 = 1710 kg. Official OMODA | JAECOO Austria price page (https://omodajaecoo.at/modell/jaecoo5): JAECOO 5 EV Comfort 30.990 EUR and Premium 32.990 EUR gross; Premium is the AT top trim equivalent to DE Exclusive (existing DE 35.400 EUR), so AT gross Listenpreis 32.990 EUR (delivery 240 EUR excluded; promo bonuses excluded).",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "NEXUS-299:RED_DRAGON_CH_TG_1JC206",
-        "CARAUTOPSY-PR322:b005:jaecoo-5-ev"
+        "CARAUTOPSY-PR322:b005:jaecoo-5-ev",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -39616,11 +39655,12 @@
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
         "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -46996,7 +47036,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 157.0,
         "electric_peak_power_kw": 300.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47008,7 +47048,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2210.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2640.0
       },
@@ -47017,7 +47057,9 @@
         "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -47085,6 +47127,18 @@
           "value": 53990.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 157.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2210.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -47104,7 +47158,8 @@
       "provenance": [
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "NEXUS-334+335:mg.im5.rwd",
-        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev"
+        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium.rwd.bev",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -47135,11 +47190,12 @@
         "DE_LAUNCH_CONFIRMED_GVW_PENDING",
         "ROSETTA_R_INT_017",
         "MG_IM5_DE_PDF_2026_07",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -47157,7 +47213,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 275.0,
         "electric_peak_power_kw": 553.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47169,7 +47225,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2298.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2730.0
       },
@@ -47178,7 +47234,9 @@
         "battery_usable_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "battery_gross_kwh": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "wltp_consumption_kwh_100km": "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
-        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        "gross_vehicle_weight_kg": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -47240,6 +47298,18 @@
           "value": 58990.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 275.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2298.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -47259,7 +47329,8 @@
       "provenance": [
         "R-INT-010:a9d9208:mg-europe-b001:DRAGON_MG_IM5_DE_PRICES",
         "NEXUS-334+335:mg.im5.awd",
-        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev"
+        "R17:mg.im5.de.pdf:mg.im5.100-kwh-premium-awd.bev",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -47290,11 +47361,12 @@
         "DE_LAUNCH_CONFIRMED_GVW_PENDING",
         "ROSETTA_R_INT_017",
         "MG_IM5_DE_PDF_2026_07",
-        "P2_DE_GVW_PROMOTED"
+        "P2_DE_GVW_PROMOTED",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -48839,7 +48911,7 @@
         "battery_usable_kwh": 64.6,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.8,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -48852,7 +48924,8 @@
         "battery_usable_kwh": "215:G22-MIN-003",
         "at_own_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
         "gross_vehicle_weight_kg": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
-        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        "electric_continuous_power_kw": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "wltp_consumption_kwh_100km": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -48878,6 +48951,12 @@
           "value": 104.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.8,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -48895,12 +48974,28 @@
           "source_ids": [
             "R-INT-051:MINI_AT_DE_2026"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 37100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348788/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "Combined E/SE ALL4 row: R-INT-082 held SE ALL4 DE prices because the existing AT price (39.900 EUR) is Countryman E, so base Countryman E values are staged. ADAC exact base trim page (MINI Countryman E Essential Trim, ab 01/26): Verbrauch kombiniert (WLTP) 14,8 kWh/100 km; Grundpreis DE 37.100 EUR.",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "215:G22-MIN-003",
         "R-INT-051:MINI_AT_DE_2026",
-        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC"
+        "R-INT-082:V15_WAVE2_BATCH6_7_ADAC",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -48908,7 +49003,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_051",
-        "ROSETTA_R_INT_082"
+        "ROSETTA_R_INT_082",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -59118,7 +59214,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 67.0,
         "electric_peak_power_kw": 155.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -59130,7 +59226,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 430.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1710.0,
         "curb_weight_kg": 1785.0,
         "gross_vehicle_weight_kg": 2246.0
       },
@@ -59140,7 +59236,9 @@
         "wltp_consumption_kwh_100km": "CARAUTOPSY-PR322:b005:omoda-5-ev",
         "wltp_range_km": "CARAUTOPSY-PR322:b005:omoda-5-ev",
         "curb_weight_kg": "CARAUTOPSY-PR322:b005:omoda-5-ev",
-        "gross_vehicle_weight_kg": "CARAUTOPSY-PR322:b005:omoda-5-ev"
+        "gross_vehicle_weight_kg": "CARAUTOPSY-PR322:b005:omoda-5-ev",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -59184,6 +59282,18 @@
           "value": 67.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "CARAUTOPSY-PR322:b005:omoda-5-ev"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 67.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1710.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -59204,7 +59314,8 @@
         }
       ],
       "provenance": [
-        "CARAUTOPSY-PR322:b005:omoda-5-ev"
+        "CARAUTOPSY-PR322:b005:omoda-5-ev",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -59217,7 +59328,8 @@
       ],
       "evidence_flags": [
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -61168,7 +61280,7 @@
         "battery_usable_kwh": 51.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 14.2,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -61181,7 +61293,8 @@
         "battery_usable_kwh": "93:B016-006:corsa-electric-156-ps-115-kw",
         "at_own_weight_kg": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
         "gross_vehicle_weight_kg": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
-        "electric_continuous_power_kw": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "electric_continuous_power_kw": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "wltp_consumption_kwh_100km": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -61207,6 +61320,12 @@
           "value": 62.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        },
+        {
+          "field": "wltp_consumption_kwh_100km",
+          "value": 14.2,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -61224,12 +61343,28 @@
           "source_ids": [
             "R-INT-044:OPEL_DE_PRICELIST_202612"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32790.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/corsa/f-facelift/353825/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Opel Corsa Electric 54 kWh Start, 115 kW, ab 11/26): Verbrauch kombiniert (WLTP) 14,2 kWh/100 km. Official Opel Austria MY26 datasheet (https://www.opel.de/hub/datasheet/corsa-my26-at.html): Electric 156 PS (115 kW) Automatik Edition gross Listenpreis 32.790 EUR incl. VAT (base AT trim for this motor; promo bonuses excluded).",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "93:B016-006:corsa-electric-156-ps-115-kw",
         "R-INT-044:OPEL_DE_PRICELIST_202612",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -61237,7 +61372,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_044",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -77848,13 +77984,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1949.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2427.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
         "electric_peak_power_kw": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
         "wltp_consumption_kwh_100km": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
-        "at_own_weight_kg": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST"
+        "at_own_weight_kg": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
+        "gross_vehicle_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -77880,6 +78017,12 @@
           "value": 1949.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2427.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -77897,12 +78040,28 @@
           "source_ids": [
             "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33900.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Skoda Elroq 50 Tour, 125 kW, 01/25-01/26; ADAC lists the base Elroq 50 model period as Tour): Zul. Gesamtgewicht 2427 kg; Grundpreis DE 33.900 EUR.",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "153:FIRST100-QWEN-Q01-SKODA-ELROQ-50-125KW-HIST",
         "R-INT-030:SKODA_AT_ELROQ_PRICELIST",
-        "R-INT-064:SKODA_HYUNDAI_AT_PRICES"
+        "R-INT-064:SKODA_HYUNDAI_AT_PRICES",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
@@ -77910,11 +78069,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_030",
-        "ROSETTA_R_INT_064"
+        "ROSETTA_R_INT_064",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 75,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -99856,7 +100016,7 @@
       "drivetrain": "AWD",
       "body_style": "suv",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 165.0,
         "electric_peak_power_kw": 338.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -99868,7 +100028,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 657.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1997.0,
         "curb_weight_kg": 2080.0,
         "gross_vehicle_weight_kg": 2515.0
       },
@@ -99879,7 +100039,9 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-y.juniper.long-range-awd",
         "wltp_range_km": "281:tesla.model-y.juniper.long-range-awd",
         "curb_weight_kg": "281:tesla.model-y.juniper.long-range-awd",
-        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-awd"
+        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-awd",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -99923,6 +100085,18 @@
           "value": 2515.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "281:tesla.model-y.juniper.long-range-awd"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 165.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1997.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -99937,16 +100111,34 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 52990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Tesla Model Y Maximum Range AWD, 324 kW, 03/25-10/25): Leergewicht (EU) 2072 kg -> 2072 - 75 = 1997 kg; Grundpreis DE 52.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Premium Maximale Reichweite Allradantrieb 55 kW front + 110 kW rear = 165 kW continuous, MRO 2072 kg matches ADAC EU weight.",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
-        "281:tesla.model-y.juniper.long-range-awd"
+        "281:tesla.model-y.juniper.long-range-awd",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_094"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -100234,7 +100426,7 @@
       "drivetrain": "RWD",
       "body_style": "suv",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 114.0,
         "electric_peak_power_kw": 220.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -100246,7 +100438,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 603.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1901.0,
         "curb_weight_kg": 2010.0,
         "gross_vehicle_weight_kg": 2445.0
       },
@@ -100257,7 +100449,9 @@
         "wltp_consumption_kwh_100km": "281:tesla.model-y.juniper.long-range-rwd",
         "wltp_range_km": "281:tesla.model-y.juniper.long-range-rwd",
         "curb_weight_kg": "281:tesla.model-y.juniper.long-range-rwd",
-        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-rwd"
+        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.long-range-rwd",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -100301,6 +100495,18 @@
           "value": 2445.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "281:tesla.model-y.juniper.long-range-rwd"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 114.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1901.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -100315,16 +100521,34 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339444/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Tesla Model Y Maximum Range RWD, 220 kW, 06/25-10/25): Leergewicht (EU) 1976 kg -> 1976 - 75 = 1901 kg; Grundpreis DE 49.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Maximale Reichweite Hinterradantrieb 114 kW (rear).",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
-        "281:tesla.model-y.juniper.long-range-rwd"
+        "281:tesla.model-y.juniper.long-range-rwd",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_094"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -100345,7 +100569,7 @@
       "drivetrain": "AWD",
       "body_style": "suv",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 190.0,
         "electric_peak_power_kw": 338.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -100357,7 +100581,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 580.0,
         "measured_range_km": 443.0,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2033.0,
         "curb_weight_kg": 2108.0,
         "gross_vehicle_weight_kg": 2543.0
       },
@@ -100370,7 +100594,9 @@
         "wltp_range_km": "281:tesla.model-y.juniper.performance",
         "measured_range_km": "281:tesla.model-y.juniper.performance",
         "curb_weight_kg": "281:tesla.model-y.juniper.performance",
-        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.performance"
+        "gross_vehicle_weight_kg": "281:tesla.model-y.juniper.performance",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -100426,6 +100652,18 @@
           "value": 2543.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "281:tesla.model-y.juniper.performance"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 190.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2033.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -100440,16 +100678,34 @@
           "source_ids": [
             "NEXUS #281"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 62990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Tesla Model Y Performance AWD, 338 kW, ab 08/25): Leergewicht (EU) 2108 kg -> 2108 - 75 = 2033 kg; Grundpreis DE 62.990 EUR. Tesla AT official 30-minute power table (https://www.tesla.com/de_at/support/maximum-30-minute-power-values): Performance Allradantrieb 65 kW front + 125 kW rear = 190 kW continuous, MRO 2108 kg matches ADAC EU weight.",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
-        "281:tesla.model-y.juniper.performance"
+        "281:tesla.model-y.juniper.performance",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
       "quarantine_notices": [],
-      "evidence_flags": [],
+      "evidence_flags": [
+        "ROSETTA_R_INT_094"
+      ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 100,
@@ -100595,14 +100851,15 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1981.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2416.0
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "143:NX-143-0",
         "at_own_weight_kg": "143:NX-143-0",
         "wltp_consumption_kwh_100km": "147:NX-147-0",
         "wltp_range_km": "147:NX-147-0",
-        "electric_peak_power_kw": "165:TESLA-AT-001"
+        "electric_peak_power_kw": "165:TESLA-AT-001",
+        "gross_vehicle_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -100694,6 +100951,12 @@
           "value": 110.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:tesla.my.std.at"
+        },
+        {
+          "field": "gross_vehicle_weight_kg",
+          "value": 2416.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [
@@ -100729,6 +100992,21 @@
           "source_ids": [
             "NEXUS #204"
           ]
+        },
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/345381/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Tesla Model Y Standard RWD, 220 kW, ab 10/25): Zul. Gesamtgewicht 2416 kg; Grundpreis DE 39.990 EUR.",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
@@ -100739,7 +101017,8 @@
         "190:VEH-07",
         "204:G16-VI-P0-02",
         "229:NX-229-0",
-        "NEXUS-334+335:tesla.my.std.at"
+        "NEXUS-334+335:tesla.my.std.at",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -100754,7 +101033,8 @@
       "evidence_flags": [
         "ROSETTA_R_INT_016",
         "PUBLIC_ONLY_CORROBORATED",
-        "P1_AT_GVW_NOT_PUBLIC"
+        "P1_AT_GVW_NOT_PUBLIC",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -118613,7 +118893,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 72.0,
         "electric_peak_power_kw": 215.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -118625,7 +118905,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 501.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1935.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2480.0
       },
@@ -118634,7 +118914,9 @@
         "battery_usable_kwh": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625",
         "wltp_consumption_kwh_100km": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625",
         "wltp_range_km": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625",
-        "gross_vehicle_weight_kg": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625"
+        "gross_vehicle_weight_kg": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -118666,6 +118948,18 @@
           "value": 2480.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 72.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1935.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -118686,7 +118980,8 @@
         }
       ],
       "provenance": [
-        "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625"
+        "R-INT-023:KIA_DE_EV3_GT_PREISLISTE_20260625",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -118695,11 +118990,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_023",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -119941,7 +120237,7 @@
       "drivetrain": "FWD",
       "body_style": "Fastback",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -119953,7 +120249,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 456.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1740.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2270.0
       },
@@ -119962,7 +120258,9 @@
         "battery_usable_kwh": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
         "wltp_consumption_kwh_100km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
         "wltp_range_km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -119994,6 +120292,18 @@
           "value": 2270.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1740.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -120014,7 +120324,8 @@
         }
       ],
       "provenance": [
-        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -120023,11 +120334,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -120045,7 +120357,7 @@
       "drivetrain": "FWD",
       "body_style": "Fastback",
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 50.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -120057,7 +120369,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 633.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1825.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2355.0
       },
@@ -120066,7 +120378,9 @@
         "battery_usable_kwh": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
         "wltp_consumption_kwh_100km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
         "wltp_range_km": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
-        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        "gross_vehicle_weight_kg": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "electric_continuous_power_kw": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -120098,6 +120412,18 @@
           "value": 2355.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 50.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1825.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -120118,7 +120444,8 @@
         }
       ],
       "provenance": [
-        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST"
+        "R-INT-026:KIA_DE_EV4_FASTBACK_PRICELIST",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "source_kinds": [
         "NEXUS PUBLIC_ONLY",
@@ -120127,11 +120454,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
-        "PUBLIC_ONLY_CORROBORATED"
+        "PUBLIC_ONLY_CORROBORATED",
+        "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     }
   ],
