@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-07",
-  "total_configurations": 1342,
+  "total_configurations": 1353,
   "counts_by_segment": {
     "EU limited production": 1,
-    "European commercial": 1110,
+    "European commercial": 1121,
     "Historical research": 186,
     "Non-European research": 45
   },
   "counts_by_tier": {
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 853,
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 864,
     "TCO_READY_AT": 1,
     "TCO_READY_AT_AND_DE": 250,
     "TCO_READY_DE": 6
@@ -26770,6 +26770,237 @@
       "make": "smart",
       "model": "#5",
       "variant": "Brabus AWD",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Takumi",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "245 Long Range Takumi Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "variant": "258 Homura Plus",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "variant": "61 kWh Teamplayer",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "42 kWh Trend",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Trend",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Cross",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Lounge",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "variant": "49 kWh Prime",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "variant": "GS",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "missing_at_fields": [
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "variant": "50 M Sportpaket xDrive",
       "powertrain": "BEV",
       "segment": "European commercial",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",

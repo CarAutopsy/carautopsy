@@ -123241,6 +123241,732 @@
       "prices": {
         "de_eur_price": 61900
       }
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "6e",
+      "model_slug": "6e",
+      "generation": null,
+      "variant": "258 Takumi",
+      "trim": "258 Takumi",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.6,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 44900.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338189/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 258 Takumi (06/25-09/26) = 44.900 EUR, WLTP 16.6 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 44900
+      }
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "6e",
+      "model_slug": "6e",
+      "generation": null,
+      "variant": "245 Long Range Takumi Plus",
+      "trim": "245 Long Range Takumi Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48500.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338190/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 245 Long Range Takumi Plus (06/25-09/26) = 48.500 EUR, WLTP 16.5 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 48500
+      }
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Mazda",
+      "make_slug": "mazda",
+      "model": "6e",
+      "model_slug": "6e",
+      "generation": null,
+      "variant": "258 Homura Plus",
+      "trim": "258 Homura Plus",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "RWD",
+      "body_style": "Sedan",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 49490.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis 6e 258 Homura Plus (ab 09/26) = 49.490 EUR, WLTP 16.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 49490
+      }
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Toyota",
+      "make_slug": "toyota",
+      "model": "Urban Cruiser",
+      "model_slug": "urban-cruiser",
+      "generation": null,
+      "variant": "61 kWh Teamplayer",
+      "trim": "61 kWh Teamplayer",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 38990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Urban Cruiser (61 kWh) Teamplayer (ab 02/26) = 38.990 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 38990
+      }
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Hyundai",
+      "make_slug": "hyundai",
+      "model": "Inster",
+      "model_slug": "inster",
+      "generation": null,
+      "variant": "42 kWh Trend",
+      "trim": "42 kWh Trend",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 26650.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (42 kWh) Trend (ab 01/25) = 26.650 EUR, WLTP 14.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 26650
+      }
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Hyundai",
+      "make_slug": "hyundai",
+      "model": "Inster",
+      "model_slug": "inster",
+      "generation": null,
+      "variant": "49 kWh Trend",
+      "trim": "49 kWh Trend",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28150.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Trend (ab 01/25) = 28.150 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 28150
+      }
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Hyundai",
+      "make_slug": "hyundai",
+      "model": "Inster",
+      "model_slug": "inster",
+      "generation": null,
+      "variant": "49 kWh Cross",
+      "trim": "49 kWh Cross",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Cross (ab 01/25) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29850
+      }
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Hyundai",
+      "make_slug": "hyundai",
+      "model": "Inster",
+      "model_slug": "inster",
+      "generation": null,
+      "variant": "49 kWh Lounge",
+      "trim": "49 kWh Lounge",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Lounge (ab 07/26) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29850
+      }
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Hyundai",
+      "make_slug": "hyundai",
+      "model": "Inster",
+      "model_slug": "inster",
+      "generation": null,
+      "variant": "49 kWh Prime",
+      "trim": "49 kWh Prime",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "Hatchback",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Prime (ab 01/25) = 30.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 30850
+      }
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "Opel",
+      "make_slug": "opel",
+      "model": "Frontera Electric",
+      "model_slug": "frontera-electric",
+      "generation": null,
+      "variant": "GS",
+      "trim": "GS",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "FWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 18.3,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 33090.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/1generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Frontera Electric GS (ab 10/24) = 33.090 EUR, WLTP 18.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 33090
+      }
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "make": "BMW",
+      "make_slug": "bmw",
+      "model": "iX3",
+      "model_slug": "ix3",
+      "generation": null,
+      "variant": "50 M Sportpaket xDrive",
+      "trim": "50 M Sportpaket xDrive",
+      "model_year": 2026,
+      "powertrain": "BEV",
+      "drivetrain": "AWD",
+      "body_style": "SUV",
+      "specs": {
+        "electric_continuous_power_kw": null,
+        "electric_peak_power_kw": null,
+        "system_power_kw": null,
+        "combustion_power_kw": null,
+        "battery_usable_kwh": null,
+        "battery_gross_kwh": null,
+        "battery_unspecified_kwh": null,
+        "wltp_consumption_kwh_100km": 16.4,
+        "measured_consumption_kwh_100km": null,
+        "wltp_consumption_l_100km": null,
+        "wltp_range_km": null,
+        "measured_range_km": null,
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
+      },
+      "spec_provenance": {},
+      "spec_assertions": [],
+      "conflicts": [],
+      "market_observations": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 74700.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis iX3 50 M Sportpaket xDrive (NA5, ab 03/26) = 74.700 EUR, WLTP 16.4 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "provenance": [
+        "R-INT-EUROPE-II"
+      ],
+      "source_kinds": [
+        "NEXUS PUBLIC_ONLY"
+      ],
+      "quarantine_notices": [],
+      "evidence_flags": [],
+      "confidence": "nexus_research",
+      "research_visibility": "INTERNAL_PREVIEW",
+      "completeness_score": 35,
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 74700
+      }
     }
   ],
   "identifier_observations": [],
