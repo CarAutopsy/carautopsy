@@ -1,0 +1,73 @@
+{
+  "batch_id": "v22-r-int-108-combined-batch14-batch21",
+  "generated_at": "2026-12-17T11:18:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v22.md",
+  "audit_status": "PENDING_ANTIGRAVITY_INGEST",
+  "rules_applied": {
+    "at_eur_price": "Official gross Austrian list price (Listenpreis inkl. 20% MwSt., before incentives)",
+    "de_eur_price": "Official gross German list price (Listenpreis inkl. 19% MwSt., before incentives)",
+    "wltp_consumption_kwh_100km": "Official WLTP combined consumption (kWh/100 km)"
+  },
+  "observations": [
+    {
+      "make": "alpine",
+      "model": "A290 (GT / GT Performance / GTS)",
+      "variant": "Standard (A290 GT)",
+      "config_id": "alpine.a290-gt-gt-performance-gts.standard.fwd.bev",
+      "fields": {
+        "at_eur_price": 38700,
+        "de_eur_price": 39000,
+        "wltp_consumption_kwh_100km": 15.9
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/alpine/a290/1generation/335861/",
+      "audit_note": "ADAC Alpine A290 GT DE €39,000 & WLTP 15.9 kWh/100 km + Alpine AT configurator €38,700. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "kgm",
+      "model": "Torres EVX",
+      "variant": "73.4 kWh FWD",
+      "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
+      "fields": {
+        "at_eur_price": 39890,
+        "de_eur_price": 41990,
+        "wltp_consumption_kwh_100km": 18.6
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kgm/torres/1generation/339634/",
+      "audit_note": "ADAC KGM Torres EVX Core DE €41,990 & WLTP 18.6 kWh/100 km + ÖAMTC AT €39,890. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "kia",
+      "model": "EV4",
+      "variant": "Fastback 81.4 kWh FWD Earth (150 kW)",
+      "config_id": "kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev",
+      "fields": {
+        "at_eur_price": 52140
+      },
+      "source_url": "https://e-move.at/fahrzeuge/kia/kia-ev4-fastback/",
+      "audit_note": "e-move.at Austrian catalog (Stand June 2026): Kia EV4 Fastback Earth Plus (81 kWh, 150 kW, 633 km WLTP) AT gross list price €52,140 inkl. MwSt. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 600 AWD (Emeya 600 GT)",
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "fields": {
+        "at_eur_price": 108890
+      },
+      "source_url": "https://e-move.at/fahrzeuge/lotus/lotus-emeya/",
+      "audit_note": "e-move.at Austrian catalog (2026): Lotus Emeya 600 GT AWD (450 kW, 102 kWh) AT gross list price €108,890 inkl. MwSt. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD (Emeya 900 Sport)",
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "fields": {
+        "at_eur_price": 147190,
+        "de_eur_price": 145990
+      },
+      "source_url": "https://e-move.at/fahrzeuge/lotus/lotus-emeya/",
+      "audit_note": "ADAC Lotus Emeya 900 Sport DE €145,990 + e-move.at AT €147,190 inkl. MwSt. Promotes to TCO_READY_AT_AND_DE."
+    }
+  ]
+}
