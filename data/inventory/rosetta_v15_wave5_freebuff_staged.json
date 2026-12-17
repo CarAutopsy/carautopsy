@@ -1,0 +1,248 @@
+{
+  "batch_id": "v15-wave5-freebuff",
+  "generated_at": "2026-12-17T07:30:00+01:00",
+  "base_sha": "9f170d69",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 220 kW (299 PS) Automatik quattro",
+      "fields": {
+        "electric_continuous_power_kw": 77
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz-facelift/350890/",
+      "audit_note": "ADAC exact trim page (Audi Q4 e-tron quattro, 220 kW/299 PS, ab 07/26): Nennleistung in kW 77."
+    },
+    {
+      "config_id": "byd.dolphin-surf.boost-comfort-43-2-kwh.bev",
+      "make": "BYD",
+      "model": "Dolphin Surf",
+      "variant": "Boost / Comfort 43.2 kWh",
+      "fields": {
+        "at_eur_price": 25890
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://cdn.prod.website-files.com/66347b470d661c296385362e/6af71b5f6acff1819b7eefa0_BYD_Folder_DOLPHIN%20SURF%20MY26_9507.pdf",
+      "audit_note": "Official BYD Austria DOLPHIN SURF MY26 folder (Stand 13.11.2026): Listenpreis brutto Active 22.890, Boost 25.890, Comfort 28.390 EUR. This config matches Boost (WLTP 322 km; existing DE list price 27.490 EUR is Boost), so AT gross Listenpreis 25.890 EUR; promo bonuses excluded."
+    },
+    {
+      "config_id": "citroen.c3.standard-range-you.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "ë- Standard Range You",
+      "fields": {
+        "at_own_weight_kg": 1416
+      },
+      "raw_eu_curb_weight_kg": 1491,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/330136/",
+      "audit_note": "ADAC exact trim page (Citroen e-C3 113 Standard Range You): Leergewicht (EU) 1491 kg; 1491 - 75 = 1416 kg."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "fields": {
+        "at_own_weight_kg": 1921
+      },
+      "raw_eu_curb_weight_kg": 1996,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348692/",
+      "audit_note": "ADAC exact trim page (Ford Explorer EV Standard Range 58 kWh Style, 140 kW): Leergewicht (EU) 1996 kg; 1996 - 75 = 1921 kg."
+    },
+    {
+      "config_id": "kia.ev3.58-3-kwh-air.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(58,3 kWh) Air",
+      "fields": {
+        "electric_continuous_power_kw": 50
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/1generation/336655/",
+      "audit_note": "ADAC exact trim page (Kia EV3 58,3 kWh Air, 150 kW peak): Nennleistung in kW 50."
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-earth.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) Earth AWD (195 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 65
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/350884/",
+      "audit_note": "ADAC exact trim page (Kia EV3 81,4 kWh Earth AWD, 195 kW peak): Nennleistung in kW 65."
+    },
+    {
+      "config_id": "kia.ev3.81-4-kwh-awd-gt-line.bev",
+      "make": "Kia",
+      "model": "EV3",
+      "variant": "(81,4 kWh) GT-Line AWD (195 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 65
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev3/sv1/350885/",
+      "audit_note": "ADAC exact trim page (Kia EV3 81,4 kWh GT-Line AWD, 195 kW peak): Nennleistung in kW 65."
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air Plus 84.0 kWh AWD (239 kW)",
+      "fields": {
+        "at_own_weight_kg": 2075
+      },
+      "raw_eu_curb_weight_kg": 2150,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337261/",
+      "audit_note": "ADAC exact trim page (Kia EV6 84 kWh Air 4WD, 239 kW; AT Air Plus equivalent): Leergewicht (EU) 2150 kg; 2150 - 75 = 2075 kg."
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Air Plus 84.0 kWh RWD (168 kW)",
+      "fields": {
+        "at_own_weight_kg": 1975
+      },
+      "raw_eu_curb_weight_kg": 2050,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337256/",
+      "audit_note": "ADAC exact trim page (Kia EV6 84 kWh Air, 168 kW; AT Air Plus equivalent): Leergewicht (EU) 2050 kg; 2050 - 75 = 1975 kg."
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "Earth 63.0 kWh RWD (125 kW)",
+      "fields": {
+        "at_own_weight_kg": 1880
+      },
+      "raw_eu_curb_weight_kg": 1955,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337262/",
+      "audit_note": "ADAC exact trim page (Kia EV6 63 kWh Earth, 125 kW): Leergewicht (EU) 1955 kg; 1955 - 75 = 1880 kg."
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh RWD (168 kW)",
+      "fields": {
+        "at_own_weight_kg": 1975
+      },
+      "raw_eu_curb_weight_kg": 2050,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev6/cv-facelift/337258/",
+      "audit_note": "ADAC exact trim page (Kia EV6 84 kWh GT Line, 168 kW RWD): Leergewicht (EU) 2050 kg; 2050 - 75 = 1975 kg."
+    },
+    {
+      "config_id": "kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV9",
+      "variant": "76.1 kWh RWD Air (160 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/kia/ev9/mv1/337959/",
+      "audit_note": "ADAC exact trim page (Kia EV9 76,1 kWh Air, 160 kW peak): Nennleistung in kW 53."
+    },
+    {
+      "config_id": "mg.mgs5-ev.comfort-long-range.bev",
+      "make": "MG",
+      "model": "MGS5 EV",
+      "variant": "Comfort Long Range",
+      "fields": {
+        "at_eur_price": 38490
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://cdn.mgmotor.eu/images/model/brochure/EU-Brochure-MGS5EV-14.5.25_AT_WEB.pdf",
+      "audit_note": "Official MG Austria brochure (Stand April 2025): Listenpreis Comfort Long Range 38.490 EUR brutto inkl. MwSt (exkl. Metallic-Lackierung). The 2.400 EUR manufacturer E-Mobilitätsbonus and the 36.090 EUR Aktionspreis are excluded."
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-rwd.my2024.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range RWD",
+      "fields": {
+        "electric_continuous_power_kw": 90
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.tesla.com/de_at/support/maximum-30-minute-power-values",
+      "audit_note": "Official Tesla Austria support table: Model 3 Premium Maximale Reichweite Hinterradantrieb (Long Range RWD) maximum 30-minute power 90 kW (rear), MRO 1822 kg. MRO matches this config's existing EU curb weight 1822 kg."
+    },
+    {
+      "config_id": "volkswagen.id-3.id-3-neo-50-kwh-life.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "ID.3 Neo (50 kWh) Life",
+      "fields": {
+        "at_eur_price": 36690
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.volkswagen.at/id3-neo/id3-neo/preisliste",
+      "audit_note": "Official VW Austria ID.3 Neo Preisliste: ID.3 Neo Life 125 kW - 50 kWh from 36.690 EUR incl. MwSt."
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-50-kwh-life.bev",
+      "make": "Volkswagen",
+      "model": "ID.3",
+      "variant": "Neo (50 kWh) Life",
+      "fields": {
+        "at_eur_price": 36690
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.volkswagen.at/id3-neo/id3-neo/preisliste",
+      "audit_note": "Official VW Austria ID.3 Neo Preisliste: ID.3 Neo Life 125 kW - 50 kWh from 36.690 EUR incl. MwSt. Duplicate config ID of the same Life 50 kWh trim."
+    },
+    {
+      "config_id": "volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev",
+      "make": "Volkswagen",
+      "model": "ID.4",
+      "variant": "ID.4 Pro Performance (77 kWh) Max",
+      "fields": {
+        "at_eur_price": 56790
+      },
+      "raw_eu_curb_weight_kg": null,
+      "source_url": "https://www.porscheholding-newsroom.at/pressemeldungen/detail/2021-01-20-der-neue-id4-oesterreichinformationen",
+      "audit_note": "Official VW Austria importer (Porsche Holding) market launch information: ID.4 Pro Performance Max (77 kWh) UVP 56.790 EUR incl. 20% VAT, excluding importer E-Mobilitätsbonus and state subsidies. Matches ADAC page 318521 (Pro Performance Max, 12/20-05/21)."
+    },
+    {
+      "config_id": "volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Life 155 kW (211 PS) 52 kWh",
+      "fields": {
+        "at_own_weight_kg": 1501
+      },
+      "raw_eu_curb_weight_kg": 1576,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+      "audit_note": "ADAC exact trim page (VW ID. Polo 52 kWh Life, 155 kW/211 PS): Leergewicht (EU) 1576 kg; 1576 - 75 = 1501 kg."
+    },
+    {
+      "config_id": "volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Life 85 kW (115 PS) 37 kWh",
+      "fields": {
+        "at_own_weight_kg": 1494
+      },
+      "raw_eu_curb_weight_kg": 1569,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/353073/",
+      "audit_note": "ADAC exact trim page (VW ID. Polo 37 kWh Life, 85 kW, ab 10/26): Leergewicht (EU) 1569 kg; 1569 - 75 = 1494 kg."
+    },
+    {
+      "config_id": "volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev",
+      "make": "Volkswagen",
+      "model": "Polo",
+      "variant": "ID. Trend 85 kW (115 PS) 37 kWh",
+      "fields": {
+        "at_own_weight_kg": 1494
+      },
+      "raw_eu_curb_weight_kg": 1569,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350931/",
+      "audit_note": "ADAC exact trim page (VW ID. Polo 37 kWh Trend, 85 kW): Leergewicht (EU) 1569 kg; 1569 - 75 = 1494 kg."
+    }
+  ]
+}
