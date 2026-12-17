@@ -568,9 +568,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -6322,11 +6329,14 @@
       "missing_at_fields": [
         "at_eur_price",
         "consumption_kwh_100km",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
         "de_eur_price",
-        "consumption_kwh_100km"
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -8660,9 +8670,15 @@
       ],
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw"
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "forthing.5er.eu-2026.5-range-extender-reev.rwd.my2026.erev",
@@ -10879,8 +10895,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.bev",
@@ -11561,9 +11585,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
@@ -11581,9 +11612,14 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
@@ -11601,10 +11637,14 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -17249,8 +17289,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "renault.r5.electric-150-comfort-range-52-kwh-techno.bev",
@@ -17502,10 +17550,13 @@
       ],
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw"
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -17552,9 +17603,14 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
@@ -17572,9 +17628,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
@@ -18739,8 +18802,15 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "skoda.elroq-50-52-kwh-net-125-kw-peak-70-kw-30-min-my2026.standard.unknown",
@@ -18824,8 +18894,15 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "skoda.elroq-85-77-kwh-net-210-kw-peak-89-kw-30-min-my2026.standard.unknown",
@@ -23994,7 +24071,9 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -24026,9 +24105,14 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
       "missing_de_fields": [
-        "de_eur_price"
+        "de_eur_price",
+        "gross_vehicle_weight_kg"
       ]
     },
     {
@@ -24046,9 +24130,15 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.long-range-rwd.bev",
@@ -24092,8 +24182,16 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-s.facelift-2016.100d.awd.my2017.bev",
@@ -24323,8 +24421,12 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
@@ -27944,7 +28046,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -27961,7 +28066,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -27978,7 +28086,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28016,7 +28127,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28054,7 +28168,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28092,7 +28209,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28110,9 +28230,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
@@ -28129,9 +28256,16 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
       ],
-      "missing_de_fields": []
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
@@ -28186,8 +28320,16 @@
       "readiness_blockers": [
         "UNRESOLVED_IDENTITY"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.l03.d03v.long-range.rwd.my2026.bev",
@@ -28204,7 +28346,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28223,7 +28367,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28242,7 +28388,9 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [
-        "at_eur_price"
+        "at_eur_price",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
       ],
       "missing_de_fields": []
     },
@@ -28282,7 +28430,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28370,7 +28521,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28387,7 +28541,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28404,7 +28561,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28421,7 +28581,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28438,7 +28601,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -28455,7 +28621,10 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw",
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {

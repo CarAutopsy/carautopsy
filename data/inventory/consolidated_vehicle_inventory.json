@@ -358,8 +358,8 @@
       "models": 301,
       "configurations": 1353,
       "spec_assertions": 4866,
-      "market_observations": 1279,
-      "quarantine_notices": 673,
+      "market_observations": 1307,
+      "quarantine_notices": 708,
       "conflicts": 73,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -2399,21 +2399,21 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 78,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 52.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.9,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1479,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 1950,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 15.9
       },
       "spec_provenance": {
@@ -23689,7 +23689,7 @@
       "body_style": null,
       "specs": {
         "electric_continuous_power_kw": null,
-        "electric_peak_power_kw": 70,
+        "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
@@ -23700,9 +23700,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1280,
-        "curb_weight_kg": 1430,
-        "gross_vehicle_weight_kg": 1730
+        "at_own_weight_kg": null,
+        "curb_weight_kg": null,
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-15"
@@ -34435,14 +34435,14 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 75.0,
-        "wltp_consumption_kwh_100km": 17.2,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 501.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1850,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2371
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-332:DE_FORTHING_5_BEV",
@@ -42399,21 +42399,21 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 66,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 73.4,
-        "wltp_consumption_kwh_100km": 18.6,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1840,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2410,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 18.6
       },
       "spec_provenance": {
@@ -46946,21 +46946,21 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 250,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 109.0,
         "battery_gross_kwh": 111.9,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 28.3,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2670,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3150
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-001",
@@ -47048,7 +47048,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 140,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47060,9 +47060,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2480,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3100
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "221:NX-221-1"
@@ -47134,7 +47134,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 250,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47146,9 +47146,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2575,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3100,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 22.4
       },
       "spec_provenance": {
@@ -73953,21 +73953,21 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 70,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 40.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.4,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1372,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 1865,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 14.2
       },
       "spec_provenance": {
@@ -75640,9 +75640,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2225,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2550
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "221:NX-221-5",
@@ -75764,7 +75764,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 135,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -75776,9 +75776,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 629.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2850,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2925.0,
-        "gross_vehicle_weight_kg": 3400
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-004",
@@ -75869,21 +75869,21 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 135,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": 112.4,
         "battery_gross_kwh": 118.0,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 20.2,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 582.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2850,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3400
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-003",
@@ -80178,21 +80178,21 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 70,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.7,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 1949.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2427,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 15.7
       },
       "spec_provenance": {
@@ -80447,21 +80447,21 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 89,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.4,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 2125.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2650,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 15.2
       },
       "spec_provenance": {
@@ -99048,7 +99048,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 513.0,
         "measured_range_km": 446.0,
-        "at_own_weight_kg": 1772,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1847.0,
         "gross_vehicle_weight_kg": 2199.0
       },
@@ -99340,7 +99340,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 88,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 208.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -99352,9 +99352,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1772,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1847.0,
-        "gross_vehicle_weight_kg": 2199
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_peak_power_kw": "165:TESLA-AT-003",
@@ -99441,14 +99441,14 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 14.0,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1853,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2232,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 14.0
       },
       "spec_provenance": {
@@ -99686,21 +99686,21 @@
       "drivetrain": null,
       "body_style": "sedan",
       "specs": {
-        "electric_continuous_power_kw": 88,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 12.2,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1772,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2149,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 12.2
       },
       "spec_provenance": {
@@ -101159,7 +101159,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1953.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2425
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "143:NX-143-1",
@@ -112752,7 +112752,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 358.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -112764,7 +112764,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 510.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2145,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2220.0,
         "gross_vehicle_weight_kg": 2690.0
       },
@@ -112930,7 +112930,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 218.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -112942,7 +112942,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 525.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2040,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2115.0,
         "gross_vehicle_weight_kg": 2590.0
       },
@@ -113137,7 +113137,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 185.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113149,7 +113149,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 480.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1990,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2065.0,
         "gross_vehicle_weight_kg": 2535.0
       },
@@ -113484,7 +113484,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 423.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113496,7 +113496,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 540.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2320,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2395.0,
         "gross_vehicle_weight_kg": 2910.0
       },
@@ -113791,7 +113791,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 258.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -113803,7 +113803,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 585.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2215,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2290.0,
         "gross_vehicle_weight_kg": 2810.0
       },
@@ -114106,7 +114106,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 258.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114118,7 +114118,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 502.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2135,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2210.0,
         "gross_vehicle_weight_kg": 2730.0
       },
@@ -114312,21 +114312,21 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 430.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 110.0,
-        "wltp_consumption_kwh_100km": 22.5,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2685,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3360,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 22.5
       },
       "spec_provenance": {
@@ -114447,21 +114447,21 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 430.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 110.0,
-        "wltp_consumption_kwh_100km": 22.5,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2725,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3400,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 22.5
       },
       "spec_provenance": {
@@ -114829,21 +114829,21 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 21.1,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2625,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3300,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 21.1
       },
       "spec_provenance": {
@@ -114906,7 +114906,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 70,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 183.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -114918,7 +114918,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 520.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1865,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1940.0,
         "gross_vehicle_weight_kg": 2465.0
       },
@@ -115056,7 +115056,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 122.9,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 317.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -115068,7 +115068,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1965,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -115206,7 +115206,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 122.9,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 317.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -115218,7 +115218,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 440.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1965,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2040.0,
         "gross_vehicle_weight_kg": 2565.0
       },
@@ -115507,7 +115507,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 70,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 163.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -115519,7 +115519,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 445.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1795,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1870.0,
         "gross_vehicle_weight_kg": 2375.0
       },
@@ -116119,7 +116119,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 370.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116131,7 +116131,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 500.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2125,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2200.0,
         "gross_vehicle_weight_kg": 2685.0
       },
@@ -116409,7 +116409,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 230.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116421,7 +116421,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 530.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2025,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2100.0,
         "gross_vehicle_weight_kg": 2585.0
       },
@@ -116705,7 +116705,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 100,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 180.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -116717,7 +116717,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 455.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 1924,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 1999.0,
         "gross_vehicle_weight_kg": 2485.0
       },
@@ -116994,7 +116994,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 235.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -117006,7 +117006,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 615.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2615,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2690.0,
         "gross_vehicle_weight_kg": 3300.0
       },
@@ -117260,7 +117260,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 150,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 370.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -117272,7 +117272,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 580.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2670,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2745.0,
         "gross_vehicle_weight_kg": 3320.0
       },
@@ -117520,7 +117520,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 110,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 235.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -117532,7 +117532,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 535.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2675,
+        "at_own_weight_kg": null,
         "curb_weight_kg": 2750.0,
         "gross_vehicle_weight_kg": 3325.0
       },
