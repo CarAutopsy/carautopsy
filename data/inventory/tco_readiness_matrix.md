@@ -1,9 +1,9 @@
 # Configuration-Level TCO Readiness Matrix (R-INT-009)
 
 Total configurations evaluated: **1316**
-- **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 860, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 235, 'TCO_READY_DE': 20}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 254, 'HEV': 4, 'ICE': 1}`
+- **By segment:** `{'EU limited production': 1, 'European commercial': 1084, 'Historical research': 186, 'Non-European research': 45}`
+- **By readiness tier:** `{'EU_LIMITED_PRODUCTION': 1, 'NON_EU_OR_HISTORICAL_RESEARCH': 231, 'PARTIAL_MISSING_STATUTORY_FIELDS': 827, 'TCO_READY_AT': 1, 'TCO_READY_AT_AND_DE': 250, 'TCO_READY_DE': 6}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 252, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -17,8 +17,9 @@ Total configurations evaluated: **1316**
 | `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `alpine.a290-gt-gt-performance-gts.standard.fwd.bev` | European commercial | `TCO_READY_AT` | True | False | — | de_eur_price |
 | `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -48,4 +49,3 @@ Total configurations evaluated: **1316**
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
