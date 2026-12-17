@@ -1,0 +1,78 @@
+{
+  "batch_id": "v16-wave4-batch13-single-field",
+  "generated_at": "2026-12-17T09:34:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v16.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_eur_price": "Official gross Austrian list price (Listenpreis inkl. MwSt, before incentives)",
+    "de_eur_price": "Official gross German list price (Listenpreis inkl. MwSt, before incentives)"
+  },
+  "observations": [
+    {
+      "make": "xpeng",
+      "model": "G6",
+      "variant": "RWD Long Range (oct-2026-facelift)",
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "fields": {
+        "at_eur_price": 47600
+      },
+      "source_url": "https://www.oeamtc.at/autotouring/auto/xpeng-g6-im-test-preis-reichweite-und-garantie-86288577",
+      "audit_note": "ÖAMTC Austria test (04/2026) & fast-forward.at Austria launch: official AT gross list price €47,600. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "xpeng",
+      "model": "G6",
+      "variant": "AWD Performance (oct-2026-facelift)",
+      "config_id": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "fields": {
+        "at_eur_price": 51600
+      },
+      "source_url": "https://www.oeamtc.at/autotouring/auto/xpeng-g6-im-test-preis-reichweite-und-garantie-86288577",
+      "audit_note": "ÖAMTC Austria test (04/2026) & fast-forward.at Austria launch: official AT gross list price €51,600. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "xpeng",
+      "model": "G9",
+      "variant": "RWD Long Range (oct-2026-facelift)",
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "fields": {
+        "at_eur_price": 63600
+      },
+      "source_url": "https://www.oeamtc.at/autotouring/auto/erste-fahrt-mit-xpeng-g6-und-g9-81746421",
+      "audit_note": "ÖAMTC Austria & AutoScout24 AT (Stand Nov 2026): official AT gross list price €63,600. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "xpeng",
+      "model": "G9",
+      "variant": "AWD Performance (oct-2026-facelift)",
+      "config_id": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "fields": {
+        "at_eur_price": 72600
+      },
+      "source_url": "https://www.oeamtc.at/autotouring/auto/erste-fahrt-mit-xpeng-g6-und-g9-81746421",
+      "audit_note": "ÖAMTC Austria & AutoScout24 AT (Stand Nov 2026): official AT gross list price €72,600. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD (Highland)",
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "fields": {
+        "de_eur_price": 39990
+      },
+      "source_url": "https://www.adac.de/news/tesla-senkt-preise/",
+      "audit_note": "ADAC DE Listenpreis €39,990 (also applies to tesla.model-3.standard-rwd.bev if not deduplicated). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "tesla",
+      "model": "Model Y",
+      "variant": "Long Range RWD (Maximum Range, Juniper)",
+      "config_id": "tesla.model-y.juniper.long-range-rwd.bev",
+      "fields": {
+        "de_eur_price": 48990
+      },
+      "source_url": "https://www.adac.de/news/tesla-senkt-preise/",
+      "audit_note": "ADAC DE Listenpreis €48,990 (verify latest 2026 Juniper LR RWD DE price during Antigravity live audit). Promotes to TCO_READY_AT_AND_DE."
+    }
+  ]
+}
