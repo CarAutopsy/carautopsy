@@ -165,6 +165,7 @@ class TestEstimationLayer(unittest.TestCase):
         )
         self.assertIsNone(res)
         self.assertEqual(len(store.active), 1)
+        self.assertEqual(len(store.history), 0)
 
     def test_ambiguous_fallback_raises(self):
         store = EstimationStore()
@@ -219,7 +220,9 @@ class TestEstimationLayer(unittest.TestCase):
         self.assertTrue(rec.estimated_at.endswith("+00:00"))
         store.add_estimate(rec)
         self.assertEqual(len(store.get_active(now=datetime(2026, 9, 15, tzinfo=timezone.utc))), 1)
-        self.assertEqual(len(store.get_active(now=datetime(2026, 12, 17, tzinfo=timezone.utc))), 0)
+        exp_boundary = datetime.fromisoformat(rec.expires_at)
+        self.assertEqual(len(store.get_active(now=exp_boundary)), 0)
+        self.assertEqual(len(store.sweep_expired(now=exp_boundary)), 1)
 
     def test_consumption_allowed_for_e3_rejected_for_e1(self):
         rec_e3 = EstimateRecord(
