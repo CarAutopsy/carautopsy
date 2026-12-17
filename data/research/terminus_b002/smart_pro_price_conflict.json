@@ -1,0 +1,136 @@
+{
+  "conflict_status": "RESOLVED_OFFER_IDENTITIES; PRO AT 44,600 IS CURRENT DEALER CANDIDATE ONLY; OFFICIAL OEM AT GROSS LIST STILL SOURCE_BLOCKED",
+  "canonical_id": "smart.5.pro.rwd.my2026.bev",
+  "conclusion": "AT 44,600 = smart #5 Pro (76 kWh, 250 kW, RWD) current authorized-dealer gross price candidate; AT 49,600 = smart #5 Pro+ (100 kWh, 267 kW, RWD), mis-assigned to Pro; AT 41,790 = promotional financing/cashbuy page \"Ab\" price without verifiable trim/date, unsupported as gross list price; DE 51,400 = current Pro+ official DE price, not Pro; DE 45,900 = ended/historical Pro DE price, must not be substituted into AT; AT 49,000 = May 2025 launch price for Pro with EcoLift context, historical.",
+  "offers": [
+    {
+      "market": "AT",
+      "offer_eur": 44600,
+      "trim": "smart #5 Pro",
+      "model_year": "MY2026/current (page Stand 07/2026; retrieved 2026-12-17)",
+      "battery_kwh": 76,
+      "power_kw": 250,
+      "drivetrain": "RWD",
+      "source_type": "authorized Austrian dealer Pappas (not OEM/importer price list)",
+      "effective_date": "2026-07 (Stand 07/2026)",
+      "current_historical_promotional": "CURRENT_DEALER_PAGE; date precision month only",
+      "disposition": "IDENTIFIED_AS_CURRENT_AT_PRO_DEALER_CANDIDATE; RESEARCH_ONLY; do not mark verified until official OEM/importer gross list price is preserved",
+      "source": {
+        "source_id": "TERMINUS-B005-S010",
+        "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+        "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+        "retrieved_at": "2026-12-17T20:25:00Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+      },
+      "observed_label": "Bruttopreis",
+      "observed_value_text": "44.600,00 €"
+    },
+    {
+      "market": "AT",
+      "offer_eur": 49600,
+      "trim": "smart #5 Pro+",
+      "model_year": "MY2026/current (Stand 07/2026)",
+      "battery_kwh": 100,
+      "power_kw": 267,
+      "drivetrain": "RWD",
+      "source_type": "authorized Austrian dealer Pappas (not OEM/importer price list)",
+      "effective_date": "2026-07 (Stand 07/2026)",
+      "current_historical_promotional": "CURRENT_DEALER_PAGE; date precision month only",
+      "disposition": "MISASSIGNED_TO_PRO; CORRECT COMMERCIAL TRIM IS PRO+; REMOVE FROM PRO; RESEARCH_ONLY for Pro+",
+      "source": {
+        "source_id": "TERMINUS-B005-S010",
+        "url": "https://www.pappas.at/modelle/pkw/smart/hashtag-five",
+        "sha256": "e1ec982bef2e5f31340e959097c50573c24b7d93d705833027723a03591d5c00",
+        "retrieved_at": "2026-12-17T20:25:00Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\010.bin"
+      },
+      "observed_label": "Bruttopreis",
+      "observed_value_text": "49.600,00 €"
+    },
+    {
+      "market": "AT",
+      "offer_eur": 41790,
+      "trim": "UNKNOWN / page card labelled smart #5",
+      "model_year": "UNKNOWN",
+      "battery_kwh": null,
+      "power_kw": null,
+      "drivetrain": null,
+      "source_type": "official smart Österreich financing-and-leasing/cashbuy page (Storyblok embedded text)",
+      "effective_date": null,
+      "current_historical_promotional": "PROMOTIONAL / FINANCING CONTEXT; no gross list price basis",
+      "disposition": "UNSUPPORTED_AS_GROSS_LIST_PRICE; QUARANTINE; page text is \"Ab 41.790 €\" in a financing/leasing cashbuy card, no trim/date/battery/power; do not accept as list price",
+      "source": {
+        "source_id": "TERMINUS-B005-S013",
+        "url": "https://at.smart.com/de/financing-and-leasing/cashbuy/",
+        "sha256": "5cc9b22e9baf92a15155196fd1a7deca3e7e346c1fa408771637d7cf3c40195b",
+        "retrieved_at": "2026-12-17T20:25:02Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\013.bin"
+      },
+      "observed_label": "Ab-Preis (embedded marketing card)",
+      "observed_value_text": "Ab 41.790 €"
+    },
+    {
+      "market": "DE",
+      "offer_eur": 51400,
+      "trim": "smart #5 Pro+",
+      "model_year": "MY2026/current",
+      "battery_kwh": 100,
+      "power_kw": 267,
+      "drivetrain": "RWD",
+      "source_type": "official smart Deutschland Line Overview (Stand 12.08.2026)",
+      "effective_date": "2026-08-12",
+      "current_historical_promotional": "CURRENT_DE_PRO_PLUS_PRICE; reference only",
+      "disposition": "CURRENT_DE_PRO_PLUS_PRICE, NOT PRO; existing DE hold SMART_5_PRO_DE_PRICE_CONFLICT remains; do not transfer to AT",
+      "source": {
+        "source_id": "TERMINUS-B002-S106",
+        "url": "https://d21buns5ku92am.cloudfront.net/70298/documents/63734-1787066815-5141%20smart%20%235%20Line%20Overview-DE-dbedac.pdf?download=1",
+        "sha256": "aa1b70e37837686563eecdb63513571b1ffa5eb3595a9245534ea2c9900760c5",
+        "retrieved_at": "2026-12-17T19:48:57Z"
+      }
+    },
+    {
+      "market": "DE",
+      "offer_eur": 45900,
+      "trim": "smart #5 Pro",
+      "model_year": "MY2026",
+      "battery_kwh": 76,
+      "power_kw": 250,
+      "drivetrain": "RWD",
+      "source_type": "ADAC ended model window 04/25-08/26 and smart DE launch press release 28.04.2025",
+      "effective_date": "ended 08/2026",
+      "current_historical_promotional": "HISTORICAL / ENDED",
+      "disposition": "HISTORICAL_ENDED_DE_OFFER; DO NOT SUBSTITUTE INTO AT",
+      "source": {
+        "source_id": "TERMINUS-B002-S028",
+        "url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+        "sha256": "efca39a1ad6291d78dbb9dd0b4df07e8ee55ec71d2080f8544ffa2dab019340f",
+        "retrieved_at": "2026-12-17T19:43:07Z"
+      }
+    },
+    {
+      "market": "AT",
+      "offer_eur": 49000,
+      "trim": "smart #5 Pro",
+      "model_year": "MY2025 launch (08.05.2025)",
+      "battery_kwh": 76,
+      "power_kw": 250,
+      "drivetrain": "RWD",
+      "source_type": "official smart Newsroom AT launch release",
+      "effective_date": "2025-05-08",
+      "current_historical_promotional": "HISTORICAL LAUNCH PRICE (with EcoLift bonus context)",
+      "disposition": "HISTORICAL_LAUNCH_PRICE; NOT CURRENT LIST; do not use as current AT price",
+      "source": {
+        "source_id": "TERMINUS-B005-S014",
+        "url": "https://media.smart.com/de-AT-AT/261264-mit-spannung-erwartet",
+        "sha256": "45368129a933fa6264d47d36bb53006124c595e22afe23fddf10a5223f373351",
+        "retrieved_at": "2026-12-17T20:25:03Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\014.bin"
+      }
+    }
+  ],
+  "existing_hold_recommendation": "Keep SMART_5_PRO_DE_PRICE_CONFLICT hold until owner review; map 44,600 to Pro as research-only AT dealer candidate; move 49,600 to Pro+; quarantine 41,790; keep German 51,400/45,900 out of AT."
+}
