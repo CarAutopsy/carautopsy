@@ -1,0 +1,214 @@
+{
+  "batch_id": "v15-wave6-opencode",
+  "generated_at": "2026-12-17T07:45:00+01:00",
+  "base_sha": "e1f119f9",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev",
+      "make": "Audi",
+      "model": "e-tron GT",
+      "variant": "Elektro 370 kW (503 PS) Automatik quattro",
+      "fields": {
+        "electric_continuous_power_kw": 163,
+        "at_eur_price": 110348
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/e-tron-gt/fw-facelift/340318",
+      "audit_note": "ADAC exact trim: Nennleistung 163 kW; Audi AT Preisliste: gross Listenpreis 110,348 EUR."
+    },
+    {
+      "config_id": "byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Comfort (RWD 82.5 kWh LFP)",
+      "fields": {
+        "electric_continuous_power_kw": 70,
+        "at_eur_price": 50990
+      },
+      "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf",
+      "audit_note": "BYD AT Preisliste MY26: Seal Comfort/Design RWD 82.5 kWh Nennleistung 70 kW, gross Listenpreis 50,990 EUR."
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.my2026.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "fields": {
+        "electric_continuous_power_kw": 78,
+        "at_own_weight_kg": 1372
+      },
+      "source_url": "https://www.konjunkturmotor.de/lima/5.0/renault/pdfs/15-preisliste-11-2026.pdf",
+      "audit_note": "Renault DE Preisliste: 30-Minuten-Leistung 78 kW, Leergewicht (EU) 1,447 kg -> 1,372 kg.",
+      "raw_eu_curb_weight_kg": 1447
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "make": "Renault",
+      "model": "Scenic E-Tech",
+      "variant": "Iconic E-Tech elektrisch 220 Long Range",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1852
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/339983/",
+      "audit_note": "ADAC exact trim: Nennleistung 55 kW, Leergewicht (EU) 1,927 kg -> 1,852 kg.",
+      "raw_eu_curb_weight_kg": 1927
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Scenic E-Tech",
+      "variant": "Techno E-Tech elektrisch 220 Comfort Range",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1841
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/352843/",
+      "audit_note": "ADAC exact trim: Nennleistung 55 kW, Leergewicht (EU) 1,916 kg -> 1,841 kg.",
+      "raw_eu_curb_weight_kg": 1916
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "make": "Renault",
+      "model": "Scenic E-Tech",
+      "variant": "Techno E-Tech elektrisch 220 Long Range",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1852
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/329588/",
+      "audit_note": "ADAC exact trim: Nennleistung 55 kW, Leergewicht (EU) 1,927 kg -> 1,852 kg.",
+      "raw_eu_curb_weight_kg": 1927
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.my2023.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Standard Range RWD",
+      "fields": {
+        "electric_continuous_power_kw": 88,
+        "at_own_weight_kg": 1772
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/347729/",
+      "audit_note": "ADAC exact trim: Dauerleistung 88 kW, Leergewicht (EU) 1,847 kg -> 1,772 kg.",
+      "raw_eu_curb_weight_kg": 1847
+    },
+    {
+      "config_id": "tesla.model-3.highland.long-range-awd.my2023.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Long Range AWD",
+      "fields": {
+        "electric_continuous_power_kw": 153,
+        "at_own_weight_kg": 1853
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/329536/",
+      "audit_note": "ADAC exact trim: Dauerleistung 153 kW, Leergewicht (EU) 1,928 kg -> 1,853 kg.",
+      "raw_eu_curb_weight_kg": 1928
+    },
+    {
+      "config_id": "tesla.model-3.highland.performance.awd.my2024.bev",
+      "make": "Tesla",
+      "model": "Model 3",
+      "variant": "Performance",
+      "fields": {
+        "electric_continuous_power_kw": 190,
+        "at_own_weight_kg": 1860
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-3/1generation-facelift/334783/",
+      "audit_note": "ADAC exact trim: Dauerleistung 190 kW (ab 2024), Leergewicht (EU) 1,935 kg -> 1,860 kg.",
+      "raw_eu_curb_weight_kg": 1935
+    },
+    {
+      "config_id": "smart.5.premium.rwd.my2026.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Premium",
+      "fields": {
+        "electric_continuous_power_kw": 85,
+        "at_own_weight_kg": 2185
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+      "audit_note": "ADAC exact trim: Nennleistung 85 kW, Leergewicht (EU) 2,260 kg -> 2,185 kg.",
+      "raw_eu_curb_weight_kg": 2260
+    },
+    {
+      "config_id": "smart.5.pulse.awd.my2026.bev",
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pulse",
+      "fields": {
+        "electric_continuous_power_kw": 122,
+        "at_own_weight_kg": 2270
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339570/",
+      "audit_note": "ADAC exact trim: Nennleistung 122 kW, Leergewicht (EU) 2,345 kg -> 2,270 kg.",
+      "raw_eu_curb_weight_kg": 2345
+    },
+    {
+      "config_id": "xpeng.g6.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G6",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 1990
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g6/1generation-facelift/347717/",
+      "audit_note": "ADAC exact trim: Nennleistung 110 kW, Leergewicht (EU) 2,065 kg -> 1,990 kg.",
+      "raw_eu_curb_weight_kg": 2065
+    },
+    {
+      "config_id": "xpeng.g9.oct-2026-facelift.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "G9",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2135
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/g9/1generation-facelift/341279/",
+      "audit_note": "ADAC exact trim: Nennleistung 110 kW, Leergewicht (EU) 2,210 kg -> 2,135 kg.",
+      "raw_eu_curb_weight_kg": 2210
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-standard-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Standard Range",
+      "fields": {
+        "electric_continuous_power_kw": 100,
+        "at_own_weight_kg": 1924
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343955/",
+      "audit_note": "ADAC exact trim: Nennleistung 100 kW, Leergewicht (EU) 1,999 kg -> 1,924 kg.",
+      "raw_eu_curb_weight_kg": 1999
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "RWD Long Range",
+      "fields": {
+        "electric_continuous_power_kw": 110,
+        "at_own_weight_kg": 2025
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343953/",
+      "audit_note": "ADAC exact trim: Nennleistung 110 kW, Leergewicht (EU) 2,100 kg -> 2,025 kg.",
+      "raw_eu_curb_weight_kg": 2100
+    },
+    {
+      "config_id": "xpeng.p7-plus.oct-2026.awd-performance.my2026.bev",
+      "make": "XPeng",
+      "model": "P7+",
+      "variant": "AWD Performance",
+      "fields": {
+        "electric_continuous_power_kw": 160,
+        "at_own_weight_kg": 2125
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/xpeng/p7plus/1generation/343954/",
+      "audit_note": "ADAC exact trim: Nennleistung 160 kW, Leergewicht (EU) 2,200 kg -> 2,125 kg.",
+      "raw_eu_curb_weight_kg": 2200
+    }
+  ]
+}
