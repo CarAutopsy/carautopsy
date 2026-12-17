@@ -1,0 +1,4565 @@
+{
+ "schema_version": "carautopsy.terminus_b002.research_queue.v1",
+ "generated_at": "2026-12-17T19:55:00Z",
+ "batch": "ROSETTA Europe II B002",
+ "source_file": "data/inventory/research_europe_ii/ROSETTA-Europe-II-B002-Recovery.json",
+ "source_head": "35d3e252ddc57033d534d6c09377afc8dd7fbf08",
+ "base_ref": "origin/main@2595b9a1d5943ec7c194ea7401a2fc610f6eb6d7",
+ "counts": {
+  "configurations": 37,
+  "rows_config_market": 74,
+  "AT": 37,
+  "DE": 37,
+  "admission_refused_vs_main": 37,
+  "holds": 34,
+  "possible_duplicates": 3
+ },
+ "rows": [
+  {
+   "canonical_id": "zeekr.7x.long-range.rwd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Long Range",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 310,
+    "continuous_30min_kw": 103,
+    "adac_nennleistung_kw": 103
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 310,
+    "electric_continuous_power_kw": 103,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 17.7,
+    "curb_weight_kg": 2415,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/",
+    "de_adac_title": "ZEEKR 7X Long Range (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 57990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "zeekr.7x.long-range.rwd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Long Range",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 310,
+    "continuous_30min_kw": 103,
+    "adac_nennleistung_kw": 103
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 310,
+    "electric_continuous_power_kw": 103,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 17.7,
+    "curb_weight_kg": 2415,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/",
+    "de_adac_title": "ZEEKR 7X Long Range (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 57990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "DE",
+   "existing_price_eur": 57990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "zeekr.7x.core.rwd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Core",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 310,
+    "continuous_30min_kw": 103,
+    "adac_nennleistung_kw": 103
+   },
+   "battery": {
+    "gross_kwh": 75,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 310,
+    "electric_continuous_power_kw": 103,
+    "battery_gross_kwh": 75,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 17.8,
+    "curb_weight_kg": 2395,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/",
+    "de_adac_title": "ZEEKR 7X Core (01/26 - 07/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 54990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "zeekr.7x.core.rwd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Core",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 310,
+    "continuous_30min_kw": 103,
+    "adac_nennleistung_kw": 103
+   },
+   "battery": {
+    "gross_kwh": 75,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 310,
+    "electric_continuous_power_kw": 103,
+    "battery_gross_kwh": 75,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 17.8,
+    "curb_weight_kg": 2395,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/",
+    "de_adac_title": "ZEEKR 7X Core (01/26 - 07/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 54990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "DE",
+   "existing_price_eur": 54990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "zeekr.7x.privilege.awd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Privilege AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 475,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 475,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 19.9,
+    "curb_weight_kg": 2535,
+    "gross_vehicle_weight_kg": 2990,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/",
+    "de_adac_title": "ZEEKR 7X Privilege AWD (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 64990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "zeekr.7x.privilege.awd.bev",
+   "manufacturer": "Zeekr",
+   "model": "7X",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Privilege AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 475,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 475,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 19.9,
+    "curb_weight_kg": 2535,
+    "gross_vehicle_weight_kg": 2990,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/",
+    "de_adac_title": "ZEEKR 7X Privilege AWD (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 64990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "DE",
+   "existing_price_eur": 64990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+   "manufacturer": "Lucid",
+   "model": "Gravity",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Grand Touring AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 617,
+    "continuous_30min_kw": 330,
+    "adac_nennleistung_kw": 330
+   },
+   "battery": {
+    "gross_kwh": 123,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 617,
+    "electric_continuous_power_kw": 330,
+    "battery_gross_kwh": 123,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 18.9,
+    "curb_weight_kg": 2684,
+    "gross_vehicle_weight_kg": 3320,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+    "de_adac_title": "Lucid Gravity Dual Motor Grand Touring AWD (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 119300,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+   "manufacturer": "Lucid",
+   "model": "Gravity",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Grand Touring AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 617,
+    "continuous_30min_kw": 330,
+    "adac_nennleistung_kw": 330
+   },
+   "battery": {
+    "gross_kwh": 123,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 617,
+    "electric_continuous_power_kw": 330,
+    "battery_gross_kwh": 123,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 18.9,
+    "curb_weight_kg": 2684,
+    "gross_vehicle_weight_kg": 3320,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+    "de_adac_title": "Lucid Gravity Dual Motor Grand Touring AWD (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 119300,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "DE",
+   "existing_price_eur": 119300,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Single Motor Extended Range Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 245,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 92,
+    "usable_kwh": 90,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 245,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 92,
+    "battery_usable_kwh": 90,
+    "wltp_consumption_kwh_100km": 15.5,
+    "curb_weight_kg": 2410,
+    "gross_vehicle_weight_kg": 2900,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/",
+    "de_adac_title": "Volvo ES90 Single Motor Extended Range Plus (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 76590,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Single Motor Extended Range Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 245,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 92,
+    "usable_kwh": 90,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 245,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 92,
+    "battery_usable_kwh": 90,
+    "wltp_consumption_kwh_100km": 15.5,
+    "curb_weight_kg": 2410,
+    "gross_vehicle_weight_kg": 2900,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/",
+    "de_adac_title": "Volvo ES90 Single Motor Extended Range Plus (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 76590,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 76590,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Single Motor Extended Range Ultra",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 245,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 92,
+    "usable_kwh": 90,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 245,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 92,
+    "battery_usable_kwh": 90,
+    "wltp_consumption_kwh_100km": 15.5,
+    "curb_weight_kg": 2410,
+    "gross_vehicle_weight_kg": 2900,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/",
+    "de_adac_title": "Volvo ES90 Single Motor Extended Range Ultra (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 83290,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Single Motor Extended Range Ultra",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 245,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 92,
+    "usable_kwh": 90,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 245,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 92,
+    "battery_usable_kwh": 90,
+    "wltp_consumption_kwh_100km": 15.5,
+    "curb_weight_kg": 2410,
+    "gross_vehicle_weight_kg": 2900,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/",
+    "de_adac_title": "Volvo ES90 Single Motor Extended Range Ultra (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 83290,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 83290,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Twin Motor Performance Plus AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 500,
+    "continuous_30min_kw": 230,
+    "adac_nennleistung_kw": 230
+   },
+   "battery": {
+    "gross_kwh": 106,
+    "usable_kwh": 103,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 500,
+    "electric_continuous_power_kw": 230,
+    "battery_gross_kwh": 106,
+    "battery_usable_kwh": 103,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2610,
+    "gross_vehicle_weight_kg": 3070,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/",
+    "de_adac_title": "Volvo ES90 Twin Motor Performance Plus AWD (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 87090,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Twin Motor Performance Plus AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 500,
+    "continuous_30min_kw": 230,
+    "adac_nennleistung_kw": 230
+   },
+   "battery": {
+    "gross_kwh": 106,
+    "usable_kwh": 103,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 500,
+    "electric_continuous_power_kw": 230,
+    "battery_gross_kwh": 106,
+    "battery_usable_kwh": 103,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2610,
+    "gross_vehicle_weight_kg": 3070,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/",
+    "de_adac_title": "Volvo ES90 Twin Motor Performance Plus AWD (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 87090,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 87090,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Twin Motor Ultra AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 335,
+    "continuous_30min_kw": 230,
+    "adac_nennleistung_kw": 230
+   },
+   "battery": {
+    "gross_kwh": 106,
+    "usable_kwh": 103,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 335,
+    "electric_continuous_power_kw": 230,
+    "battery_gross_kwh": 106,
+    "battery_usable_kwh": 103,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2610,
+    "gross_vehicle_weight_kg": 3070,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+    "de_adac_title": "Volvo ES90 Twin Motor Ultra AWD (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 88290,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+   "manufacturer": "Volvo",
+   "model": "ES90",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "Twin Motor Ultra AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 335,
+    "continuous_30min_kw": 230,
+    "adac_nennleistung_kw": 230
+   },
+   "battery": {
+    "gross_kwh": 106,
+    "usable_kwh": 103,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 335,
+    "electric_continuous_power_kw": 230,
+    "battery_gross_kwh": 106,
+    "battery_usable_kwh": 103,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2610,
+    "gross_vehicle_weight_kg": 3070,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+    "de_adac_title": "Volvo ES90 Twin Motor Ultra AWD (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 88290,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 88290,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "37 kWh Life",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 99,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 38.5,
+    "usable_kwh": 37,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 99,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 38.5,
+    "battery_usable_kwh": 37,
+    "wltp_consumption_kwh_100km": 13.6,
+    "curb_weight_kg": 1575,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "MATCH_99_KW_EXCLUDE_85_KW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350932/",
+    "de_adac_title": "VW ID. Polo (37 kWh) Life (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29195,
+   "existing_at_price_eur": 29990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 29990,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "37 kWh Life",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 99,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 38.5,
+    "usable_kwh": 37,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 99,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 38.5,
+    "battery_usable_kwh": 37,
+    "wltp_consumption_kwh_100km": 13.6,
+    "curb_weight_kg": 1575,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "MATCH_99_KW_EXCLUDE_85_KW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350932/",
+    "de_adac_title": "VW ID. Polo (37 kWh) Life (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29195,
+   "existing_at_price_eur": 29990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 29195,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Life",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 155,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 55,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 155,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 55,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 13.3,
+    "curb_weight_kg": 1576,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+    "de_adac_title": "VW ID. Polo (52 kWh) Life (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33795,
+   "existing_at_price_eur": 33790,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 33790,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Life",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 155,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 55,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 155,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 55,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 13.3,
+    "curb_weight_kg": 1576,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+    "de_adac_title": "VW ID. Polo (52 kWh) Life (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33795,
+   "existing_at_price_eur": 33790,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 33795,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Style",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 155,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 55,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 155,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 55,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 13.4,
+    "curb_weight_kg": 1576,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+    "de_adac_title": "VW ID. Polo (52 kWh) Style (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/style",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 36995,
+   "existing_at_price_eur": 37490,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 37490,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+   "manufacturer": "Volkswagen",
+   "model": "ID. Polo",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Style",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 155,
+    "continuous_30min_kw": 45,
+    "adac_nennleistung_kw": 45
+   },
+   "battery": {
+    "gross_kwh": 55,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 155,
+    "electric_continuous_power_kw": 45,
+    "battery_gross_kwh": 55,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 13.4,
+    "curb_weight_kg": 1576,
+    "gross_vehicle_weight_kg": 2020,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+    "de_adac_title": "VW ID. Polo (52 kWh) Style (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+    "at_candidate_technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/style",
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 36995,
+   "existing_at_price_eur": 37490,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 36995,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+   "manufacturer": "Fiat",
+   "model": "Grande Panda Electric",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52.8 kWh Pop",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 83,
+    "continuous_30min_kw": 53,
+    "adac_nennleistung_kw": 53
+   },
+   "battery": {
+    "gross_kwh": 54,
+    "usable_kwh": 52.8,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 83,
+    "electric_continuous_power_kw": 53,
+    "battery_gross_kwh": 54,
+    "battery_usable_kwh": 52.8,
+    "wltp_consumption_kwh_100km": 16.7,
+    "curb_weight_kg": 1555,
+    "gross_vehicle_weight_kg": 1950,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842/",
+    "de_adac_title": "Fiat Grande Panda Electric (52,8 kWh) Pop (ab 11/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.fiat.at/modelle/grande-panda-elektrisch",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+   "manufacturer": "Fiat",
+   "model": "Grande Panda Electric",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52.8 kWh Pop",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 83,
+    "continuous_30min_kw": 53,
+    "adac_nennleistung_kw": 53
+   },
+   "battery": {
+    "gross_kwh": 54,
+    "usable_kwh": 52.8,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 83,
+    "electric_continuous_power_kw": 53,
+    "battery_gross_kwh": 54,
+    "battery_usable_kwh": 52.8,
+    "wltp_consumption_kwh_100km": 16.7,
+    "curb_weight_kg": 1555,
+    "gross_vehicle_weight_kg": 1950,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842/",
+    "de_adac_title": "Fiat Grande Panda Electric (52,8 kWh) Pop (ab 11/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.fiat.at/modelle/grande-panda-elektrisch",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 28990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+   "manufacturer": "Renault",
+   "model": "R4 E-Tech",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Advance",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14.8,
+    "curb_weight_kg": 1510,
+    "gross_vehicle_weight_kg": 1895,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [
+    "wltp_consumption_kwh_100km"
+   ],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_WLTP_CONFLICT"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+    "de_adac_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Advance (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://media.renault.at/1026/article/2860",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 31880,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+   "manufacturer": "Renault",
+   "model": "R4 E-Tech",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Advance",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14.8,
+    "curb_weight_kg": 1510,
+    "gross_vehicle_weight_kg": 1895,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [
+    "wltp_consumption_kwh_100km"
+   ],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_WLTP_CONFLICT"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+    "de_adac_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Advance (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://media.renault.at/1026/article/2860",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 31880,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 31880,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+   "manufacturer": "Renault",
+   "model": "R4 E-Tech",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Iconic plein sud",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1537,
+    "gross_vehicle_weight_kg": 1980,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [
+    "wltp_consumption_kwh_100km"
+   ],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_WLTP_CONFLICT"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+    "de_adac_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Iconic \"plein sud\" (ab 04/26): Technische Daten, Bilder, Prei",
+    "at_candidate_url": "https://media.renault.at/1026/article/2860",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 36490,
+   "existing_at_price_eur": 38360,
+   "existing_at_price_candidate_scope": "LAUNCH_OFFER_2026_04_15_CHECK_PERIOD",
+   "market": "AT",
+   "existing_price_eur": 38360,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+   "manufacturer": "Renault",
+   "model": "R4 E-Tech",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Iconic plein sud",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1537,
+    "gross_vehicle_weight_kg": 1980,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [
+    "wltp_consumption_kwh_100km"
+   ],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_WLTP_CONFLICT"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+    "de_adac_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Iconic \"plein sud\" (ab 04/26): Technische Daten, Bilder, Prei",
+    "at_candidate_url": "https://media.renault.at/1026/article/2860",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 36490,
+   "existing_at_price_eur": 38360,
+   "existing_at_price_candidate_scope": "LAUNCH_OFFER_2026_04_15_CHECK_PERIOD",
+   "market": "DE",
+   "existing_price_eur": 36490,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "40 kWh Engage",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 90,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 40,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 90,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 40,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1452,
+    "gross_vehicle_weight_kg": 1860,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/",
+    "de_adac_title": "Nissan Micra (40 kWh) Engage (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 26290,
+   "existing_at_price_eur": 27990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 27990,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "40 kWh Engage",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 90,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 40,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 90,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 40,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1452,
+    "gross_vehicle_weight_kg": 1860,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/",
+    "de_adac_title": "Nissan Micra (40 kWh) Engage (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 26290,
+   "existing_at_price_eur": 27990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 26290,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "40 kWh Advance",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 90,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 40,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 90,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 40,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1452,
+    "gross_vehicle_weight_kg": 1860,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344063/",
+    "de_adac_title": "Nissan Micra (40 kWh) Advance (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28290,
+   "existing_at_price_eur": 30590,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 30590,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "40 kWh Advance",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 90,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 40,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 90,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 40,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1452,
+    "gross_vehicle_weight_kg": 1860,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344063/",
+    "de_adac_title": "Nissan Micra (40 kWh) Advance (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28290,
+   "existing_at_price_eur": 30590,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 28290,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Evolve",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1527,
+    "gross_vehicle_weight_kg": 1930,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344064/",
+    "de_adac_title": "Nissan Micra (52 kWh) Evolve (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33190,
+   "existing_at_price_eur": 34990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "AT",
+   "existing_price_eur": 34990,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+   "manufacturer": "Nissan",
+   "model": "Micra",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "52 kWh Evolve",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 110,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 52,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 110,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 52,
+    "wltp_consumption_kwh_100km": 14,
+    "curb_weight_kg": 1527,
+    "gross_vehicle_weight_kg": 1930,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344064/",
+    "de_adac_title": "Nissan Micra (52 kWh) Evolve (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33190,
+   "existing_at_price_eur": 34990,
+   "existing_at_price_candidate_scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+   "market": "DE",
+   "existing_price_eur": 33190,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "49 kWh Club",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 106,
+    "continuous_30min_kw": 59,
+    "adac_nennleistung_kw": 59
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 106,
+    "electric_continuous_power_kw": 59,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1775,
+    "gross_vehicle_weight_kg": 2180,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/",
+    "de_adac_title": "Suzuki e Vitara eAxle (49 kWh) Club (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "49 kWh Club",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 106,
+    "continuous_30min_kw": 59,
+    "adac_nennleistung_kw": 59
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 106,
+    "electric_continuous_power_kw": 59,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1775,
+    "gross_vehicle_weight_kg": 2180,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/",
+    "de_adac_title": "Suzuki e Vitara eAxle (49 kWh) Club (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 29990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Comfort+",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 128,
+    "continuous_30min_kw": 64,
+    "adac_nennleistung_kw": 64
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 128,
+    "electric_continuous_power_kw": 64,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1835,
+    "gross_vehicle_weight_kg": 2250,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339987/",
+    "de_adac_title": "Suzuki e Vitara eAxle (61 kWh) Comfort+ (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 39490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Comfort+",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 128,
+    "continuous_30min_kw": 64,
+    "adac_nennleistung_kw": 64
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 128,
+    "electric_continuous_power_kw": 64,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1835,
+    "gross_vehicle_weight_kg": 2250,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339987/",
+    "de_adac_title": "Suzuki e Vitara eAxle (61 kWh) Comfort+ (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 39490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 39490,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Comfort ALLGRIP-e",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 135,
+    "continuous_30min_kw": 95,
+    "adac_nennleistung_kw": 95
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 135,
+    "electric_continuous_power_kw": 95,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.6,
+    "curb_weight_kg": 1935,
+    "gross_vehicle_weight_kg": 2360,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339986/",
+    "de_adac_title": "Suzuki e Vitara eAxle (61 kWh) Comfort ALLGRIP-e (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 40490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+   "manufacturer": "Suzuki",
+   "model": "e Vitara",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Comfort ALLGRIP-e",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 135,
+    "continuous_30min_kw": 95,
+    "adac_nennleistung_kw": 95
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 135,
+    "electric_continuous_power_kw": 95,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.6,
+    "curb_weight_kg": 1935,
+    "gross_vehicle_weight_kg": 2360,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339986/",
+    "de_adac_title": "Suzuki e Vitara eAxle (61 kWh) Comfort ALLGRIP-e (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.suzuki.at/auto/e-vitara",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 40490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 40490,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 250,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": 76,
+    "usable_kwh": 74.4,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 250,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": 76,
+    "battery_usable_kwh": 74.4,
+    "wltp_consumption_kwh_100km": 18.5,
+    "curb_weight_kg": 2200,
+    "gross_vehicle_weight_kg": 2700,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+    "de_adac_title": "smart #5 Pro (04/25 - 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.pro.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 45900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 250,
+    "continuous_30min_kw": 78,
+    "adac_nennleistung_kw": 78
+   },
+   "battery": {
+    "gross_kwh": 76,
+    "usable_kwh": 74.4,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 250,
+    "electric_continuous_power_kw": 78,
+    "battery_gross_kwh": 76,
+    "battery_usable_kwh": 74.4,
+    "wltp_consumption_kwh_100km": 18.5,
+    "curb_weight_kg": 2200,
+    "gross_vehicle_weight_kg": 2700,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+    "de_adac_title": "smart #5 Pro (04/25 - 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": null,
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.pro.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 45900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "AT_UNKNOWN",
+   "market": "DE",
+   "existing_price_eur": 45900,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro-plus.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+    "de_adac_title": "smart #5 Pro+ (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.pro.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 51400,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro-plus.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+    "de_adac_title": "smart #5 Pro+ (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.pro.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 51400,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "DE",
+   "existing_price_eur": 51400,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+ Black Collection",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/",
+    "de_adac_title": "smart #5 Pro+ Black Collection (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 52000,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Pro+ Black Collection",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/",
+    "de_adac_title": "smart #5 Pro+ Black Collection (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 52000,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "DE",
+   "existing_price_eur": 52000,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.premium.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+    "de_adac_title": "smart #5 Premium (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.premium.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 55900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.premium.rwd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 267,
+    "continuous_30min_kw": 85,
+    "adac_nennleistung_kw": 85
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 267,
+    "electric_continuous_power_kw": 85,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 18.4,
+    "curb_weight_kg": 2260,
+    "gross_vehicle_weight_kg": 2760,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+    "de_adac_title": "smart #5 Premium (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "possible duplicate of smart.5.premium.rwd.my2026.bev",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 55900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "DE",
+   "existing_price_eur": 55900,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.premium-awd.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 432,
+    "continuous_30min_kw": 122,
+    "adac_nennleistung_kw": 122
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 432,
+    "electric_continuous_power_kw": 122,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 19.7,
+    "curb_weight_kg": 2345,
+    "gross_vehicle_weight_kg": 2845,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/",
+    "de_adac_title": "smart #5 Premium AWD (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 58400,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.premium-awd.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Premium AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 432,
+    "continuous_30min_kw": 122,
+    "adac_nennleistung_kw": 122
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 432,
+    "electric_continuous_power_kw": 122,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 19.7,
+    "curb_weight_kg": 2345,
+    "gross_vehicle_weight_kg": 2845,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/",
+    "de_adac_title": "smart #5 Premium AWD (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 58400,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "DE",
+   "existing_price_eur": 58400,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.brabus.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Brabus AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 475,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 475,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 19.9,
+    "curb_weight_kg": 2378,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+    "de_adac_title": "smart #5 Brabus AWD (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 61900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "smart.5.brabus.awd.bev",
+   "manufacturer": "smart",
+   "model": "#5",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "Brabus AWD",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 475,
+    "continuous_30min_kw": 140,
+    "adac_nennleistung_kw": 140
+   },
+   "battery": {
+    "gross_kwh": 100,
+    "usable_kwh": 94,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 475,
+    "electric_continuous_power_kw": 140,
+    "battery_gross_kwh": 100,
+    "battery_usable_kwh": 94,
+    "wltp_consumption_kwh_100km": 19.9,
+    "curb_weight_kg": 2378,
+    "gross_vehicle_weight_kg": 2880,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "HOLD_IDENTITY_AND_PRICE_WINDOW"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+    "de_adac_title": "smart #5 Brabus AWD (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 61900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "TRIM_SPECIFICATION_ONLY",
+   "market": "DE",
+   "existing_price_eur": 61900,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "258 Takumi",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 190,
+    "continuous_30min_kw": 60,
+    "adac_nennleistung_kw": 60
+   },
+   "battery": {
+    "gross_kwh": 68.8,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 190,
+    "electric_continuous_power_kw": 60,
+    "battery_gross_kwh": 68.8,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.6,
+    "curb_weight_kg": 2027,
+    "gross_vehicle_weight_kg": 2387,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338189/",
+    "de_adac_title": "Mazda 6e 258 Takumi (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 44900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "258 Takumi",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 190,
+    "continuous_30min_kw": 60,
+    "adac_nennleistung_kw": 60
+   },
+   "battery": {
+    "gross_kwh": 68.8,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 190,
+    "electric_continuous_power_kw": 60,
+    "battery_gross_kwh": 68.8,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.6,
+    "curb_weight_kg": 2027,
+    "gross_vehicle_weight_kg": 2387,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338189/",
+    "de_adac_title": "Mazda 6e 258 Takumi (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 44900,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 44900,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "245 Long Range Takumi Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 180,
+    "continuous_30min_kw": 60,
+    "adac_nennleistung_kw": 60
+   },
+   "battery": {
+    "gross_kwh": 80,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 180,
+    "electric_continuous_power_kw": 60,
+    "battery_gross_kwh": 80,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2028,
+    "gross_vehicle_weight_kg": 2387,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338190/",
+    "de_adac_title": "Mazda 6e 245 Long Range Takumi Plus (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 48500,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "245 Long Range Takumi Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 180,
+    "continuous_30min_kw": 60,
+    "adac_nennleistung_kw": 60
+   },
+   "battery": {
+    "gross_kwh": 80,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 180,
+    "electric_continuous_power_kw": 60,
+    "battery_gross_kwh": 80,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.5,
+    "curb_weight_kg": 2028,
+    "gross_vehicle_weight_kg": 2387,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+    "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338190/",
+    "de_adac_title": "Mazda 6e 245 Long Range Takumi Plus (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 48500,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 48500,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "258 Homura Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 190,
+    "continuous_30min_kw": 100,
+    "adac_nennleistung_kw": 100
+   },
+   "battery": {
+    "gross_kwh": 78,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 190,
+    "electric_continuous_power_kw": 100,
+    "battery_gross_kwh": 78,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.1,
+    "curb_weight_kg": 2090,
+    "gross_vehicle_weight_kg": 2440,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/",
+    "de_adac_title": "Mazda 6e 258 Homura Plus (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 49490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+   "manufacturer": "Mazda",
+   "model": "6e",
+   "generation": null,
+   "body_style": "Sedan",
+   "commercial_trim": "258 Homura Plus",
+   "drivetrain": "RWD",
+   "motor_power": {
+    "peak_kw": 190,
+    "continuous_30min_kw": 100,
+    "adac_nennleistung_kw": 100
+   },
+   "battery": {
+    "gross_kwh": 78,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 190,
+    "electric_continuous_power_kw": 100,
+    "battery_gross_kwh": 78,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 16.1,
+    "curb_weight_kg": 2090,
+    "gross_vehicle_weight_kg": 2440,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/",
+    "de_adac_title": "Mazda 6e 258 Homura Plus (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 49490,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 49490,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+   "manufacturer": "Toyota",
+   "model": "Urban Cruiser",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Teamplayer",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 128,
+    "continuous_30min_kw": 64,
+    "adac_nennleistung_kw": 64
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": 60,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 128,
+    "electric_continuous_power_kw": 64,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": 60,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1839,
+    "gross_vehicle_weight_kg": 2250,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/",
+    "de_adac_title": "Toyota Urban Cruiser (61 kWh) Teamplayer (ab 02/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://localform.toyota.at/pdf/pricelist/urban-cruiser.pdf#page=2",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 38990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+   "manufacturer": "Toyota",
+   "model": "Urban Cruiser",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "61 kWh Teamplayer",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 128,
+    "continuous_30min_kw": 64,
+    "adac_nennleistung_kw": 64
+   },
+   "battery": {
+    "gross_kwh": 61,
+    "usable_kwh": 60,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 128,
+    "electric_continuous_power_kw": 64,
+    "battery_gross_kwh": 61,
+    "battery_usable_kwh": 60,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1839,
+    "gross_vehicle_weight_kg": 2250,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/",
+    "de_adac_title": "Toyota Urban Cruiser (61 kWh) Teamplayer (ab 02/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://localform.toyota.at/pdf/pricelist/urban-cruiser.pdf#page=2",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 38990,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 38990,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "42 kWh Trend",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 71,
+    "continuous_30min_kw": 24,
+    "adac_nennleistung_kw": 24
+   },
+   "battery": {
+    "gross_kwh": 42,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 71,
+    "electric_continuous_power_kw": 24,
+    "battery_gross_kwh": 42,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.3,
+    "curb_weight_kg": 1380,
+    "gross_vehicle_weight_kg": 1730,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+    "de_adac_title": "Hyundai Inster (42 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 26650,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "42 kWh Trend",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 71,
+    "continuous_30min_kw": 24,
+    "adac_nennleistung_kw": 24
+   },
+   "battery": {
+    "gross_kwh": 42,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 71,
+    "electric_continuous_power_kw": 24,
+    "battery_gross_kwh": 42,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.3,
+    "curb_weight_kg": 1380,
+    "gross_vehicle_weight_kg": 1730,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+    "de_adac_title": "Hyundai Inster (42 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 26650,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 26650,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Trend",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1410,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28150,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Trend",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 14.9,
+    "curb_weight_kg": 1410,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 28150,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 28150,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Cross",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1433,
+    "gross_vehicle_weight_kg": 1790,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Cross (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Cross",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1433,
+    "gross_vehicle_weight_kg": 1790,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Cross (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 29850,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Lounge",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1428,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Lounge (ab 07/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Lounge",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1428,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Lounge (ab 07/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 29850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 29850,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Prime",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1428,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Prime (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 30850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+   "manufacturer": "Hyundai",
+   "model": "Inster",
+   "generation": null,
+   "body_style": "Hatchback",
+   "commercial_trim": "49 kWh Prime",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 85,
+    "continuous_30min_kw": 28,
+    "adac_nennleistung_kw": 28
+   },
+   "battery": {
+    "gross_kwh": 49,
+    "usable_kwh": null,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 85,
+    "electric_continuous_power_kw": 28,
+    "battery_gross_kwh": 49,
+    "battery_usable_kwh": null,
+    "wltp_consumption_kwh_100km": 15.1,
+    "curb_weight_kg": 1428,
+    "gross_vehicle_weight_kg": 1745,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+    "de_adac_title": "Hyundai Inster (49 kWh) Prime (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 30850,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 30850,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+   "manufacturer": "Opel",
+   "model": "Frontera Electric",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "GS",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 83,
+    "continuous_30min_kw": 53,
+    "adac_nennleistung_kw": 53
+   },
+   "battery": {
+    "gross_kwh": 44,
+    "usable_kwh": 43,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 83,
+    "electric_continuous_power_kw": 53,
+    "battery_gross_kwh": 44,
+    "battery_usable_kwh": 43,
+    "wltp_consumption_kwh_100km": 18.3,
+    "curb_weight_kg": 1573,
+    "gross_vehicle_weight_kg": 2030,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/336236/",
+    "de_adac_title": "Opel Frontera Electric GS (ab 10/24): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.opel.at/hub/datasheet/frontera-my26-at.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33090,
+   "existing_at_price_eur": 34610,
+   "existing_at_price_candidate_scope": "MY26_GS_STANDARD_44_KWH_CHECK_BASIS",
+   "market": "AT",
+   "existing_price_eur": 34610,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+   "manufacturer": "Opel",
+   "model": "Frontera Electric",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "GS",
+   "drivetrain": "FWD",
+   "motor_power": {
+    "peak_kw": 83,
+    "continuous_30min_kw": 53,
+    "adac_nennleistung_kw": 53
+   },
+   "battery": {
+    "gross_kwh": 44,
+    "usable_kwh": 43,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 83,
+    "electric_continuous_power_kw": 53,
+    "battery_gross_kwh": 44,
+    "battery_usable_kwh": 43,
+    "wltp_consumption_kwh_100km": 18.3,
+    "curb_weight_kg": 1573,
+    "gross_vehicle_weight_kg": 2030,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/336236/",
+    "de_adac_title": "Opel Frontera Electric GS (ab 10/24): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.opel.at/hub/datasheet/frontera-my26-at.html",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 33090,
+   "existing_at_price_eur": 34610,
+   "existing_at_price_candidate_scope": "MY26_GS_STANDARD_44_KWH_CHECK_BASIS",
+   "market": "DE",
+   "existing_price_eur": 33090,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+   "manufacturer": "BMW",
+   "model": "iX3",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "50 M Sportpaket xDrive",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 345,
+    "continuous_30min_kw": 170,
+    "adac_nennleistung_kw": 170
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 108.7,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 345,
+    "electric_continuous_power_kw": 170,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 108.7,
+    "wltp_consumption_kwh_100km": 16.4,
+    "curb_weight_kg": 2360,
+    "gross_vehicle_weight_kg": 2825,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/",
+    "de_adac_title": "BMW iX3 50 M Sportpaket xDrive (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf#page=12",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 74700,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "AT",
+   "existing_price_eur": null,
+   "missing_required_fields": [
+    "at_eur_price",
+    "at_own_weight_kg"
+   ],
+   "other_admission_gaps": [
+    "generation is null",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  },
+  {
+   "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+   "manufacturer": "BMW",
+   "model": "iX3",
+   "generation": null,
+   "body_style": "SUV",
+   "commercial_trim": "50 M Sportpaket xDrive",
+   "drivetrain": "AWD",
+   "motor_power": {
+    "peak_kw": 345,
+    "continuous_30min_kw": 170,
+    "adac_nennleistung_kw": 170
+   },
+   "battery": {
+    "gross_kwh": null,
+    "usable_kwh": 108.7,
+    "unspecified_kwh": null
+   },
+   "model_year": 2026,
+   "existing_technical_fields": {
+    "electric_peak_power_kw": 345,
+    "electric_continuous_power_kw": 170,
+    "battery_gross_kwh": null,
+    "battery_usable_kwh": 108.7,
+    "wltp_consumption_kwh_100km": 16.4,
+    "curb_weight_kg": 2360,
+    "gross_vehicle_weight_kg": 2825,
+    "at_own_weight_kg": null
+   },
+   "identity_conflicts": [],
+   "identity_flags": [
+    "UNRESOLVED_OBSERVATION",
+    "SOURCE_BYTES_NOT_ARCHIVED",
+    "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+   ],
+   "existing_source_references": {
+    "de_adac_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/",
+    "de_adac_title": "BMW iX3 50 M Sportpaket xDrive (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+    "at_candidate_url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf#page=12",
+    "at_candidate_technical_url": null,
+    "provenance": [
+     "R-INT-EUROPE-II"
+    ]
+   },
+   "admission_rejection_reason": "identity or evidence hold",
+   "identity_status_in_ledger": "UNRESOLVED_OBSERVATION",
+   "existing_de_price_eur": 74700,
+   "existing_at_price_eur": null,
+   "existing_at_price_candidate_scope": "MODEL_FAMILY_LEAD_ONLY",
+   "market": "DE",
+   "existing_price_eur": 74700,
+   "missing_required_fields": [],
+   "other_admission_gaps": [
+    "generation is null",
+    "price_date 2026-12 is unconfirmed (ADAC page has no effective date)",
+    "offer lacks source_kind/source_market/value_status",
+    "spec assertions lack source_sha256/retrieved_at/page metadata",
+    "identity_status=UNRESOLVED_OBSERVATION"
+   ]
+  }
+ ]
+}
