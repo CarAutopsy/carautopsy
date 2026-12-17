@@ -11,8 +11,8 @@
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 894,
     "TCO_READY_AT": 4,
-    "TCO_READY_AT_AND_DE": 116,
-    "TCO_READY_DE": 105
+    "TCO_READY_AT_AND_DE": 128,
+    "TCO_READY_DE": 93
   },
   "tco_ready_by_powertrain": {
     "BEV": 220,
@@ -3218,13 +3218,11 @@
       "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -3234,13 +3232,11 @@
       "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -3809,13 +3805,11 @@
       "variant": "ë- Elektromotor 113 Standard-Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -3825,13 +3819,11 @@
       "variant": "Citroën ë- Standard Range You",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -4124,13 +4116,11 @@
       "variant": "ë- Elektro 210 Standard Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -4140,13 +4130,11 @@
       "variant": "ë- Elektro 230 Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -11615,13 +11603,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -11645,13 +11631,11 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -12281,13 +12265,11 @@
       "variant": "GLC 250 elektrisch (Österreich-Edition)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -12297,13 +12279,11 @@
       "variant": "GLC 300 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -12313,13 +12293,11 @@
       "variant": "GLC 400 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -15056,13 +15034,11 @@
       "variant": "SW Elektro 156 (55.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {

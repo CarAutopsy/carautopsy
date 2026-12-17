@@ -2,7 +2,7 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 116, 'TCO_READY_DE': 105}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 128, 'TCO_READY_DE': 93}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 220, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
@@ -44,8 +44,8 @@ Total configurations evaluated: **1316**
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
-| `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price | — |
+| `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
