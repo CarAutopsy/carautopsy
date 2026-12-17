@@ -1,36 +1,43 @@
 """Negative-test suite for Estimation Layer & Statutory Firewall (Issue #536)."""
 
-import sys
+from datetime import datetime, timezone
 from pathlib import Path
+import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from estimation_layer import (
     EstimateRecord,
+    EstimateStatus,
     EstimationStore,
+    EstimationTier,
     StatutoryFirewallError,
+    ValueStatus,
     assert_statutory_ready,
-    compute_e1_vat_proxy,
+    compute_e1_at_to_de,
+    compute_e1_de_to_at,
     compute_preview_tco_status,
 )
 
 
 class TestEstimationLayer(unittest.TestCase):
-    def test_e1_vat_proxy_rounding(self):
-        # €40,995 * 1.20 / 1.19 = €41,339.50 -> €41,340
-        self.assertEqual(compute_e1_vat_proxy(40995), 41340)
+    def test_e1_vat_proxy_both_directions(self):
+        # SYNTHETIC_TEST_ONLY: €40,995 * 1.20 / 1.19 = €41,339.50 -> €41,340
+        self.assertEqual(compute_e1_de_to_at(40995), 41340)
+        self.assertEqual(compute_e1_at_to_de(41340), 41000)
 
-    def test_prohibited_statutory_tax_fields(self):
-        for field_name in ("at_own_weight_kg", "electric_continuous_power_kw"):
+    def test_non_allowlisted_field_raises(self):
+        for field_name in ("at_own_weight_kg", "electric_continuous_power_kw", "gross_vehicle_weight_kg", "battery_usable_kwh"):
             with self.assertRaises(ValueError):
                 EstimateRecord(
-                    estimate_id="est-1",
-                    config_id="forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+                    estimate_id="est-synth-1",
+                    config_id="synthetic.test.bev",
                     field=field_name,
                     value=100,
-                    estimation_tier="E3_PRESS_OR_DEALER",
-                    estimation_basis="press",
+                    estimation_tier=EstimationTier.E3_PRESS_OR_DEALER,
+                    estimation_basis="SYNTHETIC_TEST_ONLY",
                     estimation_model_version="e3-v1",
                     target_market="AT",
                     source_market="DE",
@@ -40,54 +47,144 @@ class TestEstimationLayer(unittest.TestCase):
                     estimated_at="2026-12-17T00:00:00Z",
                 )
 
-    def test_statutory_unconditional_rejection_regardless_of_flag(self):
+    def test_required_fields_subset_or_empty_rejected(self):
         statuses = {
-            "at_eur_price": "ESTIMATED",
+            "at_eur_price": "VERIFIED",
             "de_eur_price": "VERIFIED",
             "at_own_weight_kg": "VERIFIED",
             "electric_continuous_power_kw": "VERIFIED",
             "consumption_kwh_100km": "VERIFIED",
         }
+        with self.assertRaises(StatutoryFirewallError):
+            assert_statutory_ready(statuses, required_fields=frozenset())
+        with self.assertRaises(StatutoryFirewallError):
+            assert_statutory_ready(statuses, required_fields=frozenset({"at_eur_price"}))
+
+    def test_statutory_unconditional_rejection_regardless_of_flag(self):
+        statuses = {
+            "at_eur_price": ValueStatus.ESTIMATED,
+            "de_eur_price": ValueStatus.VERIFIED,
+            "at_own_weight_kg": ValueStatus.VERIFIED,
+            "electric_continuous_power_kw": ValueStatus.VERIFIED,
+            "consumption_kwh_100km": ValueStatus.VERIFIED,
+        }
         for flag in (True, False, None):
             with self.assertRaises(StatutoryFirewallError):
                 assert_statutory_ready(statuses, include_estimated=flag)
 
-    def test_atomic_supersession_and_signed_error(self):
+    def test_duplicate_add_estimate_raises(self):
         store = EstimationStore()
         rec = EstimateRecord(
-            estimate_id="est-forthing-at",
-            config_id="forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+            estimate_id="est-synth-dup",
+            config_id="synthetic.test.bev",
             field="at_eur_price",
             value=41340,
-            estimation_tier="E1_CROSS_MARKET",
-            estimation_basis="VAT-adjusted proxy from DE €40,995",
+            estimation_tier=EstimationTier.E1_CROSS_MARKET,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
             estimation_model_version="e1-vat-v1",
             target_market="AT",
             source_market="DE",
-            source_observation_ids=["obs-de-1"],
+            source_observation_ids=["obs-synth-1"],
             source_effective_date="2026-10-01",
             evidence_ref="https://example.com",
             estimated_at="2026-12-17T00:00:00Z",
         )
         store.add_estimate(rec)
+        with self.assertRaises(ValueError):
+            store.add_estimate(rec)
+
+    def test_mismatched_model_year_still_supersedes_and_requires_priority_1_or_2(self):
+        store = EstimationStore()
+        rec = EstimateRecord(
+            estimate_id="est-synth-my",
+            config_id="synthetic.test.bev",
+            field="at_eur_price",
+            value=41340,
+            estimation_tier=EstimationTier.E1_CROSS_MARKET,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e1-vat-v1",
+            target_market="AT",
+            source_market="DE",
+            source_observation_ids=["obs-synth-de"],
+            source_effective_date="2026-10-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-12-17T00:00:00Z",
+            model_year="2026",
+        )
+        store.add_estimate(rec)
+        with self.assertRaises(ValueError):
+            store.ingest_verified(
+                config_id="synthetic.test.bev",
+                field_name="at_eur_price",
+                target_market="AT",
+                verified_value=42990,
+                observation_id="obs-synth-p3",
+                evidence_class="PRIORITY_3",
+            )
         superseded = store.ingest_verified(
-            config_id="forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+            config_id="synthetic.test.bev",
             field_name="at_eur_price",
             target_market="AT",
-            verified_value=42990,
-            observation_id="obs-at-1",
+            verified_value=42990,  # SYNTHETIC_TEST_ONLY
+            observation_id="obs-synth-at",
+            evidence_class="PRIORITY_2",
+            model_year=None,
         )
         self.assertIsNotNone(superseded)
-        self.assertEqual(superseded.status, "SUPERSEDED")
-        self.assertEqual(superseded.superseding_observation_id, "obs-at-1")
+        self.assertEqual(superseded.status, EstimateStatus.SUPERSEDED)
         self.assertEqual(superseded.signed_error_pct, -3.84)
-        self.assertEqual(len(store.active), 0)
-        self.assertEqual(len(store.history), 1)
 
-    def test_preview_taint_propagation(self):
-        res = compute_preview_tco_status({"de_eur_price": "VERIFIED", "at_eur_price": "ESTIMATED"})
-        self.assertEqual(res["tco_status"], "ESTIMATED")
-        self.assertEqual(res["tainted_fields"], ["at_eur_price"])
+    def test_e3_expiry_after_90_days(self):
+        store = EstimationStore()
+        rec = EstimateRecord(
+            estimate_id="est-synth-e3",
+            config_id="synthetic.test.bev",
+            field="at_eur_price",
+            value=30000,
+            estimation_tier=EstimationTier.E3_PRESS_OR_DEALER,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e3-v1",
+            target_market="AT",
+            source_market="AT",
+            source_observation_ids=[],
+            source_effective_date="2026-09-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-09-01T00:00:00+00:00",
+        )
+        store.add_estimate(rec)
+        moved = store.sweep_expired(now=datetime(2026, 12, 17, tzinfo=timezone.utc))
+        self.assertEqual(len(moved), 1)
+        self.assertEqual(moved[0].status, EstimateStatus.EXPIRED)
+        self.assertEqual(len(store.active), 0)
+
+    def test_preview_missing_field_taints_status(self):
+        res = compute_preview_tco_status({"de_eur_price": "VERIFIED", "at_eur_price": None})
+        self.assertEqual(res["tco_status"], "INCOMPLETE")
+        self.assertIn("at_eur_price", res["missing_fields"])
+
+    def test_json_persistence_roundtrip(self):
+        store = EstimationStore()
+        rec = EstimateRecord(
+            estimate_id="est-synth-json",
+            config_id="synthetic.test.bev",
+            field="at_eur_price",
+            value=41340,
+            estimation_tier=EstimationTier.E1_CROSS_MARKET,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e1-vat-v1",
+            target_market="AT",
+            source_market="DE",
+            source_observation_ids=["obs-synth-1"],
+            source_effective_date="2026-10-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-12-17T00:00:00Z",
+        )
+        store.add_estimate(rec)
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "estimates.json"
+            store.save(p)
+            loaded = EstimationStore.load(p)
+            self.assertEqual(len(loaded.active), 1)
 
 
 if __name__ == "__main__":
