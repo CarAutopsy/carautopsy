@@ -2,16 +2,18 @@
 
 Implements the Two-Track Truth model from docs/protocols/estimation-and-handbook-protocol.md:
 - Separate logical layer for ESTIMATED values (never promotes to TCO_READY_AT_AND_DE).
-- Unconditional rejection of ESTIMATED/missing inputs in statutory/tax-pack/verified-TCO exports.
+- Standalone status guard. Export and readiness integration is tracked in #536.
 - Atomic replacement with immutable SUPERSEDED history on VERIFIED ingest.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from datetime import datetime, timedelta, timezone
 from enum import Enum
 import json
+import math
+from types import MappingProxyType
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -69,7 +71,16 @@ def compute_e1_at_to_de(at_gross_eur: float) -> int:
     return int(round(raw / 10.0) * 10)
 
 
-@dataclass
+def _positive_number(value: float) -> None:
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError("Expected a finite positive number")
+
+
+def _utc(dt: datetime) -> datetime:
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+@dataclass(frozen=True, slots=True)
 class EstimateRecord:
     estimate_id: str
     config_id: str
@@ -80,7 +91,7 @@ class EstimateRecord:
     estimation_model_version: str
     target_market: str
     source_market: str
-    source_observation_ids: List[str]
+    source_observation_ids: list[str] | tuple[str, ...]
     source_effective_date: str
     evidence_ref: str
     estimated_at: str
@@ -97,9 +108,17 @@ class EstimateRecord:
     upper_bound: Optional[float] = None
 
     def __post_init__(self) -> None:
-        self.estimation_tier = EstimationTier(self.estimation_tier)
-        self.value_status = ValueStatus(self.value_status)
-        self.status = EstimateStatus(self.status)
+        _positive_number(self.value)
+        if ValueStatus(self.value_status) != ValueStatus.ESTIMATED:
+            raise ValueError("Estimate records must remain ESTIMATED")
+        if not isinstance(self.source_observation_ids, (list, tuple)) or not all(
+            isinstance(item, str) for item in self.source_observation_ids
+        ):
+            raise ValueError("Expected a sequence of source observation IDs")
+        object.__setattr__(self, "source_observation_ids", tuple(self.source_observation_ids))
+        object.__setattr__(self, "estimation_tier", EstimationTier(self.estimation_tier))
+        object.__setattr__(self, "value_status", ValueStatus.ESTIMATED)
+        object.__setattr__(self, "status", EstimateStatus(self.status))
 
         if self.field in ESTIMABLE_PRICE_FIELDS:
             pass
@@ -110,26 +129,35 @@ class EstimateRecord:
                 f"Field '{self.field}' is not allowlisted for tier '{self.estimation_tier.value}'."
             )
 
-        est_dt = datetime.fromisoformat(self.estimated_at.replace("Z", "+00:00"))
-        if est_dt.tzinfo is None:
-            est_dt = est_dt.replace(tzinfo=timezone.utc)
-        self.estimated_at = est_dt.astimezone(timezone.utc).isoformat()
-
+        est_dt = _utc(datetime.fromisoformat(self.estimated_at.replace("Z", "+00:00")))
+        object.__setattr__(self, "estimated_at", est_dt.isoformat())
+        expiry = None
         if self.expires_at is not None:
-            exp_dt = datetime.fromisoformat(self.expires_at.replace("Z", "+00:00"))
-            if exp_dt.tzinfo is None:
-                exp_dt = exp_dt.replace(tzinfo=timezone.utc)
-            self.expires_at = exp_dt.astimezone(timezone.utc).isoformat()
-        elif self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER:
-            self.expires_at = (est_dt + timedelta(days=90)).astimezone(timezone.utc).isoformat()
+            expiry = _utc(datetime.fromisoformat(self.expires_at.replace("Z", "+00:00")))
+        if self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER:
+            limit = est_dt + timedelta(days=90)
+            expiry = min(expiry, limit) if expiry else limit
+        if expiry is not None:
+            object.__setattr__(self, "expires_at", expiry.isoformat())
+
+    def is_expired(self, now: datetime) -> bool:
+        return self.expires_at is not None and datetime.fromisoformat(self.expires_at) <= _utc(now)
 
 
 class EstimationStore:
-    """JSON-serializable store for active estimates and immutable SUPERSEDED/EXPIRED history."""
+    """Single-writer store with read-only views of immutable records."""
 
     def __init__(self) -> None:
-        self.active: Dict[tuple, EstimateRecord] = {}
-        self.history: List[EstimateRecord] = []
+        self._active: Dict[tuple, EstimateRecord] = {}
+        self._history: List[EstimateRecord] = []
+
+    @property
+    def active(self):
+        return MappingProxyType(self._active)
+
+    @property
+    def history(self) -> tuple[EstimateRecord, ...]:
+        return tuple(self._history)
 
     @staticmethod
     def _key(rec: EstimateRecord) -> tuple:
@@ -143,43 +171,32 @@ class EstimationStore:
         )
 
     def add_estimate(self, rec: EstimateRecord) -> None:
+        rec = replace(rec)
+        if (rec.status != EstimateStatus.ACTIVE or rec.superseding_observation_id is not None
+                or rec.signed_error_pct is not None):
+            raise ValueError("Only active estimates without supersession metadata may be added")
         k = self._key(rec)
         if k in self.active:
             raise ValueError(f"Ambiguous overlapping active estimate for key {k}")
-        self.active[k] = rec
+        self._active[k] = rec
 
     def get_active(self, now: Optional[datetime] = None) -> List[EstimateRecord]:
         """Return non-expired active estimates."""
-        now_dt = now or datetime.now(timezone.utc)
-        if now_dt.tzinfo is None:
-            now_dt = now_dt.replace(tzinfo=timezone.utc)
-        result: List[EstimateRecord] = []
-        for rec in self.active.values():
-            if rec.expires_at:
-                exp_dt = datetime.fromisoformat(rec.expires_at.replace("Z", "+00:00"))
-                if exp_dt <= now_dt:
-                    continue
-            result.append(rec)
-        return result
+        instant = now or datetime.now(timezone.utc)
+        return [r for r in self._active.values() if not r.is_expired(instant)]
+
+    def _archive(self, key: tuple, snapshot: EstimateRecord) -> EstimateRecord:
+        # All validation and arithmetic must finish before either collection changes.
+        self._history.append(snapshot)
+        del self._active[key]
+        return snapshot
 
     def sweep_expired(self, now: Optional[datetime] = None) -> List[EstimateRecord]:
-        """Mark expired active estimates as EXPIRED and move them to immutable history."""
-        now_dt = now or datetime.now(timezone.utc)
-        if now_dt.tzinfo is None:
-            now_dt = now_dt.replace(tzinfo=timezone.utc)
-        expired_keys = []
-        for k, rec in self.active.items():
-            if rec.expires_at:
-                exp_dt = datetime.fromisoformat(rec.expires_at.replace("Z", "+00:00"))
-                if exp_dt <= now_dt:
-                    expired_keys.append(k)
-        moved: List[EstimateRecord] = []
-        for k in expired_keys:
-            rec = self.active.pop(k)
-            rec.status = EstimateStatus.EXPIRED
-            self.history.append(rec)
-            moved.append(rec)
-        return moved
+        instant = now or datetime.now(timezone.utc)
+        return [
+            self._archive(key, replace(rec, status=EstimateStatus.EXPIRED))
+            for key, rec in list(self._active.items()) if rec.is_expired(instant)
+        ]
 
     def ingest_verified(
         self,
@@ -192,6 +209,8 @@ class EstimationStore:
         model_year: Optional[str] = None,
         effective_period: Optional[str] = None,
         price_basis: Optional[str] = "gross_list_eur",
+        *,
+        now: Optional[datetime] = None,
     ) -> Optional[EstimateRecord]:
         """Atomically supersede any matching active estimate and record signed_error_pct."""
         ev_cls = EvidenceClass(evidence_class)
@@ -201,32 +220,27 @@ class EstimationStore:
             )
 
         exact_k = (config_id, field_name, target_market, model_year, effective_period, price_basis)
-        existing = self.active.pop(exact_k, None)
-
-        if existing is None and model_year is None and effective_period is None:
-            # Fallback to (config_id, field_name, target_market) only when qualifiers are omitted
-            matches = [
-                k for k in self.active
-                if k[0] == config_id and k[1] == field_name and k[2] == target_market
-            ]
-            if len(matches) > 1:
-                raise ValueError(
-                    f"Ambiguous active estimates for {(config_id, field_name, target_market)}: {matches}"
-                )
-            if len(matches) == 1:
-                existing = self.active.pop(matches[0])
-
+        _positive_number(verified_value)
+        if not isinstance(observation_id, str) or not observation_id.strip():
+            raise ValueError("Missing verified observation ID")
+        existing = self._active.get(exact_k)
         if existing is None:
             return None
+        if existing.is_expired(now or datetime.now(timezone.utc)):
+            self._archive(exact_k, replace(existing, status=EstimateStatus.EXPIRED))
+            return None
 
-        existing.status = EstimateStatus.SUPERSEDED
-        existing.superseding_observation_id = observation_id
-        if verified_value:
-            existing.signed_error_pct = round(
-                ((existing.value - verified_value) / verified_value) * 100.0, 2
-            )
-        self.history.append(existing)
-        return existing
+        # Unknown qualifiers can match identical unknowns for retirement only.
+        error = None
+        if model_year and effective_period and price_basis:
+            error = round(((existing.value - verified_value) / verified_value) * 100.0, 2)
+            if not math.isfinite(error):
+                raise ValueError("Non-finite calibration error")
+        snapshot = replace(
+            existing, status=EstimateStatus.SUPERSEDED,
+            superseding_observation_id=observation_id, signed_error_pct=error,
+        )
+        return self._archive(exact_k, snapshot)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -244,13 +258,10 @@ class EstimationStore:
         for item in data.get("active", []):
             store.add_estimate(EstimateRecord(**item))
         for item in data.get("history", []):
-            rec = object.__new__(EstimateRecord)
-            for k, v in item.items():
-                setattr(rec, k, v)
-            rec.estimation_tier = EstimationTier(rec.estimation_tier)
-            rec.value_status = ValueStatus(rec.value_status)
-            rec.status = EstimateStatus(rec.status)
-            store.history.append(rec)
+            rec = EstimateRecord(**item)
+            if rec.status == EstimateStatus.ACTIVE:
+                raise ValueError("Active record in estimate history")
+            store._history.append(rec)
         return store
 
 

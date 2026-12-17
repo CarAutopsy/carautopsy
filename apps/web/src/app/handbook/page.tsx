@@ -22,16 +22,15 @@ export default function HandbookPage() {
         <h2 className="text-xl font-semibold">1. About CarAutopsy</h2>
         <p className="text-sm leading-relaxed text-slate-700">
           CarAutopsy is an evidence-first vehicle specification and Total Cost of Ownership (TCO)
-          ledger focused on Austrian (AT) and German (DE) statutory compliance. Every statutory
-          figure is traced to an official OEM price list, Certificate of Conformity (CoC), ADAC,
-          ÖAMTC, or Eurotax source.
+          ledger focused on Austrian (AT) and German (DE) statutory compliance. Our sources include manufacturer
+          price lists, Certificates of Conformity (CoC), ADAC, ÖAMTC and Eurotax.
         </p>
       </section>
 
       <section id="calculations" className="mt-10 space-y-3">
         <h2 className="text-xl font-semibold">2. Calculations &amp; Methodology</h2>
         <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
-          <p className="font-semibold">Worked AT vs. DE Statutory Example</p>
+          <p className="font-semibold">Austrian vehicle data</p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             <li>
               <strong>Austrian KFG Eigengewicht:</strong> EU curb weight (<em>Leergewicht</em>,
@@ -40,11 +39,12 @@ export default function HandbookPage() {
             </li>
             <li>
               <strong>30-Minute Continuous Power (Nennleistung):</strong> Required for Austrian{" "}
-              <em>motorbezogene Versicherungssteuer</em>. Peak kW is never substituted.
+              <em>motorbezogene Versicherungssteuer</em>. Use the continuous rating recorded for the vehicle.
             </li>
             <li>
-              <strong>Statutory Firewall:</strong> If any required input is missing or{" "}
-              <code>ESTIMATED</code>, statutory tax packs and verified TCO are withheld.
+              <strong>Planned verification checks</strong> — Integration with readiness checks,
+              tax packs and verified TCO is still in development. The planned checks will withhold
+              a verified result if a required input is missing or estimated.
             </li>
           </ul>
         </div>
@@ -57,9 +57,9 @@ export default function HandbookPage() {
             <strong>VERIFIED:</strong> Backed by primary OEM, ADAC, ÖAMTC, or Eurotax evidence.
           </li>
           <li>
-            <strong>~ Est. (E1 / E2 / E3):</strong> Best-effort display estimate only. Never
-            promotes a vehicle to <code>TCO_READY_AT_AND_DE</code> and excluded from statutory
-            guarantees.
+            <strong>~ Est. (planned)</strong> — A display estimate may use a VAT-adjusted price
+            (E1), a comparable trim (E2) or a press or dealer source (E3). These values are
+            ineligible as evidence for verified calculations.
           </li>
           <li>
             <strong>DE-only:</strong> Confirmed not officially distributed in Austria.
@@ -74,26 +74,25 @@ export default function HandbookPage() {
       <section id="freshness" className="mt-10 space-y-2">
         <h2 className="text-xl font-semibold">4. Data Freshness &amp; Changelog</h2>
         <p className="text-sm text-slate-700">
-          Current inventory baseline: <strong>v24+</strong>. E3 press/dealer estimates are
-          flagged stale after 90 days; E1/E2 estimates invalidate immediately when their source
-          observations change.
+          The estimation module sets a 90-day limit for E3 estimates. Automatic withdrawal
+          of E1 and E2 estimates when their sources change is planned.
         </p>
       </section>
 
       <section id="exports" className="mt-10 space-y-2">
         <h2 className="text-xl font-semibold">5. Export &amp; API Contract</h2>
         <p className="text-sm text-slate-700">
-          All CSV/JSON discovery exports include a paired <code>value_status</code> column (
-          <code>VERIFIED</code> vs. <code>ESTIMATED</code>) so downstream spreadsheets never drop
-          the distinction. Statutory exports unconditionally reject <code>ESTIMATED</code> rows.
+          The planned discovery exports will pair each CSV value with a status column
+          and include a <code>value_status</code> for each JSON field. Integration of these
+          checks with statutory exports is pending.
         </p>
       </section>
 
       <section id="submit" className="mt-10 space-y-2">
         <h2 className="text-xl font-semibold">6. Report an Official Price List</h2>
         <p className="text-sm text-slate-700">
-          Have an official OEM PDF or CoC that upgrades an <code>~ Est.</code> or{" "}
-          <code>BLOCKED</code> row?{" "}
+          Please share a link to a public manufacturer price list. Keep personal documents
+          and vehicle identification numbers out of public issues.{" "}
           <Link
             href="https://github.com/CarAutopsy/carautopsy/issues/new"
             className="font-semibold text-sky-700 underline"

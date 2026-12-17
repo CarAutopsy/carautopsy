@@ -2,6 +2,8 @@
 
 from datetime import datetime, timezone
 from pathlib import Path
+from dataclasses import FrozenInstanceError, replace
+import json
 import sys
 import tempfile
 import unittest
@@ -94,7 +96,7 @@ class TestEstimationLayer(unittest.TestCase):
         with self.assertRaises(ValueError):
             store.add_estimate(rec)
 
-    def test_omitted_model_year_supersedes_and_requires_priority_1_or_2(self):
+    def test_exact_model_year_supersedes_and_requires_priority_1_or_2(self):
         store = EstimationStore()
         rec = EstimateRecord(
             estimate_id="est-synth-my",
@@ -111,6 +113,7 @@ class TestEstimationLayer(unittest.TestCase):
             evidence_ref="https://example.com",
             estimated_at="2026-12-17T00:00:00Z",
             model_year="2026",
+            effective_period="2026-12",
         )
         store.add_estimate(rec)
         with self.assertRaises(ValueError):
@@ -129,7 +132,8 @@ class TestEstimationLayer(unittest.TestCase):
             verified_value=42990,  # SYNTHETIC_TEST_ONLY
             observation_id="obs-synth-at",
             evidence_class="PRIORITY_2",
-            model_year=None,
+            model_year="2026",
+            effective_period="2026-12",
         )
         self.assertIsNotNone(superseded)
         self.assertEqual(superseded.status, EstimateStatus.SUPERSEDED)
@@ -167,7 +171,7 @@ class TestEstimationLayer(unittest.TestCase):
         self.assertEqual(len(store.active), 1)
         self.assertEqual(len(store.history), 0)
 
-    def test_ambiguous_fallback_raises(self):
+    def test_unqualified_observation_leaves_both_years_active(self):
         store = EstimationStore()
         for my in ("2025", "2026"):
             store.add_estimate(
@@ -188,16 +192,10 @@ class TestEstimationLayer(unittest.TestCase):
                     model_year=my,
                 )
             )
-        with self.assertRaises(ValueError):
-            store.ingest_verified(
-                config_id="synthetic.test.bev",
-                field_name="at_eur_price",
-                target_market="AT",
-                verified_value=42990,
-                observation_id="obs-synth-ambig",
-                evidence_class=EvidenceClass.PRIORITY_2,
-                model_year=None,
-            )
+        self.assertIsNone(store.ingest_verified(
+            "synthetic.test.bev", "at_eur_price", "AT", 42990,
+            "obs-synth-ambig", EvidenceClass.PRIORITY_2,
+        ))
         self.assertEqual(len(store.active), 2)
 
     def test_get_active_and_naive_utc_normalization(self):
@@ -321,6 +319,81 @@ class TestEstimationLayer(unittest.TestCase):
             self.assertEqual(loaded.history[0].status.value, "SUPERSEDED")
             self.assertEqual(loaded.history[0].estimation_tier.value, "E1_CROSS_MARKET")
             self.assertEqual(loaded.history[0].value_status.value, "ESTIMATED")
+
+
+class TestEstimateIntegrity(unittest.TestCase):
+    def setUp(self):
+        self.ids = ["source"]
+        self.rec = EstimateRecord(
+            "estimate", "car", "at_eur_price", 41340, "E1_CROSS_MARKET",
+            "synthetic", "v1", "AT", "DE", self.ids, "2026-01-01", "ref",
+            "2026-01-01", model_year="2026", effective_period="2026-01",
+        )
+        self.store = EstimationStore()
+        self.store.add_estimate(self.rec)
+
+    def ingest(self, **overrides):
+        args = dict(model_year="2026", effective_period="2026-01", verified_value=40000,
+                    observation_id="obs", evidence_class="PRIORITY_1")
+        return self.store.ingest_verified("car", "at_eur_price", "AT", **(args | overrides))
+
+    def test_forged_records_rejected_at_creation_insertion_and_reload(self):
+        with self.assertRaises(ValueError):
+            replace(self.rec, value_status="VERIFIED")
+        with self.assertRaises(ValueError):
+            EstimationStore().add_estimate(replace(self.rec, status="EXPIRED"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "forged.json"
+            for override in ({"value_status": "VERIFIED"}, {"status": "SUPERSEDED"}):
+                data = self.store.to_dict()
+                data["active"][0].update(override)
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    EstimationStore.load(path)
+
+    def test_exact_key_only(self):
+        for mismatch in (dict(model_year=None), dict(effective_period=None),
+                         dict(price_basis="net"), dict(model_year=None, effective_period=None)):
+            self.assertIsNone(self.ingest(**mismatch))
+        self.assertEqual(len(self.store.active), 1)
+        self.assertFalse(self.store.history)
+
+    def test_invalid_values_leave_state_intact(self):
+        before = self.store.to_dict()
+        for bad in ("40000", True, None, 0, -1, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                self.ingest(verified_value=bad)
+            with self.assertRaises(ValueError):
+                replace(self.rec, value=bad)
+            self.assertEqual(self.store.to_dict(), before)
+
+    def test_history_is_immutable(self):
+        self.ids.clear()
+        result = self.ingest()
+        self.assertEqual(result.source_observation_ids, ("source",))
+        self.assertEqual(self.rec.status, EstimateStatus.ACTIVE)
+        with self.assertRaises(FrozenInstanceError):
+            result.value = 1
+        self.assertEqual(self.store.history[0].value, 41340)
+        self.assertIsNone(self.ingest())
+        self.assertEqual(len(self.store.history), 1)
+
+    def test_expired_at_ingest_boundary(self):
+        self.store = EstimationStore()
+        self.store.add_estimate(replace(self.rec, expires_at="2026-02-01"))
+        self.assertIsNone(self.ingest(now=datetime(2026, 2, 1)))
+        self.assertEqual(self.store.history[0].status, EstimateStatus.EXPIRED)
+        self.assertIsNone(self.store.history[0].signed_error_pct)
+        self.assertFalse(self.store.active)
+
+    def test_unknown_period_has_no_calibration_error(self):
+        self.store = EstimationStore()
+        self.store.add_estimate(replace(self.rec, effective_period=None))
+        self.assertIsNone(self.ingest(effective_period=None).signed_error_pct)
+
+    def test_e3_explicit_expiry_cannot_extend_window(self):
+        rec = replace(self.rec, estimation_tier="E3_PRESS_OR_DEALER", expires_at="2027-01-01")
+        self.assertTrue(rec.is_expired(datetime(2026, 4, 1)))
 
 
 if __name__ == "__main__":
