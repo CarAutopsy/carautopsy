@@ -429,6 +429,55 @@ class TestEstimateIntegrity(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replace(self.rec, value=value)
 
+    def test_batch_continues_after_conflict_and_invalid_input(self):
+        self.assertFalse(issubclass(EstimateQualifierMismatch, ValueError))
+        row = dict(config_id="car", field_name="at_eur_price", target_market="AT",
+                   verified_value=40000, observation_id="obs", evidence_class="PRIORITY_1",
+                   model_year="2026", effective_period="2026-01")
+        keys = tuple(self.store.active)
+        report = self.store.ingest_verified_batch([
+            row | {"model_year": None, "observation_id": "mismatch"},
+            row | {"verified_value": -1, "observation_id": "invalid"},
+            row | {"config_id": "other", "observation_id": "none"},
+            row,
+        ])
+        results = report["results"]
+        self.assertEqual([r["status"] for r in results], [
+            "QUALIFIER_MISMATCH", "INVALID_INPUT", "NO_LIVE_MATCH", "SUPERSEDED",
+        ])
+        self.assertEqual(results[0]["candidate_keys"], keys)
+        self.assertEqual(results[0]["observation_id"], "mismatch")
+        self.assertEqual(self.store.history[0].superseding_observation_id, "obs")
+        self.assertEqual(len(self.store.history), 1)
+        json.dumps(report, allow_nan=False)
+
+    def test_missing_lifecycle_metadata_rejected_on_reload(self):
+        self.ingest()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "incomplete.json"
+            for status, field in (("SUPERSEDED", "superseding_observation_id"),
+                                  ("EXPIRED", "expires_at")):
+                for value in (None, "", "   "):
+                    data = self.store.to_dict()
+                    item = data["history"][0]
+                    item.update(status=status, estimation_tier="E3_PRESS_OR_DEALER")
+                    if value is None:
+                        del item[field]
+                    else:
+                        item[field] = value
+                    path.write_text(json.dumps(data), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        EstimationStore.load(path)
+
+    def test_expired_e3_metadata_roundtrip(self):
+        store = EstimationStore()
+        store.add_estimate(replace(self.rec, estimation_tier="E3_PRESS_OR_DEALER"))
+        store.sweep_expired(datetime(2026, 4, 1))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "expired.json"
+            store.save(path)
+            self.assertEqual(EstimationStore.load(path).history, store.history)
+
     def test_exact_key_only(self):
         for mismatch in (dict(model_year=None), dict(effective_period=None),
                          dict(price_basis="net"), dict(model_year=None, effective_period=None)):

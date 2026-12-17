@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep the smoke build with its synthetic badge separate from deployable output.
+  distDir: process.env.CARAUTOPSY_HANDBOOK_SMOKE === "1" ? ".next-handbook-smoke" : ".next",
   reactStrictMode: true,
   poweredByHeader: false,
   async headers() {

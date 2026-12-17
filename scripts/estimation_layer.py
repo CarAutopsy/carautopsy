@@ -18,7 +18,7 @@ import math
 from numbers import Real
 from types import MappingProxyType
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 
 class ValueStatus(str, Enum):
@@ -67,7 +67,7 @@ STATUTORY_REQUIRED_FIELDS = frozenset({
 })
 
 
-class EstimateQualifierMismatch(ValueError):
+class EstimateQualifierMismatch(Exception):
     """Live estimates exist for this vehicle, field and market, but none match exactly."""
 
     def __init__(self, requested_key: tuple, candidate_keys: tuple[tuple, ...]) -> None:
@@ -165,6 +165,14 @@ class EstimateRecord:
             raise ValueError(
                 f"Field '{self.field}' is not allowlisted for tier '{self.estimation_tier.value}'."
             )
+
+        if self.status == EstimateStatus.SUPERSEDED and (
+            not isinstance(self.superseding_observation_id, str)
+            or not self.superseding_observation_id.strip()
+        ):
+            raise ValueError("Superseded history requires superseding_observation_id")
+        if self.status == EstimateStatus.EXPIRED and not self.expires_at:
+            raise ValueError("Expired history requires expires_at")
 
         est_dt = _utc(datetime.fromisoformat(self.estimated_at.replace("Z", "+00:00")))
         object.__setattr__(self, "estimated_at", est_dt.isoformat())
@@ -291,6 +299,33 @@ class EstimationStore:
             superseding_observation_id=observation_id, signed_error_pct=error,
         )
         return self._archive(exact_k, snapshot)
+
+    def ingest_verified_batch(
+        self, observations: Iterable[dict[str, Any]], *, now: Optional[datetime] = None,
+    ) -> dict[str, Any]:
+        """Process trusted ingest arguments independently, preserving input order.
+
+        Qualifier conflicts require reconciliation. Invalid values are reported
+        separately. Programming errors (e.g. unknown argument names) propagate.
+        """
+        instant = now or datetime.now(timezone.utc)
+        results = []
+        for index, observation in enumerate(observations):
+            row = {"index": index, "observation_id": observation.get("observation_id")}
+            try:
+                record = self.ingest_verified(**observation, now=instant)
+            except EstimateQualifierMismatch as exc:
+                row.update(status="QUALIFIER_MISMATCH", requested_key=exc.requested_key,
+                           candidate_keys=exc.candidate_keys)
+            except ValueError as exc:
+                row.update(status="INVALID_INPUT", reason=str(exc))
+            else:
+                if record is None:
+                    row.update(status="NO_LIVE_MATCH")
+                else:
+                    row.update(status="SUPERSEDED", estimate_id=record.estimate_id)
+            results.append(row)
+        return {"results": results}
 
     def to_dict(self) -> Dict[str, Any]:
         return {

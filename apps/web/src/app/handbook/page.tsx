@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { EstimatedBadge } from "../../components/EstimatedBadge";
 
 export default function HandbookPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 text-slate-900">
+    <main id="main-content" className="mx-auto max-w-4xl px-4 py-10 text-slate-900">
       <h1 className="text-3xl font-bold tracking-tight">CarAutopsy Handbook &amp; Help</h1>
       <p className="mt-2 text-slate-600">
         Evidence-first vehicle identity, Austrian/German statutory calculations, badges, and terms.
@@ -53,6 +54,9 @@ export default function HandbookPage() {
 
       <section id="badges" className="mt-10 space-y-3">
         <h2 className="text-xl font-semibold">3. Badges &amp; Warnings Guide</h2>
+        {process.env.CARAUTOPSY_HANDBOOK_SMOKE === "1" && (
+          <EstimatedBadge tier="E1_CROSS_MARKET" basis="Synthetic test example" />
+        )}
         <ul className="space-y-2 text-sm text-slate-700">
           <li>
             <strong>VERIFIED:</strong> The value has been checked against evidence for the
