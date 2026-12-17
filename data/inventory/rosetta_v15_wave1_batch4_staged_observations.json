@@ -1,0 +1,88 @@
+{
+  "batch_id": "v15-wave1-batch4",
+  "generated_at": "2026-12-17T06:14:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "smart",
+      "model": "#3",
+      "variant": "Pro",
+      "fields": {
+        "at_own_weight_kg": 1705,
+        "gross_vehicle_weight_kg": 2199,
+        "electric_continuous_power_kw": 75
+      },
+      "raw_eu_curb_weight_kg": 1780,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/3/1generation/330792/",
+      "audit_note": "ADAC manufacturer spec (200 kW RWD): Leergewicht (EU) 1,780 kg -> 1,705 kg AT own weight; GVW 2,199 kg; Nennleistung 75 kW. Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "smart",
+      "model": "#5",
+      "variant": "Pro",
+      "fields": {
+        "electric_continuous_power_kw": 78
+      },
+      "raw_eu_curb_weight_kg": 2200,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+      "audit_note": "ADAC manufacturer spec (250 kW RWD): Nennleistung 78 kW (30-min). Promotes to TCO_READY_AT_AND_DE."
+    },
+    {
+      "make": "opel",
+      "model": "Frontera Electric",
+      "variant": "Edition (44 kWh, 113 PS)",
+      "fields": {
+        "at_own_weight_kg": 1498,
+        "gross_vehicle_weight_kg": 2030,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1573,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/336235/",
+      "audit_note": "ADAC manufacturer spec (83 kW / 113 PS): Leergewicht (EU) 1,573 kg -> 1,498 kg AT own weight; GVW 2,030 kg; Nennleistung 53 kW."
+    },
+    {
+      "make": "opel",
+      "model": "Frontera Electric",
+      "variant": "Extended Range (54 kWh, 113 PS)",
+      "fields": {
+        "at_own_weight_kg": 1535,
+        "gross_vehicle_weight_kg": 2070,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1610,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/341326/",
+      "audit_note": "ADAC manufacturer spec (Extended Range 83 kW): Leergewicht (EU) 1,610 kg -> 1,535 kg AT own weight; GVW 2,070 kg; Nennleistung 53 kW."
+    },
+    {
+      "make": "suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh FWD (Comfort+)",
+      "fields": {
+        "at_own_weight_kg": 1760,
+        "gross_vehicle_weight_kg": 2250,
+        "electric_continuous_power_kw": 64
+      },
+      "raw_eu_curb_weight_kg": 1835,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339987/",
+      "audit_note": "ADAC manufacturer spec (128 kW / 174 PS FWD): Leergewicht (EU) 1,835 kg -> 1,760 kg AT own weight; GVW 2,250 kg; Nennleistung 64 kW."
+    },
+    {
+      "make": "suzuki",
+      "model": "e Vitara",
+      "variant": "61 kWh ALLGRIP-e AWD (Comfort)",
+      "fields": {
+        "at_own_weight_kg": 1860,
+        "gross_vehicle_weight_kg": 2360,
+        "electric_continuous_power_kw": 95
+      },
+      "raw_eu_curb_weight_kg": 1935,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339986/",
+      "audit_note": "ADAC manufacturer spec (135 kW / 184 PS AWD): Leergewicht (EU) 1,935 kg -> 1,860 kg AT own weight; GVW 2,360 kg; Nennleistung 95 kW."
+    }
+  ]
+}
