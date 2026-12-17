@@ -1,0 +1,185 @@
+{
+  "batch_id": "v15-wave5-cline",
+  "generated_at": "2026-12-17T07:30:00+01:00",
+  "base_sha": "9f170d69",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev",
+      "make": "BYD",
+      "model": "Dolphin",
+      "variant": "Comfort (60.4 kWh)",
+      "fields": { "electric_continuous_power_kw": 65, "at_own_weight_kg": 1583 },
+      "raw_eu_curb_weight_kg": 1658,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328859/",
+      "audit_note": "ADAC exact trim BYD Dolphin Comfort (ab 10/23, page shows current MY: DE UVP 33,990 = existing row): Nennleistung 65 kW (Maximalleistung 150 kW Systemleistung), Leergewicht (EU) 1,658 kg -> 1,583 kg (1658-75). Corroborated by ADAC Autotest at6431 (Dolphin Comfort): 'Dauerleistung nach Fahrzeugschein 65 kW' at 150 kW max; matches repo convention byd.atto-3.ev-design.bev=65 / byd.atto-2.active.bev=65 sourced from BYD AT folder PDFs (R-INT-029, same 150 kW BYD motor family). Zul. Gesamtgewicht 2,068 kg matches existing R-INT-029 GVW. NOTE: wave5 dispatch example listed 70 kW; superseded by primary 65 kW (ADAC exact trim + Fahrzeugschein + BYD AT folders)."
+    },
+    {
+      "config_id": "byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev",
+      "make": "BYD",
+      "model": "Dolphin",
+      "variant": "Design (60.4 kWh)",
+      "fields": { "electric_continuous_power_kw": 65, "at_own_weight_kg": 1583 },
+      "raw_eu_curb_weight_kg": 1658,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/dolphin/1generation/328860/",
+      "audit_note": "ADAC exact trim BYD Dolphin Design (ab 10/23, page shows current MY: DE UVP 35,990 = existing row): Nennleistung 65 kW (Maximalleistung 150 kW Systemleistung), Leergewicht (EU) 1,658 kg -> 1,583 kg (1658-75). Same powertrain/weight as Comfort trim; Zul. Gesamtgewicht 2,068 kg matches existing R-INT-029 GVW. 65 kW corroborated by ADAC Autotest at6431 ('Dauerleistung nach Fahrzeugschein 65 kW') and BYD AT folder convention (Atto 2/Atto 3 = 65)."
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "make": "Dacia",
+      "model": "Spring",
+      "variant": "Expression Electric 80",
+      "fields": { "electric_continuous_power_kw": 35, "at_own_weight_kg": 1212 },
+      "raw_eu_curb_weight_kg": 1287,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/352644/",
+      "audit_note": "ADAC exact trim Dacia Spring electric 80 Expression (D04, ab 12/26; = AT MY2026 Expression Electric 80, AT UVP 17,990 per R-INT-049 already in row): Nennleistung 35 kW (Maximalleistung 60 kW / 82 PS, Motorcode E2D23260, HSN/TSN 8212/AGF), Leergewicht (EU) 1,287 kg -> 1,212 kg (1287-75). Zul. Gesamtgewicht 1,590 kg and DE UVP 17,900 match existing row; ADAC Leergewicht (EU) 1,287 kg equals existing curb_weight_kg 1287 (atlas b002). 30-min ratio consistent with existing dacia.spring.expression-electric-45.bev (18.6 kW @ 33 kW peak)."
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "make": "Dacia",
+      "model": "Spring",
+      "variant": "Journey Electric 80",
+      "fields": { "electric_continuous_power_kw": 35, "at_own_weight_kg": 1212 },
+      "raw_eu_curb_weight_kg": 1287,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/dacia/spring/2generation/352645/",
+      "audit_note": "ADAC exact trim Dacia Spring electric 80 Journey (D04, ab 12/26; = AT MY2026 Journey Electric 80, DE UVP 19,400 matches existing row): Nennleistung 35 kW (Maximalleistung 60 kW / 82 PS, Motorcode E2D23260, HSN/TSN 8212/AGF), Leergewicht (EU) 1,287 kg -> 1,212 kg (1287-75). Zul. Gesamtgewicht 1,590 kg matches existing row; identical powertrain/weight to Expression trim per ADAC."
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
+      "fields": { "electric_continuous_power_kw": 89, "at_own_weight_kg": 2015 },
+      "raw_eu_curb_weight_kg": 2090,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/339510/",
+      "audit_note": "ADAC exact trim Ford Explorer EV Extended Range (77 kWh) Select (03/25-01/26; the AT20250901-era build, DE UVP 48,900 = existing row): Nennleistung 89 kW (Maximalleistung 210 kW), Leergewicht (EU) 2,090 kg -> 2,015 kg (2090-75). Zul. Gesamtgewicht 2,675 kg matches existing row (R-INT-031). 30-min 89 kW corroborated by Ford OEM: Technische Daten Ford Explorer MY26.75/MY27.25 'Dauerleistungswert (Höchste 30-Minuten-Leistung) in kW: 89 kW' @210 kW (https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY26.75_zur_Preisliste_vom_21.01.2026_s.pdf) and Ford AT Preisliste AT20261120 footnote (***: 89 kW @210 kW). Same 30-min value already promoted for the identical 210 kW powertrain in the MY27-75 rows (R17/DE20261120)."
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "fields": { "electric_continuous_power_kw": 119, "at_own_weight_kg": 2092 },
+      "raw_eu_curb_weight_kg": 2167,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/339511/",
+      "audit_note": "ADAC exact trim Ford Explorer EV Extended Range (79 kWh) Select AWD (03/25-01/26; the AT20250901-era build): Leergewicht (EU) 2,167 kg -> 2,092 kg (2167-75). Zul. Gesamtgewicht 2,740 kg matches existing row (R-INT-031). electric_continuous_power_kw=119 = Ford official combined 30-min value: Ford TD PDF 'Vorderachse 20 kW / Hinterachse 89 kW - komb. 119 kW' @250 kW (https://www.ford.de/content/dam/guxeu/de/documents/price-list/cars/explorer/Technische_Daten_Ford_Explorer_MY26.75_zur_Preisliste_vom_21.01.2026_s.pdf); Ford AT Preisliste AT20261120 footnote (***: 119 kW @250 kW); identical 119 kW already promoted for the same 250 kW powertrain in MY27-75 rows from the DE20261120 footnote. ADAC page lists Nennleistung 89 kW (rear motor only) - not used; combined OEM 119 kW retained per repo convention."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 77 kWh AWD (250 kW)",
+      "fields": { "at_eur_price": 55500, "at_own_weight_kg": 2133 },
+      "raw_eu_curb_weight_kg": 2208,
+      "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+      "audit_note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Premium Dual-Elektromotor mit Extended Range 77 kWh AWD 250 kW Brutto-Listenpreis EUR 55,500 inkl. NoVA (0%) und 20% USt, keine Bonus/Aktionen. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' (https://www.ford.at/content/dam/guxeu/at/de_at/documents/technical-data/Technische_Daten_Ford_Explorer_MY26.75_zur_Preisliste_vom_10.3.2026_s.pdf) EG-Leergewicht 2,208 kg -> 2,133 kg (2208-75); EG-Leergewicht includes 75 kg driver per Ford footnote. Corroboration: ADAC exact trim 'Extended Range (77 kWh) Premium AWD (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348697/) Leergewicht (EU) 2,209 kg (MY26.75 build, 1 kg delta vs MY27.75); ADAC AWD page lists Nennleistung 89 kW (rear motor only) while AT/DE Preisliste footnotes fix the combined 30-min at 119 kW (already in row)."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Premium Extended Range 79 kWh RWD (210 kW)",
+      "fields": { "at_eur_price": 51800, "at_own_weight_kg": 2056 },
+      "raw_eu_curb_weight_kg": 2131,
+      "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+      "audit_note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Premium Elektromotor mit Extended Range 79 kWh RWD 210 kW Brutto-Listenpreis EUR 51,800 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,131 kg -> 2,056 kg (2131-75). Corroboration: ADAC exact trim 'Extended Range (79 kWh) Premium (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348695/) Leergewicht (EU) 2,132 kg (MY26.75 build, 1 kg delta vs MY27.75); Nennleistung 89 kW @210 kW consistent with row."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 77 kWh AWD (250 kW)",
+      "fields": { "at_eur_price": 52800, "at_own_weight_kg": 2092 },
+      "raw_eu_curb_weight_kg": 2167,
+      "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+      "audit_note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Select Dual-Elektromotor mit Extended Range 77 kWh AWD 250 kW Brutto-Listenpreis EUR 52,800 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,167 kg -> 2,092 kg (2167-75). Exact match: ADAC exact trim 'Extended Range (77 kWh) Select AWD (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348696/) Leergewicht (EU) 2,167 kg. AT MY27.75 lineup check: AT Style=SR only, Select=ER only (49,100 RWD / 52,800 AWD), Premium=SR+ER (47,900/51,800/55,500); the four MY27.75 ER EG-Leergewicht values {2,090 / 2,131 / 2,167 / 2,208} map 1:1 to Select RWD / Premium RWD / Select AWD / Premium AWD."
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Select Extended Range 79 kWh RWD (210 kW)",
+      "fields": { "at_eur_price": 49100, "at_own_weight_kg": 2015 },
+      "raw_eu_curb_weight_kg": 2090,
+      "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+      "audit_note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Select Elektromotor mit Extended Range 79 kWh RWD 210 kW Brutto-Listenpreis EUR 49,100 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,090 kg -> 2,015 kg (2090-75). Exact match: ADAC exact trim 'Extended Range (79 kWh) Select (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348694/) Leergewicht (EU) 2,090 kg; Nennleistung 89 kW @210 kW consistent with row."
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "make": "Renault",
+      "model": "Megane E-Tech",
+      "variant": "Esprit Alpine E-Tech elektrisch 220",
+      "fields": { "electric_continuous_power_kw": 55, "at_own_weight_kg": 1772 },
+      "raw_eu_curb_weight_kg": 1847,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/megane/v-facelift/352887/",
+      "audit_note": "ADAC exact trim Renault Mégane E-Tech Electric 220 Comfort Range Esprit Alpine (ab 09/26; = AT MY2026 Esprit Alpine 220, AT UVP 41,490 per R-INT-032 already in row): Nennleistung 55 kW (Maximalleistung 160 kW / 218 PS, Motorcode 6AM 40), Leergewicht (EU) 1,847 kg -> 1,772 kg (1847-75). Zul. Gesamtgewicht 2,265 kg and DE UVP 38,250 match existing row. Current-build Techno 220 (ab 09/26, page 352886) also lists Nennleistung 55 kW and Leergewicht (EU) 1,847 kg (the pre-09/26 Techno build 1,772 kg EU / own 1,697 already in row is the older edition)."
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.evolution-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Evolution E-Tech elektrisch 120 Urban Range",
+      "fields": { "electric_continuous_power_kw": 70, "at_own_weight_kg": 1372 },
+      "raw_eu_curb_weight_kg": 1447,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/335656/",
+      "audit_note": "ADAC exact trim Renault R5 E-Tech Electric 120 Urban Range (40 kWh) Evolution (ab 01/25; = AT Evolution E-Tech elektrisch 120 Urban Range, AT UVP 27,590 per R-INT-032 already in row): Nennleistung 70 kW (Maximalleistung 90 kW / 122 PS, Motorcode 6AK26), Leergewicht (EU) 1,447 kg -> 1,372 kg (1447-75). Zul. Gesamtgewicht 1,865 kg and DE UVP 26,490 match existing row."
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Roland Garros E-Tech elektrisch 150 Comfort Range",
+      "fields": { "electric_continuous_power_kw": 78, "at_own_weight_kg": 1449 },
+      "raw_eu_curb_weight_kg": 1524,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/339898/",
+      "audit_note": "ADAC exact trim Renault R5 E-Tech Electric 150 Comfort Range (52 kWh) Roland-Garros (ab 04/25; = AT Roland Garros E-Tech elektrisch 150 Comfort Range, AT UVP 34,890 already in row): Nennleistung 78 kW (Maximalleistung 110 kW / 150 PS, Motorcode 6AK26), Leergewicht (EU) 1,524 kg -> 1,449 kg (1524-75). Equals the already-audited Techno 150 Comfort Range values (own 1,449 / cont 78); Zul. Gesamtgewicht 1,920 kg and DE UVP 34,490 match existing row."
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "make": "Renault",
+      "model": "Renault 5 E-Tech",
+      "variant": "Techno E-Tech elektrisch 120 Urban Range",
+      "fields": { "electric_continuous_power_kw": 70, "at_own_weight_kg": 1372 },
+      "raw_eu_curb_weight_kg": 1447,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r5/iii/333029/",
+      "audit_note": "ADAC exact trim Renault R5 E-Tech Electric 120 Urban Range (40 kWh) Techno (ab 01/25; = AT Techno E-Tech elektrisch 120 Urban Range, AT UVP 29,690 already in row): Nennleistung 70 kW (Maximalleistung 90 kW / 122 PS, Motorcode 6AK26), Leergewicht (EU) 1,447 kg -> 1,372 kg (1447-75). Zul. Gesamtgewicht 1,865 kg and DE UVP 28,490 match existing row; identical powertrain/weight to Evolution 120 trim per ADAC."
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "make": "Renault",
+      "model": "Scenic E-Tech",
+      "variant": "Esprit Alpine E-Tech elektrisch 220 Long Range",
+      "fields": { "electric_continuous_power_kw": 55, "at_own_weight_kg": 1848 },
+      "raw_eu_curb_weight_kg": 1923,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/352845/",
+      "audit_note": "ADAC exact trim Renault Scénic E-Tech Electric 220 Long Range (89 kWh) Esprit Alpine (ab 09/26; 89 kWh label matches row's battery_unspecified 89; AT UVP 48,990 per R-INT-032 already in row): Nennleistung 55 kW (Maximalleistung 160 kW), Leergewicht (EU) 1,923 kg -> 1,848 kg (1923-75). Existing row carries gross_vehicle_weight_kg 2,340 (atlas b003) while the current-build ADAC page lists Zul. Gesamtgewicht 2,350 kg - left untouched (GVW not a wave5 target field). 55 kW consistent with already-audited Scenic Iconic 220 LR row and Megane 220 motor."
+    },
+    {
+      "config_id": "bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i7",
+      "variant": "50 xDrive 335 kW (455 PS) AT",
+      "fields": { "at_eur_price": 119950.8, "electric_continuous_power_kw": 172 },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350831/",
+      "audit_note": "ADAC exact trim BMW i7 50 Design Pure Excellence xDrive (ab 07/26): Nennleistung 172 kW (Leistung maximal/Systemleistung 335 kW / 455 PS; E-Motoren 190 kW VA + 230 kW HA), Grundpreis DE 121,400 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 50 xDrive (Modellcode 61HY) Listenpreis EUR 119,950.80 inkl. 20% MwSt. und NoVA (exkl. EUR 99,959.00; NoVA 0%, Bonus/Malus 0% - ZEV, no promo bonuses). Decimal brutto stored per repo convention (cf. bmw.ix3-40 63,399.6)."
+    },
+    {
+      "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i7",
+      "variant": "60 xDrive 400 kW (544 PS) AT",
+      "fields": { "at_eur_price": 138950.4, "electric_continuous_power_kw": 172 },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350832/",
+      "audit_note": "ADAC exact trim BMW i7 60 Design Pure Excellence xDrive (ab 07/26): Nennleistung 172 kW (Leistung maximal/Systemleistung 400 kW / 544 PS; same 190 kW VA + 230 kW HA eDrive hardware as i7 50, identical Nennleistung per ADAC), Grundpreis DE 140,100 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 60 xDrive (Modellcode 71HY) Listenpreis EUR 138,950.40 inkl. 20% MwSt. und NoVA (exkl. EUR 115,792.00; NoVA 0%, Bonus/Malus 0%)."
+    },
+    {
+      "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
+      "make": "BMW",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
+      "fields": { "at_eur_price": 174950.4, "electric_continuous_power_kw": 193 },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/351356/",
+      "audit_note": "ADAC exact trim BMW i7 M70 BMW Individual Premiere Collection xDrive (ab 07/26): Nennleistung 193 kW (Leistung maximal/Systemleistung 500 kW / 680 PS; 190 kW VA + 360 kW HA), Grundpreis DE 195,700 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 M70 xDrive (Modellcode 81HY) Listenpreis EUR 174,950.40 inkl. 20% MwSt. und NoVA (exkl. EUR 145,792.00; NoVA 0%, Bonus/Malus 0%)."
+    }
+  ]
+}
