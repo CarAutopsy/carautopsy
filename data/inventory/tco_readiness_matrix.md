@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 918, 'TCO_READY_AT_AND_DE': 33, 'TCO_READY_DE': 168}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 196, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 900, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 45, 'TCO_READY_DE': 170}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 214, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -19,7 +19,7 @@ Total configurations evaluated: **1316**
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
 | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
@@ -31,6 +31,9 @@ Total configurations evaluated: **1316**
 | `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
 | `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -46,6 +49,3 @@ Total configurations evaluated: **1316**
 | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `byd.sealion-7.eu-2026.excellence-awd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `byd.tang.standard.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `citroen.c3-aircross.elektro-113ps-extended-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `citroen.c3-aircross.elektro-113ps-standard-range.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
