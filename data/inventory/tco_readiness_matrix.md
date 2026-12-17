@@ -2,7 +2,7 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT_AND_DE': 166, 'TCO_READY_DE': 59}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT_AND_DE': 176, 'TCO_READY_DE': 49}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 220, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
@@ -14,13 +14,13 @@ Total configurations evaluated: **1316**
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.60.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.85.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -43,7 +43,7 @@ Total configurations evaluated: **1316**
 | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.sealion-7.eu-2026.comfort-rwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
