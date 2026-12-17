@@ -2,7 +2,7 @@
 
 European commercial BEV (config_id, market) pairs that are only 1 or 2 missing statutory fields away from TCO readiness, derived strictly from tco_readiness_matrix.json missing-field lists and non-ready market flags (zero fabrication). Sorted by fewest missing fields first, then AT before DE, then editorial brand popularity; AT near-ready and DE near-ready are summarized separately.
 
-Queue entries: **4** · By market: `{'AT': 1, 'DE': 3}` · 1 field away: **2** · 2 fields away: **2**
+Queue entries: **3** · By market: `{'AT': 1, 'DE': 2}` · 1 field away: **1** · 2 fields away: **2**
 
 ## AT near-ready (Austria) — acquiring these exact fields closes the AT gap
 
@@ -15,5 +15,4 @@ Queue entries: **4** · By market: `{'AT': 1, 'DE': 3}` · 1 field away: **2** �
 | # | Missing | Blocking Fields | Vehicle | Config ID | AT ready? | Priority |
 |---:|---:|---|---|---|---|---|
 | 1 | 1 | `de_eur_price` | Alpine A290 (GT / GT Performance / GTS) Standard | `alpine.a290-gt-gt-performance-gts.standard.fwd.bev` | yes | P1 |
-| 2 | 1 | `de_eur_price` | KGM Torres EVX 73.4 kWh FWD | `kgm.torres-evx.73-4-kwh-fwd.bev` | yes | P1 |
-| 3 | 2 | `de_eur_price`, `consumption_kwh_100km` | Dongfeng Box E3 42.3 kWh Premium Edition | `dongfeng.box.e3-42-3-kwh-premium-edition.bev` | no | P2 |
+| 2 | 2 | `de_eur_price`, `consumption_kwh_100km` | Dongfeng Box E3 42.3 kWh Premium Edition | `dongfeng.box.e3-42-3-kwh-premium-edition.bev` | no | P2 |

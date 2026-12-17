@@ -3,15 +3,17 @@
   "generated_at": "2026-12-07",
   "total_configurations": 1316,
   "counts_by_segment": {
+    "EU limited production": 1,
     "European commercial": 1084,
     "Historical research": 186,
-    "Non-European research": 46
+    "Non-European research": 45
   },
   "counts_by_tier": {
-    "NON_EU_OR_HISTORICAL_RESEARCH": 232,
+    "EU_LIMITED_PRODUCTION": 1,
+    "NON_EU_OR_HISTORICAL_RESEARCH": 231,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 827,
-    "TCO_READY_AT": 2,
-    "TCO_READY_AT_AND_DE": 249,
+    "TCO_READY_AT": 1,
+    "TCO_READY_AT_AND_DE": 250,
     "TCO_READY_DE": 6
   },
   "tco_ready_by_powertrain": {
@@ -9841,14 +9843,12 @@
       "variant": "73.4 kWh FWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "kia.ev3.58-3-kwh-air.bev",
@@ -15883,8 +15883,8 @@
       "model": "Nevera & Nevera R",
       "variant": "Nevera R",
       "powertrain": "BEV",
-      "segment": "Non-European research",
-      "tier": "NON_EU_OR_HISTORICAL_RESEARCH",
+      "segment": "EU limited production",
+      "tier": "EU_LIMITED_PRODUCTION",
       "at_ready": false,
       "de_ready": false,
       "scenario_verified": false,

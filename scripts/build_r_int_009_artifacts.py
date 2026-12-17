@@ -120,7 +120,9 @@ HISTORICAL_GEN_KEYWORDS = ("pre-highland", "pre-juniper", "original", "facelift-
 
 def classify_inventory_segment(cfg: dict[str, Any]) -> str:
     rv = str(cfg.get("research_visibility") or "")
-    if cfg.get("hidden_shell") or rv.startswith("ARCHIVED") or rv in ("DE_ONLY_NOT_SOLD_IN_AT", "NON_BEV_EXCLUDED"):
+    if rv == "EU_LIMITED_PRODUCTION":
+        return "EU limited production"
+    if cfg.get("hidden_shell") or rv.startswith("ARCHIVED") or rv in ("DE_ONLY_NOT_SOLD_IN_AT", "NON_BEV_EXCLUDED", "AT_ONLY_NO_DE_PRICE"):
         return "Non-European research"
     mk_slug = (cfg.get("make_slug") or "").lower()
     mos = cfg.get("market_observations") or []
@@ -410,7 +412,9 @@ def evaluate_tco_readiness(inv: dict[str, Any]) -> dict[str, Any]:
         at_ready = len(missing_at) == 0 and segment == "European commercial"
         de_ready = len(missing_de) == 0 and segment == "European commercial"
 
-        if segment != "European commercial":
+        if segment == "EU limited production":
+            tier = "EU_LIMITED_PRODUCTION"
+        elif segment != "European commercial":
             tier = "NON_EU_OR_HISTORICAL_RESEARCH"
         elif at_ready and de_ready:
             tier = "TCO_READY_AT_AND_DE"
