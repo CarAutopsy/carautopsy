@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 865, 'TCO_READY_AT_AND_DE': 225, 'TCO_READY_DE': 29}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 249, 'HEV': 4, 'ICE': 1}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 862, 'TCO_READY_AT': 3, 'TCO_READY_AT_AND_DE': 226, 'TCO_READY_DE': 28}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 252, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -14,7 +14,7 @@ Total configurations evaluated: **1316**
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.60.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.85.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `tesla.model-3.highland.standard-rwd.my2023.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
