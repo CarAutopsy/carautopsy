@@ -1,0 +1,103 @@
+{
+  "batch_id": "v15-wave1-batch5",
+  "generated_at": "2026-12-17T06:20:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "opel",
+      "model": "Mokka Electric",
+      "variant": "GS (54 kWh, 156 PS)",
+      "fields": {
+        "at_own_weight_kg": 1540,
+        "gross_vehicle_weight_kg": 2015,
+        "electric_continuous_power_kw": 62
+      },
+      "raw_eu_curb_weight_kg": 1615,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/mokka/b-facelift/337270/",
+      "audit_note": "ADAC manufacturer spec (ab 10/24 facelift 115 kW): Leergewicht (EU) 1,615 kg -> 1,540 kg AT own weight; GVW 2,015 kg; Nennleistung 62 kW."
+    },
+    {
+      "make": "nissan",
+      "model": "Leaf",
+      "variant": "Engage+ 75 kWh",
+      "fields": {
+        "de_eur_price": 41200,
+        "wltp_consumption_kwh_100km": 13.8,
+        "at_own_weight_kg": 1881,
+        "gross_vehicle_weight_kg": 2400,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 1956,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/341111/",
+      "audit_note": "ADAC manufacturer spec (ZE2 ab 03/26, 160 kW): Engage base DE €41,200, WLTP 13.8, EU 1,956 kg -> 1,881 kg AT own weight, GVW 2,400 kg, Nennleistung 70 kW."
+    },
+    {
+      "make": "nissan",
+      "model": "Leaf",
+      "variant": "Advance 75 kWh",
+      "fields": {
+        "de_eur_price": 45500,
+        "wltp_consumption_kwh_100km": 13.8,
+        "at_own_weight_kg": 1881,
+        "gross_vehicle_weight_kg": 2400,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 1956,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/349440/",
+      "audit_note": "ADAC manufacturer spec (ZE2 ab 03/26, 160 kW): Advance DE €45,500, WLTP 13.8, EU 1,956 kg -> 1,881 kg AT own weight, GVW 2,400 kg, Nennleistung 70 kW."
+    },
+    {
+      "make": "nissan",
+      "model": "Leaf",
+      "variant": "Evolve 75 kWh",
+      "fields": {
+        "de_eur_price": 48000,
+        "wltp_consumption_kwh_100km": 13.8,
+        "at_own_weight_kg": 1881,
+        "gross_vehicle_weight_kg": 2400,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 1956,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/leaf/ze2/349441/",
+      "audit_note": "ADAC manufacturer spec (ZE2 ab 03/26, 160 kW): Evolve DE €48,000, WLTP 13.8, EU 1,956 kg -> 1,881 kg AT own weight, GVW 2,400 kg, Nennleistung 70 kW."
+    },
+    {
+      "make": "bmw",
+      "model": "i7",
+      "variant": "50 xDrive 335 kW (455 PS) AT",
+      "fields": {
+        "de_eur_price": 121400,
+        "wltp_consumption_kwh_100km": 18.1
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350831/",
+      "audit_note": "ADAC G70 facelift (ab 07/26): DE Grundpreis €121,400, WLTP 18.1 kWh/100 km. Only at_eur_price remains."
+    },
+    {
+      "make": "bmw",
+      "model": "i7",
+      "variant": "60 xDrive 400 kW (544 PS) AT",
+      "fields": {
+        "de_eur_price": 140100,
+        "wltp_consumption_kwh_100km": 18.5
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70/324421/",
+      "audit_note": "ADAC G70 Design Pure Excellence: DE Grundpreis €140,100 (M Sport €147,300), WLTP 18.5 kWh/100 km. Only at_eur_price remains."
+    },
+    {
+      "make": "bmw",
+      "model": "i7",
+      "variant": "M70 xDrive 500 kW (680 PS) AT",
+      "fields": {
+        "de_eur_price": 195700
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/351356/",
+      "audit_note": "ADAC G70 facelift (ab 07/26, 500 kW): DE Grundpreis €195,700 (pre-facelift 485 kW: €182,400). Only at_eur_price remains."
+    }
+  ]
+}
