@@ -9,12 +9,13 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 197,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 918,
-    "TCO_READY_AT_AND_DE": 33,
-    "TCO_READY_DE": 168
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 900,
+    "TCO_READY_AT": 4,
+    "TCO_READY_AT_AND_DE": 45,
+    "TCO_READY_DE": 170
   },
   "tco_ready_by_powertrain": {
-    "BEV": 196,
+    "BEV": 214,
     "HEV": 4,
     "ICE": 1
   },
@@ -1180,13 +1181,11 @@
       "variant": "Avant e-tron performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -2943,19 +2942,15 @@
       "variant": "50 xDrive 335 kW (455 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev",
@@ -2964,19 +2959,15 @@
       "variant": "60 xDrive 400 kW (544 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev",
@@ -2985,17 +2976,15 @@
       "variant": "M70 xDrive 500 kW (680 PS) AT",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
         "electric_continuous_power_kw"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "bmw.ix1.u11.edrive20.bev",
@@ -4439,17 +4428,12 @@
       "variant": "VZ",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "cupra.born.e-boost-58-kwh.bev",
@@ -4458,17 +4442,12 @@
       "variant": "e-Boost (58 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "cupra.formentor.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
@@ -5787,18 +5766,12 @@
       "variant": "Expression Electric 45",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "dacia.spring.extreme-electric-65.unknown",
@@ -6391,16 +6364,13 @@
       "variant": "600 Elektro ICON",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -6410,16 +6380,13 @@
       "variant": "600 Elektro POP",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -6429,18 +6396,12 @@
       "variant": "LaPrima",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.elektrizitaet",
@@ -10687,18 +10648,12 @@
       "variant": "Design ProMax AWD 81.9 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "leapmotor.c10.life-pro-69-9-kwh.bev",
@@ -10707,18 +10662,12 @@
       "variant": "Life Pro 69.9 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "leapmotor.t03.standard.unknown",
@@ -11053,18 +11002,12 @@
       "variant": "E Classic Trim",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev",
@@ -12454,16 +12397,14 @@
       "variant": "GLC 300 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
@@ -12472,16 +12413,14 @@
       "variant": "GLC 400 4MATIC",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.hinterradantrieb.strom",
@@ -12842,14 +12781,11 @@
       "variant": "Advance 75 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -12859,14 +12795,11 @@
       "variant": "Engage+ 75 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -12876,14 +12809,11 @@
       "variant": "Evolve 75 kWh",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -13605,14 +13535,10 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "consumption_kwh_100km",
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_de_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ]
     },
     {
@@ -15236,16 +15162,14 @@
       "variant": "SW Elektro 156 (55.4 kWh)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
         "at_own_weight_kg"
       ],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "polestar.coup.live-page-undated.bev",
@@ -22304,18 +22228,13 @@
       "variant": "e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -22325,18 +22244,13 @@
       "variant": "e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
+      "tier": "TCO_READY_AT",
+      "at_ready": true,
       "de_ready": false,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "de_eur_price"
       ]
     },
     {
@@ -26688,7 +26602,6 @@
       "scenario_verified": false,
       "missing_at_fields": [
         "at_eur_price",
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": [
@@ -26743,7 +26656,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -26755,18 +26667,12 @@
       "variant": "Pro",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "at_ready": false,
-      "de_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
+      "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "electric_continuous_power_kw",
-        "at_own_weight_kg",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_de_fields": [
-        "gross_vehicle_weight_kg"
-      ]
+      "missing_at_fields": [],
+      "missing_de_fields": []
     },
     {
       "config_id": "smart.5.brabus.awd.my2026.bev",
@@ -26780,7 +26686,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
@@ -26814,7 +26719,6 @@
       "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "electric_continuous_power_kw",
         "at_own_weight_kg"
       ],
       "missing_de_fields": []
