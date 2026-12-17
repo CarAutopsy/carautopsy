@@ -29,6 +29,7 @@ for p in (str(ROOT), str(SCRIPTS)):
         sys.path.insert(0, p)
 
 import tco_engine  # noqa: E402
+from build_r_int_009_artifacts import _pick_eu_offer as pick_eu_offer  # noqa: E402
 
 INV_PATH = ROOT / "data/inventory/consolidated_vehicle_inventory.json"
 MATRIX_PATH = ROOT / "data/inventory/tco_readiness_matrix.json"
@@ -103,15 +104,6 @@ def engine_pt(pt_raw: str | None) -> str | None:
         return "phev"
     if low == "hev":
         return "hev"
-    return None
-
-
-def pick_eu_offer(cfg: dict[str, Any], country: str) -> dict[str, Any] | None:
-    for m in cfg.get("market_observations") or []:
-        if (m.get("market") or "").upper() == country and (m.get("currency") or "").upper() == "EUR":
-            val = m.get("price_value")
-            if isinstance(val, (int, float)) and val > 0:
-                return m
     return None
 
 
@@ -199,6 +191,7 @@ def _candidate_sort_key(pair: tuple[dict[str, Any], str]) -> tuple:
         brand_popularity_rank(entry["make"]),
         entry["make"],
         entry["model"],
+        not entry.get("scenario_verified", False),
         entry["variant"],
         entry["config_id"],
     )
@@ -235,7 +228,20 @@ def select_scenarios(matrix: dict[str, Any]) -> list[tuple[dict[str, Any], str]]
             continue
         selected.append((entry, market))
         used_pairs.add(pair)
+    # Preserve family coverage while exercising both market adapters.
+    de_ids = {row["config_id"] for row, market in candidates if market == "DE"}
+    needed = 2 - sum(market == "DE" for _, market in selected)
+    for index in reversed(range(len(selected))):
+        if needed <= 0:
+            break
+        row, market = selected[index]
+        if (market == "AT" and row["config_id"] in de_ids
+                and (row["config_id"], "DE") not in used_pairs and not row.get("scenario_verified")):
+            selected[index] = (row, "DE")
+            needed -= 1
     return selected
+
+
 def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, Any]:
     """Compute every selected scenario live via ``tco_engine.calculate_tco``."""
     by_id = {c["config_id"]: c for c in inv.get("configurations") or []}
@@ -315,7 +321,8 @@ def build_scenarios(matrix: dict[str, Any], inv: dict[str, Any]) -> dict[str, An
             "Up to 20 distinct (config_id, market) European commercial BEV pairs whose readiness "
             "tier is TCO_READY_AT / TCO_READY_DE / TCO_READY_AT_AND_DE; AT-ready pairs first, then "
             "DE-ready pairs, ordered by editorial brand popularity, one scenario per (make, model) "
-            "family in the first pass, remaining slots filled with the next unused pairs."
+            "family in the first pass, remaining slots filled with the next unused pairs. "
+            "Prefer regression variants within a family and include two DE pairs when possible."
         ),
         "scenarios_count": len(scenarios),
         "markets": dict(sorted(Counter(s["market"] for s in scenarios).items())),
@@ -371,6 +378,7 @@ def build_near_ready_queue(matrix: dict[str, Any]) -> dict[str, Any]:
                 "powertrain": "BEV",
                 "market": market,
                 "tier": entry["tier"],
+                **({"readiness_blockers": entry["readiness_blockers"]} if entry.get("readiness_blockers") else {}),
                 "non_ready_market_flag": ready_key,
                 "missing_fields": list(missing),
                 "missing_count": len(missing),
@@ -396,8 +404,8 @@ def build_near_ready_queue(matrix: dict[str, Any]) -> dict[str, Any]:
         "generated_at": GENERATED_AT,
         "work_order": WORK_ORDER,
         "queue_definition": (
-            "European commercial BEV (config_id, market) pairs that are only 1 or 2 missing "
-            "statutory fields away from TCO readiness, derived strictly from "
+            "European commercial BEV pairs missing one or two statutory fields. "
+            "Identity and quarantine holds must be cleared separately. Derived from "
             "tco_readiness_matrix.json missing-field lists and non-ready market flags "
             "(zero fabrication). Sorted by fewest missing fields first, then AT before DE, "
             "then editorial brand popularity; AT near-ready and DE near-ready are summarized "
@@ -419,6 +427,8 @@ def build_near_ready_queue(matrix: dict[str, Any]) -> dict[str, Any]:
 
 def _queue_row_md(idx: int, row: dict[str, Any]) -> str:
     fields = ", ".join(f"`{field}`" for field in row["missing_fields"])
+    if row.get("readiness_blockers"):
+        fields += " (hold: " + ", ".join(row["readiness_blockers"]) + ")"
     return (
         f"| {idx} | {row['missing_count']} | {fields} | {row['make']} {row['model']} {row['variant']} "
         f"| `{row['config_id']}` | {'yes' if row['other_market_ready'] else 'no'} | {row['research_priority']} |"
@@ -456,14 +466,14 @@ def write_markdown_outputs(scen: dict[str, Any], queue: dict[str, Any]) -> None:
 
     counts = queue["counts"]
     lines = [
-        "# TCO Near-Ready Research Queue — 1-Field-Away from TCO Ready (R-INT-010 Wave 2)",
+        "# TCO Near-Ready Research Queue (R-INT-010 Wave 2)",
         "",
         queue["queue_definition"],
         "",
         f"Queue entries: **{counts['total_entries']}** · By market: `{counts['by_market']}` · "
         f"1 field away: **{counts['one_field_away']}** · 2 fields away: **{counts['two_fields_away']}**",
         "",
-        "## AT near-ready (Austria) — acquiring these exact fields closes the AT gap",
+        "## AT near-ready (Austria)",
         "",
         "| # | Missing | Blocking Fields | Vehicle | Config ID | DE ready? | Priority |",
         "|---:|---:|---|---|---|---|---|",
@@ -472,7 +482,7 @@ def write_markdown_outputs(scen: dict[str, Any], queue: dict[str, Any]) -> None:
         lines.append(_queue_row_md(idx, row))
     lines += [
         "",
-        "## DE near-ready (Germany) — acquiring these exact fields closes the DE gap",
+        "## DE near-ready (Germany)",
         "",
         "| # | Missing | Blocking Fields | Vehicle | Config ID | AT ready? | Priority |",
         "|---:|---:|---|---|---|---|---|",

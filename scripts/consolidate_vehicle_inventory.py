@@ -3759,6 +3759,8 @@ def build_inventory(public_only: bool | None = None) -> tuple[dict[str, Any], st
         "family_gaps": sorted(family_gaps, key=lambda g: (g["target_rank"] if isinstance(g["target_rank"], int) else 9999, g["canonical_family"])),
     }
 
+    from ledger_admission import preflight
+    preflight(inventory)
     db_counts = write_sqlite_db(OUT_DB, inventory, staged_observations=rosetta_sqlite_obs)
     inventory["summary"]["sqlite_table_counts"] = db_counts
 

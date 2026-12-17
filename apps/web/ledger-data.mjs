@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -217,16 +217,19 @@ export function consolidatedRow(cfg) {
     field("Evidence flags", cfg.evidence_flags?.length ? cfg.evidence_flags.join(", ") : null)
   );
 
+  const blockers = evidenceHolds(cfg, cfg._tcoEntry);
   const tcoEntry = cfg._tcoEntry ?? null;
-  const tcoScenarios = Array.isArray(cfg._tcoScenarios) ? cfg._tcoScenarios : (cfg._tcoScenario ? [cfg._tcoScenario] : []);
+  const tcoScenarios = (cfg._tcoScenarios ?? (cfg._tcoScenario ? [cfg._tcoScenario] : []))
+    .filter(sc => !blockers.length && marketReady(tcoEntry, sc.market));
   const tcoScenario = tcoScenarios[0] ?? null;
   const tcoNearReady = cfg._tcoNearReady ?? null;
   const segment = tcoEntry?.segment ?? classifySegmentFallback(cfg);
-  const tcoTier = tcoEntry?.tier ?? (segment !== "European commercial" ? "NON_EU_OR_HISTORICAL_RESEARCH" : "PARTIAL_MISSING_STATUTORY_FIELDS");
-  const tcoReady = Boolean(tcoEntry?.at_ready || tcoEntry?.de_ready);
+  const tcoTier = blockers.length && segment === "European commercial" ? "BLOCKED_EVIDENCE" : tcoEntry?.tier ?? (segment !== "European commercial" ? "NON_EU_OR_HISTORICAL_RESEARCH" : "PARTIAL_MISSING_STATUTORY_FIELDS");
+  const tcoReady = !blockers.length && (marketReady(tcoEntry, "AT") || marketReady(tcoEntry, "DE"));
   const scenarioMarkets = tcoScenarios.map(sc => sc.market).join("/");
   const tcoFields = details(
     field("Market segment", segment),
+    field("Readiness holds", blockers.join(", ") || null),
     field("TCO readiness", tcoScenarios.length ? `${tcoTier} (Scenario #${scenarioMarkets} Verified)` : tcoTier),
     tcoNearReady
       ? ["Near TCO-ready blocker", `${tcoNearReady.market}: missing ${tcoNearReady.missing_count} field(s) (${tcoNearReady.missing_fields.join(", ")})`]
@@ -319,6 +322,24 @@ function gapRow(gap) {
   };
 }
 
+const priceHolds = JSON.parse(readFileSync(
+  new URL("../../data/inventory/research_europe_ii/tco_holds.json", import.meta.url), "utf8"
+));
+
+function evidenceHolds(cfg, entry) {
+  const reasons = new Set(entry?.readiness_blockers ?? []);
+  if (cfg.identity_status !== "RESOLVED_CONFIGURATION") reasons.add("UNRESOLVED_IDENTITY");
+  if (cfg.quarantine_notices?.length) reasons.add("QUARANTINED");
+  if (priceHolds[cfg.config_id]) reasons.add(priceHolds[cfg.config_id]);
+  return [...reasons];
+}
+
+function marketReady(entry, market) {
+  return entry?.segment === "European commercial" &&
+    (entry.tier === "TCO_READY_AT_AND_DE" || entry.tier === `TCO_READY_${market}`) &&
+    ((market === "AT" && entry.at_ready === true) || (market === "DE" && entry.de_ready === true));
+}
+
 export async function loadInventory(root = ROOT) {
   const inv = await read("data/inventory/consolidated_vehicle_inventory.json", root);
   if (!Array.isArray(inv.configurations) || !Array.isArray(inv.family_gaps)) {
@@ -333,8 +354,13 @@ export async function loadInventory(root = ROOT) {
 
   const ownerInternal = inv.scope === "RESEARCH_CONSOLIDATED_OWNER_INTERNAL";
   const configIdSet = new Set(inv.configurations.map(cfg => cfg.config_id));
-  const rawScenarios = (tcoScenariosDoc?.scenarios ?? []).filter(s => configIdSet.has(s.config_id));
   const tcoEntryById = new Map((tcoMatrix?.entries ?? []).map(e => [e.config_id, e]));
+  const byId = new Map(inv.configurations.map(cfg => [cfg.config_id, cfg]));
+  const rawScenarios = (tcoScenariosDoc?.scenarios ?? []).filter(s => {
+    const cfg = byId.get(s.config_id);
+    const entry = tcoEntryById.get(s.config_id);
+    return cfg && !evidenceHolds(cfg, entry).length && marketReady(entry, s.market);
+  });
   const tcoScenariosById = new Map();
   for (const s of rawScenarios) {
     if (!tcoScenariosById.has(s.config_id)) tcoScenariosById.set(s.config_id, []);

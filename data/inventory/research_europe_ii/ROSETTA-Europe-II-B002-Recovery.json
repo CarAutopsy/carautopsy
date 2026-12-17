@@ -1,0 +1,2064 @@
+{
+  "project": "ROSETTA Europe II",
+  "batch": "B002 independent evidence recovery",
+  "as_of": "2026-12-17",
+  "base_head": "e479088ff1944713a21b36f6efb7baa2f57b6968",
+  "local_head_unavailable": "b0234fe3",
+  "status": "RESEARCH_ONLY_HOLD",
+  "publish": false,
+  "summary": {
+    "rows": 37,
+    "de_prices_numeric_match": 37,
+    "wltp_numeric_match": 35,
+    "adac_nennleistung": 37,
+    "adac_gvw": 37,
+    "adac_eu_mass": 37,
+    "at_price_candidates": 8,
+    "at_verified_new_own_weights": 0,
+    "ended_german_model_periods": 6,
+    "smart_duplicate_candidates": 3
+  },
+  "interpretation": [
+    "ADAC primary locator is the direct variant URL. Line numbers refer only to the retrieved text snapshot. No original document hashes are claimed.",
+    "Date strings for German model windows are MM/YY. Model dates do not prove a price date. Price date in inventory is copied for comparison only.",
+    "EU mass and Austrian Eigengewicht are separate. Do not copy German Nennleistung to AT without variant and rating-basis verification. HSN/TSN may repeat across trims.",
+    "Keep flags and references on staging observations. Do not merge on name or HSN/TSN alone. Check applicable dates, options and existing market observations. Never overwrite historical quotes.",
+    "Austrian leads are unpromoted. Missing evidence is not evidence of market exclusion. Compare trim names locally, especially Suzuki, Hyundai and Toyota.",
+    "smart Pro 2320/AAG is distinct from Pro+ 2320/AAH. Hold existing Pro EUR 51400 pending dated evidence. Do not substitute ended EUR 45900 as a current price.",
+    "Resolve Renault conflicts by source date and wheel/trim configuration. Do not silently overwrite either reading."
+  ],
+  "readiness_probe": {
+    "scope": "Isolated evaluate_tco_readiness from scripts/build_r_int_009_artifacts.py on the remote base with the 37 new rows plus pre-existing smart Pro. No live DB changes or engine execution.",
+    "smart_pro_after_synthetic_quarantine_notice": "TCO_READY_AT_AND_DE",
+    "adding_only_gvw_to_37_new_rows": "37 TCO_READY_DE",
+    "required_before_promotion": "Enforce quarantine and unresolved identity at offer selection, readiness and export. Verify exclusion with a negative integration test."
+  },
+  "records": [
+    {
+      "config_id": "zeekr.7x.long-range.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339328/",
+      "source_title": "ZEEKR 7X Long Range (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": "10/26",
+        "hsn_tsn": "2189/AAI",
+        "de_eur_price": 57990,
+        "electric_peak_power_kw": 310,
+        "adac_nennleistung_kw": 103,
+        "eu_mass_kg": 2415,
+        "gross_vehicle_weight_kg": 2880,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 17.7
+      },
+      "inventory": {
+        "de_eur_price": 57990,
+        "wltp_consumption_kwh_100km": 17.7,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        294,
+        295,
+        298,
+        301,
+        307,
+        310,
+        331,
+        332,
+        357,
+        362,
+        408
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": null,
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "AT_UNKNOWN"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.core.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339326/",
+      "source_title": "ZEEKR 7X Core (01/26 - 07/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": "07/26",
+        "hsn_tsn": "2189/AAI",
+        "de_eur_price": 54990,
+        "electric_peak_power_kw": 310,
+        "adac_nennleistung_kw": 103,
+        "eu_mass_kg": 2395,
+        "gross_vehicle_weight_kg": 2880,
+        "battery_gross_kwh": 75,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 17.8
+      },
+      "inventory": {
+        "de_eur_price": 54990,
+        "wltp_consumption_kwh_100km": 17.8,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        294,
+        295,
+        298,
+        301,
+        307,
+        310,
+        331,
+        332,
+        357,
+        362,
+        408
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": null,
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "AT_UNKNOWN"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+      ]
+    },
+    {
+      "config_id": "zeekr.7x.privilege.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/zeekr/7x/1generation/339327/",
+      "source_title": "ZEEKR 7X Privilege AWD (01/26 - 10/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": "10/26",
+        "hsn_tsn": "2189/AAJ",
+        "de_eur_price": 64990,
+        "electric_peak_power_kw": 475,
+        "adac_nennleistung_kw": 140,
+        "eu_mass_kg": 2535,
+        "gross_vehicle_weight_kg": 2990,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 19.9
+      },
+      "inventory": {
+        "de_eur_price": 64990,
+        "wltp_consumption_kwh_100km": 19.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        295,
+        296,
+        299,
+        302,
+        308,
+        311,
+        334,
+        335,
+        360,
+        365,
+        411
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": null,
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "AT_UNKNOWN"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+      ]
+    },
+    {
+      "config_id": "lucid.gravity.grand-touring.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+      "source_title": "Lucid Gravity Dual Motor Grand Touring AWD (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "2338/AAH",
+        "de_eur_price": 119300,
+        "electric_peak_power_kw": 617,
+        "adac_nennleistung_kw": 330,
+        "eu_mass_kg": 2684,
+        "gross_vehicle_weight_kg": 3320,
+        "battery_gross_kwh": 123,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 18.9
+      },
+      "inventory": {
+        "de_eur_price": 119300,
+        "wltp_consumption_kwh_100km": 18.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        306,
+        308,
+        311,
+        317,
+        320,
+        343,
+        344,
+        376,
+        381,
+        437
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": null,
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "AT_UNKNOWN"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339498/",
+      "source_title": "Volvo ES90 Single Motor Extended Range Plus (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "12/25",
+        "model_end": null,
+        "hsn_tsn": "9101/CDS, 9101/CGE",
+        "de_eur_price": 76590,
+        "electric_peak_power_kw": 245,
+        "adac_nennleistung_kw": 140,
+        "eu_mass_kg": 2410,
+        "gross_vehicle_weight_kg": 2900,
+        "battery_gross_kwh": 92,
+        "battery_usable_kwh": 90,
+        "wltp_consumption_kwh_100km": 15.5
+      },
+      "inventory": {
+        "de_eur_price": 76590,
+        "wltp_consumption_kwh_100km": 15.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        310,
+        312,
+        315,
+        321,
+        324,
+        346,
+        347,
+        376,
+        382,
+        383,
+        459
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339499/",
+      "source_title": "Volvo ES90 Single Motor Extended Range Ultra (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "12/25",
+        "model_end": null,
+        "hsn_tsn": "9101/CDS, 9101/CGE",
+        "de_eur_price": 83290,
+        "electric_peak_power_kw": 245,
+        "adac_nennleistung_kw": 140,
+        "eu_mass_kg": 2410,
+        "gross_vehicle_weight_kg": 2900,
+        "battery_gross_kwh": 92,
+        "battery_usable_kwh": 90,
+        "wltp_consumption_kwh_100km": 15.5
+      },
+      "inventory": {
+        "de_eur_price": 83290,
+        "wltp_consumption_kwh_100km": 15.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        412,
+        414,
+        417,
+        423,
+        426,
+        448,
+        449,
+        478,
+        484,
+        485,
+        563
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/350407/",
+      "source_title": "Volvo ES90 Twin Motor Performance Plus AWD (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "03/26",
+        "model_end": null,
+        "hsn_tsn": "9101/CDT",
+        "de_eur_price": 87090,
+        "electric_peak_power_kw": 500,
+        "adac_nennleistung_kw": 230,
+        "eu_mass_kg": 2610,
+        "gross_vehicle_weight_kg": 3070,
+        "battery_gross_kwh": 106,
+        "battery_usable_kwh": 103,
+        "wltp_consumption_kwh_100km": 16.5
+      },
+      "inventory": {
+        "de_eur_price": 87090,
+        "wltp_consumption_kwh_100km": 16.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        310,
+        312,
+        315,
+        321,
+        324,
+        348,
+        349,
+        378,
+        384,
+        385,
+        461
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/volvo/es90/1generation/339496/",
+      "source_title": "Volvo ES90 Twin Motor Ultra AWD (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "12/25",
+        "model_end": null,
+        "hsn_tsn": "9101/CDT",
+        "de_eur_price": 88290,
+        "electric_peak_power_kw": 335,
+        "adac_nennleistung_kw": 230,
+        "eu_mass_kg": 2610,
+        "gross_vehicle_weight_kg": 3070,
+        "battery_gross_kwh": 106,
+        "battery_usable_kwh": 103,
+        "wltp_consumption_kwh_100km": 16.5
+      },
+      "inventory": {
+        "de_eur_price": 88290,
+        "wltp_consumption_kwh_100km": 16.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        310,
+        312,
+        315,
+        321,
+        324,
+        348,
+        349,
+        378,
+        384,
+        385,
+        463
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volvocars.com/at/cars/es90-electric/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350932/",
+      "source_title": "VW ID. Polo (37 kWh) Life (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "09/26",
+        "model_end": null,
+        "hsn_tsn": "0603/CZJ",
+        "de_eur_price": 29195,
+        "electric_peak_power_kw": 99,
+        "adac_nennleistung_kw": 45,
+        "eu_mass_kg": 1575,
+        "gross_vehicle_weight_kg": 2020,
+        "battery_gross_kwh": 38.5,
+        "battery_usable_kwh": 37,
+        "wltp_consumption_kwh_100km": 13.6
+      },
+      "inventory": {
+        "de_eur_price": 29195,
+        "wltp_consumption_kwh_100km": 13.6,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        297,
+        299,
+        302,
+        308,
+        311,
+        332,
+        333,
+        365,
+        371,
+        372,
+        444
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+        "price_candidate_eur": 29990,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+        "technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+        "power_30_min_kw": 45,
+        "gross_vehicle_weight_kg": 2020
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "MATCH_99_KW_EXCLUDE_85_KW"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/id-polo/1generation/350933/",
+      "source_title": "VW ID. Polo (52 kWh) Life (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "06/26",
+        "model_end": null,
+        "hsn_tsn": "0603/CZI",
+        "de_eur_price": 33795,
+        "electric_peak_power_kw": 155,
+        "adac_nennleistung_kw": 45,
+        "eu_mass_kg": 1576,
+        "gross_vehicle_weight_kg": 2020,
+        "battery_gross_kwh": 55,
+        "battery_usable_kwh": 52,
+        "wltp_consumption_kwh_100km": 13.3
+      },
+      "inventory": {
+        "de_eur_price": 33795,
+        "wltp_consumption_kwh_100km": 13.3,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        297,
+        299,
+        302,
+        308,
+        311,
+        332,
+        333,
+        365,
+        371,
+        372,
+        444
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+        "price_candidate_eur": 33790,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+        "technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/life",
+        "power_30_min_kw": 45,
+        "gross_vehicle_weight_kg": 2020
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/idpolo/1generation/350934/",
+      "source_title": "VW ID. Polo (52 kWh) Style (ab 06/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "06/26",
+        "model_end": null,
+        "hsn_tsn": "0603/CZI",
+        "de_eur_price": 36995,
+        "electric_peak_power_kw": 155,
+        "adac_nennleistung_kw": 45,
+        "eu_mass_kg": 1576,
+        "gross_vehicle_weight_kg": 2020,
+        "battery_gross_kwh": 55,
+        "battery_usable_kwh": 52,
+        "wltp_consumption_kwh_100km": 13.4
+      },
+      "inventory": {
+        "de_eur_price": 36995,
+        "wltp_consumption_kwh_100km": 13.4,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        297,
+        299,
+        302,
+        308,
+        311,
+        332,
+        333,
+        365,
+        371,
+        372,
+        444
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.volkswagen.at/id-polo/id-polo/preisliste",
+        "price_candidate_eur": 37490,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS",
+        "technical_url": "https://www.volkswagen.at/id-polo/id-polo/technische-daten/style",
+        "power_30_min_kw": 45,
+        "gross_vehicle_weight_kg": 2020
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/353842/",
+      "source_title": "Fiat Grande Panda Electric (52,8 kWh) Pop (ab 11/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "11/26",
+        "model_end": null,
+        "hsn_tsn": "2525/AFF",
+        "de_eur_price": 28990,
+        "electric_peak_power_kw": 83,
+        "adac_nennleistung_kw": 53,
+        "eu_mass_kg": 1555,
+        "gross_vehicle_weight_kg": 1950,
+        "battery_gross_kwh": 54,
+        "battery_usable_kwh": 52.8,
+        "wltp_consumption_kwh_100km": 16.7
+      },
+      "inventory": {
+        "de_eur_price": 28990,
+        "wltp_consumption_kwh_100km": 16.7,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        344,
+        345,
+        373,
+        378,
+        379,
+        429
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.fiat.at/modelle/grande-panda-elektrisch",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+      "source_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Advance (ab 12/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "12/25",
+        "model_end": null,
+        "hsn_tsn": "2438/AAD, 3333/BTG",
+        "de_eur_price": 31880,
+        "electric_peak_power_kw": 110,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 1510,
+        "gross_vehicle_weight_kg": 1895,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52,
+        "wltp_consumption_kwh_100km": 14.8
+      },
+      "inventory": {
+        "de_eur_price": 31880,
+        "wltp_consumption_kwh_100km": 14.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [
+        "wltp_consumption_kwh_100km"
+      ],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        310,
+        312,
+        315,
+        321,
+        324,
+        344,
+        345,
+        378,
+        384,
+        429
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://media.renault.at/1026/article/2860",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "HOLD_WLTP_CONFLICT"
+      ]
+    },
+    {
+      "config_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/350728/",
+      "source_title": "Renault R4 E-Tech Electric 150 Comfort Range (52 kWh) Iconic \"plein sud\" (ab 04/26): Technische Daten, Bilder, Prei",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "04/26",
+        "model_end": null,
+        "hsn_tsn": "2438/AAD, 3333/BTG",
+        "de_eur_price": 36490,
+        "electric_peak_power_kw": 110,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 1537,
+        "gross_vehicle_weight_kg": 1980,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52,
+        "wltp_consumption_kwh_100km": 14.9
+      },
+      "inventory": {
+        "de_eur_price": 36490,
+        "wltp_consumption_kwh_100km": 15.6,
+        "price_date": "2026-12"
+      },
+      "conflicts": [
+        "wltp_consumption_kwh_100km"
+      ],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        310,
+        312,
+        315,
+        321,
+        324,
+        345,
+        346,
+        378,
+        384,
+        443
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://media.renault.at/1026/article/2860",
+        "price_candidate_eur": 38360,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "LAUNCH_OFFER_2026_04_15_CHECK_PERIOD"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "HOLD_WLTP_CONFLICT"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/341110/",
+      "source_title": "Nissan Micra (40 kWh) Engage (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "2228/ACV",
+        "de_eur_price": 26290,
+        "electric_peak_power_kw": 90,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 1452,
+        "gross_vehicle_weight_kg": 1860,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 40,
+        "wltp_consumption_kwh_100km": 14
+      },
+      "inventory": {
+        "de_eur_price": 26290,
+        "wltp_consumption_kwh_100km": 14,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        346,
+        347,
+        374,
+        379,
+        430
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+        "price_candidate_eur": 27990,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344063/",
+      "source_title": "Nissan Micra (40 kWh) Advance (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "2228/ACV",
+        "de_eur_price": 28290,
+        "electric_peak_power_kw": 90,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 1452,
+        "gross_vehicle_weight_kg": 1860,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 40,
+        "wltp_consumption_kwh_100km": 14
+      },
+      "inventory": {
+        "de_eur_price": 28290,
+        "wltp_consumption_kwh_100km": 14,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        346,
+        347,
+        374,
+        379,
+        435
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+        "price_candidate_eur": 30590,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/nissan/micra/k15/344064/",
+      "source_title": "Nissan Micra (52 kWh) Evolve (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "2228/ACV",
+        "de_eur_price": 33190,
+        "electric_peak_power_kw": 110,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 1527,
+        "gross_vehicle_weight_kg": 1930,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 52,
+        "wltp_consumption_kwh_100km": 14
+      },
+      "inventory": {
+        "de_eur_price": 33190,
+        "wltp_consumption_kwh_100km": 14,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        413,
+        415,
+        418,
+        424,
+        427,
+        448,
+        449,
+        476,
+        481,
+        539
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.nissan.at/fahrzeuge/neuwagen/micra.html",
+        "price_candidate_eur": 34990,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "OEM_STARTING_PRICE_CHECK_PERIOD_AND_OPTIONS"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339984/",
+      "source_title": "Suzuki e Vitara eAxle (49 kWh) Club (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "8352/AAE",
+        "de_eur_price": 29990,
+        "electric_peak_power_kw": 106,
+        "adac_nennleistung_kw": 59,
+        "eu_mass_kg": 1775,
+        "gross_vehicle_weight_kg": 2180,
+        "battery_gross_kwh": 49,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9
+      },
+      "inventory": {
+        "de_eur_price": 29990,
+        "wltp_consumption_kwh_100km": 14.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        380,
+        386,
+        443
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.suzuki.at/auto/e-vitara",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339987/",
+      "source_title": "Suzuki e Vitara eAxle (61 kWh) Comfort+ (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "8352/AAF",
+        "de_eur_price": 39490,
+        "electric_peak_power_kw": 128,
+        "adac_nennleistung_kw": 64,
+        "eu_mass_kg": 1835,
+        "gross_vehicle_weight_kg": 2250,
+        "battery_gross_kwh": 61,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1
+      },
+      "inventory": {
+        "de_eur_price": 39490,
+        "wltp_consumption_kwh_100km": 15.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        405,
+        407,
+        410,
+        416,
+        419,
+        441,
+        442,
+        474,
+        480,
+        538
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.suzuki.at/auto/e-vitara",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/suzuki/vitara/3generation/339986/",
+      "source_title": "Suzuki e Vitara eAxle (61 kWh) Comfort ALLGRIP-e (ab 01/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/26",
+        "model_end": null,
+        "hsn_tsn": "8352/AAG",
+        "de_eur_price": 40490,
+        "electric_peak_power_kw": 135,
+        "adac_nennleistung_kw": 95,
+        "eu_mass_kg": 1935,
+        "gross_vehicle_weight_kg": 2360,
+        "battery_gross_kwh": 61,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 16.6
+      },
+      "inventory": {
+        "de_eur_price": 40490,
+        "wltp_consumption_kwh_100km": 16.6,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        349,
+        350,
+        382,
+        388,
+        445
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.suzuki.at/auto/e-vitara",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339567/",
+      "source_title": "smart #5 Pro (04/25 - 08/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "04/25",
+        "model_end": "08/26",
+        "hsn_tsn": "2320/AAG",
+        "de_eur_price": 45900,
+        "electric_peak_power_kw": 250,
+        "adac_nennleistung_kw": 78,
+        "eu_mass_kg": 2200,
+        "gross_vehicle_weight_kg": 2700,
+        "battery_gross_kwh": 76,
+        "battery_usable_kwh": 74.4,
+        "wltp_consumption_kwh_100km": 18.5
+      },
+      "inventory": {
+        "de_eur_price": 45900,
+        "wltp_consumption_kwh_100km": 18.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        310,
+        312,
+        315,
+        321,
+        324,
+        349,
+        350,
+        381,
+        387,
+        388,
+        456
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": null,
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "AT_UNKNOWN"
+      },
+      "existing_identity_candidate": {
+        "config_id": "smart.5.pro.rwd.my2026.bev",
+        "de_eur_prices": [
+          51400
+        ],
+        "at_own_weight_kg_as_stored": 2125
+      },
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL",
+        "HOLD_IDENTITY_AND_PRICE_WINDOW"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339568/",
+      "source_title": "smart #5 Pro+ (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "04/25",
+        "model_end": null,
+        "hsn_tsn": "2320/AAH",
+        "de_eur_price": 51400,
+        "electric_peak_power_kw": 267,
+        "adac_nennleistung_kw": 85,
+        "eu_mass_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": 94,
+        "wltp_consumption_kwh_100km": 18.4
+      },
+      "inventory": {
+        "de_eur_price": 51400,
+        "wltp_consumption_kwh_100km": 18.4,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        348,
+        349,
+        380,
+        386,
+        387,
+        455
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "TRIM_SPECIFICATION_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352297/",
+      "source_title": "smart #5 Pro+ Black Collection (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "08/26",
+        "model_end": null,
+        "hsn_tsn": "2320/AAH",
+        "de_eur_price": 52000,
+        "electric_peak_power_kw": 267,
+        "adac_nennleistung_kw": 85,
+        "eu_mass_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": 94,
+        "wltp_consumption_kwh_100km": 18.4
+      },
+      "inventory": {
+        "de_eur_price": 52000,
+        "wltp_consumption_kwh_100km": 18.4,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        348,
+        349,
+        380,
+        386,
+        387,
+        455
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "TRIM_SPECIFICATION_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339569/",
+      "source_title": "smart #5 Premium (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "04/25",
+        "model_end": null,
+        "hsn_tsn": "2320/AAH",
+        "de_eur_price": 55900,
+        "electric_peak_power_kw": 267,
+        "adac_nennleistung_kw": 85,
+        "eu_mass_kg": 2260,
+        "gross_vehicle_weight_kg": 2760,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": 94,
+        "wltp_consumption_kwh_100km": 18.4
+      },
+      "inventory": {
+        "de_eur_price": 55900,
+        "wltp_consumption_kwh_100km": 18.4,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        413,
+        415,
+        418,
+        424,
+        427,
+        452,
+        453,
+        484,
+        490,
+        491,
+        560
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "TRIM_SPECIFICATION_ONLY"
+      },
+      "existing_identity_candidate": {
+        "config_id": "smart.5.premium.rwd.my2026.bev",
+        "de_eur_prices": [
+          55400
+        ],
+        "at_own_weight_kg_as_stored": 2185
+      },
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "HOLD_IDENTITY_AND_PRICE_WINDOW"
+      ]
+    },
+    {
+      "config_id": "smart.5.premium-awd.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/352298/",
+      "source_title": "smart #5 Premium AWD (ab 08/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "08/26",
+        "model_end": null,
+        "hsn_tsn": "2320/AAE",
+        "de_eur_price": 58400,
+        "electric_peak_power_kw": 432,
+        "adac_nennleistung_kw": 122,
+        "eu_mass_kg": 2345,
+        "gross_vehicle_weight_kg": 2845,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": 94,
+        "wltp_consumption_kwh_100km": 19.7
+      },
+      "inventory": {
+        "de_eur_price": 58400,
+        "wltp_consumption_kwh_100km": 19.7,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        348,
+        349,
+        380,
+        386,
+        387,
+        456
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "TRIM_SPECIFICATION_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "smart.5.brabus.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/5/1generation/339897/",
+      "source_title": "smart #5 Brabus AWD (ab 04/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "04/25",
+        "model_end": null,
+        "hsn_tsn": "2320/AAF",
+        "de_eur_price": 61900,
+        "electric_peak_power_kw": 475,
+        "adac_nennleistung_kw": 140,
+        "eu_mass_kg": 2378,
+        "gross_vehicle_weight_kg": 2880,
+        "battery_gross_kwh": 100,
+        "battery_usable_kwh": 94,
+        "wltp_consumption_kwh_100km": 19.9
+      },
+      "inventory": {
+        "de_eur_price": 61900,
+        "wltp_consumption_kwh_100km": 19.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        348,
+        349,
+        380,
+        386,
+        387,
+        456
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://at.smart.com/de/models/hashtag-five/specifications/",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "TRIM_SPECIFICATION_ONLY"
+      },
+      "existing_identity_candidate": {
+        "config_id": "smart.5.brabus.awd.my2026.bev",
+        "de_eur_prices": [
+          60900
+        ],
+        "at_own_weight_kg_as_stored": 2303
+      },
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "HOLD_IDENTITY_AND_PRICE_WINDOW"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-takumi.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/338189/",
+      "source_title": "Mazda 6e 258 Takumi (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "06/25",
+        "model_end": "09/26",
+        "hsn_tsn": "2480/AAA",
+        "de_eur_price": 44900,
+        "electric_peak_power_kw": 190,
+        "adac_nennleistung_kw": 60,
+        "eu_mass_kg": 2027,
+        "gross_vehicle_weight_kg": 2387,
+        "battery_gross_kwh": 68.8,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 16.6
+      },
+      "inventory": {
+        "de_eur_price": 44900,
+        "wltp_consumption_kwh_100km": 16.6,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        312,
+        314,
+        317,
+        323,
+        326,
+        349,
+        350,
+        378,
+        384,
+        450
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/4generation/338190/",
+      "source_title": "Mazda 6e 245 Long Range Takumi Plus (06/25 - 09/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "06/25",
+        "model_end": "09/26",
+        "hsn_tsn": "2480/AAA",
+        "de_eur_price": 48500,
+        "electric_peak_power_kw": 180,
+        "adac_nennleistung_kw": 60,
+        "eu_mass_kg": 2028,
+        "gross_vehicle_weight_kg": 2387,
+        "battery_gross_kwh": 80,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 16.5
+      },
+      "inventory": {
+        "de_eur_price": 48500,
+        "wltp_consumption_kwh_100km": 16.5,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        312,
+        313,
+        315,
+        318,
+        324,
+        327,
+        350,
+        351,
+        379,
+        385,
+        451
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED",
+        "ENDED_DE_MODEL_WINDOW_CHECK_HISTORICAL"
+      ]
+    },
+    {
+      "config_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mazda/6/gn/352625/",
+      "source_title": "Mazda 6e 258 Homura Plus (ab 09/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "09/26",
+        "model_end": null,
+        "hsn_tsn": "2480/AAC",
+        "de_eur_price": 49490,
+        "electric_peak_power_kw": 190,
+        "adac_nennleistung_kw": 100,
+        "eu_mass_kg": 2090,
+        "gross_vehicle_weight_kg": 2440,
+        "battery_gross_kwh": 78,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 16.1
+      },
+      "inventory": {
+        "de_eur_price": 49490,
+        "wltp_consumption_kwh_100km": 16.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        348,
+        349,
+        377,
+        383,
+        449
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.mazda.at/konfigurator/MAZDA_6e/5HB/start/?dealerid=240",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/toyota/urban-cruiser/bp/337933/",
+      "source_title": "Toyota Urban Cruiser (61 kWh) Teamplayer (ab 02/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "02/26",
+        "model_end": null,
+        "hsn_tsn": "7104/ACE",
+        "de_eur_price": 38990,
+        "electric_peak_power_kw": 128,
+        "adac_nennleistung_kw": 64,
+        "eu_mass_kg": 1839,
+        "gross_vehicle_weight_kg": 2250,
+        "battery_gross_kwh": 61,
+        "battery_usable_kwh": 60,
+        "wltp_consumption_kwh_100km": 15.1
+      },
+      "inventory": {
+        "de_eur_price": 38990,
+        "wltp_consumption_kwh_100km": 15.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        297,
+        299,
+        302,
+        308,
+        311,
+        333,
+        334,
+        366,
+        372,
+        373,
+        435
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://localform.toyota.at/pdf/pricelist/urban-cruiser.pdf#page=2",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+      "source_title": "Hyundai Inster (42 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/25",
+        "model_end": null,
+        "hsn_tsn": "8252/ALZ",
+        "de_eur_price": 26650,
+        "electric_peak_power_kw": 71,
+        "adac_nennleistung_kw": 24,
+        "eu_mass_kg": 1380,
+        "gross_vehicle_weight_kg": 1730,
+        "battery_gross_kwh": 42,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 14.3
+      },
+      "inventory": {
+        "de_eur_price": 26650,
+        "wltp_consumption_kwh_100km": 14.3,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        377,
+        383,
+        442
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+      "source_title": "Hyundai Inster (49 kWh) Trend (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/25",
+        "model_end": null,
+        "hsn_tsn": "8252/AMA",
+        "de_eur_price": 28150,
+        "electric_peak_power_kw": 85,
+        "adac_nennleistung_kw": 28,
+        "eu_mass_kg": 1410,
+        "gross_vehicle_weight_kg": 1745,
+        "battery_gross_kwh": 49,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 14.9
+      },
+      "inventory": {
+        "de_eur_price": 28150,
+        "wltp_consumption_kwh_100km": 14.9,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        377,
+        383,
+        442
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337916/",
+      "source_title": "Hyundai Inster (49 kWh) Cross (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/25",
+        "model_end": null,
+        "hsn_tsn": "8252/AMA",
+        "de_eur_price": 29850,
+        "electric_peak_power_kw": 85,
+        "adac_nennleistung_kw": 28,
+        "eu_mass_kg": 1433,
+        "gross_vehicle_weight_kg": 1790,
+        "battery_gross_kwh": 49,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1
+      },
+      "inventory": {
+        "de_eur_price": 29850,
+        "wltp_consumption_kwh_100km": 15.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        377,
+        383,
+        444
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+      "source_title": "Hyundai Inster (49 kWh) Lounge (ab 07/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "07/26",
+        "model_end": null,
+        "hsn_tsn": "8252/AMA",
+        "de_eur_price": 29850,
+        "electric_peak_power_kw": 85,
+        "adac_nennleistung_kw": 28,
+        "eu_mass_kg": 1428,
+        "gross_vehicle_weight_kg": 1745,
+        "battery_gross_kwh": 49,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1
+      },
+      "inventory": {
+        "de_eur_price": 29850,
+        "wltp_consumption_kwh_100km": 15.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        377,
+        383,
+        443
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+      "source_title": "Hyundai Inster (49 kWh) Prime (ab 01/25): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "01/25",
+        "model_end": null,
+        "hsn_tsn": "8252/AMA",
+        "de_eur_price": 30850,
+        "electric_peak_power_kw": 85,
+        "adac_nennleistung_kw": 28,
+        "eu_mass_kg": 1428,
+        "gross_vehicle_weight_kg": 1745,
+        "battery_gross_kwh": 49,
+        "battery_usable_kwh": null,
+        "wltp_consumption_kwh_100km": 15.1
+      },
+      "inventory": {
+        "de_eur_price": 30850,
+        "wltp_consumption_kwh_100km": 15.1,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        347,
+        348,
+        377,
+        383,
+        444
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://lietz.hyundai.at/media/wewjzfad/hyundai-inster-preisblatt-202601.pdf#page=1",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "opel.frontera-electric.gs.fwd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/opel/frontera/3generation/336236/",
+      "source_title": "Opel Frontera Electric GS (ab 10/24): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "10/24",
+        "model_end": null,
+        "hsn_tsn": "2525/AFD",
+        "de_eur_price": 33090,
+        "electric_peak_power_kw": 83,
+        "adac_nennleistung_kw": 53,
+        "eu_mass_kg": 1573,
+        "gross_vehicle_weight_kg": 2030,
+        "battery_gross_kwh": 44,
+        "battery_usable_kwh": 43,
+        "wltp_consumption_kwh_100km": 18.3
+      },
+      "inventory": {
+        "de_eur_price": 33090,
+        "wltp_consumption_kwh_100km": 18.3,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        309,
+        311,
+        314,
+        320,
+        323,
+        344,
+        345,
+        373,
+        379,
+        380,
+        440
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.opel.at/hub/datasheet/frontera-my26-at.html",
+        "price_candidate_eur": 34610,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MY26_GS_STANDARD_44_KWH_CHECK_BASIS"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    },
+    {
+      "config_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix3/na5/343922/",
+      "source_title": "BMW iX3 50 M Sportpaket xDrive (ab 03/26): Technische Daten, Bilder, Preise | ADAC",
+      "source_market": "DE",
+      "adac": {
+        "model_start": "03/26",
+        "model_end": null,
+        "hsn_tsn": "0005/DPL",
+        "de_eur_price": 74700,
+        "electric_peak_power_kw": 345,
+        "adac_nennleistung_kw": 170,
+        "eu_mass_kg": 2360,
+        "gross_vehicle_weight_kg": 2825,
+        "battery_gross_kwh": null,
+        "battery_usable_kwh": 108.7,
+        "wltp_consumption_kwh_100km": 16.4
+      },
+      "inventory": {
+        "de_eur_price": 74700,
+        "wltp_consumption_kwh_100km": 16.4,
+        "price_date": "2026-12"
+      },
+      "conflicts": [],
+      "adac_section": "Technische Daten / Herstellerangabe",
+      "retrieval_line_numbers": [
+        311,
+        313,
+        316,
+        322,
+        325,
+        353,
+        354,
+        382,
+        387,
+        468
+      ],
+      "source_effective_date": null,
+      "at_candidate": {
+        "market": "AT",
+        "url": "https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_iX3.pdf.asset.1793785381451.pdf#page=12",
+        "price_candidate_eur": null,
+        "price_effective_date": null,
+        "at_own_weight_kg": null,
+        "scope": "MODEL_FAMILY_LEAD_ONLY"
+      },
+      "existing_identity_candidate": null,
+      "flags": [
+        "UNRESOLVED_OBSERVATION",
+        "SOURCE_BYTES_NOT_ARCHIVED",
+        "PRICE_EFFECTIVE_DATE_UNCONFIRMED"
+      ]
+    }
+  ]
+}

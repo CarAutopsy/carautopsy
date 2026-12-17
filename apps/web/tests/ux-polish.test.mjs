@@ -219,7 +219,11 @@ test("pagination renders only for the unfiltered catalogue, deterministically", 
   const nearReady = page(data, new URL("http://127.0.0.1/?tco=near-ready"));
   assert.ok(!nearReady.includes('class="pagination'));
   assert.equal(cards(nearReady), data.counts.tco_near_ready_count);
-  assert.ok(data.counts.tco_near_ready_count > 120); // proves filtered views bypass the 120 cap
+  // Exercise the 120-card boundary independently of the changing research backlog.
+  const sample = data.rows.find(r => r.tcoNearReady);
+  assert.ok(sample);
+  const rows = Array.from({ length: 121 }, (_, i) => ({ ...sample, id: "queue-" + i }));
+  assert.equal(cards(page({ ...data, rows }, new URL("http://127.0.0.1/?tco=near-ready"))), 121);
   // page param is ignored when a narrowing filter is active
   const teslaP2 = page(data, new URL("http://127.0.0.1/?make=Tesla&page=2"));
   assert.equal(cards(teslaP2), teslaRows.length);

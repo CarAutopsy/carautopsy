@@ -110,6 +110,7 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
                 + s["maintenance_5y_eur"] + s["insurance_5y_eur"] + s["tyres_5y_eur"] + s["inspection_5y_eur"], 2))
 
     def test_near_ready_queue_one_field_away_integrity(self) -> None:
+        self.assertEqual(self.queue, builder.build_near_ready_queue(self.mat))
         rows = self.queue["entries"]
         self.assertGreater(len(rows), 0)
         catalog_fields = {f["field"] for f in builder.MISSING_FIELD_CATALOG}
@@ -133,8 +134,11 @@ class RosettaRInt010TcoSuiteTests(unittest.TestCase):
             self.assertTrue(set(row["missing_fields"]) <= catalog_fields)
             self.assertEqual(len(row["blocking_field_details"]), row["missing_count"])
             self.assertEqual([d["field"] for d in row["blocking_field_details"]], row["missing_fields"])
-            # The tier is the partial-missing tier or a ready tier for the OTHER market
-            if row["tier"] != "PARTIAL_MISSING_STATUTORY_FIELDS":
+            if row["tier"] == "BLOCKED_EVIDENCE":
+                self.assertTrue(row["readiness_blockers"])
+                self.assertEqual(row["readiness_blockers"], entry["readiness_blockers"])
+                self.assertFalse(entry["at_ready"] or entry["de_ready"] or row["other_market_ready"])
+            elif row["tier"] != "PARTIAL_MISSING_STATUTORY_FIELDS":
                 self.assertIn(row["tier"], builder.READY_TIERS)
                 self.assertTrue(entry["de_ready"] if row["market"] == "AT" else entry["at_ready"])
             self.assertEqual(row["research_priority"], "P1" if row["missing_count"] == 1 else "P2")

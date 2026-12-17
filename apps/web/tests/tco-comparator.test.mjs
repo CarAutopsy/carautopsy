@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -24,8 +24,8 @@ const scenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_
 const expandedScenarios = JSON.parse(await readFile(new URL("../../../data/inventory/ev_tco_scenarios_expanded.json", import.meta.url), "utf8")).scenarios;
 const syntheticFixture = JSON.parse(await readFile(new URL("./fixtures/synthetic_tco_scenarios.fixture.json", import.meta.url), "utf8"));
 const r5 = scenarios.find(s => s.config_id === "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev");
-const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.my2023.bev");
-const ev3 = scenarios.find(s => s.config_id === "kia.ev3.sv.air-standard-range.suv.my2027.bev");
+const de3 = scenarios.find(s => s.config_id === "tesla.model-3.highland.standard-rwd.bev");
+const leaf = scenarios.find(s => s.config_id === "nissan.leaf.gen3-2026.engage.fwd.my2026.bev");
 const id3 = scenarios.find(s => s.config_id === "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev");
 
 test("scaleTcoScenarioByMileage baseline 15000 returns exact statutory engine numbers", () => {
@@ -160,9 +160,9 @@ test("scaleTcoScenarioByMileage fails closed on missing/NaN/non-numeric cost fie
 });
 
 test("buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, ev3.config_id, id3.config_id]);
+  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, leaf.config_id, id3.config_id]);
   assert.equal(cmp.rows.length, 3);
-  assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, r5.config_id, ev3.config_id]);
+  assert.deepEqual(cmp.rows.map(r => r.config_id), [de3.config_id, r5.config_id, leaf.config_id]);
   assert.equal(cmp.summary.count, 3);
   assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
   assert.equal(cmp.summary.cheapestMonthlyEur, 195.07);
@@ -175,12 +175,12 @@ test("buildTcoComparison selects at most 3 in selection order and computes delta
   assert.equal(second.isLowestMonthly, false);
   assert.equal(second.deltaMonthlyEur, 22.49);
   assert.equal(second.delta5yEur, 1349.22);
-  assert.equal(third.deltaMonthlyEur, 22.76);
-  assert.equal(third.delta5yEur, 1365.72);
+  assert.equal(third.deltaMonthlyEur, 15.88); // Published monthly values: 210.95 - 195.07
+  assert.equal(third.delta5yEur, 953.07);
 
   // Duplicate ids are ignored; unknown ids are skipped
-  const dedup = buildTcoComparison(scenarios, [r5.config_id, r5.config_id, "does.not.exist", ev3.config_id]);
-  assert.deepEqual(dedup.rows.map(r => r.config_id), [r5.config_id, ev3.config_id]);
+  const dedup = buildTcoComparison(scenarios, [r5.config_id, r5.config_id, "does.not.exist", leaf.config_id]);
+  assert.deepEqual(dedup.rows.map(r => r.config_id), [r5.config_id, leaf.config_id]);
 
   // Empty selection
   const empty = buildTcoComparison(scenarios, []);
@@ -190,7 +190,7 @@ test("buildTcoComparison selects at most 3 in selection order and computes delta
 });
 
 test("buildTcoComparison deltas recomputed cleanly at 20000 km/yr", () => {
-  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, ev3.config_id], 20000);
+  const cmp = buildTcoComparison(scenarios, [de3.config_id, r5.config_id, leaf.config_id], 20000);
   assert.equal(cmp.annualKm, 20000);
   assert.equal(cmp.isUserAssumption, true);
   assert.equal(cmp.summary.cheapestConfigId, de3.config_id);
@@ -562,4 +562,34 @@ test("clear-selection button and tariff controls are wired in the page and clien
   assert.ok(clearBlock.includes('document.querySelectorAll(".cmp-toggle")'));
   assert.ok(clearBlock.includes("box.checked = false"));
   assert.ok(clearBlock.includes("render(); writeHash()"));
+});
+
+test("stale matrix and scenario rows cannot override live evidence holds", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "rosetta-hold-"));
+  try {
+    const dir = path.join(root, "data", "inventory");
+    await mkdir(dir, { recursive: true });
+    const readJson = async name => JSON.parse(await readFile(path.join(ROOT, "data", "inventory", name), "utf8"));
+    const inventory = await readJson("consolidated_vehicle_inventory.json");
+    const matrix = await readJson("tco_readiness_matrix.json");
+    const ids = expandedScenarios.slice(0, 2).map(s => s.config_id);
+    const find = id => inventory.configurations.find(row => row.config_id === id);
+    find(ids[0]).quarantine_notices = [{ reason: "Synthetic test hold" }];
+    find(ids[1]).identity_status = "UNRESOLVED_OBSERVATION";
+    for (const [file, value] of [
+      ["consolidated_vehicle_inventory.json", inventory],
+      ["tco_readiness_matrix.json", matrix],
+      ["ev_tco_scenarios_expanded.json", { scenarios: expandedScenarios }],
+    ]) {
+      await writeFile(path.join(dir, file), JSON.stringify(value));
+    }
+    const result = await loadInventory(root);
+    for (const id of ids) {
+      assert.equal(result.rows.find(row => row.id === id).tcoReady, false);
+      assert.ok(!result.tcoScenarios.some(s => s.config_id === id));
+    }
+    assert.ok(result.tcoScenarios.length > 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
