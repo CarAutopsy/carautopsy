@@ -1,8 +1,8 @@
-# All Missing BEV Fields — v15 (Post R-INT-082)
+# All Missing BEV Fields — v15 (Post R-INT-083)
 
-- **Generated:** 2026-12-17 (after R-INT-081 + R-INT-082)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=50`, `TCO_READY_AT=4`, `TCO_READY_DE=169`, `PARTIAL_MISSING_STATUTORY_FIELDS=896`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 228
+- **Generated:** 2026-12-17 (after R-INT-081 + R-INT-082 + R-INT-083)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=63`, `TCO_READY_AT=4`, `TCO_READY_DE=157`, `PARTIAL_MISSING_STATUTORY_FIELDS=895`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 215
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
@@ -40,23 +40,13 @@
 | Ford | Puma Gen-E | Gen-E Premium (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev` | electric_continuous_power_kw | — |
 | Ford | Puma Gen-E (BX726) | Standard | `ford.puma-gen-e-bx726.standard.fwd.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (58,3 kWh) Air | `kia.ev3.58-3-kwh-air.bev` | electric_continuous_power_kw | — |
-| Kia | EV3 | (81,4 kWh) Air | `kia.ev3.81-4-kwh-air.bev` | electric_continuous_power_kw | — |
-| Kia | EV3 | (81,4 kWh) Earth | `kia.ev3.81-4-kwh-earth.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) Earth AWD (195 kW) | `kia.ev3.81-4-kwh-awd-earth.bev` | electric_continuous_power_kw | — |
-| Kia | EV3 | (81,4 kWh) GT-Line | `kia.ev3.81-4-kwh-gt-line.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) GT-Line AWD (195 kW) | `kia.ev3.81-4-kwh-awd-gt-line.bev` | electric_continuous_power_kw | — |
-| Kia | EV6 | Air 62.9 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | Air 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | Air 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV6 | Air Plus 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV6 | Air Plus 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV6 | Earth 63.0 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | GT 84.0 kWh AWD (448 kW) | `kia.ev6.cv-pe-2025-2026.gt-84-0-kwh-awd-448-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | GT-Line 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV6 | GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV9 | 76.1 kWh RWD Air (160 kW) | `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
-| Kia | EV9 | 99.8 kWh AWD Earth (283 kW) | `kia.ev9.mv1.99-8-kwh-awd-283-kw-earth.suv.my2026.bev` | electric_continuous_power_kw | — |
-| Kia | EV9 | 99.8 kWh RWD Air (150 kW) | `kia.ev9.mv1.99-8-kwh-rwd-150-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
 | MG | MGS5 EV | Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | at_eur_price | — |
 | Mercedes-Benz | CLA 200 elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev` | at_own_weight_kg | — |
 | Mercedes-Benz | CLA 250 elektrisch (MMA, 800V) | Standard | `mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev` | at_own_weight_kg | — |
@@ -131,8 +121,6 @@
 | Ford | Explorer EV | Select Extended Range 79 kWh RWD (210 kW) | `ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev` | at_eur_price, at_own_weight_kg | — |
 | Ford | Explorer EV | Style Standard Range 52 kWh RWD (125 kW) | `ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Ford | Puma Gen-E | Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | at_eur_price, electric_continuous_power_kw | — |
-| Kia | EV3 | (58,3 kWh) Earth | `kia.ev3.58-3-kwh-earth.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
-| Kia | EV9 | 99.8 kWh AWD GT (374 kW) | `kia.ev9.mv1.99-8-kwh-awd-374-kw-gt.suv.my2026.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Megane E-Tech | Esprit Alpine E-Tech elektrisch 220 | `renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Megane E-Tech | Techno E-Tech elektrisch 220 | `renault.megane.i-e-tech-elektrisch-seit-2022.techno-e-tech-elektrisch-220.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
 | Renault | Renault 4 E-Tech | Techno E-Tech elektrisch 150 Comfort Range | `renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev` | electric_continuous_power_kw, at_own_weight_kg | — |
@@ -163,7 +151,6 @@
 | Kia | EV3 | (81,4 kWh) GT AWD (215 kW) | `kia.ev3.81-4-kwh-awd-gt.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | Kia | EV4 | Fastback 58.3 kWh FWD Earth (150 kW) | `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | Kia | EV4 | Fastback 81.4 kWh FWD Earth (150 kW) | `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
-| Kia | EV5 | 81.4 kWh AWD Air (195 kW) | `kia.ev5.ov.81-4-kwh-awd-195-kw-air.suv.my2026.bev` | electric_continuous_power_kw, gross_vehicle_weight_kg | gross_vehicle_weight_kg |
 | MG | IM5 | 100 kWh Premium | `mg.im5.100-kwh-premium.rwd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | MG | IM5 | 100 kWh Premium AWD | `mg.im5.100-kwh-premium-awd.bev` | at_eur_price, electric_continuous_power_kw, at_own_weight_kg | — |
 | MINI | Countryman Electric (U25): Countryman E / Countryman SE ALL4 | Standard | `mini.countryman-electric-u25-countryman-e-countryman-se-all4.standard.fwd-e-awd-se-all4.bev` | consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
