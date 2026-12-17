@@ -247,6 +247,9 @@ class EstimationStore:
             rec = object.__new__(EstimateRecord)
             for k, v in item.items():
                 setattr(rec, k, v)
+            rec.estimation_tier = EstimationTier(rec.estimation_tier)
+            rec.value_status = ValueStatus(rec.value_status)
+            rec.status = EstimateStatus(rec.status)
             store.history.append(rec)
         return store
 

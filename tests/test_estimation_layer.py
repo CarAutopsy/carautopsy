@@ -13,6 +13,7 @@ from estimation_layer import (
     EstimateStatus,
     EstimationStore,
     EstimationTier,
+    EvidenceClass,
     StatutoryFirewallError,
     ValueStatus,
     assert_statutory_ready,
@@ -180,11 +181,23 @@ class TestEstimationLayer(unittest.TestCase):
             estimated_at="2026-12-17T00:00:00Z",
         )
         store.add_estimate(rec)
+        store.ingest_verified(
+            config_id="synthetic.test.bev",
+            field_name="at_eur_price",
+            target_market="AT",
+            verified_value=42990,
+            observation_id="obs-synth-2",
+            evidence_class=EvidenceClass.PRIORITY_2,
+        )
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "estimates.json"
             store.save(p)
             loaded = EstimationStore.load(p)
-            self.assertEqual(len(loaded.active), 1)
+            self.assertEqual(len(loaded.active), 0)
+            self.assertEqual(len(loaded.history), 1)
+            self.assertEqual(loaded.history[0].status.value, "SUPERSEDED")
+            self.assertEqual(loaded.history[0].estimation_tier.value, "E1_CROSS_MARKET")
+            self.assertEqual(loaded.history[0].value_status.value, "ESTIMATED")
 
 
 if __name__ == "__main__":
