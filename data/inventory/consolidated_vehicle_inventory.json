@@ -354,11 +354,11 @@
       "Polestar": 1
     },
     "sqlite_table_counts": {
-      "manufacturers": 51,
-      "models": 289,
-      "configurations": 1316,
-      "spec_assertions": 4591,
-      "market_observations": 1242,
+      "manufacturers": 54,
+      "models": 301,
+      "configurations": 1353,
+      "spec_assertions": 4866,
+      "market_observations": 1279,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
