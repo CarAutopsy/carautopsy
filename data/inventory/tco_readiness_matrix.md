@@ -2,7 +2,7 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 73, 'TCO_READY_DE': 148}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT': 4, 'TCO_READY_AT_AND_DE': 87, 'TCO_READY_DE': 134}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 220, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
@@ -21,21 +21,21 @@ Total configurations evaluated: **1316**
 | `xpeng.p7-plus.oct-2026.rwd-long-range.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
 | `audi.a6.avant-e-tron-performance.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-150-kw-204-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `audi.q4-e-tron.elektro-210-kw-286-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
-| `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw | — |
+| `audi.q4-e-tron.elektro-250-kw-340-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `audi.q6-e-tron.elektro-185-kw-252-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `audi.q6-e-tron.elektro-225-kw-306-ps-automatik-heckantrieb.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `audi.q6-e-tron.elektro-315-kw-428-ps-automatik-quattro.allrad-quattro.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
 | `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
 | `bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
-| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_DE` | False | True | at_own_weight_kg | — |
+| `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-2.standard.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-3.ev-design.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
