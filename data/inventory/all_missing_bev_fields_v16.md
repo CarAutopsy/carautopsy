@@ -1,0 +1,51 @@
+# All Missing BEV Fields — v16 (Post R-INT-100)
+
+- **Generated:** 2026-12-17 (from  after R-INT-100)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=235`, `TCO_READY_AT=4`, `TCO_READY_DE=20`, `PARTIAL_MISSING_STATUTORY_FIELDS=860`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 43
+
+| Make | Model | Variant | `config_id` | Missing AT | Missing DE |
+|---|---|---|---|---|---|
+| Ford | Puma Gen-E | Gen-E Sound Edition (DE 43 kWh) | `ford.puma-gen-e.facelift-2024.gen-e-sound-edition-de-43-kwh.fwd.my2026.bev` | at_eur_price | — |
+| Kia | EV3 | (81,4 kWh) GT AWD (215 kW) | `kia.ev3.81-4-kwh-awd-gt.bev` | at_eur_price | — |
+| Kia | EV4 | Fastback 58.3 kWh FWD Earth (150 kW) | `kia.ev4.fb.58-3-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price | — |
+| Kia | EV4 | Fastback 81.4 kWh FWD Earth (150 kW) | `kia.ev4.fb.81-4-kwh-fwd-150-kw-earth.sedan.my2026.bev` | at_eur_price | — |
+| Lotus | Emeya 600 / Emeya 900 (MY2025-2026) | Emeya 600 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev` | at_eur_price | — |
+| MG | IM5 | 100 kWh Premium | `mg.im5.100-kwh-premium.rwd.bev` | at_eur_price | — |
+| MG | IM5 | 100 kWh Premium AWD | `mg.im5.100-kwh-premium-awd.bev` | at_eur_price | — |
+| OMODA | 5 EV | Exclusive 61 kWh | `omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev` | at_eur_price | — |
+| Tesla | Model 3 | Standard Range RWD | `tesla.model-3.highland.standard-rwd.bev` | — | de_eur_price |
+| Tesla | Model 3 | Standard Range RWD | `tesla.model-3.standard-rwd.bev` | — | de_eur_price |
+| Tesla | Model Y | Long Range RWD (Maximum Range) | `tesla.model-y.juniper.long-range-rwd.bev` | — | de_eur_price |
+| XPeng | G6 | AWD Performance | `xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev` | at_eur_price | — |
+| XPeng | G6 | RWD Long Range | `xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev` | at_eur_price | — |
+| XPeng | G9 | AWD Performance | `xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev` | at_eur_price | — |
+| XPeng | G9 | RWD Long Range | `xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev` | at_eur_price | — |
+| XPeng | G9L | Standard | `xpeng.g9l.standard.rwd.my2026.bev` | — | de_eur_price |
+| XPeng | L03 | Long Range | `xpeng.l03.d03v.long-range.rwd.my2026.bev` | at_eur_price | — |
+| XPeng | L03 | Performance | `xpeng.l03.d03v.performance.awd.my2026.bev` | at_eur_price | — |
+| XPeng | L03 | Performance Ultra | `xpeng.l03.d03v.performance-ultra.awd.my2026.bev` | at_eur_price | — |
+| Lotus | Emeya 600 / Emeya 900 (MY2025-2026) | Emeya 900 AWD | `lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev` | at_eur_price | de_eur_price |
+| Rolls-Royce | Spectre Black Badge (RR25, ab 11/26) | Standard | `rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev` | at_eur_price | de_eur_price |
+| Lotus | Eletre 900 (MY2025-2026) | Standard | `lotus.eletre-900-my2025-2026.standard.awd.bev` | at_eur_price, consumption_kwh_100km | consumption_kwh_100km |
+| XPeng | G9L | AWD Performance Ultra (6-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev` | at_eur_price, consumption_kwh_100km | consumption_kwh_100km |
+| XPeng | G9L | AWD Performance Ultra (7-seater) | `xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev` | at_eur_price, consumption_kwh_100km | consumption_kwh_100km |
+| XPeng | G9L | Long Range 2WD 7-seat Ultra | `xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev` | consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Alpine | A290 (GT / GT Performance / GTS) | Standard | `alpine.a290-gt-gt-performance-gts.standard.fwd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Forthing | 5er | 5 BEV (200 kW / 75 kWh LFP) | `forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw | consumption_kwh_100km |
+| KGM | Torres EVX | 73.4 kWh FWD | `kgm.torres-evx.73-4-kwh-fwd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Renault | Renault 5 E-Tech | Standard | `renault.r5.standard.fwd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Rolls-Royce | Spectre Series II (RR25, ab 11/26) | Standard | `rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Skoda | Elroq 50 (52 kWh net, 125 kW max / 70 kW 30-min, MY2026) | Standard | `skoda.elroq-50-52-kwh-net-125-kw-max-70-kw-30-min-my2026.standard.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Skoda | Elroq 85 (77 kWh net, 210 kW max / 89 kW 30-min, MY2026) | Standard | `skoda.elroq-85-77-kwh-net-210-kw-max-89-kw-30-min-my2026.standard.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Tesla | Model 3 | Long Range AWD | `tesla.model-3.highland.long-range-awd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Tesla | Model 3 | Performance | `tesla.model-3.highland.performance.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Tesla | Model 3 | Standard Range RWD | `tesla.model-3.highland.standard-rwd.my2026.bev` | at_eur_price, consumption_kwh_100km | de_eur_price, consumption_kwh_100km |
+| Dongfeng | Box | E3 42.3 kWh Premium Edition | `dongfeng.box.e3-42-3-kwh-premium-edition.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw | de_eur_price, consumption_kwh_100km |
+| Rimac | Nevera & Nevera R | Nevera (150 units) | `rimac.nevera-nevera-r.nevera-150-units.bev` | at_eur_price, electric_continuous_power_kw, gross_vehicle_weight_kg | de_eur_price, gross_vehicle_weight_kg |
+| Peugeot | 208 / E-208 | E- Elektromotor 156 PS (115 kW, 51 kWh net / 54 kWh gross, BEV) [plus Turbo 100 ICE AT price baseline] | `peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg | de_eur_price, consumption_kwh_100km |
+| XPeng | G9L | RWD Long Range Ultra (7-seater) | `xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev` | consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | consumption_kwh_100km, gross_vehicle_weight_kg |
+| Polestar | Coupé | live page, undated | `polestar.coup.live-page-undated.bev` | at_eur_price, consumption_kwh_100km, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, consumption_kwh_100km, gross_vehicle_weight_kg |
+| Skoda | RS | live page, undated | `skoda.rs.live-page-undated.bev` | at_eur_price, consumption_kwh_100km, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, consumption_kwh_100km, gross_vehicle_weight_kg |
+| Rimac | Nevera & Nevera R | Nevera R | `rimac.nevera-nevera-r.nevera-r.bev` | at_eur_price, consumption_kwh_100km, electric_continuous_power_kw, at_own_weight_kg, gross_vehicle_weight_kg | de_eur_price, consumption_kwh_100km, gross_vehicle_weight_kg |
