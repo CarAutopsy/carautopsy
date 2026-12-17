@@ -1,0 +1,165 @@
+{
+  "batch_id": "v15-wave3-batch10-audi-bmw-vw",
+  "generated_at": "2026-12-17T06:51:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v15.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 150 kW (204 PS) Automatik Heckantrieb",
+      "fields": {
+        "electric_continuous_power_kw": 70
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz-facelift/350888/",
+      "audit_note": "ADAC Q4 e-tron 150 kW (ab 07/26 & 02/25-04/26): Nennleistung 70 kW."
+    },
+    {
+      "make": "audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 210 kW (286 PS) Automatik Heckantrieb",
+      "fields": {
+        "electric_continuous_power_kw": 77
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz/329772/",
+      "audit_note": "ADAC Q4 45 e-tron 210 kW (329772 is quattro; verify RWD APP550 Nennleistung 89 kW vs 77 kW during Antigravity live audit)."
+    },
+    {
+      "make": "audi",
+      "model": "Q4 e-tron",
+      "variant": "Elektro 250 kW (340 PS) Automatik quattro",
+      "fields": {
+        "electric_continuous_power_kw": 77
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q4-e-tron/fz/353317/",
+      "audit_note": "ADAC Q4 55 e-tron advanced quattro 250 kW: Nennleistung 77 kW."
+    },
+    {
+      "make": "audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 185 kW (252 PS) Automatik Heckantrieb",
+      "fields": {
+        "electric_continuous_power_kw": 100
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/336779/",
+      "audit_note": "ADAC Q6 e-tron 185 kW RWD (ab 08/24): Nennleistung 100 kW."
+    },
+    {
+      "make": "audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 225 kW (306 PS) Automatik Heckantrieb",
+      "fields": {
+        "electric_continuous_power_kw": 120
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/335645/",
+      "audit_note": "ADAC Q6 e-tron performance 225 kW RWD (ab 08/24): Nennleistung 120 kW."
+    },
+    {
+      "make": "audi",
+      "model": "Q6 e-tron",
+      "variant": "Elektro 315 kW (428 PS) Automatik quattro",
+      "fields": {
+        "electric_continuous_power_kw": 120
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/audi/q6-e-tron/gf/348215/",
+      "audit_note": "ADAC Q6 e-tron quattro 315 kW AWD (ab 12/25): Nennleistung 120 kW."
+    },
+    {
+      "make": "bmw",
+      "model": "i5",
+      "variant": "eDrive40 250 kW (340 PS) AT",
+      "fields": {
+        "electric_continuous_power_kw": 105
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328670/",
+      "audit_note": "ADAC BMW i5 eDrive40 (ab 10/23): Nennleistung 105 kW."
+    },
+    {
+      "make": "bmw",
+      "model": "i5",
+      "variant": "M60 xDrive 442 kW (601 PS) AT",
+      "fields": {
+        "electric_continuous_power_kw": 127
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i5/g60-g61/328671/",
+      "audit_note": "ADAC BMW i5 M60 xDrive (ab 10/23): Nennleistung 127 kW."
+    },
+    {
+      "make": "bmw",
+      "model": "iX1",
+      "variant": "eDrive20",
+      "fields": {
+        "at_own_weight_kg": 1865,
+        "gross_vehicle_weight_kg": 2435,
+        "electric_continuous_power_kw": 68
+      },
+      "raw_eu_curb_weight_kg": 1940,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix1/u11/348796/",
+      "audit_note": "ADAC BMW iX1 eDrive20 (ab 03/26): EU 1,940 kg -> 1,865 kg AT own weight; GVW 2,435 kg; Nennleistung 68 kW."
+    },
+    {
+      "make": "bmw",
+      "model": "iX1",
+      "variant": "xDrive30",
+      "fields": {
+        "at_own_weight_kg": 2010,
+        "gross_vehicle_weight_kg": 2580
+      },
+      "raw_eu_curb_weight_kg": 2085,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/ix1/u11/348800/",
+      "audit_note": "ADAC BMW iX1 xDrive30 (ab 03/26): EU 2,085 kg -> 2,010 kg AT own weight; GVW 2,580 kg."
+    },
+    {
+      "make": "volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro 79 kWh KR (210 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 89,
+        "at_own_weight_kg": 2446
+      },
+      "raw_eu_curb_weight_kg": 2521,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350814/",
+      "audit_note": "ADAC ID. Buzz kurz Pro (ab 06/26, 210 kW): Nennleistung 89 kW; EU 2,521 kg -> 2,446 kg AT own weight."
+    },
+    {
+      "make": "volkswagen",
+      "model": "ID.Buzz",
+      "variant": "Pro LR 86 kWh (210 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 89,
+        "at_own_weight_kg": 2577
+      },
+      "raw_eu_curb_weight_kg": 2652,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/350816/",
+      "audit_note": "ADAC ID. Buzz lang Pro (ab 06/26, 210 kW): Nennleistung 89 kW; EU 2,652 kg -> 2,577 kg AT own weight."
+    },
+    {
+      "make": "volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION KR (250 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 77,
+        "at_own_weight_kg": 2595
+      },
+      "raw_eu_curb_weight_kg": 2670,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/352111/",
+      "audit_note": "ADAC ID. Buzz kurz 4MOTION 250 kW (ab 08/26): Nennleistung 77 kW; EU 2,670 kg -> 2,595 kg AT own weight."
+    },
+    {
+      "make": "volkswagen",
+      "model": "ID.Buzz",
+      "variant": "GTX 4MOTION LR (250 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 90,
+        "at_own_weight_kg": 2705
+      },
+      "raw_eu_curb_weight_kg": 2780,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw-nutzfahrzeuge/id-buzz/1generation/336773/",
+      "audit_note": "ADAC ID. Buzz lang GTX 4MOTION 250 kW: Nennleistung 90 kW; EU 2,780 kg -> 2,705 kg AT own weight."
+    }
+  ]
+}
