@@ -1,31 +1,11 @@
-# All Missing BEV Fields — v15 (Post R-INT-089)
+# All Missing BEV Fields — v15 (Post R-INT-090)
 
-- **Generated:** 2026-12-17 (after R-INT-081..089)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=146`, `TCO_READY_AT=0`, `TCO_READY_DE=79`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 132
+- **Generated:** 2026-12-17 (after R-INT-081..090)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=166`, `TCO_READY_AT=0`, `TCO_READY_DE=59`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 112
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
-| Audi | Q4 e-tron | Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
-| BYD | Dolphin Surf | Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | at_eur_price | — |
-| Citroen | C3 / e-C3 | ë- Standard Range You | `citroen.c3.standard-range-you.bev` | at_own_weight_kg | — |
-| Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
-| Kia | EV3 | (58,3 kWh) Air | `kia.ev3.58-3-kwh-air.bev` | electric_continuous_power_kw | — |
-| Kia | EV3 | (81,4 kWh) Earth AWD (195 kW) | `kia.ev3.81-4-kwh-awd-earth.bev` | electric_continuous_power_kw | — |
-| Kia | EV3 | (81,4 kWh) GT-Line AWD (195 kW) | `kia.ev3.81-4-kwh-awd-gt-line.bev` | electric_continuous_power_kw | — |
-| Kia | EV6 | Air Plus 84.0 kWh AWD (239 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | Air Plus 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.air-plus-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | Earth 63.0 kWh RWD (125 kW) | `kia.ev6.cv-pe-2025-2026.earth-63-0-kwh-rwd-125-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV6 | GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
-| Kia | EV9 | 76.1 kWh RWD Air (160 kW) | `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
-| MG | MGS5 EV | Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | at_eur_price | — |
-| Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.my2024.bev` | electric_continuous_power_kw | — |
-| Volkswagen | ID.3 | ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | at_eur_price | — |
-| Volkswagen | ID.3 | Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | at_eur_price | — |
-| Volkswagen | ID.4 | ID.4 Pro Performance (77 kWh) Max | `volkswagen.id-4.id-4-pro-performance-77-kwh-max.bev` | at_eur_price | — |
-| Volkswagen | Polo | ID. Life 155 kW (211 PS) 52 kWh | `volkswagen.polo.id-life-155-kw-211-ps-52-kwh.bev` | at_own_weight_kg | — |
-| Volkswagen | Polo | ID. Life 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-life-85-kw-115-ps-37-kwh.bev` | at_own_weight_kg | — |
-| Volkswagen | Polo | ID. Trend 85 kW (115 PS) 37 kWh | `volkswagen.polo.id-trend-85-kw-115-ps-37-kwh.bev` | at_own_weight_kg | — |
 | Audi | e-tron GT | Elektro 370 kW (503 PS) Automatik quattro | `audi.e-tron-gt.elektro-370-kw-503-ps-automatik-quattro.allrad-quattro.bev` | at_eur_price, electric_continuous_power_kw | — |
 | BMW | i7 | 50 xDrive 335 kW (455 PS) AT | `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | at_eur_price, electric_continuous_power_kw | — |
 | BMW | i7 | 60 xDrive 400 kW (544 PS) AT | `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | at_eur_price, electric_continuous_power_kw | — |
