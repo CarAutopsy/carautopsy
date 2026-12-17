@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "status": "HELD",
+      "detail": "XPENG G9L WLTP conflict 22.5 vs 21.1; held pending FreeBUF evidence"
+    },
+    {
+      "id": "F-02",
+      "status": "HELD",
+      "detail": "smart.5.pro AT gross offers conflict; SMART_5_PRO_DE_PRICE_CONFLICT hold retained"
+    },
+    {
+      "id": "F-03",
+      "status": "CLASSIFIED",
+      "detail": "50 undated ready price selections; pending date-policy determination"
+    },
+    {
+      "id": "F-04",
+      "status": "RESOLVED",
+      "detail": "Austria (AT) market label normalized to AT"
+    },
+    {
+      "id": "F-05",
+      "status": "NOTED",
+      "detail": "Main summary 1305 vs 1316; main not modified"
+    },
+    {
+      "id": "F-06",
+      "status": "COMPLETED",
+      "detail": "Local CI: ledger_admission PASS, validate_catalog PASS, compileall PASS"
+    },
+    {
+      "id": "F-07",
+      "status": "PENDING_EXTERNAL",
+      "detail": "Source bytes not archived; FreeBUF manifest only"
+    },
+    {
+      "id": "F-08",
+      "status": "RESOLVED",
+      "detail": "4 XPENG AT offers citing DE-dated sources quarantined"
+    },
+    {
+      "id": "F-09",
+      "status": "COMPLETED",
+      "detail": "35 notice differences imported and classified"
+    },
+    {
+      "id": "F-10",
+      "status": "COMPLETED",
+      "detail": "Offline registers integrated and preserved"
+    },
+    {
+      "id": "F-11",
+      "status": "PRE_EXISTING",
+      "detail": "Readiness floor tests remain pre-existing failures"
+    }
+  ]
+}

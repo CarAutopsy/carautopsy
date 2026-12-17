@@ -7387,7 +7387,6 @@
       "de_ready": false,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
         "supported_powertrain"
       ],
       "missing_de_fields": [

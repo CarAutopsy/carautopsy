@@ -359,7 +359,7 @@
       "configurations": 1353,
       "spec_assertions": 4866,
       "market_observations": 1307,
-      "quarantine_notices": 708,
+      "quarantine_notices": 712,
       "conflicts": 73,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -28111,7 +28111,7 @@
       "conflicts": [],
       "market_observations": [
         {
-          "market": "Austria (AT)",
+          "market": "AT",
           "price_value": 17400.0,
           "currency": "EUR",
           "price_basis": "observed_gross",
@@ -112898,6 +112898,10 @@
         {
           "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
           "reason": "G6 DC 451 kW merged Long+Perf confirmed"
+        },
+        {
+          "source_id": "NEXUS-301:DE-DATED-AT-OFFER",
+          "reason": "AT gross offer cites DE-dated NEXUS source; Austrian price unverified"
         }
       ],
       "evidence_flags": [
@@ -113105,6 +113109,10 @@
         {
           "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
           "reason": "G6 DC 451 kW merged Long+Perf confirmed"
+        },
+        {
+          "source_id": "NEXUS-301:DE-DATED-AT-OFFER",
+          "reason": "AT gross offer cites DE-dated NEXUS source; Austrian price unverified"
         }
       ],
       "evidence_flags": [
@@ -113632,6 +113640,10 @@
         {
           "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
           "reason": "G9 DC 525 kW merged Long+Perf confirmed"
+        },
+        {
+          "source_id": "NEXUS-301:DE-DATED-AT-OFFER",
+          "reason": "AT gross offer cites DE-dated NEXUS source; Austrian price unverified"
         }
       ],
       "evidence_flags": [
@@ -113947,6 +113959,10 @@
         {
           "source_id": "CARAUTOPSY-PR323:b004a-dc-charging",
           "reason": "G9 DC 525 kW merged Long+Perf confirmed"
+        },
+        {
+          "source_id": "NEXUS-301:DE-DATED-AT-OFFER",
+          "reason": "AT gross offer cites DE-dated NEXUS source; Austrian price unverified"
         }
       ],
       "evidence_flags": [

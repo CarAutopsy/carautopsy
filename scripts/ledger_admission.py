@@ -41,7 +41,10 @@ def positive(n):
 
 
 def key(value):
-    return re.sub(r"[\W_]", "", str(value or "").casefold())
+    # Preserve semantic "plus" distinctions (e.g. Pro+ vs Pro) while
+    # treating cosmetic punctuation as equivalent (Pro+ == Pro Plus).
+    text = str(value or "").replace("+", " plus ").casefold()
+    return re.sub(r"[\W_]", "", text)
 
 
 def indexed(doc):
