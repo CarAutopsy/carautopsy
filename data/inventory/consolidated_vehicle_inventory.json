@@ -354,8 +354,8 @@
       "manufacturers": 51,
       "models": 289,
       "configurations": 1316,
-      "spec_assertions": 4473,
-      "market_observations": 1207,
+      "spec_assertions": 4502,
+      "market_observations": 1214,
       "quarantine_notices": 673,
       "conflicts": 73,
       "family_gaps": 1,
@@ -9854,7 +9854,7 @@
       "drivetrain": "Allrad (xDrive)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 172.0,
         "electric_peak_power_kw": 335.0,
         "system_power_kw": 335.0,
         "combustion_power_kw": null,
@@ -9874,7 +9874,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
-        "wltp_consumption_kwh_100km": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "wltp_consumption_kwh_100km": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -9900,6 +9901,12 @@
           "value": 18.1,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 172.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -9918,12 +9925,28 @@
           "source_ids": [
             "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 119950.8,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350831/",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "ADAC exact trim BMW i7 50 Design Pure Excellence xDrive (ab 07/26): Nennleistung 172 kW (Leistung maximal/Systemleistung 335 kW / 455 PS; E-Motoren 190 kW VA + 230 kW HA), Grundpreis DE 121,400 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 50 xDrive (Modellcode 61HY) Listenpreis EUR 119,950.80 inkl. 20% MwSt. und NoVA (exkl. EUR 99,959.00; NoVA 0%, Bonus/Malus 0% - ZEV, no promo bonuses). Decimal brutto stored per repo convention (cf. bmw.ix3-40 63,399.6).",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-455-xdrive",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -9932,7 +9955,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -9954,7 +9978,7 @@
       "drivetrain": "Allrad (xDrive)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 172.0,
         "electric_peak_power_kw": 400.0,
         "system_power_kw": 400.0,
         "combustion_power_kw": null,
@@ -9974,7 +9998,8 @@
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
         "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
-        "wltp_consumption_kwh_100km": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "wltp_consumption_kwh_100km": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -10000,6 +10025,12 @@
           "value": 18.5,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 172.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -10018,12 +10049,28 @@
           "source_ids": [
             "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 138950.4,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/350832/",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "ADAC exact trim BMW i7 60 Design Pure Excellence xDrive (ab 07/26): Nennleistung 172 kW (Leistung maximal/Systemleistung 400 kW / 544 PS; same 190 kW VA + 230 kW HA eDrive hardware as i7 50, identical Nennleistung per ADAC), Grundpreis DE 140,100 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 60 xDrive (Modellcode 71HY) Listenpreis EUR 138,950.40 inkl. 20% MwSt. und NoVA (exkl. EUR 115,792.00; NoVA 0%, Bonus/Malus 0%).",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-544-xdrive",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -10032,7 +10079,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -10054,7 +10102,7 @@
       "drivetrain": "Allrad (xDrive)",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 193.0,
         "electric_peak_power_kw": 500.0,
         "system_power_kw": 500.0,
         "combustion_power_kw": null,
@@ -10073,7 +10121,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
         "system_power_kw": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
-        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive"
+        "wltp_range_km": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -10093,6 +10142,12 @@
           "value": 686.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 193.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -10111,12 +10166,28 @@
           "source_ids": [
             "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 174950.4,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/i7/g70-facelift/351356/",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "ADAC exact trim BMW i7 M70 BMW Individual Premiere Collection xDrive (ab 07/26): Nennleistung 193 kW (Leistung maximal/Systemleistung 500 kW / 680 PS; 190 kW VA + 360 kW HA), Grundpreis DE 195,700 = existing row. AT price: BMW Österreich Preisliste 7er Limousine, NOVEMBER 2026 / Preisstand 11/2026 (https://www.bmw.at/content/dam/bmw/marketAT/bmw_at/topics/pricelists-brochures/pricelists/BMW_7er_Limousine.pdf): i7 M70 xDrive (Modellcode 81HY) Listenpreis EUR 174,950.40 inkl. 20% MwSt. und NoVA (exkl. EUR 145,792.00; NoVA 0%, Bonus/Malus 0%).",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "atlas:motor_atlas_mistral_b014_20261204.json:i7-at-bev-680-m70-xdrive",
         "R-INT-074:BMW_AUDI_VERIFIED_WEIGHTS",
-        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -10125,7 +10196,8 @@
       "evidence_flags": [
         "NOT_INDEPENDENTLY_AUDITABLE",
         "ROSETTA_R_INT_074",
-        "ROSETTA_R_INT_081"
+        "ROSETTA_R_INT_081",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -11207,7 +11279,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -11219,7 +11291,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1583.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2068.0
       },
@@ -11227,7 +11299,9 @@
         "electric_peak_power_kw": "NEXUS-333:byd.dolphin.comfort",
         "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.comfort",
         "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
-        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -11271,6 +11345,18 @@
           "value": 15.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1583.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -11307,7 +11393,8 @@
       "provenance": [
         "NEXUS-333:byd.dolphin.comfort",
         "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -11323,11 +11410,12 @@
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -11345,7 +11433,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 65.0,
         "electric_peak_power_kw": 150.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -11357,7 +11445,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1583.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2068.0
       },
@@ -11365,7 +11453,9 @@
         "electric_peak_power_kw": "NEXUS-333:byd.dolphin.design",
         "battery_unspecified_kwh": "NEXUS-333:byd.dolphin.design",
         "gross_vehicle_weight_kg": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
-        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        "wltp_consumption_kwh_100km": "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -11397,6 +11487,18 @@
           "value": 15.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-029:BYD_AT_DOLPHIN_FOLDER"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 65.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1583.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -11433,7 +11535,8 @@
       "provenance": [
         "NEXUS-333:byd.dolphin.design",
         "R-INT-029:BYD_AT_DOLPHIN_FOLDER",
-        "R-INT-063:PEUGEOT_BYD_AT_PRICES"
+        "R-INT-063:PEUGEOT_BYD_AT_PRICES",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -11449,11 +11552,12 @@
         "PUBLIC_ONLY_UNVERIFIED",
         "QWEN_333_BYD_BASELINE",
         "ROSETTA_R_INT_029",
-        "ROSETTA_R_INT_063"
+        "ROSETTA_R_INT_063",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -22845,7 +22949,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 35.0,
         "electric_peak_power_kw": 60.0,
         "system_power_kw": 60.0,
         "combustion_power_kw": null,
@@ -22857,7 +22961,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 245.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1212.0,
         "curb_weight_kg": 1287.0,
         "gross_vehicle_weight_kg": 1590.0
       },
@@ -22868,7 +22972,9 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
         "wltp_range_km": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -22954,6 +23060,18 @@
           "value": 1590.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 35.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1212.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [
@@ -23023,7 +23141,8 @@
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-expression-electric-80",
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-expression-electric-80",
         "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
-        "R-INT-060:DE_AT_ONLY_SWEEP"
+        "R-INT-060:DE_AT_ONLY_SWEEP",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -23031,7 +23150,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_049",
-        "ROSETTA_R_INT_060"
+        "ROSETTA_R_INT_060",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -23053,7 +23173,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 35.0,
         "electric_peak_power_kw": 60.0,
         "system_power_kw": 60.0,
         "combustion_power_kw": null,
@@ -23065,7 +23185,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 250.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1212.0,
         "curb_weight_kg": 1287.0,
         "gross_vehicle_weight_kg": 1590.0
       },
@@ -23076,7 +23196,9 @@
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
         "wltp_range_km": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
         "curb_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -23162,6 +23284,18 @@
           "value": 1590.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-journey-electric-80"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 35.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1212.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -23223,7 +23357,8 @@
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-at-journey-electric-80",
         "atlas:motor_atlas_mistral_b002_20261203.json:spring-de-journey-electric-80",
         "R-INT-049:DACIA_AT_DE_SPRING_2025_2026",
-        "R-INT-060:DE_AT_ONLY_SWEEP"
+        "R-INT-060:DE_AT_ONLY_SWEEP",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -23231,7 +23366,8 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_049",
-        "ROSETTA_R_INT_060"
+        "ROSETTA_R_INT_060",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -29054,7 +29190,7 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 89.0,
         "electric_peak_power_kw": 210.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -29066,7 +29202,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 602.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2015.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2675.0
       },
@@ -29075,7 +29211,9 @@
         "battery_usable_kwh": "NEXUS-334:ford.explorer.at.77rwd",
         "wltp_consumption_kwh_100km": "NEXUS-334:ford.explorer.at.77rwd",
         "wltp_range_km": "NEXUS-334:ford.explorer.at.77rwd",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -29119,6 +29257,18 @@
           "value": 2675.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 89.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2015.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -29156,7 +29306,8 @@
       "provenance": [
         "NEXUS-334:ford.explorer.at.77rwd",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-069:FORD_AT_DE_MASTER"
+        "R-INT-069:FORD_AT_DE_MASTER",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29172,11 +29323,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_FORD_AT_PDF",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_069"
+        "ROSETTA_R_INT_069",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -29194,7 +29346,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 119.0,
         "electric_peak_power_kw": 250.0,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -29206,7 +29358,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2092.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2740.0
       },
@@ -29214,7 +29366,9 @@
         "electric_peak_power_kw": "NEXUS-334:ford.explorer.at.79awd",
         "battery_usable_kwh": "NEXUS-334:ford.explorer.at.79awd",
         "wltp_consumption_kwh_100km": "NEXUS-334:ford.explorer.at.79awd",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -29252,6 +29406,18 @@
           "value": 2740.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 119.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2092.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -29289,7 +29455,8 @@
       "provenance": [
         "NEXUS-334:ford.explorer.at.79awd",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29305,11 +29472,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "GEMINI_334_FORD_AT_PDF",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -29339,7 +29507,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2133.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2740.0
       },
@@ -29347,7 +29515,8 @@
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -29403,6 +29572,12 @@
           "value": 2740.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2133.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -29421,12 +29596,28 @@
           "source_ids": [
             "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 55500.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Premium Dual-Elektromotor mit Extended Range 77 kWh AWD 250 kW Brutto-Listenpreis EUR 55,500 inkl. NoVA (0%) und 20% USt, keine Bonus/Aktionen. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' (https://www.ford.at/content/dam/guxeu/at/de_at/documents/technical-data/Technische_Daten_Ford_Explorer_MY26.75_zur_Preisliste_vom_10.3.2026_s.pdf) EG-Leergewicht 2,208 kg -> 2,133 kg (2208-75); EG-Leergewicht includes 75 kg driver per Ford footnote. Corroboration: ADAC exact trim 'Extended Range (77 kWh) Premium AWD (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348697/) Leergewicht (EU) 2,209 kg (MY26.75 build, 1 kg delta vs MY27.75); ADAC AWD page lists Nennleistung 89 kW (rear motor only) while AT/DE Preisliste footnotes fix the combined 30-min at 119 kW (already in row).",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29452,11 +29643,12 @@
         "MY27_75_EDITION",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -29486,7 +29678,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2056.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2675.0
       },
@@ -29494,7 +29686,8 @@
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -29550,6 +29743,12 @@
           "value": 2675.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2056.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -29568,12 +29767,28 @@
           "source_ids": [
             "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51800.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Premium Elektromotor mit Extended Range 79 kWh RWD 210 kW Brutto-Listenpreis EUR 51,800 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,131 kg -> 2,056 kg (2131-75). Corroboration: ADAC exact trim 'Extended Range (79 kWh) Premium (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348695/) Leergewicht (EU) 2,132 kg (MY26.75 build, 1 kg delta vs MY27.75); Nennleistung 89 kW @210 kW consistent with row.",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29599,11 +29814,12 @@
         "MY27_75_EDITION",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -29810,7 +30026,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2092.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2740.0
       },
@@ -29818,7 +30034,8 @@
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -29874,6 +30091,12 @@
           "value": 2740.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2092.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -29892,12 +30115,28 @@
           "source_ids": [
             "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 52800.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Select Dual-Elektromotor mit Extended Range 77 kWh AWD 250 kW Brutto-Listenpreis EUR 52,800 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,167 kg -> 2,092 kg (2167-75). Exact match: ADAC exact trim 'Extended Range (77 kWh) Select AWD (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348696/) Leergewicht (EU) 2,167 kg. AT MY27.75 lineup check: AT Style=SR only, Select=ER only (49,100 RWD / 52,800 AWD), Premium=SR+ER (47,900/51,800/55,500); the four MY27.75 ER EG-Leergewicht values {2,090 / 2,131 / 2,167 / 2,208} map 1:1 to Select RWD / Premium RWD / Select AWD / Premium AWD.",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -29923,11 +30162,12 @@
         "MY27_75_EDITION",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -29957,7 +30197,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2015.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2675.0
       },
@@ -29965,7 +30205,8 @@
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -30021,6 +30262,12 @@
           "value": 2675.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 2015.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -30039,12 +30286,28 @@
           "source_ids": [
             "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 49100.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.ford.at/content/dam/guxeu/at/de_at/documents/price-list/cars/PL_AT_Ford_Explorer_s.pdf",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+          "note": "AT price: Ford Österreich Preisliste 'AT20261120FordExplorer', gültig ab 20.11.2026 (Modelljahr 2027.75): Select Elektromotor mit Extended Range 79 kWh RWD 210 kW Brutto-Listenpreis EUR 49,100 inkl. NoVA (0%) und 20% USt. Weight: Ford AT 'Technische Daten Ford Explorer MY27.75 per 20.11.2026' EG-Leergewicht 2,090 kg -> 2,015 kg (2090-75). Exact match: ADAC exact trim 'Extended Range (79 kWh) Select (ab 01/26)' (https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/348694/) Leergewicht (EU) 2,090 kg; Nennleistung 89 kW @210 kW consistent with row.",
+          "source_ids": [
+            "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+          ]
         }
       ],
       "provenance": [
         "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "R-INT-079:FORD_ADAC_COMPLETE"
+        "R-INT-079:FORD_ADAC_COMPLETE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "RESEARCH PACKET PUBLIC_ONLY"
@@ -30070,11 +30333,12 @@
         "MY27_75_EDITION",
         "DE_UVP_PROMOTED",
         "ROSETTA_R_INT_031",
-        "ROSETTA_R_INT_079"
+        "ROSETTA_R_INT_079",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 70,
+      "completeness_score": 85,
       "identifiers": []
     },
     {
@@ -70078,7 +70342,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -70090,7 +70354,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 500.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1772.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2265.0
       },
@@ -70101,7 +70365,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -70145,6 +70411,18 @@
           "value": 2265.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1772.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -70193,7 +70471,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
         "R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102",
-        "R-INT-080:RENAULT_PEUGEOT_ADAC"
+        "R-INT-080:RENAULT_PEUGEOT_ADAC",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -70201,11 +70480,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_080"
+        "ROSETTA_R_INT_080",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -71535,7 +71815,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 90.0,
         "system_power_kw": 90.0,
         "combustion_power_kw": null,
@@ -71547,7 +71827,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1372.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -71558,7 +71838,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -71614,6 +71896,18 @@
           "value": 6000.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:renault.r5.de.evo120"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1372.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -71663,7 +71957,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-evolution-electric-120",
         "NEXUS-334+335:renault.r5.de.evo120",
-        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104"
+        "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS",
@@ -71680,11 +71975,12 @@
         "PUBLIC_ONLY_CORROBORATED",
         "DOUBLE_CORROBORATED_334_335",
         "DE_UVP_PROMOTED",
-        "ROSETTA_R_INT_032"
+        "ROSETTA_R_INT_032",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -71890,7 +72186,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 78.0,
         "electric_peak_power_kw": 110.0,
         "system_power_kw": 110.0,
         "combustion_power_kw": null,
@@ -71902,7 +72198,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 430.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1449.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1920.0
       },
@@ -71913,7 +72209,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -71957,6 +72255,18 @@
           "value": 1920.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 78.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1449.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -72005,7 +72315,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-roland-garros-electric-150",
         "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -72013,11 +72324,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -72035,7 +72347,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 70.0,
         "electric_peak_power_kw": 90.0,
         "system_power_kw": 90.0,
         "combustion_power_kw": null,
@@ -72047,7 +72359,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 315.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1372.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 1865.0
       },
@@ -72058,7 +72370,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -72102,6 +72416,18 @@
           "value": 1865.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 70.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1372.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -72150,7 +72476,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:r5-at-techno-electric-120",
         "R-INT-032:RENAULT_AT_R5_PRICELIST_20261104",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -72158,11 +72485,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
@@ -73026,7 +73354,7 @@
       "drivetrain": "FWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 55.0,
         "electric_peak_power_kw": 160.0,
         "system_power_kw": 160.0,
         "combustion_power_kw": null,
@@ -73038,7 +73366,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 642.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1848.0,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2340.0
       },
@@ -73048,7 +73376,9 @@
         "battery_unspecified_kwh": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
         "wltp_consumption_kwh_100km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
         "wltp_range_km": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
-        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range"
+        "gross_vehicle_weight_kg": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
+        "electric_continuous_power_kw": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+        "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
         {
@@ -73086,6 +73416,18 @@
           "value": 2340.0,
           "source_kind": "MOTOR ATLAS",
           "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range"
+        },
+        {
+          "field": "electric_continuous_power_kw",
+          "value": 55.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
+        },
+        {
+          "field": "at_own_weight_kg",
+          "value": 1848.0,
+          "source_kind": "NEXUS PUBLIC_ONLY",
+          "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
         }
       ],
       "conflicts": [],
@@ -73134,7 +73476,8 @@
       "provenance": [
         "atlas:motor_atlas_mistral_b003_20261203.json:scenic-at-esprit-alpine-electric-220-long-range",
         "R-INT-032:RENAULT_AT_SCENIC_PRICELIST_20261102",
-        "R-INT-058:RENAULT_DE_MY26_UPE"
+        "R-INT-058:RENAULT_DE_MY26_UPE",
+        "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       ],
       "source_kinds": [
         "MOTOR ATLAS"
@@ -73142,11 +73485,12 @@
       "quarantine_notices": [],
       "evidence_flags": [
         "ROSETTA_R_INT_032",
-        "ROSETTA_R_INT_058"
+        "ROSETTA_R_INT_058",
+        "ROSETTA_R_INT_092"
       ],
       "confidence": "research",
       "research_visibility": "INTERNAL_PREVIEW",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "identifiers": []
     },
     {
