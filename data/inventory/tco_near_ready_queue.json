@@ -36,16 +36,16 @@
     }
   ],
   "counts": {
-    "total_entries": 46,
+    "total_entries": 52,
     "by_market": {
-      "AT": 24,
-      "DE": 22
+      "AT": 29,
+      "DE": 23
     },
     "by_missing_count": {
-      "1": 11,
+      "1": 17,
       "2": 35
     },
-    "one_field_away": 11,
+    "one_field_away": 17,
     "two_fields_away": 35
   },
   "at_near_ready": [
@@ -197,6 +197,81 @@
       ],
       "other_market_ready": true,
       "brand_popularity_rank": 21,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 600 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
       "research_priority": "P1"
     },
     {
@@ -737,6 +812,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
+      "make": "Lotus",
+      "model": "Eletre 900 (MY2025-2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Series II (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
       "make": "KGM",
       "model": "Torres EVX",
@@ -846,28 +985,103 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
       "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 600 AWD",
+      "model": "Eletre 900 (MY2025-2026)",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -1255,70 +1469,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
-      "make": "Lotus",
-      "model": "Eletre 900 (MY2025-2026)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
       "make": "Rimac",
       "model": "Nevera & Nevera R",
@@ -1351,9 +1501,9 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
       "make": "Rolls-Royce",
-      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "model": "Spectre Series II (RR25, ab 11/26)",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
@@ -1361,7 +1511,7 @@
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -1372,10 +1522,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -1383,31 +1533,31 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
-      "make": "Forthing",
-      "model": "5er",
-      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+      "make": "Dongfeng",
+      "model": "Box",
+      "variant": "E3 42.3 kWh Premium Edition",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price",
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -1599,6 +1749,81 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 600 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "TCO_READY_DE",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": true,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "omoda.5-ev.b005-de-2026.exclusive-61-kwh.fwd.my2026.bev",
       "make": "OMODA",
       "model": "5 EV",
@@ -1699,28 +1924,103 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
       "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 600 AWD",
+      "model": "Eletre 900 (MY2025-2026)",
+      "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
       "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "make": "Lotus",
+      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
+      "variant": "Emeya 900 AWD",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
+      "make": "Forthing",
+      "model": "5er",
+      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 900,
       "research_priority": "P1"
     },
     {
@@ -2236,6 +2536,70 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
+      "make": "Lotus",
+      "model": "Eletre 900 (MY2025-2026)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 40,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
+      "make": "Rolls-Royce",
+      "model": "Spectre Series II (RR25, ab 11/26)",
+      "variant": "Standard",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "at_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "at_eur_price",
+          "blocks_market": "AT",
+          "description": "Official Austrian list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official Austrian list price (UVP, EUR brutto) for this exact variant from an OEM or Austrian importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 51,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "kgm.torres-evx.73-4-kwh-fwd.bev",
       "make": "KGM",
       "model": "Torres EVX",
@@ -2652,70 +3016,6 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "lotus.eletre-900-my2025-2026.standard.awd.bev",
-      "make": "Lotus",
-      "model": "Eletre 900 (MY2025-2026)",
-      "variant": "Standard",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P2"
-    },
-    {
-      "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
-      "make": "Lotus",
-      "model": "Emeya 600 / Emeya 900 (MY2025-2026)",
-      "variant": "Emeya 900 AWD",
-      "powertrain": "BEV",
-      "market": "DE",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
-      "non_ready_market_flag": "de_ready",
-      "missing_fields": [
-        "de_eur_price",
-        "gross_vehicle_weight_kg"
-      ],
-      "missing_count": 2,
-      "blocking_field_details": [
-        {
-          "field": "de_eur_price",
-          "blocks_market": "DE",
-          "description": "Official German list price (UVP, EUR) for the exact variant.",
-          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
-        }
-      ],
-      "other_market_ready": false,
-      "brand_popularity_rank": 40,
-      "research_priority": "P2"
-    },
-    {
       "config_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
       "make": "Rimac",
       "model": "Nevera & Nevera R",
@@ -2748,9 +3048,9 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "rolls-royce.spectre-black-badge-rr25-ab-11-26.standard.awd.bev",
+      "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
       "make": "Rolls-Royce",
-      "model": "Spectre Black Badge (RR25, ab 11/26)",
+      "model": "Spectre Series II (RR25, ab 11/26)",
       "variant": "Standard",
       "powertrain": "BEV",
       "market": "DE",
@@ -2758,7 +3058,7 @@
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
         "de_eur_price",
-        "gross_vehicle_weight_kg"
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
@@ -2769,10 +3069,10 @@
           "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         },
         {
-          "field": "gross_vehicle_weight_kg",
+          "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,
@@ -2780,31 +3080,31 @@
       "research_priority": "P2"
     },
     {
-      "config_id": "forthing.5er.eu-2026.5-bev-200-kw-75-kwh-lfp.fwd.my2026.bev",
-      "make": "Forthing",
-      "model": "5er",
-      "variant": "5 BEV (200 kW / 75 kWh LFP)",
+      "config_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+      "make": "Dongfeng",
+      "model": "Box",
+      "variant": "E3 42.3 kWh Premium Edition",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km",
-        "gross_vehicle_weight_kg"
+        "de_eur_price",
+        "consumption_kwh_100km"
       ],
       "missing_count": 2,
       "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
         {
           "field": "consumption_kwh_100km",
           "blocks_market": "AT+DE",
           "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
           "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "blocks_market": "AT+DE",
-          "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
-          "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
         }
       ],
       "other_market_ready": false,

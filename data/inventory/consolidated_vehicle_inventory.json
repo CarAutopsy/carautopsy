@@ -23667,9 +23667,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1280,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 1730
       },
       "spec_provenance": {
         "battery_unspecified_kwh": "195:NX-195-15"
@@ -23695,7 +23695,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 29490
+      }
     },
     {
       "config_id": "exeed.es.cn-spec.exlantix-sterling.my2026.erev",
@@ -34392,9 +34395,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 501.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 1850,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 2371
       },
       "spec_provenance": {
         "electric_peak_power_kw": "NEXUS-332:DE_FORTHING_5_BEV",
@@ -34464,7 +34467,8 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 85,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {}
     },
     {
       "config_id": "forthing.5er.eu-2026.5-range-extender-reev.rwd.my2026.erev",
@@ -46852,7 +46856,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 250,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -46864,9 +46868,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2670,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3150
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-001",
@@ -46917,7 +46921,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 147190
+      }
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-600-awd.bev",
@@ -46934,7 +46941,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 140,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -46946,9 +46953,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2480,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3100
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "221:NX-221-1"
@@ -46992,7 +46999,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 108890
+      }
     },
     {
       "config_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
@@ -47009,7 +47019,7 @@
       "drivetrain": null,
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 250,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -47021,9 +47031,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2575,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3100
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "221:NX-221-2"
@@ -47049,7 +47059,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 147190,
+        "de_eur_price": 145990
+      }
     },
     {
       "config_id": "mg.hs-phev-comfort-luxury.standard.phev",
@@ -75440,7 +75454,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2225,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": null
       },
@@ -75475,7 +75489,11 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 35,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "at_eur_price": 2000000,
+        "de_eur_price": 2000000
+      }
     },
     {
       "config_id": "rimac.nevera-nevera-r.nevera-r.bev",
@@ -75549,7 +75567,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -75561,9 +75579,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 629.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2850,
         "curb_weight_kg": 2925.0,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3400
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-004",
@@ -75617,7 +75635,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 65,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 460000
+      }
     },
     {
       "config_id": "rolls-royce.spectre-series-ii-rr25-ab-11-26.standard.awd.bev",
@@ -75634,7 +75655,7 @@
       "drivetrain": "AWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": null,
+        "electric_continuous_power_kw": 135,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
@@ -75646,9 +75667,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 582.0,
         "measured_range_km": null,
-        "at_own_weight_kg": null,
+        "at_own_weight_kg": 2850,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": null
+        "gross_vehicle_weight_kg": 3400
       },
       "spec_provenance": {
         "battery_usable_kwh": "221:G25-LUX-003",
@@ -75688,7 +75709,10 @@
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
       "completeness_score": 50,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "de_eur_price": 405000
+      }
     },
     {
       "config_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
