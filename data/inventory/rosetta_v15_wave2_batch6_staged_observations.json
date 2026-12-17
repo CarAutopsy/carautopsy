@@ -1,0 +1,111 @@
+{
+  "batch_id": "v15-wave2-batch6",
+  "generated_at": "2026-12-17T06:30:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "smart",
+      "model": "#1",
+      "variant": "Pro+",
+      "fields": {
+        "at_own_weight_kg": 1713,
+        "gross_vehicle_weight_kg": 2258,
+        "electric_continuous_power_kw": 75
+      },
+      "raw_eu_curb_weight_kg": 1788,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/smart/1/1generation/327810/",
+      "audit_note": "ADAC manufacturer spec (200 kW RWD): Leergewicht (EU) 1,788 kg -> 1,713 kg AT own weight; GVW 2,258 kg; Nennleistung 75 kW."
+    },
+    {
+      "make": "fiat",
+      "model": "Grande Panda Electric",
+      "variant": "Pop (43.8 kWh, 113 PS)",
+      "fields": {
+        "de_eur_price": 25990,
+        "wltp_consumption_kwh_100km": 16.8,
+        "at_own_weight_kg": 1440,
+        "gross_vehicle_weight_kg": 1910,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1515,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/346646/",
+      "audit_note": "ADAC manufacturer spec (ab 10/25, 83 kW): DE €25,990, WLTP 16.8, EU 1,515 kg -> 1,440 kg AT own weight, GVW 1,910 kg, Nennleistung 53 kW."
+    },
+    {
+      "make": "fiat",
+      "model": "Grande Panda Electric",
+      "variant": "Icon (43.8 kWh, 113 PS)",
+      "fields": {
+        "de_eur_price": 27990,
+        "at_own_weight_kg": 1459,
+        "gross_vehicle_weight_kg": 1910,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1534,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/346647/",
+      "audit_note": "ADAC manufacturer spec (ab 10/25, 83 kW): DE €27,990, EU 1,534 kg -> 1,459 kg AT own weight, GVW 1,910 kg, Nennleistung 53 kW."
+    },
+    {
+      "make": "fiat",
+      "model": "Grande Panda Electric",
+      "variant": "La Prima (43.8 kWh, 113 PS)",
+      "fields": {
+        "de_eur_price": 30990,
+        "at_own_weight_kg": 1482,
+        "gross_vehicle_weight_kg": 1910,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1557,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/fiat/grande-panda/328/337839/",
+      "audit_note": "ADAC manufacturer spec (ab 07/25, 83 kW): DE €30,990, EU 1,557 kg -> 1,482 kg AT own weight, GVW 1,910 kg, Nennleistung 53 kW."
+    },
+    {
+      "make": "mg",
+      "model": "MGS5 EV",
+      "variant": "Long Range Comfort (64 kWh, 170 kW)",
+      "fields": {
+        "de_eur_price": 43490,
+        "at_own_weight_kg": 1672,
+        "gross_vehicle_weight_kg": 2125,
+        "electric_continuous_power_kw": 84
+      },
+      "raw_eu_curb_weight_kg": 1747,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5-ev/1generation/340300/",
+      "audit_note": "ADAC manufacturer spec (ab 05/25, 170 kW): DE €43,490, EU 1,747 kg -> 1,672 kg AT own weight, GVW 2,125 kg, Nennleistung 84 kW."
+    },
+    {
+      "make": "leapmotor",
+      "model": "B10",
+      "variant": "BEV Pro Life (160 kW)",
+      "fields": {
+        "de_eur_price": 29900,
+        "at_own_weight_kg": 1705,
+        "gross_vehicle_weight_kg": 2215,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 1780,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/341653/",
+      "audit_note": "ADAC manufacturer spec (09/25 - 11/26, 160 kW): DE €29,900, EU 1,780 kg -> 1,705 kg AT own weight, GVW 2,215 kg, Nennleistung 70 kW."
+    },
+    {
+      "make": "leapmotor",
+      "model": "B10",
+      "variant": "BEV ProMax Design (160 kW)",
+      "fields": {
+        "de_eur_price": 34400,
+        "at_own_weight_kg": 1770,
+        "gross_vehicle_weight_kg": 2280,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 1845,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/leapmotor/b10/1generation/341656/",
+      "audit_note": "ADAC manufacturer spec (09/25 - 11/26, 160 kW): DE €34,400, EU 1,845 kg -> 1,770 kg AT own weight, GVW 2,280 kg, Nennleistung 70 kW."
+    }
+  ]
+}
