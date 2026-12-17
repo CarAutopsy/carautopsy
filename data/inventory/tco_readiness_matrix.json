@@ -9,13 +9,12 @@
   },
   "counts_by_tier": {
     "NON_EU_OR_HISTORICAL_RESEARCH": 205,
-    "PARTIAL_MISSING_STATUTORY_FIELDS": 857,
-    "TCO_READY_AT": 3,
-    "TCO_READY_AT_AND_DE": 235,
-    "TCO_READY_DE": 16
+    "PARTIAL_MISSING_STATUTORY_FIELDS": 855,
+    "TCO_READY_AT_AND_DE": 242,
+    "TCO_READY_DE": 14
   },
   "tco_ready_by_powertrain": {
-    "BEV": 249,
+    "BEV": 251,
     "HEV": 4,
     "ICE": 1
   },
@@ -21886,14 +21885,12 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-3.standard-rwd.bev",
@@ -22212,14 +22209,12 @@
       "variant": "Long Range RWD (Maximum Range)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
@@ -25482,13 +25477,11 @@
       "variant": "AWD Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25498,13 +25491,11 @@
       "variant": "RWD Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": true,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25546,13 +25537,11 @@
       "variant": "AWD Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25580,13 +25569,11 @@
       "variant": "RWD Long Range",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_DE",
-      "at_ready": false,
+      "tier": "TCO_READY_AT_AND_DE",
+      "at_ready": true,
       "de_ready": true,
       "scenario_verified": false,
-      "missing_at_fields": [
-        "at_eur_price"
-      ],
+      "missing_at_fields": [],
       "missing_de_fields": []
     },
     {
@@ -25628,17 +25615,14 @@
       "variant": "AWD Performance Ultra (6-seater)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev",
@@ -25647,17 +25631,14 @@
       "variant": "AWD Performance Ultra (7-seater)",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "PARTIAL_MISSING_STATUTORY_FIELDS",
+      "tier": "TCO_READY_DE",
       "at_ready": false,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [
-        "at_eur_price",
-        "consumption_kwh_100km"
+        "at_eur_price"
       ],
-      "missing_de_fields": [
-        "consumption_kwh_100km"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
@@ -25688,14 +25669,12 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT",
+      "tier": "TCO_READY_AT_AND_DE",
       "at_ready": true,
-      "de_ready": false,
+      "de_ready": true,
       "scenario_verified": false,
       "missing_at_fields": [],
-      "missing_de_fields": [
-        "de_eur_price"
-      ]
+      "missing_de_fields": []
     },
     {
       "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",

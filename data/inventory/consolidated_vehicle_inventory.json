@@ -99051,6 +99051,17 @@
           "source_ids": [
             "NEXUS #142"
           ]
+        },
+        {
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 39990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #281",
+          "source_ids": [
+            "NEXUS #281"
+          ]
         }
       ],
       "provenance": [
@@ -100912,6 +100923,17 @@
             "NEXUS #143",
             "NEXUS #147",
             "NEXUS #165"
+          ]
+        },
+        {
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 48990.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS #281",
+          "source_ids": [
+            "NEXUS #281"
           ]
         }
       ],
@@ -112487,6 +112509,17 @@
           "source_ids": [
             "NEXUS-301:g6-de-2026-10"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
         }
       ],
       "provenance": [
@@ -112662,6 +112695,17 @@
           "currency": "EUR",
           "price_basis": "uvp_incl_mwst",
           "price_date": "Stand: Oktober 2026 (p.12)",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
           "source_id": "NEXUS-301:g6-de-2026-10",
           "source_ids": [
             "NEXUS-301:g6-de-2026-10"
@@ -113191,6 +113235,17 @@
           "source_ids": [
             "NEXUS-301:g9-de-2026-10"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
         }
       ],
       "provenance": [
@@ -113490,6 +113545,17 @@
           "currency": "EUR",
           "price_basis": "uvp_incl_mwst",
           "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
           "source_id": "NEXUS-301:g9-de-2026-10",
           "source_ids": [
             "NEXUS-301:g9-de-2026-10"
@@ -113905,7 +113971,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 110.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 22.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
@@ -113918,7 +113984,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
         "battery_unspecified_kwh": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
-        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "wltp_consumption_kwh_100km": "NEXUS-301:g9-de-2026-10"
       },
       "spec_assertions": [
         {
@@ -114035,7 +114102,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 110.0,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 22.5,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
@@ -114048,7 +114115,8 @@
       "spec_provenance": {
         "electric_peak_power_kw": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
         "battery_unspecified_kwh": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
-        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12"
+        "wltp_range_km": "R-INT-010:c9a0615:xpeng-europe-b003:g9l-newsroom-de-2026-10-12",
+        "wltp_consumption_kwh_100km": "NEXUS-301:g9-de-2026-10"
       },
       "spec_assertions": [
         {
@@ -114315,7 +114383,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 22.5,
+        "wltp_consumption_kwh_100km": 21.1,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 553.0,
@@ -114325,7 +114393,7 @@
         "gross_vehicle_weight_kg": 3400
       },
       "spec_provenance": {
-        "wltp_consumption_kwh_100km": "193:G10-XP-005",
+        "wltp_consumption_kwh_100km": "NEXUS-301:g9-de-2026-10",
         "wltp_range_km": "193:G10-XP-005"
       },
       "spec_assertions": [
@@ -114353,6 +114421,17 @@
           "source_id": "NEXUS #193",
           "source_ids": [
             "NEXUS #193"
+          ]
+        },
+        {
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 79600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
           ]
         }
       ],
