@@ -347,30 +347,30 @@
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
     {
-      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
       "market": "AT",
-      "label": "Tesla Model Y Standard Range RWD (AT)",
+      "label": "Tesla Model Y Long Range AWD (AT)",
       "make": "Tesla",
       "model": "Model Y",
-      "variant": "Standard Range RWD",
+      "variant": "Long Range AWD",
       "powertrain": "BEV",
       "visibility": "PUBLIC_ONLY",
       "readiness_tier": "TCO_READY_AT_AND_DE",
-      "consumption_kwh_100km": 13.1,
+      "consumption_kwh_100km": 15.0,
       "consumption_basis": "wltp_combined",
-      "list_price_eur": 39990.0,
+      "list_price_eur": 54990.0,
       "nova_eur": 0.0,
-      "motor_tax_monthly_eur": 44.23,
-      "motor_tax_horizon_eur": 2653.8,
-      "energy_5y_eur": 3438.75,
+      "motor_tax_monthly_eur": 69.91,
+      "motor_tax_horizon_eur": 4194.6,
+      "energy_5y_eur": 3937.5,
       "maintenance_5y_eur": 750,
       "insurance_5y_eur": 4500,
       "tyres_5y_eur": 2000.0,
       "inspection_5y_eur": 94.0,
-      "total_5y_eur": 13436.55,
+      "total_5y_eur": 15476.1,
       "total_5y_eur_label": "5y Operating + Tax (list price excluded; depreciation not modeled in engine v0.5.0)",
-      "monthly_eur": 223.94,
-      "operating_5y_excl_list_eur": 13436.55,
+      "monthly_eur": 257.94,
+      "operating_5y_excl_list_eur": 15476.1,
       "country_pack": "AT@1.2.0-draft",
       "country_pack_status": "draft",
       "cost_provenance": {
@@ -383,9 +383,8 @@
         "inspection": "UNSOURCED_DEFAULT"
       },
       "source_ids": [
-        "catalog:tesla.model-y.hinterradantrieb.rwd.json",
-        "281:tesla.model-y.juniper.standard-rwd",
-        "281:tesla.model-y.juniper.standard-rwd:m1"
+        "281:tesla.model-y.juniper.long-range-awd",
+        "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
       ],
       "note": "Engine calculation uses scenario_registration_date=2026-01-15 under draft statutory pack; depreciation not modeled in the engine total."
     },
