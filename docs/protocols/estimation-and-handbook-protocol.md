@@ -26,7 +26,7 @@ Every `ESTIMATED` field stores:
 
 ### Statutory Firewall & Unconditional Rejection
 - **Hard Gate:** `ESTIMATED` values **never** promote a vehicle to `TCO_READY_AT_AND_DE` and **never** pass the statutory TCO publication firewall.
-- **Unconditional Rejection:** Tax packs, statutory calculations, verified TCO, and official financial exports **unconditionally reject** missing or `ESTIMATED` required statutory inputs regardless of any query/CLI flag (tested for `true`, `false`, and omitted).
+- **Unconditional Rejection:** Tax packs, statutory calculations, verified TCO, and official financial exports require all required statutory inputs for the target market to be `VERIFIED` and **unconditionally reject** missing or `ESTIMATED` inputs regardless of any query/CLI flag (tested for `true`, `false`, and omitted).
 - **Preview Isolation & Taint Propagation:** Preview/discovery calculations are a separate non-statutory surface. Any preview using an `ESTIMATED` input must inherit `tco_status: "ESTIMATED"` and list `tainted_fields: [...]`. If required verified tax inputs (e.g., `at_own_weight_kg`, `electric_continuous_power_kw`) are missing, the tax component is shown as `UNAVAILABLE` and a complete total is withheld.
 - **Negative-Test Suite (`validate_tco_readiness.py`):** Assert that (1) any row with even one `ESTIMATED` statutory field is never `TCO_READY_AT_AND_DE`, and (2) statutory/tax-pack endpoints unconditionally reject `ESTIMATED` dependencies.
 
@@ -35,13 +35,13 @@ Every `ESTIMATED` field stores:
 ## 2. Estimation Hierarchy, Lifecycle & Calibration
 
 1. **`E1_CROSS_MARKET` (VAT-adjusted proxy):** Identical trim in a neighbouring EU market: `DE_gross × (1.20 / 1.19)` rounded to nearest `€10`. Labelled strictly as a **VAT-adjusted proxy**; `lower_bound`, `upper_bound`, and `calibration_sample_size` remain `null` until calibrated on held-out matched AT/DE observations.
-2. **`E2_TRIM_INTERPOLATION`:** Nearest sibling trim or prior model-year list price. Prior-year E2 inputs are tagged visibly historical and never promoted to current list prices.
+2. **`E2_TRIM_INTERPOLATION`:** Nearest sibling trim (**same battery and drivetrain**) or prior model-year list price. Prior-year E2 inputs are tagged visibly historical and never promoted to current list prices.
 3. **`E3_PRESS_OR_DEALER`:** Reputable press test figure or live dealer listing. Asking prices are distinguished from list prices, promotions, finance/lease bonuses, subsidies, and demonstrators (excluded from standard price rankings).
    - **Prohibited on Statutory Tax Inputs:** **E1, E2, and E3 are all explicitly prohibited** for `at_own_weight_kg` and `electric_continuous_power_kw` (must remain `null` until verified from CoC/OEM/ADAC). A verified DE observation never clears an AT gap.
 
 ### Replacement, Expiry & Calibration Eligibility
 - **Atomic Replacement + Immutable History:** On `VERIFIED` ingest matching `(config_id, field, target_market, model_year, effective_period, price_basis)`, the active estimate is atomically moved to an immutable history record marked `status: "SUPERSEDED"` (retaining `superseding_observation_id` and `signed_error_pct`), while the active field is set to `VERIFIED` with active estimation metadata cleared.
-- **Expiry & Overlapping Validity:** `E3` estimates expire after **90 days**; `E1`/`E2` estimates invalidate immediately when their underlying source observations change or are superseded. Overlapping validity periods are resolved by exact match on `(config_id, field, target_market, model_year, effective_period, price_basis)`.
+- **Expiry & Overlapping Validity:** `E3` estimates expire after **90 days**; `E1`/`E2` estimates invalidate immediately when their underlying source observations change or are superseded. Overlapping or unknown validity periods are resolved by exact match on `(config_id, field, target_market, model_year, effective_period, price_basis)`; an unknown (`null`) `effective_period` never silently matches a dated period, and ambiguous overlaps are rejected rather than guessed.
 - **Calibration Eligibility:** Only `SUPERSEDED` estimates with matching trim, equipment, model year, dates, and fee basis are eligible for held-out calibration (median/p90 absolute percentage error and signed bias).
 
 ---
