@@ -2,7 +2,7 @@
 
 Total configurations evaluated: **1316**
 - **By segment:** `{'European commercial': 1119, 'Historical research': 186, 'Non-European research': 11}`
-- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT_AND_DE': 176, 'TCO_READY_DE': 49}`
+- **By readiness tier:** `{'NON_EU_OR_HISTORICAL_RESEARCH': 197, 'PARTIAL_MISSING_STATUTORY_FIELDS': 894, 'TCO_READY_AT_AND_DE': 194, 'TCO_READY_DE': 31}`
 - **TCO-ready configurations by powertrain:** `{'BEV': 220, 'HEV': 4, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
@@ -31,9 +31,9 @@ Total configurations evaluated: **1316**
 | `bmw.i5.edrive40-250-kw-340-ps-at.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.i5.m60-xdrive-442-kw-601-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.i5.xdrive40-290-kw-394-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
-| `bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_DE` | False | True | at_eur_price, electric_continuous_power_kw | — |
+| `bmw.i7.50-xdrive-335-kw-455-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.i7.60-xdrive-400-kw-544-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `bmw.i7.m70-xdrive-500-kw-680-ps-at.allrad-xdrive.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.edrive20.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `bmw.ix1.u11.xdrive30.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.atto-2.active.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -41,8 +41,8 @@ Total configurations evaluated: **1316**
 | `byd.atto-3.ev-design.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.dolphin-surf.active-30-kwh.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
-| `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_DE` | False | True | electric_continuous_power_kw, at_own_weight_kg | — |
+| `byd.dolphin.eu-2026.comfort-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `byd.dolphin.eu-2026.design-60-4-kwh.fwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.comfort-rwd-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
