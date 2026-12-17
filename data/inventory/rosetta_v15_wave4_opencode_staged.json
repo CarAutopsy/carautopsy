@@ -1,0 +1,234 @@
+{
+  "batch_id": "v15-wave4-opencode",
+  "generated_at": "2026-12-17T07:00:00+01:00",
+  "base_sha": "c7da981d",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "observations": [
+    {
+      "config_id": "mercedes-benz.cla-200-elektrisch-mma-800v.standard.rwd.bev",
+      "make": "Mercedes-Benz",
+      "model": "CLA 200 elektrisch (MMA, 800V)",
+      "variant": "Standard",
+      "fields": {
+        "at_own_weight_kg": 1970
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/345598/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,045 kg -> 1,970 kg.",
+      "raw_eu_curb_weight_kg": 2045
+    },
+    {
+      "config_id": "mercedes-benz.cla-250-elektrisch-mma-800v.standard.rwd.bev",
+      "make": "Mercedes-Benz",
+      "model": "CLA 250 elektrisch (MMA, 800V)",
+      "variant": "Standard",
+      "fields": {
+        "at_own_weight_kg": 1980
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/349368/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,055 kg -> 1,980 kg.",
+      "raw_eu_curb_weight_kg": 2055
+    },
+    {
+      "config_id": "mercedes-benz.cla-350-4matic-elektrisch-mma-800v.standard.awd.bev",
+      "make": "Mercedes-Benz",
+      "model": "CLA 350 4MATIC elektrisch (MMA, 800V)",
+      "variant": "Standard",
+      "fields": {
+        "at_own_weight_kg": 2060
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/340261/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,135 kg -> 2,060 kg.",
+      "raw_eu_curb_weight_kg": 2135
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-250-elektrisch-sterreich-edition.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 250 elektrisch (Österreich-Edition)",
+      "fields": {
+        "at_own_weight_kg": 2295
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/351445/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,370 kg -> 2,295 kg.",
+      "raw_eu_curb_weight_kg": 2370
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-300-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 300 4MATIC",
+      "fields": {
+        "at_own_weight_kg": 2410
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/351446/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,485 kg -> 2,410 kg.",
+      "raw_eu_curb_weight_kg": 2485
+    },
+    {
+      "config_id": "mercedes-benz.glc-electric-250-300-4matic-400-4matic.glc-400-4matic.bev",
+      "make": "Mercedes-Benz",
+      "model": "GLC Electric (250 / 300 4MATIC / 400 4MATIC)",
+      "variant": "GLC 400 4MATIC",
+      "fields": {
+        "at_own_weight_kg": 2460
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/glc/540/343929/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,535 kg -> 2,460 kg.",
+      "raw_eu_curb_weight_kg": 2535
+    },
+    {
+      "config_id": "peugeot.2008.elektro-156-51-kwh.bev",
+      "make": "Peugeot",
+      "model": "2008 / E-2008",
+      "variant": "ë- ELEKTRO 156 (51 kWh)",
+      "fields": {
+        "at_own_weight_kg": 1548
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/2008/2generation-facelift/329340",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,623 kg -> 1,548 kg.",
+      "raw_eu_curb_weight_kg": 1623
+    },
+    {
+      "config_id": "peugeot.3008.e-210-gt.bev",
+      "make": "Peugeot",
+      "model": "3008 / E-3008",
+      "variant": "e- 210 GT",
+      "fields": {
+        "at_own_weight_kg": 2108
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/3008/3generation/330773",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,183 kg -> 2,108 kg.",
+      "raw_eu_curb_weight_kg": 2183
+    },
+    {
+      "config_id": "peugeot.308.p51-facelift.style-elektro-156-55-4-kwh.fwd.hatchback.my2026.bev",
+      "make": "Peugeot",
+      "model": "308 / E-308",
+      "variant": "Style Elektro 156 (55.4 kWh)",
+      "fields": {
+        "at_own_weight_kg": 1674
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/308/3generation-facelift/345012",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,749 kg -> 1,674 kg.",
+      "raw_eu_curb_weight_kg": 1749
+    },
+    {
+      "config_id": "peugeot.e-308-sw.p52-facelift.sw-elektro-156-55-4-kwh.fwd.estate-station-wagon.my2026.bev",
+      "make": "Peugeot",
+      "model": "E-308 SW",
+      "variant": "SW Elektro 156 (55.4 kWh)",
+      "fields": {
+        "at_own_weight_kg": 1708
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/peugeot/308/3generation-facelift/345021",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,783 kg -> 1,708 kg.",
+      "raw_eu_curb_weight_kg": 1783
+    },
+    {
+      "config_id": "citroen.c3.citro-n-standard-range-you.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "Citroën ë- Standard Range You",
+      "fields": {
+        "at_own_weight_kg": 1416
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/330136/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,491 kg -> 1,416 kg.",
+      "raw_eu_curb_weight_kg": 1491
+    },
+    {
+      "config_id": "citroen.c3.elektromotor-113-standard-range.bev",
+      "make": "Citroen",
+      "model": "C3 / e-C3",
+      "variant": "ë- Elektromotor 113 Standard-Range",
+      "fields": {
+        "at_own_weight_kg": 1416
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/330137",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 1,491 kg -> 1,416 kg.",
+      "raw_eu_curb_weight_kg": 1491
+    },
+    {
+      "config_id": "citroen.c5-aircross.elektro-210-standard-range.bev",
+      "make": "Citroen",
+      "model": "C5 Aircross",
+      "variant": "ë- Elektro 210 Standard Range",
+      "fields": {
+        "at_own_weight_kg": 2109
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c5-aircross/2generation/341207",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,184 kg -> 2,109 kg.",
+      "raw_eu_curb_weight_kg": 2184
+    },
+    {
+      "config_id": "citroen.c5-aircross.elektro-230-long-range.bev",
+      "make": "Citroen",
+      "model": "C5 Aircross",
+      "variant": "ë- Elektro 230 Long Range",
+      "fields": {
+        "at_own_weight_kg": 2171
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c5-aircross/2generation/341208",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,246 kg -> 2,171 kg.",
+      "raw_eu_curb_weight_kg": 2246
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.comfort-rwd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Comfort (RWD)",
+      "fields": {
+        "at_own_weight_kg": 2150
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,225 kg -> 2,150 kg.",
+      "raw_eu_curb_weight_kg": 2225
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Design (AWD)",
+      "fields": {
+        "at_own_weight_kg": 2265
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337794/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,340 kg -> 2,265 kg.",
+      "raw_eu_curb_weight_kg": 2340
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "make": "BYD",
+      "model": "Sealion 7",
+      "variant": "Excellence (AWD)",
+      "fields": {
+        "at_own_weight_kg": 2360
+      },
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "audit_note": "ADAC exact trim: Leergewicht (EU) 2,435 kg -> 2,360 kg.",
+      "raw_eu_curb_weight_kg": 2435
+    },
+    {
+      "config_id": "byd.seal.eu-2026.design-rwd-230-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Design (RWD 230 kW / 82.5 kWh LFP)",
+      "fields": {
+        "at_eur_price": 50990
+      },
+      "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf",
+      "audit_note": "BYD AT Preisliste MY26: Seal Design RWD official gross Listenpreis 50,990 EUR (brutto)."
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "make": "BYD",
+      "model": "Seal",
+      "variant": "Excellence (AWD 390 kW / 82.5 kWh LFP)",
+      "fields": {
+        "at_eur_price": 53990
+      },
+      "source_url": "https://sos-at-vie-2.exo.io/denzelat-app-prod/assets/byd_preisliste_seal_my26_1026.pdf",
+      "audit_note": "BYD AT Preisliste MY26: Seal Excellence AWD official gross Listenpreis 53,990 EUR (brutto)."
+    }
+  ]
+}
