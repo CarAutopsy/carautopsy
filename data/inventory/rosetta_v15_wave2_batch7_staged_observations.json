@@ -1,0 +1,112 @@
+{
+  "batch_id": "v15-wave2-batch7",
+  "generated_at": "2026-12-17T06:34:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v14.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "mini",
+      "model": "Countryman SE",
+      "variant": "Essential Trim ALL4 (230 kW)",
+      "fields": {
+        "de_eur_price": 42300,
+        "at_own_weight_kg": 2000,
+        "gross_vehicle_weight_kg": 2570,
+        "electric_continuous_power_kw": 104
+      },
+      "raw_eu_curb_weight_kg": 2075,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348792/",
+      "audit_note": "ADAC manufacturer spec (U25 ab 01/26, 230 kW AWD): DE €42,300, EU 2,075 kg -> 2,000 kg AT own weight, GVW 2,570 kg, Nennleistung 104 kW."
+    },
+    {
+      "make": "mini",
+      "model": "Countryman SE",
+      "variant": "Classic Trim ALL4 (230 kW)",
+      "fields": {
+        "de_eur_price": 43450,
+        "at_own_weight_kg": 2000,
+        "gross_vehicle_weight_kg": 2570,
+        "electric_continuous_power_kw": 104
+      },
+      "raw_eu_curb_weight_kg": 2075,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348793/",
+      "audit_note": "ADAC manufacturer spec (U25 ab 01/26, 230 kW AWD): DE €43,450, EU 2,075 kg -> 2,000 kg AT own weight, GVW 2,570 kg, Nennleistung 104 kW."
+    },
+    {
+      "make": "mini",
+      "model": "Countryman SE",
+      "variant": "Favoured Trim ALL4 (230 kW)",
+      "fields": {
+        "de_eur_price": 44950,
+        "at_own_weight_kg": 2000,
+        "gross_vehicle_weight_kg": 2570,
+        "electric_continuous_power_kw": 104
+      },
+      "raw_eu_curb_weight_kg": 2075,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mini/countryman/u25/348794/",
+      "audit_note": "ADAC manufacturer spec (U25 ab 01/26, 230 kW AWD): DE €44,950, EU 2,075 kg -> 2,000 kg AT own weight, GVW 2,570 kg, Nennleistung 104 kW."
+    },
+    {
+      "make": "mg",
+      "model": "MGS5 EV",
+      "variant": "Standard Range Comfort (49 kWh, 125 kW)",
+      "fields": {
+        "de_eur_price": 37990,
+        "at_own_weight_kg": 1627,
+        "gross_vehicle_weight_kg": 2080,
+        "electric_continuous_power_kw": 54
+      },
+      "raw_eu_curb_weight_kg": 1702,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mg/mgs5/1generation/340299/",
+      "audit_note": "ADAC manufacturer spec (ab 05/25, 125 kW): DE €37,990, EU 1,702 kg -> 1,627 kg AT own weight, GVW 2,080 kg, Nennleistung 54 kW."
+    },
+    {
+      "make": "citroen",
+      "model": "e-C3 Aircross",
+      "variant": "113 Standard-Range You (44 kWh)",
+      "fields": {
+        "de_eur_price": 26640,
+        "at_own_weight_kg": 1497,
+        "gross_vehicle_weight_kg": 2030,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1572,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3-aircross/2generation/336031/",
+      "audit_note": "ADAC manufacturer spec (ab 10/24, 83 kW): DE €26,640, EU 1,572 kg -> 1,497 kg AT own weight, GVW 2,030 kg, Nennleistung 53 kW."
+    },
+    {
+      "make": "citroen",
+      "model": "e-C3 Aircross",
+      "variant": "113 Extended-Range Plus (54 kWh)",
+      "fields": {
+        "de_eur_price": 31240,
+        "wltp_consumption_kwh_100km": 16.0,
+        "at_own_weight_kg": 1532,
+        "gross_vehicle_weight_kg": 2070,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1607,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3-aircross/2generation/341328/",
+      "audit_note": "ADAC manufacturer spec (ab 07/25, 83 kW): DE €31,240, WLTP 16.0, EU 1,607 kg -> 1,532 kg AT own weight, GVW 2,070 kg, Nennleistung 53 kW."
+    },
+    {
+      "make": "citroen",
+      "model": "e-C3",
+      "variant": "113 Urban Range Plus",
+      "fields": {
+        "de_eur_price": 23750,
+        "at_own_weight_kg": 1338,
+        "gross_vehicle_weight_kg": 1810,
+        "electric_continuous_power_kw": 53
+      },
+      "raw_eu_curb_weight_kg": 1413,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/citroen/c3/4generation/344456/",
+      "audit_note": "ADAC manufacturer spec (ab 09/25, 83 kW): DE €23,750, EU 1,413 kg -> 1,338 kg AT own weight, GVW 1,810 kg, Nennleistung 53 kW."
+    }
+  ]
+}
