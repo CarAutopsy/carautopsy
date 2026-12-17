@@ -1,0 +1,145 @@
+{
+  "batch_id": "v15-wave3-batch9-skoda",
+  "generated_at": "2026-12-17T06:46:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v15.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "de_eur_price": "Official gross Listenpreis (BLP)"
+  },
+  "observations": [
+    {
+      "make": "skoda",
+      "model": "Elroq",
+      "variant": "50 (125 kW)",
+      "fields": {
+        "de_eur_price": 33900,
+        "at_own_weight_kg": 1878,
+        "gross_vehicle_weight_kg": 2427
+      },
+      "raw_eu_curb_weight_kg": 1953,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/337073/",
+      "audit_note": "ADAC Elroq 50 Tour (01/25 - 01/26): DE €33,900; EU 1,953 kg -> 1,878 kg AT own weight; GVW 2,427 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Elroq",
+      "variant": "85 (210 kW)",
+      "fields": {
+        "at_own_weight_kg": 2063,
+        "gross_vehicle_weight_kg": 2650
+      },
+      "raw_eu_curb_weight_kg": 2138,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/skoda-elroq/",
+      "audit_note": "ADAC Elroq 85 (01/25 - 04/26): EU 2,138 kg -> 2,063 kg AT own weight; GVW 2,650 kg (Sportline ab 04/26 EU 2,164 kg)."
+    },
+    {
+      "make": "skoda",
+      "model": "Elroq",
+      "variant": "85x (210 kW AWD)",
+      "fields": {
+        "at_own_weight_kg": 2154,
+        "gross_vehicle_weight_kg": 2730
+      },
+      "raw_eu_curb_weight_kg": 2229,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/343702/",
+      "audit_note": "ADAC Elroq 85x (09/25 - 03/26): EU 2,229 kg -> 2,154 kg AT own weight; GVW 2,730 kg (ab 04/26 Selection EU 2,211 kg)."
+    },
+    {
+      "make": "skoda",
+      "model": "Elroq",
+      "variant": "RS (250 kW AWD)",
+      "fields": {
+        "at_own_weight_kg": 2180,
+        "gross_vehicle_weight_kg": 2737
+      },
+      "raw_eu_curb_weight_kg": 2255,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/elroq/1generation/350852/",
+      "audit_note": "ADAC Elroq RS (ab 04/26): EU 2,255 kg -> 2,180 kg AT own weight; GVW 2,737 kg (04/25 - 03/26 EU 2,268 kg -> 2,193 kg)."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq",
+      "variant": "60 (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 1961,
+        "gross_vehicle_weight_kg": 2504
+      },
+      "raw_eu_curb_weight_kg": 2036,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338054/",
+      "audit_note": "ADAC Enyaq 60 facelift (01/25 - 01/26): EU 2,036 kg -> 1,961 kg AT own weight; GVW 2,504 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq",
+      "variant": "85 (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 2104,
+        "gross_vehicle_weight_kg": 2650
+      },
+      "raw_eu_curb_weight_kg": 2179,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338055/",
+      "audit_note": "ADAC Enyaq 85 / 85 Selection facelift (01/25 - 04/26 & ab 04/26): EU 2,179 kg -> 2,104 kg AT own weight; GVW 2,650 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq",
+      "variant": "85x (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 2186,
+        "gross_vehicle_weight_kg": 2750
+      },
+      "raw_eu_curb_weight_kg": 2261,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338056/",
+      "audit_note": "ADAC Enyaq 85x facelift (01/25 - 04/26): EU 2,261 kg -> 2,186 kg AT own weight; GVW 2,750 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq Coupe",
+      "variant": "60 (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 1964,
+        "gross_vehicle_weight_kg": 2504
+      },
+      "raw_eu_curb_weight_kg": 2039,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338057/",
+      "audit_note": "ADAC Enyaq Coupé 60 facelift (01/25 - 01/26): EU 2,039 kg -> 1,964 kg AT own weight; GVW 2,504 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85 (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 2107,
+        "gross_vehicle_weight_kg": 2650
+      },
+      "raw_eu_curb_weight_kg": 2182,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338058/",
+      "audit_note": "ADAC Enyaq Coupé 85 facelift (01/25 - 04/26): EU 2,182 kg -> 2,107 kg AT own weight; GVW 2,650 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq Coupe",
+      "variant": "85x (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 2215,
+        "gross_vehicle_weight_kg": 2750
+      },
+      "raw_eu_curb_weight_kg": 2290,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/338075/",
+      "audit_note": "ADAC Enyaq Coupé 85x Sportline facelift (01/25 - 04/26): EU 2,290 kg -> 2,215 kg AT own weight; GVW 2,750 kg."
+    },
+    {
+      "make": "skoda",
+      "model": "Enyaq Coupe",
+      "variant": "RS (Facelift 2025)",
+      "fields": {
+        "at_own_weight_kg": 2218,
+        "gross_vehicle_weight_kg": 2750
+      },
+      "raw_eu_curb_weight_kg": 2293,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/skoda/enyaq/1generation-facelift/340323/",
+      "audit_note": "ADAC Enyaq Coupé RS facelift (06/25 - 04/26): EU 2,293 kg -> 2,218 kg AT own weight; GVW 2,750 kg."
+    }
+  ]
+}
