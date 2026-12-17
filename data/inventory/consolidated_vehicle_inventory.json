@@ -2403,7 +2403,7 @@
         "battery_usable_kwh": 52.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 15.9,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -2414,7 +2414,8 @@
         "consumption_kwh_100km": 15.9
       },
       "spec_provenance": {
-        "battery_usable_kwh": "219:G24-ALP-001"
+        "battery_usable_kwh": "219:G24-ALP-001",
+        "wltp_consumption_kwh_100km": "R-INT-108"
       },
       "spec_assertions": [
         {
@@ -42392,7 +42393,7 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": 73.4,
-        "wltp_consumption_kwh_100km": null,
+        "wltp_consumption_kwh_100km": 18.6,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -42403,7 +42404,8 @@
         "consumption_kwh_100km": 18.6
       },
       "spec_provenance": {
-        "battery_unspecified_kwh": "197:G13-AS-028"
+        "battery_unspecified_kwh": "197:G13-AS-028",
+        "wltp_consumption_kwh_100km": "R-INT-108"
       },
       "spec_assertions": [
         {
@@ -46984,12 +46986,17 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_054"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -47062,12 +47069,17 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_054"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -47125,10 +47137,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -75618,10 +75635,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
@@ -75679,10 +75701,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 35,
       "identifiers": []
     },
@@ -75776,10 +75803,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 65,
       "identifiers": [],
       "prices": {
@@ -75863,10 +75895,15 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 50,
       "identifiers": [],
       "prices": {
@@ -119936,14 +119973,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_023",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     },
@@ -121280,14 +121322,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     },
@@ -121400,14 +121447,19 @@
         "NEXUS PUBLIC_ONLY",
         "RESEARCH PACKET PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "R-INT-108",
+          "reason": "no verified AT price; DE-only commercial row"
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_026",
         "PUBLIC_ONLY_CORROBORATED",
         "ROSETTA_R_INT_094"
       ],
       "confidence": "nexus_research",
-      "research_visibility": "INTERNAL_PREVIEW",
+      "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
       "identifiers": []
     }
