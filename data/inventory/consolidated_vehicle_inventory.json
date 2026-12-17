@@ -2475,6 +2475,9 @@
         "de_eur_price": 45000,
         "DE": {
           "eur_price": 39000
+        },
+        "AT": {
+          "eur_price": 38700
         }
       }
     },
@@ -42446,6 +42449,9 @@
         "de_eur_price": 41990,
         "DE": {
           "eur_price": 41990
+        },
+        "AT": {
+          "eur_price": 39890
         }
       }
     },
@@ -47083,7 +47089,10 @@
       "completeness_score": 35,
       "identifiers": [],
       "prices": {
-        "at_eur_price": 108890
+        "at_eur_price": 108890,
+        "AT": {
+          "eur_price": 108890
+        }
       }
     },
     {
@@ -47153,6 +47162,9 @@
         "de_eur_price": 145990,
         "DE": {
           "eur_price": 145990
+        },
+        "AT": {
+          "eur_price": 147190
         }
       }
     },
@@ -121461,7 +121473,12 @@
       "confidence": "nexus_research",
       "research_visibility": "DE_ONLY_NOT_SOLD_IN_AT",
       "completeness_score": 100,
-      "identifiers": []
+      "identifiers": [],
+      "prices": {
+        "AT": {
+          "eur_price": 52140
+        }
+      }
     }
   ],
   "identifier_observations": [],
