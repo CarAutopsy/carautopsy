@@ -1,16 +1,14 @@
-# All Missing BEV Fields — v15 (Post R-INT-088)
+# All Missing BEV Fields — v15 (Post R-INT-089)
 
-- **Generated:** 2026-12-17 (after R-INT-081..088)
-- **Readiness summary:** `TCO_READY_AT_AND_DE=128`, `TCO_READY_AT=4`, `TCO_READY_DE=93`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
-- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 150
+- **Generated:** 2026-12-17 (after R-INT-081..089)
+- **Readiness summary:** `TCO_READY_AT_AND_DE=146`, `TCO_READY_AT=0`, `TCO_READY_DE=79`, `PARTIAL_MISSING_STATUTORY_FIELDS=894`
+- **Remaining European commercial BEVs with >=1 missing AT/DE field:** 132
 
 | Make | Model | Variant | `config_id` | Missing AT | Missing DE |
 |---|---|---|---|---|---|
 | Audi | Q4 e-tron | Elektro 220 kW (299 PS) Automatik quattro | `audi.q4-e-tron.elektro-220-kw-299-ps-automatik-quattro.allrad-quattro.bev` | electric_continuous_power_kw | — |
 | BYD | Dolphin Surf | Boost / Comfort 43.2 kWh | `byd.dolphin-surf.boost-comfort-43-2-kwh.bev` | at_eur_price | — |
 | Citroen | C3 / e-C3 | ë- Standard Range You | `citroen.c3.standard-range-you.bev` | at_own_weight_kg | — |
-| Fiat | 600e | 600 Elektro ICON | `fiat.600e.600-elektro-icon.bev` | — | de_eur_price |
-| Fiat | 600e | 600 Elektro POP | `fiat.600e.600-elektro-pop.bev` | — | de_eur_price |
 | Ford | Explorer EV | Style Standard Range 58 kWh RWD (140 kW) | `ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev` | at_own_weight_kg | — |
 | Kia | EV3 | (58,3 kWh) Air | `kia.ev3.58-3-kwh-air.bev` | electric_continuous_power_kw | — |
 | Kia | EV3 | (81,4 kWh) Earth AWD (195 kW) | `kia.ev3.81-4-kwh-awd-earth.bev` | electric_continuous_power_kw | — |
@@ -21,22 +19,6 @@
 | Kia | EV6 | GT-Line 84.0 kWh RWD (168 kW) | `kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev` | at_own_weight_kg | — |
 | Kia | EV9 | 76.1 kWh RWD Air (160 kW) | `kia.ev9.mv1.76-1-kwh-rwd-160-kw-air.suv.my2026.bev` | electric_continuous_power_kw | — |
 | MG | MGS5 EV | Comfort Long Range | `mg.mgs5-ev.comfort-long-range.bev` | at_eur_price | — |
-| Skoda | Elroq | 85x | `skoda.elroq.gen1-2024.85x.awd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Elroq | RS | `skoda.elroq.gen1-2024.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Elroq | Škoda 85 | `skoda.elroq.koda-85.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 60 (SUV) | `skoda.enyaq.60-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85 (SUV) | `skoda.enyaq.85-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85 Selection (SUV) | `skoda.enyaq.85-selection-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85x (SUV) | `skoda.enyaq.85x-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85x Selection (SUV) | `skoda.enyaq.85x-selection-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | 85x Sportline | `skoda.enyaq.85x-sportline.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | Coupé 85 | `skoda.enyaq.coup-85.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | Coupé 85 Selection | `skoda.enyaq.coup-85-selection.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | RS | `skoda.enyaq.facelift-2025.rs.awd.suv.my2025.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq | RS (SUV) | `skoda.enyaq.rs-suv.bev` | at_own_weight_kg | — |
-| Skoda | Enyaq Coupe | 85 | `skoda.enyaq-coupe.85.bev` | at_own_weight_kg | — |
-| Suzuki | Vitara / e Vitara | e Vitara 61 kWh 2WD shine (128 kW / 174 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev` | — | de_eur_price |
-| Suzuki | Vitara / e Vitara | e Vitara 61 kWh ALLGRIP-e shine (135 kW / 183 PS, Stand Jan 2026) | `suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev` | — | de_eur_price |
 | Tesla | Model 3 | Long Range RWD | `tesla.model-3.highland.long-range-rwd.my2024.bev` | electric_continuous_power_kw | — |
 | Volkswagen | ID.3 | ID.3 Neo (50 kWh) Life | `volkswagen.id-3.id-3-neo-50-kwh-life.bev` | at_eur_price | — |
 | Volkswagen | ID.3 | Neo (50 kWh) Life | `volkswagen.id-3.neo-50-kwh-life.bev` | at_eur_price | — |
