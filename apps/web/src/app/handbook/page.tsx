@@ -22,8 +22,8 @@ export default function HandbookPage() {
         <h2 className="text-xl font-semibold">1. About CarAutopsy</h2>
         <p className="text-sm leading-relaxed text-slate-700">
           CarAutopsy is an evidence-first vehicle specification and Total Cost of Ownership (TCO)
-          ledger focused on Austrian (AT) and German (DE) statutory compliance. Our sources include manufacturer
-          price lists, Certificates of Conformity (CoC), ADAC, ÖAMTC and Eurotax.
+          ledger focused on Austrian (AT) and German (DE) statutory compliance. We check values against market-specific
+          manufacturer documents, Certificates of Conformity (CoC) and ADAC records.
         </p>
       </section>
 
@@ -39,7 +39,8 @@ export default function HandbookPage() {
             </li>
             <li>
               <strong>30-Minute Continuous Power (Nennleistung):</strong> Required for Austrian{" "}
-              <em>motorbezogene Versicherungssteuer</em>. Use the continuous rating recorded for the vehicle.
+              <em>motorbezogene Versicherungssteuer</em>. Use the documented 30-minute
+              rating (Nennleistung) for the exact variant. Peak motor power cannot substitute for it.
             </li>
             <li>
               <strong>Planned verification checks</strong> — Integration with readiness checks,
@@ -54,7 +55,9 @@ export default function HandbookPage() {
         <h2 className="text-xl font-semibold">3. Badges &amp; Warnings Guide</h2>
         <ul className="space-y-2 text-sm text-slate-700">
           <li>
-            <strong>VERIFIED:</strong> Backed by primary OEM, ADAC, ÖAMTC, or Eurotax evidence.
+            <strong>VERIFIED:</strong> The value has been checked against evidence for the
+            specific field, vehicle variant and market. For Austrian own weight and 30-minute
+            power, use a CoC, manufacturer documentation or an applicable ADAC record.
           </li>
           <li>
             <strong>~ Est. (planned)</strong> — A display estimate may use a VAT-adjusted price

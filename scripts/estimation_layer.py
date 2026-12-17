@@ -10,9 +10,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, asdict, replace
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from enum import Enum
 import json
+import logging
 import math
+from numbers import Real
 from types import MappingProxyType
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -61,19 +64,27 @@ class StatutoryFirewallError(ValueError):
 
 def compute_e1_de_to_at(de_gross_eur: float) -> int:
     """E1_CROSS_MARKET VAT-adjusted proxy (DE -> AT): DE_gross * (1.20 / 1.19) rounded to nearest €10."""
-    raw = de_gross_eur * (1.20 / 1.19)
+    raw = _positive_number(de_gross_eur) * (1.20 / 1.19)
     return int(round(raw / 10.0) * 10)
 
 
 def compute_e1_at_to_de(at_gross_eur: float) -> int:
     """E1_CROSS_MARKET VAT-adjusted proxy (AT -> DE): AT_gross * (1.19 / 1.20) rounded to nearest €10."""
-    raw = at_gross_eur * (1.19 / 1.20)
+    raw = _positive_number(at_gross_eur) * (1.19 / 1.20)
     return int(round(raw / 10.0) * 10)
 
 
-def _positive_number(value: float) -> None:
-    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+def _positive_number(value: Real | Decimal) -> float:
+    """Normalize preview values to JSON numbers. Verified ledger values stay upstream."""
+    if isinstance(value, bool) or not isinstance(value, (Real, Decimal)):
         raise ValueError("Expected a finite positive number")
+    try:
+        normalized = float(value)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("Expected a finite positive number") from exc
+    if not math.isfinite(normalized) or normalized <= 0:
+        raise ValueError("Expected a finite positive number")
+    return normalized
 
 
 def _utc(dt: datetime) -> datetime:
@@ -108,7 +119,7 @@ class EstimateRecord:
     upper_bound: Optional[float] = None
 
     def __post_init__(self) -> None:
-        _positive_number(self.value)
+        object.__setattr__(self, "value", _positive_number(self.value))
         if ValueStatus(self.value_status) != ValueStatus.ESTIMATED:
             raise ValueError("Estimate records must remain ESTIMATED")
         if not isinstance(self.source_observation_ids, (list, tuple)) or not all(
@@ -120,11 +131,13 @@ class EstimateRecord:
         object.__setattr__(self, "value_status", ValueStatus.ESTIMATED)
         object.__setattr__(self, "status", EstimateStatus(self.status))
 
-        if self.field in ESTIMABLE_PRICE_FIELDS:
-            pass
-        elif self.field in ESTIMABLE_E3_ONLY_FIELDS and self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER:
-            pass
-        else:
+        # Retired observations retain their original field even when policy changes.
+        if self.status == EstimateStatus.ACTIVE and not (
+            self.field in ESTIMABLE_PRICE_FIELDS or (
+                self.field in ESTIMABLE_E3_ONLY_FIELDS
+                and self.estimation_tier == EstimationTier.E3_PRESS_OR_DEALER
+            )
+        ):
             raise ValueError(
                 f"Field '{self.field}' is not allowlisted for tier '{self.estimation_tier.value}'."
             )
@@ -220,13 +233,23 @@ class EstimationStore:
             )
 
         exact_k = (config_id, field_name, target_market, model_year, effective_period, price_basis)
-        _positive_number(verified_value)
+        verified_value = _positive_number(verified_value)
         if not isinstance(observation_id, str) or not observation_id.strip():
             raise ValueError("Missing verified observation ID")
         existing = self._active.get(exact_k)
+        instant = now or datetime.now(timezone.utc)
         if existing is None:
+            candidates = [
+                key for key, rec in self._active.items()
+                if key[:3] == exact_k[:3] and not rec.is_expired(instant)
+            ]
+            if candidates:
+                logging.getLogger(__name__).warning(
+                    "Estimate qualifier mismatch: requested=%r active_candidates=%r",
+                    exact_k, candidates,
+                )
             return None
-        if existing.is_expired(now or datetime.now(timezone.utc)):
+        if existing.is_expired(instant):
             self._archive(exact_k, replace(existing, status=EstimateStatus.EXPIRED))
             return None
 
@@ -270,7 +293,11 @@ def assert_statutory_ready(
     required_fields: Optional[frozenset[str]] = None,
     include_estimated: Optional[bool] = None,
 ) -> None:
-    """Unconditionally reject missing or ESTIMATED inputs for statutory/verified-TCO surfaces."""
+    """Check trusted, internally resolved statuses only.
+
+    This helper does not authenticate provenance. Integrations must resolve each
+    status from accepted evidence and never forward a client-supplied status map.
+    """
     _ = include_estimated  # intentionally ignored — unconditional rejection
     if required_fields is not None:
         if not required_fields.issuperset(STATUTORY_REQUIRED_FIELDS):

@@ -3,6 +3,8 @@
 from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import FrozenInstanceError, replace
+from decimal import Decimal
+from unittest.mock import patch
 import json
 import sys
 import tempfile
@@ -350,6 +352,43 @@ class TestEstimateIntegrity(unittest.TestCase):
                 path.write_text(json.dumps(data), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     EstimationStore.load(path)
+
+    def test_mismatch_logs_only_live_candidates_for_same_market(self):
+        with self.assertLogs("estimation_layer", level="WARNING") as logs:
+            self.assertIsNone(self.ingest(model_year=None))
+        self.assertIn("2026-01", logs.output[0])
+        self.assertIn("gross_list_eur", logs.output[0])
+        self.assertFalse(self.store.history)
+        with self.assertNoLogs("estimation_layer"):
+            self.assertIsNone(self.store.ingest_verified(
+                "other", "at_eur_price", "AT", 40000, "obs", "PRIORITY_1"
+            ))
+
+    def test_archived_field_survives_policy_change(self):
+        original = self.ingest()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "history.json"
+            self.store.save(path)
+            with patch("estimation_layer.ESTIMABLE_PRICE_FIELDS", frozenset()):
+                loaded = EstimationStore.load(path)
+                self.assertEqual(loaded.history, (original,))
+                with self.assertRaises(ValueError):
+                    loaded.add_estimate(self.rec)
+                data = self.store.to_dict()
+                data["history"][0]["value_status"] = "VERIFIED"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    EstimationStore.load(path)
+
+    def test_decimal_preview_inputs_and_persistence(self):
+        self.store = EstimationStore()
+        self.store.add_estimate(replace(self.rec, value=Decimal("41340.00")))
+        result = self.ingest(verified_value=Decimal("40000.00"))
+        self.assertEqual(result.signed_error_pct, 3.35)
+        json.dumps(self.store.to_dict(), allow_nan=False)
+        for value in (Decimal("NaN"), Decimal("Infinity"), Decimal("0"), Decimal("-1")):
+            with self.assertRaises(ValueError):
+                replace(self.rec, value=value)
 
     def test_exact_key_only(self):
         for mismatch in (dict(model_year=None), dict(effective_period=None),
