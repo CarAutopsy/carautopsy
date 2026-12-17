@@ -94,7 +94,7 @@ class TestEstimationLayer(unittest.TestCase):
         with self.assertRaises(ValueError):
             store.add_estimate(rec)
 
-    def test_mismatched_model_year_still_supersedes_and_requires_priority_1_or_2(self):
+    def test_omitted_model_year_supersedes_and_requires_priority_1_or_2(self):
         store = EstimationStore()
         rec = EstimateRecord(
             estimate_id="est-synth-my",
@@ -134,6 +134,126 @@ class TestEstimationLayer(unittest.TestCase):
         self.assertIsNotNone(superseded)
         self.assertEqual(superseded.status, EstimateStatus.SUPERSEDED)
         self.assertEqual(superseded.signed_error_pct, -3.84)
+
+    def test_mismatched_model_year_returns_none(self):
+        store = EstimationStore()
+        rec = EstimateRecord(
+            estimate_id="est-synth-my26",
+            config_id="synthetic.test.bev",
+            field="at_eur_price",
+            value=41340,
+            estimation_tier=EstimationTier.E1_CROSS_MARKET,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e1-vat-v1",
+            target_market="AT",
+            source_market="DE",
+            source_observation_ids=["obs-synth-de"],
+            source_effective_date="2026-10-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-12-17T00:00:00Z",
+            model_year="2026",
+        )
+        store.add_estimate(rec)
+        res = store.ingest_verified(
+            config_id="synthetic.test.bev",
+            field_name="at_eur_price",
+            target_market="AT",
+            verified_value=42990,
+            observation_id="obs-synth-my27",
+            evidence_class=EvidenceClass.PRIORITY_2,
+            model_year="2027",
+        )
+        self.assertIsNone(res)
+        self.assertEqual(len(store.active), 1)
+
+    def test_ambiguous_fallback_raises(self):
+        store = EstimationStore()
+        for my in ("2025", "2026"):
+            store.add_estimate(
+                EstimateRecord(
+                    estimate_id=f"est-synth-{my}",
+                    config_id="synthetic.test.bev",
+                    field="at_eur_price",
+                    value=41340,
+                    estimation_tier=EstimationTier.E1_CROSS_MARKET,
+                    estimation_basis="SYNTHETIC_TEST_ONLY",
+                    estimation_model_version="e1-vat-v1",
+                    target_market="AT",
+                    source_market="DE",
+                    source_observation_ids=["obs-synth-de"],
+                    source_effective_date="2026-10-01",
+                    evidence_ref="https://example.com",
+                    estimated_at="2026-12-17T00:00:00Z",
+                    model_year=my,
+                )
+            )
+        with self.assertRaises(ValueError):
+            store.ingest_verified(
+                config_id="synthetic.test.bev",
+                field_name="at_eur_price",
+                target_market="AT",
+                verified_value=42990,
+                observation_id="obs-synth-ambig",
+                evidence_class=EvidenceClass.PRIORITY_2,
+                model_year=None,
+            )
+        self.assertEqual(len(store.active), 2)
+
+    def test_get_active_and_naive_utc_normalization(self):
+        store = EstimationStore()
+        rec = EstimateRecord(
+            estimate_id="est-synth-naive",
+            config_id="synthetic.test.bev",
+            field="at_eur_price",
+            value=30000,
+            estimation_tier=EstimationTier.E3_PRESS_OR_DEALER,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e3-v1",
+            target_market="AT",
+            source_market="AT",
+            source_observation_ids=[],
+            source_effective_date="2026-09-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-09-01T00:00:00",  # naive
+        )
+        self.assertTrue(rec.estimated_at.endswith("+00:00"))
+        store.add_estimate(rec)
+        self.assertEqual(len(store.get_active(now=datetime(2026, 9, 15, tzinfo=timezone.utc))), 1)
+        self.assertEqual(len(store.get_active(now=datetime(2026, 12, 17, tzinfo=timezone.utc))), 0)
+
+    def test_consumption_allowed_for_e3_rejected_for_e1(self):
+        rec_e3 = EstimateRecord(
+            estimate_id="est-synth-cons-e3",
+            config_id="synthetic.test.bev",
+            field="consumption_kwh_100km",
+            value=15.6,
+            estimation_tier=EstimationTier.E3_PRESS_OR_DEALER,
+            estimation_basis="SYNTHETIC_TEST_ONLY",
+            estimation_model_version="e3-v1",
+            target_market="AT",
+            source_market="AT",
+            source_observation_ids=[],
+            source_effective_date="2026-12-01",
+            evidence_ref="https://example.com",
+            estimated_at="2026-12-17T00:00:00Z",
+        )
+        self.assertEqual(rec_e3.value, 15.6)
+        with self.assertRaises(ValueError):
+            EstimateRecord(
+                estimate_id="est-synth-cons-e1",
+                config_id="synthetic.test.bev",
+                field="consumption_kwh_100km",
+                value=15.6,
+                estimation_tier=EstimationTier.E1_CROSS_MARKET,
+                estimation_basis="SYNTHETIC_TEST_ONLY",
+                estimation_model_version="e1-v1",
+                target_market="AT",
+                source_market="DE",
+                source_observation_ids=[],
+                source_effective_date="2026-12-01",
+                evidence_ref="https://example.com",
+                estimated_at="2026-12-17T00:00:00Z",
+            )
 
     def test_e3_expiry_after_90_days(self):
         store = EstimationStore()
