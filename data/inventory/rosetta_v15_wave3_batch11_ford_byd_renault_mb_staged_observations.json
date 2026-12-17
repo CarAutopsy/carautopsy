@@ -1,0 +1,126 @@
+{
+  "batch_id": "v15-wave3-batch11-ford-byd-renault-mb",
+  "generated_at": "2026-12-17T06:54:00+01:00",
+  "baseline_report": "all_missing_bev_fields_v15.md",
+  "audit_status": "PENDING_ANTIGRAVITY_AUDIT",
+  "rules_applied": {
+    "at_own_weight_kg": "Leergewicht (EU) - 75 kg (KFG statutory Eigengewicht)",
+    "electric_continuous_power_kw": "30-minute rated continuous power (Nennleistung in kW)"
+  },
+  "observations": [
+    {
+      "make": "ford",
+      "model": "Puma Gen-E",
+      "variant": "Gen-E / Premium / Black / BlueCruise (124 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 52,
+        "at_own_weight_kg": 1488
+      },
+      "raw_eu_curb_weight_kg": 1563,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/puma/ii-facelift/349400/",
+      "audit_note": "ADAC Puma Gen-E (01/25-02/26 & ab 02/26, 124 kW): Nennleistung 52 kW; EU 1,563 kg -> 1,488 kg AT own weight. Applies across all 6 Puma Gen-E 124 kW trims."
+    },
+    {
+      "make": "ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 70,
+        "at_own_weight_kg": 1833
+      },
+      "raw_eu_curb_weight_kg": 1908,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/ford/explorer-ev/1generation/327512/",
+      "audit_note": "ADAC Explorer EV Standard Range 52 kWh RWD (125 kW): Nennleistung 70 kW; EU 1,908 kg -> 1,833 kg AT own weight."
+    },
+    {
+      "make": "byd",
+      "model": "Sealion 7",
+      "variant": "Comfort (RWD 230 kW)",
+      "fields": {
+        "at_own_weight_kg": 2150,
+        "gross_vehicle_weight_kg": 2635,
+        "electric_continuous_power_kw": 70
+      },
+      "raw_eu_curb_weight_kg": 2225,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337793/",
+      "audit_note": "ADAC BYD Sealion 7 Comfort RWD (ab 11/24, 230 kW): EU 2,225 kg -> 2,150 kg AT own weight; GVW 2,635 kg; Nennleistung 70 kW."
+    },
+    {
+      "make": "byd",
+      "model": "Sealion 7",
+      "variant": "Design (AWD 390 kW)",
+      "fields": {
+        "at_own_weight_kg": 2265,
+        "gross_vehicle_weight_kg": 2750,
+        "electric_continuous_power_kw": 145
+      },
+      "raw_eu_curb_weight_kg": 2340,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337794/",
+      "audit_note": "ADAC BYD Sealion 7 Design AWD (ab 11/24, 390 kW): EU 2,340 kg -> 2,265 kg AT own weight; GVW 2,750 kg; Nennleistung 145 kW."
+    },
+    {
+      "make": "byd",
+      "model": "Sealion 7",
+      "variant": "Excellence (AWD 390 kW)",
+      "fields": {
+        "at_own_weight_kg": 2360,
+        "gross_vehicle_weight_kg": 2845,
+        "electric_continuous_power_kw": 145
+      },
+      "raw_eu_curb_weight_kg": 2435,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/byd/sealion-7/1generation/337795/",
+      "audit_note": "ADAC BYD Sealion 7 Excellence AWD (ab 11/24, 390 kW): EU 2,435 kg -> 2,360 kg AT own weight; GVW 2,845 kg; Nennleistung 145 kW."
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "CLA 250 elektrisch (MMA, 800V)",
+      "variant": "Standard (200 kW RWD)",
+      "fields": {
+        "at_own_weight_kg": 1980,
+        "gross_vehicle_weight_kg": 2510,
+        "electric_continuous_power_kw": 145
+      },
+      "raw_eu_curb_weight_kg": 2055,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/cla/174-178/340263/",
+      "audit_note": "ADAC CLA Coupé 250+ elektrisch (174/178, 200 kW): EU 2,055 kg -> 1,980 kg AT own weight; GVW 2,510 kg; Nennleistung 145 kW."
+    },
+    {
+      "make": "renault",
+      "model": "4 E-Tech",
+      "variant": "Evolution 120 Urban Range (90 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 78,
+        "at_own_weight_kg": 1410,
+        "gross_vehicle_weight_kg": 1895
+      },
+      "raw_eu_curb_weight_kg": 1485,
+      "source_url": "https://www.adac.de/fahrzeugwelt/auto/renault/renault-4-e-tech-6877/",
+      "audit_note": "ADAC Renault 4 E-Tech Evolution 120 Urban Range (90 kW): Nennleistung 78 kW; EU 1,485 kg -> 1,410 kg AT own weight; GVW 1,895 kg."
+    },
+    {
+      "make": "renault",
+      "model": "4 E-Tech",
+      "variant": "Techno / Iconic 150 Comfort Range (110 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 78,
+        "at_own_weight_kg": 1462,
+        "gross_vehicle_weight_kg": 1980
+      },
+      "raw_eu_curb_weight_kg": 1537,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/348051/",
+      "audit_note": "ADAC Renault 4 E-Tech 150 Comfort Range (110 kW): Nennleistung 78 kW; EU 1,537 kg (Advance 1,510 kg) -> 1,462 kg AT own weight; GVW 1,980 kg."
+    },
+    {
+      "make": "renault",
+      "model": "Scenic E-Tech",
+      "variant": "220 Long Range (87 kWh, 160 kW)",
+      "fields": {
+        "electric_continuous_power_kw": 55,
+        "at_own_weight_kg": 1852
+      },
+      "raw_eu_curb_weight_kg": 1927,
+      "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/scenic/v/339983/",
+      "audit_note": "ADAC Scénic E-Tech 220 Long Range (87 kWh, 160 kW): Nennleistung 55 kW; EU 1,927 kg -> 1,852 kg AT own weight."
+    }
+  ]
+}
