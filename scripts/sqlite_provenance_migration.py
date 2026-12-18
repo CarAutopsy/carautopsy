@@ -70,22 +70,32 @@ def migrate(conn: sqlite3.Connection) -> dict[str, list[str]]:
 def project_evidence(conn: sqlite3.Connection, inventory: dict[str, Any]) -> dict[str, int]:
     """Fill the new columns from the JSON ledger where metadata exists.
 
-    Matching is exact on (config_id, field_name, value) for assertions and
-    (config_id, market, price_value) for offers, so nothing is attributed to
-    the wrong row. Values absent from JSON stay NULL (never invented).
+    Matching is exact on (config_id, field_name, value, source_id) for
+    assertions and (config_id, market, price_value, source_ids_json) for
+    offers, so nothing is attributed to the wrong row. The assertion key
+    includes source_id because (config_id, field_name, value) alone is shared
+    by 214 duplicate keys in the committed inventory; updating on the shorter
+    key would silently keep only the last write. Values absent from JSON stay
+    NULL (never invented).
     """
     stats = {"assertions_projected": 0, "offers_projected": 0}
     for cfg in inventory.get("configurations", []):
         cid = cfg["config_id"]
         for a in cfg.get("spec_assertions") or []:
+            source_id = a.get("source_id")
+            if not source_id:
+                raise ValueError(
+                    f"assertion without source_id cannot be projected unambiguously: "
+                    f"{cid}.{a.get('field')}={a.get('value')}")
             fields = {k: a.get(k) for k in ROUND_TRIP_FIELDS if a.get(k) is not None}
             fields = {k: v if isinstance(v, (str, int, float)) else json_dumps(v) for k, v in fields.items()}
             if not fields:
                 continue
             cols = ", ".join(f'"{k}" = ?' for k in fields)
             conn.execute(
-                f"UPDATE spec_assertions SET {cols} WHERE config_id = ? AND field_name = ? AND value_num = ?",
-                (*fields.values(), cid, a["field"], a["value"]),
+                f"UPDATE spec_assertions SET {cols} "
+                "WHERE config_id = ? AND field_name = ? AND value_num = ? AND source_id = ?",
+                (*fields.values(), cid, a["field"], a["value"], source_id),
             )
             stats["assertions_projected"] += 1
         for o in cfg.get("market_observations") or []:

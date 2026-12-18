@@ -11,7 +11,9 @@
 
 **Engineering is complete and reproducible**: the consolidation builder exits 0 in isolated
 environments, two independent rebuilds are byte-identical in JSON and semantically identical in
-SQLite, correction rules are precondition-guarded and idempotent, and the full test suites pass.
+SQLite, correction rules are precondition-guarded and idempotent, and the full test suite passes
+except the optional headless-PDF test (1858 passed, 43 skipped, 1 failed; the local Edge build
+exits 0 without writing a PDF - environmental, not a code defect).
 
 **The commercial database is not complete**: no configuration has document-complete evidence,
 market scope approval or a digest-bound human review. 0 of 89 matrix-ready pairs are eligible for
@@ -35,23 +37,33 @@ the owner's DE-only scope decision.
 
 ## 3. B023 evidence recovery
 
-All 1661 B023 migration candidates were processed deterministically: **982 applied** as
-document-verified metadata (source URL/kind/market, 30-min or AT-Eigengewicht basis, documented
-day dates), **318 staged** (value status, price-basis mapping, legacy catalog reuse - all require
-owner policy or digest-bound review), **361 rejected** (unconfirmed variant identity, missing
-locator or document hash, quarantined targets, documented conflicts, source-market mismatch,
-ambiguous SQLite duplicate keys). No VERIFIED status and no approval was manufactured. B023's
-own recovery counts (72 document-verified offers, 202 assertions, 165 statutory candidates,
-38 day dates) are reproduced in the receipt with denominator explanations.
+All 1661 B023 migration candidates were processed deterministically: **811 applied** as
+metadata (165 B023 assertions with document-verified provenance - 660 field candidates - and
+151 offer field candidates; no VERIFIED status), **408 staged** (318 policy- or
+approval-dependent, plus 90 metadata field candidates on 36 assertions labelled
+`DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED`), **81 removed** (metadata on 23 `UNRECOVERABLE`
+assertions, including AT-Eigengewicht citations to ADAC/OAMTC articles) and **361 rejected**
+(unconfirmed variant identity, missing locator or document hash, quarantined targets,
+documented conflicts, source-market mismatch, ambiguous SQLite duplicate keys). No VERIFIED
+status and no approval was manufactured. B023's own recovery counts (72 document-verified
+offers, 202 assertions, 165 statutory candidates, 38 day dates) are reproduced in the receipt
+with denominator explanations.
 
-B023 was revalidated against B021: 112 active decision digests match; the two stale Tesla
-Standard RWD digests are non-ready decisions re-pinned in the owner batch register.
+B023 was revalidated against B021: 112 active decision digests match; the two Tesla
+Standard RWD decisions remain stale in the owner batch register (`stale_digest_against_c79: true`,
+no current digest recorded) and were not re-pinned.
 
 ## 4. What changed in this operation
 
-- 36 correction rules (`B024-META-001..036`) applying B023 document-verified metadata.
+- 201 per-assertion correction rules: `B024-ASSERT-0001..0165` apply B023 document-verified
+  provenance; `B024-STAGE-001..036` mark review-required assertions without provenance. 36
+  `B024-EVID-001..036` rules carry offer/evidence metadata. No wholesale assertion-array patch
+  remains.
 - No vehicle value changed: specs and assertion values are identical before/after.
 - Matrix membership, scenarios and near-ready queue are unchanged (89 pairs, 20 expanded scenarios).
+- The committed SQLite database carries no provenance columns. `scripts/sqlite_provenance_migration.py`
+  prepares the additive migration (the assertion projection key includes `source_id`) and is
+  exercised on temporary copies only; it is not applied to `data/inventory/carautopsy.db`.
 
 ## 5. Runtime serving customers
 

@@ -63,5 +63,48 @@ class SqliteProvenanceMigrationTests(unittest.TestCase):
         self.assertIsNone(row)  # legacy offers declare no value_status: never invented
 
 
+class SqliteProvenanceKeyTests(unittest.TestCase):
+    """(config_id, field, value) is not unique: the projection key must be."""
+
+    def setUp(self):
+        self.conn = sqlite3.connect(":memory:")
+        self.conn.execute(
+            "CREATE TABLE spec_assertions (id INTEGER PRIMARY KEY, config_id TEXT NOT NULL, "
+            "field_name TEXT NOT NULL, value_num REAL NOT NULL, source_kind TEXT NOT NULL, source_id TEXT NOT NULL)")
+        self.conn.execute(
+            "CREATE TABLE market_observations (id INTEGER PRIMARY KEY, config_id TEXT NOT NULL, market TEXT NOT NULL, "
+            "price_value REAL NOT NULL, currency TEXT NOT NULL, price_basis TEXT, price_date TEXT, vat_status TEXT, "
+            "source_ids_json TEXT NOT NULL)")
+        self.conn.executemany(
+            "INSERT INTO spec_assertions (config_id, field_name, value_num, source_kind, source_id) VALUES (?, ?, ?, ?, ?)",
+            [("example.bev", "electric_peak_power_kw", 150.0, "MOTOR ATLAS", "src-a"),
+             ("example.bev", "electric_peak_power_kw", 150.0, "MOTOR ATLAS", "src-b")])
+        self.inventory = {"configurations": [{
+            "config_id": "example.bev",
+            "spec_assertions": [
+                {"field": "electric_peak_power_kw", "value": 150.0, "source_id": "src-a",
+                 "source_url": "https://a.test/doc.pdf"},
+                {"field": "electric_peak_power_kw", "value": 150.0, "source_id": "src-b",
+                 "source_url": "https://b.test/doc.pdf"},
+            ],
+        }]}
+
+    def tearDown(self):
+        self.conn.close()
+
+    def test_duplicate_assertion_key_does_not_last_write_win(self):
+        spm.migrate(self.conn)
+        spm.project_evidence(self.conn, self.inventory)
+        rows = dict(self.conn.execute("SELECT source_id, source_url FROM spec_assertions"))
+        self.assertEqual(rows, {"src-a": "https://a.test/doc.pdf", "src-b": "https://b.test/doc.pdf"})
+
+    def test_assertion_without_source_id_fails_closed(self):
+        spm.migrate(self.conn)
+        broken = {"configurations": [{"config_id": "example.bev", "spec_assertions": [
+            {"field": "electric_peak_power_kw", "value": 150.0, "source_url": "https://x.test/doc.pdf"}]}]}
+        with self.assertRaises(ValueError):
+            spm.project_evidence(self.conn, broken)
+
+
 if __name__ == "__main__":
     unittest.main()

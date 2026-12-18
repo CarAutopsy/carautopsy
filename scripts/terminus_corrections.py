@@ -16,6 +16,9 @@ Guardrails (B018):
   removals of already-absent targets are no-ops).
 - Missing patch targets, duplicate additions with different content and
   unexpected existing values fail closed.
+- ``patch_assertion`` rules address one ``spec_assertions`` entry by
+  ``(config_id, assertion_index)`` and patch individual metadata fields, so
+  sibling assertions in the same configuration are never rewritten.
 """
 from __future__ import annotations
 
@@ -53,7 +56,7 @@ def apply_terminus_corrections(
     doc = corrections if corrections is not None else load_corrections()
     by_id = {c["config_id"]: c for c in configs}
     stats = {
-        "add_config": 0, "remove_config": 0, "patch_config": 0,
+        "add_config": 0, "remove_config": 0, "patch_config": 0, "patch_assertion": 0,
         "add_config_already_applied": 0, "remove_config_already_absent": 0,
         "patch_fields_already_applied": 0, "missing_targets": [],
     }
@@ -111,6 +114,36 @@ def apply_terminus_corrections(
                         raise CorrectionError(f"{rule_id}: unexpected existing value for unset {cid}.{key}")
                 del cfg[key]
             stats["patch_config"] += 1
+        elif kind == "patch_assertion":
+            cfg = by_id.get(cid)
+            if cfg is None:
+                raise CorrectionError(f"{rule_id}: assertion patch target config missing: {cid}")
+            assertions = cfg.get("spec_assertions")
+            if not isinstance(assertions, list):
+                raise CorrectionError(f"{rule_id}: {cid} has no spec_assertions list")
+            index = rule.get("assertion_index")
+            if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < len(assertions):
+                raise CorrectionError(f"{rule_id}: assertion index out of range for {cid}: {index!r}")
+            target = assertions[index]
+            if not isinstance(target, dict):
+                raise CorrectionError(f"{rule_id}: assertion {cid}[{index}] is not an object")
+            for key, value in (rule.get("set") or {}).items():
+                current = target.get(key, _ABSENT)
+                if current == value:
+                    stats["patch_fields_already_applied"] += 1
+                    continue
+                if verify_preconditions:
+                    exp_val, has_exp = _expected(expect, key)
+                    if not has_exp:
+                        raise CorrectionError(f"{rule_id}: no recorded precondition for {cid}[{index}].{key}")
+                    if current != exp_val:
+                        raise CorrectionError(
+                            f"{rule_id}: unexpected existing value for {cid}[{index}].{key}: "
+                            f"{current if current is not _ABSENT else '<absent>'!r} "
+                            f"(expected {(exp_val if exp_val is not _ABSENT else '<absent>')!r})"
+                        )
+                target[key] = copy.deepcopy(value)
+            stats["patch_assertion"] += 1
         else:
             raise CorrectionError(f"Unknown correction rule kind: {kind!r} ({rule_id})")
     return list(by_id.values()), stats
