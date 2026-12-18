@@ -1,0 +1,2076 @@
+{
+  "schema_version": "carautopsy.terminus_b012.external_acquisition_reconciliation.v1",
+  "operation": "TERMINUS B012",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "repository": "https://github.com/CarAutopsy/carautopsy",
+  "pr_url": "https://github.com/CarAutopsy/carautopsy/pull/543",
+  "branch": "research/rosetta-europe-ii-terminus-b002",
+  "start_head": "912838199c270e6a7c4d039d218111eba82159a2",
+  "start_tree": "dfe850aabeba6e4094daa35d299ec5443f1a2e71",
+  "database_reference_head": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
+  "database_reference_tree": "7d2a7080b76db3440057716e5fa45647ab4633cd",
+  "old_b010_reference_head": "f4e23a396800dcb28ca6ae2b3ba31805e36b34cb",
+  "b011_reference_head": null,
+  "b011_status": "NOT_PUBLISHED_ON_ORIGIN_AT_EXECUTION; all 48 configurations flagged for revalidation when B011 engineering checkpoint publishes",
+  "policy": {
+    "production_sqlite_modified": false,
+    "inventory_json_modified": false,
+    "admission_rules_modified": false,
+    "readiness_matrix_modified": false,
+    "reviews_json_modified": false,
+    "human_approval_register_modified": false,
+    "opencode_branch_modified": false,
+    "human_approvals_recorded": false,
+    "human_approval_status_all": "PENDING",
+    "production_admission_ready": 0,
+    "restricted_source_bytes_committed": false,
+    "private_correspondence_committed": false,
+    "new_external_research": false,
+    "external_contact_made": false,
+    "emails_sent": 0,
+    "forms_submitted": 0
+  },
+  "counts": {
+    "original_at_weight_targets": 37,
+    "classification_counts": {
+      "AT_APPLICABLE": 13,
+      "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL": 6,
+      "IDENTITY_UNRESOLVED": 15,
+      "DUPLICATE_MAPPING_PENDING": 3
+    },
+    "confirmed_at_weight_requirements": 13,
+    "conditional_at_weight_requirements": 24,
+    "confirmed_distinct_documents": 17,
+    "conditional_distinct_documents": 21,
+    "distinct_external_document_requirements": 38,
+    "document_counts_by_category": {
+      "CONFIRMED_AT_WEIGHT": 13,
+      "CONFIRMED_AT_PRICE": 1,
+      "CONFIRMED_TESLA_MISSING_FIELDS": 3,
+      "CONDITIONAL_AT_WEIGHT": 18,
+      "CONDITIONAL_NON_OFFER": 3
+    },
+    "grouped_requirements_total": 19,
+    "confirmed_grouped_requirements": 9,
+    "conditional_grouped_requirements": 10,
+    "contact_groups_total": 18,
+    "confirmed_manufacturer_importer_contact_requests": 8,
+    "conditional_manufacturer_importer_contact_requests": 10,
+    "confirmed_contact_groups": [
+      "EXT-CONTACT-ZEEKR",
+      "EXT-CONTACT-VOLKSWAGEN",
+      "EXT-CONTACT-RENAULT",
+      "EXT-CONTACT-NISSAN",
+      "EXT-CONTACT-TOYOTA",
+      "EXT-CONTACT-HYUNDAI",
+      "EXT-CONTACT-SMART",
+      "EXT-CONTACT-TESLA"
+    ],
+    "conditional_contact_groups": [
+      "EXT-COND-VOLVO-IDENTITY",
+      "EXT-COND-FIAT-IDENTITY",
+      "EXT-COND-SUZUKI-IDENTITY",
+      "EXT-COND-SMART-IDENTITY",
+      "EXT-COND-MAZDA-IDENTITY",
+      "EXT-COND-OPEL-IDENTITY",
+      "EXT-COND-BMW-IDENTITY",
+      "EXT-COND-LUCID-NON-OFFER",
+      "EXT-COND-RENAULT-NON-OFFER",
+      "EXT-COND-HYUNDAI-NON-OFFER"
+    ],
+    "unsent_drafts_prepared": 8,
+    "identified_confirmed_group_not_separate_manufacturer_request": "EXT-REQ-SMART-AT-PRICE-LIST (document family OFFICIAL_AT_OEM_GROSS_PRICE_LIST) under contact group EXT-CONTACT-SMART: it shares the smart manufacturer/importer contact with EXT-REQ-SMART-AT-COC. It is the 9th confirmed grouped requirement but only the 8th distinct manufacturer/importer contact is counted once; it is not a separate manufacturer/importer request.",
+    "unresolved_commercial_identities": 13,
+    "weight_targets_classified_identity_unresolved": 15
+  },
+  "verification": {
+    "37_targets": true,
+    "13_confirmed": true,
+    "6_not_offered": true,
+    "15_identity_unresolved": true,
+    "3_duplicate_mapping_pending": true,
+    "17_confirmed_docs": true,
+    "21_conditional_docs": true,
+    "38_total_docs": true,
+    "19_grouped_requirements": true,
+    "9_confirmed_grouped": true,
+    "10_conditional_grouped": true,
+    "8_confirmed_requests": true,
+    "10_conditional_requests": true
+  },
+  "identity_set_reconciliation": {
+    "weight_targets_identity_unresolved_count": 15,
+    "commercial_identities_unresolved_count": 13,
+    "overlap_count": 13,
+    "explanation": "The 15 AT-weight targets classified IDENTITY_UNRESOLVED = the 13 unresolved commercial identities + 2 smart configurations whose commercial identity was resolved at research level in B005 but whose Austrian trim/offer identity remains unresolved for AT price/weight scope. Both smart rows are marked IDENTITY_UNRESOLVED in remaining_at_price_resolution.json and are outside the 13-configuration commercial identity_unresolved set.",
+    "weight_targets_identity_unresolved_ids": [
+      "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "mazda.6e.258-homura-plus.rwd.bev",
+      "mazda.6e.258-takumi.rwd.bev",
+      "opel.frontera-electric.gs.fwd.bev",
+      "smart.5.premium-awd.awd.bev",
+      "smart.5.pro-plus-black-collection.rwd.bev",
+      "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "volvo.es90.twin-motor.ultra.awd.bev"
+    ],
+    "commercial_identities_unresolved_ids": [
+      "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "mazda.6e.258-homura-plus.rwd.bev",
+      "mazda.6e.258-takumi.rwd.bev",
+      "opel.frontera-electric.gs.fwd.bev",
+      "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "volvo.es90.twin-motor.ultra.awd.bev"
+    ],
+    "overlap_ids": [
+      "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "mazda.6e.258-homura-plus.rwd.bev",
+      "mazda.6e.258-takumi.rwd.bev",
+      "opel.frontera-electric.gs.fwd.bev",
+      "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "volvo.es90.twin-motor.ultra.awd.bev"
+    ],
+    "extra_weight_target_identity_ids": [
+      "smart.5.premium-awd.awd.bev",
+      "smart.5.pro-plus-black-collection.rwd.bev"
+    ],
+    "extra_explanation": "smart.5.pro-plus-black-collection.rwd.bev and smart.5.premium-awd.awd.bev: resolved as distinct variants in B005 identity_resolution_register/identity_review, but no official AT availability/trim evidence; RAPR marks them IDENTITY_UNRESOLVED.",
+    "commercial_unresolved_not_in_weight_identity": []
+  },
+  "grouped_requirements": [
+    {
+      "grouped_requirement_id": "EXT-CONTACT-ZEEKR",
+      "contact_group_id": "EXT-CONTACT-ZEEKR",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Zeekr Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.zeekr.at/",
+      "note": "Drei 7X-Varianten; exakte Batterie-/Antriebsangabe je Variante.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-VOLKSWAGEN",
+      "contact_group_id": "EXT-CONTACT-VOLKSWAGEN",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Volkswagen Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.volkswagen.at/",
+      "note": "Drei ID. Polo Varianten (37 kWh Life, 52 kWh Life, 52 kWh Style).",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-RENAULT",
+      "contact_group_id": "EXT-CONTACT-RENAULT",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Renault Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.renault.at/",
+      "note": "Nur Iconic plein sud ist bestätigte AT-Anforderung; Advance ist Nicht-Angebot (bedingte Gruppe).",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-NISSAN",
+      "contact_group_id": "EXT-CONTACT-NISSAN",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Nissan Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.nissan.at/",
+      "note": "Drei Micra Varianten (40 kWh Engage, 40 kWh Advance, 52 kWh Evolve).",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-TOYOTA",
+      "contact_group_id": "EXT-CONTACT-TOYOTA",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Toyota Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.toyota.at/",
+      "note": "Nur Urban Cruiser 61 kWh Teamplayer FWD.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-HYUNDAI",
+      "contact_group_id": "EXT-CONTACT-HYUNDAI",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Hyundai Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.hyundai.at/",
+      "note": "Nur Inster 49 kWh Cross Line; vier andere Inster-Trims sind Nicht-Angebot.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-REQ-SMART-AT-COC",
+      "contact_group_id": "EXT-CONTACT-SMART",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich Typgenehmigung; offizieller Kontaktweg https://at.smart.com/de/contact oder offizieller Importeur-Kontakt.",
+      "note": "Bestätigte AT-Eigengewichtsanforderung nur für Pro+. Gehört zum selben smart-Kontakt wie die AT-Bruttopreisliste.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "contact_group_id": "EXT-CONTACT-SMART",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "category": "CONFIRMED_AT_PRICE",
+      "document_families": [
+        "OFFICIAL_AT_OEM_GROSS_PRICE_LIST"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ],
+      "variant_target_count": 6,
+      "required_technical_fields": [
+        "market_observations.AT.price_value"
+      ],
+      "requested_documentary_proof": "Official Austrian OEM/importer gross list price (Bruttopreise inkl. MwSt./NoVA) for the smart #5 MY2026 lineup with documented effective date (Stand/Datum).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "The price-list document can cover all six smart #5 variants.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich Typgenehmigung; offizieller Kontaktweg https://at.smart.com/de/contact oder offizieller Importeur-Kontakt.",
+      "note": "Zweite Dokumentfamilie desselben smart-Kontakts: offizielle AT-Bruttopreisliste für Pro, Pro+, Pro+ Black Collection, Premium, Premium AWD und Brabus. Kein neunter Herstellerkontakt.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false,
+      "price_list_canonical_ids": [
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ]
+    },
+    {
+      "grouped_requirement_id": "EXT-CONTACT-TESLA",
+      "contact_group_id": "EXT-CONTACT-TESLA",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "document_families": [
+        "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg",
+        "specs.wltp_consumption_kwh_100km"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for each exact Model 3 Highland variant stating at_own_weight_kg (Austrian statutory Eigengewicht), gross_vehicle_weight_kg and WLTP consumption.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "At least one variant-specific official document per variant is required (3 variants). One request can ask for all three variants.",
+      "official_contact_or_route": "Offizieller Tesla-Kontaktweg für Typgenehmigung/Zulassung (über offizielle Tesla-Unternehmensseite; öffentliche Tesla-AT/DE-Seiten lieferten HTTP 403; keine E-Mail-Adresse in vorhandenen Quellen belegt).",
+      "note": "Confirmed requirement group is a Tesla manufacturer/importer request for 8 missing technical cells across 3 variants. It is not one of the 37 AT weight targets.",
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false,
+      "variant_ids_with_fields": {
+        "tesla.model-3.highland.long-range-rwd.bev": [
+          "specs.at_own_weight_kg",
+          "specs.gross_vehicle_weight_kg",
+          "specs.wltp_consumption_kwh_100km"
+        ],
+        "tesla.model-3.highland.performance.bev": [
+          "specs.at_own_weight_kg",
+          "specs.gross_vehicle_weight_kg",
+          "specs.wltp_consumption_kwh_100km"
+        ],
+        "tesla.model-3.highland.standard-rwd.bev": [
+          "specs.at_own_weight_kg",
+          "specs.gross_vehicle_weight_kg"
+        ]
+      }
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-VOLVO-IDENTITY",
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 4,
+      "target_canonical_ids": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "variant_target_count": 4,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Volvo Car Austria Importeur/Typgenehmigung; offizieller Kontaktweg volvocars.com/at (HTTP 403 am 2026-12-17).",
+      "note": "Zuerst Modelljahr-/Trim-/Leistungsidentität klären (B002 MY2026 passt nicht zur Denzel-MY27-AT-Liste), danach variantenspezifische CoC anfordern.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-FIAT-IDENTITY",
+      "contact_group_id": "EXT-COND-FIAT-IDENTITY",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Fiat/Stellantis Austria Importeur/Typgenehmigung; offizieller Kontaktweg fiat.at (HTTP 403 am 2026-12-17).",
+      "note": "AT-Listen zeigen Pop nur als 44 kWh; 52,8 kWh Pop hat keine exakte AT-Entsprechung.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-SUZUKI-IDENTITY",
+      "contact_group_id": "EXT-COND-SUZUKI-IDENTITY",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Suzuki Austria Importeur/Typgenehmigung; offizieller Kontaktweg suzuki.at.",
+      "note": "B002-Trims sind deutsche ADAC-Trims; AT-Lineup nutzt clear/shine/flash.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 5,
+      "target_canonical_ids": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.pro.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "variant_target_count": 5,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich Typgenehmigung; offizieller Kontaktweg https://at.smart.com/de/contact.",
+      "note": "Fünf bedingte CoC-Dokumente: 2 Identitätsklärungen (Pro+ Black Collection, Premium AWD) + 3 bestehende .my2026-Zeilen nach Duplicate Mapping (Pro, Premium, Brabus).",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-MAZDA-IDENTITY",
+      "contact_group_id": "EXT-COND-MAZDA-IDENTITY",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Mazda Austria Importeur/Typgenehmigung; offizieller Kontaktweg mazda.at.",
+      "note": "Offizieller Mazda-AT-Konfigurator ist MY2027; B002-Zeilen sind MY2026.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-OPEL-IDENTITY",
+      "contact_group_id": "EXT-COND-OPEL-IDENTITY",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Opel/Stellantis Austria Importeur/Typgenehmigung; offizieller Kontaktweg opel.at (HTTP 403).",
+      "note": "Identität und Preis ungeklärt; Denzel-PDF 404.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-BMW-IDENTITY",
+      "contact_group_id": "EXT-COND-BMW-IDENTITY",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "document_families": [
+        "IDENTITY_CONFIRMATION",
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "BMW Austria Importeur/Typgenehmigung; offizieller Kontaktweg bmw.at (Timeout am 2026-12-17).",
+      "note": "AT-Preisliste Timeout; Trim 50 M Sportpaket xDrive noch nicht gegen AT-Benennung verifiziert.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-LUCID-NON-OFFER",
+      "contact_group_id": "EXT-COND-LUCID-NON-OFFER",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Lucid Motors offizieller Kontakt via https://lucidmotors.com/de-de; keine AT-Marktpräsenz belegt.",
+      "note": "Ein Importeurs-Nichtangebotsschreiben wäre formell; kein CoC-Dokument nötig, wenn Owner die vorhandene Evidenz akzeptiert.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-RENAULT-NON-OFFER",
+      "contact_group_id": "EXT-COND-RENAULT-NON-OFFER",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "variant_target_count": 1,
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Renault Österreich Importeur/Typgenehmigung; offizieller Kontaktweg https://www.renault.at/",
+      "note": "AT-Preislisten-Lineup enthält kein Advance; ein Nichtangebotsschreiben wäre formell.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "grouped_requirement_id": "EXT-COND-HYUNDAI-NON-OFFER",
+      "contact_group_id": "EXT-COND-HYUNDAI-NON-OFFER",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONDITIONAL_NON_OFFER",
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "request_count": 1,
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "variant_target_count": 4,
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Hyundai Austria Importeur/Typgenehmigung; offizieller Kontaktweg https://www.hyundai.at/",
+      "note": "Ein Schreiben deckt vier Inster-Trims ab (Trend 42, Trend 49, Lounge 49, Prime 49), die nicht im AT-Lineup stehen.",
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    }
+  ],
+  "contact_groups": [
+    {
+      "contact_group_id": "EXT-CONTACT-ZEEKR",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-ZEEKR"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Zeekr Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.zeekr.at/",
+      "note": "Drei 7X-Varianten; exakte Batterie-/Antriebsangabe je Variante.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-VOLKSWAGEN",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-VOLKSWAGEN"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Volkswagen Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.volkswagen.at/",
+      "note": "Drei ID. Polo Varianten (37 kWh Life, 52 kWh Life, 52 kWh Style).",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-RENAULT",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-RENAULT"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Renault Österreich / Importeur Typgenehmigung; offizieller Kontaktweg https://www.renault.at/",
+      "note": "Nur Iconic plein sud ist bestätigte AT-Anforderung; Advance ist Nicht-Angebot (bedingte Gruppe).",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-NISSAN",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-NISSAN"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Nissan Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.nissan.at/",
+      "note": "Drei Micra Varianten (40 kWh Engage, 40 kWh Advance, 52 kWh Evolve).",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-TOYOTA",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-TOYOTA"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Toyota Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.toyota.at/",
+      "note": "Nur Urban Cruiser 61 kWh Teamplayer FWD.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-HYUNDAI",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-HYUNDAI"
+      ],
+      "document_families": [
+        "A",
+        "C",
+        "E",
+        "G",
+        "H",
+        "I",
+        "L",
+        "N",
+        "O",
+        "P",
+        "R",
+        "T",
+        "V",
+        "W",
+        "Y",
+        "_"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Hyundai Austria / Importeur Typgenehmigung; offizieller Kontaktweg https://www.hyundai.at/",
+      "note": "Nur Inster 49 kWh Cross Line; vier andere Inster-Trims sind Nicht-Angebot.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-SMART",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-REQ-SMART-AT-COC",
+        "EXT-REQ-SMART-AT-PRICE-LIST"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "OFFICIAL_AT_OEM_GROSS_PRICE_LIST"
+      ],
+      "distinct_document_count": 2,
+      "target_canonical_ids": [
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg",
+        "market_observations.AT.price_value"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion. | Official Austrian OEM/importer gross list price (Bruttopreise inkl. MwSt./NoVA) for the smart #5 MY2026 lineup with documented effective date (Stand/Datum).",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "Mehrere Dokumentfamilien: Die Preisliste kann alle sechs smart-#5-Varianten abdecken; das CoC/Eigengewicht-Dokument ist variantenspezifisch für Pro+.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich Typgenehmigung; offizieller Kontaktweg https://at.smart.com/de/contact oder offizieller Importeur-Kontakt.",
+      "note": "Bestätigte AT-Eigengewichtsanforderung nur für Pro+. Gehört zum selben smart-Kontakt wie die AT-Bruttopreisliste. | Zweite Dokumentfamilie desselben smart-Kontakts: offizielle AT-Bruttopreisliste für Pro, Pro+, Pro+ Black Collection, Premium, Premium AWD und Brabus. Kein neunter Herstellerkontakt.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false,
+      "price_list_canonical_ids": [
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ]
+    },
+    {
+      "contact_group_id": "EXT-CONTACT-TESLA",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "category": "CONFIRMED",
+      "grouped_requirement_ids": [
+        "EXT-CONTACT-TESLA"
+      ],
+      "document_families": [
+        "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "required_technical_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg",
+        "specs.wltp_consumption_kwh_100km"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for each exact Model 3 Highland variant stating at_own_weight_kg (Austrian statutory Eigengewicht), gross_vehicle_weight_kg and WLTP consumption.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "At least one variant-specific official document per variant is required (3 variants). One request can ask for all three variants.",
+      "official_contact_or_route": "Offizieller Tesla-Kontaktweg für Typgenehmigung/Zulassung (über offizielle Tesla-Unternehmensseite; öffentliche Tesla-AT/DE-Seiten lieferten HTTP 403; keine E-Mail-Adresse in vorhandenen Quellen belegt).",
+      "note": "Confirmed requirement group is a Tesla manufacturer/importer request for 8 missing technical cells across 3 variants. It is not one of the 37 AT weight targets.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": true,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-VOLVO-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 4,
+      "target_canonical_ids": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Volvo Car Austria Importeur/Typgenehmigung; offizieller Kontaktweg volvocars.com/at (HTTP 403 am 2026-12-17).",
+      "note": "Zuerst Modelljahr-/Trim-/Leistungsidentität klären (B002 MY2026 passt nicht zur Denzel-MY27-AT-Liste), danach variantenspezifische CoC anfordern.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-FIAT-IDENTITY",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-FIAT-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Fiat/Stellantis Austria Importeur/Typgenehmigung; offizieller Kontaktweg fiat.at (HTTP 403 am 2026-12-17).",
+      "note": "AT-Listen zeigen Pop nur als 44 kWh; 52,8 kWh Pop hat keine exakte AT-Entsprechung.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-SUZUKI-IDENTITY",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-SUZUKI-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Suzuki Austria Importeur/Typgenehmigung; offizieller Kontaktweg suzuki.at.",
+      "note": "B002-Trims sind deutsche ADAC-Trims; AT-Lineup nutzt clear/shine/flash.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-SMART-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 5,
+      "target_canonical_ids": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.pro.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich Typgenehmigung; offizieller Kontaktweg https://at.smart.com/de/contact.",
+      "note": "Fünf bedingte CoC-Dokumente: 2 Identitätsklärungen (Pro+ Black Collection, Premium AWD) + 3 bestehende .my2026-Zeilen nach Duplicate Mapping (Pro, Premium, Brabus).",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-MAZDA-IDENTITY",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-MAZDA-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 3,
+      "target_canonical_ids": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Mazda Austria Importeur/Typgenehmigung; offizieller Kontaktweg mazda.at.",
+      "note": "Offizieller Mazda-AT-Konfigurator ist MY2027; B002-Zeilen sind MY2026.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-OPEL-IDENTITY",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-OPEL-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "Opel/Stellantis Austria Importeur/Typgenehmigung; offizieller Kontaktweg opel.at (HTTP 403).",
+      "note": "Identität und Preis ungeklärt; Denzel-PDF 404.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-BMW-IDENTITY",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-BMW-IDENTITY"
+      ],
+      "document_families": [
+        "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+        "IDENTITY_CONFIRMATION"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "required_technical_fields": [
+        "identity",
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "First: official identity confirmation. Then: Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false,
+      "single_document_coverage_note": "One CoC/type-approval document is variant-specific. One request (cover letter) can cover multiple variants only if the reply lists each exact variant separately with its own value; each variant still needs its own variant-specific official document.",
+      "official_contact_or_route": "BMW Austria Importeur/Typgenehmigung; offizieller Kontaktweg bmw.at (Timeout am 2026-12-17).",
+      "note": "AT-Preisliste Timeout; Trim 50 M Sportpaket xDrive noch nicht gegen AT-Benennung verifiziert.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-LUCID-NON-OFFER",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-LUCID-NON-OFFER"
+      ],
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Lucid Motors offizieller Kontakt via https://lucidmotors.com/de-de; keine AT-Marktpräsenz belegt.",
+      "note": "Ein Importeurs-Nichtangebotsschreiben wäre formell; kein CoC-Dokument nötig, wenn Owner die vorhandene Evidenz akzeptiert.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-RENAULT-NON-OFFER",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-RENAULT-NON-OFFER"
+      ],
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Renault Österreich Importeur/Typgenehmigung; offizieller Kontaktweg https://www.renault.at/",
+      "note": "AT-Preislisten-Lineup enthält kein Advance; ein Nichtangebotsschreiben wäre formell.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    },
+    {
+      "contact_group_id": "EXT-COND-HYUNDAI-NON-OFFER",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONDITIONAL",
+      "grouped_requirement_ids": [
+        "EXT-COND-HYUNDAI-NON-OFFER"
+      ],
+      "document_families": [
+        "NON_OFFER_CONFIRMATION_STATEMENT"
+      ],
+      "distinct_document_count": 1,
+      "target_canonical_ids": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "required_technical_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Offizielle Nichtangebots-Bestätigung des OEM/Importeurs für den exakten AT-Markt (optional, falls Owner die vorhandene Evidenz nicht akzeptiert).",
+      "single_document_can_cover_multiple_variants": true,
+      "single_document_coverage_note": "One statement can cover all listed variants.",
+      "official_contact_or_route": "Hyundai Austria Importeur/Typgenehmigung; offizieller Kontaktweg https://www.hyundai.at/",
+      "note": "Ein Schreiben deckt vier Inster-Trims ab (Trend 42, Trend 49, Lounge 49, Prime 49), die nicht im AT-Lineup stehen.",
+      "request_count": 1,
+      "unsent_german_draft_prepared": false,
+      "external_communication_sent": false
+    }
+  ],
+  "document_requirements": [
+    {
+      "document_requirement_id": "DOC-ATW-ZEEKR-7X-LONG-RANGE-RWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-ZEEKR",
+      "contact_group_id": "EXT-CONTACT-ZEEKR",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "zeekr.7x.long-range.rwd.bev"
+      ],
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Long Range",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-ZEEKR-7X-CORE-RWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-ZEEKR",
+      "contact_group_id": "EXT-CONTACT-ZEEKR",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "zeekr.7x.core.rwd.bev"
+      ],
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Core",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-ZEEKR-7X-PRIVILEGE-AWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-ZEEKR",
+      "contact_group_id": "EXT-CONTACT-ZEEKR",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Privilege AWD",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLKSWAGEN-ID-POLO-37-KWH-LIFE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-VOLKSWAGEN",
+      "contact_group_id": "EXT-CONTACT-VOLKSWAGEN",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev"
+      ],
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "37 kWh Life",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLKSWAGEN-ID-POLO-52-KWH-LIFE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-VOLKSWAGEN",
+      "contact_group_id": "EXT-CONTACT-VOLKSWAGEN",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "volkswagen.id-polo.52-kwh.life.fwd.bev"
+      ],
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Life",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLKSWAGEN-ID-POLO-52-KWH-STYLE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-VOLKSWAGEN",
+      "contact_group_id": "EXT-CONTACT-VOLKSWAGEN",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Style",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-RENAULT-R4-E-TECH-52-KWH-ICONIC-PLEIN-SUD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-RENAULT",
+      "contact_group_id": "EXT-CONTACT-RENAULT",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Iconic plein sud",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-NISSAN-MICRA-40-KWH-ENGAGE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-NISSAN",
+      "contact_group_id": "EXT-CONTACT-NISSAN",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "nissan.micra.40-kwh.engage.fwd.bev"
+      ],
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Engage",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-NISSAN-MICRA-40-KWH-ADVANCE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-NISSAN",
+      "contact_group_id": "EXT-CONTACT-NISSAN",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "nissan.micra.40-kwh.advance.fwd.bev"
+      ],
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Advance",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-NISSAN-MICRA-52-KWH-EVOLVE-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-NISSAN",
+      "contact_group_id": "EXT-CONTACT-NISSAN",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "52 kWh Evolve",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-TOYOTA-URBAN-CRUISER-61-KWH-TEAMPLAYER-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-TOYOTA",
+      "contact_group_id": "EXT-CONTACT-TOYOTA",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "trim": "61 kWh Teamplayer",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-HYUNDAI-INSTER-49-KWH-CROSS-FWD-BEV",
+      "grouped_requirement_id": "EXT-CONTACT-HYUNDAI",
+      "contact_group_id": "EXT-CONTACT-HYUNDAI",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Cross",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-SMART-AT-COC-PRO-PLUS",
+      "grouped_requirement_id": "EXT-REQ-SMART-AT-COC",
+      "contact_group_id": "EXT-CONTACT-SMART",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-SMART-AT-OFFICIAL-PRICE-LIST",
+      "grouped_requirement_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "contact_group_id": "EXT-CONTACT-SMART",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "OFFICIAL_AT_OEM_GROSS_PRICE_LIST",
+      "category": "CONFIRMED_AT_PRICE",
+      "canonical_ids": [
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "market_observations.AT.price_value"
+      ],
+      "requested_documentary_proof": "Official Austrian OEM/importer gross list price (Bruttopreise inkl. MwSt./NoVA) for the smart #5 MY2026 lineup with documented effective date.",
+      "single_document_can_cover_multiple_variants": true
+    },
+    {
+      "document_requirement_id": "DOC-TESLA-COC-LONG-RANGE-RWD",
+      "grouped_requirement_id": "EXT-CONTACT-TESLA",
+      "contact_group_id": "EXT-CONTACT-TESLA",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "document_family": "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "canonical_ids": [
+        "tesla.model-3.highland.long-range-rwd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg",
+        "specs.wltp_consumption_kwh_100km"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for this exact Model 3 Highland variant.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-TESLA-COC-PERFORMANCE",
+      "grouped_requirement_id": "EXT-CONTACT-TESLA",
+      "contact_group_id": "EXT-CONTACT-TESLA",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "document_family": "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "canonical_ids": [
+        "tesla.model-3.highland.performance.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg",
+        "specs.wltp_consumption_kwh_100km"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for this exact Model 3 Highland variant.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-TESLA-COC-STANDARD-RWD",
+      "grouped_requirement_id": "EXT-CONTACT-TESLA",
+      "contact_group_id": "EXT-CONTACT-TESLA",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "document_family": "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "canonical_ids": [
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg",
+        "specs.gross_vehicle_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Tesla CoC/Zulassungsbescheinigung or official technical PDF for this exact Model 3 Highland variant.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLVO-ES90-SINGLE-MOTOR-EXTENDED-RANGE-PLUS-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-VOLVO-IDENTITY",
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev"
+      ],
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Plus",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLVO-ES90-SINGLE-MOTOR-EXTENDED-RANGE-ULTRA-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-VOLVO-IDENTITY",
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev"
+      ],
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Ultra",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLVO-ES90-TWIN-MOTOR-PERFORMANCE-PLUS-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-VOLVO-IDENTITY",
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "volvo.es90.twin-motor-performance.plus.awd.bev"
+      ],
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Performance Plus AWD",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-VOLVO-ES90-TWIN-MOTOR-ULTRA-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-VOLVO-IDENTITY",
+      "contact_group_id": "EXT-COND-VOLVO-IDENTITY",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Ultra AWD",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-FIAT-GRANDE-PANDA-ELECTRIC-52-8-KWH-POP-BEV",
+      "grouped_requirement_id": "EXT-COND-FIAT-IDENTITY",
+      "contact_group_id": "EXT-COND-FIAT-IDENTITY",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "trim": "52.8 kWh Pop",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SUZUKI-E-VITARA-49-KWH-CLUB-FWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SUZUKI-IDENTITY",
+      "contact_group_id": "EXT-COND-SUZUKI-IDENTITY",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev"
+      ],
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "49 kWh Club",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SUZUKI-E-VITARA-61-KWH-COMFORT-PLUS-FWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SUZUKI-IDENTITY",
+      "contact_group_id": "EXT-COND-SUZUKI-IDENTITY",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev"
+      ],
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort+",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SUZUKI-E-VITARA-61-KWH-COMFORT-ALLGRIP-E-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SUZUKI-IDENTITY",
+      "contact_group_id": "EXT-COND-SUZUKI-IDENTITY",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort ALLGRIP-e",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SMART-5-PRO-PLUS-BLACK-COLLECTION-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.pro-plus-black-collection.rwd.bev"
+      ],
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro+ Black Collection",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SMART-5-PREMIUM-AWD-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.premium-awd.awd.bev"
+      ],
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium AWD",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SMART-5-PRO-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.pro.rwd.bev"
+      ],
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SMART-5-PREMIUM-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.premium.rwd.bev"
+      ],
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-SMART-5-BRABUS-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-SMART-IDENTITY",
+      "contact_group_id": "EXT-COND-SMART-IDENTITY",
+      "manufacturer_or_importer": "smart / smart Österreich (smart Europe GmbH)",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "smart.5.brabus.awd.bev"
+      ],
+      "make": "smart",
+      "model": "#5",
+      "trim": "Brabus AWD",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-MAZDA-6E-258-TAKUMI-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-MAZDA-IDENTITY",
+      "contact_group_id": "EXT-COND-MAZDA-IDENTITY",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "mazda.6e.258-takumi.rwd.bev"
+      ],
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Takumi",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-MAZDA-6E-245-LONG-RANGE-TAKUMI-PLUS-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-MAZDA-IDENTITY",
+      "contact_group_id": "EXT-COND-MAZDA-IDENTITY",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev"
+      ],
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "245 Long Range Takumi Plus",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-MAZDA-6E-258-HOMURA-PLUS-RWD-BEV",
+      "grouped_requirement_id": "EXT-COND-MAZDA-IDENTITY",
+      "contact_group_id": "EXT-COND-MAZDA-IDENTITY",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Homura Plus",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-OPEL-FRONTERA-ELECTRIC-GS-FWD-BEV",
+      "grouped_requirement_id": "EXT-COND-OPEL-IDENTITY",
+      "contact_group_id": "EXT-COND-OPEL-IDENTITY",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "trim": "GS",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-ATW-BMW-IX3-50-M-SPORTPAKET-XDRIVE-AWD-BEV",
+      "grouped_requirement_id": "EXT-COND-BMW-IDENTITY",
+      "contact_group_id": "EXT-COND-BMW-IDENTITY",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "canonical_ids": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "make": "BMW",
+      "model": "iX3",
+      "trim": "50 M Sportpaket xDrive",
+      "model_year": 2026,
+      "required_fields": [
+        "specs.at_own_weight_kg"
+      ],
+      "requested_documentary_proof": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "single_document_can_cover_multiple_variants": false
+    },
+    {
+      "document_requirement_id": "DOC-NON-OFFER-LUCID-NON-OFFER",
+      "grouped_requirement_id": "EXT-COND-LUCID-NON-OFFER",
+      "contact_group_id": "EXT-COND-LUCID-NON-OFFER",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "category": "CONDITIONAL_NON_OFFER",
+      "canonical_ids": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Official OEM/importer confirmation that the listed configurations are not offered in the Austrian market.",
+      "single_document_can_cover_multiple_variants": true
+    },
+    {
+      "document_requirement_id": "DOC-NON-OFFER-RENAULT-NON-OFFER",
+      "grouped_requirement_id": "EXT-COND-RENAULT-NON-OFFER",
+      "contact_group_id": "EXT-COND-RENAULT-NON-OFFER",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "category": "CONDITIONAL_NON_OFFER",
+      "canonical_ids": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Official OEM/importer confirmation that the listed configurations are not offered in the Austrian market.",
+      "single_document_can_cover_multiple_variants": true
+    },
+    {
+      "document_requirement_id": "DOC-NON-OFFER-HYUNDAI-NON-OFFER",
+      "grouped_requirement_id": "EXT-COND-HYUNDAI-NON-OFFER",
+      "contact_group_id": "EXT-COND-HYUNDAI-NON-OFFER",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "category": "CONDITIONAL_NON_OFFER",
+      "canonical_ids": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "model_year": 2026,
+      "required_fields": [
+        "market_applicability.AT"
+      ],
+      "requested_documentary_proof": "Official OEM/importer confirmation that the listed configurations are not offered in the Austrian market.",
+      "single_document_can_cover_multiple_variants": true
+    }
+  ],
+  "draft_status": {
+    "unsent_drafts_prepared": 8,
+    "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B012-AT-INQUIRIES-DE-UNSENT.md",
+    "draft_language": "de",
+    "emails_sent": 0,
+    "forms_submitted": 0,
+    "external_communication_sent": false,
+    "note": "Private acquisition correspondence is kept outside git in the authorized local owner workspace. Only its location and count are published."
+  },
+  "constraints": {
+    "no_manufacturer_contact": true,
+    "no_emails_sent": true,
+    "no_forms_submitted": true,
+    "no_personal_registration_information_requested": true,
+    "no_invented_owner_credentials_certifications_or_relationships": true,
+    "no_restricted_source_bytes_disclosed": true,
+    "no_inferred_austrian_statutory_weight": true
+  }
+}
