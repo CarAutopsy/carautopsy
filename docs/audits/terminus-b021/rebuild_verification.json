@@ -1,0 +1,97 @@
+{
+  "operation": "TERMINUS B021 task 8",
+  "agent": "OpenCode 2",
+  "checkpoint": "004b9d6a67693e13aae63c247fd3d40e5efd85d6",
+  "method": "Two detached isolated worktrees at the checkpoint each ran python scripts/consolidate_vehicle_inventory.py independently (exit 0 both); worktrees removed afterwards.",
+  "standard_rebuild": "exit 0 (both), admission preflight executed",
+  "hashes": {
+    "committed": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "85c9da2b3231fdd83d3c57cc33a8e7afffbd0f475973dfe5160cfba4e1ef6cd7",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    },
+    "rebuild1": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "c8f2c1eb7661dd60006c0a605fd364e2f59eb3adef248489e01c496f93ea6a30",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    },
+    "rebuild2": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "702dbed1156e922f1788991b515811418f65ac3b64397bd4be61f1d639f3921a",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    }
+  },
+  "comparisons": {
+    "rebuild_1_vs_2_json": "BYTE EQUAL (5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20)",
+    "rebuild_vs_committed_json": "BYTE EQUAL",
+    "sqlite_semantic_1_vs_2": "EQUAL (5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9)",
+    "sqlite_semantic_vs_committed": "EQUAL",
+    "sqlite_physical_bytes": "DIFFER: ingestion_runs.run_id carries a wall-clock timestamp (excluded from the semantic digest). No other physical difference."
+  },
+  "configuration_count": 1353,
+  "id_set_equality": true,
+  "sqlite_integrity": "ok",
+  "foreign_key_violations": 0,
+  "unauthorized_id_reassignment": 0,
+  "unsupported_calculation_leaks": 0,
+  "b002_held": "37/37 (none admitted)",
+  "quarantine_boundaries_preserved": "Tesla Highland x3 and XPENG G9L standard statutory cells null; Kia 81 kW and range null; Ford cross-bound DE offers absent; 5 durable holds.",
+  "admission": {
+    "vs_parent_35d3e252": "PASS (0 candidates; SQLite and JSON IDs agree)",
+    "vs_main_2595b9a": "EXPECTED_REFUSAL (BEV admission refused: held rows)"
+  },
+  "pytest": "1851 passed, 0 failed, 43 skipped, 1490 subtests passed",
+  "unittest": "Ran 1824 tests, OK (skipped=21)",
+  "web": "94 tests, 94 passed, 0 failed"
+}
