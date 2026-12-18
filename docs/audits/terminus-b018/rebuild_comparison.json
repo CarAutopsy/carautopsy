@@ -1,0 +1,90 @@
+{
+  "operation": "TERMINUS B018 task 7",
+  "agent": "OpenCode 2",
+  "checkpoint": "9e7a1415131b70a1c79864f13ee86b1a7f2aa646",
+  "method": "Two detached isolated worktrees at the checkpoint each ran python scripts/consolidate_vehicle_inventory.py independently (exit 0); worktrees removed afterwards.",
+  "standard_rebuild_exit_code": 0,
+  "admission_preflight_executed": true,
+  "hashes": {
+    "committed": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "85c9da2b3231fdd83d3c57cc33a8e7afffbd0f475973dfe5160cfba4e1ef6cd7",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    },
+    "rebuild1": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "86d8b3310e4aa3bb2105a3d50b93da8646dcbecf9b70fcf30884c9a2e04604ff",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    },
+    "rebuild2": {
+      "json_sha256": "5a3fe567bf31865ca211cde013a44cedb1cda30891ef8883e3f28b042142ed20",
+      "db_file_sha256": "03d2e9dc05977e220b18a94dfe37a3ebf6ac69a22bf0d928c50d830bf61b64fa",
+      "db_semantic_sha256": "5a0ec76aea40edc888ab62bb1620c51e465856cf7e88bc3135eb1c5f4d7b1dd9",
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0,
+      "db_counts": {
+        "configuration_identifier_links": 0,
+        "configurations": 1353,
+        "conflicts": 73,
+        "family_gaps": 1,
+        "identifier_observations": 0,
+        "manufacturers": 54,
+        "market_observations": 1303,
+        "models": 301,
+        "quarantine_notices": 745,
+        "spec_assertions": 4842,
+        "sqlite_sequence": 4
+      },
+      "configs": 1353,
+      "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+    }
+  },
+  "comparisons": {
+    "rebuild_1_vs_2_json": "BYTE EQUAL",
+    "rebuild_1_vs_committed_json": "BYTE EQUAL",
+    "rebuild_1_vs_2_sqlite_semantic": "EQUAL",
+    "rebuild_1_vs_committed_sqlite_semantic": "EQUAL",
+    "sqlite_physical_bytes": "DIFFER across all copies: ingestion_runs run_id carries a wall-clock timestamp; excluded from semantic hash. No other physical difference."
+  },
+  "configuration_count": 1353,
+  "id_set_equality": true,
+  "foreign_key_violations": 0,
+  "unauthorized_id_reassignment": 0,
+  "unsupported_calculation_leaks": 0,
+  "b002_held": "37/37 present, all unresolved identity (none admitted)",
+  "quarantine_boundaries_preserved": "G9L standard + Tesla Highland x3 all statutory cells null with durable holds; 5 durable holds total"
+}

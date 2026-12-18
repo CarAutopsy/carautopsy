@@ -1,0 +1,60 @@
+{
+  "operation": "TERMINUS B018 task 5",
+  "agent": "OpenCode 2",
+  "A_kia_ev6_range": {
+    "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+    "field": "specs.wltp_range_km",
+    "values": [
+      546.0,
+      522.0
+    ],
+    "sources": [
+      {
+        "value": 546.0,
+        "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
+        "source_kind": "OEM PRICELIST PUBLIC_ONLY"
+      },
+      {
+        "value": 522.0,
+        "source_id": "R-INT-020:KIA_DE_EV6_PREISLISTE_20260608",
+        "source_kind": "OEM PRICELIST PUBLIC_ONLY"
+      }
+    ],
+    "accepted_before": 522.0,
+    "accepted_after": null,
+    "chosen_value": null,
+    "downstream_consumers": "readiness/ledger missing-field report only; row is BLOCKED_EVIDENCE (quarantined) and absent from all scenario suites",
+    "resolution": "Neither value chosen, averaged or preferred. wltp_range_km removed from accepted specs/provenance/assertions; both observations and source IDs preserved in quarantine notice B018-KIA-EV6-RANGE-CONFLICT; rule B018-FIX-KIA-RANGE-001.",
+    "current_notice_count": 9
+  },
+  "B_tesla_alias": {
+    "config_id": "tesla.model-3.highland.standard-rwd.bev",
+    "field": "specs.wltp_consumption_kwh_100km",
+    "value": 12.2,
+    "assertions_before": [
+      {
+        "source_id": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+        "source_kind": "NEXUS PUBLIC_ONLY"
+      },
+      {
+        "source_id": "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+        "source_kind": "NEXUS PUBLIC_ONLY"
+      }
+    ],
+    "same_underlying_evidence": true,
+    "basis": "source IDs differ only by the 'curated:' prefix alias",
+    "kept": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW (matches spec_provenance)",
+    "removed": "136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
+    "resolution": "Alias duplicate removed from accepted assertions so it is not double-counted as corroboration; provenance and historical traceability preserved in quarantine notice B018-TESLA-WLTP-ALIAS-DEDUP; rule B018-FIX-TESLA-WLTP-ALIAS-001.",
+    "assertions_after": [
+      {
+        "field": "wltp_consumption_kwh_100km",
+        "value": 12.2,
+        "source_kind": "NEXUS PUBLIC_ONLY",
+        "source_id": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW"
+      }
+    ],
+    "current_notice_count": 3
+  },
+  "encoded_as": "authoritative builder correction rules in data/inventory/terminus_builder_corrections.json (no manual edit of generated JSON)"
+}

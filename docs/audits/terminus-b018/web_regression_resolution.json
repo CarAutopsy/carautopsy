@@ -1,0 +1,120 @@
+{
+  "operation": "TERMINUS B018 task 4",
+  "agent": "OpenCode 2",
+  "commands": {
+    "tests": "cd apps/web && node --test tests/",
+    "install": "npm install --no-audit --no-fund",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "build": "npm run build",
+    "e2e": "npm run test:e2e"
+  },
+  "before": {
+    "tests": 94,
+    "passed": 86,
+    "failed": 8
+  },
+  "after": {
+    "tests": 94,
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "lint": {
+    "exit": 0,
+    "detail": "Checked 24 files; 3 warnings, 6 infos pre-existing; no fixes applied (no lint rule disabled)"
+  },
+  "typecheck": {
+    "exit": 0,
+    "detail": "next typegen + tsc --noEmit OK"
+  },
+  "build": {
+    "exit": 0,
+    "detail": "node --check ledger-data.mjs && node --check ledger-preview.mjs"
+  },
+  "browser_smoke": {
+    "command": "npm run test:e2e (Playwright: desktop + mobile, msedge on Windows)",
+    "passed": 2,
+    "failed": 0
+  },
+  "failures": [
+    {
+      "test": "consolidated inventory merges all eligible research and canonical sources",
+      "file": "apps/web/tests/ledger-preview.test.mjs:50",
+      "expected": "field label \"AT own weight (Eigengewicht)\" present on tesla.model-3.highland.standard-rwd.my2023.bev",
+      "actual": "label absent because at_own_weight_kg is null",
+      "classification": "OBSOLETE EXPECTATION (contradicts F02 policy: AT Eigengewicht never conflated with ADAC curb mass)",
+      "cause": "test predates the F02 data-integrity fix; no app defect",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "replaced by negative policy assertion: label must be absent while the reported curb weight (1847 kg) stays visible"
+    },
+    {
+      "test": "scaleTcoScenarioByMileage exact cent math at 10k / 20k / custom 12k",
+      "file": "apps/web/tests/tco-comparator.test.mjs:73",
+      "expected": "de3 (tesla.model-3.highland.standard-rwd.bev) exists in ev_tco_scenarios_10.json",
+      "actual": "undefined -> requireMarket throws",
+      "classification": "OBSOLETE FIXTURE SELECTOR (quarantined row withheld since B009)",
+      "cause": "test hardcodes a scenario removed by the evidence hold",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "uses the live DE pair (de10) and recomputes energy/tyres/operating/monthly from linear-distance invariants; asserts held Tesla scenario is not published"
+    },
+    {
+      "test": "buildTcoComparison selects at most 3 in selection order and computes deltas vs cheapest",
+      "file": "apps/web/tests/tco-comparator.test.mjs:163",
+      "expected": "hardcoded cheapest id/value from de3",
+      "actual": "de3 undefined",
+      "classification": "OBSOLETE FIXTURE SELECTOR",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "selection order/cap retained; cheapest and deltas derived as exact invariants from row values"
+    },
+    {
+      "test": "buildTcoComparison deltas recomputed cleanly at 20000 km/yr",
+      "file": "apps/web/tests/tco-comparator.test.mjs:193",
+      "expected": "hardcoded 253.9 / 23.9 / 1433.86",
+      "actual": "de3 undefined",
+      "classification": "OBSOLETE FIXTURE SELECTOR",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "r5 at 20k recomputed from scaling formula; deltas recomputed from cheapest row"
+    },
+    {
+      "test": "renderComparatorHtml smoke: UTF-8 EUR/dot, cost-scope disclosure, escaping, empty state",
+      "file": "apps/web/tests/tco-comparator.test.mjs:232",
+      "expected": "ids [de3, r5]",
+      "actual": "de3 undefined",
+      "classification": "OBSOLETE FIXTURE SELECTOR",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "uses [de10, r5]; monthly money strings derived from rows; hostile-input and empty-state coverage retained"
+    },
+    {
+      "test": "preview page wires comparator, checkboxes, hash script without starting a server",
+      "file": "apps/web/tests/tco-comparator.test.mjs:294",
+      "expected": "embedded scenario JSON length 19",
+      "actual": 20,
+      "classification": "STALE COUNT",
+      "cause": "expanded suite has had 20 scenarios at every recent ref (d5fb8d31, 2509e0d1, a990f730); comment premise (excluded Tesla Highland) never matched expanded data",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "stronger policy assertions: embedded JSON deep-equals the live expanded suite, keys unique, every pair AT/DE, and no quarantined or held configuration is embedded"
+    },
+    {
+      "test": "cost per km is computed in cents from operating cost over annual_km * 5",
+      "file": "apps/web/tests/tco-comparator.test.mjs:412",
+      "expected": "comparison rows from [r5, de3]",
+      "actual": "de3 undefined",
+      "classification": "OBSOLETE FIXTURE SELECTOR",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "uses [r5, de10]; per-row cents invariant unchanged"
+    },
+    {
+      "test": "scaleTcoScenario tariff adjustment scales energy against the baseline tariff",
+      "file": "apps/web/tests/tco-comparator.test.mjs:479",
+      "expected": "DE tariff default from de3",
+      "actual": "de3 undefined",
+      "classification": "OBSOLETE FIXTURE SELECTOR",
+      "pre_existing_at_d5fb8d31": true,
+      "fix": "uses de10; baseline 0.3618 and exact doubling invariant retained"
+    }
+  ],
+  "independence_from_b011_r2": "All 8 failures reproduce identically at d5fb8d31 (pre-existing); none was introduced by B011-R2/B015/B018.",
+  "protected_cells": "No unsupported inventory value restored; B011-R2 13 cleared cells and B015 Kia 81 kW correction remain (covered by tests/test_terminus_corrections.py + quarantine_preservation)."
+}
