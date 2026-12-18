@@ -1,0 +1,2055 @@
+{
+  "schema_version": 1,
+  "operation": "FIRST TEN B001-B",
+  "generated_at": "2026-12-18",
+  "demo_only": true,
+  "scenario": {
+    "market": "AT",
+    "annual_km": 15000,
+    "ownership_years": 5,
+    "electricity_price_eur_kwh": 0.3
+  },
+  "engine": {
+    "entrypoint": "tco_engine.calculate_tco",
+    "finance_entrypoint": "engine.finance.cash_purchase",
+    "engine_version": "0.5.0",
+    "country_pack": "AT@1.2.0-draft",
+    "allow_draft": true,
+    "scenario_registration_date": "2026-01-15"
+  },
+  "ledger_summary": {
+    "at_ready_bev_configurations": 44,
+    "selected_configurations": 10,
+    "selection_rule": "Tesla Model Y Juniper Long Range AWD, Long Range RWD and Performance first; then seven other AT-ready BEV configurations ordered by available ledger spec-field completeness (7/8 fields before 6/8), with clean quarantine and conflict status."
+  },
+  "vehicles": [
+    {
+      "priority": 1,
+      "priority_group": "TESLA_MODEL_Y_JUNIPER_PRIORITY",
+      "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 14913.6,
+        "ownership_cost_total": 69903.6,
+        "monthly_cost": 248.56,
+        "cost_per_km": 0.2,
+        "ownership_monthly_cost": 1165.06,
+        "ownership_cost_per_km": 0.93,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 4194.6,
+            "energy": 3375.0,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 14913.6
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 54990.0,
+            "resale": 0.0,
+            "operating": 14913.6,
+            "total": 69903.6,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 5499000,
+              "operating": 1491360
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1997.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2515.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.long-range-awd",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.long-range-awd",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 165.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 15.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.long-range-awd",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.long-range-awd",
+              "source_kind": "ADAC",
+              "source_market": "DE",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/339445/",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 54990.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 2,
+      "priority_group": "TESLA_MODEL_Y_JUNIPER_PRIORITY",
+      "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 13251.3,
+        "ownership_cost_total": 63241.3,
+        "monthly_cost": 220.85,
+        "cost_per_km": 0.18,
+        "ownership_monthly_cost": 1054.02,
+        "ownership_cost_per_km": 0.84,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 2644.8,
+            "energy": 3262.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 13251.3
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 49990.0,
+            "resale": 0.0,
+            "operating": 13251.3,
+            "total": 63241.3,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4999000,
+              "operating": 1325130
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1901.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2445.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.long-range-rwd",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.long-range-rwd",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 114.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 14.5,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.long-range-rwd",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.long-range-rwd",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 49990.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 3,
+      "priority_group": "TESLA_MODEL_Y_JUNIPER_PRIORITY",
+      "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 15923.4,
+        "ownership_cost_total": 78913.4,
+        "monthly_cost": 265.39,
+        "cost_per_km": 0.21,
+        "ownership_monthly_cost": 1315.22,
+        "ownership_cost_per_km": 1.05,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 4934.4,
+            "energy": 3645.0,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 15923.4
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 62990.0,
+            "resale": 0.0,
+            "operating": 15923.4,
+            "total": 78913.4,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 6299000,
+              "operating": 1592340
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 2033.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2543.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.performance",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.performance",
+              "source_kind": "ADAC",
+              "source_market": "DE",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/model-y/1generation-facelift/343407/",
+              "basis": "ADAC_TEST",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 190.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 16.2,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "281:tesla.model-y.juniper.performance",
+            "assertion": {
+              "source_id": "281:tesla.model-y.juniper.performance",
+              "source_kind": "ADAC",
+              "source_market": "DE",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/tesla/tesla-model-y-test/",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 62990.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "uvp_gross",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #281",
+            "source_ids": [
+              "NEXUS #281"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 4,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "request": {
+        "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 12666.3,
+        "ownership_cost_total": 57446.3,
+        "monthly_cost": 211.1,
+        "cost_per_km": 0.17,
+        "ownership_monthly_cost": 957.44,
+        "ownership_cost_per_km": 0.77,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1834.8,
+            "energy": 3487.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 12666.3
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 44780.0,
+            "resale": 0.0,
+            "operating": 12666.3,
+            "total": 57446.3,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4478000,
+              "operating": 1266630
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1961.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+            "assertion": {
+              "source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2504.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "285:skoda.enyaq.facelift-2025.60",
+            "assertion": {
+              "source_id": "285:skoda.enyaq.facelift-2025.60",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 70.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "assertion": {
+              "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 15.5,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "285:skoda.enyaq.facelift-2025.60",
+            "assertion": {
+              "source_id": "285:skoda.enyaq.facelift-2025.60",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 44780.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "starting_from",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #285",
+            "source_ids": [
+              "NEXUS #285"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (NEXUS #285); alternatives=[{\"price_basis\": \"starting_from\", \"price_date\": \"2026-12\", \"price_value\": 44780.0, \"source_id\": \"NEXUS #285\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": null, \"price_value\": 43980.0, \"source_id\": \"R-INT-030:SKODA_AT_ENYAQ_PRICELIST\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 5,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "request": {
+        "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 12716.7,
+        "ownership_cost_total": 60196.7,
+        "monthly_cost": 211.95,
+        "cost_per_km": 0.17,
+        "ownership_monthly_cost": 1003.28,
+        "ownership_cost_per_km": 0.8,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1840.2,
+            "energy": 3532.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 12716.7
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 47480.0,
+            "resale": 0.0,
+            "operating": 12716.7,
+            "total": 60196.7,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4748000,
+              "operating": 1271670
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1964.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+            "assertion": {
+              "source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2600.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "assertion": {
+              "source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "OEM_TECHNICAL_DATA",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 70.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "assertion": {
+              "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 15.7,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": null,
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 47480.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "starting_from",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #285",
+            "source_ids": [
+              "NEXUS #285"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (NEXUS #285); alternatives=[{\"price_basis\": \"starting_from\", \"price_date\": \"2026-12\", \"price_value\": 47480.0, \"source_id\": \"NEXUS #285\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": null, \"price_value\": 46680.0, \"source_id\": \"R-INT-030:SKODA_AT_ENYAQ_PRICELIST\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 6,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "request": {
+        "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 13072.2,
+        "ownership_cost_total": 60552.2,
+        "monthly_cost": 217.87,
+        "cost_per_km": 0.17,
+        "ownership_monthly_cost": 1009.2,
+        "ownership_cost_per_km": 0.81,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 2443.2,
+            "energy": 3285.0,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 13072.2
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 47480.0,
+            "resale": 0.0,
+            "operating": 13072.2,
+            "total": 60552.2,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4748000,
+              "operating": 1307220
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 2107.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+            "assertion": {
+              "source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2650.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+            "assertion": {
+              "source_id": "R-INT-041:SKODA_AT_ENYAQ_PRICELIST_P22",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "OEM_TECHNICAL_DATA",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 89.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+            "assertion": {
+              "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://www.skoda.at/dam/files/a428ae804e0b54832ff4f70704f691daaf67e000/3f8a938c2ab8f79e92be89da12a04606/f7dd06a2-0b65-4b58-bc35-7bbc8c3abf07/Enyaq_Preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 14.6,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": null,
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 47480.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "starting_from",
+            "price_date": "2026-12",
+            "source_id": "NEXUS #285",
+            "source_ids": [
+              "NEXUS #285"
+            ],
+            "source_kind": null,
+            "source_url": null
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (NEXUS #285); alternatives=[{\"price_basis\": \"starting_from\", \"price_date\": \"2026-12\", \"price_value\": 47480.0, \"source_id\": \"NEXUS #285\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": null, \"price_value\": 53750.0, \"source_id\": \"R-INT-030:SKODA_AT_ENYAQ_PRICELIST\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 7,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "request": {
+        "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 12405.3,
+        "ownership_cost_total": 60895.3,
+        "monthly_cost": 206.75,
+        "cost_per_km": 0.17,
+        "ownership_monthly_cost": 1014.92,
+        "ownership_cost_per_km": 0.81,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1843.8,
+            "energy": 3217.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 12405.3
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 48490.0,
+            "resale": 0.0,
+            "operating": 12405.3,
+            "total": 60895.3,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4849000,
+              "operating": 1240530
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1966.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "catalog:volkswagen.id3.neo.79-style.json",
+            "assertion": {
+              "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+              "source_kind": "Canonical catalogue",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2430.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "catalog:volkswagen.id3.neo.79-style.json",
+            "assertion": {
+              "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+              "source_kind": "Canonical catalogue",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 70.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "catalog:volkswagen.id3.neo.79-style.json",
+            "assertion": {
+              "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+              "source_kind": "Canonical catalogue",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 14.3,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "catalog:volkswagen.id3.neo.79-style.json",
+            "assertion": {
+              "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+              "source_kind": "ADAC",
+              "source_market": "DE",
+              "source_url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT6679-vw-id3-neo-79-kwh-style/vw-id3-neo-79-kwh-style.pdf",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 48490.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "canonical_list_price",
+            "price_date": "2026-12-04",
+            "source_id": "catalog:volkswagen.id3.neo.79-style.json",
+            "source_ids": [
+              "catalog:volkswagen.id3.neo.79-style.json"
+            ],
+            "source_kind": "OEM",
+            "source_url": "https://www.volkswagen.at/id3-neo/id3-neo/preisliste"
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 8,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "request": {
+        "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 11707.2,
+        "ownership_cost_total": 44397.2,
+        "monthly_cost": 195.12,
+        "cost_per_km": 0.16,
+        "ownership_monthly_cost": 739.95,
+        "ownership_cost_per_km": 0.59,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1168.2,
+            "energy": 3195.0,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 11707.2
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 32690.0,
+            "resale": 0.0,
+            "operating": 11707.2,
+            "total": 44397.2,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 3269000,
+              "operating": 1170720
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1524.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "catalog:renault.5.etech.52kwh-150.json",
+            "assertion": {
+              "source_id": "catalog:renault.5.etech.52kwh-150.json",
+              "source_kind": "Canonical catalogue",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 1920.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "catalog:renault.5.etech.52kwh-150.json",
+            "assertion": {
+              "source_id": "catalog:renault.5.etech.52kwh-150.json",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "basis": "OEM_TECHNICAL_DATA",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 78.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "catalog:renault.5.etech.52kwh-150.json",
+            "assertion": {
+              "source_id": "catalog:renault.5.etech.52kwh-150.json",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 14.2,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "catalog:renault.5.etech.52kwh-150.json",
+            "assertion": {
+              "source_id": "catalog:renault.5.etech.52kwh-150.json",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 32690.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "canonical_list_price",
+            "price_date": "2026-11-04",
+            "source_id": "catalog:renault.5.etech.52kwh-150.json",
+            "source_ids": [
+              "catalog:renault.5.etech.52kwh-150.json"
+            ],
+            "source_kind": "OEM",
+            "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (catalog:renault.5.etech.52kwh-150.json); alternatives=[{\"price_basis\": \"canonical_list_price\", \"price_date\": \"2026-11-04\", \"price_value\": 32690.0, \"source_id\": \"catalog:renault.5.etech.52kwh-150.json\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": \"2026-11-04\", \"price_value\": 32690.0, \"source_id\": \"R-INT-032:RENAULT_AT_R5_PRICELIST_20261104\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 9,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "request": {
+        "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 12146.1,
+        "ownership_cost_total": 53636.1,
+        "monthly_cost": 202.44,
+        "cost_per_km": 0.16,
+        "ownership_monthly_cost": 893.93,
+        "ownership_cost_per_km": 0.72,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1269.6,
+            "energy": 3532.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 12146.1
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 41490.0,
+            "resale": 0.0,
+            "operating": 12146.1,
+            "total": 53636.1,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 4149000,
+              "operating": 1214610
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1772.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 2265.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+            "assertion": {
+              "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+              "basis": "OEM_TECHNICAL_DATA",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 55.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+            "assertion": {
+              "source_id": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 15.7,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+            "assertion": {
+              "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:megane-at-esprit-alpine-electric-220",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 41490.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "UPE (Unverbindliche Preisempfehlung, brutto)",
+            "price_date": "2026-11-02",
+            "source_id": "atlas:megane-at-esprit-alpine-electric-220",
+            "source_ids": [
+              "atlas:megane-at-esprit-alpine-electric-220"
+            ],
+            "source_kind": "OEM",
+            "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/megane-e-tech/Megane-E-Tech_Preisliste.pdf"
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (atlas:megane-at-esprit-alpine-electric-220); alternatives=[{\"price_basis\": \"UPE (Unverbindliche Preisempfehlung, brutto)\", \"price_date\": \"2026-11-02\", \"price_value\": 41490.0, \"source_id\": \"atlas:megane-at-esprit-alpine-electric-220\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": \"2026-11-02\", \"price_value\": 41490.0, \"source_id\": \"R-INT-032:RENAULT_AT_MEGANE_PRICELIST_20261102\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "priority": 10,
+      "priority_group": "STRONGEST_OTHER_AT_READY_BEV",
+      "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "request": {
+        "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+        "market": "AT",
+        "calculation_status": "OK",
+        "operating_cost_total": 11798.1,
+        "ownership_cost_total": 46588.1,
+        "monthly_cost": 196.64,
+        "cost_per_km": 0.16,
+        "ownership_monthly_cost": 776.47,
+        "ownership_cost_per_km": 0.62,
+        "cost_breakdown": {
+          "engine_version": "0.5.0",
+          "country_pack": "AT@1.2.0-draft",
+          "country_pack_status": "draft",
+          "operating": {
+            "nova": 0.0,
+            "motor_tax": 1056.6,
+            "energy": 3397.5,
+            "maintenance": 750,
+            "insurance": 4500,
+            "tyres": 2000.0,
+            "inspection": 94.0,
+            "total": 11798.1
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          },
+          "engine_contains_unsourced": true,
+          "ownership": {
+            "purchase_price": 34790.0,
+            "resale": 0.0,
+            "operating": 11798.1,
+            "total": 46588.1,
+            "finance_acquisition": "cash",
+            "finance_horizon_months": 60,
+            "finance_components": {
+              "depreciation": 3479000,
+              "operating": 1179810
+            }
+          }
+        },
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1462.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+            "assertion": {
+              "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "dimensions.max_permissible_mass_kg": {
+            "value": 1980.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.gross_vehicle_weight_kg",
+            "spec_provenance_source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+            "assertion": {
+              "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+              "basis": "OEM_TECHNICAL_DATA",
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 78.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+            "assertion": {
+              "source_id": "R-INT-086:V15_WAVE3_BATCH11_12_ADAC",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+              "basis": "30_MIN",
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 15.1,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+            "assertion": {
+              "source_id": "atlas:motor_atlas_mistral_b003_20261203.json:r4-at-techno-electric-150",
+              "source_kind": "OEM",
+              "source_market": "AT",
+              "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+              "basis": "WLTP",
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 34790.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "UPE (Unverbindliche Preisempfehlung, brutto)",
+            "price_date": "2026-10-16",
+            "source_id": "atlas:r4-at-techno-electric-150",
+            "source_ids": [
+              "atlas:r4-at-techno-electric-150"
+            ],
+            "source_kind": "OEM",
+            "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf"
+          },
+          "annual_km": {
+            "value": 15000.0,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "ownership_years": {
+            "value": 5,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "electricity_price_eur_kwh": {
+            "value": 0.3,
+            "source": "USER_OVERRIDE",
+            "provenance": "USER_OVERRIDE"
+          },
+          "scenario_registration_date": {
+            "value": "2026-01-15",
+            "source": "SCENARIO_ASSUMPTION",
+            "provenance": "SCENARIO_ASSUMPTION"
+          },
+          "engine_cost_provenance": {
+            "nova": "STATUTORY",
+            "motor_tax": "STATUTORY",
+            "energy": "UNSOURCED_DEFAULT",
+            "maintenance": "UNSOURCED_DEFAULT",
+            "insurance": "UNSOURCED_DEFAULT",
+            "tyres": "UNSOURCED_DEFAULT",
+            "inspection": "UNSOURCED_DEFAULT"
+          }
+        },
+        "missing_fields": [],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (atlas:r4-at-techno-electric-150); alternatives=[{\"price_basis\": \"UPE (Unverbindliche Preisempfehlung, brutto)\", \"price_date\": \"2026-10-16\", \"price_value\": 34790.0, \"source_id\": \"atlas:r4-at-techno-electric-150\"}, {\"price_basis\": \"oem_list_price_brutto_eur\", \"price_date\": \"2026-10-16\", \"price_value\": 34790.0, \"source_id\": \"R-INT-032:RENAULT_AT_R4_PRICELIST_20261016\"}]",
+          "DEMO_ONLY: demonstration calculation; production admission and publication rules are unchanged",
+          "DRAFT_TAX_PACK: calculate_tco runs with allow_draft=True; this is not a published result",
+          "SCENARIO_ASSUMPTION: registration and ownership start date is fixed to 2026-01-15 for the demonstration",
+          "OWNERSHIP_DEMO_BASIS: purchase price plus operating cost, modelled with engine.finance.cash_purchase at zero resale; depreciation, residual value and financing policy remain UNDEFINED"
+        ],
+        "demo_only": true
+      }
+    }
+  ],
+  "blocked_cases_tested": [
+    {
+      "case": "prohibited_market_substitution_DE",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+        "market": "DE",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+        "market": "DE",
+        "calculation_status": "BLOCKED",
+        "operating_cost_total": null,
+        "ownership_cost_total": null,
+        "monthly_cost": null,
+        "cost_per_km": null,
+        "ownership_monthly_cost": null,
+        "ownership_cost_per_km": null,
+        "cost_breakdown": {},
+        "input_provenance": {},
+        "missing_fields": [],
+        "warnings": [
+          "PROHIBITED_MARKET_SUBSTITUTION: only market AT is supported; requested 'DE'; AT data is never substituted for another market"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "case": "not_at_ready_missing_fields",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.long-range-rwd.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.long-range-rwd.bev",
+        "market": "AT",
+        "calculation_status": "BLOCKED",
+        "operating_cost_total": null,
+        "ownership_cost_total": null,
+        "monthly_cost": null,
+        "cost_per_km": null,
+        "ownership_monthly_cost": null,
+        "ownership_cost_per_km": null,
+        "cost_breakdown": {},
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1953.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "143:NX-143-1",
+            "assertion": {
+              "source_id": "143:NX-143-1",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 114.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "143:NX-143-1",
+            "assertion": {
+              "source_id": "143:NX-143-1",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 14.2,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "147:NX-147-1",
+            "assertion": {
+              "source_id": "147:NX-147-1",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 50990.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "observed_gross",
+            "price_date": "2026-10-30",
+            "source_id": "NEXUS #143",
+            "source_ids": [
+              "NEXUS #143",
+              "NEXUS #147",
+              "NEXUS #165"
+            ],
+            "source_kind": null,
+            "source_url": null
+          }
+        },
+        "missing_fields": [
+          "dimensions.max_permissible_mass_kg"
+        ],
+        "warnings": [
+          "NOT_AT_READY: readiness matrix does not mark this configuration AT-ready",
+          "QUARANTINED: ledger quarantine notices block this configuration"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "case": "quarantined_configuration",
+      "request": {
+        "canonical_id": "tesla.model-y.juniper.standard-rwd.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "tesla.model-y.juniper.standard-rwd.bev",
+        "market": "AT",
+        "calculation_status": "BLOCKED",
+        "operating_cost_total": null,
+        "ownership_cost_total": null,
+        "monthly_cost": null,
+        "cost_per_km": null,
+        "ownership_monthly_cost": null,
+        "ownership_cost_per_km": null,
+        "cost_breakdown": {},
+        "input_provenance": {
+          "dimensions.own_weight_kg": {
+            "value": 1981.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.at_own_weight_kg",
+            "spec_provenance_source_id": "143:NX-143-0",
+            "assertion": {
+              "source_id": "143:NX-143-0",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "performance.electric_motor_continuous_power_w": {
+            "value": 114.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.electric_continuous_power_kw",
+            "spec_provenance_source_id": "143:NX-143-0",
+            "assertion": {
+              "source_id": "143:NX-143-0",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            }
+          },
+          "consumption_kwh_100km": {
+            "value": 13.1,
+            "source": "LEDGER",
+            "provenance": "LEDGER",
+            "ledger_field": "specs.wltp_consumption_kwh_100km",
+            "spec_provenance_source_id": "147:NX-147-0",
+            "assertion": {
+              "source_id": "147:NX-147-0",
+              "source_kind": "NEXUS PUBLIC_ONLY",
+              "source_market": null,
+              "source_url": null,
+              "basis": null,
+              "value_status": null
+            },
+            "basis": "WLTP"
+          },
+          "purchase_price_eur": {
+            "value": 40990.0,
+            "source": "LEDGER",
+            "provenance": "LEDGER_AT_OFFER",
+            "currency": "EUR",
+            "price_basis": "observed_gross",
+            "price_date": "2026-10-30",
+            "source_id": "NEXUS #143",
+            "source_ids": [
+              "NEXUS #143",
+              "NEXUS #147",
+              "NEXUS #165"
+            ],
+            "source_kind": null,
+            "source_url": null
+          }
+        },
+        "missing_fields": [
+          "dimensions.max_permissible_mass_kg"
+        ],
+        "warnings": [
+          "MULTIPLE_AT_OFFERS: ledger has 2 AT/EUR offers; selected the first non-promotional offer by ledger order (NEXUS #143); alternatives=[{\"price_basis\": \"observed_gross\", \"price_date\": \"2026-10-30\", \"price_value\": 40990.0, \"source_id\": \"NEXUS #143\"}, {\"price_basis\": \"uvp_gross\", \"price_date\": \"2026-12-05\", \"price_value\": 40990.0, \"source_id\": \"NEXUS #204\"}]",
+          "NOT_AT_READY: readiness matrix does not mark this configuration AT-ready",
+          "QUARANTINED: ledger quarantine notices block this configuration"
+        ],
+        "demo_only": true
+      }
+    },
+    {
+      "case": "unknown_canonical_id",
+      "request": {
+        "canonical_id": "does.not.exist.bev",
+        "market": "AT",
+        "annual_km": 15000,
+        "ownership_years": 5,
+        "electricity_price_eur_kwh": 0.3
+      },
+      "result": {
+        "canonical_id": "does.not.exist.bev",
+        "market": "AT",
+        "calculation_status": "BLOCKED",
+        "operating_cost_total": null,
+        "ownership_cost_total": null,
+        "monthly_cost": null,
+        "cost_per_km": null,
+        "ownership_monthly_cost": null,
+        "ownership_cost_per_km": null,
+        "cost_breakdown": {},
+        "input_provenance": {},
+        "missing_fields": [],
+        "warnings": [
+          "UNKNOWN_CANONICAL_ID: 'does.not.exist.bev' is not in the consolidated ledger"
+        ],
+        "demo_only": true
+      }
+    }
+  ],
+  "summary": {
+    "vehicles_examined": 10,
+    "operating_success": 10,
+    "ownership_success": 10,
+    "blocked_vehicles": 0,
+    "blocked_cases_tested": 4
+  },
+  "other_selection_evidence": [
+    {
+      "canonical_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "available_spec_fields": 7,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "available_spec_fields": 7,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "available_spec_fields": 7,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "available_spec_fields": 7,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "available_spec_fields": 7,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "available_spec_fields": 6,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    },
+    {
+      "canonical_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "available_spec_fields": 6,
+      "spec_fields_total": 8,
+      "reason": "AT-ready BEV with the highest count of available ledger spec fields; clean quarantine/conflict status"
+    }
+  ]
+}
