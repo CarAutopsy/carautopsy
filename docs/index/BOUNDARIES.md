@@ -61,9 +61,13 @@ configuration that supersedes the old one.
   identity label; a label is emitted only if a selected assertion states exactly
   that value.
 - Competing offers or intervals are judged before rights filtering.
-- Records and the selector require a confirmed orderable offer: stated start and
-  end covering the export date, availability `orderable`, `list_cash`, EUR.
-  Other price observations go to `indicative/`, flagged `confirmed_orderable: false`.
+- Records and the selector may carry an indicative price, labelled as such (see
+  the WO-1d states below): an indicated price is never `confirmed_orderable`, and
+  an observation is not routed to `indicative/` solely for lacking confirmed
+  orderability. `confirmed_orderable` requires a stated start and end covering
+  the export date, availability `orderable`, `list_cash`, EUR. Historical rows in `indicative/`
+  keep every usable observation; their `confirmed_orderable` flag also requires `list_cash`, EUR,
+  real validity dates and, when present, a real non-future observation date (`observed_at`).
 - One record per market (AT, DE). BEV only. No currency conversion, no registration date.
 - Internal: `--allow-internal`; LOCAL_ONLY also needs `--allow-local-only`.
 - Nothing is written under `catalog/`. `<out>/CURRENT` names the active
@@ -88,6 +92,61 @@ PR #354 is not merged. Nothing here imports it. WO-1d must pin head
 - `0003` (owner GO 2026-12-11) rebuilds `vehicle_config` so `prod_from` may be NULL,
   only with `prod_span_status = 'unknown'`. No placeholder dates.
 - `0004` adds `local_only` to offers and production intervals.
+- `0008` is additive and recreates `trg_mo_dates_i` / `trg_mo_dates_u` with strict
+  calendar validation. `0002` stays byte-identical to the merge base so existing
+  masters keep their stored checksum; `0007` is reserved for the downstream
+  `0007_fingerprint_ca_issuance.sql` migration. The runner applies pending migrations
+  by version, so an existing master with `0008` applies a later `0007` cleanly.
 - `market_offer.valid_from` is still required; `valid_from_basis` says whether it
   was stated or is only the observation date.
 - No production cutover: synthetic and shadow copies only.
+
+## WO-1d (OPERATION TRIDENT): five separate states, one trust authority
+
+A selector row is one active BEV configuration in one market. Five facts are stored or derived **independently**;
+none implies another.
+
+| State | Meaning | Source |
+|---|---|---|
+| `discovered` | the configuration exists in the master | `vehicle_config` |
+| `inventory_mapped` / `exact_identity` | accepted snapshot reference; accepted identifier row for this market | reconciliation, `vehicle_identifiers` |
+| `commercial` | `confirmed_orderable` (stated current window and availability), `indicative` (dated price nothing contradicts), `none` | `market_offer` |
+| `assumption_calculable` | an explicit-assumption (`/estimate-bev`, `USER_ASSUMPTION`) run is possible | BEV in AT or DE |
+| `statutory_complete` | statutory fields present as selected assertions | `source_assertions` |
+| `verified_eligible` | a CHRONOS gate verdict matches the record exported now (record digest, market, mode, artifacts and their bytes, mapped snapshots, register bytes, gate bytes) and every earlier state holds | recomputed on every build; a bare flag is not an input; 0 otherwise |
+
+* Eligibility is computed in Python from stored facts, not stored and not a SQL view (deviation from the plan, which said "view").
+* Orderability no longer gates calculation. An `indicative` price reaches the record, labelled; it is never `confirmed_orderable`.
+* The master does **not** import CHRONOS. The authoritative gate (`engine/field_provenance.py`, pinned by digest in
+  `scripts/index_evidence.py`) runs in the trial driver. There is no second trust authority: `evidence_artifacts` (migration
+  0005) stores artifact hashes only, refuses assertions that cite an unregistered artifact, and accepts nothing.
+* Receipts are only ever *proposed* (`index_evidence.write_proposal`). A reviewer other than the author adds them to the register.
+* Artifact bytes stay local (`data/evidence-artifacts/`, git-ignored). Publication policy for manufacturer or club evidence is on HOLD.
+
+### Findings against the pinned CHRONOS head (not changed here)
+
+* The `BASIS` table has only AT-labelled values (`at_statutory_eigengewicht_kg`), so a DE verified own-weight claim cannot pass.
+* The pinned register fails `_register_complete` (a retraction lists more source ids than hashes), so the gate refuses every verified
+  claim until the register is repaired. The synthetic control pads a throwaway copy; the repository register is untouched.
+* Statutory vs engineering mandatory fields: the adapter requires own weight, gross mass, continuous power, CO2, real-world
+  consumption and powertrain/class for **DE** as well; whether each is statutory there is for the country-pack owner to confirm.
+* Inventory ids (`...my2025.bev`) join technical configuration and model year (A5). Nothing is merged: all 34 Tesla `no_match` records stay.
+
+### WO-1d corrections after the independent HOLD (T1-T5)
+
+* **Rights inheritance (0006):** an assertion bound to an artifact is never more open or less local than the artifact, on INSERT and
+  UPDATE; the exporter clamps again. Artifacts register as `unknown` and local-only. `bind_field` inherits; callers cannot widen.
+* **Verification:** `build_selector_index` runs the pinned CHRONOS gate itself (clean declared pin enforced, gate digest checked) on the record it exports now; there is no verdict, flag or set input. `index_evidence.issue_verdict` is a diagnostic transcript only.
+* **Offers:** offers that differ in anything but their id compete (as in the engine's `select_offer`); invalid or future dates price
+  nothing. A freshness window for indicative prices is an owner policy decision and is not invented here.
+* **Trial:** the driver HOLDs on any tree that is not the clean declared pin; the control hands the selector row's record to the engine;
+  `register_with` refuses repository destinations and non-synthetic padding.
+
+### Real vs synthetic verification (WO-1d)
+
+* `build_selector_index(..., chronos_root=)` is the only path that can set `verified_eligible`. It binds to the declared pin's own tracked
+  register and artifact root (`chronos_gate.PinnedGate`); no register, artifact root, flag or verdict can be supplied.
+* `build_synthetic_selector_index` is test-only: its projection is marked `SYNTHETIC_TEST_ONLY`, `verified_eligible` stays 0, and the
+  synthetic outcome lives in `synthetic_gate_result`. The synthetic gate refuses the real register.
+* `current_selector_row` rebuilds at consumption and raises on a stale or synthetic projection.
+* `exact_identity` requires an accepted identifier valid on the date, with an edition, that no other configuration also claims.

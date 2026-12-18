@@ -55,3 +55,6 @@ reports/
 # Canonical master and disposable index: never committed (#357)
 data/master/
 data/index/
+
+# WO-1d: local evidence artifacts (hashes go in the register, bytes stay local)
+data/evidence-artifacts/
