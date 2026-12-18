@@ -2073,5 +2073,9 @@
     "no_invented_owner_credentials_certifications_or_relationships": true,
     "no_restricted_source_bytes_disclosed": true,
     "no_inferred_austrian_statutory_weight": true
-  }
+  },
+  "corrective_database_reference_head": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+  "corrective_database_reference_tree": "8cd5d54c782688be2a23df39d327ec7e0e1fdd9e",
+  "corrective_revalidation_status": "COMPLETE",
+  "corrective_revalidation_artifact": "data/research/terminus_b012/corrective_revalidation.json"
 }

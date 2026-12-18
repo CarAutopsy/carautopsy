@@ -1,5 +1,7 @@
 # TERMINUS B012 — Validated Owner Decisions
 
+> **B012-R1 CORRECTIVE REVALIDATION UPDATE (2026-12-18):** Revalidated all 48 configurations against the published corrective reference `2509e0d1a3cfb4868ae269d6069b2120a7ff02b4` (tree `8cd5d54c782688be2a23df39d327ec7e0e1fdd9e`). 44 rows unchanged, 4 changed (3 Tesla Model 3 Highland rows and `xpeng.g9l.standard.rwd.my2026.bev`). 14 stale decisions found and repaired/reclassified; 0 stale digests remain. All human approval states remain PENDING; production admission ready is 0. See the B012-R1 section at the end; JSON companion `owner_decisions_validated.json` contains the updated corrective digests and current values.
+
 - Operation: TERMINUS B012 — Owner Decision Validation
 - Agent: FreeBUF; Date: 2026-12-18
 - PR: https://github.com/CarAutopsy/carautopsy/pull/543 (branch `research/rosetta-europe-ii-terminus-b002`)
@@ -1201,3 +1203,45 @@ Summary: market non-availability decisions **6**; Germany-only potentially eligi
 - `data/research/terminus_b012/external_acquisition_reconciliation.json`
 - `data/research/terminus_b012/non_actionable_items.json`
 - `data/research/terminus_b012/SHA256SUMS`
+
+---
+
+## B012-R1 CORRECTIVE REVALIDATION UPDATE
+
+- Corrective database reference: `2509e0d1a3cfb4868ae269d6069b2120a7ff02b4` (tree `8cd5d54c782688be2a23df39d327ec7e0e1fdd9e`), published on `fix/rosetta-europe-ii-terminus-b001`. Prior B011 reference: `d5fb8d31e25927d8f5f24462c081439fb3fc4e1e`.
+- Configurations rechecked: **48** — unchanged **44**, changed **4**.
+- Stale decisions found: **14** — repaired/reclassified: **14**. Remaining stale digests: **0**.
+- Decision status counts after R1 (no automatic approvals): READY **72**, CONDITIONAL **24**, MISSING_EVIDENCE **10**, RESEARCH_ONLY **3**, DUPLICATE_OBSERVATION **2**, ALREADY_RESOLVED **1**; production admission ready **0**.
+- Difference categories: unsupported statutory values cleared in 4 rows (13 fields: 8 Tesla cells + 5 XPENG G9L fields); TERMINUS-B011-STATUTORY-BOUNDARY quarantine notice added to 4 rows; identifier schema corrections in these 48 rows: 0; market applicability row changes: 0; technical specification corrections: 4 rows (2 spec assertions and 4 provenance entries removed).
+
+### Changed rows and recalculated digests
+
+| Configuration | Baseline digest (B012/B009–B011) | Corrective digest | What changed |
+|---|---|---|---|
+| `tesla.model-3.highland.long-range-rwd.bev` | `16f3b6f388b4a75b72bdd9ae7222721bc7891ec6324567feafad0fb24d509548` | `19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53` | `specs.at_own_weight_kg` → null, `specs.gross_vehicle_weight_kg` → null, `specs.wltp_consumption_kwh_100km` → null; quarantine notice `TERMINUS-B011-STATUTORY-BOUNDARY` appended |
+| `tesla.model-3.highland.performance.bev` | `f9d1ac8726e44a3b02ae790a273624affa1357b995c2c8aff608d7bb1d007aa1` | `c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b` | `specs.at_own_weight_kg` → null, `specs.gross_vehicle_weight_kg` → null, `specs.wltp_consumption_kwh_100km` → null; quarantine notice `TERMINUS-B011-STATUTORY-BOUNDARY` appended |
+| `tesla.model-3.highland.standard-rwd.bev` | `f4ee034c5be9b49d4fb1c54a35cbada8f4ef9e702d83f3149555f56225c56283` | `9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a` | `specs.at_own_weight_kg` → null, `specs.gross_vehicle_weight_kg` → null; quarantine notice `TERMINUS-B011-STATUTORY-BOUNDARY` appended |
+| `xpeng.g9l.standard.rwd.my2026.bev` | `06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d` | `274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027` | `specs.at_own_weight_kg` → null, `specs.electric_continuous_power_kw` → null, `specs.gross_vehicle_weight_kg` → null, `specs.wltp_consumption_kwh_100km` → null, `specs.wltp_range_km` → null; quarantine notice `TERMINUS-B011-STATUTORY-BOUNDARY` appended; 2 spec assertion(s) dropped |
+
+### Reclassified stale decisions (14; no automatic approval)
+
+| Decision | Purpose | Status before → after | Reclassification | Corrective current value / effect |
+|---|---|---|---|---|
+| `ID-G9L-QUARANTINE` | QUARANTINE | READY_FOR_OWNER_DECISION → READY_FOR_OWNER_DECISION | RECLASSIFIED_READY_QUARANTINE_PRESERVATION_CONFIRMED | QUARANTINED in corrective reference HEAD with quarantine notices TERMINUS-B005-S005 and TERMINUS-B011-STATUTORY-BOUNDARY… |
+| `ID-G9L-OBS-1152` | PRICE_CLASSIFICATION | READY_FOR_OWNER_DECISION → READY_FOR_OWNER_DECISION | RECLASSIFIED_READY_PRICE_CLASSIFICATION_OBSERVATION_UNCHANGED | 86600.0 |
+| `TECH-TESLA-STANDARD-RWD-AT_OWN_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-STANDARD-RWD-GROSS_VEHICLE_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-LONG-RANGE-RWD-WLTP_CONSUMPTION_KWH_100KM` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-LONG-RANGE-RWD-AT_OWN_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-LONG-RANGE-RWD-GROSS_VEHICLE_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-PERFORMANCE-WLTP_CONSUMPTION_KWH_100KM` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-PERFORMANCE-AT_OWN_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-TESLA-PERFORMANCE-GROSS_VEHICLE_WEIGHT_KG` | EXTERNAL_ACQUISITION | MISSING_EVIDENCE → MISSING_EVIDENCE | RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED | null |
+| `TECH-G9L-CONTINUOUS-POWER` | TECHNICAL_VALUE_CORRECTION | READY_FOR_OWNER_DECISION → READY_FOR_OWNER_DECISION | RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW | null |
+| `TECH-G9L-WLTP-CONSUMPTION` | TECHNICAL_VALUE_CORRECTION | READY_FOR_OWNER_DECISION → READY_FOR_OWNER_DECISION | RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW | null |
+| `TECH-G9L-AT-OWN-WEIGHT` | TECHNICAL_VALUE_CORRECTION | CONDITIONAL_DECISION → CONDITIONAL_DECISION | RECLASSIFIED_CONDITIONAL_OEM_LEERGEICHT_ONLY_ON_NULLED_ROW | null |
+| `TECH-G9L-GVW` | TECHNICAL_VALUE_CORRECTION | READY_FOR_OWNER_DECISION → READY_FOR_OWNER_DECISION | RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW | null |
+
+- Tesla 8 decisions remain MISSING_EVIDENCE / EXTERNAL_ACQUISITION; their old unsupported candidate values were cleared by the corrective reference. Owner approval of quarantine/external acquisition is still PENDING; no value is accepted.
+- XPeng G9L decisions: `ID-G9L-QUARANTINE` remains READY (quarantine/preserve ID only); `ID-G9L-OBS-1152` remains READY (price classification; AT observation 86,600 still present); three technical split/GVW decisions remain READY on the now-nulled row; `TECH-G9L-AT-OWN-WEIGHT` remains CONDITIONAL (OEM Leergewicht only, not statutory Eigengewicht). No variant was split or migrated.
+- Draft reconciliation R1: 8 FreeBUF drafts vs 19 OpenCode drafts; 9 duplicate OpenCode drafts (7 exact + 2 smart families against 1 combined FreeBUF smart draft); 9 confirmed and 10 conditional unique request groups. Private consolidated index is outside Git at `C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B012-R1-CONSOLIDATED-ACQUISITION-INDEX.md` (SHA-256 `9d80294e4da8bd122ed505399c9935e2bde5a8da82c383e4d68e342f9fd29f15`); no private correspondence was published.

@@ -1,0 +1,554 @@
+{
+  "schema_version": "terminus-b012-r1-corrective-revalidation-v1",
+  "operation": "TERMINUS B012-R1 — FINAL DECISION SYNCHRONIZATION",
+  "agent": "FreeBUF",
+  "start_head": "8b6abc27198ec387a1534a07d05b26f1325703ab",
+  "start_tree": "c40fa8982231e60d5480d04d1734b6786af185f6",
+  "b011_reference_head": "d5fb8d31e25927d8f5f24462c081439fb3fc4e1e",
+  "b011_reference_tree": "850202b3d693b8bfe18e8cb47320d6eb39b9fe33",
+  "corrective_database_reference_head": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+  "corrective_database_reference_tree": "8cd5d54c782688be2a23df39d327ec7e0e1fdd9e",
+  "corrective_snapshot_hashes": {
+    "inventory_sha256": "407574fe5201ed680fafc16664ed24f622fb535d92b0b10d3e27bdbf638a776e",
+    "sqlite_sha256": "c2c47dc1a4a082ce60e6e8ef6007e6b99b60e9758c3d216e59477d0a318f7a4c",
+    "ledger_admission_sha256": "ec52e5c3124e9b36ef5b432c0fec54d2666ca919b9536af888e78da196cc025a"
+  },
+  "counts": {
+    "configurations_rechecked": 48,
+    "unchanged_configurations": 44,
+    "changed_configurations": 4,
+    "stale_decisions_found": 14,
+    "stale_decisions_repaired": 14,
+    "stale_digests_before_repair": 4,
+    "stale_digests_after_repair": 0,
+    "proposed_final_row_digests": 19,
+    "proposed_final_row_digests_recalculated": 19,
+    "proposed_final_row_digests_affected_by_corrective_changes": 0,
+    "ready_decisions": 72,
+    "conditional_decisions": 24,
+    "missing_evidence": 10,
+    "research_only": 3,
+    "duplicate_observations": 2,
+    "already_resolved": 1,
+    "production_admission_ready": 0
+  },
+  "difference_summary": {
+    "unsupported_statutory_values_cleared_fields_total": 13,
+    "quarantine_notices_added_total": 4,
+    "identifier_schema_corrections_in_48_rows": 0,
+    "market_applicability_classification_row_changes_in_48_rows": 0,
+    "technical_spec_correction_rows": 4,
+    "spec_assertions_dropped_total": 2,
+    "spec_provenance_entries_removed_total": 4,
+    "category_notes": [
+      "Unsupported statutory values were cleared to null in 4 rows (8 Tesla cells across 3 Tesla rows and 5 XPENG G9L fields).",
+      "A TERMINUS-B011-STATUTORY-BOUNDARY quarantine notice was appended to each of the 4 changed rows.",
+      "No identifier schema fields changed in the 48 rows; canonical IDs are unchanged.",
+      "No market_observations row values changed in the 48 rows; existing market classifications and six non-availability decisions are preserved.",
+      "No proposed value was approved automatically; every affected decision remains PENDING human approval."
+    ]
+  },
+  "changed_rows": [
+    {
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "baseline_reference_commit": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
+      "corrective_reference_commit": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+      "baseline_original_row_digest": "16f3b6f388b4a75b72bdd9ae7222721bc7891ec6324567feafad0fb24d509548",
+      "corrective_row_digest": "19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53",
+      "digest_changed": true,
+      "changes": {
+        "changed_top_level_keys": [
+          "quarantine_notices",
+          "spec_provenance",
+          "specs"
+        ],
+        "specs_fields_cleared_or_changed": [
+          {
+            "field": "specs.at_own_weight_kg",
+            "before": 1747,
+            "after": null
+          },
+          {
+            "field": "specs.gross_vehicle_weight_kg",
+            "before": 2149,
+            "after": null
+          },
+          {
+            "field": "specs.wltp_consumption_kwh_100km",
+            "before": 13.6,
+            "after": null
+          }
+        ],
+        "spec_provenance_changes": [
+          {
+            "field": "spec_provenance.wltp_consumption_kwh_100km",
+            "before": "NEXUS #281",
+            "after": null
+          }
+        ],
+        "spec_assertions_dropped": [],
+        "spec_assertions_added": [],
+        "quarantine_notices_added": [
+          {
+            "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+            "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: wltp_consumption_kwh_100km=13.6, at_own_weight_kg=1747, gross_vehicle_weight_kg=2149; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
+          }
+        ],
+        "market_observations_changed": false,
+        "identifier_fields_changed": false
+      },
+      "attached_decision_ids": [
+        "TECH-TESLA-LONG-RANGE-RWD-WLTP_CONSUMPTION_KWH_100KM",
+        "TECH-TESLA-LONG-RANGE-RWD-AT_OWN_WEIGHT_KG",
+        "TECH-TESLA-LONG-RANGE-RWD-GROSS_VEHICLE_WEIGHT_KG"
+      ]
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "baseline_reference_commit": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
+      "corrective_reference_commit": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+      "baseline_original_row_digest": "f9d1ac8726e44a3b02ae790a273624affa1357b995c2c8aff608d7bb1d007aa1",
+      "corrective_row_digest": "c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b",
+      "digest_changed": true,
+      "changes": {
+        "changed_top_level_keys": [
+          "quarantine_notices",
+          "spec_provenance",
+          "specs"
+        ],
+        "specs_fields_cleared_or_changed": [
+          {
+            "field": "specs.at_own_weight_kg",
+            "before": 1860,
+            "after": null
+          },
+          {
+            "field": "specs.gross_vehicle_weight_kg",
+            "before": 2232,
+            "after": null
+          },
+          {
+            "field": "specs.wltp_consumption_kwh_100km",
+            "before": 16.5,
+            "after": null
+          }
+        ],
+        "spec_provenance_changes": [
+          {
+            "field": "spec_provenance.wltp_consumption_kwh_100km",
+            "before": "NEXUS #281",
+            "after": null
+          }
+        ],
+        "spec_assertions_dropped": [],
+        "spec_assertions_added": [],
+        "quarantine_notices_added": [
+          {
+            "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+            "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: wltp_consumption_kwh_100km=16.5, at_own_weight_kg=1860, gross_vehicle_weight_kg=2232; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
+          }
+        ],
+        "market_observations_changed": false,
+        "identifier_fields_changed": false
+      },
+      "attached_decision_ids": [
+        "TECH-TESLA-PERFORMANCE-WLTP_CONSUMPTION_KWH_100KM",
+        "TECH-TESLA-PERFORMANCE-AT_OWN_WEIGHT_KG",
+        "TECH-TESLA-PERFORMANCE-GROSS_VEHICLE_WEIGHT_KG"
+      ]
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+      "baseline_reference_commit": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
+      "corrective_reference_commit": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+      "baseline_original_row_digest": "f4ee034c5be9b49d4fb1c54a35cbada8f4ef9e702d83f3149555f56225c56283",
+      "corrective_row_digest": "9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a",
+      "digest_changed": true,
+      "changes": {
+        "changed_top_level_keys": [
+          "quarantine_notices",
+          "specs"
+        ],
+        "specs_fields_cleared_or_changed": [
+          {
+            "field": "specs.at_own_weight_kg",
+            "before": 1772,
+            "after": null
+          },
+          {
+            "field": "specs.gross_vehicle_weight_kg",
+            "before": 2199,
+            "after": null
+          }
+        ],
+        "spec_provenance_changes": [],
+        "spec_assertions_dropped": [],
+        "spec_assertions_added": [],
+        "quarantine_notices_added": [
+          {
+            "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+            "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: at_own_weight_kg=1772, gross_vehicle_weight_kg=2199; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
+          }
+        ],
+        "market_observations_changed": false,
+        "identifier_fields_changed": false
+      },
+      "attached_decision_ids": [
+        "TECH-TESLA-STANDARD-RWD-AT_OWN_WEIGHT_KG",
+        "TECH-TESLA-STANDARD-RWD-GROSS_VEHICLE_WEIGHT_KG"
+      ]
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "baseline_reference_commit": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
+      "corrective_reference_commit": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+      "baseline_original_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "digest_changed": true,
+      "changes": {
+        "changed_top_level_keys": [
+          "quarantine_notices",
+          "spec_assertions",
+          "spec_provenance",
+          "specs"
+        ],
+        "specs_fields_cleared_or_changed": [
+          {
+            "field": "specs.at_own_weight_kg",
+            "before": 2725,
+            "after": null
+          },
+          {
+            "field": "specs.electric_continuous_power_kw",
+            "before": 160,
+            "after": null
+          },
+          {
+            "field": "specs.gross_vehicle_weight_kg",
+            "before": 3400,
+            "after": null
+          },
+          {
+            "field": "specs.wltp_consumption_kwh_100km",
+            "before": 21.1,
+            "after": null
+          },
+          {
+            "field": "specs.wltp_range_km",
+            "before": 553.0,
+            "after": null
+          }
+        ],
+        "spec_provenance_changes": [
+          {
+            "field": "spec_provenance.wltp_consumption_kwh_100km",
+            "before": "NEXUS-301:g9-de-2026-10",
+            "after": null
+          },
+          {
+            "field": "spec_provenance.wltp_range_km",
+            "before": "193:G10-XP-005",
+            "after": null
+          }
+        ],
+        "spec_assertions_dropped": [
+          {
+            "field": "wltp_consumption_kwh_100km",
+            "value": 22.5,
+            "source_kind": "NEXUS PUBLIC_ONLY",
+            "source_id": "193:G10-XP-005"
+          },
+          {
+            "field": "wltp_range_km",
+            "value": 553.0,
+            "source_kind": "NEXUS PUBLIC_ONLY",
+            "source_id": "193:G10-XP-005"
+          }
+        ],
+        "spec_assertions_added": [],
+        "quarantine_notices_added": [
+          {
+            "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+            "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: electric_continuous_power_kw=160, wltp_consumption_kwh_100km=21.1, wltp_range_km=553.0, at_own_weight_kg=2725, gross_vehicle_weight_kg=3400; 2 assertion(s) dropped here). Conflated RWD/AWD values preserved in TERMINUS-B005 G9L evidence (official AT PDF, sha256 18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7) and data/research/terminus_b010/technical_decisions.json. Canonical ID preserved quarantined; no migration to the three official Ultra variant IDs without separate owner approval."
+          }
+        ],
+        "market_observations_changed": false,
+        "identifier_fields_changed": false
+      },
+      "attached_decision_ids": [
+        "ID-G9L-QUARANTINE",
+        "ID-G9L-OBS-1152",
+        "TECH-G9L-CONTINUOUS-POWER",
+        "TECH-G9L-WLTP-CONSUMPTION",
+        "TECH-G9L-AT-OWN-WEIGHT",
+        "TECH-G9L-GVW"
+      ]
+    }
+  ],
+  "reclassified_stale_decisions": [
+    {
+      "decision_id": "ID-G9L-QUARANTINE",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "QUARANTINE",
+      "approval_scope": "QUARANTINE_DECISION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "READY_FOR_OWNER_DECISION",
+      "decision_status_after": "READY_FOR_OWNER_DECISION",
+      "reclassification": "RECLASSIFIED_READY_QUARANTINE_PRESERVATION_CONFIRMED",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": "RESOLVED_CONFIGURATION in reference HEAD with quarantine notice 716; conflates RWD and AWD specifications",
+      "corrective_current_value": "QUARANTINED in corrective reference HEAD with quarantine notices TERMINUS-B005-S005 and TERMINUS-B011-STATUTORY-BOUNDARY; specs/spec_assertions/spec_provenance nulled; conflates RWD and AWD specifications",
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "ID-G9L-OBS-1152",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "PRICE_CLASSIFICATION",
+      "approval_scope": "PRICE_CLASSIFICATION_ONLY_NOT_CURRENT_PRICE_ACCEPTANCE_OR_PRODUCTION_ADMISSION",
+      "decision_status_before": "READY_FOR_OWNER_DECISION",
+      "decision_status_after": "READY_FOR_OWNER_DECISION",
+      "reclassification": "RECLASSIFIED_READY_PRICE_CLASSIFICATION_OBSERVATION_UNCHANGED",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": 86600,
+      "corrective_current_value": 86600.0,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-STANDARD-RWD-AT_OWN_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "f4ee034c5be9b49d4fb1c54a35cbada8f4ef9e702d83f3149555f56225c56283",
+      "corrective_row_digest": "9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a",
+      "b012_baseline_current_value": 1772,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-STANDARD-RWD-GROSS_VEHICLE_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "f4ee034c5be9b49d4fb1c54a35cbada8f4ef9e702d83f3149555f56225c56283",
+      "corrective_row_digest": "9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a",
+      "b012_baseline_current_value": 2199,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-LONG-RANGE-RWD-WLTP_CONSUMPTION_KWH_100KM",
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "16f3b6f388b4a75b72bdd9ae7222721bc7891ec6324567feafad0fb24d509548",
+      "corrective_row_digest": "19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53",
+      "b012_baseline_current_value": 13.6,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-LONG-RANGE-RWD-AT_OWN_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "16f3b6f388b4a75b72bdd9ae7222721bc7891ec6324567feafad0fb24d509548",
+      "corrective_row_digest": "19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53",
+      "b012_baseline_current_value": 1747,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-LONG-RANGE-RWD-GROSS_VEHICLE_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "16f3b6f388b4a75b72bdd9ae7222721bc7891ec6324567feafad0fb24d509548",
+      "corrective_row_digest": "19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53",
+      "b012_baseline_current_value": 2149,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-PERFORMANCE-WLTP_CONSUMPTION_KWH_100KM",
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "f9d1ac8726e44a3b02ae790a273624affa1357b995c2c8aff608d7bb1d007aa1",
+      "corrective_row_digest": "c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b",
+      "b012_baseline_current_value": 16.5,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-PERFORMANCE-AT_OWN_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "f9d1ac8726e44a3b02ae790a273624affa1357b995c2c8aff608d7bb1d007aa1",
+      "corrective_row_digest": "c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b",
+      "b012_baseline_current_value": 1860,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-TESLA-PERFORMANCE-GROSS_VEHICLE_WEIGHT_KG",
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "decision_purpose": "EXTERNAL_ACQUISITION",
+      "approval_scope": "EXTERNAL_EVIDENCE_ACQUISITION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "MISSING_EVIDENCE",
+      "decision_status_after": "MISSING_EVIDENCE",
+      "reclassification": "RECLASSIFIED_MISSING_EVIDENCE_CONFIRMED_CORRECTIVE_VALUES_CLEARED",
+      "baseline_row_digest": "f9d1ac8726e44a3b02ae790a273624affa1357b995c2c8aff608d7bb1d007aa1",
+      "corrective_row_digest": "c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b",
+      "b012_baseline_current_value": 2232,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-G9L-CONTINUOUS-POWER",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "TECHNICAL_VALUE_CORRECTION",
+      "approval_scope": "TECHNICAL_VALUE_CORRECTION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "READY_FOR_OWNER_DECISION",
+      "decision_status_after": "READY_FOR_OWNER_DECISION",
+      "reclassification": "RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": 160,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-G9L-WLTP-CONSUMPTION",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "TECHNICAL_VALUE_CORRECTION",
+      "approval_scope": "TECHNICAL_VALUE_CORRECTION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "READY_FOR_OWNER_DECISION",
+      "decision_status_after": "READY_FOR_OWNER_DECISION",
+      "reclassification": "RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": 21.1,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-G9L-AT-OWN-WEIGHT",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "TECHNICAL_VALUE_CORRECTION",
+      "approval_scope": "TECHNICAL_VALUE_CORRECTION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "CONDITIONAL_DECISION",
+      "decision_status_after": "CONDITIONAL_DECISION",
+      "reclassification": "RECLASSIFIED_CONDITIONAL_OEM_LEERGEICHT_ONLY_ON_NULLED_ROW",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": 2725,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    },
+    {
+      "decision_id": "TECH-G9L-GVW",
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "decision_purpose": "TECHNICAL_VALUE_CORRECTION",
+      "approval_scope": "TECHNICAL_VALUE_CORRECTION_ONLY_NOT_PRODUCTION_ADMISSION",
+      "decision_status_before": "READY_FOR_OWNER_DECISION",
+      "decision_status_after": "READY_FOR_OWNER_DECISION",
+      "reclassification": "RECLASSIFIED_READY_TECHNICAL_VALUE_CORRECTION_ON_NULLED_ROW",
+      "baseline_row_digest": "06d4b7f90d05b1506bf0c15387fcd4960689da8a4f50eb12717e19425776e41d",
+      "corrective_row_digest": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "b012_baseline_current_value": 3400,
+      "corrective_current_value": null,
+      "human_approval_status": "PENDING",
+      "automatic_approval_created": false,
+      "stale_decision_repaired": true
+    }
+  ],
+  "proposed_final_row_digest_recalculation": {
+    "count": 19,
+    "affected_by_changed_rows": 0,
+    "basis": "Recalculated on corrective reference rows; unchanged from B012 because none of the 4 changed rows carries a proposed final row digest.",
+    "digests": {
+      "bmw.ix3.50-m-sportpaket.xdrive.awd.bev": "143655cf34d5ddf309a9efa070f0373efdd8316b45c4bf11bfe3fe151e2c3a52",
+      "fiat.grande-panda-electric.52-8-kwh.pop.bev": "ffdfb864361ffe5b3aa82169808ef5e9d8856f83f34369c414ea91ad23f3676b",
+      "mazda.6e.245-long-range-takumi-plus.rwd.bev": "82f407423be1fb1eb11599ed97f2fde12df03cda2684d88ade80ada708a2cf03",
+      "mazda.6e.258-homura-plus.rwd.bev": "352bc4c84b83fb8a6588f2b83c2c52c1e5b920b43be648bdba5407df2a59a0ce",
+      "mazda.6e.258-takumi.rwd.bev": "8ee78a65962ccbcdf832cf36dc37c071835d1c579c6efb649afc1128c6b6bddc",
+      "smart.5.premium-awd.awd.bev": "6d15707f78c9b934e8825797fa1a8d36be963a96d37d2486394e5e950ec2d3e9",
+      "smart.5.pro-plus-black-collection.rwd.bev": "f0814625a59d61bfa814624042a014c4bdf8c84d5832e33c2bfd6ab97a2a04d5",
+      "smart.5.pro-plus.rwd.bev": "ae1eba41917c12b536b2c42f24e5bb8e06357d4b932f610bf6254ad5b2388f36",
+      "suzuki.e-vitara.49-kwh.club.fwd.bev": "db3dc4acd49f714f7e7da08f758325b16197afcc856c211503f6d96acaa6d9f4",
+      "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev": "43a243a7bd347611ac964a82794b14c76c328e85f7d3e842d53be3a1781a6a43",
+      "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev": "c7309c748067c1ae18bdce33c3a08156d69dfedc34755ecdb1e07a14f34947e2",
+      "volvo.es90.single-motor-extended-range.plus.rwd.bev": "0e056fb9c51dc7a63f3bf2db12ffe7bebe819b0bb89400423adfb5f672d8a952",
+      "volvo.es90.single-motor-extended-range.ultra.rwd.bev": "2247de72fbe909710855ff8b31a6f9349f4b7da297dd3bbe5a9dc28ffb606a21",
+      "volvo.es90.twin-motor-performance.plus.awd.bev": "c3cb59da428a6b11b917eea315a600af0b4e4f96096b915028621569401f28e8",
+      "volvo.es90.twin-motor.ultra.awd.bev": "2816d690a5f9b75dbc1782c642dcc205578375009edb70c1d5f881a9286dcff2",
+      "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev": "84ab8d9754601f877a8e1dc66d776bb9b02231f811a4ce993c84c6ad19b67e00",
+      "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev": "1f845f280c6edb9c08088ef5564f509bb8c29b8c0f17e3d97b7ab7ee599504c4",
+      "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev": "a579efafa33405324226f09f165623f3e73217368b7524313bb261ce025efbfa",
+      "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev": "361cb2ca5fe289c770e655fa15bf22d0c6830897a6e4b31ed64ac97c9d17c2b5"
+    }
+  },
+  "policy": {
+    "production_sqlite_modified": false,
+    "inventory_modified": false,
+    "admission_rules_modified": false,
+    "reviews_json_modified": false,
+    "opencode_worktree_modified": false,
+    "automatic_approval_created": false,
+    "production_admission_ready": 0,
+    "external_communication_sent": false,
+    "private_correspondence_published": false
+  },
+  "draft_reconciliation_artifact": "data/research/terminus_b012/draft_reconciliation.json",
+  "private_consolidated_index_path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B012-R1-CONSOLIDATED-ACQUISITION-INDEX.md",
+  "private_consolidated_index_sha256": "9d80294e4da8bd122ed505399c9935e2bde5a8da82c383e4d68e342f9fd29f15"
+}
