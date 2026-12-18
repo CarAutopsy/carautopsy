@@ -1,0 +1,1406 @@
+{
+  "schema_version": "carautopsy.terminus_b005.at_weight_acquisition_register.v1",
+  "generated_at": "2026-12-17T20:44:27.257083Z",
+  "operation": "TERMINUS B005",
+  "targets": 37,
+  "verified": 0,
+  "unavailable": 37,
+  "statutory_definition": {
+    "KDV_1967_1k": {
+      "source": {
+        "source_id": "TERMINUS-B005-S015",
+        "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+        "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+        "retrieved_at": "2026-12-17T20:25:04Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+      },
+      "quote": "Für Fahrzeuge der Klassen M und N: das Eigengewicht ist die tatsächliche Masse des Fahrzeugs gemäß ... Anhang XIII Teil 2 Abschnitt A Z 1.5 der Verordnung (EU) 2021/535 bzw. wie in der Übereinstimmungsbescheinigung angegeben, abzüglich 75 kg; ... Ist in der Übereinstimmungsbescheinigung ... ein Massebereich angegeben, ist jeweils der Höchstwert ... heranzuziehen; ist in der Übereinstimmungsbescheinigung ... die tatsächliche Fahrzeugmasse angegeben, ist ... die angegebene tatsächliche Fahrzeugmasse heranzuziehen."
+    },
+    "KFG_1967_2_Z31": {
+      "source": {
+        "source_id": "TERMINUS-B005-S016",
+        "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+        "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+        "retrieved_at": "2026-12-17T20:25:05Z",
+        "status": 200,
+        "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+      },
+      "quote": "Eigengewicht ist das Gewicht eines vollständig ausgestatteten, betriebsbereiten, auf waagrechter, ebener Fahrbahn stehenden Fahrzeuges ohne Ladung, bei Kraftfahrzeugen einschließlich des vollgefüllten Kraftstoffbehälters oder der als Kraftquelle bestimmten Akkumulatorenbatterie."
+    }
+  },
+  "engine_contract": "scripts/ledger_admission.py requires basis == AT_EIGENGEWICHT, source kind OEM/COC/REGISTRATION, market AT. Admission rules not modified.",
+  "equivalence_assessment": "No alternative source field is accepted as equivalent yet. Any equivalence requires authoritative documentation plus owner approval before changing ingestion rules.",
+  "external_acquisition_required": true,
+  "entries": [
+    {
+      "canonical_id": "zeekr.7x.long-range.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Long Range",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Zeekr Austria official contact via https://www.zeekr.at/; importer/manufacturer type-approval department for exact variant and VIN.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "zeekr.7x.core.rwd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Core",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Zeekr Austria official contact via https://www.zeekr.at/; importer/manufacturer type-approval department for exact variant and VIN.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "zeekr.7x.privilege.awd.bev",
+      "make": "Zeekr",
+      "model": "7X",
+      "trim": "Privilege AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Zeekr Austria official contact via https://www.zeekr.at/; importer/manufacturer type-approval department for exact variant and VIN.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "trim": "Grand Touring AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Lucid Motors official contact via https://lucidmotors.com/de-de; no Austrian market presence established; only pursue if AT availability is confirmed.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Plus",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Single Motor Extended Range Ultra",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor-performance.plus.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Performance Plus AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volvo.es90.twin-motor.ultra.awd.bev",
+      "make": "Volvo",
+      "model": "ES90",
+      "trim": "Twin Motor Ultra AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.37-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "37 kWh Life",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volkswagen Österreich importer / type-approval department via official volkswagen.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.52-kwh.life.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Life",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volkswagen Österreich importer / type-approval department via official volkswagen.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "volkswagen.id-polo.52-kwh.style.fwd.bev",
+      "make": "Volkswagen",
+      "model": "ID. Polo",
+      "trim": "52 kWh Style",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Volkswagen Österreich importer / type-approval department via official volkswagen.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "fiat.grande-panda-electric.52-8-kwh.pop.bev",
+      "make": "Fiat",
+      "model": "Grande Panda Electric",
+      "trim": "52.8 kWh Pop",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Fiat/Stellantis Austria importer / type-approval department via official fiat.at contact (automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Advance",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Iconic plein sud",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.engage.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Engage",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Nissan Austria importer / type-approval department via official nissan.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "nissan.micra.40-kwh.advance.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "40 kWh Advance",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Nissan Austria importer / type-approval department via official nissan.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "nissan.micra.52-kwh.evolve.fwd.bev",
+      "make": "Nissan",
+      "model": "Micra",
+      "trim": "52 kWh Evolve",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Nissan Austria importer / type-approval department via official nissan.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.49-kwh.club.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "49 kWh Club",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Suzuki Austria importer / type-approval department via official suzuki.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort+",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Suzuki Austria importer / type-approval department via official suzuki.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev",
+      "make": "Suzuki",
+      "model": "e Vitara",
+      "trim": "61 kWh Comfort ALLGRIP-e",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Suzuki Austria importer / type-approval department via official suzuki.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.pro.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.pro-plus.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro+",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.pro-plus-black-collection.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Pro+ Black Collection",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.premium.rwd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.premium-awd.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Premium AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "smart.5.brabus.awd.bev",
+      "make": "smart",
+      "model": "#5",
+      "trim": "Brabus AWD",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "mazda.6e.258-takumi.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Takumi",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Mazda Austria importer / type-approval department via official mazda.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "245 Long Range Takumi Plus",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Mazda Austria importer / type-approval department via official mazda.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "mazda.6e.258-homura-plus.rwd.bev",
+      "make": "Mazda",
+      "model": "6e",
+      "trim": "258 Homura Plus",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Mazda Austria importer / type-approval department via official mazda.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev",
+      "make": "Toyota",
+      "model": "Urban Cruiser",
+      "trim": "61 kWh Teamplayer",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Toyota Austria importer / type-approval department via official toyota.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "42 kWh Trend",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Trend",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.cross.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Cross",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Lounge",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Prime",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "opel.frontera-electric.gs.fwd.bev",
+      "make": "Opel",
+      "model": "Frontera Electric",
+      "trim": "GS",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "Opel/Stellantis Austria importer / type-approval department via official opel.at contact (automated HTTP 403 on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    },
+    {
+      "canonical_id": "bmw.ix3.50-m-sportpaket.xdrive.awd.bev",
+      "make": "BMW",
+      "model": "iX3",
+      "trim": "50 M Sportpaket xDrive",
+      "model_year": 2026,
+      "field": "specs.at_own_weight_kg",
+      "market": "AT",
+      "required_value_basis": "Austrian statutory Eigengewicht: KFG 1967 §2 Z31 / KDV 1967 §1k; M/N Eigengewicht is the actual vehicle mass per EU 2021/535 Annex XIII Part 2 A 1.5 or CoC, minus 75 kg; mass range -> Höchstwert; if CoC states actual vehicle mass, use that stated mass. No conversion is performed by this research pass.",
+      "required_document": "Official Austrian CoC (Übereinstimmungsbescheinigung) for the exact variant/version stating tatsächliche Fahrzeugmasse or mass range, plus Austrian registration/approval documentation explicitly identifying Eigengewicht; or manufacturer/importer type-approval statement / official Austrian approval record for the exact variant. If a source uses a different label (for example field G \"Masse des Fahrzeugs in fahrbereitem Zustand\" or CoC actual mass), owner-approved equivalence documentation is required before ingestion.",
+      "official_contact_or_route": "BMW Austria importer / type-approval department via official bmw.at contact (automated timeout on 2026-12-17).",
+      "statutory_sources": [
+        {
+          "source_id": "TERMINUS-B005-S015",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011385&Paragraf=1k&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "be52ec140fa0cbad35ece87473b2bdc3b52a4eef0253a6bf0c3ad8682b0b7d9a",
+          "retrieved_at": "2026-12-17T20:25:04Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\015.bin"
+        },
+        {
+          "source_id": "TERMINUS-B005-S016",
+          "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Anlage=&Artikel=&FassungVom=2026-12-08&Gesetzesnummer=10011384&Paragraf=2&ShowPrintPreview=True&Uebergangsrecht=",
+          "sha256": "d63a4c7a9e60c39b7c17b3e419105fc8364a801db0f55148fc5c1cf2dfc0a404",
+          "retrieved_at": "2026-12-17T20:25:05Z",
+          "status": 200,
+          "local_restricted_archive_path": "C:\\Users\\Architekt\\Documents\\GitHub\\Projects\\_b002_cache\\archive\\b005_supplemental\\016.bin"
+        }
+      ],
+      "status": "UNAVAILABLE",
+      "proposed_value_kg": null,
+      "arithmetic_conversion_applied": false,
+      "equivalence_approved": false,
+      "external_communication_sent": false,
+      "reason": "No official Austrian CoC, Zulassungsschein/registration field explicitly labelled Eigengewicht, or official approval-database record for this exact variant was accessible in this pass. Do not use EU mass minus 75 kg.",
+      "local_restricted_archive_required": true
+    }
+  ]
+}

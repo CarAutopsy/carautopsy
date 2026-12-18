@@ -291,7 +291,7 @@ test("preview page wires comparator, checkboxes, hash script without starting a 
 
   const jsonBlock = html.split('id="tco-scenario-data">')[1].split("</script>")[0];
   assert.ok(!jsonBlock.includes("<"));
-  assert.equal(JSON.parse(jsonBlock).length, 20);
+  assert.equal(JSON.parse(jsonBlock).length, 19); // unsupported Tesla Highland scenario excluded by live evidence hold
 });
 
 test("expanded 20-scenario multi-market comparison, market filter & near-ready filter", async () => {
@@ -328,10 +328,10 @@ test("10-scenario fallback loads cleanly when expanded scenarios file is absent"
     }
     const fallbackData = await loadInventory(tmpDir);
     assert.equal(fallbackData.tcoScenarioSource, "fallback_10");
-    assert.equal(fallbackData.tcoScenarios.length, 10);
-    assert.equal(fallbackData.counts.tco_scenario_count, 10);
+    assert.equal(fallbackData.tcoScenarios.length, 9);
+    assert.equal(fallbackData.counts.tco_scenario_count, 9);
     const html = page(fallbackData, new URL("http://127.0.0.1/?tco=scenario"));
-    assert.ok(html.includes("First 10 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
+    assert.ok(html.includes("First 9 Evidence-Supported European EV Operating &amp; Tax Cost Scenarios"));
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
   }

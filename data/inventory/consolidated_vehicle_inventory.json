@@ -99315,7 +99315,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -99574,7 +99579,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -99660,7 +99670,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "TERMINUS-B005-S008",
+          "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",
@@ -114820,7 +114835,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "TERMINUS-B005-S005",
+          "reason": "Conflated European commercial identity: official Austrian G9L price/spec PDF proves three variants (Long Range Ultra 7-seat RWD, Performance Ultra 6-seat AWD, Performance Ultra 7-seat AWD). No Standard trim. Quarantined from calculation pending split."
+        }
+      ],
       "evidence_flags": [],
       "confidence": "nexus_research",
       "research_visibility": "INTERNAL_PREVIEW",

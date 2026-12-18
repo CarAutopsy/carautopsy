@@ -1,0 +1,11 @@
+{
+  "integrated_head": "6addbf3ff357c04535ee9c40dfe84bf47b32c751",
+  "previous_head": "0eda410ccfcb31d3927ae77458503d454c870c1c",
+  "report_sha256_verified": "ca53dac9d33a3a7dc765f2dd2b0263d8de73e33df334524dcafc3aae2cf6a3fb",
+  "source_archive_receipt_sha256_verified": "96946d663fc27a54dec0aecb709062ec7f677a4b4b4ab900bf4f7f1eba52a3d9",
+  "technical_resolution_sha256_verified": "1ae874fe0e1da285a5e89ab9503662e7d02776abeabbb21f3c779ed7d7a30b3c",
+  "remaining_blockers_sha256_verified": "2864bbd82de0652723daa2a9843d145adc4f22158379a8c765df42da1effc5ef",
+  "manifest_entries_verified": 19,
+  "manifest_bad": 0,
+  "research_status_preserved": true
+}

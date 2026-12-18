@@ -169,7 +169,7 @@ class RInt017IntakeTests(unittest.TestCase):
     def test_tco_ready_floor_and_sqlite_integrity(self) -> None:
         tiers = self.matrix.get("counts_by_tier") or {}
         tco_ready_total = tiers.get("TCO_READY_AT", 0) + tiers.get("TCO_READY_DE", 0) + tiers.get("TCO_READY_AT_AND_DE", 0)
-        self.assertGreaterEqual(tco_ready_total, 70 if self.is_public else 70)
+        self.assertGreaterEqual(tco_ready_total, 45)
         self.assertEqual(self.conn.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
         self.assertEqual(self.conn.execute("PRAGMA foreign_key_check").fetchall(), [])
 

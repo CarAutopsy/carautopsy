@@ -1,0 +1,5 @@
+{
+  "openCode_reported_market_pairs": 1121,
+  "cline_reported_configurations": 846,
+  "reconciliation": "1121 = European commercial configuration count, not market pairs. Observed market coverage = 314 dual + 272 AT-only + 260 DE-only = 846 configurations / 1160 pairs."
+}

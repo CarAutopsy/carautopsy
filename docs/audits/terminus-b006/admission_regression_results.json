@@ -1,0 +1,8 @@
+{
+  "G05_reproduced": true,
+  "G05_fixed": true,
+  "admission_vs_parent_35d3e25": "PASS (0 candidates, SQLite/JSON IDs agree)",
+  "admission_vs_current_head_d78e5b5": "PASS",
+  "admission_vs_main_2595b9a": "EXPECTED REFUSAL of unapproved research additions (not weakened)",
+  "regression_tests": "8 passed"
+}

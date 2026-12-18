@@ -119,9 +119,9 @@ class Admission(unittest.TestCase):
         self.assertRaises(ValueError,check,candidate(),{},{"configurations":[candidate()]})
 
     def test_b002_stays_out_of_main_and_snapshot_is_relational(self):
-        doc=json.loads(gate.LEDGER.read_text())
+        doc=json.loads(gate.LEDGER.read_text(encoding="utf-8"))
         rows=gate.indexed(doc)
-        records=json.loads((gate.DATA/"research_europe_ii/ROSETTA-Europe-II-B002-Recovery.json").read_text())["records"]
+        records=json.loads((gate.DATA/"research_europe_ii/ROSETTA-Europe-II-B002-Recovery.json").read_text(encoding="utf-8"))["records"]
         ids={r["config_id"] for r in records}
         gate.verify_snapshot(doc,ids)
         old={"configurations":[r for k,r in rows.items() if k not in ids]}
@@ -133,7 +133,7 @@ class Admission(unittest.TestCase):
             self.assertIn(cid,str(err.exception))
 
     def test_broken_relations_even_with_equal_config_counts(self):
-        doc=json.loads(gate.LEDGER.read_text())
+        doc=json.loads(gate.LEDGER.read_text(encoding="utf-8"))
         cid="zeekr.7x.long-range.rwd.bev"
         with tempfile.TemporaryDirectory() as d:
             for sql in ["UPDATE configurations SET model_id='orphan' WHERE config_id=?",

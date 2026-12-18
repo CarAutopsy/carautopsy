@@ -1,0 +1,46 @@
+{
+  "xpeng_g9l": {
+    "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+    "status": "QUARANTINED_CONFLATED",
+    "proposed_variants": [
+      "Long Range Ultra (7 seats, RWD)",
+      "Performance Ultra (6 seats, AWD)",
+      "Performance Ultra (7 seats, AWD)"
+    ],
+    "existing_variant_ids_present": [
+      "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+      "xpeng.g9l.2026-launch.awd-performance-ultra-6-seater.my2026.bev",
+      "xpeng.g9l.2026-launch.awd-performance-ultra-7-seater.my2026.bev"
+    ],
+    "owner_approval_required": true
+  },
+  "tesla_highland_unsupported_cells": [
+    {
+      "id": "tesla.model-3.highland.standard-rwd.bev",
+      "fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "value_status": "UNSUPPORTED_HISTORICAL"
+    },
+    {
+      "id": "tesla.model-3.highland.long-range-rwd.bev",
+      "fields": [
+        "wltp_consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "value_status": "UNSUPPORTED_HISTORICAL"
+    },
+    {
+      "id": "tesla.model-3.highland.performance.bev",
+      "fields": [
+        "wltp_consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "value_status": "UNSUPPORTED_HISTORICAL"
+    }
+  ],
+  "smart_price_conflict": "RESOLVED_OFFER_IDENTITIES; research only"
+}
