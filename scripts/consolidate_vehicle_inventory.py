@@ -3331,6 +3331,11 @@ def write_sqlite_db(
         link_rows_to_insert = []
         for cfg in inventory["configurations"]:
             for ident in cfg.get("identifiers", []):
+                # Only link-schema identifiers (observation_id/raw_code/…)
+                # are DB links. Config-level manual identifiers
+                # ({system, value, source_url}) stay JSON-only observations.
+                if not (isinstance(ident, dict) and "observation_id" in ident):
+                    continue
                 link_rows_to_insert.append((
                     cfg["config_id"], ident["observation_id"], ident["system"],
                     ident["raw_code"], ident["match_status"], ident.get("rights_status"),

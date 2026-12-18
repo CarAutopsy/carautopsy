@@ -1,0 +1,140 @@
+{
+  "operation": "TERMINUS B011",
+  "drafts": [
+    {
+      "requirement_group_id": "EXT-REQ-ZEEKR-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-ZEEKR-AT-COC.md",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VW-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-VW-AT-COC.md",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-RENAULT-AT-COC.md",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-NISSAN-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-NISSAN-AT-COC.md",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TOYOTA-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-TOYOTA-AT-COC.md",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-HYUNDAI-AT-COC.md",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-COC",
+      "file": "acquisition_drafts/EXT-REQ-SMART-AT-COC.md",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "file": "acquisition_drafts/EXT-REQ-SMART-AT-PRICE-LIST.md",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "variant_target_count": 6,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TESLA-HIGHLAND-COC",
+      "file": "acquisition_drafts/EXT-REQ-TESLA-HIGHLAND-COC.md",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VOLVO-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-VOLVO-IDENTITY-AT.md",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "variant_target_count": 4,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-FIAT-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-FIAT-IDENTITY-AT.md",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SUZUKI-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-SUZUKI-IDENTITY-AT.md",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-SMART-IDENTITY-AT.md",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "variant_target_count": 2,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-MAZDA-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-MAZDA-IDENTITY-AT.md",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "variant_target_count": 3,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-OPEL-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-OPEL-IDENTITY-AT.md",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-BMW-IDENTITY-AT",
+      "file": "acquisition_drafts/EXT-REQ-BMW-IDENTITY-AT.md",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-LUCID-NON-OFFER-AT",
+      "file": "acquisition_drafts/EXT-REQ-LUCID-NON-OFFER-AT.md",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-NON-OFFER-AT",
+      "file": "acquisition_drafts/EXT-REQ-RENAULT-NON-OFFER-AT.md",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "variant_target_count": 1,
+      "status": "UNSENT_DRAFT"
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-NON-OFFER-AT",
+      "file": "acquisition_drafts/EXT-REQ-HYUNDAI-NON-OFFER-AT.md",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "variant_target_count": 4,
+      "status": "UNSENT_DRAFT"
+    }
+  ],
+  "external_communication_sent": false,
+  "note": "Drafts prepared only; sending requires separate owner authorization."
+}

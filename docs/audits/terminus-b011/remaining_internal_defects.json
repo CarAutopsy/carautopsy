@@ -1,1 +1,41 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "defects": [
+    {
+      "id": "B011-DEF-01",
+      "summary": "Ford Explorer AT20250901 MY2026 config carries DE price 39900.0 (cross-bound from MY27.75 ladder); test_r_int_017_intake fails.",
+      "evidence": "Present at ebf2c8d6, b7372821 and 65226261 (checked via git show); predates B011.",
+      "scope": "Outside EUROPE II 37; price removal needs evidence decision, not made here."
+    },
+    {
+      "id": "B011-DEF-02",
+      "summary": "Kia EV6 GT-Line continuous power 81.0 kW remains populated from R-INT-018 sources; staged-hold test expects NULL (Air sibling 42 kW was nulled by B011).",
+      "evidence": "Present at ebf2c8d6/b7372821/65226261.",
+      "scope": "Outside EUROPE II 37."
+    },
+    {
+      "id": "B011-DEF-03",
+      "summary": "Roadworthy adapter reports offers.0.country/currency as owner_decision_fields; test expects [].",
+      "evidence": "test_roadworthy_readiness.py synthetic record; adapter schema mismatch.",
+      "scope": "Unrelated to inventory/EUROPE II data."
+    },
+    {
+      "id": "B011-DEF-04",
+      "summary": "python scripts/consolidate_vehicle_inventory.py fails at ledger_admission.preflight; committed inventory is not reproducible from the builder alone.",
+      "evidence": "independent_rebuild_comparison.json (105-line log, exit 1, no files written).",
+      "scope": "EUROPE II manual patches since B001 not fully encoded in builder. DB parity restored via write_sqlite_db from committed JSON instead."
+    },
+    {
+      "id": "B011-DEF-05",
+      "summary": "data/research/terminus_b002/SHA256SUMS: TERMINUS-B002-REPORT.md hash mismatch (18/19 verified).",
+      "evidence": "manifest_reconciliation.json.",
+      "scope": "Manifest drift predating this completion; sums not regenerated to mask it."
+    },
+    {
+      "id": "B011-DEF-06",
+      "summary": "507 configurations have no AT/DE market observation (market undetermined); B002 37 include 13 identity-unresolved and 19 unresolved AT prices (B010 gaps).",
+      "evidence": "market_undetermined_register.json; b002_37_classification.json; B010 non_actionable_evidence_gaps.json.",
+      "scope": "Evidence gaps, not code defects. Acquisition drafts prepared (point 9); no values invented."
+    }
+  ]
+}

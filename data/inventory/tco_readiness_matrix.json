@@ -24144,10 +24144,16 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "QUARANTINED"
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.standard-rwd.bev",
@@ -24211,10 +24217,18 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "QUARANTINED"
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.performance.bev",
@@ -24228,10 +24242,18 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "QUARANTINED"
+        "QUARANTINED",
+        "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-3.highland.standard-rwd.my2026.bev",
@@ -28375,10 +28397,19 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "QUARANTINED"
+        "QUARANTINED",
+        "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "electric_continuous_power_kw",
+        "at_own_weight_kg",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",

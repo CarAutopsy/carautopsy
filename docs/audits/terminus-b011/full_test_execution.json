@@ -1,1 +1,24 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "command": "python -m pytest tests/ -q",
+  "result": "3 failed, 1800 passed, 43 skipped, 1486 subtests passed",
+  "failures": [
+    {
+      "test": "tests/test_r_int_017_intake.py::RInt017IntakeTests::test_ford_explorer_de_my27_75_ladder",
+      "error": "DE price 39900.0 cross-bound onto ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev (expected [])",
+      "scope": "Pre-existing at ebf2c8d6/b7372821/65226261 (verified); outside EUROPE II 37 scope"
+    },
+    {
+      "test": "tests/test_r_int_017_intake.py::RInt017IntakeTests::test_staged_holds_and_zero_fabrication",
+      "error": "kia.ev6...gt-line... electric_continuous_power_kw == 81.0, expected None",
+      "scope": "Pre-existing; B011 nulled the Air 42 kW sibling only. Outside EUROPE II 37 scope"
+    },
+    {
+      "test": "tests/test_roadworthy_readiness.py::test_adapter_accepts_renault_5_record",
+      "error": "owner_decision_fields == ['offers.0.country','offers.0.currency'], expected []",
+      "scope": "Adapter/test schema mismatch on a synthetic record; unrelated to inventory data"
+    }
+  ],
+  "before_this_completion": "11 failed, 1781 passed, 42 skipped, 12 errors (full suite at d5fb8d31)",
+  "note": "All EUROPE II-related failures (inventory parity, audit quality, R-INT-009 scenarios, R-INT-010 queue + end-to-end, FIRST100 dispatch) now pass. Exit code 1 solely from the 3 pre-existing failures above."
+}

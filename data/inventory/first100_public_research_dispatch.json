@@ -1,6 +1,6 @@
 {
   "schema_version": "carautopsy.first100_public_research_dispatch.v1",
-  "generated_at": "2026-12-08T00:43:43Z",
+  "generated_at": "2026-12-18T07:33:51Z",
   "privacy_scope": "PUBLIC_ONLY",
   "frozen_dispatch_reference": "NEXUS-Intel-Hub/nexus#303",
   "total_families": 41,
@@ -18,30 +18,9 @@
   },
   "dynamic_backlog_reconciliation": {
     "frozen_dispatch_family_count": 41,
-    "dynamic_backlog_count": 43,
-    "count_delta": 2,
-    "additional_dynamic_families": [
-      {
-        "canonical_family": "Ford Explorer EV",
-        "make": "Ford",
-        "priority": "P1",
-        "public_only_submissions": [
-          "NEXUS #147"
-        ],
-        "classification": "GENUINE_PUBLIC_ONLY_GAP_SCOPE_DELTA",
-        "reason": "Absent from exported sanitized inventory (populated only in non-public workspace sources not publishable externally); public submission NEXUS #147 lacks extracted public configuration data.",
-        "disposition": "Track separately in dynamic PUBLIC_ONLY backlog without mutating the frozen NEXUS #303 41-family snapshot."
-      },
-      {
-        "canonical_family": "VW ID.Buzz",
-        "make": "Volkswagen",
-        "priority": "P1",
-        "public_only_submissions": [],
-        "classification": "GENUINE_PUBLIC_ONLY_GAP_SCOPE_DELTA",
-        "reason": "Absent from exported sanitized inventory (populated only in non-public workspace sources not publishable externally) with zero public-scope submissions.",
-        "disposition": "Track separately in dynamic PUBLIC_ONLY backlog without mutating the frozen NEXUS #303 41-family snapshot."
-      }
-    ]
+    "dynamic_backlog_count": 41,
+    "count_delta": 0,
+    "additional_dynamic_families": []
   },
   "families": [
     {
@@ -59,10 +38,7 @@
         "NEXUS #141"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "hyundai.at & hyundai.de official 2025/2026 Preisliste & Technische Daten PDFs (SHA-256 pinned)",
@@ -87,11 +63,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -114,10 +86,7 @@
         "NEXUS #193"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -140,11 +109,7 @@
         "NEXUS #193"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -167,11 +132,7 @@
         "NEXUS #193"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -194,10 +155,7 @@
         "FareGraph/nexus#170"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "hyundai.at & hyundai.de official 2025/2026 Preisliste & Technische Daten PDFs (SHA-256 pinned)",
@@ -221,11 +179,7 @@
         "NEXUS #169"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "kia.com/at & kia.com/de official MY2025/MY2026 price list & technical data PDFs (EV6 facelift + Niro HEV/PHEV/EV, SHA-256 pinned)",
@@ -249,10 +203,7 @@
         "NEXUS #162"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "kia.com/at & kia.com/de official MY2025/MY2026 price list & technical data PDFs (EV6 facelift + Niro HEV/PHEV/EV, SHA-256 pinned)",
@@ -276,10 +227,7 @@
         "NEXUS #162"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "peugeot.at & peugeot.de official price list & technical brochure PDFs (308, 308 SW & E-308, SHA-256 pinned)",
@@ -302,11 +250,7 @@
         "NEXUS #151"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "Official Volkswagen AT/DE price list & technical specification PDFs (SHA-256 pinned)",
@@ -329,10 +273,7 @@
         "NEXUS #182"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "audi.at & audi.de official technical data / price PDF (if A4 successor A5 replaced B9/B10 in market, record historical EU status explicitly)",
@@ -355,10 +296,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
@@ -381,10 +319,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
@@ -407,10 +342,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
@@ -433,10 +365,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
@@ -460,10 +389,7 @@
         "NEXUS #177"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "honda.at & honda.de official price list & technical brochure PDFs (e:HEV / e:PHEV / e:Ny1 data, SHA-256 pinned)",
@@ -486,10 +412,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "mazda.at & mazda.de official Preisliste & Technische Daten PDFs (SHA-256 pinned)",
@@ -512,10 +435,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "mazda.at & mazda.de official Preisliste & Technische Daten PDFs (SHA-256 pinned)",
@@ -538,10 +458,7 @@
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "mitsubishi-motors.at & mitsubishi-motors.de official price list & technical data PDFs (SHA-256 pinned)",
@@ -566,10 +483,7 @@
         "NEXUS #177"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "toyota.at & toyota.de official Preisliste & Technische Daten PDFs (C-HR HEV & PHEV, SHA-256 pinned)",
@@ -605,9 +519,9 @@
     },
     {
       "canonical_family": "Forthing 4er",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Forthing",
       "model": "4er",
       "chinese_oem": true,
@@ -618,10 +532,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
@@ -631,9 +542,9 @@
     },
     {
       "canonical_family": "Forthing 5er",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Forthing",
       "model": "5er",
       "chinese_oem": true,
@@ -644,10 +555,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
@@ -657,9 +565,9 @@
     },
     {
       "canonical_family": "Forthing 7er",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Forthing",
       "model": "7er",
       "chinese_oem": true,
@@ -670,10 +578,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
@@ -683,9 +588,9 @@
     },
     {
       "canonical_family": "Forthing 9er",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Forthing",
       "model": "9er",
       "chinese_oem": true,
@@ -696,10 +601,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "Official AT/DE importer (e.g. Indimo / Denzel / official EU distributor) retail price list & technical sheet; verify market availability explicitly",
@@ -709,9 +611,9 @@
     },
     {
       "canonical_family": "KGM Actyon",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "KGM",
       "model": "Actyon",
       "chinese_oem": false,
@@ -722,10 +624,7 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "kgm-motors.at / kgm-motors.de (Astara) official price list & technical brochure PDFs (SHA-256 pinned)",
@@ -735,9 +634,9 @@
     },
     {
       "canonical_family": "MG3 Hybrid+",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "MG",
       "model": "MG3 Hybrid+",
       "chinese_oem": true,
@@ -748,10 +647,7 @@
         "NEXUS #195"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
@@ -761,9 +657,9 @@
     },
     {
       "canonical_family": "Nissan Leaf",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Nissan",
       "model": "Leaf",
       "chinese_oem": false,
@@ -774,11 +670,7 @@
         "FareGraph/nexus#170"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "electric_continuous_power_kw (30-min peak-free BEV motor rating for AT motor tax)",
-        "battery_usable_kwh + peak_power_kw",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "nissan.at & nissan.de official price list & technical brochure PDFs (Leaf Gen2/Gen3 status & X-Trail e-POWER/e-4ORCE, SHA-256 pinned)",
@@ -788,9 +680,9 @@
     },
     {
       "canonical_family": "Nissan X-Trail",
-      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P2)",
+      "sales_priority_rank": "Unranked in FIRST100 v3 (Priority P1)",
       "target_rank_numeric": null,
-      "priority_tier": "P2",
+      "priority_tier": "P1",
       "manufacturer": "Nissan",
       "model": "X-Trail",
       "chinese_oem": false,
@@ -802,10 +694,7 @@
         "NEXUS #169"
       ],
       "missing_tco_critical_fields": [
-        "at_own_weight_kg (COC/Typenschein Eigengewicht)",
-        "at_eur_price + de_eur_price (dated official UVP + NoVA basis)",
-        "peak_power_kw (kW) + wltp_co2_g_km + displacement_cc (ICE/HEV/PHEV) or continuous_kw (BEV)",
-        "wltp_consumption (kWh/100km or l/100km) + verified real-world baseline"
+        "at_own_weight_kg (COC/Typenschein Eigengewicht)"
       ],
       "suggested_authoritative_sources": [
         "nissan.at & nissan.de official price list & technical brochure PDFs (Leaf Gen2/Gen3 status & X-Trail e-POWER/e-4ORCE, SHA-256 pinned)",
@@ -831,14 +720,16 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
+        "AT:at_eur_price",
         "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
-        "AT:purchase_price_excl_vat_eur",
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "AT:purchase_price_excl_vat_eur"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -868,7 +759,8 @@
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "bydauto.at & byd.com/de official Austrian & German retail price list + technical specification PDFs (SHA-256 pinned)",
@@ -885,19 +777,18 @@
       "model": "Puma",
       "chinese_oem": false,
       "inventory_state": "ALIAS_RECONCILED_PARTIAL",
-      "reconciled_public_config_count": 1,
+      "reconciled_public_config_count": 20,
       "missing_configurations": "1 alias-reconciled config linked (Puma Gen-E BEV); missing mild-hybrid EcoBoost mHEV (125/155 PS) & ST Powershift trims plus DE pricing.",
       "existing_research_submissions": [
         "NEXUS #159"
       ],
       "missing_tco_critical_fields": [
-        "AT:consumption_kwh_100km",
-        "AT:electric_continuous_power_kw",
-        "AT:at_own_weight_kg",
-        "AT:gross_vehicle_weight_kg",
-        "DE:de_eur_price",
-        "DE:consumption_kwh_100km",
-        "DE:gross_vehicle_weight_kg"
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "AT:at_eur_price",
+        "readiness_blocker:QUARANTINED",
+        "AT:supported_powertrain",
+        "DE:supported_powertrain",
+        "DE:de_eur_price"
       ],
       "suggested_authoritative_sources": [
         "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
@@ -914,20 +805,20 @@
       "model": "Tourneo Courier / E-Tourneo Courier",
       "chinese_oem": false,
       "inventory_state": "ALIAS_RECONCILED_PARTIAL",
-      "reconciled_public_config_count": 1,
+      "reconciled_public_config_count": 9,
       "missing_configurations": "1 alias-reconciled config linked (E-Tourneo Courier BEV); missing ICE 1.0 EcoBoost trims + AT/DE retail prices, Eigengewicht & battery/power specs.",
       "existing_research_submissions": [
         "FareGraph/nexus#172"
       ],
       "missing_tco_critical_fields": [
-        "AT:at_eur_price",
-        "AT:consumption_kwh_100km",
-        "AT:electric_continuous_power_kw",
-        "AT:at_own_weight_kg",
-        "AT:gross_vehicle_weight_kg",
-        "DE:de_eur_price",
-        "DE:consumption_kwh_100km",
-        "DE:gross_vehicle_weight_kg"
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "readiness_blocker:QUARANTINED",
+        "AT:fuel_consumption_l_100km",
+        "AT:co2_wltp_gpkm",
+        "AT:purchase_price_excl_vat_eur",
+        "DE:fuel_consumption_l_100km",
+        "DE:co2_wltp_gpkm",
+        "DE:engine_displacement_cm3"
       ],
       "suggested_authoritative_sources": [
         "ford.at & ford.de official price list + brochure PDF (SHA-256 pinned; UVP inkl. NoVA & MwSt in AT, inkl. MwSt in DE)",
@@ -957,7 +848,8 @@
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "jaecoo.de / jaecoo.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
@@ -982,14 +874,16 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
+        "AT:at_eur_price",
         "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
-        "AT:purchase_price_excl_vat_eur",
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "readiness_blocker:QUARANTINED"
       ],
       "suggested_authoritative_sources": [
         "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
@@ -1013,14 +907,15 @@
         "NEXUS #195"
       ],
       "missing_tco_critical_fields": [
+        "AT:at_eur_price",
         "AT:fuel_consumption_l_100km",
         "AT:combustion_power_kw",
         "AT:co2_wltp_gpkm",
-        "AT:purchase_price_excl_vat_eur",
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
@@ -1048,10 +943,8 @@
         "AT:supported_powertrain",
         "DE:de_eur_price",
         "DE:supported_powertrain",
-        "AT:electric_continuous_power_kw",
-        "AT:at_own_weight_kg",
-        "AT:gross_vehicle_weight_kg",
-        "DE:gross_vehicle_weight_kg"
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "readiness_blocker:QUARANTINED"
       ],
       "suggested_authoritative_sources": [
         "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
@@ -1075,12 +968,8 @@
         "NEXUS #197"
       ],
       "missing_tco_critical_fields": [
-        "AT:at_eur_price",
-        "AT:electric_continuous_power_kw",
-        "AT:at_own_weight_kg",
-        "AT:gross_vehicle_weight_kg",
-        "DE:de_eur_price",
-        "DE:gross_vehicle_weight_kg"
+        "readiness_blocker:UNRESOLVED_IDENTITY",
+        "readiness_blocker:QUARANTINED"
       ],
       "suggested_authoritative_sources": [
         "mgmotor.at & mgmotor.de (SAIC Motor) official retail price list & technical specification PDFs (SHA-256 pinned)",
@@ -1097,7 +986,7 @@
       "model": "5",
       "chinese_oem": true,
       "inventory_state": "ALIAS_RECONCILED_PARTIAL",
-      "reconciled_public_config_count": 1,
+      "reconciled_public_config_count": 2,
       "missing_configurations": "2 alias-reconciled configs linked (OMODA 5 Hybrid SHS variants); missing OMODA 5 EV (61 kWh) & 1.6 T-GDI ICE trims + AT/DE retail prices.",
       "existing_research_submissions": [
         "NEXUS #193",
@@ -1106,13 +995,10 @@
       ],
       "missing_tco_critical_fields": [
         "AT:at_eur_price",
-        "AT:fuel_consumption_l_100km",
+        "readiness_blocker:QUARANTINED",
         "AT:combustion_power_kw",
-        "AT:co2_wltp_gpkm",
-        "DE:de_eur_price",
-        "DE:fuel_consumption_l_100km",
-        "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
@@ -1143,7 +1029,8 @@
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",
@@ -1173,7 +1060,8 @@
         "DE:de_eur_price",
         "DE:fuel_consumption_l_100km",
         "DE:co2_wltp_gpkm",
-        "DE:engine_displacement_cm3"
+        "DE:engine_displacement_cm3",
+        "readiness_blocker:UNRESOLVED_IDENTITY"
       ],
       "suggested_authoritative_sources": [
         "omoda.de / omoda.at (Chery Europe) official EU specification & retail price PDFs (SHA-256 pinned)",

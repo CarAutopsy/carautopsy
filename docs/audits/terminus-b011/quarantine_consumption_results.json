@@ -1,1 +1,140 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "affected_ids": [
+    "tesla.model-3.highland.standard-rwd.bev",
+    "tesla.model-3.highland.long-range-rwd.bev",
+    "tesla.model-3.highland.performance.bev",
+    "xpeng.g9l.standard.rwd.my2026.bev"
+  ],
+  "before_after": {
+    "tesla.model-3.highland.standard-rwd.bev": {
+      "before_b009_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED"
+        ],
+        "missing_at_fields": [],
+        "missing_de_fields": []
+      },
+      "after_b011_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED",
+          "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+        ],
+        "missing_at_fields": [
+          "at_own_weight_kg",
+          "gross_vehicle_weight_kg"
+        ],
+        "missing_de_fields": [
+          "gross_vehicle_weight_kg"
+        ]
+      },
+      "in_any_scenario": false,
+      "holds_in_tco_holds_json": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+    },
+    "tesla.model-3.highland.long-range-rwd.bev": {
+      "before_b009_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED"
+        ],
+        "missing_at_fields": [],
+        "missing_de_fields": []
+      },
+      "after_b011_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED",
+          "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+        ],
+        "missing_at_fields": [
+          "consumption_kwh_100km",
+          "at_own_weight_kg",
+          "gross_vehicle_weight_kg"
+        ],
+        "missing_de_fields": [
+          "consumption_kwh_100km",
+          "gross_vehicle_weight_kg"
+        ]
+      },
+      "in_any_scenario": false,
+      "holds_in_tco_holds_json": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+    },
+    "tesla.model-3.highland.performance.bev": {
+      "before_b009_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED"
+        ],
+        "missing_at_fields": [],
+        "missing_de_fields": []
+      },
+      "after_b011_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED",
+          "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+        ],
+        "missing_at_fields": [
+          "consumption_kwh_100km",
+          "at_own_weight_kg",
+          "gross_vehicle_weight_kg"
+        ],
+        "missing_de_fields": [
+          "consumption_kwh_100km",
+          "gross_vehicle_weight_kg"
+        ]
+      },
+      "in_any_scenario": false,
+      "holds_in_tco_holds_json": "TESLA_HIGHLAND_UNSUPPORTED_TECHNICAL_CELLS"
+    },
+    "xpeng.g9l.standard.rwd.my2026.bev": {
+      "before_b009_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED"
+        ],
+        "missing_at_fields": [],
+        "missing_de_fields": []
+      },
+      "after_b011_matrix": {
+        "at_ready": false,
+        "de_ready": false,
+        "tier": "BLOCKED_EVIDENCE",
+        "readiness_blockers": [
+          "QUARANTINED",
+          "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
+        ],
+        "missing_at_fields": [
+          "consumption_kwh_100km",
+          "electric_continuous_power_kw",
+          "at_own_weight_kg",
+          "gross_vehicle_weight_kg"
+        ],
+        "missing_de_fields": [
+          "consumption_kwh_100km",
+          "gross_vehicle_weight_kg"
+        ]
+      },
+      "in_any_scenario": false,
+      "holds_in_tco_holds_json": "XPENG_G9L_CONFLATED_IDENTITY_QUARANTINED"
+    }
+  },
+  "calculation_leaks_after_regeneration": 0,
+  "note": "Quarantine is effective in readiness matrix and both scenario suites. Holds added to tco_holds.json so blocks survive inventory regeneration without local notices (same rationale as SMART_5_PRO_DE_PRICE_CONFLICT)."
+}

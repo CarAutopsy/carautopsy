@@ -1,1 +1,438 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "matrix_ready_pairs": [
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.design-awd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.expression-electric-80.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "dacia.spring.ii-phase-2-neuer-spring.journey-electric-80.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.black-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.bluecruise-edition-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-at-46-8-kwh.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "ford.puma-gen-e.facelift-2024.gen-e-premium-de-43-kwh.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "leapmotor.b05.life.rwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-design.rwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "leapmotor.b10-bev-eu-zaragoza.promax-eu-look.rwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "mg.mg3.zp22-2025-2026.1-5-petrol-5mt-85-kw.fwd.hatchback.my2026.ice",
+      "market": "DE"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.megane.i-e-tech-elektrisch-seit-2022.esprit-alpine-e-tech-elektrisch-220.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r4.i-e-tech-elektrisch-seit-2025.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.roland-garros-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-120-urban-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.r5.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-150-comfort-range.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.esprit-alpine-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.iconic-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-comfort-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "renault.scenic.i-e-tech-elektrisch-seit-2024.techno-e-tech-elektrisch-220-long-range.fwd.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.50-125-kw-170-ps.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.enyaq.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.60.rwd.suv.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "skoda.enyaq-coupe.facelift-2025.85.rwd.suv.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-2wd-shine-128-kw-174-ps-stand-jan-2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "suzuki.vitara-e-vitara.vitara-ii-facelift-ab-07-2024-e-vitara-ab-01-2026.e-vitara-61-kwh-allgrip-e-shine-135-kw-183-ps-stand-jan-2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-awd.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.long-range-rwd.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.performance.awd.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "smart.3.pro.rwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "smart.3.pro.rwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "smart.5.brabus.awd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "smart.5.brabus.awd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "smart.5.premium.rwd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "smart.5.premium.rwd.my2026.bev",
+      "market": "DE"
+    },
+    {
+      "config_id": "smart.5.pulse.awd.my2026.bev",
+      "market": "AT"
+    },
+    {
+      "config_id": "smart.5.pulse.awd.my2026.bev",
+      "market": "DE"
+    }
+  ],
+  "matrix_ready_pair_count": 89,
+  "ev_tco_scenario_targets": [
+    {
+      "config_id": "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev",
+      "market": "AT",
+      "label": "Renault 5 E-Tech Techno (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "nissan.leaf.gen3-2026.engage.fwd.my2026.bev",
+      "market": "AT",
+      "label": "Nissan Leaf Engage+ (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev",
+      "market": "AT",
+      "label": "VW ID.3 Style 79 kWh (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "renault.scenic.i.iconic-220-long-range.suv.my2026.bev",
+      "market": "AT",
+      "label": "Renault Scenic E-Tech Iconic 220 (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev",
+      "market": "AT",
+      "label": "Skoda Elroq 85 (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "byd.seal.eu-2026.excellence-awd-390-kw-82-5-kwh-lfp.my2026.bev",
+      "market": "AT",
+      "label": "BYD Seal Excellence AWD (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
+      "market": "AT",
+      "label": "Tesla Model Y Juniper SR RWD (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev",
+      "market": "AT",
+      "label": "Skoda Elroq 60 (AT)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    },
+    {
+      "config_id": "tesla.model-3.highland.standard-rwd.bev",
+      "market": "DE",
+      "label": "Tesla Model 3 Highland SR RWD (DE)",
+      "ready_in_matrix": false,
+      "in_scenarios_10": false
+    },
+    {
+      "config_id": "fiat.grande-panda.elektro.my2026.bev",
+      "market": "DE",
+      "label": "Fiat Grande Panda Elektro (DE)",
+      "ready_in_matrix": true,
+      "in_scenarios_10": true
+    }
+  ],
+  "scenarios_10_count": 9,
+  "scenarios_expanded_count": 20,
+  "b002_37_ready_pairs": 0,
+  "note": "Membership derived solely from tco_readiness_matrix.json flags. Quarantined/held rows (incl. Tesla Highland .bev x3, XPENG G9L standard) are not members."
+}

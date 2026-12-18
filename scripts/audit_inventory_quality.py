@@ -514,7 +514,13 @@ def expected_table_counts(inv: dict[str, Any]) -> dict[str, int]:
         "quarantine_notices": sum(len(c.get("quarantine_notices", [])) for c in cfgs),
         "family_gaps": len(inv.get("family_gaps", [])),
         "identifier_observations": identifier_obs,
-        "configuration_identifier_links": sum(len(c.get("identifiers", [])) for c in cfgs),
+        # DB links are link-schema identifiers only (observation_id present);
+        # config-level manual identifiers ({system, value, …}) are JSON
+        # observations, not configuration_identifier_links rows.
+        "configuration_identifier_links": sum(
+            1 for c in cfgs for i in c.get("identifiers", [])
+            if isinstance(i, dict) and "observation_id" in i
+        ),
     }
 
 

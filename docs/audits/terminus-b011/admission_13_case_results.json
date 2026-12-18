@@ -1,1 +1,8 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "identity_unresolved_13_cases": [],
+  "ledger_admission_vs_parent_ebf2c8d6": "PASS (0 candidates)",
+  "ledger_admission_vs_main_2595b9a": "EXPECTED_REFUSAL: BEV admission refused (37 error lines)",
+  "regression_suite": "tests/test_ledger_admission.py (see full_test_execution.json)",
+  "note": "13 cases = B010 unresolved-identity set (non_actionable_evidence_gaps.json). Admission was NOT performed for any case (owner directive point 10); expected refusal preserves human review + digest-bound approval (point 8). Duplicate smart mappings (point 3) are policy-recorded only; existing .my2026 IDs preserved, no row retired or merged."
+}

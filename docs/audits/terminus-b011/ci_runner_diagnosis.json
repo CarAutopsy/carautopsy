@@ -1,1 +1,10 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "workflows": [
+    "Validate Catalog",
+    "Repository Audit",
+    "Web Build"
+  ],
+  "assessment": "Not assessed in this pass. Per AGENTS.md, CI/audits run on the owner self-hosted runner VM and queue state is not a finding; no GitHub-hosted audit status is claimed.",
+  "local_equivalent_executed": "python -m pytest tests/ -q (see full_test_execution.json)"
+}

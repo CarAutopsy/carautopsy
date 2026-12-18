@@ -48,9 +48,9 @@
     "configs_with_price": 859,
     "configs_with_battery": 437,
     "configs_with_power": 1095,
-    "configs_with_at_own_weight": 293,
+    "configs_with_at_own_weight": 253,
     "configs_with_conflicts": 21,
-    "configs_with_quarantine_notices": 293,
+    "configs_with_quarantine_notices": 298,
     "average_completeness_score": 54.2,
     "first100_families_total": 152,
     "first100_families_with_configs": 151,
@@ -357,9 +357,9 @@
       "manufacturers": 54,
       "models": 301,
       "configurations": 1353,
-      "spec_assertions": 4849,
+      "spec_assertions": 4847,
       "market_observations": 1307,
-      "quarantine_notices": 720,
+      "quarantine_notices": 742,
       "conflicts": 73,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -99195,9 +99195,9 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": 446.0,
-        "at_own_weight_kg": 1772,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2199
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "battery_usable_kwh": "curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW",
@@ -99296,6 +99296,10 @@
         {
           "source_id": "TERMINUS-B005-S008",
           "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        },
+        {
+          "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+          "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: at_own_weight_kg=1772, gross_vehicle_weight_kg=2199; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
         }
       ],
       "evidence_flags": [],
@@ -99503,19 +99507,18 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 13.6,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1747,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2149,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 13.6
       },
       "spec_provenance": {
-        "electric_continuous_power_kw": "curated:169:Model 3 LR RWD",
-        "wltp_consumption_kwh_100km": "NEXUS #281"
+        "electric_continuous_power_kw": "curated:169:Model 3 LR RWD"
       },
       "spec_assertions": [
         {
@@ -99560,6 +99563,10 @@
         {
           "source_id": "TERMINUS-B005-S008",
           "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        },
+        {
+          "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+          "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: wltp_consumption_kwh_100km=13.6, at_own_weight_kg=1747, gross_vehicle_weight_kg=2149; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
         }
       ],
       "evidence_flags": [],
@@ -99594,19 +99601,18 @@
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.5,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1860,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2232,
+        "gross_vehicle_weight_kg": null,
         "consumption_kwh_100km": 16.5
       },
       "spec_provenance": {
-        "electric_continuous_power_kw": "curated:169:Model 3 Performance",
-        "wltp_consumption_kwh_100km": "NEXUS #281"
+        "electric_continuous_power_kw": "curated:169:Model 3 Performance"
       },
       "spec_assertions": [
         {
@@ -99651,6 +99657,10 @@
         {
           "source_id": "TERMINUS-B005-S008",
           "reason": "Unsupported historical technical candidate: FreeBUF could not independently verify AT own weight / WLTP consumption values; official Tesla sources HTTP 403. Quarantined from accepted financial calculations, admission and verified projections."
+        },
+        {
+          "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+          "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: wltp_consumption_kwh_100km=16.5, at_own_weight_kg=1860, gross_vehicle_weight_kg=2232; 0 assertion(s) dropped here). Candidate values preserved as unsupported historical candidates in data/research/terminus_b002/technical_12_cell_resolution.json; official Tesla AT/DE sources returned HTTP 403 (SOURCE_BLOCKED). No value invented or derived."
         }
       ],
       "evidence_flags": [],
@@ -114741,40 +114751,24 @@
       "drivetrain": "RWD",
       "body_style": null,
       "specs": {
-        "electric_continuous_power_kw": 160,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": null,
         "system_power_kw": null,
         "combustion_power_kw": null,
         "battery_usable_kwh": null,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 21.1,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
-        "wltp_range_km": 553.0,
+        "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 2725,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 3400
+        "gross_vehicle_weight_kg": null
       },
-      "spec_provenance": {
-        "wltp_consumption_kwh_100km": "NEXUS-301:g9-de-2026-10",
-        "wltp_range_km": "193:G10-XP-005"
-      },
-      "spec_assertions": [
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 22.5,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "193:G10-XP-005"
-        },
-        {
-          "field": "wltp_range_km",
-          "value": 553.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "193:G10-XP-005"
-        }
-      ],
+      "spec_provenance": {},
+      "spec_assertions": [],
       "conflicts": [],
       "market_observations": [
         {
@@ -114810,6 +114804,10 @@
         {
           "source_id": "TERMINUS-B005-S005",
           "reason": "Conflated European commercial identity: official Austrian G9L price/spec PDF proves three variants (Long Range Ultra 7-seat RWD, Performance Ultra 6-seat AWD, Performance Ultra 7-seat AWD). No Standard trim. Quarantined from calculation pending split."
+        },
+        {
+          "source_id": "TERMINUS-B011-STATUTORY-BOUNDARY",
+          "reason": "Removed from accepted projection (specs/spec_assertions/spec_provenance nulled for: electric_continuous_power_kw=160, wltp_consumption_kwh_100km=21.1, wltp_range_km=553.0, at_own_weight_kg=2725, gross_vehicle_weight_kg=3400; 2 assertion(s) dropped here). Conflated RWD/AWD values preserved in TERMINUS-B005 G9L evidence (official AT PDF, sha256 18624cfe41f1241b12745763e51245bd2ae60242e0874142806b2e8ae38ea2c7) and data/research/terminus_b010/technical_decisions.json. Canonical ID preserved quarantined; no migration to the three official Ultra variant IDs without separate owner approval."
         }
       ],
       "evidence_flags": [],

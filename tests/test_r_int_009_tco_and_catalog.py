@@ -65,8 +65,26 @@ class RosettaRInt009Tests(unittest.TestCase):
                 self.assertEqual(ent["segment"], "European commercial")
 
     def test_10_european_ev_tco_scenarios_match_engine(self) -> None:
-        self.assertEqual(self.sc10["scenarios_count"], 10)
-        self.assertIn(self.sc10["markets"], ({"AT": 8, "DE": 2}, {"AT": 7, "DE": 3}))
+        # Policy-based membership (owner directive point 5): the suite must
+        # contain exactly the EV_TCO_SCENARIO_TARGETS pairs that are ready in
+        # the matrix. A fixed count of 10 is obsolete once a target is
+        # quarantined (e.g. Tesla Model 3 Highland DE, withheld in B009);
+        # withheld targets must be non-ready, never silently included.
+        import build_r_int_009_artifacts as baseline
+
+        by_id_mat = {e["config_id"]: e for e in self.mat["entries"]}
+        expected = {
+            (cid, market)
+            for cid, market, _label in baseline.EV_TCO_SCENARIO_TARGETS
+            if cid in by_id_mat and by_id_mat[cid][market.lower() + "_ready"]
+        }
+        actual = {(s["config_id"], s["market"]) for s in self.sc10["scenarios"]}
+        self.assertEqual(actual, expected)
+        self.assertEqual(self.sc10["scenarios_count"], len(expected))
+        self.assertEqual(sum(self.sc10["markets"].values()), len(expected))
+        for cid, market, _label in baseline.EV_TCO_SCENARIO_TARGETS:
+            if (cid, market) not in expected:
+                self.assertFalse(by_id_mat[cid][market.lower() + "_ready"], cid)
         cids = [s["config_id"] for s in self.sc10["scenarios"]]
         self.assertEqual(len(cids), len(set(cids)))
 

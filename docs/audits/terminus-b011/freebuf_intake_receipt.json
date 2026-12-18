@@ -1,1 +1,131 @@
-{}
+{
+  "operation": "TERMINUS B011",
+  "source_package": "data/research/terminus_b010 (TERMINUS B010 Owner Evidence Review Package, FreeBUF)",
+  "intake_head_integrated_by_b011_commit": "8cfba836 (B011: statutory boundary nullification, B010 intake, deliverables)",
+  "owner_decisions_file": {
+    "decisions": 112,
+    "counts": {
+      "total_decisions": 112,
+      "by_status": {
+        "READY_FOR_OWNER_DECISION": 83,
+        "DUPLICATE_OBSERVATION": 2,
+        "RESEARCH_ONLY": 3,
+        "CONDITIONAL_DECISION": 14,
+        "ALREADY_RESOLVED": 1,
+        "MISSING_EVIDENCE": 9
+      },
+      "by_category": {
+        "SMART_DUPLICATE_MAPPING": 4,
+        "XPENG_G9L": 6,
+        "XPENG_AT_PRICE_REATTRIBUTION": 4,
+        "RENAULT_WLTP": 2,
+        "SMART_PRICE_ATTRIBUTION": 6,
+        "GENERATION_MAPPING": 37,
+        "AT_PRICE_OBSERVATION": 15,
+        "MARKET_NON_AVAILABILITY": 6,
+        "IDENTITY_RESOLUTION": 20,
+        "TESLA_TECHNICAL_CELL": 8,
+        "XPENG_G9L_TECHNICAL": 4
+      },
+      "unique_decision_ids": 112,
+      "all_human_approval_pending": true,
+      "all_required_fields_present": true,
+      "decisions_with_candidate_row_digest": 112,
+      "original_at_weight_targets": 37,
+      "confirmed_at_weight_requirements": 13,
+      "conditional_at_weight_requirements": 24,
+      "distinct_external_document_requirements": 38,
+      "tesla_missing_cells": 8,
+      "unresolved_at_prices": 19,
+      "unresolved_identities": 13
+    }
+  },
+  "external_acquisition_counts": {
+    "original_at_weight_targets": 37,
+    "classification_counts": {
+      "AT_APPLICABLE": 13,
+      "AT_NOT_OFFERED_EVIDENCE_PENDING_APPROVAL": 6,
+      "IDENTITY_UNRESOLVED": 15,
+      "DUPLICATE_MAPPING_PENDING": 3
+    },
+    "confirmed_at_weight_requirements": 13,
+    "conditional_at_weight_requirements": 24,
+    "confirmed_distinct_documents": 17,
+    "conditional_distinct_documents": 21,
+    "distinct_external_document_requirements": 38,
+    "grouped_requirements_total": 19,
+    "confirmed_grouped_requirements": 9,
+    "conditional_grouped_requirements": 10,
+    "confirmed_manufacturer_requests": 8,
+    "conditional_manufacturer_requests": 10,
+    "tesla_missing_cells": 8,
+    "unresolved_at_prices": 19,
+    "unresolved_identities": 13
+  },
+  "non_actionable_counts": {
+    "receipt_entries_total": 152,
+    "receipt_entries_unique_keys": 148,
+    "duplicate_receipt_entries": 4,
+    "receipt_entries_actionable": 19,
+    "receipt_entries_non_actionable": 133,
+    "receipt_by_classification": {
+      "EVIDENCE_ONLY_CURRENT_VALUE_VERIFIED": 72,
+      "RESOLVED_BY_LATER_EVIDENCE": 5,
+      "RESOLVED_AS_MARKET_NOT_OFFERED": 4,
+      "MISSING_EVIDENCE_AT_PRICE_GAP": 17,
+      "VERIFIED_OFFICIAL_AT_PRICE_ACTIONABLE": 7,
+      "PROPOSED_TECHNICAL_CORRECTION": 2,
+      "SUPERSEDED_BY_APPENDED_B005_ENTRY": 4,
+      "EXTERNAL_DOCUMENT_REQUIRED": 13,
+      "EXTERNAL_DOCUMENT_CONDITIONAL_OR_GAP": 24,
+      "APPENDED_B005_SUPPLEMENT_ALREADY_RESOLVED": 1,
+      "RESEARCH_ONLY_DEALER_SUPPLEMENT": 2,
+      "SUPERSEDED_BY_B005_OFFICIAL_PRICE": 1
+    },
+    "gaps_total": 75,
+    "gaps_by_type": {
+      "UNRESOLVED_IDENTITY": 13,
+      "AT_PRICE_UNRESOLVED": 17,
+      "AT_OWN_WEIGHT_UNAVAILABLE": 37,
+      "TESLA_TECHNICAL_SOURCE_BLOCKED": 8
+    },
+    "unresolved_identities": 13,
+    "unresolved_at_prices": 19,
+    "tesla_missing_cells": 8,
+    "unavailable_source_documents": 26
+  },
+  "manifest_verification": {
+    "data/research/terminus_b010": {
+      "manifest": "data\\research\\terminus_b010\\SHA256SUMS",
+      "entries": 10,
+      "verified": 10,
+      "mismatches": []
+    },
+    "data/research/terminus_b002": {
+      "manifest": "data\\research\\terminus_b002\\SHA256SUMS",
+      "entries": 19,
+      "verified": 18,
+      "mismatches": [
+        {
+          "file": "TERMINUS-B002-REPORT.md",
+          "error": "hash_mismatch"
+        }
+      ]
+    },
+    "docs/audits/terminus-b009": {
+      "manifest": "docs\\audits\\terminus-b009\\SHA256SUMS",
+      "entries": 11,
+      "verified": 11,
+      "mismatches": []
+    },
+    "docs/audits/terminus-b006": {
+      "manifest": "docs\\audits\\terminus-b006\\SHA256SUMS",
+      "entries": 12,
+      "verified": 12,
+      "mismatches": []
+    }
+  },
+  "human_approval_status": "PENDING for every B010 decision; no approval recorded by this intake",
+  "production_admission_performed": false,
+  "note": "B010 package sets human_approval_status=PENDING throughout. Owner directive (ROSETTA EUROPE II, points 8/10) preserves digest-bound human review and bars production admission/retirement/merge without subsequent explicit approval."
+}
