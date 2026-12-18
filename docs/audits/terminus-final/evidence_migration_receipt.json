@@ -74,7 +74,7 @@
     "offers_applied": 64,
     "offers_staged": 73,
     "assertions_applied": 165,
-    "assertions_staged": 36,
+    "assertions_staged": 37,
     "assertions_removed": 23
   },
   "document_verified_offers_b023": 72,
@@ -146,7 +146,7 @@
     "operation": "TERMINUS B024-R targeted repair",
     "assertion_metadata": {
       "applied": 165,
-      "staged_review_required": 36,
+      "staged_review_required": 37,
       "provenance_removed_unrecoverable": 23
     },
     "candidate_dispositions": {
@@ -155,6 +155,6 @@
       "removed": 81,
       "rejected": 361
     },
-    "note": "B024 originally applied metadata to 224 assertions: 165 DOCUMENT_VERIFIED, 36 DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED and 23 UNRECOVERABLE. The repair keeps the 165, stages the 36 without provenance (staged_review_required.csv) and removes the 23. The candidate dispositions above follow that reclassification; every candidate still has exactly one disposition and the total remains 1661."
+    "note": "B024 originally applied metadata to 224 assertions: 165 DOCUMENT_VERIFIED, 36 DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED and 23 UNRECOVERABLE. The repair keeps the 165, stages the 36 without provenance and removes the 23. A 37th DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED assertion (byd.sealion-7.eu-2026.excellence-awd.my2026.bev[3], wltp_consumption_kwh_100km 21.9) never received B024 metadata; it is now staged by B024-STAGE-037, so staged_review_required.csv lists 37. Its candidate-level dispositions are unchanged. The candidate dispositions above follow that reclassification; every candidate still has exactly one disposition and the total remains 1661."
   }
 }

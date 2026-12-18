@@ -83034,6 +83034,24 @@
      }
     }
    }
+  },
+ {
+  "rule_id": "B024-STAGE-037",
+  "kind": "patch_assertion",
+  "config_id": "byd.sealion-7.eu-2026.excellence-awd.my2026.bev",
+  "assertion_index": 3,
+  "set": {
+   "terminus_b023_staging": "DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED"
+  },
+  "unset": [],
+  "source": "B023 token match needs review for byd.sealion-7.eu-2026.excellence-awd.my2026.bev spec_assertions[3] (wltp_consumption_kwh_100km=21.9); model-level token on byd.com/de, trim not identified; never received B024 provenance; no provenance applied.",
+  "expect": {
+   "fields": {
+    "terminus_b023_staging": {
+     "state": "absent"
+    }
+   }
   }
- ]
+ }
+]
 }

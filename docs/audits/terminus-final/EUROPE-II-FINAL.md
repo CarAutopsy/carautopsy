@@ -55,8 +55,8 @@ no current digest recorded) and were not re-pinned.
 
 ## 4. What changed in this operation
 
-- 201 per-assertion correction rules: `B024-ASSERT-0001..0165` apply B023 document-verified
-  provenance; `B024-STAGE-001..036` mark review-required assertions without provenance. 36
+- 202 per-assertion correction rules: `B024-ASSERT-0001..0165` apply B023 document-verified
+  provenance; `B024-STAGE-001..037` mark the 37 review-required assertions without provenance (36 of them had received B024 metadata; STAGE-037, BYD Sealion 7 Excellence AWD [3], never had). 36
   `B024-EVID-001..036` rules carry offer/evidence metadata. No wholesale assertion-array patch
   remains.
 - No vehicle value changed: specs and assertion values are identical before/after.

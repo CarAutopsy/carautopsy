@@ -301,7 +301,7 @@
       "add_config": 55,
       "remove_config": 7,
       "patch_config": 339,
-      "patch_assertion": 201,
+      "patch_assertion": 202,
       "add_config_already_applied": 0,
       "remove_config_already_absent": 0,
       "patch_fields_already_applied": 4,
@@ -13151,7 +13151,8 @@
           "field": "wltp_consumption_kwh_100km",
           "value": 21.9,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-057:BYD_KIA_DE_2026"
+          "source_id": "R-INT-057:BYD_KIA_DE_2026",
+          "terminus_b023_staging": "DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED"
         },
         {
           "field": "at_own_weight_kg",
