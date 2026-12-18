@@ -5,7 +5,7 @@
 - PR: https://github.com/CarAutopsy/carautopsy/pull/543 (branch `research/rosetta-europe-ii-terminus-b002`)
 - Start HEAD: `912838199c270e6a7c4d039d218111eba82159a2`; start tree: `dfe850aabeba6e4094daa35d299ec5443f1a2e71`
 - Database reference for digests: `ebf2c8d6816c3390d023ecf83f9a93df4bfc0183` (tree `7d2a7080b76db3440057716e5fa45647ab4633cd`), read from a separate read-only extraction. Old B010 reference: `f4e23a396800dcb28ca6ae2b3ba31805e36b34cb`.
-- B011 reference: **not published on origin at execution time**. Current database snapshot is B009 (`ebf2c8d6816c3390d023ecf83f9a93df4bfc0183`). All 48 configurations are listed for revalidation after B011 publishes.
+- B011 reference: `d5fb8d31e25927d8f5f24462c081439fb3fc4e1e` (tree `850202b3d693b8bfe18e8cb47320d6eb39b9fe33`). B011 was published during B012; all 48 configurations were revalidated against the B011 snapshot. Rows changed versus B009: **0**; stale digests versus B011: **0**.
 - **All human approval states remain PENDING. Production admission ready: 0. No production SQLite, inventory JSON, admission rule, readiness matrix, human approval register or B011 branch was modified. No merge.**
 - **No new external research, no emails, no forms, no manufacturer contact. No restricted source bytes published. Private German drafts are outside Git.**
 
@@ -77,7 +77,7 @@ Decision purposes used: DUPLICATE_MAPPING=5, EXTERNAL_ACQUISITION=9, GENERATION_
 ## 4. Digest binding and decision dependencies
 
 - Real implementation: `scripts/ledger_admission.py::digest(row)` at `ebf2c8d6816c3390d023ecf83f9a93df4bfc0183`. Algorithm did not change between old B010 reference `f4e23a396800dcb28ca6ae2b3ba31805e36b34cb` and current reference (only `check_delta` changed).
-- The 48 canonical rows are byte-identical between B006 and B009 snapshots, so **stale digests = 0**. Legacy B010 digests equal current original_row_digest.
+- The 48 canonical rows are byte-identical between B006, B009 and the published B011 snapshot, so **stale digests = 0** and **B011 stale digests = 0**. Legacy B010 digests equal current original_row_digest and B011 row digests.
 - `candidate_row_digest_when_applicable` is null everywhere. `original_row_digest` binds the unchanged B009 row; it is NOT an approval digest for a modified future row.
 - `proposed_final_row_digest_when_available` exists for 18 rows where all proposed changes are structurally applicable without conflict: 4 XPENG source-attribution rows, 12 single-generation rows, 2 smart rows with generation + identity changes. Other rows return null with an explicit reason; they need a jointly approved application plan.
 - Every decision lists `depends_on_decision_ids`, `dependent_decision_ids`, `conflicting_decision_ids` and `proposed_changes`.

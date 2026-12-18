@@ -4,6 +4,8 @@
   "generated_at": "2026-12-18T00:00:00Z",
   "reference_commit": "ebf2c8d6816c3390d023ecf83f9a93df4bfc0183",
   "reference_tree": "7d2a7080b76db3440057716e5fa45647ab4633cd",
+  "b011_reference_commit": "d5fb8d31e25927d8f5f24462c081439fb3fc4e1e",
+  "b011_reference_tree": "850202b3d693b8bfe18e8cb47320d6eb39b9fe33",
   "counts": {
     "total_decisions_audited": 112,
     "generation_decisions_total": 37,
