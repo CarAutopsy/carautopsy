@@ -156,5 +156,26 @@
       "rejected": 361
     },
     "note": "B024 originally applied metadata to 224 assertions: 165 DOCUMENT_VERIFIED, 36 DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED and 23 UNRECOVERABLE. The repair keeps the 165, stages the 36 without provenance and removes the 23. A 37th DOCUMENT_TOKEN_MATCH_REVIEW_REQUIRED assertion (byd.sealion-7.eu-2026.excellence-awd.my2026.bev[3], wltp_consumption_kwh_100km 21.9) never received B024 metadata; it is now staged by B024-STAGE-037, so staged_review_required.csv lists 37. Its candidate-level dispositions are unchanged. The candidate dispositions above follow that reclassification; every candidate still has exactly one disposition and the total remains 1661."
+  },
+  "b024_r2_offer_attribution_repair": {
+    "start_head": "543ac711aec081844f0707fee2d3b8b9808f27dd",
+    "offers_reviewed": 64,
+    "offers_document_confirmed": 51,
+    "offers_corrected_metadata_removed": 12,
+    "offers_date_reclassified": 16,
+    "offers_unverifiable": 0,
+    "source_urls_reviewed": 19,
+    "archived_documents_hash_verified": 144,
+    "price_dates_reviewed": 22,
+    "effective_dates_confirmed": 0,
+    "dates_reclassified_as_document_dates": 22,
+    "unsupported_dates_cleared": 22,
+    "readiness_membership_change": 0,
+    "value_changes": 0,
+    "deliverables": [
+      "docs/audits/terminus-final/offer_64_independent_review.csv",
+      "docs/audits/terminus-final/price_date_22_review.csv",
+      "docs/audits/terminus-final/B024-R2-REPORT.md"
+    ]
   }
 }

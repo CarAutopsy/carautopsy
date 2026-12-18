@@ -81,3 +81,13 @@ customer application until a page route exists.
 4. An independent human reviewer for digest-bound approval after gates pass.
 
 No merge, deployment, manufacturer communication, approval or admission is part of this report.
+
+
+## 7. B024-R2 offer attribution repair (final)
+
+The 64 B023-modified offers were re-reviewed against archived document bytes (144/144 documents hash-verified):
+51 confirmed, 12 unsupported attributions removed and staged in `offer_attribution_review`, and 16 offers had
+their revision dates reclassified. All 22 added price dates were Stand/Datenstand revision dates, not effective
+dates; they are preserved as `source_document_date` and restored out of `price_date` (0 effective dates confirmed).
+No price or specification value changed and readiness membership is unchanged (44 AT+DE, 1 DE ready).
+Detail: `B024-R2-REPORT.md`, `offer_64_independent_review.csv`, `price_date_22_review.csv`.
