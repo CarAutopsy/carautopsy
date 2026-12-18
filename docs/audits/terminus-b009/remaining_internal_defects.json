@@ -1,0 +1,6 @@
+{
+  "defects": [
+    "19 pre-existing test failures + 1 error (Windows path/env and obsolete P1 boundary assertions)",
+    "CI queued (not verified)"
+  ]
+}

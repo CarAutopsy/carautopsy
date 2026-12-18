@@ -1,0 +1,5 @@
+{
+  "matrix_ready_market_pairs": 97,
+  "strict_calculation_ready_market_pairs": 8,
+  "difference_explanation": "Matrix ready requires no readiness blockers and market-specific field completeness per evaluate_tco_readiness. Strict calculation ready additionally requires non-promotional price evidence, verified source, human approval, and engine smoke test. 97 includes rows with draft/promotional price bases and unapproved evidence; 8 are fully verified."
+}

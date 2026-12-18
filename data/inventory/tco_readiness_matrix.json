@@ -9,15 +9,15 @@
     "Non-European research": 45
   },
   "counts_by_tier": {
-    "BLOCKED_EVIDENCE": 801,
+    "BLOCKED_EVIDENCE": 805,
     "EU_LIMITED_PRODUCTION": 1,
     "NON_EU_OR_HISTORICAL_RESEARCH": 231,
     "PARTIAL_MISSING_STATUTORY_FIELDS": 271,
-    "TCO_READY_AT_AND_DE": 48,
+    "TCO_READY_AT_AND_DE": 44,
     "TCO_READY_DE": 1
   },
   "tco_ready_by_powertrain": {
-    "BEV": 48,
+    "BEV": 44,
     "ICE": 1
   },
   "entries": [
@@ -24082,10 +24082,13 @@
       "variant": "Standard Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
-      "scenario_verified": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -24146,10 +24149,13 @@
       "variant": "Long Range RWD",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -24160,10 +24166,13 @@
       "variant": "Performance",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "missing_at_fields": [],
       "missing_de_fields": []
     },
@@ -28298,10 +28307,13 @@
       "variant": "Standard",
       "powertrain": "BEV",
       "segment": "European commercial",
-      "tier": "TCO_READY_AT_AND_DE",
-      "at_ready": true,
-      "de_ready": true,
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
       "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
       "missing_at_fields": [],
       "missing_de_fields": []
     },

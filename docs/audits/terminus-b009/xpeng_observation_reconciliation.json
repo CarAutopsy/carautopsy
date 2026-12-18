@@ -1,0 +1,40 @@
+{
+  "observations": [
+    {
+      "obs_id": 1302,
+      "config": "xpeng.g6.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "price_eur": 47600
+    },
+    {
+      "obs_id": 1303,
+      "config": "xpeng.g6.oct-2026-facelift.awd-performance.my2026.bev",
+      "price_eur": 51600
+    },
+    {
+      "obs_id": 1304,
+      "config": "xpeng.g9.oct-2026-facelift.rwd-long-range.my2026.bev",
+      "price_eur": 63600
+    },
+    {
+      "obs_id": 1305,
+      "config": "xpeng.g9.oct-2026-facelift.awd-performance.my2026.bev",
+      "price_eur": 72600
+    }
+  ],
+  "obs_1151": {
+    "config": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+    "price_eur": 75600,
+    "status": "conflicting_with_archived_oem_pdf_74600_quarantined"
+  },
+  "obs_1152": {
+    "config": "xpeng.g9l.standard.rwd.my2026.bev",
+    "price_eur": 86600,
+    "status": "conflated_identity_quarantined"
+  },
+  "obs_1153": {
+    "config": "xpeng.g9l.2026-launch.rwd-long-range-ultra-7-seater.my2026.bev",
+    "price_eur": 75600,
+    "status": "duplicate_of_1151"
+  },
+  "supported_replacements_staged": 0
+}

@@ -187,12 +187,14 @@ def check_delta(previous, current, reviews=None, today=None):
         # Unknown or missing powertrain is never an admission bypass: only
         # held research (no applicable markets, not a .bev id, not reviewed)
         # may skip, and never if it previously claimed BEV or market scope.
+        # Only brand-new held research with unknown/missing powertrain may skip
+        # admission validation. Existing rows must use the held-research
+        # enrichment rules so technical, price or identity changes are caught.
         if (row_pt in UNKNOWN_POWERTRAIN
+                and old is None
                 and not cid.lower().endswith(".bev")
                 and cid not in reviews
-                and not row.get("applicable_markets")
-                and not (old and old.get("applicable_markets"))
-                and old_pt != "bev"):
+                and not row.get("applicable_markets")):
             continue
         if (str(row.get("powertrain")).lower() in NON_BEV and not cid.lower().endswith(".bev")
                 and cid not in reviews and not row.get("applicable_markets")

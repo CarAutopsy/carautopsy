@@ -2,8 +2,8 @@
 
 Total configurations evaluated: **1353**
 - **By segment:** `{'EU limited production': 1, 'European commercial': 1121, 'Historical research': 186, 'Non-European research': 45}`
-- **By readiness tier:** `{'BLOCKED_EVIDENCE': 801, 'EU_LIMITED_PRODUCTION': 1, 'NON_EU_OR_HISTORICAL_RESEARCH': 231, 'PARTIAL_MISSING_STATUTORY_FIELDS': 271, 'TCO_READY_AT_AND_DE': 48, 'TCO_READY_DE': 1}`
-- **TCO-ready configurations by powertrain:** `{'BEV': 48, 'ICE': 1}`
+- **By readiness tier:** `{'BLOCKED_EVIDENCE': 805, 'EU_LIMITED_PRODUCTION': 1, 'NON_EU_OR_HISTORICAL_RESEARCH': 231, 'PARTIAL_MISSING_STATUTORY_FIELDS': 271, 'TCO_READY_AT_AND_DE': 44, 'TCO_READY_DE': 1}`
+- **TCO-ready configurations by powertrain:** `{'BEV': 44, 'ICE': 1}`
 
 ## Sample Ready & Blocked Configurations
 
@@ -16,7 +16,6 @@ Total configurations evaluated: **1353**
 | `renault.scenic.i.iconic-220-long-range.suv.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.60-150-kw-204-ps.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `skoda.elroq.elroq-i-model-period-01-2025-04-2026.85-210-kw.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
-| `tesla.model-3.highland.standard-rwd.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `tesla.model-y.juniper.standard-rwd.my2025.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `byd.sealion-7.eu-2026.design-awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
@@ -49,3 +48,4 @@ Total configurations evaluated: **1353**
 | `smart.3.pro.rwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `smart.5.brabus.awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
 | `smart.5.premium.rwd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
+| `smart.5.pulse.awd.my2026.bev` | European commercial | `TCO_READY_AT_AND_DE` | True | True | — | — |
