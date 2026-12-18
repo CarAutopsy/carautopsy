@@ -1,0 +1,54 @@
+{
+  "operation": "TERMINUS B021 task 8",
+  "agent": "OpenCode 2",
+  "deployment_targets_identified": {
+    "next_app": {
+      "path": "apps/web/src/app",
+      "evidence": "next dependency, next.config.ts, src/app/layout.tsx, typecheck runs next typegen",
+      "build_command": "npx next build (not the package script)"
+    },
+    "standalone_ledger_preview": {
+      "path": "apps/web/ledger-preview.mjs",
+      "evidence": "package.json start/dev, playwright webServer, CI e2e uses npm run start",
+      "build_command": "node --check (package script \"build\")"
+    }
+  },
+  "package_build_script": {
+    "command": "node --check ledger-data.mjs && node --check ledger-preview.mjs",
+    "classification": "SYNTAX_CHECK_ONLY"
+  },
+  "next_production_build": {
+    "command": "npx next build",
+    "exit": 0,
+    "output": "Next.js 16.5.0 (Turbopack): compiled successfully, TypeScript finished, 1/1 static pages, route table only /404",
+    "note": "The Next app currently emits only /404 because src/app has no page route; the build itself is a genuine production compilation."
+  },
+  "standalone_server_check": {
+    "command": "node ledger-preview.mjs -p <port> + HTTP GET",
+    "status": 200,
+    "bytes": 221797,
+    "title_present": true,
+    "scenario_json_present": true,
+    "forbidden_public_only_strings_found": 0,
+    "blocked_value_behavior": "Tesla Highland x3 cards render no AT own weight and no GVW and carry the quarantine note; restricted/local identifier strings absent from rendered HTML."
+  },
+  "web_tests": {
+    "command": "node --test tests/",
+    "tests": 94,
+    "passed": 94,
+    "failed": 0
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exit": 0
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "exit": 0
+  },
+  "browser_smoke": {
+    "command": "npm run test:e2e",
+    "passed": 2,
+    "failed": 0
+  }
+}

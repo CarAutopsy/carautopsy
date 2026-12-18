@@ -1,0 +1,109 @@
+{
+  "schema_version": "carautopsy.terminus_b020.engineering_repair_handoff.v1",
+  "operation": "TERMINUS B020 — EVIDENCE ELIGIBILITY FORENSICS",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "database_reference_head": "a990f730c31264bf6a7973e3edb35d5d9eca3e8a",
+  "database_reference_tree": "a123a03c4de153318bfa0097392985972ecbec99",
+  "scope": "Research handoff only. Do not modify inventory, scripts, SQLite, admission or production readiness in B020.",
+  "summary_counts": {
+    "repair_requirements": 10,
+    "price_offers_affected_by_legacy_basis": 103,
+    "offers_missing_kind_market_or_status": 114,
+    "offers_missing_iso_day_date": 86,
+    "offers_missing_url": 40,
+    "pairs_multiple_offers": 25,
+    "pairs_conflicting_multi_offer_values": 9,
+    "assertions_affected": 317,
+    "pair_configs_technically_incomplete": 83,
+    "pairs_missing_applicable_markets": 89,
+    "pairs_without_approved_review": 89,
+    "pairs_with_active_holds": 4,
+    "b002_identity_unresolved": 15,
+    "sqlite_provenance_columns_missing": [
+      "spec_assertions.source_url",
+      "spec_assertions.source_market",
+      "spec_assertions.value_status",
+      "market_observations.source_kind",
+      "market_observations.source_market",
+      "market_observations.value_status",
+      "market_observations.source_url"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "REPAIR-01-PRICE-BASIS-VOCABULARY",
+      "affected": "103 of 114 offers across 89 pairs use a legacy price_basis label",
+      "transformation": "Preserve the original label in a separate source-label field; map to canonical uvp_gross only after verifying the document is a non-promotional gross OEM/ADAC list price. Map bdp_gross only with explicit BDP evidence and bdp_approved. Keep promo/historical offers research-only.",
+      "forbidden": "Do not blanket-map canonical_list_price, oem_list_price_brutto_eur, UPE..., starting_from or promo_cash to uvp_gross without document verification."
+    },
+    {
+      "id": "REPAIR-02-OFFER-METADATA-BACKFILL",
+      "affected": "all 114 offers: source_kind, source_market and value_status are null; 86 lack ISO day price_date; 40 lack source_url",
+      "transformation": "Re-link each offer to its archived/source document; populate source_kind (AT uvp: OEM; DE uvp: OEM/ADAC; BDP: BDP), source_market equal to offered market, source_url direct HTTPS, ISO day price_date, and value_status VERIFIED only after source review. Preserve old offer as historical if superseded.",
+      "forbidden": "Do not copy source_kind/source_market/value_status from a different market or from a legacy label without verification."
+    },
+    {
+      "id": "REPAIR-03-MULTI-OFFER-RESOLUTION",
+      "affected": "25 pairs have two market offers; 9 pairs have differing values",
+      "transformation": "Define/apply one active admissible offer rule per market. Select the active dated gross offer; move duplicate, historical or promotional offers to research history. Resolve the 9 value conflicts by evidence, not averaging.",
+      "forbidden": "Do not delete observations or merge conflicting prices silently."
+    },
+    {
+      "id": "REPAIR-04-SPEC-ASSERTION-EVIDENCE",
+      "affected": "317 assertions across 45 pair configurations; all lack source_url/source_market/value_status; source_kind uses legacy classes; basis is null",
+      "transformation": "For each required field, retain one assertion with matching spec_provenance; add direct HTTPS source_url, allowed source_kind (ADAC/OEM/COC; AT own weight OEM/COC/REGISTRATION), source_market (AT/DE/EU; AT for own weight), value_status VERIFIED after review, and basis 30_MIN or AT_EIGENGEWICHT. Resolve duplicate assertions explicitly (e.g. Tesla duplicate WLTP).",
+      "forbidden": "Do not set value_status VERIFIED solely because a value is numerically plausible or because a legacy source_kind says PUBLIC_ONLY."
+    },
+    {
+      "id": "REPAIR-05-TECHNICAL-FIELD-COMPLETION",
+      "affected": "83 of 89 pairs are technically incomplete; only 6 Tesla Model Y Juniper pairs are technically complete",
+      "transformation": "Fill missing numeric TECH/BATTERIES/AT own weight fields from verified primary evidence; add matching assertion/provenance; keep DE alone free of an AT own-weight requirement.",
+      "forbidden": "Do not derive AT own weight from EU curb/GVW arithmetic or power/range assumptions; fallback_resolver estimates are not admission evidence."
+    },
+    {
+      "id": "REPAIR-06-MARKET-SCOPE-AND-IDENTITY",
+      "affected": "89 pairs: applicable_markets is absent; B002 37 identities include 15 engineering-unresolved rows",
+      "transformation": "Obtain owner/reviewer-confirmed APPLICABLE_MARKETS (AT+DE or DE-only etc.), resolve identity_status to RESOLVED_CONFIGURATION with evidence, and record AT non-availability decisions only from archived evidence or importer statement.",
+      "forbidden": "Do not infer AT non-offer from a missing AT price; do not require AT own weight for a confirmed DE-only scope."
+    },
+    {
+      "id": "REPAIR-07-HUMAN-REVIEW-BINDING",
+      "affected": "89 pairs and 112 existing owner decisions: 0 digest-bound APPROVED reviews; reviews.json is {}",
+      "transformation": "After all gates pass, independent human reviewer records decision APPROVED, reviewer, markets and sha256 = ledger_admission.digest(row) under config_id; B020 records no approval.",
+      "forbidden": "Do not bulk-create reviews, reuse stale digests or count owner decisions as production approval."
+    },
+    {
+      "id": "REPAIR-08-SQLITE-PROVENANCE-PARITY",
+      "affected": "all configurations for strict metadata; SQLite tables lack source_url/source_market/value_status columns",
+      "transformation": "If SQLite is to carry evidence provenance, extend schema/migration and verify_snapshot projection; keep JSON admission gate as source of truth until then.",
+      "forbidden": "Do not claim SQLite lost evidence that was never present in the JSON gate."
+    },
+    {
+      "id": "REPAIR-09-LEGACY-CATALOG-PROVENANCE-REUSE",
+      "affected": "5 Roadworthy catalog variants (4 positive controls in 8 of 89 pairs) with field_provenance and archived evidence artifacts",
+      "transformation": "Review catalog field_provenance/evidence artifact, data-rights/licence restrictions and identity/MY match before mapping to inventory admission fields; treat status values as legacy until verified in admission schema.",
+      "forbidden": "Do not copy legacy 'verified' status or RESEARCH_ONLY source bytes into production without rights/evidence review."
+    },
+    {
+      "id": "REPAIR-10-POLICY-GAPS",
+      "affected": "strict readiness term, legacy schema migration policy, price/source class mappings, multi-offer active rule, DE-only own-weight rule",
+      "transformation": "Owner policy decisions required before automation; keep undefined metrics flagged UNDEFINED, not zero-failure.",
+      "forbidden": "Do not encode B017 researcher composites as repository policy."
+    }
+  ],
+  "validation_after_repair": [
+    "Run scripts/ledger_admission.py --base <pre-change SHA> and test_ledger_admission.py after any human-approved admission change.",
+    "Keep JSON and SQLite parity via verify_snapshot; do not bypass preflight.",
+    "No evidence may be marked VERIFIED without source-document review and allowed metadata classes.",
+    "Preserve B015 quarantine rows/fields and existing holds; do not delete observations or overwrite conflicts silently.",
+    "Keep private acquisition drafts outside Git and do not send external requests without owner authorization."
+  ],
+  "recommended_order": [
+    "Owner policy decisions: strict-readiness definition, legacy evidence migration, price/source mapping, multi-offer rule, DE-only own-weight rule.",
+    "Engineering: repair price metadata/vocab and assertion evidence for pairs with recoverable references; complete missing technical fields.",
+    "Owner identity/market-scope decisions for B002 37 and six Germany-only candidates; do not request AT weight for accepted DE-only scope.",
+    "Independent human review and digest binding only after all evidence gates pass.",
+    "Optional SQLite provenance schema extension after JSON contract stabilises."
+  ]
+}

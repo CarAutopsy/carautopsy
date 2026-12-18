@@ -1,0 +1,158 @@
+{
+  "operation": "TERMINUS B021 task 2",
+  "agent": "OpenCode 2",
+  "source_commit": "be2dd8cda2c96586353380a60826c849b1dd379a",
+  "source_tree": "9ebc130bd0d5d61090a8c2fa6ecfe6dcf36ec67f",
+  "source_parent": "9ac1624a30fefd095ba5f35e0c5fc98759ff2464",
+  "delta_from_parent": "12 files, all under data/research/terminus_b020/ (11 deliverables + SHA256SUMS); no inventory, SQLite, scripts, production admission records or unrelated branch history imported",
+  "imported_path": "data/research/terminus_b020/",
+  "excluded": [
+    "research branch inventory",
+    "SQLite",
+    "scripts",
+    "production admission records",
+    "unrelated branch history"
+  ],
+  "manifest_verification": {
+    "b020": {
+      "entries": 11,
+      "verified_against_git_blob_bytes": 0,
+      "verified_against_crlf_projection": 11,
+      "rows": [
+        {
+          "file": "B020-EVIDENCE-FORENSICS.md",
+          "original_listed_sha256": "280bcd4bf976e27478fed3601d55dc1ce50ea31d4030fa670db5405e7d84953a",
+          "original_bytes": 16628,
+          "normalized_bytes": 16628,
+          "sha256_git_blob_bytes": "832eccd7c5bba80401dfdf021fe8689e093b313ea0778956f19b6254c5ab2222",
+          "sha256_crlf_projection": "280bcd4bf976e27478fed3601d55dc1ce50ea31d4030fa670db5405e7d84953a",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "metric_policy_definitions.json",
+          "original_listed_sha256": "06c5cf18e9eccb23426224692c7ec93982ad2d70903db86f588824ec0b8cdf4b",
+          "original_bytes": 26076,
+          "normalized_bytes": 26076,
+          "sha256_git_blob_bytes": "ebb5ce5ec45b8df0bc12844e725785a519a782747a42167991b522296480d068",
+          "sha256_crlf_projection": "06c5cf18e9eccb23426224692c7ec93982ad2d70903db86f588824ec0b8cdf4b",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "market_pair_89_field_trace.json",
+          "original_listed_sha256": "55e33ef92ac1356b3c62ec405ae407302cf4c76087712db93b5b57f570e1becc",
+          "original_bytes": 2870771,
+          "normalized_bytes": 2870771,
+          "sha256_git_blob_bytes": "2ca3c9370896357e104947ad635268673db6ed2970277e3df2c0da273c1c32d2",
+          "sha256_crlf_projection": "55e33ef92ac1356b3c62ec405ae407302cf4c76087712db93b5b57f570e1becc",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "eligibility_failure_distribution.json",
+          "original_listed_sha256": "69f098ba0a6277d362509748c7d877f9aae5fb3ea0776230d1cb50f152cf73a2",
+          "original_bytes": 1671751,
+          "normalized_bytes": 1671751,
+          "sha256_git_blob_bytes": "44197fcc52277bdcf5078cef510ef90f74250ad34a2f5c61df8aa30243081713",
+          "sha256_crlf_projection": "69f098ba0a6277d362509748c7d877f9aae5fb3ea0776230d1cb50f152cf73a2",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "recoverable_evidence_register.json",
+          "original_listed_sha256": "96122ff6ecbef2e078d9ff8a8f964afec8874454299206af64b65ce8b0f07b0f",
+          "original_bytes": 441665,
+          "normalized_bytes": 441665,
+          "sha256_git_blob_bytes": "c5f7307eb8c155239116af25d9bb4292ee899783718a16da57df14b57e109882",
+          "sha256_crlf_projection": "96122ff6ecbef2e078d9ff8a8f964afec8874454299206af64b65ce8b0f07b0f",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "positive_control_verification.json",
+          "original_listed_sha256": "e3f5bc482bbb5cde919a3cf0733180c8e61d56bc768b82f9ad2d15f1bf3ee7eb",
+          "original_bytes": 103067,
+          "normalized_bytes": 103067,
+          "sha256_git_blob_bytes": "4f8550e0d4bc298500709d4f22c4fe4126ed0b6cbcd3ae9a98e5651cd5b99e70",
+          "sha256_crlf_projection": "e3f5bc482bbb5cde919a3cf0733180c8e61d56bc768b82f9ad2d15f1bf3ee7eb",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "germany_only_six_remaining_fields.json",
+          "original_listed_sha256": "d5221d412684a164400c911d38663b3f3fea7c9f447bb33c002e372bbf3a124b",
+          "original_bytes": 73248,
+          "normalized_bytes": 73248,
+          "sha256_git_blob_bytes": "4c35c94279fb23d28962d55b12572b562e061673afad7f7fdc1fac1093e1b71f",
+          "sha256_crlf_projection": "d5221d412684a164400c911d38663b3f3fea7c9f447bb33c002e372bbf3a124b",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "external_acquisition_minimum.json",
+          "original_listed_sha256": "0837cae76ac7501e856220e35ab726fd3b9b1fe635f1959d43a8b5a275d26de3",
+          "original_bytes": 209291,
+          "normalized_bytes": 209291,
+          "sha256_git_blob_bytes": "9df1eac87340637ac08374fd8af5f5df93491b7dd0715c79dc4f85348c66d471",
+          "sha256_crlf_projection": "0837cae76ac7501e856220e35ab726fd3b9b1fe635f1959d43a8b5a275d26de3",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "owner_decision_revalidation.json",
+          "original_listed_sha256": "14d10fc41aca4655859cd02e5b0ef74d99a5c53bef77b8851c9c7be6b26dedbb",
+          "original_bytes": 504964,
+          "normalized_bytes": 504964,
+          "sha256_git_blob_bytes": "d2f932e1d0a687d8771d91c794e942594404d9aec61589c1d4cdde4e86187001",
+          "sha256_crlf_projection": "14d10fc41aca4655859cd02e5b0ef74d99a5c53bef77b8851c9c7be6b26dedbb",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "OWNER-ACTIONS.md",
+          "original_listed_sha256": "53303a626621be8cd6c5abeaa5b9b3019f8d4493ad071b640471e3e46800c8e6",
+          "original_bytes": 44871,
+          "normalized_bytes": 44871,
+          "sha256_git_blob_bytes": "4f5d4263236c30568f340c61f73394173f972726f56c1632778f87f797efc4fc",
+          "sha256_crlf_projection": "53303a626621be8cd6c5abeaa5b9b3019f8d4493ad071b640471e3e46800c8e6",
+          "blob_match": false,
+          "crlf_match": true
+        },
+        {
+          "file": "engineering_repair_handoff.json",
+          "original_listed_sha256": "4576480ba67f38b71e2748988280385aa581b45055046f8f3a7e99e6dbac1739",
+          "original_bytes": 8256,
+          "normalized_bytes": 8256,
+          "sha256_git_blob_bytes": "7904b1d9be45cc8918486306d36af4eb82052c2eae1cd4ca5016a360cb09c96b",
+          "sha256_crlf_projection": "4576480ba67f38b71e2748988280385aa581b45055046f8f3a7e99e6dbac1739",
+          "blob_match": false,
+          "crlf_match": true
+        }
+      ]
+    },
+    "b017": {
+      "entries": 10,
+      "verified_against_git_blob_bytes": 0,
+      "verified_against_crlf_projection": 10
+    }
+  },
+  "cause": "The research manifests were generated over Windows CRLF working-tree bytes; committed Git blobs are LF. Original manifests preserved unmodified.",
+  "portable_replacement_manifests": [
+    "data/research/terminus_b020/SHA256SUMS.portable",
+    "data/research/terminus_b017/SHA256SUMS.portable"
+  ],
+  "portable_manifest_definition": "SHA-256 of the exact LF Git blob bytes, one line per original entry; historical SHA256SUMS receipts are never replaced.",
+  "b020_artifact_inspection": {
+    "engineering_repair_handoff": "REPAIR-01..10 read and dispositioned in evidence_migration_dispositions.json",
+    "metric_policy_definitions": "read; metrics classified REPOSITORY_ENFORCED vs RESEARCHER_PROPOSED vs UNDEFINED",
+    "market_pair_89_field_trace": "read; 89 pairs reconciled in legacy_89_pair_reconciliation.json",
+    "recoverable_evidence_register": "read; source references linked per pair",
+    "eligibility_failure_distribution": "read; categories A-N reproduced at pair level",
+    "positive_control_verification": "read; 8 secondary JSON-projection findings investigated",
+    "germany_only_six_remaining_fields": "read; owner DE-only scope decision remains PENDING",
+    "owner_decision_revalidation": "read; 112/112 digests match current rows",
+    "OWNER-ACTIONS": "read; no approval recorded"
+  },
+  "human_approval_status": "PENDING (no approval recorded)"
+}

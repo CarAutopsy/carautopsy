@@ -1,0 +1,66 @@
+{
+  "operation": "TERMINUS B021 task 5",
+  "agent": "OpenCode 2",
+  "pipeline_stages_with_loss": [
+    {
+      "stage": "original source",
+      "loss": "NONE for 74 pairs (URL present); 15 pairs carry a source_id without a direct URL in the offer"
+    },
+    {
+      "stage": "research receipt",
+      "loss": "NONE (all 89 pairs link at least one source reference to a research receipt/register)"
+    },
+    {
+      "stage": "inventory assertion",
+      "loss": "NONE (all 89 pairs have assertions)"
+    },
+    {
+      "stage": "JSON normalization",
+      "loss": "CONFIRMED FIRST LOSS for all 89 pairs: offer source_kind/source_market/value_status and assertion source_url/value_status/basis were never present in the inventory record (legacy schema)"
+    },
+    {
+      "stage": "SQLite projection",
+      "loss": "NONE: per-config assertion/offer/notice counts equal the JSON for all 89 pairs (0 mismatches)"
+    },
+    {
+      "stage": "evidence gate",
+      "loss": "N/A: gate fails on the legacy metadata above"
+    },
+    {
+      "stage": "readiness matrix",
+      "loss": "NONE: 89/89 ready"
+    },
+    {
+      "stage": "adapter",
+      "loss": "N/A: adapter rejects on missing mandatory provenance metadata"
+    },
+    {
+      "stage": "engine dispatch",
+      "loss": "NONE: 22 pairs are scenario members; 67 static-contract only"
+    },
+    {
+      "stage": "approval register",
+      "loss": "CONFIRMED: data/admission/reviews.json is empty; no digest-bound approval exists"
+    }
+  ],
+  "eight_secondary_json_projection_findings": {
+    "pairs": [
+      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::AT",
+      "renault.r5.i.techno-150-comfort-range.hatchback.my2026.bev::DE",
+      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::AT",
+      "renault.scenic.i.iconic-220-long-range.suv.my2026.bev::DE",
+      "tesla.model-y.juniper.standard-rwd.my2025.bev::AT",
+      "tesla.model-y.juniper.standard-rwd.my2025.bev::DE",
+      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::AT",
+      "volkswagen.id-3.neo-e3.style-79-kwh.hatchback.my2026.bev::DE"
+    ],
+    "existed_upstream": true,
+    "upstream_location": "catalog/variants field_provenance + archived Roadworthy evidence artifacts",
+    "dropped_by": "consolidation projection: catalog metadata is not carried into consolidated inventory offer/assertion objects",
+    "never_existed_in": "the consolidated inventory record itself",
+    "sqlite_involved": false,
+    "repaired_in_production": 0,
+    "repair_reason": "Legacy catalog statuses are not admission evidence and the catalog source bytes are RESEARCH_ONLY (B020 REPAIR-09/10); copying them would violate rights/evidence review. Shadow migration preserves them as UNREVIEWED with declared labels only."
+  },
+  "root_cause_summary": "The zero evidence-eligibility is dominated by metadata that never existed in the consolidated JSON (legacy schema), not by a projection bug in SQLite or by missing source documents. The approval register is the second hard gate."
+}

@@ -1,0 +1,4569 @@
+{
+  "operation": "TERMINUS B021 task 3",
+  "count": 507,
+  "register": [
+    {
+      "canonical_id": "exeed.ex7.cn-spec.exlantix-et-export.awd.my2026.erev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.lanyue.cn-spec.exlantix-v-vx-phev.my2026.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.lanyue.cn-spec.vx-ice.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.lingyun.cn-spec.txl.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.yaoguang.cn-spec.exlantix-rx-phev.my2026.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.yaoguang.cn-spec.night-edition.my2026.unspecified",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.yaoguang.cn-spec.rx-ice.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "lancia.ypsilon.1-2-ibrida-110pk-edct-6-81-kw-110-pk.fwd.my2026.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "lancia.ypsilon.elettrica-156pk-54-kwh-115-kw-156-pk.fwd.my2026.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "lancia.ypsilon.hf-elettrica-hf-280pk-54-kwh-207-kw-280-pk.fwd.my2026.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "xpeng.p7.original-2023-2024.awd-performance.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "xpeng.p7.original-2023-2024.rwd-long-range.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "xpeng.p7.original-2023-2024.wing-edition.awd.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.benzin-110-kw-150-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.benzin-245-kw-333-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.benzin-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.benzin-mild-hybrid-85-kw-116-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.diesel-85-kw-116-ps-schaltgetriebe.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.plug-in-hybrid-benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3-sportback.plug-in-hybrid-benzin-130-kw-177-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3.sportback-tdi-110kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a3.sportback-tdi-85kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a4.b8-type-8k-facelift-discontinued-historical.b8-1-8-2-0-3-0-3-2-tfsi-120-272-ps-2-0-2-7-3-0-tdi-120-245-ps-s4-3-0-tfsi-333-ps-rs-4-avant-4-2-fsi-450-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-30-tdi-12v-mhev-historical.30-tdi-100-kw-s-tronic.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-35-tdi-12v-mhev-historical.35-tdi-120-kw-s-tronic.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-35-tfsi-12v-mhev-historical.35-tfsi-110-kw-s-tronic.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-40-tdi-12v-mhev-historical.40-tdi-fwd-quattro-150-kw-s-tronic.fwd-awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-40-tfsi-12v-mhev-historical.40-tfsi-150-kw-s-tronic.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-8w-facelift-45-tfsi-quattro-12v-mhev-historical.45-tfsi-quattro-195-kw-s-tronic.awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-type-8w-kba-type-b8-3-0-v6-tdi-discontinued-historical.45-tdi-quattro-170-kw-231-ps-50-tdi-quattro-210-kw-286-ps.awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-type-8w-kba-type-b8-pre-facelift-ice-g-tron-cng-discontinued-historical.1-4-tfsi-150-ps-2-0-tfsi-190-252-ps-2-0-tdi-122-150-190-ps-3-0-tdi-218-272-ps-2-0-tfsi-g-tron-cng-170-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a4.b9-type-8w-kba-type-b8-s-rs-performance-models-discontinued-historical.s4-tfsi-260-kw-354-ps-s4-tdi-48v-mhev-255-251-kw-347-341-ps-rs-4-avant-331-346-kw-450-470-ps.awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "audi.a5-avant.benzin-110-kw-150-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5.a5-a4-successor.limousine-tfsi-110-kw-s-tronic-7-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5.avant-e-hybrid-quattro-220-kw-s-tronic-7-gang.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a5.limousine-tdi-150-kw-s-tronic-7-gang-mhev-plus.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a6-avant.benzin-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a6-avant.benzin-mild-hybrid-270-kw-367-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a6-avant.diesel-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.a6-avant.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.benzin-mild-hybrid-118-kw-160-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.benzin-mild-hybrid-200-kw-272-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.diesel-110-kw-150-ps-automatik.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.diesel-142-kw-193-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.plug-in-hybrid-benzin-200-kw-272-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.tdi-110-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q3.tdi-quattro-142-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q5.benzin-mild-hybrid-150-kw-204-ps-automatik.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q5.diesel-mild-hybrid-150-kw-204-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q5.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q7.diesel-mild-hybrid-180-kw-245-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "audi.q7.diesel-mild-hybrid-220-kw-299-ps-automatik-quattro.allrad-quattro.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.116-90-kw-122-ps-7-gang-steptronic.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.118d-110-kw-150-ps-7-gang-steptronic.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.120-125-kw-170-ps-7-gang-steptronic.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.120d-120-kw-163-ps-7-gang-steptronic.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.123-xdrive-160-kw-218-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.1er.m135-xdrive-221-kw-300-ps-7-gang-steptronic.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.3-series.318-115-kw-156-ps-8-gang-steptronic.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.3-series.320-155-kw-211-ps-8-gang-steptronic.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.3-series.g50-per-model-page-secondary.318-limousine.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.3-series.g50-per-model-page-secondary.320-limousine.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.3-series.m350-xdrive-326-kw-443-ps-8-gang-steptronic.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.520d-145-kw-197-ps-8-gang-steptronic.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.520d-xdrive-145-kw-197-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.520i-153-kw-208-ps-8-gang-steptronic.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.530e-220-kw-299-ps-steptronic.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.530e-xdrive-220-kw-299-ps-steptronic.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.540d-xdrive-223-kw-303-ps-8-gang-steptronic.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.550e-xdrive-360-kw-489-ps-steptronic.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.5-series.m5-535-kw-727-ps-sport-steptronic.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.7-series.740-xdrive-294-kw-400-ps-8-gang-automatisch.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.7-series.740d-xdrive-230-kw-313-ps-8-gang-automatisch.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.7-series.750e-xdrive-360-kw-489-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.7-series.m760e-xdrive-450-kw-612-ps-8-gang-automatisch.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.x1-sdrive18i-steptronic-100-kw-136-ps-petrol-fwd-xdrive30e-240-kw-326-ps-phev-awd.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "bmw.x1.m35i-xdrive-221-kw-300-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.sdrive18d-110-kw-150-ps-7-gang-steptronic-dkg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.sdrive18i-100-kw-136-ps-7-gang-steptronic-dkg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.sdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.sdrive20i-125-kw-170-ps-7-gang-steptronic-dkg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.sdrive18d.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.sdrive18i.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.sdrive20d.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.sdrive20i.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.xdrive20d.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.xdrive23d.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.xdrive23i.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.xdrive25e.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.u11.xdrive30e.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.xdrive20d-120-kw-163-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.xdrive23d-155-kw-211-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.xdrive23i-160-kw-218-ps-7-gang-steptronic-dkg.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.xdrive25e-180-kw-245-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x1.xdrive30e-240-kw-326-ps-7-gang-steptronic-dkg.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x3.20-xdrive-155-kw-211-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x3.20d-xdrive-145-kw-197-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x3.30e-xdrive-220-kw-299-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x3.40d-xdrive-223-kw-303-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "bmw.x3.m50-xdrive-326-kw-443-ps-8-gang-steptronic-mit-schaltwippen.allrad-xdrive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "chery.tiggo-4.hybrid-comfort-unique.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "chery.tiggo-9.phev-awd-unique.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.born.elektromotor-psm-140-kw-190-ps-58-61-kwh.heckantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.born.elektromotor-psm-170-kw-231-ps-79-84-kwh.heckantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.born.elektromotor-psm-240-kw-326-ps-79-84-kwh.heckantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.1-5-l-e-hybrid-200-kw-272-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.1-5-l-etsi-110-kw-150-ps-7-gang-dsg-mhev.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.2-0-l-tsi-195-kw-265-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.2-0-l-tsi-4drive-150-kw-204-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.formentor.2-0-l-tsi-4drive-245-kw-333-ps-7-gang-dsg.allrad-4drive.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.tavascan.elektromotor-4drive-250-kw-340-ps-77-82-kwh.allrad-4drive.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.tavascan.elektromotor-heckantrieb-140-kw-190-ps-58-61-kwh.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "cupra.tavascan.elektromotor-heckantrieb-210-kw-286-ps-77-82-kwh.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "dacia.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.duster-expression-mild-hybrid-140-my26-103-kw-140-ps-1-199-ccm-6-gang-manual-fwd.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "dacia.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.sandero-my26-at-lineup-tce-100-tce-110-hybrid-155-s001-entry-reconciled-at-13-490-gross-10-984-13-net.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "dacia.sandero-stepway.iii.extreme-hybrid-155.fwd.my2026.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "dacia.sandero-tce-100-expression-my2026.standard.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "dacia.sandero.iii.essential-tce-90.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "dacia.sandero.iii.stepway-tce-110.fwd.crossover.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "dongfeng.box.e3-42-3-kwh-premium-edition.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "exeed.enjoytime5.cn-spec.enjoytime5.my2026.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.es.cn-spec.exlantix-sterling-bev.my2026.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.es.cn-spec.exlantix-sterling.my2026.erev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "exeed.ex7.cn-spec.exlantix-et-bev-export.awd.my2026.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "ford.focus.deh-4th-gen-facelift-diesel-discontinued-saarlouis-production-ended-2025-11-historical.1-5-ecoblue-diesel-88-kw-120-ps-6mt-8at-85-kw-115-ps-8at.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.focus.deh-4th-gen-facelift-discontinued-saarlouis-production-ended-2025-11-historical.1-0-ecoboost-74-kw-100-ps-92-kw-125-ps-6mt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.focus.deh-4th-gen-facelift-mild-hybrid-discontinued-saarlouis-production-ended-2025-11-historical.1-0-ecoboost-hybrid-92-kw-125-ps-114-kw-155-ps-6mt-7-speed-powershift-dct.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.focus.deh-4th-gen-pre-facelift-2-0-diesel-discontinued-at-late-2021-facelift-historical.2-0-ecoblue-110-kw-150-ps-st-2-0-ecoblue-diesel-140-kw-190-ps.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.focus.deh-4th-gen-st-st-edition-discontinued-saarlouis-production-ended-2025-11-historical.st-2-3-ecoboost-206-kw-280-ps-6mt-7at-st-edition.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.focus.dyb-3rd-gen-facelift-discontinued-historical.mk3-1-0-1-5-1-6-2-0-ecoboost-85-250-ps-1-5-1-6-2-0-tdci-95-185-ps-2-3-ecoboost-rs-awd-350-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "ford.kuga-2-5-duratec-phev-243-ps-fwd-my27-25.standard.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "geely.e5.68-4-kwh.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "honda.civic.fk-10th-gen-hatchback-discontinued-historical.1-0-vtec-turbo-6mt-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.civic.fk-hatchback-fc-4-door-sedan-10th-gen-discontinued-historical.1-5-vtec-turbo-6mt-7-step-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.civic.fk8-10th-gen-type-r-discontinued-historical.type-r-fk8-base-gt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.civic.fl-11th-gen-pre-facelift-discontinued-historical.2-0-i-mmd-e-hev-pre-facelift.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.civic.fl5-11th-gen-type-r-discontinued-in-eu-historical.type-r-type-r-ultimate-edition-40-unit-eu-farewell-run.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.cr-v.rm-4th-gen-discontinued-historical.cr-v-1-6-i-dtec-120-160-ps-2-2-i-dtec-150-ps-2-0-i-vtec-155-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.cr-v.rs-rt-6th-gen-2023-present.cr-v-2-0-i-mmd-e-hev-awd-elegance-advance.my2026.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "honda.cr-v.rt5-rt6-5th-gen-hybrid-discontinued-historical.cr-v-2-0-i-mmd-hybrid-2wd-awd.fwd-awd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.cr-v.rw1-rw2-5th-gen-petrol-turbo-discontinued-historical.cr-v-1-5-vtec-turbo-173-ps-6mt-2wd-awd-193-ps-cvt-awd.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.hr-v.gh1-gh2-gh3-gh4-1st-gen-discontinued-historical.hr-v-1-6-1-6-vtec-2wd-real-time-4wd-3-door-5-door.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.hr-v.ru-2nd-gen-diesel-discontinued-historical.hr-v-1-6-i-dtec-6mt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.hr-v.ru-2nd-gen-discontinued-historical.hr-v-1-5-i-vtec-6mt-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.hr-v.ru-facelift-2nd-gen-sport-discontinued-historical.hr-v-1-5-vtec-turbo-sport-6mt-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.hr-v.rv-3rd-gen-pre-facelift-discontinued-historical.hr-v-1-5-i-mmd-e-hev-pre-facelift.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.jazz.ge-gg-gp1-2nd-gen-hybrid-discontinued-historical.hybrid-1-3-ima-cvt.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.jazz.gk-3rd-gen-discontinued-historical.1-3-i-vtec-6mt-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.jazz.gk-facelift-3rd-gen-dynamic-discontinued-historical.1-5-i-vtec-dynamic-6mt-cvt.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.jazz.gr3-gr6-4th-gen-pre-facelift-discontinued-historical.crosstar-1-5-i-mmd-e-hev-109-ps.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "honda.jazz.gs-4th-gen-facelift-crosstar-2023-present.crosstar-1-5-i-mmd-e-hev-advance-crosstar.fwd.my2026.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "hyundai.i10.ac3-2020-2025.1-0-mpi-46-49-kw-5mt-amt-pure-smart-select-trend.fwd.hatchback.my2025.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "hyundai.i10.ac3-2020-2025.1-0-t-gdi-n-line-66-74-kw-5mt.fwd.hatchback.my2025.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "hyundai.i10.ac3-2020-2025.1-2-mpi-58-62-kw-5mt-amt-trend-comfort-prime.fwd.hatchback.my2025.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "hyundai.i10.ia-2013-2019.historical-gen-life-comfort-style.fwd.hatchback.my2019.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "hyundai.i20.bc3-i20-n.1-6-t-gdi-150-kw-n-historical.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "hyundai.i20.bc3-pre-euro6e.1-0-t-gdi-74-88-kw-historical.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "hyundai.i20.gb-2014-2020.historical-gen-gb.fwd.hatchback.my2020.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "jaecoo.7.hev.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "jaecoo.7.phev-4x4.awd.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "jaecoo.8.phev.awd.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "kgm.actyon.gen1-2024.1-5-gdi-turbo-allrad.awd.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "kgm.actyon.gen1-2024.dual-tech-hybrid.my2026.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "kia.ev6.cv-pre-fl-2021-2024.pre-facelift-58-77-4-kwh-historical.rwd-awd.crossover-suv.my2024.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "kia.niro.de-2016-2022.gen-1-historical.fwd.crossover-suv.my2022.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "kia.niro.sg2.1-6-gdi-plug-in-hybrid-125-8-kw.fwd.crossover-suv.my2025.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "kia.niro.sg2.1-6-gdi-plug-in-hybrid-134-6-kw.fwd.crossover-suv.my2024.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "lotus.emeya-600-emeya-900-my2025-2026.emeya-900-awd.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "mazda.3.bk-1st-gen-2003-2009-bl-2nd-gen-2009-2013-discontinued-historical.mazda3-1-4-1-6-2-0-petrol-1-6-2-0-2-2-mz-cd-diesel-2-mzr-disi-turbo-mps.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.3.bm-bn-3rd-gen-discontinued-historical.mazda3-1-5-skyactiv-g-100-ps-2-0-skyactiv-g-120-165-ps-1-5-skyactiv-d-105-ps-2-2-skyactiv-d-150-ps.fwd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.3.bp-4th-gen-2021-present-my2025-2026.mazda3-2-0-e-skyactiv-x-186-m-hybrid-fwd-awd-6mt-6at.my2026.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mazda.3.bp-4th-gen-early-diesel-spcci-discontinued-historical.mazda3-1-8-skyactiv-d-116-2-0-skyactiv-x-180-m-hybrid.fwd-awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.3.bp-4th-gen-launch-engines-discontinued-historical.mazda3-2-0-e-skyactiv-g-122-e-skyactiv-g-150-m-hybrid-fwd-awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.3.bp-my2025-2026.2-5-e-skyactiv-g-140-mhev-6at.fwd.my2026.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mazda.cx-5.ke-1st-gen-discontinued-historical.cx-5-2-0-skyactiv-g-160-165-ps-2-2-skyactiv-d-150-175-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-2-skyactiv-d-150-skyactiv-d-184.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.cx-5.kf-2nd-gen-discontinued-historical.cx-5-2-5-e-skyactiv-g-194-2wd-awd-6at.fwd-awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mazda.cx-5.kf-facelift-2nd-gen-discontinued-historical.cx-5-2-0-e-skyactiv-g-165-2wd-awd-6mt-6at.fwd-awd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-180-d.vorderradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-180-mild-hybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-200-d.vorderradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-200-mild-hybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-220-4matic-mild-hybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-220-d.vorderradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-250-4matic-mild-hybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.a-klasse.a-250-e-plug-in-hybrid.vorderradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-200-mild-hybrid.hinterradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-250-4matic-mild-hybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-250-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-250-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-250-mild-hybrid.hinterradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-300-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-300-mild-hybrid.hinterradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.c-klasse-limousine.c-400-e-4matic-plug-in-hybrid.allradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-elektrisch.cla-200-elektrisch.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-elektrisch.cla-250-elektrisch.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-elektrisch.cla-350-4matic-elektrisch.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-limousine.cla-180-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-limousine.cla-200-4matic-vollhybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-limousine.cla-200-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-limousine.cla-220-4matic-vollhybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.cla-limousine.cla-220-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-200-4matic-mild-hybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-200-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-220-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-220-d-mild-hybrid.hinterradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-300-de-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-300-de-plug-in-hybrid.hinterradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-300-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-300-e-plug-in-hybrid.hinterradantrieb.super-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-400-e-4matic-mit-eq-hybrid-technologie-plug-in-hybrid.allradantrieb.super-plus-strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-450-4matic-mild-hybrid.allradantrieb.super-plus",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.e-klasse-limousine.e-450-d-4matic-mild-hybrid.allradantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.eqs-limousine.eqs-450.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.eqs-limousine.eqs-500-4matic.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.eqs-limousine.eqs-580-4matic.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla-elektrisch.gla-200-elektrisch.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla-elektrisch.gla-250-elektrisch.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla-elektrisch.gla-350-4matic-elektrisch.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla.180-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla.200-4matic-vollhybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla.200-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla.220-4matic-vollhybrid.allradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.gla.220-vollhybrid.vorderradantrieb.super",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.glc-elektrisch.glc-250-elektrisch-mit-eq-technologie.hinterradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.glc-elektrisch.glc-300-4matic-elektrisch.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mercedes-benz.glc-elektrisch.glc-400-4matic-elektrisch-mit-eq-technologie.allradantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mg.mg4-ev-urban.comfort-long-range.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.ga0-ga-w-1st-gen-diesel-discontinued-historical.1-8-di-d-116-150-ps-1-6-di-d-114-ps-2-2-di-d-4wd-150-ps.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.ga0-ga-w-1st-gen-original-mitsubishi-platform-discontinued-historical.1-6-mivec-116-117-ps-2-0-mivec-150-ps-2wd-4wd.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2025-2026-full-hybrid.1-8-hybrid-automatik-116-kw-158-ps.fwd.my2026.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.rjb-2nd-gen-facelift-my2026-euro-6e-bis-fcm.1-3-turbo-mild-hybrid-7-dct-104-kw-140-141-ps.fwd.my2026.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.rjb-2nd-gen-launch-early-facelift-petrol-mhev-discontinued-historical.1-0-turbo-67-kw-91-ps-1-3-turbo-mild-hybrid-103-kw-140-ps-116-kw-158-ps.fwd.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.rjb-2nd-gen-launch-full-hybrid-discontinued-historical.1-6-hybrid-automatik-105-kw-143-ps.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "mitsubishi.asx.rjb-2nd-gen-pre-facelift-plug-in-hybrid-discontinued-historical.1-6-plug-in-hybrid-automatik-117-kw-159-ps.fwd.my2024.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "nio.et5-touring.long-range-100-kwh.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "nio.et5.long-range-100-kwh.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "omoda.7.phev-4x2.fwd.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "omoda.9.phev.awd.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "peugeot.208.e-elektromotor-156-ps-115-kw-51-kwh-net-54-kwh-gross-bev-plus-turbo-100-ice-at-price-baseline.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "peugeot.308-sw.p5-facelift-2025-2026.sw-bluehdi-130-eat8.fwd.estate-station-wagon.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "peugeot.308-sw.p5-facelift-2025-2026.sw-plug-in-hybrid-195-e-dsc7.fwd.estate-station-wagon.my2026.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "peugeot.308.p5-facelift-2025-2026.bluehdi-130-eat8.fwd.hatchback.my2026.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "peugeot.308.t9-p5-pre-fl-historical.historical-t9-pre-fl-p5.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "polestar.coup.live-page-undated.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "renault.clio.evolution-tce-115-my26-84-kw-115-ps-6-speed-manual-petrol.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "renault.clio.v-facelift.e-tech-hybrid-145.fwd.hatchback.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "renault.clio.v-facelift.tce-90.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "rimac.nevera-nevera-r.nevera-150-units.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "rimac.nevera-nevera-r.nevera-r.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "EU limited production"
+    },
+    {
+      "canonical_id": "seat.arona.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.arona.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.arona.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza-entry-at-promo-page-located-unbundled-list-price-pdf-pending.ibiza-entry-at-promo-page-located-unbundled-list-price-pdf-pending.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-ecotsi-70-kw-95-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-ecotsi-85-kw-115-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-mpi-59-kw-80-ps-5-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-tsi-70-kw-95-ps-5-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-0-l-tsi-85-kw-116-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.ibiza.1-5-l-tsi-act-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon-sportstourer.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.1-5-l-e-hybrid-150-kw-204-ps-6-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.1-5-l-etsi-85-kw-116-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.1-5-l-etsi-act-110-kw-150-ps-7-gang-dsg-mhev.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.1-5-l-tsi-85-kw-116-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.1-5-l-tsi-act-110-kw-150-ps-6-gang.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "seat.leon.2-0-l-tdi-85-kw-116-ps-6-gang.frontantrieb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq-50-52-kwh-net-125-kw-peak-production-10-2024-01-2026.standard.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq-85-77-kwh-net-82-kwh-gross-nmc-210-kw-peak-my2026.standard.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq.bev-140-kw-190-ps-heck-60.heckantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq.bev-210-kw-286-ps-heck-85.heckantrieb.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq.bev-220-kw-299-ps-allrad-85x.allrad-4x4.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.elroq.bev-250-kw-340-ps-allrad-rs.allrad-4x4.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.gen1-2021.80.rwd.suv.my2022.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.enyaq-coupe.gen1-2021.80x.awd.suv.my2022.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.enyaq.bev-140-kw-190-ps-1-elektromotor-60.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq.bev-210-kw-286-ps-1-elektromotor-85.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq.bev-220-kw-299-ps-2-elektromotoren-85x.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq.bev-250-kw-340-ps-2-elektromotoren-rs.strom",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.enyaq.gen1-2021.50.rwd.suv.my2021.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.enyaq.gen1-2021.80.rwd.suv.my2021.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.enyaq.gen1-2021.80x.awd.suv.my2021.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.fabia.1-0-l-mpi-59-kw-80-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.fabia.1-0-l-tsi-70-kw-95-ps-5-gang-schaltgetriebe.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.fabia.1-0-l-tsi-85-kw-115-ps-6-gang-schaltgetriebe-7-gang-dsg-optional.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.fabia.1-5-l-tsi-evo2-110-kw-150-ps-7-gang-dsg.frontantrieb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.fabia.fabia.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-l-tsi-70-kw-95-ps-5-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-l-tsi-85-kw-115-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-l-tsi-85-kw-115-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-tsi-115-ps-6-gang-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-tsi-115-ps-7-gang-dsg-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-0-tsi-95-ps-5-gang-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-5-tsi-act-150-ps-6-gang-selection.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.1-5-tsi-act-150-ps-7-gang-dsg-selection.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kamiq.facelift-2024.1-0-tsi-85-kw.fwd.suv.my2024.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kamiq.facelift-2024.1-5-tsi-110-kw.fwd.suv.my2024.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kamiq.gen1-2019.1-0-tsi-70-kw.fwd.suv.my2019.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kamiq.gen1-2019.1-0-tsi-81-kw.fwd.suv.my2019.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kamiq.gen1-2019.1-5-tsi-110-kw.fwd.suv.my2019.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kamiq.gen1-2019.1-6-tdi-85-kw.fwd.suv.my2019.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.1-0-l-tsi-85-kw-115-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.2-0-l-tdi-4x4-110-kw-150-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.2-0-l-tdi-85-kw-115-ps-6-gang.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.2-0-l-tsi-4x4-140-kw-190-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.karoq.facelift-2022.1-5-tsi-110-kw.fwd.suv.my2022.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.facelift-2022.2-0-tdi-110-kw-4x4.awd.suv.my2022.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.facelift-2022.2-0-tdi-110-kw.fwd.suv.my2022.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.facelift-2022.2-0-tdi-85-kw.fwd.suv.my2022.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.facelift-2022.2-0-tsi-140-kw-4x4.awd.suv.my2022.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.1-0-tsi-85-kw.fwd.suv.my2017.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.1-5-tsi-110-kw.fwd.suv.my2017.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.1-6-tdi-85-kw.fwd.suv.my2017.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.2-0-tdi-110-kw-4x4.awd.suv.my2017.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.2-0-tdi-110-kw.fwd.suv.my2017.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.2-0-tdi-140-kw-4x4.awd.suv.my2018.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.2-0-tdi-85-kw.fwd.suv.my2020.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.karoq.gen1-2017.2-0-tsi-140-kw-4x4.awd.suv.my2018.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.koda-karoq-selection-85-110-kw-115-150-ps.koda-karoq-selection-85-110-kw-115-150-ps.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.1-5-l-tsi-mhev-118-kw-160-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.1-5-l-tsi-phev-150-kw-204-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.1-5-l-tsi-phev-200-kw-272-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg-rs.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.1-5-tsi-110-kw.fwd.suv.my2018.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.2-0-tdi-110-kw.fwd.suv.my2016.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.2-0-tdi-140-kw-4x4.awd.suv.my2016.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.2-0-tdi-147-kw-4x4.awd.suv.my2020.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.2-0-tsi-140-kw-4x4.awd.suv.my2019.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen1-2016.rs-2-0-tsi-180-kw.awd.suv.my2021.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen2-2024.2-0-tdi-110-kw.fwd.suv.my2024.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen2-2024.2-0-tdi-142-kw-4x4.awd.suv.my2024.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.kodiaq.gen2-2024.2-0-tsi-150-kw-4x4.awd.suv.my2024.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi-1-5-tsi-act-mhev-110-kw-150-ps-selection-dsg-my2026.standard.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.1-5-l-tsi-hybrid-100-kw-136-ps-1-gang-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.1-5-l-tsi-hybrid-125-kw-170-ps-1-gang-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.1-5-l-tsi-mhev-110-kw-150-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.1-5-l-tsi-mhev-85-kw-116-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.2-0-l-tsi-195-kw-265-ps-7-gang-dsg-rs.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia-combi.gen3-facelift-2017.2-0-tdi-110-kw-dsg.fwd.estate.my2017.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.octavia.1-5-l-tsi-hybrid-100-kw-136-ps-1-gang-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.1-5-l-tsi-hybrid-125-kw-170-ps-1-gang-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.1-5-l-tsi-mhev-110-kw-150-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.1-5-l-tsi-mhev-85-kw-116-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.2-0-l-tsi-195-kw-265-ps-7-gang-dsg-rs.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.2-0-l-tsi-4x4-150-kw-204-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.gen4-2020.1-0-tsi-85-kw.fwd.liftback.my2020.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia-iv-facelift.combi-1-5-tsi-act-115-ps-6-gang-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia-iv-facelift.combi-1-5-tsi-mhev-act-115-ps-7-gang-dsg-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia-iv-facelift.combi-2-0-tdi-115-ps-6-gang-essence.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia-iv-facelift.limousine-1-5-tsi-mhev-act-150-ps-7-gang-dsg-selection.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.octavia.octavia.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.rapid.gen1-2016.1-2-tsi-66-kw.fwd.liftback.my2016.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.rapid.gen1-2016.1-4-tsi-92-kw.fwd.liftback.my2016.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.rapid.gen1-2016.1-6-tdi-85-kw.fwd.liftback.my2016.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.rapid.rapid.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.rs.live-page-undated.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "skoda.scala.1-0-l-tsi-70-kw-95-ps-5-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.scala.1-0-l-tsi-85-kw-115-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.scala.1-0-l-tsi-85-kw-115-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.scala.1-5-l-tsi-110-kw-150-ps-6-gang.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.scala.1-5-l-tsi-110-kw-150-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.1-5-l-tsi-mhev-118-kw-160-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.1-5-l-tsi-phev-150-kw-204-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.2-0-l-tsi-150-kw-204-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb-combi.gen3-2015.2-0-tdi-140-kw.fwd.estate.my2015.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.superb.1-5-l-tsi-mhev-118-kw-160-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.1-5-l-tsi-phev-150-kw-204-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.1-5-l-tsi-phev-200-kw-272-ps-6-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.2-0-l-tdi-110-kw-150-ps-7-gang-dsg.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.2-0-l-tdi-4x4-142-kw-193-ps-7-gang-dsg.allrad-4x4.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.2-0-l-tsi-150-kw-204-ps-7-gang-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.2-0-l-tsi-4x4-195-kw-265-ps-7-gang-dsg.allrad-4x4.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.combi-1-5-tsi-mhev-act-150-ps-7-gang-dsg-essence.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.combi-2-0-tdi-193-ps-4x4-7-gang-dsg-selection.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.gen3-2015.1-4-tsi-iv-phev-160-kw.fwd.liftback.my2019.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.superb.gen4-2024.1-5-tsi-mhev-110-kw.fwd.liftback.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "skoda.superb.limousine-1-5-tsi-iv-150-ps-204-ps-system-6-gang-dsg-selection.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.limousine-2-0-tdi-150-ps-7-gang-dsg-selection.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.limousine-2-0-tsi-204-ps-7-gang-dsg-selection.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.superb.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "skoda.superb.superb.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "tesla.model-y.pre-juniper.long-range-awd.my2024.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "tesla.model-y.pre-juniper.standard-rwd.my2024.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-2-turbo-2wd-6mt-4wd-cvt.fwd-awd.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "toyota.c-hr.ax10-1st-gen-discontinued-historical.c-hr-1-8-vvt-i-hybrid-122-ps.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "toyota.c-hr.ax10-1st-gen-facelift-discontinued-historical.c-hr-2-0-vvt-i-hybrid-184-ps.fwd.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "toyota.c-hr.ax20-2nd-gen-launch-specification-historical.c-hr-2-0-vvt-i-hybrid-197-ps-fwd-awd-i.my2024.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "toyota.corolla-touring-sports-1-8-hybrid-140-ps-teamplayer-my2026.standard.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "toyota.yaris-1-5-hybrid-130-96-kw-system-68-kw-ice-my2026.standard.hev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "toyota.yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev.yaris-cross-teamplayer-1-5l-hybrid-2wd-automatik-e-cvt-96-kw-130-ps-hev.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "volkswagen.golf-viii-facelift-1-5-tsi-85-kw-116-ps-6-gang-life-plus-my2026.standard.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf-viii-facelift-life-1-5-tsi-act-110-kw-150-ps-6-gang-motorcode-dxd-hsn-tsn-0603-cnw.standard.unknown",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.ehybrid-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.golf-8-facelift-8-5.life-ehybrid-dsg-110-kw.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.golf-8-facelift-8-5.life-mhev-etsi-dsg-85-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.golf-8-facelift-8-5.life-tdi-85-kw-schaltgetriebe.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.golf-8-facelift-8-5.life-tsi-85-kw-schaltgetriebe.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.gte.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.gti-clubsport-dsg.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.gti-dsg.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.hybrid-tsi-110-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.hybrid-tsi.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.mhev-etsi-dsg-118-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.mhev-etsi-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.r-tsi-4motion-dsg.awd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.tdi-dsg-110-kw.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.tdi.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.tsi-110-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.tsi-4motion-dsg-150-kw.awd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.tsi.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.golf.viii-facelift.life-1-5-etsi.fwd.hatchback.my2024.mhev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "volkswagen.golf.viii-facelift.life-1-5-tsi.fwd.hatchback.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "volkswagen.golf.viii.ehybrid.fwd.hatchback.my2024.phev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "volkswagen.id-3.neo-125-kw-50-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-3.neo-140-kw-58-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-3.neo-170-kw-79-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-7.gtx-4motion-250-kw-86-kwh.awd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-7.pro-210-kw-77-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-7.pro-s-210-kw-86-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.id-7.pure-150-kw-59-kwh.rwd.elektrizitaet",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-business-tdi-dsg-90-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-ehybrid-150-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-ehybrid-200-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-tdi-4motion-dsg-142-kw.awd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-tdi-4motion-dsg-142-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-tdi-dsg-110-kw.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-tdi-dsg-110-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.passat.variant-tdi-dsg-90-kw.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.polo-4me-life-1-0-tsi-70-kw-95-ps-schaltgetriebe-fwd-petrol.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "volkswagen.polo.basis-59-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.polo.tsi-70-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.t-cross-4me-life-1-0-tsi-70-kw-95-ps-5-gang-85-kw-115-ps-6-gang-7-gang-dsg-fwd-petrol.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "volkswagen.t-cross.tsi-70-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-cross.tsi-85-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-cross.tsi-dsg-110-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.etsi-4motion-dsg-150-kw.awd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.etsi-dsg-110-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.etsi-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.i-facelift.life-1-5-tsi.fwd.suv.my2024.ice",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "RESOLVED_CONFIGURATION",
+      "segment": "Historical research"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.tsi-hybrid-110-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.t-roc.tsi-hybrid.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.r-line-tsi-dsg-110-kw-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-70-kw-schaltgetriebe.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-70-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-85-kw-schaltgetriebe.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-85-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-dsg-110-kw.fwd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.taigo.tsi-dsg-85-kw-automatik.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tayron.ehybrid-dsg-150kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tayron.ehybrid-dsg-200kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tayron.tdi-4motion-dsg-142-kw.awd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tayron.tdi-dsg.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.tiguan-4me-life-1-5-etsi-dsg-96-kw-130-ps-118-kw-160-ps-mild-hybrid-petrol.bev",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "Non-European research"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.ehybrid-dsg-150-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.ehybrid-dsg-200-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.etsi-4motion-dsg-150-kw.awd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.etsi-dsg-118-kw.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.etsi-dsg-4motion-200-kw.awd.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.etsi-dsg.ice-petrol",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.life-tdi-4motion-dsg-142-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.life-tdi-dsg-110-kw.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.tdi-4motion-dsg-142-kw.awd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    },
+    {
+      "canonical_id": "volkswagen.tiguan.tdi-dsg.fwd.ice-diesel",
+      "market_applicability": {
+        "AT": "UNDETERMINED",
+        "DE": "UNDETERMINED"
+      },
+      "identity_status": "UNRESOLVED_OBSERVATION",
+      "segment": "European commercial"
+    }
+  ]
+}
