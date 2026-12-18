@@ -79,6 +79,7 @@ def project_evidence(conn: sqlite3.Connection, inventory: dict[str, Any]) -> dic
         cid = cfg["config_id"]
         for a in cfg.get("spec_assertions") or []:
             fields = {k: a.get(k) for k in ROUND_TRIP_FIELDS if a.get(k) is not None}
+            fields = {k: v if isinstance(v, (str, int, float)) else json_dumps(v) for k, v in fields.items()}
             if not fields:
                 continue
             cols = ", ".join(f'"{k}" = ?' for k in fields)
@@ -91,6 +92,7 @@ def project_evidence(conn: sqlite3.Connection, inventory: dict[str, Any]) -> dic
             # Offer source_id(s) already live in source_ids_json; project only
             # the metadata columns this migration adds.
             fields = {k: o.get(k) for k in ROUND_TRIP_FIELDS if k not in ("basis", "source_id") and o.get(k) is not None}
+            fields = {k: v if isinstance(v, (str, int, float)) else json_dumps(v) for k, v in fields.items()}
             if not fields:
                 continue
             cols = ", ".join(f'"{k}" = ?' for k in fields)
@@ -125,6 +127,9 @@ def round_trip_report(conn: sqlite3.Connection, inventory: dict[str, Any], appro
     """
     from collections import Counter
 
+    def scalar(v):
+        return v if isinstance(v, (str, int, float)) or v is None else json_dumps(v)
+
     checked = preserved = mismatched = 0
     row_count_mismatches = []
     ambiguous_duplicates = 0
@@ -142,11 +147,15 @@ def round_trip_report(conn: sqlite3.Connection, inventory: dict[str, Any], appro
         # every non-null JSON value must still be present in the DB multiset.
         for kind, json_rows, db_rows, cols in (("assertion", cfg.get("spec_assertions") or [], rec["assertions"], ASSERTION_RT),
                                                ("offer", json_offers, rec["offers"], OFFER_RT)):
-            identities = Counter((r.get("field_name") or r.get("market"), r.get("value_num") or r.get("price_value")) for r in db_rows)
-            ambiguous_duplicates += sum(1 for n in identities.values() if n > 1)
+            key = lambda r: (r.get("field_name") or r.get("market"), r.get("value_num") or r.get("price_value"))
+            identities = Counter(key(r) for r in db_rows)
+            json_identities = Counter(key(r) for r in json_rows)
+            ambiguous_duplicates += sum(1 for k, n in identities.items() if n > 1 or json_identities.get(k, 0) > 1)
+            # Strict proof only where a row is uniquely attributable on both sides.
+            unique = {k for k, n in identities.items() if n == 1 and json_identities.get(k, 0) == 1}
             for col in cols:
-                j = Counter(r.get(col) for r in json_rows if r.get(col) is not None)
-                d = Counter(r.get(col) for r in db_rows if r.get(col) is not None)
+                j = Counter(scalar(r.get(col)) for r in json_rows if key(r) in unique and r.get(col) is not None)
+                d = Counter(scalar(r.get(col)) for r in db_rows if key(r) in unique and r.get(col) is not None)
                 for value, count in j.items():
                     checked += count
                     if d.get(value, 0) >= count:

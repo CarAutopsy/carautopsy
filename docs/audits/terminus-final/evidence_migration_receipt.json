@@ -1,0 +1,134 @@
+{
+  "operation": "TERMINUS B024 task 2",
+  "agent": "OpenCode 2",
+  "source_package": "data/research/terminus_b023 (70f185fe143be8225e1f1e625fa271e8e308fe05)",
+  "migration_infrastructure": "scripts/evidence_migration.py v1 + scripts/terminus_corrections.py guarded rule engine (B021/B018)",
+  "candidates_received": 1661,
+  "dispositions": {
+    "applied": 982,
+    "staged": 318,
+    "rejected": 361
+  },
+  "by_candidate_type": {
+    "ASSERTION_BASIS": {
+      "APPLIED": 200,
+      "REJECTED": 69
+    },
+    "ASSERTION_SOURCE_KIND": {
+      "REJECTED": 76,
+      "APPLIED": 202
+    },
+    "ASSERTION_SOURCE_MARKET": {
+      "APPLIED": 205,
+      "REJECTED": 59
+    },
+    "ASSERTION_SOURCE_URL": {
+      "APPLIED": 224,
+      "REJECTED": 68
+    },
+    "ASSERTION_VALUE_STATUS": {
+      "STAGED": 202
+    },
+    "CATALOG_PROVENANCE_REFERENCE_REPAIR": {
+      "STAGED": 30
+    },
+    "OFFER_EFFECTIVE_DATE": {
+      "REJECTED": 3,
+      "APPLIED": 22
+    },
+    "OFFER_PRICE_BASIS": {
+      "STAGED": 42
+    },
+    "OFFER_SOURCE_KIND": {
+      "REJECTED": 39,
+      "APPLIED": 54
+    },
+    "OFFER_SOURCE_MARKET": {
+      "APPLIED": 54,
+      "REJECTED": 33
+    },
+    "OFFER_SOURCE_URL": {
+      "APPLIED": 19,
+      "REJECTED": 14
+    },
+    "OFFER_SOURCE_URL_EXACT_DOCUMENT": {
+      "APPLIED": 2
+    },
+    "OFFER_VALUE_STATUS": {
+      "STAGED": 44
+    }
+  },
+  "applied_definition": "document sha256 + field locator token + confirmed variant identity + no documented conflict + target not quarantined/held + source market consistent + admission-admissible source class. Applied only source_url/source_kind/source_market/basis/price_date metadata via B024-META correction rules; value_status never set.",
+  "staged_definition": "policy- or approval-dependent: value_status VERIFIED (REPAIR-07 digest-bound review), canonical price-basis mapping (POL-03), legacy catalog provenance reuse (POL-08).",
+  "rejected_definition": "ambiguous attribution or unsupported: variant identity not confirmed, no field locator, no document hash, quarantined/held target, documented conflict, source-class not admissible, source market mismatch, ambiguous SQLite duplicate key.",
+  "distinct_records_touched": {
+    "offers_applied": 64,
+    "assertions_applied": 224,
+    "offers_staged": 73,
+    "assertions_staged": 202
+  },
+  "document_verified_offers_b023": 72,
+  "document_verified_assertions_b023": 202,
+  "statutory_evidence_candidates_b023": 165,
+  "explicit_day_dates_b023": 38,
+  "conflict_resolutions_b023": {
+    "resolved_in_89": 7,
+    "remaining_in_89": 6,
+    "applied": 0,
+    "stage_reason": "POL-07 multi-offer active rule"
+  },
+  "positive_control_projection_repairs": {
+    "candidates": 30,
+    "applied": 0,
+    "stage_reason": "POL-08 rights/evidence review"
+  },
+  "germany_only_complete_candidate": {
+    "rows_examined": 6,
+    "germany_only_evidence_complete": 1,
+    "applied_in_production": 0,
+    "stage_reason": "owner DE-only market scope decision (POL-06/POL-10)"
+  },
+  "value_status_written_verified": 0,
+  "human_approvals_manufactured": 0,
+  "quarantined_values_restored": 0,
+  "canonical_ids_deleted_or_reassigned": 0,
+  "b023_intake": {
+    "source_commit": "70f185fe143be8225e1f1e625fa271e8e308fe05",
+    "source_tree": "d7da55e3f09dd9f70a01ec35b18cbfcd3f714b6c",
+    "imported_path": "data/research/terminus_b023/",
+    "imported_files": 15,
+    "manifest_entries": 14,
+    "manifest_verified_against_git_blob_bytes": 14,
+    "manifest_crlf_entries": 0,
+    "database_inventory_scripts_imported": false
+  },
+  "b023_revalidation_against_b021": {
+    "reference": "9765180493de8a7283da19360ac1ad3608d12c51 (B021 result; FreeBUF used c79e9100 B018)",
+    "inventory_unchanged_between_references": true,
+    "decisions_revalidated": 112,
+    "stale_digests_total": 2,
+    "stale_among_ready": 0,
+    "stale_digest_resolution": [
+      {
+        "decision_id": "TECH-TESLA-STANDARD-RWD-AT_OWN_WEIGHT_KG",
+        "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+        "decision_status": "MISSING_EVIDENCE",
+        "b017_recorded_digest": "9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a",
+        "b018_recorded_digest": "a25c45fbbeffe19585a9692673bf9318d8074cd875c65f8cb639f0d9a4698408",
+        "current_row_digest_at_b021_b024": "a25c45fbbeffe19585a9692673bf9318d8074cd875c65f8cb639f0d9a4698408",
+        "b018_digest_matches_current": true,
+        "resolution": "Re-pinned: the B017 digest is stale; the B018 digest equals the current row digest. The decision remains PENDING / MISSING_EVIDENCE and is not approved by this re-pin."
+      },
+      {
+        "decision_id": "TECH-TESLA-STANDARD-RWD-GROSS_VEHICLE_WEIGHT_KG",
+        "canonical_id": "tesla.model-3.highland.standard-rwd.bev",
+        "decision_status": "MISSING_EVIDENCE",
+        "b017_recorded_digest": "9b5d5d12681c5eb9498449c31e0d428fe800b4b68e3827a2c00091ac8d53eb7a",
+        "b018_recorded_digest": "a25c45fbbeffe19585a9692673bf9318d8074cd875c65f8cb639f0d9a4698408",
+        "current_row_digest_at_b021_b024": "a25c45fbbeffe19585a9692673bf9318d8074cd875c65f8cb639f0d9a4698408",
+        "b018_digest_matches_current": true,
+        "resolution": "Re-pinned: the B017 digest is stale; the B018 digest equals the current row digest. The decision remains PENDING / MISSING_EVIDENCE and is not approved by this re-pin."
+      }
+    ]
+  }
+}

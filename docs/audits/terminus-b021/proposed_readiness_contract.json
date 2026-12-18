@@ -193,7 +193,6 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -202,12 +201,9 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -296,7 +292,6 @@
           "rejected": [
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -735,10 +730,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -751,9 +742,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -834,9 +823,6 @@
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -844,9 +830,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -926,10 +910,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -942,9 +922,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -1035,9 +1013,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -1130,9 +1106,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -1209,8 +1183,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -1218,9 +1190,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2205,7 +2175,6 @@
             "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -2219,7 +2188,6 @@
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -2296,8 +2264,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -2306,7 +2272,6 @@
           "rejected": [
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -2397,9 +2362,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2475,7 +2438,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -2485,9 +2447,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2577,9 +2537,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2655,7 +2613,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -2665,9 +2622,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2849,9 +2804,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -2928,8 +2881,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
@@ -2938,9 +2889,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3016,10 +2965,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -3028,13 +2973,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3118,10 +3057,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3197,10 +3133,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -3209,13 +3141,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3291,18 +3217,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3378,10 +3299,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -3390,13 +3307,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3472,18 +3383,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3559,10 +3465,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -3571,13 +3473,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3661,10 +3557,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3740,10 +3633,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -3752,13 +3641,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3834,18 +3717,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -3923,10 +3801,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4098,9 +3972,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4190,7 +4061,6 @@
             "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4274,10 +4144,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4286,13 +4152,7 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
-            "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4369,18 +4229,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4457,10 +4312,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4472,10 +4323,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4552,18 +4400,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4639,10 +4482,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4654,10 +4493,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4733,18 +4569,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4821,10 +4652,6 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -4836,10 +4663,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -4916,18 +4740,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5003,25 +4822,16 @@
           "rejected": [
             "MULTIPLE_OFFERS_POLICY_UNDEFINED",
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5097,18 +4907,13 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5199,9 +5004,7 @@
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5277,8 +5080,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -5286,9 +5087,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5365,8 +5164,6 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -5378,10 +5175,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5457,7 +5251,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -5466,10 +5259,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5546,8 +5336,6 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -5559,10 +5347,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5638,7 +5423,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -5647,10 +5431,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5741,10 +5522,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5819,7 +5597,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -5828,10 +5605,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -5923,10 +5697,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -6002,7 +5773,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -6011,10 +5781,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -6106,10 +5873,7 @@
             "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -6185,7 +5949,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "PRICE_DATE_NOT_ISO_DAY",
             "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
@@ -6194,10 +5957,7 @@
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -6292,7 +6052,6 @@
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -6380,7 +6139,6 @@
           "rejected": [
             "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -6728,8 +6486,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -6902,8 +6658,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -7076,8 +6830,6 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -7177,12 +6929,8 @@
           "rejected": [
             "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
-            "at_own_weight_kg:source_market",
-            "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -7260,18 +7008,13 @@
           "pass": false,
           "rejected": [
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "electric_continuous_power_kw:basis",
             "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
             "electric_continuous_power_kw:source_kind"
           ]
         },
@@ -7347,24 +7090,17 @@
           "pass": false,
           "rejected": [
             "PRICE_BASIS_LEGACY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
-            "SOURCE_URL_MISSING",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
         "STATUTORY_EVIDENCE_COMPLETE": {
           "pass": false,
           "rejected": [
-            "at_own_weight_kg:basis",
             "at_own_weight_kg:value_status",
-            "at_own_weight_kg:source_url",
             "at_own_weight_kg:source_kind",
             "at_own_weight_kg:source_market",
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -7440,8 +7176,6 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
-            "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]
         },
@@ -7449,9 +7183,7 @@
           "pass": false,
           "rejected": [
             "electric_continuous_power_kw:basis",
-            "electric_continuous_power_kw:value_status",
-            "electric_continuous_power_kw:source_url",
-            "electric_continuous_power_kw:source_kind"
+            "electric_continuous_power_kw:value_status"
           ]
         },
         "HUMAN_REVIEW_APPROVED": {
@@ -7804,7 +7536,6 @@
           "rejected": [
             "PRICE_BASIS_LEGACY",
             "PRICE_DATE_NOT_ISO_DAY",
-            "SOURCE_KIND_MISSING_OR_NOT_ALLOWED",
             "SOURCE_MARKET_MISSING_OR_MISMATCH",
             "VALUE_STATUS_NOT_VERIFIED"
           ]

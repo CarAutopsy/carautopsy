@@ -1,0 +1,60 @@
+{
+  "operation": "TERMINUS B024",
+  "agent": "OpenCode 2",
+  "counts": {
+    "configurations": 1353,
+    "candidate_market_assessments": 2706,
+    "observed_market_pairs": 1156,
+    "undetermined_configurations": 507,
+    "matrix_ready_pairs": 89,
+    "remaining_observed_pairs_outside_matrix": 1067,
+    "b002_configurations": 37,
+    "b002_admitted": 0,
+    "b002_held": 37
+  },
+  "market_applicability": {
+    "OBSERVED_OFFER": 1156,
+    "UNDETERMINED": 1544,
+    "NOT_OFFERED_WITH_EVIDENCE": 6
+  },
+  "readiness_categories": {
+    "document_supported_price_pairs": {
+      "count": 0,
+      "definition": "every offer passes the admission price gate (basis, source kind/market, VERIFIED status, ISO-day date, URL)."
+    },
+    "document_supported_technical_pairs": {
+      "count": 6,
+      "definition": "M1 BEV admission technical inputs complete (values, single assertion, provenance). B017-comparable."
+    },
+    "market_specific_statutory_evidence": {
+      "count": 0,
+      "definition": "AT: AT_EIGENGEWICHT own weight + 30-min basis; DE: 30-min basis, no AT own weight required."
+    },
+    "operational_cost_eligibility": {
+      "count": 0,
+      "definition": "all operating gates + engine smoke (proposed contract). Note: 88 BEV pairs are static-contract constructible under draft tax packs per B020; publication is refused while packs are draft."
+    },
+    "ownership_cost_eligibility": {
+      "count": 0,
+      "definition": "ownership additionally needs depreciation/residual/financing policy (POL-09, UNDEFINED). AT conditional route exists for 44 pairs; DE ownership is unsupported by the engine contract (requires AT/EUR)."
+    },
+    "ready_for_human_approval": {
+      "count": 0
+    },
+    "human_approved": {
+      "count": 0
+    },
+    "customer_calculation_eligible": {
+      "count": 0
+    }
+  },
+  "undefined_rules": [
+    "strict_calculation_ready aggregate (B017 composite is not repository policy)",
+    "ownership-mode eligibility (no depreciation/residual/financing policy in repository)",
+    "market applicability approval (observed offer is not owner-approved applicability)",
+    "legacy price-basis to canonical mapping (requires document verification)",
+    "multi-offer active-offer rule",
+    "DE-only scope own-weight rule (AT own weight not required once DE-only is approved)"
+  ],
+  "note": "Engineering completion (reproducible builder, parity, guardrails) is separate from commercial completeness (evidence and approvals)."
+}

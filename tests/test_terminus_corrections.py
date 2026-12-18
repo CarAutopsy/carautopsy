@@ -103,6 +103,32 @@ class CorrectionGuardrailProbes(unittest.TestCase):
             self.run_rules([renamed], rules(PATCH))
         self.assertIn("patch target missing", str(err.exception))
 
+    def test_probe09_unexpected_statutory_price_market_source_changes_fail_closed(self):
+        # A guarded patch rejects independently corrected upstream values in
+        # every evidence dimension: statutory spec, price offer, market scope
+        # and source reference.
+        native = dict(base_cfg(specs={"electric_peak_power_kw": 150.0},
+                               market_observations=[{"market": "AT", "price_value": 38000.0, "source_id": "s"}],
+                               applicable_markets=["AT"], provenance=["sheet"]))
+        desired = {"specs": {"electric_peak_power_kw": 160.0},
+                   "market_observations": [{"market": "AT", "price_value": 39000.0, "source_id": "s"}],
+                   "applicable_markets": ["AT", "DE"], "provenance": ["sheet", "extra"]}
+        rule = {"rule_id": "T-MULTI", "kind": "patch_config", "config_id": "example.one.bev",
+                "set": desired, "unset": [],
+                "expect": {"fields": {k: {"state": "present", "value": native[k]} for k in desired}}}
+        self.run_rules([native], rules(rule))  # baseline applies cleanly
+        mutations = {
+            "statutory_spec": lambda c: c["specs"].__setitem__("electric_peak_power_kw", 999.0),
+            "price_offer": lambda c: c["market_observations"][0].__setitem__("price_value", 1.0),
+            "market_scope": lambda c: c.__setitem__("applicable_markets", ["DE"]),
+            "source_reference": lambda c: c.__setitem__("provenance", ["changed-source"]),
+        }
+        for name, mutate in mutations.items():
+            cfg = copy.deepcopy(native)
+            mutate(cfg)
+            with self.subTest(dimension=name), self.assertRaises(CorrectionError):
+                self.run_rules([cfg], rules(rule))
+
     def test_full_ruleset_has_preconditions_for_every_rule(self):
         import json
 
