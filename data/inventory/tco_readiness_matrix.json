@@ -11495,25 +11495,6 @@
       "missing_de_fields": []
     },
     {
-      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
-      "make": "Kia",
-      "model": "EV6",
-      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
-      "powertrain": "BEV",
-      "segment": "European commercial",
-      "tier": "BLOCKED_EVIDENCE",
-      "at_ready": false,
-      "de_ready": false,
-      "scenario_verified": false,
-      "readiness_blockers": [
-        "QUARANTINED"
-      ],
-      "missing_at_fields": [
-        "electric_continuous_power_kw"
-      ],
-      "missing_de_fields": []
-    },
-    {
       "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-rwd-168-kw.crossover-suv.my2026.bev",
       "make": "Kia",
       "model": "EV6",
@@ -11545,6 +11526,25 @@
         "QUARANTINED"
       ],
       "missing_at_fields": [],
+      "missing_de_fields": []
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "segment": "European commercial",
+      "tier": "BLOCKED_EVIDENCE",
+      "at_ready": false,
+      "de_ready": false,
+      "scenario_verified": false,
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
       "missing_de_fields": []
     },
     {

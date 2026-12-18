@@ -1,0 +1,126 @@
+{
+  "schema_version": "carautopsy.terminus_b017.decision_digest_revalidation.v1",
+  "operation": "TERMINUS B017 — EVIDENCE AND COMMERCIAL READINESS CLOSURE",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "repository": "https://github.com/CarAutopsy/carautopsy",
+  "pr_url": "https://github.com/CarAutopsy/carautopsy/pull/543",
+  "branch": "research/rosetta-europe-ii-terminus-b002",
+  "start_head": "e1cd1f82721b0269c81b75c333f95f3076d7e88f",
+  "start_tree": "10b5005b82edbea39474c8652ae713a074826aaa",
+  "prior_database_reference_head": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+  "prior_database_reference_tree": "8cd5d54c782688be2a23df39d327ec7e0e1fdd9e",
+  "b015_reference_head": "f3191626ed37d245d6d1619a6ad64e4a8ce21972",
+  "b015_reference_tree": "35a2d0619aaaa56801762911947a06acf6e75983",
+  "reference_status": "B015_CHECKPOINT_PUBLISHED_AND_REVALIDATED",
+  "snapshot_hashes": {
+    "authoritative_b011_r1": {
+      "inventory_sha256": "407574fe5201ed680fafc16664ed24f622fb535d92b0b10d3e27bdbf638a776e",
+      "sqlite_sha256": "c2c47dc1a4a082ce60e6e8ef6007e6b99b60e9758c3d216e59477d0a318f7a4c",
+      "ledger_admission_sha256": "ec52e5c3124e9b36ef5b432c0fec54d2666ca919b9536af888e78da196cc025a"
+    },
+    "b015_checkpoint": {
+      "inventory_sha256": "2cb62af7542a27c4e78e275d647c8e910721c7cbe533ed3eb4ff4033efd6e01e",
+      "sqlite_sha256": "8619ade740a54ec5163c6f459a13e1770e06271edb214a83d65f4b27b2018d1a",
+      "ledger_admission_sha256": "383e3d40b4427413e59a531ca3b61d4dd2d7b05af6a81c3408c3a8bf968c0302",
+      "terminus_corrections_sha256": "7aa49cd07edf494a07dfa8cbaea8798ebd9ee83a45f64d89deebed8d1252a1bc"
+    }
+  },
+  "digest_function": "scripts/ledger_admission.py::digest (unchanged at B015; imported from extracted B015 ledger_admission_b015.py)",
+  "counts": {
+    "decision_configurations_rechecked": 48,
+    "decision_rows_changed_vs_2509": 3,
+    "decision_rows_unchanged_vs_2509": 45,
+    "stale_row_digests_found": 3,
+    "stale_row_digests_repaired": 3,
+    "attached_decisions_rechecked": 112,
+    "stale_decision_digest_references_found": 12,
+    "stale_decision_digest_references_repaired": 12,
+    "stale_decision_digest_references_after_repair": 0,
+    "decision_statuses_changed": 0,
+    "human_approvals_created": 0,
+    "all_human_approval_pending": true,
+    "production_admission_ready": 0
+  },
+  "b015_global_changes_summary": {
+    "configurations_total_before_and_after": [
+      1353,
+      1353
+    ],
+    "changed_rows_total": 57,
+    "changed_field_row_counts": {
+      "completeness_score": 52,
+      "market_observations": 4,
+      "quarantine_notices": 1,
+      "spec_provenance": 1,
+      "spec_assertions": 1,
+      "specs": 1
+    },
+    "note": "B015 changes outside the decision set are mostly completeness_score updates; 4 market_observations, 1 specs/assertions/provenance, 1 quarantine_notices row changes also occurred globally."
+  },
+  "changed_decision_rows": [
+    {
+      "canonical_id": "tesla.model-3.highland.long-range-rwd.bev",
+      "digest_2509": "19c57407dec9c5963f8dd73776467dfa9c1b798bf89e0f7600d6b97bc967cc53",
+      "digest_b015": "fcbc99aee97a5e0d970210c8ad7ffd45457b5a5f853c28d1acb601fc1cf8859d",
+      "changed_fields": {
+        "completeness_score": {
+          "before": 35,
+          "after": 45
+        }
+      }
+    },
+    {
+      "canonical_id": "tesla.model-3.highland.performance.bev",
+      "digest_2509": "c59b814064c1c79777ae456949b57821812375c096952d91e01a241cdaa91e8b",
+      "digest_b015": "77787d15cd8406018fecd88ff9588b670deeac16db493a02531fbc52e6b0e219",
+      "changed_fields": {
+        "completeness_score": {
+          "before": 35,
+          "after": 45
+        }
+      }
+    },
+    {
+      "canonical_id": "xpeng.g9l.standard.rwd.my2026.bev",
+      "digest_2509": "274089b4fc19a7d2ff01f455ab8fed2d30aadd616d2688ae258ba94432803027",
+      "digest_b015": "269c3ab8bb381db7304de4512f628baa77a383bc48c4d74716695b1d7f874dee",
+      "changed_fields": {
+        "completeness_score": {
+          "before": 60,
+          "after": 20
+        }
+      }
+    }
+  ],
+  "repaired_decision_ids": [
+    "ID-G9L-OBS-1152",
+    "ID-G9L-QUARANTINE",
+    "TECH-G9L-AT-OWN-WEIGHT",
+    "TECH-G9L-CONTINUOUS-POWER",
+    "TECH-G9L-GVW",
+    "TECH-G9L-WLTP-CONSUMPTION",
+    "TECH-TESLA-LONG-RANGE-RWD-AT_OWN_WEIGHT_KG",
+    "TECH-TESLA-LONG-RANGE-RWD-GROSS_VEHICLE_WEIGHT_KG",
+    "TECH-TESLA-LONG-RANGE-RWD-WLTP_CONSUMPTION_KWH_100KM",
+    "TECH-TESLA-PERFORMANCE-AT_OWN_WEIGHT_KG",
+    "TECH-TESLA-PERFORMANCE-GROSS_VEHICLE_WEIGHT_KG",
+    "TECH-TESLA-PERFORMANCE-WLTP_CONSUMPTION_KWH_100KM"
+  ],
+  "revalidation_result": {
+    "decision_row_digests_stale_before_repair": 3,
+    "decision_row_digests_repaired_in_owner_decision_groups": 3,
+    "decision_row_digests_stale_after_repair": 0,
+    "decision_semantics_changed": 0,
+    "all_decisions_still_production_admission_ineligible": true
+  },
+  "policy": {
+    "production_sqlite_modified": false,
+    "inventory_modified": false,
+    "admission_rules_modified": false,
+    "reviews_modified": false,
+    "automatic_approval_created": false,
+    "merge_performed": false,
+    "external_contact_sent": false
+  }
+}

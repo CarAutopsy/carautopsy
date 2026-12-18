@@ -111,6 +111,119 @@ def test_evidence_artifact_and_capture_present() -> None:
     assert CAPTURE_PATH.exists() and CAPTURE_PATH.stat().st_size > 10000
 
 
+# --- B018 offer-identity provenance regression matrix (positive + negative) ---
+# Contract: offers.<i>.country / .currency are verified only from the exact
+# offer: an explicit value plus offer-scoped evidence (annotation for the exact
+# path, a documented parent offers.<i>/offers annotation, or the offer's own
+# source_url). The record-level price source never verifies offer identity;
+# annotations never cross offers; invalid indices never fall back to offer 0.
+
+import copy  # noqa: E402
+
+from tco_adapter import _field_provenance  # noqa: E402
+
+OFFER_URL = "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-5/renault5-e-tech-electric-preisliste.pdf"
+
+
+def _offer_record() -> dict:
+    return copy.deepcopy(_record())
+
+
+def _verdict(rec: dict, country: str | None = None) -> dict:
+    return adapt_record(rec, country)
+
+
+def test_offer_identity_explicit_country_currency_evidence() -> None:
+    rec = _offer_record()
+    rec["field_provenance"]["offers.0.country"] = {"status": "verified", "source_url": OFFER_URL}
+    rec["field_provenance"]["offers.0.currency"] = {"status": "verified", "source_url": OFFER_URL}
+    v = _verdict(rec)
+    assert v["owner_decision_fields"] == []
+    assert "offers.0.country" in v["mapped_fields"] and "offers.0.currency" in v["mapped_fields"]
+
+
+def test_offer_identity_valid_parent_inheritance() -> None:
+    rec = _offer_record()
+    rec["offers"][0].pop("source_url")
+    rec["field_provenance"]["offers.0"] = {"status": "verified", "source_url": OFFER_URL}
+    v = _verdict(rec)
+    assert v["owner_decision_fields"] == []
+
+
+def test_offer_identity_price_only_source_does_not_verify() -> None:
+    rec = _offer_record()
+    rec["offers"][0].pop("source_url")
+    assert rec["price"]["source_url"] == OFFER_URL  # price source alone
+    v = _verdict(rec)
+    assert {"offers.0.country", "offers.0.currency"} <= set(v["owner_decision_fields"])
+
+
+def test_offer_identity_missing_country_is_not_accepted() -> None:
+    rec = _offer_record()
+    rec["offers"][0].pop("country")
+    rec["offers"][0].pop("market")
+    v = _verdict(rec)
+    assert "offers.0.country" in v["unavailable_fields"]
+    assert "offers.0.country" not in v["mapped_fields"]
+
+
+def test_offer_identity_missing_currency_is_not_accepted() -> None:
+    rec = _offer_record()
+    rec["offers"][0].pop("currency")
+    v = _verdict(rec)
+    assert "offers.0.currency" in v["unavailable_fields"]
+    assert "offers.0.currency" not in v["mapped_fields"]
+
+
+def test_offer_identity_inconsistent_market_requires_owner() -> None:
+    rec = _offer_record()
+    rec["offers"][0]["market"] = "DE"  # country AT != market DE
+    v = _verdict(rec)
+    assert "offers.0.country" in v["owner_decision_fields"]
+
+
+def test_offer_identity_multiple_offers_no_cross_offer_inheritance() -> None:
+    rec = _offer_record()
+    second = copy.deepcopy(rec["offers"][0])
+    second.update({"country": "DE", "market": "DE"})
+    second.pop("source_url")
+    rec["offers"] = [rec["offers"][0], second]
+    rec["field_provenance"]["offers.0.country"] = {"status": "verified", "source_url": OFFER_URL}
+    # Mapped offer is index 1: offer 0's annotation must not verify it.
+    v = _verdict(rec, country="DE")
+    assert "offers.0.country" in v["owner_decision_fields"]
+
+
+def test_offer_identity_invalid_offer_index_no_fallback() -> None:
+    rec = _offer_record()
+    prov = _field_provenance(rec, "offers.0.country", 5)
+    assert prov["status"] == "owner_decision_required"
+
+
+def test_offer_identity_negative_offer_index_no_fallback() -> None:
+    rec = _offer_record()
+    prov = _field_provenance(rec, "offers.0.country", -1)
+    assert prov["status"] == "owner_decision_required"
+
+
+def test_offer_identity_research_only_source_preserved() -> None:
+    rec = _offer_record()
+    rec["field_provenance"]["offers.0.country"] = {"status": "research_only", "source_url": OFFER_URL}
+    v = _verdict(rec)
+    assert "offers.0.country" in v["owner_decision_fields"]
+    entry = next(p for p in v["provenance"] if p["field"] == "offers.0.country")
+    assert entry["declared_status"] == "research_only"
+
+
+def test_offer_identity_rejected_evidence_never_accepted() -> None:
+    rec = _offer_record()
+    rec["field_provenance"]["offers.0.currency"] = {"status": "rejected", "source_url": OFFER_URL}
+    v = _verdict(rec)
+    assert v["accepted"] is False
+    assert any("offers.0.currency has rejected evidence" in f for f in v["validation_failures"])
+    assert "offers.0.currency" not in v["mapped_fields"]
+
+
 def test_trial_resolver_accepts_flat_dotted_evidence_keys() -> None:
     import tco_trial
 
