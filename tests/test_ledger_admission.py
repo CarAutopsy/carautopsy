@@ -149,5 +149,104 @@ class Admission(unittest.TestCase):
                 self.assertRaises(ValueError,gate.verify_snapshot,doc,{cid},path)
 
 
+class AdmissionProbesB015(unittest.TestCase):
+    """13 TERMINUS B015 admission-bypass probes (not B002 identities)."""
+
+    def held(self, **over):
+        row = dict(candidate(), identity_status="UNRESOLVED_OBSERVATION")
+        row.pop("applicable_markets")
+        row.update(over)
+        return row
+
+    def test_probe01_unknown_powertrain_new_bev_refused(self):
+        row = candidate()
+        row["powertrain"] = "UNKNOWN"
+        self.assertRaises(ValueError, check, row)
+
+    def test_probe02_missing_powertrain_new_bev_refused(self):
+        row = candidate()
+        del row["powertrain"]
+        self.assertRaises(ValueError, check, row)
+
+    def test_probe03_unknown_powertrain_new_nonbev_held_skips(self):
+        row = self.held()
+        row["config_id"] = "example.one.unknown"
+        row["powertrain"] = "UNKNOWN"
+        self.assertEqual(check(row, {}, EMPTY), [])
+
+    def test_probe04_changed_identity_on_held_refused(self):
+        old = {"configurations": [self.held()]}
+        changed = self.held(trim="Other Trim")
+        self.assertRaises(ValueError, check, changed, {}, old)
+
+    def test_probe05_changed_specs_on_held_allowed_enrichment(self):
+        old_row = self.held()
+        old = {"configurations": [old_row]}
+        changed = deepcopy(old_row)
+        changed["specs"]["gross_vehicle_weight_kg"] = 2300
+        self.assertEqual(check(changed, {}, old), [])
+
+    def test_probe06_changed_prices_on_held_allowed_enrichment(self):
+        old_row = self.held()
+        old = {"configurations": [old_row]}
+        changed = deepcopy(old_row)
+        changed["market_observations"][0]["price_value"] = 43000
+        self.assertEqual(check(changed, {}, old), [])
+
+    def test_probe07_bev_downgrade_refused(self):
+        old = {"configurations": [candidate()]}
+        downgraded = candidate()
+        downgraded["powertrain"] = "ICE Petrol"
+        downgraded.pop("applicable_markets")
+        self.assertRaises(ValueError, check, downgraded, {}, old)
+
+    def test_probe08_removed_market_scope_refused(self):
+        old = {"configurations": [candidate()]}
+        scoped_out = candidate()
+        scoped_out.pop("applicable_markets")
+        self.assertRaises(ValueError, check, scoped_out, {}, old)
+
+    def test_probe09_stale_approval_digest_refused(self):
+        row = candidate()
+        stale = receipt(row)
+        row["specs"]["gross_vehicle_weight_kg"] = 2300
+        self.assertRaises(ValueError, check, row, stale)
+
+    def test_probe10_legitimate_held_enrichment_not_admitted(self):
+        old_row = self.held()
+        old = {"configurations": [old_row]}
+        changed = deepcopy(old_row)
+        changed["specs"]["wltp_consumption_kwh_100km"] = 17.0
+        changed["market_observations"][0]["price_date"] = "2026-04-01"
+        # Enrichment may pass check_delta as held research but must not be
+        # admitted: result is empty (not checked/admitted) and the row
+        # still carries its unresolved-identity blocker.
+        self.assertEqual(check(changed, {}, old), [])
+        self.assertIn("UNRESOLVED_IDENTITY", gate.readiness_blockers(changed))
+
+    def test_probe11_existing_nonbev_unchanged_skips(self):
+        row = candidate()
+        row["config_id"] = "example.one.ice"
+        row["powertrain"] = "ICE Petrol"
+        row.pop("applicable_markets")
+        old = {"configurations": [deepcopy(row)]}
+        self.assertEqual(check(row, {}, old), [])
+
+    def test_probe12_nonbev_with_bev_id_refused(self):
+        row = candidate()
+        row["powertrain"] = "ICE Petrol"
+        self.assertRaises(ValueError, check, row)
+
+    def test_probe13_plus_trim_not_duplicate_of_plain(self):
+        plain = candidate()
+        plus = candidate()
+        plus["config_id"] = "example.one-plus.bev"
+        plus["trim"] = "Plus+"
+        # Distinct trims (Pro vs Pro+) must not collide via the '+' key.
+        doc = {"configurations": [plain, plus]}
+        reviews = {**receipt(plain), **receipt(plus)}
+        self.assertEqual(len(gate.check_delta(EMPTY, doc, reviews, TODAY)), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

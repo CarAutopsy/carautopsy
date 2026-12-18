@@ -36,17 +36,17 @@
     }
   ],
   "counts": {
-    "total_entries": 90,
+    "total_entries": 94,
     "by_market": {
-      "AT": 67,
-      "DE": 23
+      "AT": 68,
+      "DE": 26
     },
     "by_missing_count": {
-      "1": 17,
-      "2": 73
+      "1": 20,
+      "2": 74
     },
-    "one_field_away": 17,
-    "two_fields_away": 73
+    "one_field_away": 20,
+    "two_fields_away": 74
   },
   "at_near_ready": [
     {
@@ -195,6 +195,34 @@
       "make": "Kia",
       "model": "EV6",
       "variant": "Air 62.9 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
       "powertrain": "BEV",
       "market": "AT",
       "tier": "BLOCKED_EVIDENCE",
@@ -2504,10 +2532,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
-      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
@@ -2516,15 +2544,71 @@
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -2919,6 +3003,41 @@
       "research_priority": "P2"
     },
     {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
       "config_id": "ford.explorer-ev.my27-75.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
       "make": "Ford",
       "model": "Explorer EV",
@@ -3266,6 +3385,34 @@
       "research_priority": "P1"
     },
     {
+      "config_id": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev",
+      "make": "Kia",
+      "model": "EV6",
+      "variant": "GT-Line 84.0 kWh AWD (239 kW)",
+      "powertrain": "BEV",
+      "market": "AT",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "at_ready",
+      "missing_fields": [
+        "electric_continuous_power_kw"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "electric_continuous_power_kw",
+          "blocks_market": "AT",
+          "description": "Official continuous (rated) electric motor power in kW; feeds the AT motor-tax BEV power tier.",
+          "research_action": "Acquire the official continuous (rated) motor power in kW for this exact variant from OEM type-approval or brochure data."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 5,
+      "research_priority": "P1"
+    },
+    {
       "config_id": "fiat.600e.600-elektro-icon.bev",
       "make": "Fiat",
       "model": "600e",
@@ -3553,10 +3700,10 @@
       "research_priority": "P1"
     },
     {
-      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "config_id": "ford.explorer-ev.at20250901.extended-range-77-kwh-rwd-210-kw.my2026.bev",
       "make": "Ford",
       "model": "Explorer EV",
-      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "variant": "Extended Range 77 kWh RWD (210 kW)",
       "powertrain": "BEV",
       "market": "DE",
       "tier": "BLOCKED_EVIDENCE",
@@ -3565,15 +3712,71 @@
       ],
       "non_ready_market_flag": "de_ready",
       "missing_fields": [
-        "consumption_kwh_100km"
+        "de_eur_price"
       ],
       "missing_count": 1,
       "blocking_field_details": [
         {
-          "field": "consumption_kwh_100km",
-          "blocks_market": "AT+DE",
-          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
-          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.extended-range-79-kwh-awd-250-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Extended Range 79 kWh AWD (250 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P1"
+    },
+    {
+      "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 52 kWh RWD (125 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price"
+      ],
+      "missing_count": 1,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
         }
       ],
       "other_market_ready": false,
@@ -5957,6 +6160,41 @@
           "blocks_market": "AT+DE",
           "description": "Permissible gross vehicle weight (kg); AT motor tax requires an M1 value and DE electric tax requires 0-3,500 kg.",
           "research_action": "Acquire the official permissible gross vehicle weight (zGM / zulaessige Gesamtmasse, kg) for this exact variant."
+        }
+      ],
+      "other_market_ready": false,
+      "brand_popularity_rank": 15,
+      "research_priority": "P2"
+    },
+    {
+      "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
+      "make": "Ford",
+      "model": "Explorer EV",
+      "variant": "Style Standard Range 58 kWh RWD (140 kW)",
+      "powertrain": "BEV",
+      "market": "DE",
+      "tier": "BLOCKED_EVIDENCE",
+      "readiness_blockers": [
+        "QUARANTINED"
+      ],
+      "non_ready_market_flag": "de_ready",
+      "missing_fields": [
+        "de_eur_price",
+        "consumption_kwh_100km"
+      ],
+      "missing_count": 2,
+      "blocking_field_details": [
+        {
+          "field": "de_eur_price",
+          "blocks_market": "DE",
+          "description": "Official German list price (UVP, EUR) for the exact variant.",
+          "research_action": "Acquire the official German list price (UVP, EUR brutto) for this exact variant from an OEM or German importer source."
+        },
+        {
+          "field": "consumption_kwh_100km",
+          "blocks_market": "AT+DE",
+          "description": "WLTP combined (or measured real-world) consumption in kWh/100km for the exact variant.",
+          "research_action": "Acquire the official WLTP combined consumption (kWh/100km), or a measured real-world value with provenance, for this exact variant."
         }
       ],
       "other_market_ready": false,

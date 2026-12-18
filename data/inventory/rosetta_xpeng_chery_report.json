@@ -52,7 +52,7 @@
   "after_r_int_008": {
     "XPeng": {
       "configurations": 28,
-      "avg_completeness": 91.8,
+      "avg_completeness": 90.4,
       "with_power": 25,
       "with_battery": 25,
       "with_price": 28
@@ -73,7 +73,7 @@
     },
     "JAECOO": {
       "configurations": 6,
-      "avg_completeness": 45.0,
+      "avg_completeness": 47.5,
       "with_power": 3,
       "with_battery": 3,
       "with_price": 3
@@ -650,12 +650,14 @@
       "generation": null,
       "variant": "BEV",
       "powertrain": "BEV",
-      "completeness_score": 85,
+      "completeness_score": 100,
       "specs": {
+        "electric_continuous_power_kw": 67.0,
         "electric_peak_power_kw": 155.0,
         "battery_unspecified_kwh": 61.0,
         "wltp_consumption_kwh_100km": 16.5,
         "wltp_range_km": 402.0,
+        "at_own_weight_kg": 1710.0,
         "gross_vehicle_weight_kg": 2185.0
       },
       "market_observations": [
@@ -686,6 +688,21 @@
           "source_ids": [
             "CARAUTOPSY-PR322:b005:jaecoo-5-ev-exclusive"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 32990.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "price_date": "2026-12-17",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/jaecoo/5/1generation/351799/",
+          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM",
+          "note": "ADAC exact trim page (Jaecoo 5 EV Exclusive, 155 kW peak, ab 07/26; gross 2185 kg and WLTP 16,5 match this config's exclusive top trim): Nennleistung in kW 67; Leergewicht (EU) 1785 kg -> 1785 - 75 = 1710 kg. Official OMODA | JAECOO Austria price page (https://omodajaecoo.at/modell/jaecoo5): JAECOO 5 EV Comfort 30.990 EUR and Premium 32.990 EUR gross; Premium is the AT top trim equivalent to DE Exclusive (existing DE 35.400 EUR), so AT gross Listenpreis 32.990 EUR (delivery 240 EUR excluded; promo bonuses excluded).",
+          "source_ids": [
+            "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+          ]
         }
       ],
       "conflicts": [],
@@ -693,7 +710,8 @@
         "SWISS_TAS_REGISTER_POWER_AND_RUNNING_ORDER_UNPROMOTED",
         "RD_B001_C02_RESOLVED_BY_OVC_INDEX",
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_094"
       ],
       "identifiers_count": 0
     },
@@ -871,10 +889,12 @@
       "powertrain": "BEV",
       "completeness_score": 100,
       "specs": {
+        "electric_continuous_power_kw": 67.0,
         "electric_peak_power_kw": 155.0,
         "battery_unspecified_kwh": 61.0,
         "wltp_consumption_kwh_100km": 15.9,
         "wltp_range_km": 430.0,
+        "at_own_weight_kg": 1710.0,
         "curb_weight_kg": 1785.0,
         "gross_vehicle_weight_kg": 2246.0
       },
@@ -897,7 +917,8 @@
       "conflicts": [],
       "evidence_flags": [
         "ROSETTA_R_INT_013",
-        "PR322_CHERY_B005"
+        "PR322_CHERY_B005",
+        "ROSETTA_R_INT_094"
       ],
       "identifiers_count": 0
     },
@@ -1017,6 +1038,17 @@
           "source_ids": [
             "NEXUS-301:g6-de-2026-10"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 51600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
         }
       ],
       "conflicts": [],
@@ -1053,6 +1085,17 @@
           "currency": "EUR",
           "price_basis": "uvp_incl_mwst",
           "price_date": "Stand: Oktober 2026 (p.12)",
+          "source_id": "NEXUS-301:g6-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g6-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
           "source_id": "NEXUS-301:g6-de-2026-10",
           "source_ids": [
             "NEXUS-301:g6-de-2026-10"
@@ -1205,6 +1248,17 @@
           "source_ids": [
             "NEXUS-301:g9-de-2026-10"
           ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 72600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
         }
       ],
       "conflicts": [],
@@ -1279,6 +1333,17 @@
           "currency": "EUR",
           "price_basis": "uvp_incl_mwst",
           "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        },
+        {
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 63600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026",
           "source_id": "NEXUS-301:g9-de-2026-10",
           "source_ids": [
             "NEXUS-301:g9-de-2026-10"
@@ -1406,7 +1471,8 @@
       "specs": {
         "electric_peak_power_kw": 430.0,
         "battery_unspecified_kwh": 110.0,
-        "wltp_range_km": 553.0
+        "wltp_range_km": 553.0,
+        "consumption_kwh_100km": 22.5
       },
       "market_observations": [
         {
@@ -1440,7 +1506,8 @@
       "specs": {
         "electric_peak_power_kw": 430.0,
         "battery_unspecified_kwh": 110.0,
-        "wltp_range_km": 553.0
+        "wltp_range_km": 553.0,
+        "consumption_kwh_100km": 22.5
       },
       "market_observations": [
         {
@@ -1510,17 +1577,53 @@
       "identifiers_count": 0
     },
     {
+      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
+      "make": "XPeng",
+      "model": "G9L",
+      "generation": null,
+      "variant": "Long Range 2WD 7-seat Ultra",
+      "powertrain": "BEV",
+      "completeness_score": 20,
+      "specs": {
+        "consumption_kwh_100km": 21.1
+      },
+      "market_observations": [
+        {
+          "market": "AT",
+          "price_value": 75600.0,
+          "currency": "EUR",
+          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
+          "price_date": "2026-11-22",
+          "source_id": "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json",
+          "source_ids": [
+            "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json"
+          ]
+        },
+        {
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 79600.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "NEXUS-301:g9-de-2026-10",
+          "source_ids": [
+            "NEXUS-301:g9-de-2026-10"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "evidence_flags": [],
+      "identifiers_count": 0
+    },
+    {
       "config_id": "xpeng.g9l.standard.rwd.my2026.bev",
       "make": "XPeng",
       "model": "G9L",
       "generation": null,
       "variant": "Standard",
       "powertrain": "BEV",
-      "completeness_score": 60,
-      "specs": {
-        "wltp_consumption_kwh_100km": 22.5,
-        "wltp_range_km": 553.0
-      },
+      "completeness_score": 20,
+      "specs": {},
       "market_observations": [
         {
           "market": "AT",
@@ -1532,31 +1635,16 @@
           "source_ids": [
             "NEXUS #193"
           ]
-        }
-      ],
-      "conflicts": [],
-      "evidence_flags": [],
-      "identifiers_count": 0
-    },
-    {
-      "config_id": "xpeng.g9l.long-range-2wd-7-seat-ultra.rwd.bev",
-      "make": "XPeng",
-      "model": "G9L",
-      "generation": null,
-      "variant": "Long Range 2WD 7-seat Ultra",
-      "powertrain": "BEV",
-      "completeness_score": 20,
-      "specs": {},
-      "market_observations": [
+        },
         {
-          "market": "AT",
-          "price_value": 75600.0,
+          "market": "DE",
           "currency": "EUR",
-          "price_basis": "Austrian indicative purchase price (Kaufpreis/UVP)",
-          "price_date": "2026-11-22",
-          "source_id": "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json",
+          "price_value": 79600.0,
+          "price_basis": "uvp_incl_mwst",
+          "price_date": "Stand: Oktober 2026 (p.13)",
+          "source_id": "NEXUS-301:g9-de-2026-10",
           "source_ids": [
-            "candidate:035-xpeng-g9l-g9l-long-range-2wd-7-seat-ultra.json"
+            "NEXUS-301:g9-de-2026-10"
           ]
         }
       ],
@@ -2136,6 +2224,20 @@
           "source_ids": [
             "CARAUTOPSY-PR323:b004a-p7plus"
           ]
+        },
+        {
+          "country": "AT",
+          "market": "AT",
+          "currency": "EUR",
+          "price_value": 47600.0,
+          "price_basis": "oem_list_price_brutto_eur",
+          "vat_status": "brutto_incl_vat",
+          "source_url": "https://www.xpeng.com/at/model/p7plus",
+          "source_id": "R-INT-065:XPENG_NISSAN_AT_DE_PRICES",
+          "note": "XPeng AT P7+ RWD Standard Range €47,600.",
+          "source_ids": [
+            "R-INT-065:XPENG_NISSAN_AT_DE_PRICES"
+          ]
         }
       ],
       "conflicts": [],
@@ -2143,7 +2245,8 @@
         "XPENG_B002_PRIMARY_BROCHURE",
         "PROVISIONAL_RATED_POWER_30MIN_UNCONFIRMED",
         "ROSETTA_R_INT_013",
-        "PR323_XPENG_B004"
+        "PR323_XPENG_B004",
+        "ROSETTA_R_INT_065"
       ],
       "identifiers_count": 0
     },

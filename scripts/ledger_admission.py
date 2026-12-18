@@ -204,7 +204,8 @@ def check_delta(previous, current, reviews=None, today=None):
         if old and cid not in reviews and not old.get("applicable_markets") and not row.get("applicable_markets"):
             if (readiness_blockers(row) and readiness_blockers(old)
                     and row.get("research_visibility") == old.get("research_visibility")
-                    and row.get("identity_status") == old.get("identity_status")):
+                    and row.get("identity_status") == old.get("identity_status")
+                    and all(old.get(k) == row.get(k) for k in (*IDENTITY, "model_year", "powertrain"))):
                 continue
             if (not readiness_blockers(old) and not readiness_blockers(row) and
                     all(old.get(k) == row.get(k) for k in (*IDENTITY, "model_year", "powertrain", "specs",
