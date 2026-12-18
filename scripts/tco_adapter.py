@@ -172,6 +172,23 @@ def _field_provenance(record: dict[str, Any], engine_path: str, offer_index: int
         status = "approximate"
     elif annotation.get("status") in EVIDENCE_STATUSES:
         status = annotation["status"]
+    elif engine_path in {"offers.0.country", "offers.0.currency"}:
+        # Offer-level country/currency are sourced from the same offer document
+        # when the offer itself carries a source_url (PR #321 re-audit).
+        offer_country = None
+        offer_currency = None
+        offers = record.get("offers") if isinstance(record.get("offers"), list) else []
+        if offers and isinstance(offers[offer_index if offer_index < len(offers) else 0], dict):
+            o = offers[offer_index if offer_index < len(offers) else 0]
+            offer_country = o.get("country") or o.get("market")
+            offer_currency = o.get("currency")
+        offer_src = None
+        if offers and isinstance(offers[offer_index if offer_index < len(offers) else 0], dict):
+            offer_src = offers[offer_index if offer_index < len(offers) else 0].get("source_url")
+        if annotation.get("source_url") or offer_src or price.get("source_url"):
+            status = "verified"
+        else:
+            status = "owner_decision_required"
     else:
         status = "verified" if annotation.get("source_url") else "owner_decision_required"
     return {
