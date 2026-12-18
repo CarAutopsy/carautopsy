@@ -6937,8 +6937,12 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.600e.600-elektro-pop.bev",
@@ -6955,8 +6959,12 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.600e.laprima.bev",
@@ -6970,10 +6978,15 @@
       "de_ready": false,
       "scenario_verified": false,
       "readiness_blockers": [
-        "UNRESOLVED_IDENTITY"
+        "UNRESOLVED_IDENTITY",
+        "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "fiat.doblo.e-kastenwagen-l1-e-antrieb-100-kw-e.elektrizitaet",
@@ -7763,8 +7776,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.premium-extended-range-79-kwh-rwd-210-kw.my2027.bev",
@@ -7780,8 +7799,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.premium-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7797,8 +7822,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.select-extended-range-77-kwh-awd-250-kw.my2027.bev",
@@ -7814,8 +7845,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-75.select-extended-range-79-kwh-rwd-210-kw.my2027.bev",
@@ -7831,8 +7868,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.at20250901.style-standard-range-52-kwh-rwd-125-kw.my2026.bev",
@@ -7865,8 +7908,14 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km",
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "ford.explorer-ev.my27-25.style-standard-range-58-kwh-rwd-140-kw.my2027.bev",
@@ -7882,8 +7931,12 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "consumption_kwh_100km"
+      ],
+      "missing_de_fields": [
+        "consumption_kwh_100km"
+      ]
     },
     {
       "config_id": "ford.focus.deh-4th-gen-st-st-edition-discontinued-saarlouis-production-ended-2025-11-historical.st-2-3-ecoboost-206-kw-280-ps-6mt-7at-st-edition.fwd.my2024.ice",
@@ -10990,7 +11043,9 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "electric_continuous_power_kw"
+      ],
       "missing_de_fields": []
     },
     {
@@ -18971,7 +19026,9 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {
@@ -24496,8 +24553,12 @@
       "readiness_blockers": [
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
-      "missing_de_fields": []
+      "missing_at_fields": [
+        "gross_vehicle_weight_kg"
+      ],
+      "missing_de_fields": [
+        "gross_vehicle_weight_kg"
+      ]
     },
     {
       "config_id": "tesla.model-y.juniper.standard-rwd.my2025.bev",
@@ -26074,7 +26135,9 @@
         "UNRESOLVED_IDENTITY",
         "QUARANTINED"
       ],
-      "missing_at_fields": [],
+      "missing_at_fields": [
+        "at_own_weight_kg"
+      ],
       "missing_de_fields": []
     },
     {

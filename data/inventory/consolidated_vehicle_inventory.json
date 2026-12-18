@@ -357,9 +357,9 @@
       "manufacturers": 54,
       "models": 301,
       "configurations": 1353,
-      "spec_assertions": 4866,
+      "spec_assertions": 4849,
       "market_observations": 1307,
-      "quarantine_notices": 712,
+      "quarantine_notices": 720,
       "conflicts": 73,
       "family_gaps": 1,
       "identifier_observations": 0,
@@ -25882,7 +25882,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1520.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2025.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "148:NX-148-8",
@@ -25891,8 +25891,7 @@
         "at_own_weight_kg": "148:NX-148-8",
         "battery_usable_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
         "battery_gross_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
-        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
-        "gross_vehicle_weight_kg": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
       },
       "spec_assertions": [
         {
@@ -25960,12 +25959,6 @@
           "value": 37900.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2025.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
         }
       ],
       "conflicts": [],
@@ -26039,6 +26032,14 @@
         {
           "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-icon.bev",
           "reason": "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient/invalid per binding boundary test; original observation preserved in research."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -26086,7 +26087,7 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1520.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2025.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "148:NX-148-7",
@@ -26095,8 +26096,7 @@
         "at_own_weight_kg": "148:NX-148-7",
         "battery_usable_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
         "battery_gross_kwh": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
-        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
-        "gross_vehicle_weight_kg": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
+        "electric_peak_power_kw": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
       },
       "spec_assertions": [
         {
@@ -26164,12 +26164,6 @@
           "value": 37900.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2025.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
         }
       ],
       "conflicts": [],
@@ -26243,6 +26237,10 @@
         {
           "source_id": "R17:fiat.600e.at.pdf:fiat.600e.600-elektro-pop.bev",
           "reason": "LA PRIMA / SPORT Listenpreis EUR 37,900 staged as assertion (no PUBLIC_ONLY config target)."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -26290,13 +26288,12 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1520.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2025.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "wltp_consumption_kwh_100km": "148:NX-148-6",
         "wltp_range_km": "148:NX-148-6",
         "at_own_weight_kg": "148:NX-148-6",
-        "gross_vehicle_weight_kg": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC",
         "electric_continuous_power_kw": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
       },
       "spec_assertions": [
@@ -26317,12 +26314,6 @@
           "value": 1520.0,
           "source_kind": "NEXUS PUBLIC_ONLY",
           "source_id": "148:NX-148-6"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2025.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-081:V15_WAVE1_BATCH1_5_ADAC"
         },
         {
           "field": "electric_continuous_power_kw",
@@ -26367,7 +26358,12 @@
       "source_kinds": [
         "NEXUS PUBLIC_ONLY"
       ],
-      "quarantine_notices": [],
+      "quarantine_notices": [
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
+        }
+      ],
       "evidence_flags": [
         "ROSETTA_R_INT_081"
       ],
@@ -29715,20 +29711,19 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 17.0,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 2133.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2740.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
         "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
@@ -29779,12 +29774,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2740.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         },
         {
           "field": "at_own_weight_kg",
@@ -29847,6 +29836,14 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 77 kWh AWD (250 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -29886,20 +29883,19 @@
         "battery_usable_kwh": 79.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 15.3,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 2056.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2675.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
         "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
@@ -29950,12 +29946,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2675.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         },
         {
           "field": "at_own_weight_kg",
@@ -30018,6 +30008,14 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Premium Extended Range 79 kWh RWD (210 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -30057,21 +30055,19 @@
         "battery_usable_kwh": 58.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.4,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 1962.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2550.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "wltp_consumption_kwh_100km": "R-INT-056:FORD_AT_DE_2026",
         "at_own_weight_kg": "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
       },
       "spec_assertions": [
@@ -30122,18 +30118,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2550.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 16.4,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-056:FORD_AT_DE_2026"
         },
         {
           "field": "at_own_weight_kg",
@@ -30195,6 +30179,14 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Premium Standard Range 58 kWh RWD (140 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -30234,20 +30226,19 @@
         "battery_usable_kwh": 77.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.3,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 2092.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2740.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
         "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
@@ -30298,12 +30289,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2740.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         },
         {
           "field": "at_own_weight_kg",
@@ -30366,6 +30351,14 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 77 kWh AWD (250 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -30405,20 +30398,19 @@
         "battery_usable_kwh": 79.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.6,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 2015.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2675.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
         "at_own_weight_kg": "R-INT-092:V15_WAVE5_CLINE_ADAC_OEM"
       },
       "spec_assertions": [
@@ -30469,12 +30461,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2675.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
         },
         {
           "field": "at_own_weight_kg",
@@ -30537,6 +30523,14 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Select Extended Range 79 kWh RWD (210 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -30721,21 +30715,19 @@
         "battery_usable_kwh": 58.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.4,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
         "at_own_weight_kg": 1921.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2550.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
         "electric_peak_power_kw": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
         "battery_usable_kwh": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
-        "gross_vehicle_weight_kg": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775",
-        "wltp_consumption_kwh_100km": "R-INT-056:FORD_AT_DE_2026",
         "at_own_weight_kg": "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
       },
       "spec_assertions": [
@@ -30786,18 +30778,6 @@
           "value": 0.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2550.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-031:FORD_DE_EXPLORER_TD_MY2775"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 16.4,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-056:FORD_AT_DE_2026"
         },
         {
           "field": "at_own_weight_kg",
@@ -30859,6 +30839,18 @@
         {
           "source_id": "R17:ford.explorer.de.my27_75:Style Standard Range 58 kWh RWD (140 kW)",
           "reason": "C8 cross-edition guard: DE MY2027.75 58/79/77 kWh ladder NOT bound to AT20250901 (52/77/79 kWh) or MY27.25 configs."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient/invalid per binding boundary test; original observation preserved in research."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -30898,7 +30890,7 @@
         "battery_usable_kwh": 58.0,
         "battery_gross_kwh": null,
         "battery_unspecified_kwh": null,
-        "wltp_consumption_kwh_100km": 16.4,
+        "wltp_consumption_kwh_100km": null,
         "measured_consumption_kwh_100km": null,
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
@@ -30912,7 +30904,6 @@
         "electric_peak_power_kw": "NEXUS-335:ford.explorer.my27_25.58rwd",
         "battery_usable_kwh": "NEXUS-335:ford.explorer.my27_25.58rwd",
         "gross_vehicle_weight_kg": "NEXUS-335:ford.explorer.my27_25.58rwd",
-        "wltp_consumption_kwh_100km": "R-INT-056:FORD_AT_DE_2026",
         "at_own_weight_kg": "R-INT-090:V15_WAVE5_FREEBUFF_ADAC_OEM"
       },
       "spec_assertions": [
@@ -30945,12 +30936,6 @@
           "value": 1996.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-335:ford.explorer.my27_25.58rwd"
-        },
-        {
-          "field": "wltp_consumption_kwh_100km",
-          "value": 16.4,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-056:FORD_AT_DE_2026"
         },
         {
           "field": "at_own_weight_kg",
@@ -31004,6 +30989,10 @@
         {
           "source_id": "NEXUS-335:ford.explorer.my27_25.58rwd",
           "reason": "Ford Explorer MY27.25 TD (18.06.2026): 140 kW peak / 70 kW 30-min, 58 kWh usable, GVW 2,550 kg; DE UVP (DE20261120 PDF) pending extraction."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "wltp_consumption_kwh_100km removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -43172,7 +43161,7 @@
       "drivetrain": "RWD",
       "body_style": "Crossover SUV",
       "specs": {
-        "electric_continuous_power_kw": 42.0,
+        "electric_continuous_power_kw": null,
         "electric_peak_power_kw": 125.0,
         "system_power_kw": 125.0,
         "combustion_power_kw": null,
@@ -43195,7 +43184,6 @@
         "gross_vehicle_weight_kg": "NEXUS-335:kia.ev6.cv-pe-2025-2026.air-62-9-kwh-rwd-125-kw.crossover-suv.my2026.bev",
         "system_power_kw": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
         "wltp_range_km": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST",
-        "electric_continuous_power_kw": "R-INT-018:KIA_IT_EV6_LISTINO_082026; R-INT-018:EU_COC_ASTRA_EV6",
         "at_own_weight_kg": "R-INT-083:V15_WAVE3_BATCH8_KIA_ADAC"
       },
       "spec_assertions": [
@@ -43246,18 +43234,6 @@
           "value": 394.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-018:KIA_AT_EV6_MY27_PRICELIST"
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 42.0,
-          "source_kind": "OEM PRICELIST PUBLIC_ONLY",
-          "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026"
-        },
-        {
-          "field": "electric_continuous_power_kw",
-          "value": 42.0,
-          "source_kind": "EU COC PUBLIC_ONLY",
-          "source_id": "R-INT-018:EU_COC_ASTRA_EV6"
         },
         {
           "field": "at_own_weight_kg",
@@ -43320,6 +43296,10 @@
         {
           "source_id": "R-INT-018:KIA_IT_EV6_LISTINO_082026",
           "reason": "Dauerleistung 30 min 42.0 kW: Kia Italia listino 08/2026 (Potenza 30 min) corroborated by EU CoC data sheet https://typenscheinschweiz.ch/edatenblatt/e9-2018-858-11073/CV-F5E12-E11A11 (ASTRA). Pricelist is IT market; battery kWh/peak kW match this row."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "electric_continuous_power_kw removed from accepted projection: evidence insufficient/invalid per binding boundary test; original observation preserved in research."
         }
       ],
       "evidence_flags": [
@@ -80940,7 +80920,7 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": 581.0,
         "measured_range_km": null,
-        "at_own_weight_kg": 2104.0,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2650.0
       },
@@ -80951,8 +80931,7 @@
         "wltp_consumption_kwh_100km": "285:skoda.enyaq.facelift-2025.85",
         "wltp_range_km": "285:skoda.enyaq.facelift-2025.85",
         "gross_vehicle_weight_kg": "285:skoda.enyaq.facelift-2025.85",
-        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST",
-        "at_own_weight_kg": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
+        "electric_continuous_power_kw": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
       },
       "spec_assertions": [
         {
@@ -81020,12 +80999,6 @@
           "value": 89.0,
           "source_kind": "OEM PRICELIST PUBLIC_ONLY",
           "source_id": "R-INT-030:SKODA_AT_ENYAQ_PRICELIST"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 2104.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-084:V15_WAVE3_BATCH9_SKODA_ADAC"
         }
       ],
       "conflicts": [],
@@ -81086,6 +81059,10 @@
         {
           "source_id": "NEXUS-334+335:skoda.enyaq.85.at",
           "reason": "missing_reason=statutory_document_not_public: Enyaq AT Preisliste publishes MRO incl. 75 kg driver only; MY2027 AT prices held (C4)."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "at_own_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -101755,15 +101732,14 @@
         "measured_range_km": null,
         "at_own_weight_kg": 1981.0,
         "curb_weight_kg": null,
-        "gross_vehicle_weight_kg": 2416.0
+        "gross_vehicle_weight_kg": null
       },
       "spec_provenance": {
         "electric_continuous_power_kw": "143:NX-143-0",
         "at_own_weight_kg": "143:NX-143-0",
         "wltp_consumption_kwh_100km": "147:NX-147-0",
         "wltp_range_km": "147:NX-147-0",
-        "electric_peak_power_kw": "165:TESLA-AT-001",
-        "gross_vehicle_weight_kg": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
+        "electric_peak_power_kw": "165:TESLA-AT-001"
       },
       "spec_assertions": [
         {
@@ -101855,12 +101831,6 @@
           "value": 110.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:tesla.my.std.at"
-        },
-        {
-          "field": "gross_vehicle_weight_kg",
-          "value": 2416.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-094:V15_WAVE6_FREEBUFF_ADAC_OEM"
         }
       ],
       "conflicts": [
@@ -101932,6 +101902,10 @@
         {
           "source_id": "NEXUS-334+335:tesla.my.std.at",
           "reason": "missing_reason=statutory_document_not_public: Tesla AT omits GVW publicly; ZB1 F.1/F.2 required."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "gross_vehicle_weight_kg removed from accepted projection: evidence insufficient per binding boundary test."
         }
       ],
       "evidence_flags": [
@@ -106976,14 +106950,13 @@
         "wltp_consumption_l_100km": null,
         "wltp_range_km": null,
         "measured_range_km": null,
-        "at_own_weight_kg": 1810.0,
+        "at_own_weight_kg": null,
         "curb_weight_kg": null,
         "gross_vehicle_weight_kg": 2280.0
       },
       "spec_provenance": {
         "battery_usable_kwh": "candidate:006-volkswagen-id.3-id.3-neo-trend.json",
-        "gross_vehicle_weight_kg": "NEXUS-334+335:vw.id3.trend",
-        "at_own_weight_kg": "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
+        "gross_vehicle_weight_kg": "NEXUS-334+335:vw.id3.trend"
       },
       "spec_assertions": [
         {
@@ -107021,12 +106994,6 @@
           "value": 3000.0,
           "source_kind": "RESEARCH PACKET PUBLIC_ONLY",
           "source_id": "NEXUS-334+335:vw.id3.trend"
-        },
-        {
-          "field": "at_own_weight_kg",
-          "value": 1810.0,
-          "source_kind": "NEXUS PUBLIC_ONLY",
-          "source_id": "R-INT-087:V15_WAVE4_FREEBUFF_ADAC_MERBAG"
         }
       ],
       "conflicts": [],
@@ -107090,6 +107057,10 @@
         {
           "source_id": "NEXUS-334+335:vw.id3.trend",
           "reason": "ID.3 Neo Trend 125 kW edition noted (2,310 kg GVW) alongside existing 150 kW/2,280 kg record; EUR 3,000 Kaufpraemie separated from UVP."
+        },
+        {
+          "source_id": "B011-STATUTORY-BOUNDARY",
+          "reason": "at_own_weight_kg removed from accepted projection: evidence insufficient/invalid per binding boundary test; original observation preserved in research."
         }
       ],
       "evidence_flags": [
