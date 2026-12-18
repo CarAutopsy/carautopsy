@@ -1,0 +1,954 @@
+{
+  "schema_version": "carautopsy.terminus_b017.remaining_external_evidence.v1",
+  "operation": "TERMINUS B017 — EVIDENCE AND COMMERCIAL READINESS CLOSURE",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "database_reference_head": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+  "database_reference_tree": "8cd5d54c782688be2a23df39d327ec7e0e1fdd9e",
+  "b015_reference_head": "f3191626ed37d245d6d1619a6ad64e4a8ce21972",
+  "b015_reference_tree": "35a2d0619aaaa56801762911947a06acf6e75983",
+  "counts": {
+    "confirmed_acquisition_groups": 9,
+    "conditional_acquisition_groups": 10,
+    "total_acquisition_groups": 19,
+    "freebuf_original_private_drafts": 8,
+    "opencode_original_drafts": 19,
+    "duplicate_drafts": 9,
+    "unique_request_groups": 19,
+    "draft_body_mismatch_groups_before_correction": 1,
+    "draft_body_mismatch_groups_after_correction": 0,
+    "smart_identity_opencode_draft_old_target_count": 2,
+    "smart_identity_full_target_count": 5,
+    "smart_draft_corrected": true,
+    "conditional_non_offer_groups_not_required_if_market_absence_accepted": 3,
+    "conditional_non_offer_variant_targets_not_required_if_market_absence_accepted": 6,
+    "external_contact_sent": false,
+    "emails_sent": 0,
+    "forms_submitted": 0
+  },
+  "smart_identity_correction": {
+    "requirement_group_id": "EXT-REQ-SMART-IDENTITY-AT",
+    "opencode_original_target_variants": [
+      "smart.5.pro-plus-black-collection.rwd.bev",
+      "smart.5.premium-awd.awd.bev"
+    ],
+    "missing_from_opencode_original": [
+      "smart.5.pro.rwd.bev",
+      "smart.5.premium.rwd.bev",
+      "smart.5.brabus.awd.bev"
+    ],
+    "corrected_full_target_variants": [
+      "smart.5.pro-plus-black-collection.rwd.bev",
+      "smart.5.premium-awd.awd.bev",
+      "smart.5.pro.rwd.bev",
+      "smart.5.premium.rwd.bev",
+      "smart.5.brabus.awd.bev"
+    ],
+    "corrected_in_private_package": true,
+    "note": "Pro, Premium and Brabus are duplicate mappings to existing .my2026 canonical rows; AT own-weight docs for those existing rows were in the B012 full conditional register and must be included in the same smart request."
+  },
+  "opencode_draft_verification": [
+    {
+      "requirement_group_id": "EXT-REQ-ZEEKR-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-ZEEKR-AT-COC.md",
+      "opencode_draft_sha256": "4cf527601cea441e810cba7cf6c89cd4b9659ab3f6366e7c6c8d58f7517e5910",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VW-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-VW-AT-COC.md",
+      "opencode_draft_sha256": "63bd15213c96602cd37506848cb02efd755c5e90057b5355cf24166db2bf4729",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-RENAULT-AT-COC.md",
+      "opencode_draft_sha256": "c3230dce49b09a800e16cec40fecbe591d1341edbf1875aedc32fba7175c15c0",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "full_target_register_variants": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-NISSAN-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-NISSAN-AT-COC.md",
+      "opencode_draft_sha256": "0df92fd61fdd1ec675fc7f73fb74f50b5a69cd0775b3865b6cf833a81e28f2fa",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TOYOTA-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-TOYOTA-AT-COC.md",
+      "opencode_draft_sha256": "df6c0ea78820d2b16dfd6ff4801a0435a9fd604cc29b0e449a9ce832641160be",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-HYUNDAI-AT-COC.md",
+      "opencode_draft_sha256": "50826ac604621da3df89d51874a4ce4ea2a9b490bb5eb676d67949a5e04c1b97",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-SMART-AT-COC.md",
+      "opencode_draft_sha256": "293ba85b293486613495072554c8c14a1009122a4416a8a679375da9eb326aed",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "full_target_register_variants": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-SMART-AT-PRICE-LIST.md",
+      "opencode_draft_sha256": "15fe83b7eabb8e3868ea7e72db64a69c361e26447e3d683a00b9e9d3a9cbd463",
+      "draft_body_variant_count": 6,
+      "full_target_register_count": 6,
+      "draft_body_variants": [
+        "smart.5.pro.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "smart.5.pro.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TESLA-HIGHLAND-COC",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-TESLA-HIGHLAND-COC.md",
+      "opencode_draft_sha256": "d35a974253f92592b6854d81e6f42cf15b0ae6ee35a6100abeb69f965bd45313",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "full_target_register_variants": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VOLVO-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-VOLVO-IDENTITY-AT.md",
+      "opencode_draft_sha256": "75b5f0c344515af30b3504e74fc0879e2cd5309c8f70b5ad3c3e76347a90c0fe",
+      "draft_body_variant_count": 4,
+      "full_target_register_count": 4,
+      "draft_body_variants": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-FIAT-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-FIAT-IDENTITY-AT.md",
+      "opencode_draft_sha256": "c85224e41c092c2acf1cb1d08ea094173502ff53b71421a105c9dd5de5eaa01a",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "full_target_register_variants": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SUZUKI-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-SUZUKI-IDENTITY-AT.md",
+      "opencode_draft_sha256": "ef9a60c0c20406098f99f913723b3407ba7b4e2add187d2b528651b829e4fb14",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-SMART-IDENTITY-AT.md",
+      "opencode_draft_sha256": "ef2d3cb40fa19480128d7971b832b42f4543a9ef6bd14e4723f484238ef53ed5",
+      "draft_body_variant_count": 2,
+      "full_target_register_count": 5,
+      "draft_body_variants": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.pro.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "matches_full_target_register": false,
+      "missing_from_opencode_draft": [
+        "smart.5.brabus.awd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.pro.rwd.bev"
+      ],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": true
+    },
+    {
+      "requirement_group_id": "EXT-REQ-MAZDA-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-MAZDA-IDENTITY-AT.md",
+      "opencode_draft_sha256": "7df18536d1b2b139d7e0cffab36f874b9eef604432c75e4183f03809e7b10ac0",
+      "draft_body_variant_count": 3,
+      "full_target_register_count": 3,
+      "draft_body_variants": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "full_target_register_variants": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-OPEL-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-OPEL-IDENTITY-AT.md",
+      "opencode_draft_sha256": "8bdb6e051fc36298cbe057d34a68016ff16301c94d97221bd323ee0ac30fad16",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-BMW-IDENTITY-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-BMW-IDENTITY-AT.md",
+      "opencode_draft_sha256": "c7ffc969bd0e73b33128884da70a8f7830c358c6295104ab3576d18a854fa539",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-LUCID-NON-OFFER-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-LUCID-NON-OFFER-AT.md",
+      "opencode_draft_sha256": "39cf85bd6ab8720673c1a9cfc477557076a0053e053d4f8a62e96a2e708f7f5a",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "full_target_register_variants": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-NON-OFFER-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-RENAULT-NON-OFFER-AT.md",
+      "opencode_draft_sha256": "e0bb44ec6e5012393c5fb118ccf6c8d12896d01aa5b46323aa71de2b35ad7ea0",
+      "draft_body_variant_count": 1,
+      "full_target_register_count": 1,
+      "draft_body_variants": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "full_target_register_variants": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-NON-OFFER-AT",
+      "opencode_draft_file": "docs/audits/terminus-b011/acquisition_drafts/EXT-REQ-HYUNDAI-NON-OFFER-AT.md",
+      "opencode_draft_sha256": "7fe650d802b9c6dcdf2fe9170d7bbb035f275f65357d59530354cc887b9bcf9e",
+      "draft_body_variant_count": 4,
+      "full_target_register_count": 4,
+      "draft_body_variants": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "full_target_register_variants": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "matches_full_target_register": true,
+      "missing_from_opencode_draft": [],
+      "extra_in_opencode_draft": [],
+      "corrected_in_private_package": false
+    }
+  ],
+  "groups": [
+    {
+      "requirement_group_id": "EXT-REQ-ZEEKR-AT-COC",
+      "manufacturer_or_importer": "Zeekr / Zeekr Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "zeekr.7x.long-range.rwd.bev",
+        "zeekr.7x.core.rwd.bev",
+        "zeekr.7x.privilege.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Zeekr Austria official contact via https://www.zeekr.at/; importer/manufacturer type-approval department for exact variant and VIN.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-1"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VW-AT-COC",
+      "manufacturer_or_importer": "Volkswagen / Volkswagen Österreich",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "volkswagen.id-polo.37-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.life.fwd.bev",
+        "volkswagen.id-polo.52-kwh.style.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Volkswagen Österreich importer / type-approval department via official volkswagen.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-2"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-AT-COC",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.iconic-plein-sud.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-3"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-NISSAN-AT-COC",
+      "manufacturer_or_importer": "Nissan / Nissan Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "nissan.micra.40-kwh.engage.fwd.bev",
+        "nissan.micra.40-kwh.advance.fwd.bev",
+        "nissan.micra.52-kwh.evolve.fwd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Nissan Austria importer / type-approval department via official nissan.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-4"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TOYOTA-AT-COC",
+      "manufacturer_or_importer": "Toyota / Toyota Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "toyota.urban-cruiser.61-kwh.teamplayer.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Toyota Austria importer / type-approval department via official toyota.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-5"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-AT-COC",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "hyundai.inster.49-kwh.cross.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-6"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-COC",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "category": "CONFIRMED_AT_WEIGHT",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "AT_COC_OR_TYPE_APPROVAL_EIGENGEWICHT",
+      "full_target_canonical_ids": [
+        "smart.5.pro-plus.rwd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-7"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-AT-PRICE-LIST",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "category": "CONFIRMED_AT_PRICE",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "OFFICIAL_AT_OEM_GROSS_PRICE_LIST",
+      "full_target_canonical_ids": [
+        "smart.5.pro.rwd.bev",
+        "smart.5.pro-plus.rwd.bev",
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "variant_target_count": 6,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-7"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-TESLA-HIGHLAND-COC",
+      "manufacturer_or_importer": "Tesla / Tesla Austria & Germany",
+      "category": "CONFIRMED_TESLA_MISSING_FIELDS",
+      "status": "CONFIRMED_REQUEST",
+      "document_family": "OEM_COC_OR_OFFICIAL_TECHNICAL_DATA",
+      "full_target_canonical_ids": [
+        "tesla.model-3.highland.long-range-rwd.bev",
+        "tesla.model-3.highland.performance.bev",
+        "tesla.model-3.highland.standard-rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Tesla official contact/type-approval route; Tesla AT/DE public pages return HTTP 403; obtain official CoC/Zulassungsbescheinigung or official technical PDF.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": true,
+      "freebuf_counterpart_draft_ids": [
+        "FREEBUF-DRAFT-8"
+      ],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-VOLVO-IDENTITY-AT",
+      "manufacturer_or_importer": "Volvo / Volvo Car Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "volvo.es90.single-motor-extended-range.plus.rwd.bev",
+        "volvo.es90.single-motor-extended-range.ultra.rwd.bev",
+        "volvo.es90.twin-motor-performance.plus.awd.bev",
+        "volvo.es90.twin-motor.ultra.awd.bev"
+      ],
+      "variant_target_count": 4,
+      "distinct_document_count": 4,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Volvo Car Austria importer / type-approval department via official Volvo AT contact (volvocars.com/at; automated HTTP 403 on 2026-12-17).",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-FIAT-IDENTITY-AT",
+      "manufacturer_or_importer": "Fiat / Stellantis Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "fiat.grande-panda-electric.52-8-kwh.pop.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Fiat/Stellantis Austria importer / type-approval department via official fiat.at contact (automated HTTP 403 on 2026-12-17).",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SUZUKI-IDENTITY-AT",
+      "manufacturer_or_importer": "Suzuki / Suzuki Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "suzuki.e-vitara.49-kwh.club.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-plus.fwd.bev",
+        "suzuki.e-vitara.61-kwh.comfort-allgrip-e.awd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Suzuki Austria importer / type-approval department via official suzuki.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-SMART-IDENTITY-AT",
+      "manufacturer_or_importer": "smart / smart Österreich",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "smart.5.pro-plus-black-collection.rwd.bev",
+        "smart.5.premium-awd.awd.bev",
+        "smart.5.pro.rwd.bev",
+        "smart.5.premium.rwd.bev",
+        "smart.5.brabus.awd.bev"
+      ],
+      "variant_target_count": 5,
+      "distinct_document_count": 5,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "smart Europe GmbH / smart Österreich type-approval contact via https://at.smart.com/de/contact or official importer contact.",
+      "open_code_match": {
+        "matches_full_target_register": false,
+        "missing": [
+          "smart.5.brabus.awd.bev",
+          "smart.5.premium.rwd.bev",
+          "smart.5.pro.rwd.bev"
+        ],
+        "corrected_in_private_package": true
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-MAZDA-IDENTITY-AT",
+      "manufacturer_or_importer": "Mazda / Mazda Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "mazda.6e.258-takumi.rwd.bev",
+        "mazda.6e.245-long-range-takumi-plus.rwd.bev",
+        "mazda.6e.258-homura-plus.rwd.bev"
+      ],
+      "variant_target_count": 3,
+      "distinct_document_count": 3,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Mazda Austria importer / type-approval department via official mazda.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-OPEL-IDENTITY-AT",
+      "manufacturer_or_importer": "Opel / Stellantis Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "opel.frontera-electric.gs.fwd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Opel/Stellantis Austria importer / type-approval department via official opel.at contact (automated HTTP 403 on 2026-12-17).",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-BMW-IDENTITY-AT",
+      "manufacturer_or_importer": "BMW / BMW Austria",
+      "category": "CONDITIONAL_AT_WEIGHT",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "IDENTITY_CONFIRMATION_THEN_AT_COC",
+      "full_target_canonical_ids": [
+        "bmw.ix3.50-m-sportpaket.xdrive.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "BMW Austria importer / type-approval department via official bmw.at contact (automated timeout on 2026-12-17).",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": false,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-LUCID-NON-OFFER-AT",
+      "manufacturer_or_importer": "Lucid / Lucid Motors",
+      "category": "CONDITIONAL_NON_OFFER",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "lucid.gravity.grand-touring.awd.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Lucid Motors official contact via https://lucidmotors.com/de-de; no Austrian market presence established; only pursue if AT availability is confirmed.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": true,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-RENAULT-NON-OFFER-AT",
+      "manufacturer_or_importer": "Renault / Renault Österreich",
+      "category": "CONDITIONAL_NON_OFFER",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "renault.r4-e-tech.52-kwh.advance.bev"
+      ],
+      "variant_target_count": 1,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Renault Österreich importer / type-approval department via official renault.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": true,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    },
+    {
+      "requirement_group_id": "EXT-REQ-HYUNDAI-NON-OFFER-AT",
+      "manufacturer_or_importer": "Hyundai / Hyundai Austria",
+      "category": "CONDITIONAL_NON_OFFER",
+      "status": "CONDITIONAL_REQUEST",
+      "document_family": "NON_OFFER_CONFIRMATION_STATEMENT",
+      "full_target_canonical_ids": [
+        "hyundai.inster.42-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.trend.fwd.bev",
+        "hyundai.inster.49-kwh.lounge.fwd.bev",
+        "hyundai.inster.49-kwh.prime.fwd.bev"
+      ],
+      "variant_target_count": 4,
+      "distinct_document_count": 1,
+      "requested_documentary_proof": null,
+      "official_contact_or_route": "Hyundai Austria importer / type-approval department via official hyundai.at contact.",
+      "open_code_match": {
+        "matches_full_target_register": true,
+        "missing": [],
+        "corrected_in_private_package": false
+      },
+      "not_required_if_market_absence_accepted": true,
+      "duplicate_of_another_draft": false,
+      "freebuf_counterpart_draft_ids": [],
+      "private_draft_location": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+      "external_communication_sent": false
+    }
+  ],
+  "private_package": {
+    "path": "C:/Users/Architekt/Documents/GitHub/Projects/_b002_cache/archive/private/TERMINUS-B017-ACQUISITION-PACKAGE-DE-UNSENT.md",
+    "sha256": "2bcf8530a0d8f47d7cc0eadd3309c04f2177401732b46bae96ac58da7888ded6",
+    "language": "de",
+    "status": "DRAFT_UNSENT_PRIVATE_OUTSIDE_GIT",
+    "contains_restricted_source_bytes": false,
+    "contains_private_correspondence": true,
+    "published_to_git": false
+  },
+  "constraints": {
+    "no_emails_sent": true,
+    "no_forms_submitted": true,
+    "no_external_contact": true,
+    "no_restricted_source_bytes_in_public_repo": true,
+    "no_private_draft_body_in_public_repo": true,
+    "no_external_research_campaign": true
+  }
+}

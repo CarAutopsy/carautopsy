@@ -1,0 +1,1005 @@
+{
+  "schema_version": "carautopsy.terminus_b017.germany_only_six_assessment.v1",
+  "operation": "TERMINUS B017 — EVIDENCE AND COMMERCIAL READINESS CLOSURE",
+  "agent": "FreeBUF",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "database_reference_head": "2509e0d1a3cfb4868ae269d6069b2120a7ff02b4",
+  "database_reference_tree": "8cd5d54c782688be2a23df39d327ec7e0e1fdd9e",
+  "b015_reference_head": "f3191626ed37d245d6d1619a6ad64e4a8ce21972",
+  "b015_reference_tree": "35a2d0619aaaa56801762911947a06acf6e75983",
+  "snapshot_hashes": {
+    "authoritative_b011_r1": {
+      "inventory_sha256": "407574fe5201ed680fafc16664ed24f622fb535d92b0b10d3e27bdbf638a776e",
+      "sqlite_sha256": "c2c47dc1a4a082ce60e6e8ef6007e6b99b60e9758c3d216e59477d0a318f7a4c",
+      "ledger_admission_sha256": "ec52e5c3124e9b36ef5b432c0fec54d2666ca919b9536af888e78da196cc025a"
+    },
+    "b015_checkpoint": {
+      "inventory_sha256": "2cb62af7542a27c4e78e275d647c8e910721c7cbe533ed3eb4ff4033efd6e01e",
+      "sqlite_sha256": "8619ade740a54ec5163c6f459a13e1770e06271edb214a83d65f4b27b2018d1a",
+      "ledger_admission_sha256": "383e3d40b4427413e59a531ca3b61d4dd2d7b05af6a81c3408c3a8bf968c0302",
+      "terminus_corrections_sha256": "7aa49cd07edf494a07dfa8cbaea8798ebd9ee83a45f64d89deebed8d1252a1bc"
+    }
+  },
+  "counts": {
+    "candidates_reviewed": 6,
+    "at_non_availability_evidence_hash_verified": 6,
+    "at_non_availability_evidence_hash_mismatched": 0,
+    "archived_oem_documents_with_explicit_day_date": 1,
+    "archived_oem_documents_with_month_only_date": 1,
+    "archived_oem_documents_with_no_document_date_found": 1,
+    "germany_only_admission_ready": 0,
+    "remaining_fields_total_rows": 6,
+    "production_admission_ready": 0
+  },
+  "notes": [
+    "All six rows have a DE price observation but no AT price observation; B012 classifications and archived evidence support AT non-availability pending owner approval.",
+    "The archived official Renault AT price list has a day-precision Datenstand 16.10.2026, and the Hyundai AT price list has month-precision 'Preisliste Juli 2026'. Neither is a dated German price offer; no date was transferred or invented.",
+    "No Austrian own weight was inferred. DE-only scope does not require AT own weight.",
+    "No admission was approved or written; all German admission requirements remain open."
+  ],
+  "rows": [
+    {
+      "canonical_id": "lucid.gravity.grand-touring.awd.bev",
+      "make": "Lucid",
+      "model": "Gravity",
+      "trim": "Grand Touring AWD",
+      "variant": "Grand Touring AWD",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-LUCID-GRAVITY",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B005-S036 — Lucid de-de Gravity page",
+        "source_url": "https://www.lucidmotors.com/de-de/gravity",
+        "source_locator": "Official Lucid de-de model page: Germany/Switzerland market only; no Austria offer",
+        "source_original_value": "Germany/Switzerland only; no Austria market/offer",
+        "source_sha256": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+        "archive_relative_path": "b005_supplemental/036.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "e71605cb4580a11befa54bfcf2c3ca049a86ab903bab70a9bdcd1f3857d65eb2",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_supplemental/036.bin",
+        "effective_date_finding": "Official Lucid de-de HTML archived; no explicit document effective date found for the AT non-offer statement. Do not invent one.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only, not ISO day); archived DE page/ADAC page does not supply an accepted ISO effective date for the DE gross offer."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 119300.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Grand Touring AWD (ab 01/26) = 119.300 EUR, WLTP 18.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 119300.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 119300.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/lucid/gravity/1generation/340257/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 617,
+          "electric_continuous_power_kw": 330,
+          "curb_weight_kg": 2684,
+          "gross_vehicle_weight_kg": 3320,
+          "wltp_consumption_kwh_100km": 18.9,
+          "battery_gross_kwh": 123,
+          "battery_usable_kwh": null,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_gross_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_gross_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-LUCID-GRAVITY-GRAND-TOURING-AWD-BEV",
+        "ID-RESOLVE-LUCID-GRAVITY-GRAND-TOURING-AWD-BEV",
+        "MKT-NOT-OFFERED-LUCID-GRAVITY"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-LUCID-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "0fecb791f02e8b160cdcef9d97d1ff2ebb9d44060f9e1ea44281c5bfe56e24e7"
+    },
+    {
+      "canonical_id": "renault.r4-e-tech.52-kwh.advance.bev",
+      "make": "Renault",
+      "model": "R4 E-Tech",
+      "trim": "52 kWh Advance",
+      "variant": "52 kWh Advance",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-RENAULT-ADVANCE",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B002-S051 — Renault AT R4 E-Tech price list",
+        "source_url": "https://cdn.group.renault.com/ren/at/renaultat/downloadcenter/renault-4/renault4-e-tech-electric-preisliste.pdf",
+        "source_locator": "Official Renault AT R4 E-Tech price list — model lineup Evolution/Techno/Iconic; Advance not listed",
+        "source_original_value": "Evolution / Techno / Iconic; Advance is not in the Austrian lineup",
+        "source_sha256": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+        "archive_relative_path": "b005_original/051.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "8afb0ed6b9c58f84f57886488c8c7e05763b5cc41a36765a78eec4f9697f2d1a",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_original/051.bin",
+        "effective_date_finding": "Archived official Renault AT price list contains 'Datenstand 16.10.2026' (extractable date 2026-10-16) and lists Evolution/Techno/Iconic, not Advance. This is AT non-offer evidence, not a dated German price offer.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only, not ISO day). Do not transfer the AT price-list date to the DE offer; no accepted dated German OEM/ADAC offer is stored."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 31880.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis R4 E-Tech 150 Comfort Range (52 kWh) Advance (ab 12/25) = 31.880 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 31880.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 31880.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/renault/r4/2generation/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 110,
+          "electric_continuous_power_kw": 78,
+          "curb_weight_kg": 1510,
+          "gross_vehicle_weight_kg": 1895,
+          "wltp_consumption_kwh_100km": 14.8,
+          "battery_gross_kwh": null,
+          "battery_usable_kwh": 52,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_usable_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_usable_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-RENAULT-R4-E-TECH-52-KWH-ADVANCE-BEV",
+        "ID-RESOLVE-RENAULT-R4-E-TECH-52-KWH-ADVANCE-BEV",
+        "MKT-NOT-OFFERED-RENAULT-ADVANCE",
+        "TECH-RENAULT-WLTP-ADVANCE"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-RENAULT-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "ca774454256ab8d5d8450078c70df599179e78b3c38f1f9d05d6ef57817273eb"
+    },
+    {
+      "canonical_id": "hyundai.inster.42-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "42 kWh Trend",
+      "variant": "42 kWh Trend",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-42-TREND",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Trend is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_supplemental/017.bin",
+        "effective_date_finding": "Archived official Hyundai Austria price list is titled 'Preisliste Juli 2026' (month precision only, no ISO day). It lists Smart/Comfort/Cross Line only; Trend is not offered.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only, not ISO day); archived AT price list does not supply a dated German price offer."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 26650.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (42 kWh) Trend (ab 01/25) = 26.650 EUR, WLTP 14.3 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 26650.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 26650.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337913/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 71,
+          "electric_continuous_power_kw": 24,
+          "curb_weight_kg": 1380,
+          "gross_vehicle_weight_kg": 1730,
+          "wltp_consumption_kwh_100km": 14.3,
+          "battery_gross_kwh": 42,
+          "battery_usable_kwh": null,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_gross_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_gross_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-HYUNDAI-INSTER-42-KWH-TREND-FWD-BEV",
+        "ID-RESOLVE-HYUNDAI-INSTER-42-KWH-TREND-FWD-BEV",
+        "MKT-NOT-OFFERED-HYUNDAI-42-TREND",
+        "PRICE-AT-HYUNDAI-TREND42-29390"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-HYUNDAI-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "8c8f41701951f6ee79da83693feb0d370a97d9c1e63816651be2e8dcb7c80572"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.trend.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Trend",
+      "variant": "49 kWh Trend",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-TREND",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Trend is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_supplemental/017.bin",
+        "effective_date_finding": "Archived official Hyundai Austria price list 'Preisliste Juli 2026' (month only); Trend is not in the Austrian lineup.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only) and archived AT price list is not a German price offer; no accepted ISO effective date."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 28150.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Trend (ab 01/25) = 28.150 EUR, WLTP 14.9 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 28150.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 28150.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337915/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 85,
+          "electric_continuous_power_kw": 28,
+          "curb_weight_kg": 1410,
+          "gross_vehicle_weight_kg": 1745,
+          "wltp_consumption_kwh_100km": 14.9,
+          "battery_gross_kwh": 49,
+          "battery_usable_kwh": null,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_gross_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_gross_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-HYUNDAI-INSTER-49-KWH-TREND-FWD-BEV",
+        "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-TREND-FWD-BEV",
+        "MKT-NOT-OFFERED-HYUNDAI-49-TREND",
+        "PRICE-AT-HYUNDAI-TREND49-31390"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-HYUNDAI-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "1ea32c880e407bd6fef8a7850d33b0864e87075d879d9af74771f14488e8aa91"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.lounge.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Lounge",
+      "variant": "49 kWh Lounge",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-LOUNGE",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Lounge is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_supplemental/017.bin",
+        "effective_date_finding": "Archived official Hyundai Austria price list 'Preisliste Juli 2026' (month only); Lounge is not in the Austrian lineup.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only) and archived AT price list is not a German price offer; no accepted ISO effective date."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 29850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Lounge (ab 07/26) = 29.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 29850.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 29850.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/351773/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 85,
+          "electric_continuous_power_kw": 28,
+          "curb_weight_kg": 1428,
+          "gross_vehicle_weight_kg": 1745,
+          "wltp_consumption_kwh_100km": 15.1,
+          "battery_gross_kwh": 49,
+          "battery_usable_kwh": null,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_gross_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_gross_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-HYUNDAI-INSTER-49-KWH-LOUNGE-FWD-BEV",
+        "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-LOUNGE-FWD-BEV",
+        "MKT-NOT-OFFERED-HYUNDAI-49-LOUNGE"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-HYUNDAI-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "0a84cfe847ac78e27b5e8d793c6d07df9bb038c4db7e47054d3f990ba4f329a1"
+    },
+    {
+      "canonical_id": "hyundai.inster.49-kwh.prime.fwd.bev",
+      "make": "Hyundai",
+      "model": "Inster",
+      "trim": "49 kWh Prime",
+      "variant": "49 kWh Prime",
+      "model_year": 2026,
+      "current_inventory_identity_status": "UNRESOLVED_OBSERVATION",
+      "current_generation": null,
+      "at_availability": "AT_NOT_OFFERED_EVIDENCE_PENDING_OWNER_APPROVAL",
+      "at_price_observation_count": 0,
+      "de_availability": "DE_OFFER_OBSERVED_RESEARCH_ONLY_NOT_ADMITTED",
+      "at_non_availability_evidence": {
+        "decision_id": "MKT-NOT-OFFERED-HYUNDAI-49-PRIME",
+        "decision_status": "READY_FOR_OWNER_DECISION",
+        "source_document": "TERMINUS-B005-S017 — Hyundai Austria Inster Preisliste Juli 2026",
+        "source_url": "https://hyundai.azureedge.net/media/3adntf3e/hyundai-inster-preisblatt-202607.pdf",
+        "source_locator": "Preisliste Juli 2026 and hyundai.at/inster/preise — lineup Smart Line / Comfort Line / Cross Line only",
+        "source_original_value": "only Smart Line / Comfort Line / Cross Line; Prime is not offered in AT",
+        "source_sha256": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_relative_path": "b005_supplemental/017.bin",
+        "archive_file_exists": true,
+        "archive_sha256_actual": "2141b441a7014fdf1b953f907d5de2a9c5768b950dd3c33523c5ae9e1313c7b8",
+        "archive_sha256_matches": true,
+        "effective_date_in_decision": null,
+        "effective_date_precision_in_decision": "NOT_APPLICABLE",
+        "independent_importer_statement_present": false
+      },
+      "archived_document_effective_date_check": {
+        "archived_non_offer_document": "b005_supplemental/017.bin",
+        "effective_date_finding": "Archived official Hyundai Austria price list 'Preisliste Juli 2026' (month only); Prime is not in the Austrian lineup.",
+        "de_price_effective_date_finding": "Current DE price offer price_date is '2026-12' (month only) and archived AT price list is not a German price offer; no accepted ISO effective date."
+      },
+      "de_price_observation": [
+        {
+          "country": "DE",
+          "market": "DE",
+          "currency": "EUR",
+          "price_value": 30850.0,
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+          "source_id": "R-INT-EUROPE-II",
+          "note": "ADAC DE Grundpreis Inster (49 kWh) Prime (ab 01/25) = 30.850 EUR, WLTP 15.1 kWh/100 km (Priority 2).",
+          "source_ids": [
+            "R-INT-EUROPE-II"
+          ]
+        }
+      ],
+      "de_price_eligibility": {
+        "eligible": false,
+        "evaluated_offer_count": 1,
+        "primary_offer": {
+          "market": "DE",
+          "price_value": 30850.0,
+          "currency": "EUR",
+          "price_basis": "uvp_gross",
+          "price_date": "2026-12",
+          "source_id": "R-INT-EUROPE-II",
+          "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+          "source_kind": null,
+          "source_market": null,
+          "value_status": null
+        },
+        "offer_checks": [
+          {
+            "offer": {
+              "market": "DE",
+              "price_value": 30850.0,
+              "currency": "EUR",
+              "price_basis": "uvp_gross",
+              "price_date": "2026-12",
+              "source_id": "R-INT-EUROPE-II",
+              "source_url": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/hyundai/inster/1generation/337917/",
+              "source_kind": null,
+              "source_market": null,
+              "value_status": null
+            },
+            "errors": [
+              "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+              "SOURCE_MARKET_MISMATCH:None",
+              "VALUE_STATUS_NOT_VERIFIED",
+              "PRICE_DATE_NOT_ISO_DAY:2026-12"
+            ]
+          }
+        ],
+        "reasons": [
+          "PRICE_DATE_NOT_ISO_DAY:2026-12",
+          "SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+          "SOURCE_MARKET_MISMATCH:None",
+          "VALUE_STATUS_NOT_VERIFIED"
+        ]
+      },
+      "required_technical_fields": {
+        "current_specs": {
+          "electric_peak_power_kw": 85,
+          "electric_continuous_power_kw": 28,
+          "curb_weight_kg": 1428,
+          "gross_vehicle_weight_kg": 1745,
+          "wltp_consumption_kwh_100km": 15.1,
+          "battery_gross_kwh": 49,
+          "battery_usable_kwh": null,
+          "at_own_weight_kg": null
+        },
+        "missing_numeric_fields_for_DE_admission": [],
+        "present_battery_fields": [
+          "battery_gross_kwh"
+        ],
+        "assertion_issues_DE": [],
+        "evidence_failures_DE_fields": [
+          "battery_gross_kwh",
+          "curb_weight_kg",
+          "electric_continuous_power_kw",
+          "electric_peak_power_kw",
+          "gross_vehicle_weight_kg",
+          "wltp_consumption_kwh_100km"
+        ],
+        "at_own_weight_not_required_for_DE_only": true,
+        "at_own_weight_inferred": false
+      },
+      "remaining_german_admission_requirements": [
+        "Owner approves market scope as DE-only (AT excluded) via the market applicability decision; applicable_markets remains absent until then.",
+        "Owner resolves identity_status from UNRESOLVED_OBSERVATION to RESOLVED_CONFIGURATION via the identity decision (research-level identity is supported; no approval yet).",
+        "Owner resolves generation decision; current generation is null.",
+        "Provide one admissible DE gross EUR offer with ISO day effective date, source_kind/source_market/value_status VERIFIED and direct HTTPS URL (current DE offer fails price evidence rules).",
+        "Provide VERIFIED technical spec assertions with source_url/source_kind/source_market/value_status and provenance for DE fields; 30_MIN basis for continuous power; current assertions fail evidence rules.",
+        "Complete independent digest-bound human review (reviews.json has no APPROVED entry).",
+        "No AT own weight is required for DE-only admission and none was inferred."
+      ],
+      "de_price_evidence_effective_date_missing": true,
+      "archived_oem_document_supplies_de_effective_date": false,
+      "production_admission_eligible": false,
+      "germany_only_admission_ready": false,
+      "owner_decisions_required": [
+        "GEN-HYUNDAI-INSTER-49-KWH-PRIME-FWD-BEV",
+        "ID-RESOLVE-HYUNDAI-INSTER-49-KWH-PRIME-FWD-BEV",
+        "MKT-NOT-OFFERED-HYUNDAI-49-PRIME"
+      ],
+      "external_document_groups": [
+        "EXT-REQ-HYUNDAI-NON-OFFER-AT"
+      ],
+      "additional_admission_evidence_needed": [
+        "Dated German gross price offer/evidence with accepted provenance",
+        "VERIFIED German technical field assertions/provenance (current assertions lack required evidence fields)"
+      ],
+      "blocking_reasons": [
+        "APPLICABLE_MARKETS_NOT_DECLARED",
+        "AT_NON_AVAILABILITY_OWNER_APPROVAL_PENDING",
+        "DE_PRICE:PRICE_DATE_NOT_ISO_DAY:2026-12",
+        "DE_PRICE:SOURCE_KIND_NOT_VERIFIED_ALLOWED:None",
+        "DE_PRICE:SOURCE_MARKET_MISMATCH:None",
+        "DE_PRICE:VALUE_STATUS_NOT_VERIFIED",
+        "DE_PRICE_EVIDENCE_NOT_ADMISSIBLE",
+        "DE_TECHNICAL_EVIDENCE_NOT_ADMISSIBLE",
+        "GENERATION_OWNER_DECISION_PENDING",
+        "HUMAN_REVIEW_NOT_APPROVED",
+        "IDENTITY_STATUS_NOT_RESOLVED_FOR_ADMISSION"
+      ],
+      "row_digest_b015": "f1673c34d9b8df4d073f44a1beb3323a0721ae757019a27620a562ee24dfbd44"
+    }
+  ]
+}
