@@ -31,11 +31,32 @@
       "owner": "owner approval",
       "status": "PENDING_HUMAN_REVIEW",
       "detail": "B002 37: 13 unresolved identities, 19 unresolved AT prices, 37 AT own weights; Tesla 8 cells SOURCE_BLOCKED. Acquisition drafts prepared (19, unsent)."
+    },
+    {
+      "id": "KIA-EV6-RANGE-CONFLICT",
+      "owner": "owner policy",
+      "status": "OPEN",
+      "detail": "kia.ev6.cv-pe-2025-2026.gt-line-84-0-kwh-awd-239-kw.crossover-suv.my2026.bev: wltp_range_km carried as 522.0 (R-INT-020:KIA_DE_EV6_PREISLISTE_20260608, matching spec_provenance) with a second assertion 546.0 (R-INT-018:KIA_AT_EV6_MY27_PRICELIST) not recorded in conflicts. Two distinct values on one row; quarantined row (BLOCKED_EVIDENCE), no readiness/scenario leak. No value removed or averaged in B015."
+    },
+    {
+      "id": "TESLA-M3-DUPLICATE-WLTP-ASSERTION",
+      "owner": "owner policy",
+      "status": "OPEN",
+      "detail": "tesla.model-3.highland.standard-rwd.bev: wltp_consumption_kwh_100km=12.2 asserted twice with source IDs differing only by the \"curated:\" prefix alias (curated:136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW and 136:FIRST100-QWEN-D-TESLA-MODEL3-BASIS-RW). Same value and origin; strict single-assertion admission schema not satisfied. Quarantined row, no readiness leak. Assertions preserved, not deleted."
     }
   ],
   "not_blockers": [
     "B002 SHA256SUMS stale entry (fixed)",
     "Ford/Kia R-INT-017 (fixed)",
     "builder preflight (fixed)"
-  ]
+  ],
+  "unsupported_accepted_values_scan": {
+    "scope": "B002 37 + Tesla Highland 3 + XPENG G9L standard + Kia EV6 GT-Line (42 configs), fields: electric_continuous_power_kw, wltp_consumption_kwh_100km, wltp_range_km, at_own_weight_kg, gross_vehicle_weight_kg, curb_weight_kg",
+    "count": 2,
+    "items": [
+      "KIA-EV6-RANGE-CONFLICT",
+      "TESLA-M3-DUPLICATE-WLTP-ASSERTION"
+    ],
+    "note": "Both are quarantined rows; no accepted value leaks into readiness or scenarios."
+  }
 }
