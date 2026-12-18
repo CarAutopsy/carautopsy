@@ -56,5 +56,93 @@
     "multi-offer active-offer rule",
     "DE-only scope own-weight rule (AT own weight not required once DE-only is approved)"
   ],
-  "note": "Engineering completion (reproducible builder, parity, guardrails) is separate from commercial completeness (evidence and approvals)."
+  "note": "Engineering completion (reproducible builder, parity, guardrails) is separate from commercial completeness (evidence and approvals).",
+  "rebuild_verification": {
+    "operation": "TERMINUS B024 task 3",
+    "checkpoint": "d18e53e05c617b57b2fd05414634abb88fef1fa8",
+    "method": "Two detached isolated worktrees each ran python scripts/consolidate_vehicle_inventory.py independently (exit 0 both); removed afterwards.",
+    "standard_rebuild_exit_code": 0,
+    "admission_preflight_executed": true,
+    "hashes": {
+      "committed": {
+        "json_sha256": "866fdd9b96b5779b22a383a1c27c4ee2f413daacc004eb1dd3b398690acc3a85",
+        "db_file_sha256": "5d7950b50aaaaf0e65b34893e43e5dbcf1e11b56710733fc91ffdf14e379ee1f",
+        "db_semantic_sha256": "ca52b349a2452825e13d36c5a5d975eb1f44b32903325541091e6e2ffff865c2",
+        "sqlite_integrity": "ok",
+        "foreign_key_violations": 0,
+        "db_counts": {
+          "configuration_identifier_links": 0,
+          "configurations": 1353,
+          "conflicts": 73,
+          "family_gaps": 1,
+          "identifier_observations": 0,
+          "manufacturers": 54,
+          "market_observations": 1303,
+          "models": 301,
+          "quarantine_notices": 745,
+          "spec_assertions": 4842,
+          "sqlite_sequence": 4
+        },
+        "configs": 1353,
+        "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+      },
+      "rebuild1": {
+        "json_sha256": "866fdd9b96b5779b22a383a1c27c4ee2f413daacc004eb1dd3b398690acc3a85",
+        "db_file_sha256": "fc943361df75d33c67e3a7e090ab91b2db603d47b4d50260bdbb1e78a9060557",
+        "db_semantic_sha256": "ca52b349a2452825e13d36c5a5d975eb1f44b32903325541091e6e2ffff865c2",
+        "sqlite_integrity": "ok",
+        "foreign_key_violations": 0,
+        "db_counts": {
+          "configuration_identifier_links": 0,
+          "configurations": 1353,
+          "conflicts": 73,
+          "family_gaps": 1,
+          "identifier_observations": 0,
+          "manufacturers": 54,
+          "market_observations": 1303,
+          "models": 301,
+          "quarantine_notices": 745,
+          "spec_assertions": 4842,
+          "sqlite_sequence": 4
+        },
+        "configs": 1353,
+        "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+      },
+      "rebuild2": {
+        "json_sha256": "866fdd9b96b5779b22a383a1c27c4ee2f413daacc004eb1dd3b398690acc3a85",
+        "db_file_sha256": "222b3038605a91776c2b2c267bf3dee2346d84d9917dcf219cf53d1c1beb4a21",
+        "db_semantic_sha256": "ca52b349a2452825e13d36c5a5d975eb1f44b32903325541091e6e2ffff865c2",
+        "sqlite_integrity": "ok",
+        "foreign_key_violations": 0,
+        "db_counts": {
+          "configuration_identifier_links": 0,
+          "configurations": 1353,
+          "conflicts": 73,
+          "family_gaps": 1,
+          "identifier_observations": 0,
+          "manufacturers": 54,
+          "market_observations": 1303,
+          "models": 301,
+          "quarantine_notices": 745,
+          "spec_assertions": 4842,
+          "sqlite_sequence": 4
+        },
+        "configs": 1353,
+        "ids_hash": "d9651b67252a249062acd7ab2a4fa65639332066110fafffc6df6a4cd0a950af"
+      }
+    },
+    "checks": {
+      "json_1_equals_2": true,
+      "json_equals_committed": true,
+      "sqlite_semantic_1_equals_2": true,
+      "sqlite_semantic_equals_committed": true,
+      "sqlite_file_bytes_1_equals_2": false,
+      "id_sets_equal": true
+    },
+    "physical_hash_explanation": "SQLite file bytes differ across copies only because ingestion_runs.run_id embeds a wall-clock timestamp; the semantic digest excludes ingestion_runs. JSON files are byte-identical.",
+    "configuration_count": 1353,
+    "foreign_key_violations": 0,
+    "b002_held": "37/37",
+    "quarantine_boundaries_preserved": true
+  }
 }

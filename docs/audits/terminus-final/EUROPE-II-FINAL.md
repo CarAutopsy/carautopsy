@@ -53,7 +53,15 @@ Standard RWD digests are non-ready decisions re-pinned in the owner batch regist
 - No vehicle value changed: specs and assertion values are identical before/after.
 - Matrix membership, scenarios and near-ready queue are unchanged (89 pairs, 20 expanded scenarios).
 
-## 5. Remaining to become commercially complete
+## 5. Runtime serving customers
+
+The customer-facing catalogue runtime is the standalone ledger-preview server
+(`node ledger-preview.mjs`, HTTP 200 verified, blocked values withheld per row). The Next.js
+application builds successfully (`npx next build`, exit 0) but currently emits only a `/404`
+route because `src/app` defines no page route; it must not be described as a functioning
+customer application until a page route exists.
+
+## 6. Remaining to become commercially complete
 
 1. Owner policy decisions POL-01..POL-11 (`docs/audits/terminus-b021/owner_policy_dependencies.json`).
 2. 112 owner decision groups, all PENDING (`owner_decisions.md`).
